@@ -1,0 +1,35 @@
+language: AffixLateMismatchAfterOptionals
+inspired_by: ["synthetic probe for PanGloss#585 (a register-free acceptance pass before each allomorph traversal); not modeling a real language"]
+sources:
+  - "sillsdev/machine#662"
+  - "sillsdev/PanGloss#585"
+requires: []
+words:
+  - word: katti
+    note: Control. The suffix allomorph -ti applies with all three optional parts skipped.
+    parses:
+      - signature: "KAT+SFX|katti"
+        rules: [ruleSfx]
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts"
+  - word: aekatte
+    note: >-
+      Two of the three optional parts match (a, e; u is skipped), then the stem, then the second free-fluctuating
+      allomorph -te. Must parse: the pattern is consumed through every optional part before the suffix.
+    parses:
+      - signature: "AEKAT+SFX|aekatte"
+        rules: [ruleSfx]
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts"
+  - word: aekattu
+    note: >-
+      Fails late. Both optional parts match and the stem matches, and only the last suffix segment (u, neither -ti
+      nor -te) fails.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts"
+  - word: aekatt
+    note: Fails at the end of the word. The suffix is cut short after its first segment.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts"

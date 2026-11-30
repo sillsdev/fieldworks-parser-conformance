@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>AffixLateMismatchAfterOptionals</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posRoot"><Name>root</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="featPh">
+        <Name>ph</Name>
+        <Symbols><Symbol id="symK">k</Symbol><Symbol id="symT">t</Symbol><Symbol id="symA">a</Symbol><Symbol id="symE">e</Symbol><Symbol id="symU">u</Symbol><Symbol id="symI">i</Symbol></Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations><FeatureValue feature="featPh" symbolValues="symK" /></SegmentDefinition>
+        <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featPh" symbolValues="symT" /></SegmentDefinition>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featPh" symbolValues="symA" /></SegmentDefinition>
+        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featPh" symbolValues="symE" /></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featPh" symbolValues="symU" /></SegmentDefinition>
+        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featPh" symbolValues="symI" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="ruleSfx">
+        <Name>S</Name>
+        <MorphologicalRuleDefinitions>
+          <!-- One suffix with two allomorphs (-ti, -te) and identical (empty) constraints, so they free-fluctuate.
+               Three optional single-segment input parts (a, e, u) precede the stem; each may match or be skipped. -->
+          <MorphologicalRule id="ruleSfx" requiredPartsOfSpeech="posRoot" outputPartOfSpeech="posRoot">
+            <Name>sfx</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subTi">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pA"><OptionalSegmentSequence min="0" max="1"><Segment segment="ca" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pE"><OptionalSegmentSequence min="0" max="1"><Segment segment="ce" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pU"><OptionalSegmentSequence min="0" max="1"><Segment segment="cu" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pA" /><CopyFromInput index="pE" /><CopyFromInput index="pU" /><CopyFromInput index="pStem" /><InsertSegments><PhoneticShape>ti</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subTe">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pA2"><OptionalSegmentSequence min="0" max="1"><Segment segment="ca" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pE2"><OptionalSegmentSequence min="0" max="1"><Segment segment="ce" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pU2"><OptionalSegmentSequence min="0" max="1"><Segment segment="cu" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pStem2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pA2" /><CopyFromInput index="pE2" /><CopyFromInput index="pU2" /><CopyFromInput index="pStem2" /><InsertSegments><PhoneticShape>te</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFX</MorphemeId>
+            <Gloss>sfx</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="ekat" partOfSpeech="posRoot">
+            <Allomorphs><Allomorph id="akat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KAT</MorphemeId>
+            <Gloss>kat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eaekat" partOfSpeech="posRoot">
+            <Allomorphs><Allomorph id="aaekat"><PhoneticShape>aekat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>AEKAT</MorphemeId>
+            <Gloss>aekat</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
