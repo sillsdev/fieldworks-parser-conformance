@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-95 core, 17 regression, 57 extended.
+97 core, 17 regression, 57 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-variant-msa-copies` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-whynot` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
+| `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
+| `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
 | `edge-cases/alias-output-with-features` | extended |  |
 | `edge-cases/alpha-variable-name-collision` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/ambiguous-disagree-feature-class-bounded-rtl` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
@@ -321,6 +323,8 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/infix-split-root-allomorph-environment`: a root allomorph conditioned on a following vowel, with an infix inside the root; infix segments are not the root's neighbours.
 - `edge-cases/flex-null-affix-environments`: null prefixes whose environments look at the neighbouring prefix.
 - `edge-cases/affix-multiple-application`: [XAmple] derivational suffixes with `multipleApplication` 2 (CAUS, APPL) beside a default-count suffix (CTL): two applications parse, a third and a repeat of the default are refused (15 words).
+- `edge-cases/affix-optional-parts-late-mismatch`: a suffix with two free-fluctuating allomorphs whose input has three optional single-segment parts before the stem; words that parse and words that fail only at the last suffix segment (4 words).
+- `edge-cases/affix-optional-parts-skip-only`: a rule whose output begins with a run of three adjacent optional parts and then inserts `ka`; a word that matches only by skipping all of them, and ones that skip some (4 words).
 - `edge-cases/authored-null-affix-allomorph`: [XAmple] a user-authored null suffix allomorph ("∅") beside an overt one and a zero relative marker.
 - `edge-cases/infix-interdigitation`: [XAmple] infixes inserted around a copied root, in a templatic Semitic shape.
 - `edge-cases/partial-rule-infixed-material`: [XAmple] partial affix rules whose material an ordinary infix splits, under a final template.
