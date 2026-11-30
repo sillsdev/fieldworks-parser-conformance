@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-97 core, 17 regression, 57 extended.
+97 core, 17 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -184,6 +184,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-clitic-typed-form` | extended |  |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
+| `edge-cases/vernacular-default-ws-only` | extended |  |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile; carries MetathesisRule |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
@@ -205,7 +206,7 @@ All 169 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **57 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **58 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -269,6 +270,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/variant-clitic-typed-form`
 - `edge-cases/variant-complex-form-ref-senseless-entry`
 - `languages/suffixing-evidential-adjacency-chain`
+- `edge-cases/vernacular-default-ws-only`
 - `edge-cases/zero-width-morpheme-identity`
 
 #### Stress subset
@@ -484,6 +486,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/chained-output-feature-override-loss`: [XAmple] two rules that each set an output feature, and a word that needs both.
 - `edge-cases/alpha-variable-name-collision`: two vowels that flip different features under one alpha variable.
 - `edge-cases/alias-output-with-features`: the same two-cell rewrite in a grammar with a symbolic feature on every segment: both spellings parse and the unchanged root does not.
+- `edge-cases/vernacular-default-ws-only`: [XAmple] a stem and a suffix with a form only in a second vernacular writing system are dropped as HCLoader drops them; the same grammar with default-writing-system forms parses.
 - `edge-cases/featureless-target`: 2 cells in one grammar, each with its own rules and words. `target`: a featureless rewrite whose output is a class of two segments, in two cells (the target a literal segment, or a one-member class): both outputs parse as one root; `alias`: a phoneme with two spellings as the output of an obligatory rewrite, in a grammar with no feature system, in two cells (the input written as a literal segment, or as a one-member natural class): both spellings parse and the unchanged root does not.
 - `edge-cases/partial-feature-literal-output`: 2 cells in one grammar, each with its own rules and words. `literal-output`: a rewrite with a literal output in a grammar whose declared feature has no segment values; `unused-feature`: the featureless class rewrite plus one declared symbolic feature that no segment carries: the same two outputs still parse.
 - `edge-cases/partial-feature-no-rewrite`: the unused-feature grammar without any phonological rule: one surface still has two root identities.
