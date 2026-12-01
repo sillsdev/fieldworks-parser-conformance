@@ -1,0 +1,51 @@
+# Authored for sillsdev/PanGloss#640; NOT YET LANDABLE. The reference must first contain the Machine change
+# that makes CharacterDefinitionTable.Add skip a later definition whose representation is already taken
+# (first definition wins, the later one skipped whole, a warning recorded) instead of throwing
+# ArgumentException. Until then the reference throws at load, so these rows are the expectation the fixed
+# reference and PanGloss both give, not a recording of a run (ADR 0002 applies once the reference has the fix).
+# The duplicate segment "dupSeg" (a, q) and boundary "dupBoundary" (+, #) are skipped whole: their
+# non-colliding representations q and # are never registered, so words using them have no analysis.
+language: DuplicateRepresentationFirstWins
+inspired_by: [a FieldWorks project with a repeated phoneme or boundary spelling]
+sources:
+  - "sillsdev/PanGloss#640"
+requires: []
+words:
+  - word: monu
+    note: >-
+      Bare stem parses even though its template has a required prefix slot with no loaded affix
+      rules; the FieldWorks loader omits that slot from the HC grammar.
+    parses:
+      - signature: "|monu"
+        rules: []
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: monua
+    note: >-
+      The stem plus the optional -a suffix parses after the loader omits the empty required prefix
+      slot.
+    parses:
+      - signature: "+|monu+?a"
+        rules: [mrule1]
+        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: amonu
+    note: >-
+      The leading a is not a prefix rule and cannot satisfy the omitted required prefix slot, so
+      this word has no analysis.
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: moqu
+    note: >-
+      q appears only in the skipped duplicate segment, so it is not a character of the table and the
+      word has no analysis (the duplicate is skipped whole, not merged).
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: monu#a
+    note: >-
+      # appears only in the skipped duplicate boundary, so it is not a character of the table and the
+      word has no analysis (the duplicate is skipped whole, not merged).
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
