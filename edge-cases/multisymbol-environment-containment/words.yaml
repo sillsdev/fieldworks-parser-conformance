@@ -1,0 +1,14 @@
+language: MultisymbolEnvironmentContainment
+inspired_by: ["archiphoneme-environment-surface-input; synthetic, not modeling a language"]
+sources: ["sillsdev/PanGloss#633 review"]
+requires: [phonology]
+words:
+  - word: Xka
+    note: >-
+      Detector. The prefix X- ends in a segment X whose place is both labial and coronal, and no rule changes it. The
+      root ka needs a labial segment on its left. A subsumption match requires X's place values to be contained in
+      the labial class, and they are not, so the environment fails and the word has no analysis. An engine that
+      matches by overlap of the place values accepts it.
+    expect_fail: true
+    blocked_by: [mrN]
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]

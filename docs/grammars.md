@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-100 core, 17 regression, 58 extended.
+100 core, 17 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -118,6 +118,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/morphotactic-attribute-breadth` | extended |  |
 | `edge-cases/mpr-gated-exception` | extended |  |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
+| `edge-cases/multisymbol-environment-containment` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/narrowing-boundary-first-alpha-lhs` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
 | `edge-cases/narrowing-boundary-order-alpha-lhs` | extended |  |
 | `edge-cases/nfa-literal-allomorph-environment` | regression | only test case citing pangloss#300 |
@@ -175,7 +176,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-copy-slots-reversed` | extended |  |
 | `edge-cases/standalone-combining-mark` | extended |  |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names |
-| `edge-cases/strrep-identity` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
+| `edge-cases/strrep-identity` | extended |  |
 | `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
 | `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
@@ -378,6 +379,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/lexical-lookup-sibling-allomorphs`: a matched-allomorph lookup probe (`bu` has no parse with the #627 fix now in machine master), plus syntactic-feature homograph controls (7 words).
 - `edge-cases/disjunctive-folded-env-blocks`: [XAmple] a suffix whose earlier allomorph has its left context folded into its input pattern (no environments), so for `banku` its disjunctive property blocks the later lexeme-form allomorph and the word has no parse; `basku` and `banka` parse.
 - `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (sillsdev/machine#648).
+- `edge-cases/multisymbol-environment-containment`: a prefix ending in a segment whose place is both labial and coronal, so a root whose left environment needs a labial segment fails after it (subsumption needs containment, not overlap).
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.
 - `edge-cases/affix-free-fluctuation-class-tags`: affix allomorphs a/ra with identical class tags both parse; a differing or non-adjacent allomorph between them makes the first block the second.
 - `edge-cases/mpr-gated-exception`: a phonological rule that a root or an affix switches off with a morphological feature.
