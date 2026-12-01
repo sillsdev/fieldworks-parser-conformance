@@ -83,9 +83,42 @@
       <FeatureNaturalClass id="nc1">
         <Name>Any</Name>
       </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncDup">
+        <Name>DupAndSurvivor</Name>
+        <Segment segment="dupSeg"/>
+        <Segment segment="char2"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prDup">
+        <Name>class member becomes n before the duplicate boundary</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncDup"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="char4"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <BoundaryMarker boundary="dupBoundary"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" phonologicalRules="prDup">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrule1" requiredPartsOfSpeech="pos31">

@@ -3,6 +3,8 @@
 # (first definition wins, the later one skipped whole, a warning recorded) instead of throwing
 # ArgumentException. Until then the reference throws at load, so these rows are the expectation the fixed
 # reference and PanGloss both give, not a recording of a run (ADR 0002 applies once the reference has the fix).
+# The class ncDup lists the skipped dupSeg and the survivor m; it keeps only m. The rule prDup (m -> n before the
+# skipped dupBoundary) is dropped with a warning, never refusing the load, so words parse as without it.
 # The duplicate segment "dupSeg" (a, q) and boundary "dupBoundary" (+, #) are skipped whole: their
 # non-colliding representations q and # are never registered, so words using them have no analysis.
 language: DuplicateRepresentationFirstWins
