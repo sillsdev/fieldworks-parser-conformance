@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-98 core, 17 regression, 58 extended.
+98 core, 18 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -66,6 +66,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/copy-agreement-featureless-redup` | extended |  |
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
+| `edge-cases/deletion-prune-optional-sites` | regression | only test case citing pangloss#626 |
 | `edge-cases/deletion-reapplications` | extended |  |
 | `edge-cases/deletion-reduplication-exception-composite` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/deletion-reinserted-feature-unapply` | extended |  |
@@ -427,6 +428,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/class-deletion-reinsertion-strrep`: a deletion whose target is a natural class, in a grammar with no phonological features.
 - `edge-cases/compound-after-an-insertion-keeps-the-bare-node`: an epenthesis beside a prefix, then a compounding rule that rebuilds the shape: the inserted node stays outside every morph (sillsdev/PanGloss#405).
 - `edge-cases/deletion-reapplications`: hiatus resolution that deletes a run of vowels, analysed with the deletion reapplication limit.
+- `edge-cases/deletion-prune-optional-sites`: deletion rules whose gaps sit beside optional nodes that a later trigger rule makes analysis insert; no reading may be lost by skipping a gap.
 - `edge-cases/deletion-reduplication-exception-composite`: deletion, reduplication and a feature-conferred exception in one word.
 - `edge-cases/deletion-reinserted-feature-unapply`: final devoicing followed by cluster simplification, undone in the right order on analysis.
 - `edge-cases/epenthesis-beside-prefix-then-prefix-deletion`: an epenthesis beside a prefix segment that a later deletion removes, with a later suffix (sillsdev/PanGloss#406).
