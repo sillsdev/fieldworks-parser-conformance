@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>ArchiphonemeEnvironmentSurfaceInput</Name>
+    <!--
+      Synthetic, modeled on Indonesian meN-. The prefix N- ends in an archiphoneme N that carries [nasal+] and no
+      place. Rule prM fills it with m before p and rule prN with n before t; no rule fills it before k. Each
+      root allomorph requires a labial segment on its left (HCLoader.LoadRootAllomorphs, HCLoader.cs:862-876,
+      which writes a root allomorph's required environments). N is a phoneme with fewer features than m and n,
+      and a feature natural class and a rule that rewrites a segment class are ordinary FieldWorks shapes.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="fNas"><Name>nasal</Name><Symbols><Symbol id="fNasPlus">+</Symbol><Symbol id="fNasMinus">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="fPlace"><Name>place</Name><Symbols><Symbol id="plLab">lab</Symbol><Symbol id="plCor">cor</Symbol><Symbol id="plDor">dor</Symbol></Symbols></SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plDor" /></SegmentDefinition>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /></SegmentDefinition>
+        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plLab" /></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plCor" /></SegmentDefinition>
+        <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /><FeatureValue feature="fPlace" symbolValues="plLab" /></SegmentDefinition>
+        <SegmentDefinition id="cNn"><Representations><Representation>n</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /><FeatureValue feature="fPlace" symbolValues="plCor" /></SegmentDefinition>
+        <SegmentDefinition id="cN"><Representations><Representation>N</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncLab"><Name>Lab</Name><FeatureValue feature="fPlace" symbolValues="plLab" /></FeatureNaturalClass>
+      <SegmentNaturalClass id="ncArch"><Name>Arch</Name><Segment segment="cN" /></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncM"><Name>M</Name><Segment segment="cM" /></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncNn"><Name>Nn</Name><Segment segment="cNn" /></SegmentNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prM">
+        <Name>archToM</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncArch" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncM" /></PhoneticSequence></PhoneticOutput>
+            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cP" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prN">
+        <Name>archToN</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncArch" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncNn" /></PhoneticSequence></PhoneticOutput>
+            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cT" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrN" requiredPartsOfSpeech="posN">
+            <Name>N</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subN">
+                <MorphologicalInput><PhoneticSequence id="stem_N"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>N</PhoneticShape></InsertSegments><CopyFromInput index="stem_N" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>N</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posN">
+            <Name>nounTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrN">
+              <Name>prefixSlot</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="ePA" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aPA">
+                <PhoneticShape>pa</PhoneticShape>
+                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA</MorphemeId>
+            <Gloss>pa</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTA" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aTA">
+                <PhoneticShape>ta</PhoneticShape>
+                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TA</MorphemeId>
+            <Gloss>ta</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKA" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aKA">
+                <PhoneticShape>ka</PhoneticShape>
+                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KA</MorphemeId>
+            <Gloss>ka</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
