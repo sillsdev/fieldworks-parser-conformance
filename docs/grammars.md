@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-98 core, 17 regression, 57 extended.
+98 core, 17 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-variant-enclitic-first` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/adhoc-prohibition-variant-msa-copies` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-whynot` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
+| `edge-cases/affix-free-fluctuation-class-tags` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
 | `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
@@ -86,7 +87,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/final-template-partial-discriminators` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
 | `edge-cases/final-template-partial-reachability` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
 | `edge-cases/flex-null-affix-environments` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
-| `edge-cases/free-fluctuating-allomorph-pair` | core | carries Disjunctive allomorphs / free-fluctuation |
+| `edge-cases/free-fluctuating-allomorph-pair` | extended |  |
 | `edge-cases/fw-metathesis-switch-indices` | core | FieldWorks witness; carries MetathesisRule > switch indices |
 | `edge-cases/geminate-under-merge` | extended |  |
 | `edge-cases/guess-roots-settings` | core | carries Guesser/LexicalGuess |
@@ -374,6 +375,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/lexical-lookup-sibling-allomorphs`: a matched-allomorph lookup probe (`bu` has no parse with the #627 fix now in machine master), plus syntactic-feature homograph controls (7 words).
 - `edge-cases/disjunctive-folded-env-blocks`: [XAmple] a suffix whose earlier allomorph has its left context folded into its input pattern (no environments), so for `banku` its disjunctive property blocks the later lexeme-form allomorph and the word has no parse; `basku` and `banka` parse.
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.
+- `edge-cases/affix-free-fluctuation-class-tags`: affix allomorphs a/ra with identical class tags both parse; a differing or non-adjacent allomorph between them makes the first block the second.
 - `edge-cases/mpr-gated-exception`: a phonological rule that a root or an affix switches off with a morphological feature.
 - `edge-cases/stem-name-restricted-root-allomorph`: [XAmple] a root allomorph that is used only when a stem name matches the word's features.
 - `edge-cases/pattern-root-required-environment`: [XAmple] a lexical pattern entry and a literal root that has a required environment.
