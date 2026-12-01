@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>AllomorphProhibitionMergedAlternatives</Name>
+    <!--
+      Synthetic. The suffix -d has two allomorphs with the same form and the same (empty) constraints, so they
+      are free variants and unapplying the suffix to a word ending in d gives two analyses that differ only in
+      which allomorph was unapplied. A word parses through either one. Ad hoc allomorph prohibitions
+      (HCLoader.LoadAllomorphCoOccurrenceRules, HCLoader.cs:2213-2236): root sag may not take the second
+      allomorph (subD2) but may take the first; root pag may take neither. HCLoader registers one affix allomorph
+      per MoAffixAllomorph of the suffix (HCLoader.cs:1160-1178), so two allomorphs spelled d are writable.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cG"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cD"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrD" requiredPartsOfSpeech="posV">
+            <Name>mrD</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subD1">
+                <MorphologicalInput><PhoneticSequence id="stem_subD1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_subD1" /><InsertSegments><PhoneticShape>d</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subD2">
+                <MorphologicalInput><PhoneticSequence id="stem_subD2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_subD2" /><InsertSegments><PhoneticShape>d</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PAST</MorphemeId>
+            <Gloss>PAST</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posV">
+            <Name>verbTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrD">
+              <Name>suffixSlot</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="eSag" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="aSag"><PhoneticShape>sag</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SAG</MorphemeId>
+            <Gloss>sag</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTag" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="aTag"><PhoneticShape>tag</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TAG</MorphemeId>
+            <Gloss>tag</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePag" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="aPag"><PhoneticShape>pag</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PAG</MorphemeId>
+            <Gloss>pag</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+    <AllomorphCoOccurrenceRules>
+      <AllomorphCoOccurrenceRule type="exclude" primaryAllomorph="aSag" otherAllomorphs="subD2" adjacency="anywhere" />
+      <AllomorphCoOccurrenceRule type="exclude" primaryAllomorph="aTag" otherAllomorphs="subD1" adjacency="anywhere" />
+      <AllomorphCoOccurrenceRule type="exclude" primaryAllomorph="aPag" otherAllomorphs="subD1" adjacency="anywhere" />
+      <AllomorphCoOccurrenceRule type="exclude" primaryAllomorph="aPag" otherAllomorphs="subD2" adjacency="anywhere" />
+    </AllomorphCoOccurrenceRules>
+  </Language>
+</HermitCrabInput>

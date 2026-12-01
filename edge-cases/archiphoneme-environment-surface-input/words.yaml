@@ -1,0 +1,28 @@
+language: ArchiphonemeEnvironmentSurfaceInput
+inspired_by: ["Indonesian meN- (an archiphoneme N filled by place assimilation); synthetic, not modeling the language"]
+sources: ["sillsdev/machine#648 review"]
+requires: [phonology]
+words:
+  - word: mpa
+    note: >-
+      Control. Rule prM fills the archiphoneme N of the prefix N- with m before p, and the root pa, which needs a
+      labial segment on its left, finds it.
+    parses:
+      - signature: "N+PA|[mN][ap][kapt]"
+        gloss: N-pa
+        rules: [mrN, prM]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+  - word: nta
+    note: >-
+      Control. Rule prN fills N with n before t, which is not labial, so the root ta cannot follow.
+    expect_fail: true
+    blocked_by: [prN]
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+  - word: Nka
+    note: >-
+      Detector. No rule fills N before k, so N stays in the surface form. The root ka needs a labial segment on its
+      left, and N has no place, so the environment does not hold and the word has no analysis. An engine that
+      lets the underspecified N unify with a labial environment accepts it.
+    expect_fail: true
+    blocked_by: [mrN]
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]

@@ -16,12 +16,12 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-98 core, 17 regression, 58 extended.
+100 core, 17 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
 | `edge-cases/adhoc-prohibition-affix-environment-copies` | core | FieldWorks witness |
-| `edge-cases/adhoc-prohibition-variant-enclitic-first` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
+| `edge-cases/adhoc-prohibition-variant-enclitic-first` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-variant-msa-copies` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-whynot` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/affix-free-fluctuation-class-tags` | core | carries Disjunctive allomorphs / free-fluctuation |
@@ -29,8 +29,10 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
 | `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
 | `edge-cases/alias-output-with-features` | extended |  |
+| `edge-cases/allomorph-prohibition-merged-alternatives` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/alpha-variable-name-collision` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/ambiguous-disagree-feature-class-bounded-rtl` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
+| `edge-cases/archiphoneme-environment-surface-input` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/authored-null-affix-allomorph` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
 | `edge-cases/boundary-first-in-narrowing-lhs` | extended |  |
 | `edge-cases/boundary-first-in-narrowing-lhs-strrep` | extended |  |
@@ -69,7 +71,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/deletion-reapplications` | extended |  |
 | `edge-cases/deletion-reduplication-exception-composite` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/deletion-reinserted-feature-unapply` | extended |  |
-| `edge-cases/diacritic-segments` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments, NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
+| `edge-cases/diacritic-segments` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `edge-cases/discontinuous-morph-environment` | extended |  |
 | `edge-cases/disjunctive-folded-env-blocks` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/disjunctive-recheck` | extended |  |
@@ -207,7 +209,7 @@ All 169 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **58 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **59 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -219,6 +221,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/adhoc-prohibition-variant-enclitic-first`
 - `edge-cases/adhoc-prohibition-variant-msa-copies`
 - `edge-cases/adhoc-prohibition-whynot`
+- `edge-cases/allomorph-prohibition-merged-alternatives`
 - `edge-cases/affix-multiple-application`
 - `edge-cases/authored-null-affix-allomorph`
 - `edge-cases/chained-output-feature-override-loss`
@@ -374,6 +377,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/disjunctive-recheck`: allomorphs chosen in order, where the first allomorph's right environment is re-checked against the rest of the word.
 - `edge-cases/lexical-lookup-sibling-allomorphs`: a matched-allomorph lookup probe (`bu` has no parse with the #627 fix now in machine master), plus syntactic-feature homograph controls (7 words).
 - `edge-cases/disjunctive-folded-env-blocks`: [XAmple] a suffix whose earlier allomorph has its left context folded into its input pattern (no environments), so for `banku` its disjunctive property blocks the later lexeme-form allomorph and the word has no parse; `basku` and `banka` parse.
+- `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (sillsdev/machine#648).
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.
 - `edge-cases/affix-free-fluctuation-class-tags`: affix allomorphs a/ra with identical class tags both parse; a differing or non-adjacent allomorph between them makes the first block the second.
 - `edge-cases/mpr-gated-exception`: a phonological rule that a root or an affix switches off with a morphological feature.
@@ -391,6 +395,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/adhoc-prohibition-variant-enclitic-first`: [XAmple] 2 cells in one grammar, each with its own rules and words. `enclitic-first`: a morpheme prohibition that starts with an enclitic, over a stem that has a variant entry; `main-first-enclitic`: a morpheme prohibition that ends with an enclitic, over a stem that has a variant entry.
 - `edge-cases/adhoc-prohibition-variant-msa-copies`: [XAmple] 3 cells in one grammar, each with its own rules and words. `variant-msa`: a morpheme prohibition on one analysis of a stem that has a variant entry; `stem-msa`: a prohibition on a stem entry that has two morphosyntactic analyses; `allomorph-control`: a control for the variant cases, with an allomorph prohibition between a variant stem and a prefix.
 - `edge-cases/adhoc-prohibition-whynot`: [XAmple] a prefix ~ stem allomorph prohibition; carries a pending why-not row in `whynot.yaml`.
+- `edge-cases/allomorph-prohibition-merged-alternatives`: [XAmple] a suffix with two same-form free-variant allomorphs and an allomorph prohibition on one of them; the word parses through the other (sillsdev/machine#648).
 - `edge-cases/mpr-wide-inflection-classes`: [XAmple] Ten families of 30 inflection classes (300 features) plus exception features, so one grammar carries 303 MPR features.
 
 ## Compounding

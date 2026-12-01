@@ -1,0 +1,37 @@
+language: AllomorphProhibitionMergedAlternatives
+inspired_by: ["synthetic; a suffix with two same-form free-variant allomorphs and an ad hoc prohibition on one of them (sillsdev/machine#648 review)"]
+sources: ["HCLoader.cs:2213-2236 (LoadAllomorphCoOccurrenceRules), HCLoader.cs:1160-1178 (one affix allomorph per MoAffixAllomorph)"]
+requires: []
+words:
+  - word: sag
+    note: Control, the bare root parses.
+    parses:
+      - signature: "SAG|sag"
+        rules: []
+        exercises: ["MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"]
+  - word: sagd
+    note: >-
+      Detector. sag may take the first allomorph of -d but not the second. Both analyses of sagd differ only in
+      which allomorph was unapplied, so an engine that merges them and then tests the prohibition on one
+      allomorph alone loses the word. The first allomorph is allowed, so sagd parses.
+    parses:
+      - signature: "SAG+PAST|sagd"
+        gloss: sag-PAST
+        rules: [mrD]
+        exercises: ["MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"]
+  - word: tagd
+    note: >-
+      Detector, mirror of sagd. tag may take the second allomorph of -d but not the first, so the allowed
+      analysis is the one an engine that keeps the first of the merged analyses would not test.
+    parses:
+      - signature: "TAG+PAST|tagd"
+        gloss: tag-PAST
+        rules: [mrD]
+        exercises: ["MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"]
+  - word: pagd
+    note: >-
+      Blocker. pag may take neither allomorph of -d, so no analysis remains. A pass here with sagd failing means
+      the prohibition is read per allomorph and not per morpheme.
+    expect_fail: true
+    blocked_by: [aPag]
+    exercises: ["MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"]
