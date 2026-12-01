@@ -1,0 +1,56 @@
+language: CompoundNonheadStemName
+inspired_by: ["North Sami compounds whose left member has stem-named allomorphs (synthetic, not modeling the language)"]
+sources:
+  - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints, called for every allomorph of the final word from Morpher.IsWordValid"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. Stem names come from the stem-name loop (m_stemNames, regions of a part of speech), the root allomorph's StemNameRA becomes Allomorph.StemName, the compound rule is what LoadEndoCompoundingRule writes, and the suffixes are derivational affix rules with an output head feature.
+words:
+  - word: dangilii
+    note: >-
+      Detecting word: the compound with LST's default allomorph dan plus the illative suffix. The word's case=ill falls in snIll's region, and the default allomorph is excluded there even though LST is the non-head member and is not itself inflected. Zero parses. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: dagilii
+    note: >-
+      Detecting word: the same compound with LST's stem-named allomorph da (stemName snIll). The required match is checked against the whole word's case=ill, so it parses. The suffix attaches to the head or to the compound, so two identical signatures. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "LST+GIL+ILL|dagilii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
+      - signature: "LST+GIL+ILL|dagilii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: dangilma
+    note: >-
+      Control: LST's default allomorph with a suffix that assigns no feature. Nothing puts the word in snIll's region, so the default allomorph is valid and it parses.
+    parses:
+      - signature: "LST+GIL+PX|dangilma"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound non-head member"
+      - signature: "LST+GIL+PX|dangilma"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: dagilma
+    note: >-
+      Control: the stem-named allomorph da with the feature-less suffix. The word is outside snIll's region, so the required match fails. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: korgilii
+    note: >-
+      Control: KOR has no stem-named allomorph, so the compound takes the illative.
+    parses:
+      - signature: "KOR+GIL+ILL|korgilii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
+      - signature: "KOR+GIL+ILL|korgilii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
