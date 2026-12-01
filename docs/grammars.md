@@ -16,7 +16,7 @@ The list has 169 test cases: 6 languages and 163 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-98 core, 17 regression, 58 extended.
+98 core, 17 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/clitic-stem-entry` | extended |  |
 | `edge-cases/compound-after-an-insertion-keeps-the-bare-node` | regression | 757 words |
 | `edge-cases/compound-allomorph-identity` | extended |  |
+| `edge-cases/compound-first-member-prefix-search` | extended |  |
 | `edge-cases/compound-max-applications` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
 | `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound non-head member |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
@@ -400,6 +401,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (36 words).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem-named allomorph is checked against the whole word's features (the head's case): the default allomorph is excluded, the stem-named one parses (5 words).
+- `edge-cases/compound-first-member-prefix-search`: a head-last noun compounding rule over first-member candidates that share long prefixes with each other and with verb and adjective roots, one noun without the feature a first member needs, and a hiatus deletion that analysis restores inside both members (17 words, 6 that do not parse).
 - `edge-cases/head-ambiguous-compounding`: [XAmple] compounds in which either root could be the head.
 - `edge-cases/recursive-endocentric-compounding`: [XAmple] a compounding rule that applies to its own output.
 - `edge-cases/cross-stem-material-determination`: [XAmple] a suffix whose form depends on which prefix was chosen, not only on whether the pair is allowed.

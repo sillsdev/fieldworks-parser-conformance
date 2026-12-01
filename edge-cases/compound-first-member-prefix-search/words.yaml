@@ -1,0 +1,130 @@
+# Compound first-member search with many candidates. See grammar.xml's header.
+#
+# Oracle: every signature is transcribed from the C# founding oracle (hc-conformance self-check, in-process
+# hc.dll at the machine pin, --propose). PanGloss replays the same rows.
+#
+# What it pins: the analyser splits each word into a first member and a head, and a split whose first member
+# cannot be a root the rule keeps must produce nothing. The first-member candidates share long prefixes with
+# each other and with verb and adjective roots (tamu, tamuka, tamukalu), one noun (kasimu) lacks the
+# feature a first member needs, and the hiatus rule makes analysis restore optional i's inside a first
+# member (kuimi) and a head. An engine that skips a split by looking at its first member alone must keep
+# every row here, including the ones that fail.
+#
+# Words that do not parse: sipalumitamu and tamukalusipa (a verb root as first member), kasimutamu (a
+# noun root without the first-member feature), and the two long words that split nowhere.
+
+language: CompoundSplitSkip
+inspired_by: ["synthetic compound first-member search probe (not modeling any real language)"]
+sources:
+  - "src/SIL.Machine.Morphology.HermitCrab/CompoundingRule/AnalysisCompoundingRule.cs"
+  - "src/SIL.Machine.Morphology.HermitCrab/RootAllomorphTrie.cs"
+requires: [phonology]
+words:
+
+  - word: tamu
+    note: "a noun root"
+    parses:
+      - signature: "TAMU|tamu"
+        rules: []
+        exercises:
+          - "CompoundingRule"
+  - word: tamusipa
+    note: "tamu + sipa"
+    parses:
+      - signature: "TAMU+SIPA|tamusipa"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: tamukasipalu
+    note: "tamuka + sipalu, and tamu + kasipalu is not a root"
+    parses:
+      - signature: "TAMUKA+SIPALU|tamukasipalu"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: tamukasipalumasi
+    note: "tamuka + sipalumasi"
+    parses:
+      - signature: "TAMUKA+SIPALUMASI|tamukasipalumasi"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: kumitamu
+    note: "kuimi + tamu: the i of the first member is deleted after u and analysis restores it"
+    parses:
+      - signature: "KUIMI+TAMU|kumitamu"
+        rules: [crNoun, prHiatusI]
+        exercises:
+          - "CompoundingRule"
+  - word: tamukumi
+    note: "tamu + kuimi: the head loses its i"
+    parses:
+      - signature: "TAMU+KUIMI|tamukumi"
+        rules: [crNoun, prHiatusI]
+        exercises:
+          - "CompoundingRule"
+  - word: tamukasimu
+    note: "tamu + kasimu"
+    parses:
+      - signature: "TAMU+KASIMU|tamukasimu"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: kasimutamu
+    note: "kasimu bars itself as a first member"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: tamulasipa
+    note: "tamula (adjective) + sipa"
+    parses:
+      - signature: "TAMULA+SIPA|tamulasipa"
+        rules: [crAdj]
+        exercises:
+          - "CompoundingRule"
+  - word: sipalumitamu
+    note: "sipalumi is a verb"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: tamukalusipa
+    note: "tamukalu is a verb"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: tamukasipalumasimutakisipatamukasi
+    note: "long, no parse"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: lumasipasulapapamutatasi
+    note: "long, no parse"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: pasitasimasipasulapa
+    note: "pasi + tasi.. long"
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: tamukaluta
+    note: "tamuka + luta"
+    parses:
+      - signature: "TAMUKA+LUTA|tamukaluta"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: sipalupasi
+    note: "sipalu + pasi"
+    parses:
+      - signature: "SIPALU+PASI|sipalupasi"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
+  - word: kalupamuta
+    note: "kalu + pamuta"
+    parses:
+      - signature: "KALU+PAMUTA|kalupamuta"
+        rules: [crNoun]
+        exercises:
+          - "CompoundingRule"
