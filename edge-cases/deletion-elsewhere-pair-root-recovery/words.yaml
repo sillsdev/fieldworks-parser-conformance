@@ -1,0 +1,42 @@
+# Detector for sillsdev/machine#655 (analysis of deletion rules: it skips re-inserting a deleted segment where it
+# judges the site redundant, and lets a re-inserted segment repeat). The rows are the C# reference at
+# reference.commit; the machine#655 head (f1284617, built on that reference) loses the root reading of "i".
+#
+# Two phonological rules delete segments: prDelT deletes t (a first subrule after i, a second one elsewhere) and
+# prDelP deletes p everywhere. The only root with deleted material is iptt, and analysing the surface form "i"
+# must re-insert p, t and t to find it. In synthesis of iptt no t follows i, so only the elsewhere subrule
+# fires; the after-i subrule is what changes the analysis at #655. The reference finds RIPTT; machine#655 finds
+# nothing. The loss shows on the traced runner the suite uses and on a runner that parses untraced
+# (3 of 3 runs each).
+language: DeletionElsewherePairRootRecovery
+inspired_by: ["synthetic two-rule deletion probe (not modeling any real language)"]
+sources:
+  - "https://github.com/sillsdev/machine/pull/655"
+requires: [phonology]
+words:
+  - word: i
+    note: >-
+      Detector for machine#655. The surface form is the root iptt after prDelT removes both t's (neither follows i, so
+      the elsewhere subrule applies) and prDelP removes p. The reference re-inserts all three segments in
+      analysis and finds RIPTT; machine#655 judges the re-insertions redundant and finds nothing.
+    parses:
+      - signature: "RIPTT|i"
+        rules: [prDelP, prDelT]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: ia
+    note: >-
+      Control, no deleted material. The root ia surfaces as itself, so a build that breaks analysis outright fails
+      here as well as at "i".
+    parses:
+      - signature: "RIA|ia"
+        rules: []
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: iptt
+    note: >-
+      Control. The underlying shape of RIPTT never surfaces, because p and t always delete, so no engine may
+      analyse it.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
