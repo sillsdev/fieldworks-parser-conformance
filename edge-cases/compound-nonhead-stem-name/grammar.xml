@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>CompoundNonheadStemName</Name>
+    <!-- Synthetic. One noun category, one head feature (case: nom, ill), one stem name snIll whose single region is case=ill.
+         crN is an endocentric head-last compound rule (HCLoader.cs LoadEndoCompoundingRule). Entry LST has a default allomorph dan and a
+         stem-named allomorph da (stemName snIll). Entry KOR has no stem names (control). ILL assigns case=ill; PX assigns nothing (a possessive that carries no features).
+         The question: is the non-head member's stem name checked against the whole word (head's case included)? -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <HeadFeatures>
+      <SymbolicFeature id="featCase"><Name>case</Name><Symbols><Symbol id="symNom">nom</Symbol><Symbol id="symIll">ill</Symbol></Symbols></SymbolicFeature>
+    </HeadFeatures>
+    <StemNames>
+      <StemName id="snIll" partsOfSpeech="posN">
+        <Name>IllRegion</Name>
+        <Regions>
+          <Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></AssignedHeadFeatures></Region>
+        </Regions>
+      </StemName>
+    </StemNames>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cg"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cl"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cr"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crN sufIll sufPx">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <CompoundingRule id="crN" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN">
+            <Name>NN</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crNh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crNn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crNn" /><CopyFromInput index="crNh" /></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="sufIll" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>ill</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufIll0">
+                <MorphologicalInput><PhoneticSequence id="sufIlls"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="sufIlls" /><InsertSegments><PhoneticShape>ii</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></OutputHeadFeatures>
+            <MorphemeId>ILL</MorphemeId>
+            <Gloss>ill</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="sufPx" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>px</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufPx0">
+                <MorphologicalInput><PhoneticSequence id="sufPxs"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="sufPxs" /><InsertSegments><PhoneticShape>ma</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PX</MorphemeId>
+            <Gloss>px</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eL" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aLd"><PhoneticShape>dan</PhoneticShape></Allomorph><Allomorph id="aLs" stemName="snIll"><PhoneticShape>da</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>LST</MorphemeId>
+            <Gloss>lst</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eK" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aK"><PhoneticShape>kor</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KOR</MorphemeId>
+            <Gloss>kor</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eH" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aH"><PhoneticShape>gil</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>GIL</MorphemeId>
+            <Gloss>gil</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
