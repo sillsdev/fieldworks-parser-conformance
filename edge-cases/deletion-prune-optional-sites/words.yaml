@@ -1,0 +1,25 @@
+language: DeletionPruneOptionalSites
+inspired_by: ["synthetic probe (not modeling any real language)"]
+sources:
+  - "sillsdev/machine PR 655: remove redundant deletion matches in HermitCrab analysis"
+  - "FieldWorks HCLoader.LoadRewriteRule (deletion rule), HCLoader.LoadAffixProcessRule (suffix)"
+requires: [phonology]
+words:
+  - word: "kani"
+    note: "Control: root kan plus trigger suffix -Xi; X is deleted last, so the i stays (nothing follows it)."
+    parses:
+      - signature: "R3+SUFX|kani"
+        rules: [prTrig, sufX]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+  - word: "kana"
+    note: >-
+      Detector. Root kaniia: both i's delete after n, the second only once the first is gone, so analysis must
+      restore two i's, and it restores them only through the gaps on both sides of an optional X (root kania
+      restores one). An engine that skips a deletion gap because a match across an optional node is thought to
+      give the same candidate loses the stack of two and returns R7 only.
+    parses:
+      - signature: "R6|kana"
+        rules: [prDelI]
+      - signature: "R7|kana"
+        rules: [prDelI]
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
