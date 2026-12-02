@@ -187,3 +187,51 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in #631 was closed unmerged)."
     intended: "ROOT+INF|ginabas with rule mrInfix"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "ats"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "at+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "atsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "at+sa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "a+ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open)."
+    intended: "no parse"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "a+tsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open)."
+    intended: "no parse"
