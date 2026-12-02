@@ -1,0 +1,52 @@
+language: CompoundOutputInflectionClass
+inspired_by: ["synthetic compound rule whose output has an inflection class (not modeling any real language)"]
+sources:
+  - "FieldWorks HCLoader.cs LoadEndoCompoundingRule (OverridingMsa inflection class to the subrule's output MPR features, 1950-1951), LoadAffixTemplate / LoadInflAffixProcessRule (inflection classes of an affix allomorph to required MPR features, 1107-1165)"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. An endocentric compound rule with an OverridingMsa inflection class adds that class to the output MPR features of its only subrule (HCLoader.cs 1950-1951). Inflectional suffixes restricted to an inflection class become required MPR features on the allomorph, in a slot of an affix template (1107-1165). Inflection classes are MPR features in the inflClasses group.
+words:
+  - word: baga
+    note: >-
+      The compound with no suffix.
+    parses:
+      - signature: "BA+GA|baga"
+        rules: ["crN"]
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
+  - word: bagam
+    note: >-
+      The compound with the suffix restricted to classA. The compound rule gives its output classA, and neither root carries a class.
+    parses:
+      - signature: "BA+GA+SUFM|bagam"
+        rules: ["crN", "sufM"]
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
+  - word: bagan
+    note: >-
+      The compound with the suffix restricted to classB. The compound's class is classA, so the suffix does not apply. Zero parses.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
+  - word: bam
+    note: >-
+      A root with no class and the classA suffix. Nothing gives it classA, so the suffix does not apply. Zero parses.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
+  - word: pam
+    note: >-
+      A root that carries classA and the classA suffix: the same suffix on a root with the class.
+    parses:
+      - signature: "PA+SUFM|pam"
+        rules: ["sufM"]
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
+  - word: man
+    note: >-
+      A root that carries classB and the classB suffix: the second suffix applies on a root with its class.
+    parses:
+      - signature: "MA+SUFN|man"
+        rules: ["sufN"]
+    exercises:
+      - "CompoundingRule > output inflection class gates an affix"
