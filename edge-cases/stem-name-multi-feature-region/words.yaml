@@ -1,0 +1,78 @@
+language: StemNameMultiFeatureRegion
+inspired_by: ["synthetic stem name whose region holds two features (not modeling any real language)"]
+sources:
+  - "FieldWorks HCLoader.cs LoadLanguage (stem names, 219-238), LoadRootAllomorph (stem name on an allomorph, 880-882)"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. A stem name loads one region per non-empty feature structure of the stem name (HCLoader.cs 223-229), and a feature structure may hold several features, so the region is one structure with case and num. The root allomorph's StemNameRA becomes Allomorph.StemName (880-882). The suffixes are derivational affix rules with an output head feature.
+words:
+  - word: ka
+    note: >-
+      Bare root, the default allomorph. The word has no case and no num, so it is outside the region and the default is valid.
+    parses:
+      - signature: "KA|ka"
+        rules: []
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kob
+    note: >-
+      Bare root, the allomorph that names the stem name. The word has neither feature, so it is outside the region and the required match fails.
+    expect_fail: true
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kam
+    note: >-
+      Suffix assigns case=gen only. The word holds one of the region's two features.
+    parses:
+      - signature: "KA+GEN|kam"
+        rules: ["mrGen"]
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kobm
+    note: >-
+      The stem-named allomorph with the case=gen suffix. The word holds one of the region's two features, which is not inside the region, so the required match fails. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kan
+    note: >-
+      Suffix assigns num=pl only. The word holds the other of the region's two features.
+    parses:
+      - signature: "KA+PL|kan"
+        rules: ["mrPl"]
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kobn
+    note: >-
+      The stem-named allomorph with the num=pl suffix. The word holds the other of the region's two features, which is not inside the region either, so the required match fails. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kamn
+    note: >-
+      Both suffixes, case=gen then num=pl. The word holds both features of the region, so the default allomorph is excluded. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kobmn
+    note: >-
+      The stem-named allomorph with both suffixes, case=gen then num=pl. The word holds both features of the region.
+    parses:
+      - signature: "KA+GEN+PL|kobmn"
+        rules: ["mrGen", "mrPl"]
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kanm
+    note: >-
+      Both suffixes in the other order, num=pl then case=gen. The word holds both features of the region, so the default allomorph is excluded. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > multi-feature region"
+  - word: kobnm
+    note: >-
+      The stem-named allomorph with both suffixes in the other order.
+    parses:
+      - signature: "KA+PL+GEN|kobnm"
+        rules: ["mrPl", "mrGen"]
+    exercises:
+      - "Stem names > multi-feature region"
