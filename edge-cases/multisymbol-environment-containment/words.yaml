@@ -1,0 +1,32 @@
+language: MultisymbolEnvironmentContainment
+inspired_by: ["archiphoneme-environment-surface-input; synthetic, not modeling a language"]
+sources: ["sillsdev/PanGloss#634"]
+requires: [phonology]
+words:
+  - word: na
+    note: >-
+      Control. The prefix N- inserts N, rule prN rewrites it as the natural class {m n}, and the root a has no
+      environment, so nothing checks the segment's place and the word parses.
+    parses:
+      - signature: "N+A|[mnN][kapt]"
+        gloss: N-a
+        rules: [mrN, prN]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+  - word: pka
+    note: >-
+      Control. The prefix P- inserts p, which is plainly labial, and the root ka, which needs a labial segment on its
+      left, finds it.
+    parses:
+      - signature: "P+KA|[ap][ka][kapt]"
+        gloss: P-ka
+        rules: [mrP]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+  - word: mka
+    note: >-
+      Detector. The prefix N- inserts the archiphoneme N, and rule prN rewrites it as the natural class {m n}, whose
+      place is both labial and coronal. The root ka needs a labial segment on its left. A subsumption match requires
+      the segment's place values to be contained in the labial class, and they are not, so the environment fails and
+      the word has no analysis. An engine that matches by overlap of the place values accepts it.
+    expect_fail: true
+    blocked_by: [prN]
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
