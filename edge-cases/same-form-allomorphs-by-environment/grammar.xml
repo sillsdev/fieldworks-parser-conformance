@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput><Language><Name>SameFormAllomorphsByEnvironment</Name>
+<!-- The shape of a FieldWorks project after Merge Entry joins two suffix entries spelled ra: one entry, one inflectional MSA, whose
+     lexeme form ra has the environment / V _ and whose alternate form ra has the environment / N _. The loader writes one allomorph
+     per form (HCLoader.LoadAffixProcessAllomorphs, MoAffixAllomorphTags case, one per environment), and the left side of a suffix
+     environment becomes the allomorph's input pattern (LoadFormAffixProcessAllomorph, suffix branch), so the rule has two allomorphs
+     with the same form that differ only in what the stem ends in: a vowel for one, a nasal for the other. The stems are sata (ends in
+     a vowel), tam (ends in a nasal) and sal (ends in a liquid), and the suffix slot is required. -->
+<PartsOfSpeech><PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech></PartsOfSpeech>
+<PhonologicalFeatureSystem><SymbolicFeature id="featKind"><Name>kind</Name><Symbols><Symbol id="kV">vowel</Symbol><Symbol id="kN">nasal</Symbol><Symbol id="kL">liquid</Symbol><Symbol id="kO">stop</Symbol></Symbols></SymbolicFeature></PhonologicalFeatureSystem>
+<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>
+<SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featKind" symbolValues="kV" /></SegmentDefinition>
+<SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations><FeatureValue feature="featKind" symbolValues="kN" /></SegmentDefinition>
+<SegmentDefinition id="cl"><Representations><Representation>l</Representation></Representations><FeatureValue feature="featKind" symbolValues="kL" /></SegmentDefinition>
+<SegmentDefinition id="cr"><Representations><Representation>r</Representation></Representations><FeatureValue feature="featKind" symbolValues="kL" /></SegmentDefinition>
+<SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations><FeatureValue feature="featKind" symbolValues="kO" /></SegmentDefinition>
+<SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featKind" symbolValues="kO" /></SegmentDefinition>
+</SegmentDefinitions></CharacterDefinitionTable>
+<NaturalClasses>
+<FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+<FeatureNaturalClass id="ncV"><Name>V</Name><FeatureValue feature="featKind" symbolValues="kV" /></FeatureNaturalClass>
+<FeatureNaturalClass id="ncN"><Name>N</Name><FeatureValue feature="featKind" symbolValues="kN" /></FeatureNaturalClass>
+</NaturalClasses>
+<Strata><Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered"><Name>Main</Name><MorphologicalRuleDefinitions>
+<MorphologicalRule id="mrRa" requiredPartsOfSpeech="posV"><Name>ra</Name><MorphologicalSubrules>
+<MorphologicalSubrule id="subRaV"><MorphologicalInput><PhoneticSequence id="stemRaV"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence><SimpleContext naturalClass="ncV" /></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaV" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
+<MorphologicalSubrule id="subRaN"><MorphologicalInput><PhoneticSequence id="stemRaN"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence><SimpleContext naturalClass="ncN" /></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaN" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
+</MorphologicalSubrules><MorphemeId>RA</MorphemeId></MorphologicalRule>
+</MorphologicalRuleDefinitions><AffixTemplates>
+<AffixTemplate final="true" requiredPartsOfSpeech="posV"><Name>TV</Name><Slot optional="false" morphologicalRules="mrRa"><Name>SRa</Name></Slot></AffixTemplate>
+</AffixTemplates>
+<LexicalEntries>
+<LexicalEntry id="SATA" partOfSpeech="posV"><Allomorphs><Allomorph id="aSata"><PhoneticShape>sata</PhoneticShape></Allomorph></Allomorphs><MorphemeId>SATA</MorphemeId><Gloss>sata</Gloss></LexicalEntry>
+<LexicalEntry id="TAM" partOfSpeech="posV"><Allomorphs><Allomorph id="aTam"><PhoneticShape>tam</PhoneticShape></Allomorph></Allomorphs><MorphemeId>TAM</MorphemeId><Gloss>tam</Gloss></LexicalEntry>
+<LexicalEntry id="SAL" partOfSpeech="posV"><Allomorphs><Allomorph id="aSal"><PhoneticShape>sal</PhoneticShape></Allomorph></Allomorphs><MorphemeId>SAL</MorphemeId><Gloss>sal</Gloss></LexicalEntry>
+</LexicalEntries></Stratum></Strata></Language></HermitCrabInput>
