@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput><Language><Name>SameFormAllomorphsByClass</Name>
+<!-- The shape of a FieldWorks project after Merge Entry joins two suffix entries spelled ra: one entry, one inflectional MSA,
+     whose lexeme form ra is restricted to inflection class A and whose alternate form ra is restricted to class B. The loader
+     writes one allomorph per form (HCLoader.LoadAffixProcessAllomorphs, MoAffixAllomorphTags case) and gives each the form's own
+     classes (LoadAllInflClasses(affixAllo.InflectionClassesRC)), so the rule has two allomorphs with the same form that differ only
+     in their required class. The stems are kat (A), mot (B) and sut (C), and the suffix slot is required. -->
+<PartsOfSpeech><PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech></PartsOfSpeech>
+<MorphologicalPhonologicalRuleFeatures>
+<MorphologicalPhonologicalRuleFeature id="clsA">A</MorphologicalPhonologicalRuleFeature>
+<MorphologicalPhonologicalRuleFeature id="clsB">B</MorphologicalPhonologicalRuleFeature>
+<MorphologicalPhonologicalRuleFeature id="clsC">C</MorphologicalPhonologicalRuleFeature>
+<MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA clsB clsC"><Name>inflClasses</Name></MorphologicalPhonologicalRuleFeatureGroup>
+</MorphologicalPhonologicalRuleFeatures>
+<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>
+<SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="cr"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+<SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+</SegmentDefinitions></CharacterDefinitionTable>
+<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>
+<Strata><Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered"><Name>Main</Name><MorphologicalRuleDefinitions>
+<MorphologicalRule id="mrRa" requiredPartsOfSpeech="posV"><Name>ra</Name><MorphologicalSubrules>
+<MorphologicalSubrule id="subRaA"><MorphologicalInput requiredMPRFeatures="clsA"><PhoneticSequence id="stemRaA"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaA" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
+<MorphologicalSubrule id="subRaB"><MorphologicalInput requiredMPRFeatures="clsB"><PhoneticSequence id="stemRaB"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaB" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
+</MorphologicalSubrules><MorphemeId>RA</MorphemeId></MorphologicalRule>
+</MorphologicalRuleDefinitions><AffixTemplates>
+<AffixTemplate final="true" requiredPartsOfSpeech="posV"><Name>TV</Name><Slot optional="false" morphologicalRules="mrRa"><Name>SRa</Name></Slot></AffixTemplate>
+</AffixTemplates>
+<LexicalEntries>
+<LexicalEntry id="KAT" partOfSpeech="posV" ruleFeatures="clsA"><Allomorphs><Allomorph id="aKat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAT</MorphemeId><Gloss>kat</Gloss></LexicalEntry>
+<LexicalEntry id="MOT" partOfSpeech="posV" ruleFeatures="clsB"><Allomorphs><Allomorph id="aMot"><PhoneticShape>mot</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MOT</MorphemeId><Gloss>mot</Gloss></LexicalEntry>
+<LexicalEntry id="SUT" partOfSpeech="posV" ruleFeatures="clsC"><Allomorphs><Allomorph id="aSut"><PhoneticShape>sut</PhoneticShape></Allomorph></Allomorphs><MorphemeId>SUT</MorphemeId><Gloss>sut</Gloss></LexicalEntry>
+</LexicalEntries></Stratum></Strata></Language></HermitCrabInput>

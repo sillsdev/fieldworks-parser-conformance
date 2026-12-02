@@ -1,0 +1,23 @@
+language: SameFormAllomorphsByClass
+inspired_by: ["a suffix entry after FieldWorks Merge Entry: lexeme form ra in inflection class A, alternate form ra in inflection class B; synthetic, not modeling a language"]
+sources: ["sillsdev/motif#943"]
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes each form's own required class, so the two allomorphs share a form and differ only in class. A stem entry carries its class through LoadLexEntry (hcEntry.MprFeatures). The slot is required (IMoInflAffixSlot.Optional false).
+words:
+  - word: katra
+    note: Class A stem. The A allomorph of ra applies; the B allomorph does not.
+    parses:
+      - signature: "KAT+RA|katra"
+        rules: [mrRa]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
+  - word: motra
+    note: Class B stem. The B allomorph of ra applies, although the A allomorph with the same form comes first.
+    parses:
+      - signature: "MOT+RA|motra"
+        rules: [mrRa]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
+  - word: sutra
+    note: Detector. Class C stem. Neither allomorph of ra requires class C, so the required suffix slot cannot be filled and the word has no analysis. An engine that merges the two same-form allomorphs, or drops the class of one, parses it.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
