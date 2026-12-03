@@ -1,3 +1,4 @@
+# Control: the same grammar with both rules leftToRightIterative (hc-conformance self-check, d492d100) parses ts, t+s as t+?s, gf, g+f as g+?f, and gives +ts, +gf no parse; that is the answer status.yaml records as intended for the right-to-left rows (sillsdev/machine#649).
 language: MetathesisBoundaryRightToLeftPrefix
 requires:
   - phonology
@@ -17,7 +18,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: ts
-    note: '[cell prefix] Right-to-left rule on prefix s, boundary, root t: the boundary joins the group of the later switch; only segments move, so s moves after t and the boundary, which stays in place, comes first (+?ts), and C# lists the morphs PRE+Z.'
+    note: '[cell prefix] Right-to-left rule on prefix s, boundary, root t. The reference gives +?ts: its traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair. A fixed Machine keeps the boundary between the switches (t+?s); status.yaml records that (sillsdev/machine#649).'
     parses:
       - signature: PRE_prefix+Z_prefix|+?ts
         rules:
@@ -26,7 +27,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: +ts
-    note: '[cell prefix] The same surface with the moved boundary written first: C# accepts it.'
+    note: '[cell prefix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
     parses:
       - signature: PRE_prefix+Z_prefix|+?ts
         rules:
@@ -59,7 +60,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: t+s
-    note: '[cell prefix] Rejected: in a right-to-left application s moves after t and the boundary, which stays in front of the pair, so it cannot stay between the swapped segments.'
+    note: 'The reference rejects it: its right-to-left traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair, so it cannot stay between the swapped segments. A fixed Machine keeps the boundary between them and parses this word (sillsdev/machine#649; status.yaml).'
     expect_fail: true
     exercises:
       - MetathesisRule > right-to-left application
@@ -104,7 +105,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: gf
-    note: '[cell suffix] Right-to-left rule on root s, boundary, suffix t: the boundary joins the group of the later switch; only segments move, so s moves after t and the boundary stays in front of the pair (+?ts), and the suffix is listed before the root (PRE+Z).'
+    note: '[cell suffix] Right-to-left rule on root s, boundary, suffix t. The reference gives +?gf (suffix listed before the root): the boundary moves ahead of the pair. A fixed Machine keeps it between the switches (g+?f); status.yaml records that (sillsdev/machine#649).'
     parses:
       - signature: PRE_suffix+Z_suffix|+?gf
         rules:
@@ -113,12 +114,17 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: +gf
-    note: '[cell suffix] The same surface with the moved boundary written first: C# accepts it.'
+    note: '[cell suffix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
     parses:
       - signature: PRE_suffix+Z_suffix|+?gf
         rules:
           - PRE_suffix
           - pr1_suffix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: g+f
+    note: '[cell suffix] The surface with the boundary between the switches, where a fixed Machine puts it (sillsdev/machine#649; status.yaml). The reference rejects it.'
+    expect_fail: true
     exercises:
       - MetathesisRule > right-to-left application
   - word: dg

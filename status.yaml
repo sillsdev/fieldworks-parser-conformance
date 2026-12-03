@@ -67,6 +67,30 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
     intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "ats"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "at+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse."
+    intended: "no parse"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "a+ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
   - case: edge-cases/metathesis-skipped-optional-both-pairings
     word: "asa"
     kind: reference-defect
@@ -187,3 +211,99 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in #631 was closed unmerged)."
     intended: "ROOT+INF|ginabas with rule mrInfix"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "ats"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "at+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "atsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "at+sa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
+    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "a+ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open)."
+    intended: "no parse"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
+    word: "a+tsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open)."
+    intended: "no parse"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives +?ts: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for ts."
+    intended: "Z_prefix+PRE_prefix|t+?s"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "t+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for t+s."
+    intended: "Z_prefix+PRE_prefix|t+?s"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "+ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as +?ts, but synthesis keeps the boundary between the switches, so +ts is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +ts."
+    intended: "no parse"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "gf"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives +?gf: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for gf."
+    intended: "PRE_suffix+Z_suffix|g+?f"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "g+f"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for g+f."
+    intended: "PRE_suffix+Z_suffix|g+?f"
+  - case: edge-cases/metathesis-boundary-right-to-left-prefix
+    word: "+gf"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf."
+    intended: "no parse"
