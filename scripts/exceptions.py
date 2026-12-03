@@ -30,7 +30,7 @@ def load(path=STATUS) -> list:
 
 def test_cases() -> dict:
     """Every conformance test case id (languages/ and edge-cases/; stress words are a parity workload and take no
-    exceptions) -> {word: whether it has expect_fail: true}."""
+    exceptions) -> {word: whether it has expect_fail: true}. A word row may sit on a parsing word too."""
     found = {}
     for d in fixture_dirs():
         found[fixture_id(d)] = {w["word"]: bool(w.get("expect_fail")) for w in load_expanded_words(d / "words.yaml")}
@@ -59,8 +59,6 @@ def problems(path=STATUS, cases=None) -> list:
             found.append(f"{where}: names no test case")
         elif "word" in row and row["word"] not in cases[row["case"]]:
             found.append(f"{where}: the test case has no such word")
-        elif "word" in row and isinstance(cases[row["case"]], dict) and not cases[row["case"]][row["word"]]:
-            found.append(f"{where}: a word row records the answer the reference should give, so the word must have expect_fail: true")
         key = (row["case"], row.get("word"), row["ref"])
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")
