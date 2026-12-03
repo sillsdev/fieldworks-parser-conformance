@@ -1,13 +1,13 @@
 # Rule pr1 `s a -> a s` then pd `p -> 0`; prefix PRE `pp+` takes verbs only (R1 and R3 are nouns).
-# Forward synthesis (S0 applies pr1, then pd), which PanGloss's generator reproduces:
+# Forward synthesis (S0 applies pr1, then pd), which the reference's own GenerateWords reproduces (d492d100):
 #   R0 (aspa): pd deletes p: asa.   PRE+R0: pp+aspa -> pd (both p) -> +asa.   R1 (saa): pr1 swaps s and a: asa.
 #   R2 (astt) surfaces as astt;     PRE+R2: pp+astt -> astt;   R3 (satt): pr1 swaps s and a: astt.
 # So asa and astt each have three analyses. Analysing asa, pd's analysis restores an optional p at every
 # gap, so pr1's analysis steps over a skipped p between the switches. The clean pairing (switch with switch)
 # finds R1; the pairing that hands the skipped p to a switch supplies the second p PRE needs and finds
 # PRE+R0. The reference keeps only the second pairing (sillsdev/machine#649), so its rows lack R1|asa and
-# R3|astt; they are derived, not recorded. A word row in status.yaml cannot say "one parse missing", so
-# the missing analyses are named here and in the word notes. When #649 is fixed, add the two rows.
+# R3|astt; they are derived, not recorded, and status.yaml carries a word row for asa and astt naming the full
+# set of analyses as the intended answer.
 language: MetathesisSkippedOptionalBothPairings
 inspired_by: ["synthetic metathesis probe (not modeling any real language)"]
 sources:

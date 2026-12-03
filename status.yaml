@@ -67,6 +67,46 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
     intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open)."
+    intended: "R0|asa, PRE+R0|+?asa and R1|asa"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "astt"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open)."
+    intended: "R2|astt, PRE+R2|+?astt and R3|astt"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
+    word: "asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
+    intended: "R0|asa, PRE+R0|+?asa and R1|asa"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
+    word: "astt"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
+    intended: "R2|astt, PRE+R2|+?astt and R3|astt"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
+    word: "+asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
+    intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
     kind: reference-defect

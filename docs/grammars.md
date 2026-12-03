@@ -16,7 +16,7 @@ The list has 183 test cases: 6 languages and 177 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-106 core, 18 regression, 61 extended.
+106 core, 19 regression, 60 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -112,12 +112,12 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-boundary-context-left-right-to-left` | core | carries MetathesisRule > boundary in the switch context |
 | `edge-cases/metathesis-boundary-morph-order-compound` | core | carries MetathesisRule > morph order across the switch |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > null prefix |
-| `edge-cases/metathesis-boundary-right-to-left-prefix` | core | carries MetathesisRule > right-to-left application |
+| `edge-cases/metathesis-boundary-right-to-left-prefix` | extended |  |
 | `edge-cases/metathesis-deletion-restores-segment-between-switches` | regression | exception in status.yaml; only test case citing machine#520 |
 | `edge-cases/metathesis-middle-context-emptied-edges` | regression | exception in status.yaml; only test case citing machine#619, pangloss#388, pangloss-divergence-127 |
 | `edge-cases/metathesis-segment-class-union` | core | carries MetathesisRule, MetathesisRule > segment-class union in the switch |
-| `edge-cases/metathesis-skipped-optional-both-pairings` | extended |  |
-| `edge-cases/metathesis-skipped-optional-both-pairings-rtl` | extended |  |
+| `edge-cases/metathesis-skipped-optional-both-pairings` | regression | exception in status.yaml |
+| `edge-cases/metathesis-skipped-optional-both-pairings-rtl` | core | carries MetathesisRule > right-to-left application |
 | `edge-cases/metathesis-swap-then-gap` | regression | exception in status.yaml; only test case citing ?#381, pangloss#411, pangloss-divergence-132 |
 | `edge-cases/morphotactic-attribute-breadth` | extended |  |
 | `edge-cases/mpr-gated-exception` | extended |  |
