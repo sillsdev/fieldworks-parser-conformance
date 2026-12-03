@@ -1,8 +1,8 @@
 # Rule pr1 `s t a -> a t s` (switches s and a, middle t; default leftToRightIterative), deletions pd `p -> 0` and td `t -> 0`
 # (phonologicalRules order pr1 pd td); prefix PRE `pp+` takes verbs only. Forward, hc.dll's own GenerateWords (d492d100) gives
 # asa from R0 (stapa: pr1 atspa, pd, td) and from PRE+R0 (pp+stapa -> pp+atspa -> +asa); no other root or prefixed root surfaces as asa.
-# The reference cannot parse either (sillsdev/machine#649): td's analysis restores an optional t at every gap, and pr1's analysis
-# pairs that skipped t with a switch instead of undoing the swap. status.yaml records the intended answers.
+# The reference cannot parse either (sillsdev/machine#649): pd's analysis restores an optional p at every gap, and pr1's analysis
+# pairs the optional p that pd restores next to the right switch with the left switch instead of undoing the swap. status.yaml records the intended answers.
 language: MetathesisMiddleContextRestoredOptional
 inspired_by: ["synthetic metathesis probe (not modeling any real language)"]
 sources:

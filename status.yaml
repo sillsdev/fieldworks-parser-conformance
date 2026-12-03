@@ -137,7 +137,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional t at every gap (td) and pr1's analysis hands the skipped t between its switches to a switch, so the swap is never undone. The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
+    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
     intended: "R0|asa and PRE+R0|+?asa"
   - case: edge-cases/metathesis-middle-context-restored-optional
     word: "+asa"
@@ -145,7 +145,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional t at every gap (td) and pr1's analysis hands the skipped t between its switches to a switch, so the swap is never undone. The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
+    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
     intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
