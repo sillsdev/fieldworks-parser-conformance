@@ -16,7 +16,7 @@ The list has 183 test cases: 6 languages and 177 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-106 core, 18 regression, 59 extended.
+106 core, 19 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -116,6 +116,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-deletion-restores-segment-between-switches` | regression | exception in status.yaml; only test case citing machine#520 |
 | `edge-cases/metathesis-middle-context-emptied-edges` | regression | exception in status.yaml; only test case citing machine#619, pangloss#388, pangloss-divergence-127 |
 | `edge-cases/metathesis-segment-class-union` | core | carries MetathesisRule, MetathesisRule > segment-class union in the switch |
+| `edge-cases/metathesis-skipped-optional-both-pairings` | regression | only test case citing pangloss#392 |
 | `edge-cases/metathesis-swap-then-gap` | regression | exception in status.yaml; only test case citing ?#381, pangloss#411, pangloss-divergence-132 |
 | `edge-cases/morphotactic-attribute-breadth` | extended |  |
 | `edge-cases/mpr-gated-exception` | extended |  |
@@ -469,6 +470,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/metathesis-boundary-right-to-left-prefix`: 2 cells in one grammar, each with its own rules and words. `prefix`: a right-to-left metathesis across the `+` that closes a prefix, where only segments move and the boundary ends up in front of the swapped pair; `suffix`: a right-to-left metathesis across the `+` that opens a suffix, where only segments move and the boundary ends up in front of the swapped pair.
 - `edge-cases/metathesis-segment-class-union`: 2 cells in one grammar, each with its own rules and words. `class-union`: a metathesis whose switch is a segment natural class, which matches the union of its members' features and so also a root segment that is not a member; `two-suffixes`: a metathesis that swaps the last segment of one suffix with the first of the next across their boundary, keeping the morph order.
 - `edge-cases/metathesis-deletion-restores-segment-between-switches`: a metathesis across a prefix boundary followed by a deletion whose analysis restores an optional segment between the switches; the reference cannot parse four words it generates (sillsdev/machine#649).
+- `edge-cases/metathesis-skipped-optional-both-pairings`: a metathesis analysis that steps over an optional segment a deletion restored must keep both pairings, the switch with the other switch and the switch with the skipped segment; the reference keeps only the second (sillsdev/machine#649).
 - `edge-cases/metathesis-middle-context-emptied-edges`: a metathesis with a middle segment between the switches, which the reference's analysis drops, so it cannot parse three words it generates (sillsdev/machine#619, PanGloss#388).
 - `edge-cases/metathesis-swap-then-gap`: a metathesis swap followed by a deletion whose analysis restores an optional segment between the switches; the reference cannot parse six words it generates (sillsdev/machine#649, PanGloss#411).
 - `edge-cases/null-prefix-root-initial-deletion-later-suffix`: a null prefix before a root that loses its first segment to a later deletion, with a later suffix (sillsdev/PanGloss#405).
