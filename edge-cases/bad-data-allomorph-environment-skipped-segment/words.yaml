@@ -1,0 +1,26 @@
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme). Root ka's
+# only required environment names it, so that environment is dropped and logged (HCLoader.LoadRootAllomorph:
+# IsValidEnvironment is false, InvalidEnvironment, nothing added) and ka has no environment: it applies anywhere.
+# Root ma requires a following y, which a bare word never has, so it never parses alone: the control. The expected
+# rows need the Machine change that makes the loader skip and warn the same way (sillsdev/machine#665).
+language: BadDataAllomorphEnvironmentSkippedSegment
+inspired_by: ["a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so an allomorph environment names a skipped phoneme"]
+sources:
+  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRootAllomorph"
+  - "sillsdev/machine#665"
+  - "sillsdev/PanGloss#640"
+requires: []
+words:
+  - word: "ka"
+    note: >-
+      The environment that named the skipped phoneme is dropped, so root ka parses alone. Kept and unsatisfiable, or with its allomorph dropped, it would not.
+    parses:
+      - signature: "R1|ka"
+        rules: []
+        exercises: ["Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped"]
+  - word: "ma"
+    note: >-
+      Root ma requires a following y that a bare word lacks, so it has no parse. This pins that only the broken environment is dropped, not every environment.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped"]

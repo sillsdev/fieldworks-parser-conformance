@@ -16,7 +16,7 @@ The list has 190 test cases: 6 languages and 184 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-111 core, 23 regression, 58 extended.
+117 core, 23 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -34,6 +34,11 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/ambiguous-disagree-feature-class-bounded-rtl` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
 | `edge-cases/archiphoneme-environment-surface-input` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/authored-null-affix-allomorph` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
+| `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph` | core | carries Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none, Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped |
+| `edge-cases/bad-data-allomorph-environment-skipped-segment` | core | carries Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped |
+| `edge-cases/bad-data-class-skipped-member` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole |
+| `edge-cases/bad-data-metathesis-skipped-switch` | core | carries MetathesisRule, MetathesisRule > switch naming a skipped segment drops the rule |
+| `edge-cases/bad-data-rule-node-skipped-segment` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/boundary-first-in-narrowing-lhs` | extended |  |
 | `edge-cases/boundary-first-in-narrowing-lhs-strrep` | extended |  |
 | `edge-cases/boundary-mid-in-narrowing-lhs-strrep` | extended |  |
@@ -77,6 +82,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/discontinuous-morph-environment` | regression | exception in status.yaml |
 | `edge-cases/disjunctive-folded-env-blocks` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/disjunctive-recheck` | extended |  |
+| `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
 | `edge-cases/epenthesis-beside-prefix-then-prefix-deletion` | extended |  |
 | `edge-cases/epenthesis-fed-merge` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
@@ -206,7 +212,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/variant-clitic-typed-form` | extended |  |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
-| `languages/metathesis-phase-isolation` | core | language profile; carries MetathesisRule |
+| `languages/metathesis-phase-isolation` | core | language profile |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile |
 | `languages/suffixing-extension-slot-ordering` | core | language profile |
@@ -580,6 +586,17 @@ In each cell the engine requires `ii` from `iu`.
 - `edge-cases/quantified-alpha-bounded-ltr-left`: a repeated segment in the environment whose alpha value must agree across the repetition, in twelve cells that differ in the repetition's bound (exactly 2, 2 or more, up to 2 or any number including none), the rewrite's direction and the environment's side.
 
 In the `zero` cells the stretch may also be empty.
+
+## Bad project data: items the loader skips
+
+A FieldWorks project can hold data that HCLoader drops with a warning, such as a phoneme that repeats an earlier phoneme's spelling. These grammars state the project as it holds it, and the expected rows are what FieldWorks parses once the loader has dropped the item ([ADR 0010](adr/0010-bad-data-cases.md)). The reference commit includes the Machine change that makes `XmlLanguageLoader` skip and warn the same way (sillsdev/machine#665), so these rows are ordinary expected results; only `bad-data-metathesis-skipped-switch` has a `status.yaml` row, for FieldWorks#1274, which HCLoader does not do yet.
+
+- `edge-cases/bad-data-class-skipped-member`: a segment class that lists a skipped phoneme is dropped whole, so the rule that names it loses that environment node (6 words).
+- `edge-cases/bad-data-rule-node-skipped-segment`: a rewrite rule node that names a skipped phoneme is dropped alone, in the environment, the input and the output, and the rule keeps its other nodes (8 words).
+- `edge-cases/bad-data-allomorph-environment-skipped-segment`: a root allomorph whose only required environment names a skipped phoneme loses that environment and applies anywhere (2 words).
+- `edge-cases/bad-data-metathesis-skipped-switch`: a metathesis rule with a skipped phoneme as a switch is dropped, and another metathesis rule still applies (4 words).
+- `edge-cases/duplicate-representation-first-wins`: a repeated segment or boundary spelling is skipped whole and the first definition wins; a rule naming the skipped boundary keeps its other nodes (6 words).
+- `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph`: a suffix allomorph with one valid and one broken required environment applies after any stem, and lexicon forms that spell a skipped phoneme drop only that allomorph or, when it is the only one, the entry (7 words).
 
 ## Stress grammars
 

@@ -1,0 +1,57 @@
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme); its second
+# spelling q is then no segment. Suffix -t has two required environments, left y and left dup. Dup is skipped, so
+# HCLoader.GetValidEnvironments (1227-1248) adds a blank environment beside the valid one and -t applies after any
+# stem. Suffix -k has only the valid environment, the control. Root R2 has an unsegmentable allomorph qa beside ma:
+# only qa is dropped (HCLoader.LoadLexEntry 773-776). Root R3's only allomorph kq is unsegmentable, so the entry is
+# dropped (HCLoader.AddEntry 730-737). Expected rows need the Machine change that mirrors both (sillsdev/machine#665).
+language: BadDataAffixEnvironmentAndUnsegmentableAllomorph
+inspired_by: ["a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so an affix allomorph environment and lexicon forms name a skipped phoneme"]
+sources:
+  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme), GetValidEnvironments, LoadLexEntry and AddEntry"
+  - "sillsdev/machine#665"
+requires: []
+words:
+  - word: "kat"
+    note: >-
+      Suffix -t with nothing after it: its valid environment (right y) fails, so it parses only if the dropped broken environment left the allomorph unconstrained.
+    parses:
+      - signature: "R1+SFXT|kat"
+        rules: [mrSfxT]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none"]
+  - word: "katy"
+    note: >-
+      Suffix -t before the outer suffix -y, where the valid environment holds.
+    parses:
+      - signature: "R1+SFXT+SFXY|katy"
+        rules: [mrSfxT, mrSfxY]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none"]
+  - word: "kak"
+    note: >-
+      Control: suffix -k keeps its one valid environment (right y), so it does not apply word-finally.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none"]
+  - word: "kaky"
+    note: >-
+      Control: suffix -k applies before the outer suffix -y.
+    parses:
+      - signature: "R1+SFXK+SFXY|kaky"
+        rules: [mrSfxK, mrSfxY]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none"]
+  - word: "ma"
+    note: >-
+      Root R2 parses by its valid allomorph ma, so only the unsegmentable allomorph qa was dropped.
+    parses:
+      - signature: "R2|ma"
+        rules: []
+        exercises: ["Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped"]
+  - word: "qa"
+    note: >-
+      Allomorph qa cannot be segmented, so it was dropped and the word is skipped. Respelling dup as z q makes qa a word of R2, so this catches a loader that keeps the skipped definition's second spelling.
+    expect_skip: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped"]
+  - word: "kq"
+    note: >-
+      The only allomorph of R3 cannot be segmented, so the entry was dropped and the word is skipped. Respelling dup as z q makes kq a word of R3.
+    expect_skip: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped"]
