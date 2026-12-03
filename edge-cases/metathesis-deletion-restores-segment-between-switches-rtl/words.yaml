@@ -7,6 +7,7 @@
 # t ("a+?ts"), not between t and s ("at+?s") as the intended left-to-right rows do, and the words at+s and at+sa, which
 # put it between t and s, have no parse while a+ts and a+tsa do. That is what the reference gives, and the rows record it.
 # Forward synthesis (S0 applies pr1, then pd), PRE+R0: aps+t, then the swap of s and t, then p deleted.
+# The intended answers in status.yaml are the forward synthesis of the grammar (PRE+R0: aps+t, swap s and t, delete p: at+s), as for the left-to-right case; the reference's leftToRightIterative control gives ats no parse (its analysis defect, sillsdev/machine#649), so it cannot serve as the control here.
 language: MetathesisDeletionRestoresSegmentBetweenSwitchesRtl
 inspired_by: ["synthetic probe (not modeling any real language)"]
 sources:
