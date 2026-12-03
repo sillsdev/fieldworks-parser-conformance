@@ -69,6 +69,10 @@ class Problems(unittest.TestCase):
         with tmp:
             self.assertTrue(any("no defect" in p for p in exceptions.problems(path, cases)))
 
+    def test_a_multicharacter_class_member_stays_whole_when_sorting(self):
+        self.assertEqual(exceptions._set_classes("R|b[a(ch)e]t"), exceptions._set_classes("R|b[(ch)ea]t"))
+        self.assertNotEqual(exceptions._set_classes("R|b[a(ch)]t"), exceptions._set_classes("R|b[a(hc)]t"))
+
     def test_a_pr_needs_a_head_and_an_issue_must_not_have_one(self):
         self.assertTrue(self.check(doc(CASE_ROW.replace(f"    head: {HEAD}\n", ""))))
         self.assertTrue(self.check(doc(WORD_ROW + f"    head: {HEAD}\n")))

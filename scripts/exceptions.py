@@ -41,8 +41,10 @@ def test_cases() -> dict:
 
 
 def _set_classes(signature: str) -> str:
-    """A signature with the members of each bracketed class sorted: PROTOCOL.md section 4 compares them as a set."""
-    return re.sub(r"\[(\^?)([^\]]*)\]", lambda m: "[" + m.group(1) + "".join(sorted(m.group(2))) + "]", signature)
+    """A signature with the members of each bracketed class sorted: PROTOCOL.md section 4 compares them as a set.
+    A member is one character or a parenthesized multi-character segment such as `(ch)`, which stays whole."""
+    members = lambda body: "".join(sorted(re.findall(r"\([^)]*\)|.", body)))  # a member is one character or a (digraph)
+    return re.sub(r"\[(\^?)([^\]]*)\]", lambda m: "[" + m.group(1) + members(m.group(2)) + "]", signature)
 
 
 def intended_signatures(intended: str) -> list:

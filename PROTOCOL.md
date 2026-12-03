@@ -741,7 +741,7 @@ exceptions:
   unchecked"); Won't Fix/Won't Do gives `rejected`, other resolutions `issue-closed`.
 - `python3 scripts/suite.py status [--strict]` lists every row by state; `--strict` fails on `merged`,
   `closed-unmerged`, `issue-closed` and `rejected`. `python3 scripts/suite.py check` validates the file.
-- - A consumer other than the reference is graded against `intended` on every `reference-defect` word row: it must
+- A consumer other than the reference is graded against `intended` on every `reference-defect` word row: it must
   give those signatures and must not reproduce the reference's defect ([ADR
   0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). `intended` is the literal `no parse`, or the
   signatures of section 3's form sorted ordinally and joined by `; ` (a repeated signature is repeated, as in section
