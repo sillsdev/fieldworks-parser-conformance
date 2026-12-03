@@ -1,6 +1,6 @@
 # The reference is the only source of expected results
 
-Status: accepted (owner, 2026-11-27)
+Status: accepted (owner, 2026-11-27); amended by [ADR 0011](0011-consumers-implement-the-intended-answer.md)
 
 ## Context
 

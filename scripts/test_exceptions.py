@@ -7,7 +7,7 @@ from unittest import mock
 import exceptions
 
 HEAD = "a" * 40
-CASES = {"edge-cases/x": {"w1": True, "w2": False}}
+CASES = {"edge-cases/x": {"w1": [], "w2": ["R1|x"]}}
 
 
 def write(text):
@@ -24,7 +24,7 @@ def doc(*rows):
 CASE_ROW = ("  - case: edge-cases/x\n    kind: pending-upstream\n    ref: sillsdev/FieldWorks#1\n    ref_type: pr\n"
             f"    head: {HEAD}\n    affects: loader\n    reason: r\n")
 WORD_ROW = ("  - case: edge-cases/x\n    word: w1\n    kind: reference-defect\n    ref: sillsdev/machine#2\n"
-            "    ref_type: issue\n    affects: engine\n    reason: r\n    intended: R0\n")
+            "    ref_type: issue\n    affects: engine\n    reason: r\n    intended: R0|a\n")
 
 
 class Problems(unittest.TestCase):
@@ -47,8 +47,27 @@ class Problems(unittest.TestCase):
         self.assertTrue(any("no such word" in p for p in self.check(doc(WORD_ROW.replace("w1", "w9")))))
 
     def test_a_word_row_needs_intended_and_a_case_row_must_not_have_it(self):
-        self.assertTrue(self.check(doc(WORD_ROW.replace("    intended: R0\n", ""))))
-        self.assertTrue(self.check(doc(CASE_ROW + "    intended: R0\n")))
+        self.assertTrue(self.check(doc(WORD_ROW.replace("    intended: R0|a\n", ""))))
+        self.assertTrue(self.check(doc(CASE_ROW + "    intended: R0|a\n")))
+
+    def test_intended_is_no_parse_or_sorted_signatures_that_differ_from_the_expected_result(self):
+        w2 = WORD_ROW.replace("w1", "w2")
+        def row(base, value):
+            return base.replace("intended: R0|a", f"intended: {value}")
+        self.assertEqual(self.check(doc(row(WORD_ROW, "'R0|a; R1|a'"))), [])
+        self.assertEqual(self.check(doc(row(WORD_ROW, "'R0|a; R0|a'"))), [])
+        self.assertEqual(self.check(doc(row(w2, "no parse"))), [])
+        self.assertTrue(any("no defect" in p for p in self.check(doc(row(WORD_ROW, "no parse")))))
+        self.assertTrue(any("no defect" in p for p in self.check(doc(row(w2, "R1|x")))))
+        self.assertTrue(any("sorted" in p for p in self.check(doc(row(WORD_ROW, "'R1|a; R0|a'")))))
+        self.assertTrue(any("must be" in p for p in self.check(doc(row(WORD_ROW, "R0")))))
+        self.assertTrue(any("must be" in p for p in self.check(doc(row(WORD_ROW, "'R0|a;R1|a'")))))
+
+    def test_class_members_are_compared_as_a_set(self):
+        cases = {"edge-cases/x": {"w2": ["R1|b[ae]t"]}}
+        tmp, path = write(doc(WORD_ROW.replace("w1", "w2").replace("R0|a", "R1|b[ea]t")))
+        with tmp:
+            self.assertTrue(any("no defect" in p for p in exceptions.problems(path, cases)))
 
     def test_a_pr_needs_a_head_and_an_issue_must_not_have_one(self):
         self.assertTrue(self.check(doc(CASE_ROW.replace(f"    head: {HEAD}\n", ""))))

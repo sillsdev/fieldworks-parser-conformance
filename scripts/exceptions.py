@@ -5,12 +5,14 @@ resolves each row's upstream reference (scripts/upstream.py) and groups the rows
 Needs PyYAML and jsonschema (scripts/requirements.txt); the report also needs an authenticated gh for states.
 """
 import json
+import re
 import sys
 
 from suite import ROOT, fixture_dirs, fixture_id, load_expanded_words, load_words
 from upstream import resolve
 
 STATUS = ROOT / "status.yaml"
+NO_PARSE = "no parse"
 GROUPS = [
     ("merged", "MERGED: re-point the reference commit past the merge, then delete the row"),
     ("closed-unmerged", "CLOSED UNMERGED: decide, retire (docs/engine-only-fixture-retirement.md) or re-check"),
@@ -30,11 +32,34 @@ def load(path=STATUS) -> list:
 
 def test_cases() -> dict:
     """Every conformance test case id (languages/ and edge-cases/; stress words are a parity workload and take no
-    exceptions) -> {word: whether it has expect_fail: true}. A word row may sit on a parsing word too."""
+    exceptions) -> {word: its expected signatures, sorted; [] for a rejected or skipped word}. A word row may sit on a
+    parsing word too."""
     found = {}
     for d in fixture_dirs():
-        found[fixture_id(d)] = {w["word"]: bool(w.get("expect_fail")) for w in load_expanded_words(d / "words.yaml")}
+        found[fixture_id(d)] = {w["word"]: sorted(p["signature"] for p in w.get("parses") or []) for w in load_expanded_words(d / "words.yaml")}
     return found
+
+
+def _set_classes(signature: str) -> str:
+    """A signature with the members of each bracketed class sorted: PROTOCOL.md section 4 compares them as a set."""
+    return re.sub(r"\[(\^?)([^\]]*)\]", lambda m: "[" + m.group(1) + "".join(sorted(m.group(2))) + "]", signature)
+
+
+def intended_signatures(intended: str) -> list:
+    """The signatures an `intended` value names: [] for `no parse`, else its `; `-joined signatures."""
+    return [] if intended == NO_PARSE else intended.split("; ")
+
+
+def intended_problems(intended: str, expected: list) -> list:
+    """Why a word row's `intended` is not a machine-readable answer that differs from the expected signatures (ADR 0011)."""
+    sigs = intended_signatures(intended)
+    if any("|" not in s or ";" in s or s != s.strip() for s in sigs):
+        return [f"intended must be `{NO_PARSE}` or signatures (morph chain, then |, then shape) joined by '; ', and is {intended!r}"]
+    if sigs != sorted(sigs):
+        return [f"intended signatures must be sorted ordinally: {'; '.join(sorted(sigs))!r}"]
+    if [_set_classes(s) for s in sigs] == [_set_classes(s) for s in expected]:
+        return ["intended equals the word's expected result, so the row is no defect"]
+    return []
 
 
 def problems(path=STATUS, cases=None) -> list:
@@ -59,6 +84,8 @@ def problems(path=STATUS, cases=None) -> list:
             found.append(f"{where}: names no test case")
         elif "word" in row and row["word"] not in cases[row["case"]]:
             found.append(f"{where}: the test case has no such word")
+        elif "word" in row:
+            found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], cases[row["case"]][row["word"]]))
         key = (row["case"], row.get("word"), row["ref"])
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")

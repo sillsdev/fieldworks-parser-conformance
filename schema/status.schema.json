@@ -23,7 +23,7 @@
           "head": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "A pr's full 40-hex head commit the rows depend on." },
           "affects": { "enum": ["engine", "loader"], "description": "engine: the reference lacks the behaviour. loader: only FieldWorks HCLoader lacks it." },
           "reason": { "type": "string", "minLength": 1 },
-          "intended": { "type": "string", "minLength": 1, "description": "The answer the reference should give; required on a word row." }
+          "intended": { "type": "string", "minLength": 1, "description": "The answer the reference should give, required on a word row and machine-readable (ADR 0011): the literal `no parse`, or the parse signatures in words.yaml's signature form joined by `; `, sorted, repeats kept. A consumer other than the reference is graded against it. suite.py check validates the format and that it differs from the word's expected result." }
         },
         "allOf": [
           { "if": { "properties": { "ref_type": { "const": "pr" } }, "required": ["ref_type"] }, "then": { "required": ["head"] }, "else": { "not": { "required": ["head"] } } },
