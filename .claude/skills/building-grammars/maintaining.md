@@ -116,7 +116,7 @@ Lines are appended, never edited or removed. Restoring a retired test case appen
 The consumer contract is the `docs/renames.tsv` entries plus the wave tag. After the wave lands, notify the
 PanGloss lead with the tag and the new entries.
 
-**Exceptions and stress.** `status.yaml` rows name only `languages/` and `edge-cases/` test cases (never `stress/edge-cases/`), and a word row sits on a word with `expect_fail: true`; a reference defect found by a stress word becomes a new edge-case test case that carries the exception.
+**Exceptions and stress.** `status.yaml` rows name only `languages/` and `edge-cases/` test cases (never `stress/edge-cases/`), and a word row sits on a word of the test case, an `expect_fail` word when the reference gives no parse or a parsing word when it lacks some of the intended parses; a reference defect found by a stress word becomes a new edge-case test case that carries the exception.
 
 ## Periodic review
 

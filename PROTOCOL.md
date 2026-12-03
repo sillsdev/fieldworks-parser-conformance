@@ -725,7 +725,8 @@ exceptions:
 
 - A word's expected result stays what the reference returns ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)).
   A word row records the intended answer beside it, so the reference gate failing when the fix lands is the signal to
-  delete the row. Closing an exception is deleting its row.
+  delete the row. The word may be an `expect_fail` word (the reference gives no parse) or a parsing word (the
+  reference gives some of the parses it should, and `intended` names the full set). Closing an exception is deleting its row.
 - `kind`: `reference-defect` is a word or test case the reference gets wrong today; `pending-upstream` is a test case
   that depends on a change not yet merged (ADR 0001's allowance). Consumer divergences never enter this file.
 - `affects: engine` on a whole-test-case row: a runner skips the test case, listing it with its reason, unless the

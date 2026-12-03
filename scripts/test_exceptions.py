@@ -39,8 +39,8 @@ class Problems(unittest.TestCase):
     def test_a_stress_test_case_takes_no_exception(self):
         self.assertTrue(self.check(doc(CASE_ROW.replace("edge-cases/x", "stress/edge-cases/x"))))
 
-    def test_a_word_row_needs_an_expect_fail_word(self):
-        self.assertTrue(any("expect_fail" in p for p in self.check(doc(WORD_ROW.replace("w1", "w2")))))
+    def test_a_word_row_may_sit_on_a_parsing_word(self):
+        self.assertEqual(self.check(doc(WORD_ROW.replace("w1", "w2"))), [])
 
     def test_a_row_must_name_a_test_case_and_a_word_of_it(self):
         self.assertTrue(any("names no test case" in p for p in self.check(doc(CASE_ROW.replace("edge-cases/x", "edge-cases/y")))))
