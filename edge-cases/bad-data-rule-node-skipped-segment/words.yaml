@@ -1,0 +1,64 @@
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme). A rewrite
+# rule node that names it is dropped alone (HCLoader.LoadRewriteRule: LoadPatternNode returns false and the caller
+# adds nothing), and the rule keeps its other nodes. Three rules with disjoint alphabets, one per place a node sits:
+#   prEnv  a becomes e before dup y    environment keeps y
+#   prLhs  dup t becomes s             input keeps t
+#   prRhs  o becomes dup i             output keeps i
+# The expected rows need the Machine change that makes the loader skip and warn the same way (sillsdev/machine#665).
+language: BadDataRuleNodeSkippedSegment
+inspired_by: ["a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so rule nodes name a skipped phoneme"]
+sources:
+  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRewriteRule"
+  - "sillsdev/machine#665"
+  - "sillsdev/PanGloss#640"
+requires: [phonology]
+words:
+  - word: "ey"
+    note: >-
+      Root ay. prEnv lost its dup node and keeps y, so a becomes e before y.
+    parses:
+      - signature: "R1|ey"
+        rules: [prEnv]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "ay"
+    note: >-
+      Root ay unrewritten. A rule dropped whole would leave it a parse, so this word fails only if prEnv survived.
+    expect_fail: true
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "a"
+    note: >-
+      Root a. Nothing follows, so the kept y still blocks prEnv. A rule that lost its whole environment would rewrite it.
+    parses:
+      - signature: "R2|a"
+        rules: []
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "e"
+    note: >-
+      No root spells e. An environment-free prEnv would turn root a into e, so this word fails only if the y survived.
+    expect_fail: true
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "us"
+    note: >-
+      Root ut. prLhs lost its dup node and keeps t, so t becomes s.
+    parses:
+      - signature: "R3|us"
+        rules: [prLhs]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "ut"
+    note: >-
+      Root ut unrewritten. A rule dropped whole would leave it a parse.
+    expect_fail: true
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "ui"
+    note: >-
+      Root uo. prRhs lost its dup node and keeps i, so o becomes i.
+    parses:
+      - signature: "R4|ui"
+        rules: [prRhs]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: "uo"
+    note: >-
+      Root uo unrewritten. A rule dropped whole would leave it a parse.
+    expect_fail: true
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]

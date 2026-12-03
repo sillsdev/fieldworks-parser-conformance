@@ -428,3 +428,17 @@ exceptions:
     affects: engine
     reason: "The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
+  - case: edge-cases/bad-data-metathesis-skipped-switch
+    kind: pending-upstream
+    ref: "sillsdev/FieldWorks#1274"
+    ref_type: pr
+    head: 93042b395b43a069dbf76d9cfdc71bc1414ac106
+    affects: loader
+    reason: "FieldWorks will drop a metathesis rule that lost a switch and warn, instead of loading a rule that throws when applied (LT-22930, fix PR sillsdev/FieldWorks#1274, open)"
+  - case: edge-cases/duplicate-representation-first-wins
+    kind: pending-upstream
+    ref: "sillsdev/FieldWorks#1273"
+    ref_type: pr
+    head: 3256f142ebba4ea235e2dc36b3a60881b5ff4918
+    affects: loader
+    reason: "FieldWorks will skip a repeated boundary marker and warn instead of failing the load (fix PR sillsdev/FieldWorks#1273, open; reported as sillsdev/PanGloss#640; no FieldWorks issue). The repeated segment spelling is already skipped by HCLoader.DuplicateGrapheme"

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>BadDataMetathesisSkippedSwitch</Name>
+    <!--
+    A project whose phoneme "dup" repeats the spelling "a" of an earlier phoneme, so HCLoader skips it
+    (DuplicateGrapheme). A metathesis rule whose switch names it loses that switch context and is dropped
+    (sillsdev/FieldWorks#1274), because a rule without both switch groups throws when applied. mrLost swaps dup
+    and t. mrKept swaps u and v and is the control: it still applies.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN"><Name>N</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="featId">
+        <Name>id</Name>
+        <Symbols>
+          <Symbol id="symA">a</Symbol><Symbol id="symT">t</Symbol><Symbol id="symU">u</Symbol><Symbol id="symV">v</Symbol><Symbol id="symDup">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="symA" /></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featId" symbolValues="symT" /></SegmentDefinition>
+        <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featId" symbolValues="symU" /></SegmentDefinition>
+        <SegmentDefinition id="cV"><Representations><Representation>v</Representation></Representations><FeatureValue feature="featId" symbolValues="symV" /></SegmentDefinition>
+        <SegmentDefinition id="cDup"><Representations><Representation>a</Representation><Representation>q</Representation></Representations><FeatureValue feature="featId" symbolValues="symDup" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="any"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <MetathesisRule id="mrLost" leftSwitch="lostR" rightSwitch="lostL">
+        <Name>swap the skipped dup with t</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="lostL" segment="cDup" />
+              <Segment id="lostR" segment="cT" />
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="mrKept" leftSwitch="keptR" rightSwitch="keptL">
+        <Name>swap u with v</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="keptL" segment="cU" />
+              <Segment id="keptR" segment="cV" />
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="mrLost mrKept">
+        <Name>Main</Name>
+        <LexicalEntries>
+          <LexicalEntry id="e1" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="a1"><PhoneticShape>uv</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>R1</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="a2"><PhoneticShape>at</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>R2</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="a3"><PhoneticShape>ta</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>R3</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

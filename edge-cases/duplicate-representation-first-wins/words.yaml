@@ -1,0 +1,58 @@
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The segment dupSeg (a, q) repeats the spelling a, and the boundary dupBoundary (+, #) repeats +, of earlier
+# definitions. HCLoader keeps the first definition and skips the later one whole (LoadCharacterDefinitionTable:
+# DuplicateGrapheme), so q and # are never characters of the table. HCLoader skips the repeated segment today; the
+# repeated boundary fails the load until FieldWorks#1273 lands (open; reported as sillsdev/PanGloss#640, no FieldWorks
+# issue), and the rows say what FieldWorks will do then (docs/adr/0010). The reference loader skips and warns the same way
+# (sillsdev/machine#665, from sillsdev/PanGloss#640).
+# The rule prDup (n becomes m before dupBoundary) names the skipped boundary. That node is dropped alone and the rule
+# keeps its input and output (HCLoader.LoadRewriteRule), so n becomes m everywhere.
+language: DuplicateRepresentationFirstWins
+inspired_by: [a FieldWorks project with a repeated phoneme or boundary spelling]
+sources:
+  - "sillsdev/PanGloss#640"
+  - "sillsdev/machine#665"
+  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRewriteRule"
+requires: [phonology]
+words:
+  - word: momu
+    note: >-
+      The stem monu with prDup applied: the rule lost its skipped-boundary environment node and kept n becomes m, so
+      the bare stem surfaces as momu. The required prefix slot has no loaded affix rules and the FieldWorks loader
+      omits it from the HC grammar.
+    parses:
+      - signature: "|momu"
+        rules: [prDup]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: monu
+    note: >-
+      The stem monu unrewritten. prDup is obligatory once its environment node is dropped, so this is no surface form.
+      A rule dropped whole would leave it a parse.
+    expect_fail: true
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+  - word: momua
+    note: >-
+      The stem plus the optional -a suffix, with prDup applied to the stem. The first a is the surviving segment
+      char1, so the duplicate dupSeg did not take its spelling.
+    parses:
+      - signature: "+|momu+?a"
+        rules: [mrule1, prDup]
+        exercises: ["Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition"]
+  - word: amomu
+    note: >-
+      The leading a is not a prefix rule and cannot satisfy the omitted required prefix slot, so this word has no analysis.
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: moqu
+    note: >-
+      q appears only in the skipped duplicate segment, so it is not a character of the table and the word is outside
+      the inventory, so it is skipped (the duplicate is skipped whole, not merged).
+    expect_skip: true
+    exercises: ["Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition"]
+  - word: momu#a
+    note: >-
+      # appears only in the skipped duplicate boundary, so it is not a character of the table and the word is outside
+      the inventory, so it is skipped (the duplicate is skipped whole, not merged).
+    expect_skip: true
+    exercises: ["Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition"]

@@ -1,6 +1,6 @@
 # Scope: only grammars FieldWorks can produce; XAmple is out
 
-Status: accepted (owner, 2026-11-27)
+Status: accepted (owner, 2026-11-27); amended by [ADR 0010](0010-bad-data-cases.md)
 
 ## Context
 

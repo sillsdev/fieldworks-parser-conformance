@@ -38,6 +38,9 @@ not belong here, however expressible it is in the XML and however well an engine
 - A new construct goes into `fieldworks-writable-shapes.tsv`, with its loader line, before a test case may use it.
 - Exception: a construct FieldWorks cannot write today may be used once an issue or PR exists upstream to make it
   writable, and the test case cites it. See [ADR 0001](docs/adr/0001-aspirational-upstream-fixtures.md).
+- Exception: a bad-data test case states the project data before HCLoader drops an item it cannot load (a repeated
+  spelling, a class or environment naming it), when HCLoader drops that item with a warning. See
+  [ADR 0010](docs/adr/0010-bad-data-cases.md).
 - Consumers: an engine other than the reference is graded on a `reference-defect` word row against its `intended`,
   never against the reference's defect ([ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). When
   you add such a row, write `intended` as `no parse` or sorted signatures joined by `; `, and say in `reason` where

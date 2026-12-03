@@ -1,0 +1,50 @@
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme) and drops
+# every segment class that lists it, whole (HCLoader.TryLoadNaturalClass). Class ncDup lists dup and e. The rule
+# prAE (a becomes e before ncDup) therefore loses its environment node and applies before anything. Had the class
+# kept its survivor e, prAE would apply only before e. The expected rows need the Machine change that makes the
+# loader skip and warn the same way (sillsdev/machine#665).
+language: BadDataClassSkippedMember
+inspired_by: ["a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so a natural class lists a skipped phoneme"]
+sources:
+  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and TryLoadNaturalClass"
+  - "sillsdev/machine#665"
+  - "sillsdev/PanGloss#640"
+requires: [phonology]
+words:
+  - word: "ey"
+    note: >-
+      Root ay before y. The class is gone, so prAE applies before y as before anything else.
+    parses:
+      - signature: "R2|ey"
+        rules: [prAE]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
+  - word: "ee"
+    note: >-
+      Root ae. prAE applies before e, which the surviving member would also allow, so this word alone cannot tell the two readings apart.
+    parses:
+      - signature: "R1|ee"
+        rules: [prAE]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
+  - word: "e"
+    note: >-
+      Root a at the end of the word. prAE applies with nothing after it, which only an environment-free rule allows.
+    parses:
+      - signature: "R3|e"
+        rules: [prAE]
+        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
+  - word: "ay"
+    note: >-
+      Root ay unrewritten. prAE is obligatory before y once its environment is dropped, so this is no surface form. A class that kept e would leave it a parse.
+    expect_fail: true
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
+  - word: "a"
+    note: >-
+      Root a unrewritten. An environment-free prAE rewrites it, so it is no surface form.
+    expect_fail: true
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
+  - word: "ae"
+    note: >-
+      Root ae unrewritten: prAE changes its a, so it is no surface form.
+    expect_fail: true
+    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole"]
