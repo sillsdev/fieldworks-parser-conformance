@@ -203,6 +203,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open)."
     intended: "R0+PR0+PR1 and R2+PR0+PR1"
+  - case: edge-cases/metathesis-middle-context-boundary-right-to-left
+    word: "tps"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps."
+    intended: "R0+PRE|tp+?s"
+  - case: edge-cases/metathesis-middle-context-boundary-right-to-left
+    word: "tp+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps."
+    intended: "R0+PRE|tp+?s"
   - case: edge-cases/infix-split-root-allomorph-environment
     word: "ginabas"
     kind: reference-defect
