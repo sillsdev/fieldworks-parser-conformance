@@ -104,7 +104,8 @@ needed. Each has a kind, an upstream ref and a reason:
   intended answer, so the gate fails when the fix lands; then delete the exception (ADR 0002).
 - **pending upstream**: results come from a build of the upstream PR (ADR 0001).
 
-Until `status.yaml` exists (epic S1), record an exception as a `reason` note on the word that names the upstream issue and the intended answer, for example `Reference defect (machine#N, open): intended ...`. S1 moves these notes into `status.yaml` (the interim form under ADR 0007). An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
+Record an exception as a row in `status.yaml` (PROTOCOL.md section 12). On a word row, `intended` is `no parse` or the sorted
+signatures joined by `; `, and `reason` says where that value comes from (AGENTS.md section 1, ADR 0011). An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
 by a C# bug is an exception, never deduplicated (ADR 0006). Never write a tier; it is computed.
 
 ## 5. Changed results

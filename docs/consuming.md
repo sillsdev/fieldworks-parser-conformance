@@ -18,7 +18,8 @@ The one engine build behind every expected row is the commit in `reference.commi
 
 **What passing means today.** An engine reproduces the reference implementation's observable parse
 behaviour — signature, status, pinned crash — on every test case its declared capability profile
-admits.
+admits; on a `reference-defect` word row of `status.yaml` it gives that row's `intended` instead
+([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)).
 
 How complete the test case set is, as measured per DTD surface, is tracked by the consuming engines, not here.
 

@@ -53,6 +53,8 @@ python scripts/suite.py check
 
 An engine consumes the suite by pinning a commit in `conformance.commit` and cloning it into an ignored `conformance/`.
 Set `HC_CONFORMANCE_SUITE=<path>` to use a local copy. Details: [docs/consuming.md](docs/consuming.md).
+An engine other than the reference is graded on a reference-defect word against its `intended` in `status.yaml`, not
+against the reference result ([ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)).
 
 `reference.commit` names the sillsdev/machine commit whose `hc-conformance` runner CI builds and runs against every
 pull request (the `reference-engine` job in `.github/workflows/checks.yml`). It is `ba6dfa10`, the tip of the

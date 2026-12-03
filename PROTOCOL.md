@@ -720,7 +720,7 @@ exceptions:
     ref_type: issue
     affects: engine
     reason: the reference gives no parse
-    intended: R2 (and NU0+R2)                        # required on a word row: the answer the reference should give
+    intended: "NU0+R2|+?sp"                          # required on a word row; `no parse`, or signatures joined by "; "
 ```
 
 - A word's expected result stays what the reference returns ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)).
@@ -741,8 +741,16 @@ exceptions:
   unchecked"); Won't Fix/Won't Do gives `rejected`, other resolutions `issue-closed`.
 - `python3 scripts/suite.py status [--strict]` lists every row by state; `--strict` fails on `merged`,
   `closed-unmerged`, `issue-closed` and `rejected`. `python3 scripts/suite.py check` validates the file.
-- `status.yaml` is optional and additive. PanGloss ignores it. sillsdev/machine's runner reads it. `words.yaml` has no
-  `upstream` key.
+- - A consumer other than the reference is graded against `intended` on every `reference-defect` word row: it must
+  give those signatures and must not reproduce the reference's defect ([ADR
+  0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). `intended` is the literal `no parse`, or the
+  signatures of section 3's form sorted ordinally and joined by `; ` (a repeated signature is repeated, as in section
+  4's multiset). `suite.py check` validates the format and that the value differs from the word's expected result. The
+  evidence for the value, and any prose, goes in `reason`. The consumer records the temporary difference from the
+  reference in its own repository, citing the row and the upstream issue, and removes it when the row closes. A
+  `pending-upstream` test case runs against the upstream PR's results. Consumer divergences still never enter
+  `status.yaml`.
+- `status.yaml` is optional and additive for the reference's own gate. `words.yaml` has no `upstream` key.
 - `allows_never_shape()` in `scripts/upstream.py` is the producibility rule that the machine
   `FieldWorksProducibleShape` gate applies to the rows of a test case; fpc itself has no caller.
 

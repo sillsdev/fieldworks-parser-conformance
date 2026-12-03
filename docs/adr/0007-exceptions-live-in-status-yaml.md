@@ -1,6 +1,6 @@
 # Exceptions live in one status.yaml
 
-Status: accepted (owner, 2026-11-27); amends [ADR 0001](0001-aspirational-upstream-fixtures.md)
+Status: accepted (owner, 2026-11-27); amends [ADR 0001](0001-aspirational-upstream-fixtures.md); amended by [ADR 0011](0011-consumers-implement-the-intended-answer.md)
 
 ## Context
 

@@ -38,6 +38,10 @@ not belong here, however expressible it is in the XML and however well an engine
 - A new construct goes into `fieldworks-writable-shapes.tsv`, with its loader line, before a test case may use it.
 - Exception: a construct FieldWorks cannot write today may be used once an issue or PR exists upstream to make it
   writable, and the test case cites it. See [ADR 0001](docs/adr/0001-aspirational-upstream-fixtures.md).
+- Consumers: an engine other than the reference is graded on a `reference-defect` word row against its `intended`,
+  never against the reference's defect ([ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). When
+  you add such a row, write `intended` as `no parse` or sorted signatures joined by `; `, and say in `reason` where
+  the value comes from.
 
 ## 2. Adding, changing or deleting a test case
 

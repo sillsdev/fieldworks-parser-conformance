@@ -1,5 +1,6 @@
 # Exceptions: every tracked departure from the reference (ADR 0007). Format and meaning: PROTOCOL.md section 12.
 # A row without `word` concerns the whole test case; a row with `word` records the answer the reference should give.
+# A word row's `intended` is machine-readable (`no parse`, or sorted signatures joined by `; `): a consumer is graded against it (ADR 0011).
 # Closing an exception is deleting its row, at the moment the reference gate turns red (ADR 0002).
 version: 1
 exceptions:
@@ -41,47 +42,47 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|at+?s"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "at+s"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|at+?s"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "atsa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|at+?sa"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "at+sa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|at+?sa"
   - case: edge-cases/metathesis-boundary-context-left-right-to-left
     word: "ats"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
-    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
+    reason: "The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts"
   - case: edge-cases/metathesis-boundary-context-left-right-to-left
     word: "at+s"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse."
+    reason: "The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
   - case: edge-cases/metathesis-boundary-context-left-right-to-left
     word: "a+ts"
@@ -89,47 +90,47 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
-    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
+    reason: "The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts"
   - case: edge-cases/metathesis-skipped-optional-both-pairings
     word: "asa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open)."
-    intended: "R0|asa, PRE+R0|+?asa and R1|asa"
+    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|+?asa; R0|asa; R1|asa"
   - case: edge-cases/metathesis-skipped-optional-both-pairings
     word: "astt"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open)."
-    intended: "R2|astt, PRE+R2|+?astt and R3|astt"
+    reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|+?astt; R2|astt; R3|astt"
   - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
     word: "asa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
-    intended: "R0|asa, PRE+R0|+?asa and R1|asa"
+    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|+?asa; R0|asa; R1|asa"
   - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
     word: "astt"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
-    intended: "R2|astt, PRE+R2|+?astt and R3|astt"
+    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|+?astt; R2|astt; R3|astt"
   - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
     word: "+asa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open)."
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-middle-context-restored-optional
     word: "asa"
@@ -137,15 +138,15 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
-    intended: "R0|asa and PRE+R0|+?asa"
+    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|+?asa; R0|asa"
   - case: edge-cases/metathesis-middle-context-restored-optional
     word: "+asa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open)."
+    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
@@ -153,79 +154,79 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "NU0+R2"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R2|+?sp"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+spa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "NU0+R0 and NU0+R2+SU1"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R0|+?spa; NU0+R2+SU1|+?spa; NU0+R2+SU1|+?spa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "sp"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "R2 (and NU0+R2, whose prefix is a bare boundary)"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R2|+?sp; R2|sp"
   - case: edge-cases/metathesis-swap-then-gap
     word: "spa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "R0, R2+SU1 and the NU0 variants"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R0|+?spa; NU0+R2+SU1|+?spa; NU0+R2+SU1|+?spa; R0|spa; R2+SU1|spa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "spaa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "R0+SU1"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R0+SU1|+?spaa; NU0+R0+SU1|+?spaa; R0+SU1|spaa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+spaa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
-    intended: "NU0+R0+SU1"
+    reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
+    intended: "NU0+R0+SU1|+?spaa; NU0+R0+SU1|+?spaa"
   - case: edge-cases/metathesis-middle-context-emptied-edges
     word: "tps"
     kind: reference-defect
     ref: "sillsdev/machine#619"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open)."
-    intended: "R0+PR0+PR1 and R2+PR0+PR1"
+    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
+    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
   - case: edge-cases/metathesis-middle-context-emptied-edges
     word: "tp+s"
     kind: reference-defect
     ref: "sillsdev/machine#619"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open)."
-    intended: "R0+PR0+PR1 and R2+PR0+PR1"
+    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
+    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
   - case: edge-cases/metathesis-middle-context-emptied-edges
     word: "t+ps"
     kind: reference-defect
     ref: "sillsdev/machine#619"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open)."
-    intended: "R0+PR0+PR1 and R2+PR0+PR1"
+    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
+    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
   - case: edge-cases/metathesis-middle-context-boundary-right-to-left
     word: "tps"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps."
+    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "R0+PRE|tp+?s"
   - case: edge-cases/metathesis-middle-context-boundary-right-to-left
     word: "tp+s"
@@ -233,7 +234,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps."
+    reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "R0+PRE|tp+?s"
   - case: edge-cases/infix-split-root-allomorph-environment
     word: "ginabas"
@@ -241,47 +242,47 @@ exceptions:
     ref: "sillsdev/machine#630"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in #631 was closed unmerged)."
-    intended: "ROOT+INF|ginabas with rule mrInfix"
+    reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in #631 was closed unmerged). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "ROOT+INF|ginabas"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "ats"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
-    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+    reason: "The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|at+?s"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "at+s"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
-    intended: "PRE+R0|at+?s, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R0|at+?s"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "atsa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
-    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+    reason: "The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|at+?sa"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "at+sa"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open)."
-    intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE+R2|at+?sa"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "a+ts"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open)."
+    reason: "The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "a+tsa"
@@ -289,7 +290,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open)."
+    reason: "The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "ts"
@@ -297,7 +298,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives +?ts: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for ts."
+    reason: "The reference gives +?ts: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for ts. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "Z_prefix+PRE_prefix|t+?s"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "t+s"
@@ -305,7 +306,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for t+s."
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for t+s. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "Z_prefix+PRE_prefix|t+?s"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "+ts"
@@ -313,7 +314,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as +?ts, but synthesis keeps the boundary between the switches, so +ts is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +ts."
+    reason: "The reference parses it as +?ts, but synthesis keeps the boundary between the switches, so +ts is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +ts. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "gf"
@@ -321,7 +322,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives +?gf: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for gf."
+    reason: "The reference gives +?gf: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for gf. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE_suffix+Z_suffix|g+?f"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "g+f"
@@ -329,7 +330,7 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for g+f."
+    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for g+f. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE_suffix+Z_suffix|g+?f"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "+gf"
@@ -337,5 +338,5 @@ exceptions:
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf."
+    reason: "The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
