@@ -67,6 +67,30 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open)."
     intended: "PRE+R2|at+?sa, rules [PRE, pd, pr1]"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "ats"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "at+s"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse."
+    intended: "no parse"
+  - case: edge-cases/metathesis-boundary-context-left-right-to-left
+    word: "a+ts"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open)."
+    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts, rules [PRE_left-right-to-left, pr1_left-right-to-left]"
   - case: edge-cases/metathesis-skipped-optional-both-pairings
     word: "asa"
     kind: reference-defect

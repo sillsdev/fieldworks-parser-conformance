@@ -56,7 +56,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: ats
-    note: '[cell left-right-to-left] Right-to-left rule a _ [s t] over prefix a+ and root st: traversal meets t, then s, then steps over the boundary, which C# gives to s''s group; only segments move, so t moves in front of the boundary and the surface is at+s.'
+    note: '[cell left-right-to-left] Right-to-left rule a _ [s t] over prefix a+ and root st: traversal meets t, then s, then steps over the boundary. The reference gives that skipped boundary to s''s group, so the swap moves it after t and the surface is at+s (the row records that). A fixed Machine keeps the boundary ahead of the pair, as the reference''s own leftToRightIterative control does (a+ts); status.yaml records that as intended (sillsdev/machine#649).'
     parses:
       - signature: PRE_left-right-to-left+Z_left-right-to-left|at+?s
         rules:
@@ -65,7 +65,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: at+s
-    note: '[cell left-right-to-left] The same analysis with the moved boundary written before s: C# accepts it.'
+    note: '[cell left-right-to-left] The surface with the boundary written before s: the reference accepts it because of the group it gives the boundary (see ats); a fixed Machine gives no parse (status.yaml, sillsdev/machine#649).'
     parses:
       - signature: PRE_left-right-to-left+Z_left-right-to-left|at+?s
         rules:
@@ -74,7 +74,7 @@ words:
     exercises:
       - MetathesisRule > right-to-left application
   - word: a+ts
-    note: '[cell left-right-to-left] The boundary left after the context, where the pre-fix Rust HC put it: C# rejects it.'
+    note: '[cell left-right-to-left] The boundary left after the context, where a+st puts it. The reference rejects it because of the group it gives the boundary (see ats); a fixed Machine parses it as ats (status.yaml, sillsdev/machine#649).'
     expect_fail: true
     exercises:
       - MetathesisRule > right-to-left application

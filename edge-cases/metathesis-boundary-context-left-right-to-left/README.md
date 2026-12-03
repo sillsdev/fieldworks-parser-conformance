@@ -10,7 +10,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
-| `left-right-to-left` | `edge-cases/metathesis-boundary-context-left-right-to-left` | a right-to-left metathesis with a left context across the `+` that closes a prefix, where the boundary joins the group of the switch matched before it and only segments move. | unchanged |
+| `left-right-to-left` | `edge-cases/metathesis-boundary-context-left-right-to-left` | a right-to-left metathesis with a left context across the `+` that closes a prefix, where the reference hands the skipped boundary to the group of the switch matched before it, so it moves after the swapped segment (at+s); a fixed Machine keeps it ahead of the pair (a+ts; status.yaml, sillsdev/machine#649). | unchanged |
 | `right` | `edge-cases/metathesis-boundary-context-right` | a metathesis with a right context across the `+` that opens a suffix, where the boundary joins the group of the switch matched before it and only segments move. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
 | `segments` | `edge-cases/metathesis-boundary-context-segments` | a metathesis whose right context, after segment-class switches, crosses the `+` that opens a suffix, so a root segment lands after the root's boundary. | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
 
