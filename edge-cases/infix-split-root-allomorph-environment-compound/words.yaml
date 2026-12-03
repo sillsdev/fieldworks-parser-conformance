@@ -1,0 +1,50 @@
+# Root gabs is conditioned on `# _ V` (word-initial, vowel follows); gabas is the elsewhere form. An infix splits a root and a
+# compounding rule joins two roots (non-head first). The reference tests the environment at each piece of a split root (sillsdev/machine#630,
+# open), so ginabasgabas has no parse; status.yaml records the intended parse, which the closed fix sillsdev/machine#631 gives.
+language: InfixSplitRootAllomorphEnvironmentCompound
+inspired_by: ["synthetic allomorph environment, infixation and compounding probe (not modeling any real language)"]
+sources:
+  - "sillsdev/machine issue 630: Allomorph.IsWordValid tested environments once per root piece"
+requires: []
+words:
+  - word: gabsa
+    note: >-
+      Control: the suffix a follows gabs, so gabs / # _ V holds and the root parses as gabs.
+    parses:
+      - signature: "ROOT+SFX|gabsa"
+        rules: [mrSuffix]
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+  - word: dinom
+    note: >-
+      Control: the infix splits dom, a root with no environment, and parses in the reference.
+    parses:
+      - signature: "FREE+INF|dinom"
+        rules: [mrInfix]
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+  - word: gabasgabas
+    note: >-
+      Control, a root compounded with itself: each copy is tested around itself, the elsewhere form gabas fits both copies.
+    parses:
+      - signature: "ROOT|gabasgabas"
+        rules: [crV]
+        exercises: ["CompoundingRule"]
+  - word: gabsgabas
+    note: >-
+      Rejection: the first copy gabs is followed by g, not a vowel, so gabs / # _ V does not hold around it.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: gabsgabsa
+    note: >-
+      Rejection: the second copy of gabs would need to be word-initial, which it is not inside a compound, and the first copy is followed by g, not a vowel.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: ginabasgabas
+    note: >-
+      The infix splits the first copy gabas into g and abas. Around the whole copy, gabs / # _ V does not apply (word-initial but a
+      consonant follows), so gabas parses and the compound has a parse. The reference tests each piece, counts gabs as applicable
+      at the piece g, and gives no parse. status.yaml records the intended parse.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"

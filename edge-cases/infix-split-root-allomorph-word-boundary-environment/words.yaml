@@ -1,0 +1,39 @@
+# The root gabs is conditioned on `# _ #` (word alone); gabas is the elsewhere form. An infix splits the root.
+# The reference tests the environment at each root piece, so no single piece sits between both word edges and gabs is
+# never applicable to a split root. Both directions of the intended whole-span reading (sillsdev/machine#630) differ
+# from the reference: ginabas is blocked (gabs applies and blocks gabas) and ginabs parses as gabs. status.yaml records both.
+language: InfixSplitRootAllomorphWordBoundaryEnvironment
+inspired_by: ["synthetic allomorph environment and infixation probe (not modeling any real language)"]
+sources:
+  - "sillsdev/machine issue 630: Allomorph.IsWordValid tested environments once per root piece"
+requires: []
+words:
+  - word: gabs
+    note: >-
+      Control: the root stands alone, gabs / # _ # holds and gabs parses.
+    parses:
+      - signature: "ROOT|gabs"
+        rules: []
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+  - word: gabas
+    note: >-
+      Control: the lone root satisfies gabs / # _ #, which blocks the elsewhere form gabas, and gabs does not spell this word.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+  - word: ginabas
+    note: >-
+      The infix splits gabas into g and abas. Over the whole root the neighbours are both word edges, so gabs / # _ # applies
+      and blocks gabas, and no parse remains. The reference tests each piece, finds no piece between both edges, and parses
+      gabas plus the infix. status.yaml records the intended answer, no parse.
+    parses:
+      - signature: "ROOT+INF|ginabas"
+        rules: [mrInfix]
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+  - word: ginabs
+    note: >-
+      The infix splits gabs into g and abs. Over the whole root gabs / # _ # holds, so gabs parses with the infix. The
+      reference tests each piece and gives no parse. status.yaml records the intended parse.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"

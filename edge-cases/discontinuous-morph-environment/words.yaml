@@ -3,6 +3,9 @@ inspired_by: ["synthetic allomorph environment and infixation probe (not modelin
 sources:
   - "Allomorph.IsWordValid contiguous-piece validation, Allomorph.cs:110-125"
 requires: []
+# The reference tests the root environment at each contiguous piece (sillsdev/machine#630, open). That is the reference's answer, not a settled
+# intended one: if whole span is confirmed for #630, zuexbu and zuixdu parse (the closed fix sillsdev/machine#631 gives that), and status.yaml
+# records those intended answers.
 # FieldWorks verdict relies on the task-provided HCLoader.cs facts; that external source is not in
 # this worktree. MoStemAllomorph.PhoneEnvRC and MoAffixAllomorph.PositionRS cover these constructs.
 words:
@@ -34,7 +37,8 @@ words:
     note: >-
       Discriminating rejection: the merged root span has u at its right edge from the suffix, but
       the middle root piece is followed by x at an inner boundary. A single merged-span check would
-      accept this; per-piece validation rejects it.
+      accept this; the reference's per-piece validation rejects it. The intended answer is open (sillsdev/machine#630): the closed fix
+      sillsdev/machine#631 tests the whole span and parses it. status.yaml records that.
     expect_fail: true
     blocked_by: [mrBadInfix]
     exercises:
@@ -42,7 +46,8 @@ words:
   - word: zuixdu
     note: >-
       Discriminating rejection: like zuexbu, the first and last merged edges see u, while the middle
-      root piece is followed by x. This independent root confirms the failure is per-piece, not lexical.
+      root piece is followed by x. This independent root confirms the reference's failure is per-piece, not lexical. The intended answer is open
+      (sillsdev/machine#630); status.yaml records the whole-span parse.
     expect_fail: true
     blocked_by: [mrBadInfix]
     exercises:
