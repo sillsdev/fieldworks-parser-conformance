@@ -1,0 +1,78 @@
+# A right-to-left metathesis rule s p t -> t p s with a middle segment p, over the prefix sp+ and the root t: the prefix boundary lies between p and the later switch t.
+# The reference gives no parse to any swapped word because its analysis drops the middle context (sillsdev/machine#619; see edge-cases/metathesis-middle-context-emptied-edges), so these rows say nothing about its synthesis.
+# Synthesis is the evidence for status.yaml (sillsdev/machine#649): hc.dll's Morpher.GenerateWords (d492d100) gives PRE+R0 the surface pts with the rule rightToLeftIterative and tps with the leftToRightIterative control; boundaries are not printed.
+# Why the boundary lies where it does: right to left, TraversalMethodBase.Advance (282-291) hands the skipped boundary between p and t to t's group, and SynthesisMetathesisRuleSpec.ApplyRhs (112-113, MoveNodesAfter) moves only segments, so only s moves: p+ts. The left-to-right control and both candidate Machine fixes give tp+s.
+# The intended answer in status.yaml is tp+s (hand-derived morph order, as in edge-cases/metathesis-boundary-right-to-left-prefix).
+language: MetathesisMiddleContextBoundaryRightToLeft
+inspired_by: ["synthetic metathesis rule with a middle segment (not modeling any real language)"]
+sources: ["sillsdev/machine#649", "sillsdev/machine#619", "FieldWorks HCLoader.LoadMetathesisRule (switches and middle context, Direction), HCLoader.LoadAffixProcessRule (prefix sp+)"]
+requires: [phonology]
+words:
+  - word: "t"
+    note: >-
+      Root t alone: no prefix, so there is no s p t to swap.
+    parses:
+      - signature: "R0|t"
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "a"
+    note: >-
+      Root a alone.
+    parses:
+      - signature: "R1|a"
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "spa"
+    note: >-
+      Prefix sp+ on root a: the rule needs a t after p, so nothing swaps.
+    parses:
+      - signature: "PRE+R1|sp+?a"
+        rules: [PRE]
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "sp+a"
+    note: >-
+      The same with the boundary written.
+    parses:
+      - signature: "PRE+R1|sp+?a"
+        rules: [PRE]
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "pts"
+    note: >-
+      The surface the reference synthesises for PRE+R0 (hc.dll GenerateWords gives pts right to left): only s moves. The reference gives no parse (its analysis drops the middle context, machine#619); a fixed Machine swaps both switches and gives tps, so pts has no parse there either.
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "p+ts"
+    note: >-
+      The swapped surface with the boundary moved ahead of s, where the reference's synthesis leaves it (p+ts). The reference gives no parse (machine#619); a fixed Machine gives none (machine#649).
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "tps"
+    note: >-
+      The swap with the boundary left out. The reference gives no parse (machine#619); status.yaml records the intended answer (machine#649): a fixed Machine gives PRE+R0 with the surface t p + s.
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "tp+s"
+    note: >-
+      The swap with the boundary between p and s, as the left-to-right control and both candidate Machine fixes give. The reference gives no parse (machine#619); status.yaml records the intended answer (machine#649).
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "+pts"
+    note: >-
+      A leading boundary: no parse.
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: "+tps"
+    note: >-
+      A leading boundary: no parse.
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
