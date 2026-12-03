@@ -16,7 +16,7 @@ The list has 183 test cases: 6 languages and 177 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-104 core, 18 regression, 61 extended.
+106 core, 18 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -157,9 +157,9 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/simultaneous-expansion-terminates` | core | carries RewriteRule Simultaneous |
 | `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous |
 | `edge-cases/simultaneous-feeding-control-iterative` | extended |  |
-| `edge-cases/simultaneous-insertion-subrules-at-one-gap` | extended |  |
+| `edge-cases/simultaneous-insertion-subrules-at-one-gap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | extended |  |
-| `edge-cases/simultaneous-subrules-changing-different-features` | extended |  |
+| `edge-cases/simultaneous-subrules-changing-different-features` | core | carries RewriteRule Simultaneous > subrules changing different features |
 | `edge-cases/spelling-coverage-compound-affix-feeds` | regression | 372 words |
 | `edge-cases/spelling-coverage-compound-allomorphs` | core | carries CompoundingRule > allomorph identity |
 | `edge-cases/spelling-coverage-compound-depth-limit` | core | carries CompoundingRule > depth limit |
