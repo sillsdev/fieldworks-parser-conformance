@@ -284,14 +284,54 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: its analysis drops the middle context (sillsdev/machine#619, open), and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "R0+PRE|tp+?s"
+  - case: edge-cases/discontinuous-morph-environment
+    word: "zuexbu"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it tests the root environment at each piece of the root split by the infix (sillsdev/machine#630, open). The closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run) tests the whole span, where both edges see u, and gives BADONE+BINF+SUFB|zuexbu. Whole span is the best-supported reading, not confirmed by a maintainer."
+    intended: "BADONE+BINF+SUFB|zuexbu"
+  - case: edge-cases/discontinuous-morph-environment
+    word: "zuixdu"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it tests the root environment at each piece of the root split by the infix (sillsdev/machine#630, open). The closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run) tests the whole span, where both edges see u, and gives BADTWO+BINF+SUFB|zuixdu. Whole span is the best-supported reading, not confirmed by a maintainer."
+    intended: "BADTWO+BINF+SUFB|zuixdu"
   - case: edge-cases/infix-split-root-allomorph-environment
     word: "ginabas"
     kind: reference-defect
     ref: "sillsdev/machine#630"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in #631 was closed unmerged). Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in sillsdev/machine#631 was closed unmerged). Run on the build of 787d7600 merged onto d492d100, which gives ROOT+INF|ginabas."
     intended: "ROOT+INF|ginabas"
+  - case: edge-cases/infix-split-root-allomorph-environment-compound
+    word: "ginabasgabas"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it tests the root allomorph environment gabs / # _ V at each piece of the infix-split root (sillsdev/machine#630, open), so gabs applies at the piece g and blocks gabas. Around the whole copy the right neighbour is a consonant, so gabas parses. The closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run) gives ROOT+INF|ginabasgabas, as PanGloss does. Whole span is the best-supported reading, not confirmed by a maintainer."
+    intended: "ROOT+INF|ginabasgabas"
+  - case: edge-cases/infix-split-root-allomorph-word-boundary-environment
+    word: "ginabas"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "The reference parses ROOT+INF|ginabas: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open), so gabs / # _ # holds at no piece and does not block gabas. Over the whole root span, the reading of the closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run: ginabas gives no parse), both neighbours are word edges, gabs applies and blocks gabas. The same whole-span rule that licenses ginabas in the neighbouring case infix-split-root-allomorph-environment blocks it here. Whole span is the best-supported reading, not confirmed by a maintainer."
+    intended: "no parse"
+  - case: edge-cases/infix-split-root-allomorph-word-boundary-environment
+    word: "ginabs"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: gabs / # _ # holds at no single piece of the split root (sillsdev/machine#630, open). Over the whole root span both neighbours are word edges, so gabs applies; the build of the closed fix sillsdev/machine#631 (787d7600 merged onto d492d100) gives ROOT+INF|ginabs."
+    intended: "ROOT+INF|ginabs"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
     word: "ats"
     kind: reference-defect

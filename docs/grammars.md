@@ -16,7 +16,7 @@ The list has 190 test cases: 6 languages and 184 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-110 core, 21 regression, 59 extended.
+111 core, 23 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/clitic-stem-entry` | extended |  |
 | `edge-cases/compound-after-an-insertion-keeps-the-bare-node` | regression | 757 words |
 | `edge-cases/compound-allomorph-identity` | extended |  |
-| `edge-cases/compound-max-applications` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
+| `edge-cases/compound-max-applications` | core | carries CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
 | `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound non-head member |
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
@@ -74,7 +74,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/deletion-reduplication-exception-composite` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/deletion-reinserted-feature-unapply` | extended |  |
 | `edge-cases/diacritic-segments` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments |
-| `edge-cases/discontinuous-morph-environment` | extended |  |
+| `edge-cases/discontinuous-morph-environment` | regression | exception in status.yaml |
 | `edge-cases/disjunctive-folded-env-blocks` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/disjunctive-recheck` | extended |  |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
@@ -99,7 +99,9 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/head-ambiguous-compounding` | core | carries CompoundingRule > head selection |
 | `edge-cases/infix-ambiguous-site` | regression | only test case citing ?#39, ?#638, pangloss#297, pangloss#299 |
 | `edge-cases/infix-interdigitation` | extended |  |
-| `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml; only test case citing machine#631 |
+| `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml |
+| `edge-cases/infix-split-root-allomorph-environment-compound` | core | carries CompoundingRule |
+| `edge-cases/infix-split-root-allomorph-word-boundary-environment` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/interposed-optional-multi-rhs` | regression | only test case citing machine#540 |
 | `edge-cases/iterative-epenthesis-cascade` | extended |  |
 | `edge-cases/lexical-lookup-sibling-allomorphs` | regression | only test case citing ?#627, machine#627 |
@@ -147,7 +149,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/partial-rule-wrapped-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
 | `edge-cases/pattern-root-required-environment` | extended |  |
 | `edge-cases/pos-scoped-deletion-blocks-metathesis` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum |
-| `edge-cases/prefix-required-environment-after-epenthesis` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
+| `edge-cases/prefix-required-environment-after-epenthesis` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-suffix` | regression | exception in status.yaml |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
@@ -341,10 +343,12 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/circumfix-in-template-slot`: [XAmple] a circumfix rule that sits in an affix template slot.
 - `edge-cases/circumfix-infix-interior-action-precedence`: [XAmple] 3 cells in one grammar, each with its own rules and words. `interior-action`: one allomorph that is both circumfixing and infixing in the same output; `non-first-allomorph`: a circumfix allomorph that is chosen after an ordinary suffix allomorph of the same rule fails; `reduplication`: one allomorph that is both circumfixing and reduplicating in the same output.
 - `edge-cases/copy-agreement-featureless-redup`: a first-consonant-and-vowel reduplication in a grammar with no phonological features, where the two copies must agree in spelling (19 words).
-- `edge-cases/discontinuous-morph-environment`: a root environment checked on each contiguous piece of a root split by a two-infix rule.
+- `edge-cases/discontinuous-morph-environment`: a root environment on a root split by a two-infix rule; the reference checks each contiguous piece, and whether that is intended is open (sillsdev/machine#630).
 - `edge-cases/infix-ambiguous-site`: [XAmple] two infixes written as FieldWorks writes a form-allomorph infix, applied to a root with two places each could go; the reference uses one place.
 - `edge-cases/nfa-literal-allomorph-environment`: required literal right context on a stem allomorph, with suffix and infix controls.
 - `edge-cases/infix-split-root-allomorph-environment`: a root allomorph conditioned on a following vowel, with an infix inside the root; infix segments are not the root's neighbours.
+- `edge-cases/infix-split-root-allomorph-environment-compound`: a root allomorph conditioned on `# _ V`, an infix inside the root and a compounding rule; a split root is tested around its whole span and a root compounded with itself around each copy.
+- `edge-cases/infix-split-root-allomorph-word-boundary-environment`: a root allomorph conditioned on `# _ #` (word alone), with an infix inside the root; over the whole root span both neighbours are word edges, so the allomorph applies and blocks the elsewhere form.
 - `edge-cases/flex-null-affix-environments`: null prefixes whose environments look at the neighbouring prefix.
 - `edge-cases/affix-multiple-application`: [XAmple] derivational suffixes with `multipleApplication` 2 (CAUS, APPL) beside a default-count suffix (CTL): two applications parse, a third and a repeat of the default are refused (15 words).
 - `edge-cases/affix-optional-parts-late-mismatch`: a suffix with two free-fluctuating allomorphs whose input has three optional single-segment parts before the stem; words that parse and words that fail only at the last suffix segment (4 words).
