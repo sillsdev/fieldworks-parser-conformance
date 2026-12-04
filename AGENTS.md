@@ -182,7 +182,7 @@ the links and the privacy lint.
   see, and the pin in `conformance.commit` hides a failure until someone bumps it. In a checkout of machine #615
   (`git fetch origin pull/658/head`, the #615 runner plus the status.yaml reader, until #658 lands), with `HC_CONFORMANCE_SUITE=<path to this clone>`, run
   `dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"`
-  (72 tests) and do not land on a failure. A failure that is the test's expectation going stale, not your data, is
+  (71 tests) and do not land on a failure. A failure that is the test's expectation going stale, not your data, is
   fixed in that pull request instead, and you say so.
 - CI builds the engine at `reference.commit` (the `reference-engine` job) and runs its self-check, the stress
   self-check and `--check-manifest` against your branch. A change that needs an engine fix bumps `reference.commit`

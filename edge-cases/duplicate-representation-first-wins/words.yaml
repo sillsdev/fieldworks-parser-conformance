@@ -2,8 +2,8 @@
 # The segment dupSeg (a, q) repeats the spelling a, and the boundary dupBoundary (+, #) repeats +, of earlier
 # definitions. HCLoader keeps the first definition and skips the later one whole (LoadCharacterDefinitionTable:
 # DuplicateGrapheme), so q and # are never characters of the table. HCLoader skips the repeated segment today; the
-# repeated boundary fails the load until FieldWorks#1273 lands (open; reported as sillsdev/PanGloss#640, no FieldWorks
-# issue), and the rows say what FieldWorks will do then (docs/adr/0010). The reference loader skips and warns the same way
+# repeated boundary fails the load until the fix for LT-22937 (https://jira.sil.org/browse/LT-22937) lands as FieldWorks#1273 (open; also reported as
+# sillsdev/PanGloss#640), and the rows say what FieldWorks will do then (docs/adr/0010). The reference loader skips and warns the same way
 # (sillsdev/machine#665, from sillsdev/PanGloss#640).
 # The rule prDup (n becomes m before dupBoundary) names the skipped boundary. That node is dropped alone and the rule
 # keeps its input and output (HCLoader.LoadRewriteRule), so n becomes m everywhere.
