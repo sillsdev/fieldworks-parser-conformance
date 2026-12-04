@@ -16,7 +16,7 @@ The list has 190 test cases: 6 languages and 184 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-117 core, 23 regression, 58 extended.
+117 core, 23 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-variant-enclitic-first` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-variant-msa-copies` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-whynot` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
-| `edge-cases/affix-free-fluctuation-class-tags` | core | carries Disjunctive allomorphs / free-fluctuation |
+| `edge-cases/affix-free-fluctuation-class-tags` | extended |  |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
 | `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
@@ -82,6 +82,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/discontinuous-morph-environment` | regression | exception in status.yaml |
 | `edge-cases/disjunctive-folded-env-blocks` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/disjunctive-recheck` | extended |  |
+| `edge-cases/duplicate-environments-free-fluctuate` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
 | `edge-cases/epenthesis-beside-prefix-then-prefix-deletion` | extended |  |
@@ -408,6 +409,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (sillsdev/machine#648).
 - `edge-cases/multisymbol-environment-containment`: a rule rewrites an archiphoneme as a segment natural class {m n}, so the output segment's place is both labial and coronal, and a root whose left environment needs a labial segment fails after it (subsumption needs containment, not overlap; sillsdev/PanGloss#634).
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.
+- `edge-cases/duplicate-environments-free-fluctuate`: two allomorphs whose environment lists are equal as sets, one listing a structurally equal environment twice (two FieldWorks environments, same shape), free-fluctuate; a list that differs by one environment does not.
 - `edge-cases/affix-free-fluctuation-class-tags`: affix allomorphs a/ra with identical class tags both parse; a differing or non-adjacent allomorph between them makes the first block the second.
 - `edge-cases/same-form-allomorphs-by-class`: [XAmple] one suffix entry after Merge Entry, whose lexeme form `ra` needs inflection class A and whose alternate form `ra` needs class B; `katra` and `motra` parse, a class C stem has no parse (sillsdev/motif#943).
 - `edge-cases/same-form-allomorphs-by-environment`: the same shape split by environment, `ra` after a vowel and `ra` after a nasal; `satara` and `tamra` parse, a liquid-final stem has no parse (sillsdev/motif#943).
