@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- One verb template holds three optional suffix slots. The first two are both named NUMBER, the third NUMBER TWIN.
+     Slot names are free text in a FieldWorks project. HCLoader.cs LoadAffixTemplate (FieldWorks 5215421c) loads every
+     slot: Slots.Add at line 1781 runs for each one, and the by-name TemplateSlotOutOfScope check at lines 1739-1750 only
+     logs a warning. So both NUMBER slots (mrKa, mrTa) and NUMBER TWIN (mrMi) are loaded, and each slot parses its own
+     affix. Pins sillsdev/motif#1187. -->
+<HermitCrabInput>
+  <Language>
+    <Name>DuplicateSlotName</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered">
+        <Name>S</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrKa" requiredPartsOfSpeech="posV">
+            <Name>ka</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subKa">
+                <MorphologicalInput><PhoneticSequence id="stemKa"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemKa" /><InsertSegments><PhoneticShape>ka</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>KA</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrTa" requiredPartsOfSpeech="posV">
+            <Name>ta</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subTa">
+                <MorphologicalInput><PhoneticSequence id="stemTa"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemTa" /><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>TA</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrMi" requiredPartsOfSpeech="posV">
+            <Name>mi</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subMi">
+                <MorphologicalInput><PhoneticSequence id="stemMi"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemMi" /><InsertSegments><PhoneticShape>mi</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>MI</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posV">
+            <Name>verb</Name>
+            <Slot optional="true" morphologicalRules="mrKa"><Name>NUMBER</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrTa"><Name>NUMBER</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrMi"><Name>NUMBER TWIN</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="eTub" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="aTub"><PhoneticShape>tub</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TUB</MorphemeId>
+            <Gloss>root</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

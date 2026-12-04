@@ -16,7 +16,7 @@ The list has 192 test cases: 6 languages and 186 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-117 core, 25 regression, 59 extended.
+118 core, 25 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -84,6 +84,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/disjunctive-folded-env-blocks` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/disjunctive-recheck` | extended |  |
 | `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
+| `edge-cases/duplicate-slot-name` | core | carries Affix template slots (obligatory/disjunctive/ordering) > two slots share a name |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
 | `edge-cases/epenthesis-beside-prefix-then-prefix-deletion` | extended |  |
 | `edge-cases/epenthesis-fed-merge` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
@@ -235,7 +236,7 @@ All 183 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **64 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **65 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -273,6 +274,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/deep-optional-affix-nesting`
 - `edge-cases/diacritic-segments`
 - `edge-cases/disjunctive-folded-env-blocks`
+- `edge-cases/duplicate-slot-name`
 - `edge-cases/empty-required-template-slot`
 - `edge-cases/feature-gating-breadth`
 - `edge-cases/compound-nonhead-stem-name`
@@ -382,6 +384,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 ## Templates, slots and parts of speech
 
+- `edge-cases/duplicate-slot-name`: [XAmple] a template with two slots named alike, both loaded, each parsing its own affix (6 words; sillsdev/motif#1187).
 - `edge-cases/feature-gating-breadth`: [XAmple] a rule gated on number=pl that a lexically singular root passes only after another rule has overwritten its number, in both suffix orders (10 words).
 - `edge-cases/final-template-merge-key`: [XAmple] a final template in a lower stratum, reached from two analysis orders that must merge into one parse.
 - `edge-cases/final-template-partial-discriminators`: [XAmple] rules that may or may not follow a final template, depending on whether they are partial.
