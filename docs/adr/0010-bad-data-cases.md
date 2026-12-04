@@ -8,8 +8,8 @@ Status: accepted (owner, 2026-12-03); amends [ADR 0004](0004-scope-fieldworks-pr
 grammar with a dangling reference, because it drops the offending item first (`LoadCharacterDefinitionTable` skips a
 phoneme with no grapheme or a repeated one, `TryLoadNaturalClass` drops a class that lists it, `LoadPatternNode` drops a
 rule node that names it, `IsValidEnvironment` drops an allomorph environment, `LoadAffixProcessAllomorphs` drops an
-allomorph; FieldWorks PR #1273 will skip a repeated boundary marker, and PR #1274 (LT-22930) will drop a metathesis rule that lost a switch). A FieldWorks user still hits these drops:
-their project data holds the bad item. The loader never fails the load on it; it warns and parses without the item.
+allomorph; FieldWorks PR #1273 (LT-22937) will skip a repeated boundary marker, and PR #1274 (LT-22930) will drop a metathesis rule that lost a switch). A FieldWorks user still hits these drops:
+their project data holds the bad item. Once FieldWorks#1273 (LT-22937) lands, the loader never fails the load on it; it warns and parses without the item. Until then a repeated boundary marker still fails the load.
 
 A grammar written after the drops cannot test them, because the dropped item is already gone. [ADR 0001](0001-aspirational-upstream-fixtures.md)
 does not cover the case either: it admits a construct once an upstream change makes it writable, and no upstream change will
@@ -39,13 +39,13 @@ produces it is something a FieldWorks user can have and HCLoader drops with a wa
   cannot (the broken one is simply dropped, leaving the same result). The new case says so in its README.
 - Each case names the HCLoader function and line that does the drop, and each word that pins a drop says which drop.
 - A drop the reference loader does differently from HCLoader gets no case until they agree, unless an open FieldWorks
-  change makes HCLoader do it (ADR 0001): FieldWorks#1273 for a repeated boundary marker and FieldWorks#1274 (LT-22930)
+  change makes HCLoader do it (ADR 0001): FieldWorks#1273 (LT-22937) for a repeated boundary marker and FieldWorks#1274 (LT-22930)
   for a metathesis rule that lost a switch. A gap is filed against Machine.
 - The reference commit is a merge of sillsdev/machine #665 into the previous reference (ADR 0003), so these cases are
   ordinary expected results and carry no `pending-upstream` row for #665. A case that needs a build beyond the
   reference has one (ADR 0001), naming the Machine pull request and its head. `bad-data-metathesis-skipped-switch` keeps
   its row for FieldWorks#1274 and `duplicate-representation-first-wins` has one for FieldWorks#1273, which HCLoader does
-  not do yet. FieldWorks#1273 names no FieldWorks issue, only sillsdev/PanGloss#640.
+  not do yet. FieldWorks#1273 fixes LT-22937 and was also reported as sillsdev/PanGloss#640.
 
 ## Consequences
 

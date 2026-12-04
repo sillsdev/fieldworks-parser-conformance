@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <!-- One verb template holds three optional suffix slots. The first two are both named NUMBER, the third NUMBER TWIN.
-     Slot names are free text in a FieldWorks project. HCLoader.cs LoadAffixTemplate (FieldWorks 5215421c) loads every
+     Nothing in FLEx checks that two slots of one category differ in name (LibLCM makes a name unique only when a slot is cloned);
+     the false out-of-scope warning for one of them is LT-22938, and LT-22180 (open) proposes forbidding the pair in the editor. HCLoader.cs LoadAffixTemplate (FieldWorks 5215421c) loads every
      slot: Slots.Add at line 1781 runs for each one, and the by-name TemplateSlotOutOfScope check at lines 1739-1750 only
      logs a warning. So both NUMBER slots (mrKa, mrTa) and NUMBER TWIN (mrMi) are loaded, and each slot parses its own
      affix. Pins sillsdev/motif#1187. -->

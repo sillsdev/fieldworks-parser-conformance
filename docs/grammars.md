@@ -600,13 +600,13 @@ In the `zero` cells the stretch may also be empty.
 
 ## Bad project data: items the loader skips
 
-A FieldWorks project can hold data that HCLoader drops with a warning, such as a phoneme that repeats an earlier phoneme's spelling. These grammars state the project as it holds it, and the expected rows are what FieldWorks parses once the loader has dropped the item ([ADR 0010](adr/0010-bad-data-cases.md)). The reference commit includes the Machine change that makes `XmlLanguageLoader` skip and warn the same way (sillsdev/machine#665), so these rows are ordinary expected results; only `bad-data-metathesis-skipped-switch` has a `status.yaml` row, for FieldWorks#1274, which HCLoader does not do yet.
+A FieldWorks project can hold data that HCLoader drops with a warning, such as a phoneme that repeats an earlier phoneme's spelling. These grammars state the project as it holds it, and the expected rows are what FieldWorks parses once the loader has dropped the item ([ADR 0010](adr/0010-bad-data-cases.md)). The reference commit includes the Machine change that makes `XmlLanguageLoader` skip and warn the same way (sillsdev/machine#665), so these rows are ordinary expected results; two of these cases have a `status.yaml` row, for a change HCLoader does not make yet: `bad-data-metathesis-skipped-switch` for FieldWorks#1274 (LT-22930) and `duplicate-representation-first-wins` for FieldWorks#1273 (LT-22937, a repeated boundary marker that fails the load today).
 
 - `edge-cases/bad-data-class-skipped-member`: a segment class that lists a skipped phoneme is dropped whole, so the rule that names it loses that environment node (6 words).
 - `edge-cases/bad-data-rule-node-skipped-segment`: a rewrite rule node that names a skipped phoneme is dropped alone, in the environment, the input and the output, and the rule keeps its other nodes (8 words).
 - `edge-cases/bad-data-allomorph-environment-skipped-segment`: a root allomorph whose only required environment names a skipped phoneme loses that environment and applies anywhere (2 words).
 - `edge-cases/bad-data-metathesis-skipped-switch`: a metathesis rule with a skipped phoneme as a switch is dropped, and another metathesis rule still applies (4 words).
-- `edge-cases/duplicate-representation-first-wins`: a repeated segment or boundary spelling is skipped whole and the first definition wins; a rule naming the skipped boundary keeps its other nodes (6 words).
+- `edge-cases/duplicate-representation-first-wins`: a repeated segment or boundary spelling is skipped whole and the first definition wins (a repeated boundary fails the load until FieldWorks#1273 / LT-22937 lands); a rule naming the skipped boundary keeps its other nodes (6 words).
 - `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph`: a suffix allomorph with one valid and one broken required environment applies after any stem, and lexicon forms that spell a skipped phoneme drop only that allomorph or, when it is the only one, the entry (7 words).
 
 ## Stress grammars
