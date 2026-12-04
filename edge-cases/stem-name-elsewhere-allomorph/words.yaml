@@ -1,0 +1,56 @@
+language: StemNameElsewhereAllomorph
+inspired_by: ["a FieldWorks stem with a stem-named allomorph, an unnamed allomorph and a second stem-named allomorph"]
+sources: ["sillsdev/motif#1177"]
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. One stem entry (Src/LexText/ParserCore/HCLoader.cs LoadRootAllomorph) with three MoStemAllomorph forms: kap and tim each carry a StemNameRA of a stem name that has one non-empty region (pers=1, pers=2; HCLoader.cs loads a stem name only with a non-empty region), and tam carries none. LoadRootAllomorph writes each stem name onto its RootAllomorph.
+words:
+  - word: tam
+    note: >-
+      Bare root: tam is outside both stem-name regions (no person assigned), so the elsewhere form is valid. kap and tim need their region.
+    parses:
+      - signature: "ROOT|tam"
+        gloss: root
+        rules: []
+        exercises: ["Stem names"]
+  - word: tim
+    note: >-
+      Bare root: tim requires person 2 and none is assigned, so tim is refused.
+    expect_fail: true
+    exercises: ["Stem names"]
+  - word: kapom
+    note: >-
+      kap with mrPers1 (person 1): inside snP1, so kap is valid.
+    parses:
+      - signature: "ROOT+PERS1|kapom"
+        gloss: root-1
+        rules: [mrPers1]
+        exercises: ["Stem names"]
+  - word: tamom
+    note: >-
+      tam with mrPers1: the word is inside snP1, which excludes the unnamed form.
+    expect_fail: true
+    exercises: ["Stem names > elsewhere allomorph"]
+  - word: timur
+    note: >-
+      The point of the case: tim with mrPers2 (person 2) is inside snP2. The earlier unnamed tam is excluded there, so it does not block tim.
+    parses:
+      - signature: "ROOT+PERS2|timur"
+        gloss: root-2
+        rules: [mrPers2]
+        exercises: ["Stem names > elsewhere allomorph"]
+  - word: tamur
+    note: >-
+      tam with mrPers2: the word is inside snP2, which excludes the unnamed form; tam+ur has no parse.
+    expect_fail: true
+    exercises: ["Stem names > elsewhere allomorph"]
+  - word: kapur
+    note: >-
+      kap with mrPers2: outside snP1, so kap is refused.
+    expect_fail: true
+    exercises: ["Stem names"]
+  - word: timom
+    note: >-
+      tim with mrPers1: outside snP2, so tim is refused.
+    expect_fail: true
+    exercises: ["Stem names"]
