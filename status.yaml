@@ -188,6 +188,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE+R0|+?asa"
+  - case: edge-cases/metathesis-context-and-middle-restored-optional
+    word: "asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse for a word its own GenerateWords produces (R0 and R0+PRE give asa at 002bef18): analysis restores optional t and p nodes at every gap and the one next to the right switch joins that switch's capture, so the swap is never undone (sillsdev/machine#649, open). Intended answer is the forward derivation undone, as in the sibling case; not rerun against a fixed build."
+    intended: "PRE+R0|+?asa; R0|asa"
+  - case: edge-cases/metathesis-context-and-middle-restored-optional
+    word: "+asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse for a word its own GenerateWords produces (R0 and R0+PRE give asa at 002bef18): analysis restores optional t and p nodes at every gap and the one next to the right switch joins that switch's capture, so the swap is never undone (sillsdev/machine#649, open). Intended answer is the forward derivation undone, as in the sibling case; not rerun against a fixed build."
+    intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
     kind: reference-defect
