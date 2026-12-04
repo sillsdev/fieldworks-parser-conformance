@@ -1,0 +1,41 @@
+language: ClassConditionedEarlierAllomorph
+inspired_by: ["a FieldWorks suffix with an alternate form conditioned on an inflection class ahead of an unconditioned form"]
+sources: ["sillsdev/motif#1159"]
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorphTags forms: LoadAffixProcessAllomorphs writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes the first form's required class. The second form has no class.
+words:
+  - word: banka
+    note: "Class A root takes allomorph 0 (icA, adds ka)."
+    parses:
+      - signature: "BAN+DAT|banka"
+        rules: [mrDat]
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation"
+  - word: banku
+    note: >-
+      Class A root: allomorph 0 applied, so its disjunctive property blocks allomorph 1; ban+ku has no parse.
+    expect_fail: true
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation"
+  - word: basku
+    note: >-
+      The point of the case: bas is class B, so allomorph 0 (class A only) does not apply and does not block
+      the later allomorph 1; bas+ku parses.
+    parses:
+      - signature: "BAS+DAT|basku"
+        rules: [mrDat]
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation"
+  - word: baska
+    note: "Class B root cannot take allomorph 0, which requires class A."
+    expect_fail: true
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation"
+  - word: ban
+    note: "Control: the bare root parses with no suffix."
+    parses:
+      - signature: "BAN|ban"
+        rules: []
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation"
