@@ -16,7 +16,7 @@ The list has 190 test cases: 6 languages and 184 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-117 core, 23 regression, 58 extended.
+117 core, 24 regression, 58 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -121,6 +121,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-boundary-morph-order-compound` | core | carries MetathesisRule > morph order across the switch |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > null prefix |
 | `edge-cases/metathesis-boundary-right-to-left-prefix` | regression | exception in status.yaml |
+| `edge-cases/metathesis-context-and-middle-restored-optional` | regression | exception in status.yaml; only test case citing pangloss#786 |
 | `edge-cases/metathesis-deletion-restores-segment-between-switches` | regression | exception in status.yaml |
 | `edge-cases/metathesis-deletion-restores-segment-between-switches-rtl` | core | carries MetathesisRule > right-to-left application > deletion restores a segment between the switches |
 | `edge-cases/metathesis-middle-context` | core | carries MetathesisRule > middle context between the switches |
@@ -130,7 +131,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-segment-class-union` | core | carries MetathesisRule > segment-class union in the switch |
 | `edge-cases/metathesis-skipped-optional-both-pairings` | regression | exception in status.yaml |
 | `edge-cases/metathesis-skipped-optional-both-pairings-rtl` | core | carries MetathesisRule > right-to-left application |
-| `edge-cases/metathesis-swap-then-gap` | regression | exception in status.yaml; only test case citing ?#381, pangloss#411, pangloss-divergence-132 |
+| `edge-cases/metathesis-swap-then-gap` | regression | exception in status.yaml; only test case citing ?#381, pangloss#411 |
 | `edge-cases/morphotactic-attribute-breadth` | extended |  |
 | `edge-cases/mpr-gated-exception` | extended |  |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
@@ -494,6 +495,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/metathesis-middle-context-emptied-edges`: a metathesis with a middle segment between the switches, which the reference's analysis drops, so it cannot parse four words it generates (sillsdev/machine#619, PanGloss#388).
 - `edge-cases/metathesis-middle-context-boundary-right-to-left`: a right-to-left metathesis `s p t -> t p s` with a middle segment, over the prefix `sp+`, so the boundary lies between the middle segment and the later switch. The reference's analysis drops the middle context (sillsdev/machine#619) and gives no parse to any swapped word; its synthesis hands that boundary to the later switch so only `s` moves, where its left-to-right control and both candidate fixes give `tp+s` (sillsdev/machine#649, in status.yaml).
 - `edge-cases/metathesis-middle-context-restored-optional`: a three-node metathesis (`s t a -> a t s`) whose middle segment t a deletion restores as an optional node; the reference joins the optional p that pd restores to a switch and cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; the #619 fix alone does not change it).
+- `edge-cases/metathesis-context-and-middle-restored-optional`: the same with a context t before the switches (`t s t a -> t a t s`), so a context node and the middle node both match nodes a deletion restores; the reference cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; PanGloss #786).
 - `edge-cases/metathesis-swap-then-gap`: a metathesis swap followed by a deletion whose analysis restores an optional segment between the switches; the reference cannot parse six words it generates (sillsdev/machine#649, PanGloss#411).
 - `edge-cases/null-prefix-root-initial-deletion-later-suffix`: a null prefix before a root that loses its first segment to a later deletion, with a later suffix (sillsdev/PanGloss#405).
 - `edge-cases/merge-then-metathesis`: a metathesis followed by a merge, undone in order on analysis.
