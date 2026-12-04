@@ -16,7 +16,7 @@ The list has 192 test cases: 6 languages and 186 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-117 core, 24 regression, 59 extended.
+117 core, 25 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -88,6 +88,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/epenthesis-beside-prefix-then-prefix-deletion` | extended |  |
 | `edge-cases/epenthesis-fed-merge` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | extended |  |
+| `edge-cases/excluded-classes-any-of` | regression | exception in status.yaml; only test case citing machine#668 |
 | `edge-cases/expansion-interposed-optional` | extended |  |
 | `edge-cases/expansion-overlapping-targets` | extended |  |
 | `edge-cases/feature-gating-breadth` | extended |  |
@@ -410,6 +411,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/lexical-lookup-sibling-allomorphs`: a matched-allomorph lookup probe (`bu` has no parse with the #627 fix now in machine master), plus syntactic-feature homograph controls (7 words).
 - `edge-cases/disjunctive-folded-env-blocks`: [XAmple] a suffix whose earlier allomorph has its left context folded into its input pattern (no environments), so for `banku` its disjunctive property blocks the later lexeme-form allomorph and the word has no parse; `basku` and `banka` parse.
 - `edge-cases/class-conditioned-allomorph-does-not-block`: [XAmple] a suffix whose earlier allomorph requires an inflection class blocks the later unconditioned allomorph only for roots of that class (`basku` parses, `banku` does not).
+- `edge-cases/excluded-classes-any-of`: a phonological rule that excludes two inflection classes excludes no word, because the reference excludes from an any-of group only a word that carries every member, though FieldWorks means "none of these" (reference defect, sillsdev/machine#668; `bok` and `dok` are rewritten; the single excluded class `bek` is not; sillsdev/motif#954).
 - `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (sillsdev/machine#648).
 - `edge-cases/multisymbol-environment-containment`: a rule rewrites an archiphoneme as a segment natural class {m n}, so the output segment's place is both labial and coronal, and a root whose left environment needs a labial segment fails after it (subsumption needs containment, not overlap; sillsdev/PanGloss#634).
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.

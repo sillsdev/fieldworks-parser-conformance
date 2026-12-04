@@ -1,0 +1,88 @@
+language: ExcludedClassesAnyOf
+inspired_by: ["a FieldWorks phonological rule whose Excluded features list names inflection classes"]
+sources: ["sillsdev/machine#668", "sillsdev/motif#954"]
+requires: [phonology]
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs on FieldWorks main 5215421cc4, not witnessed by a project. LoadLanguage puts every inflection class in one group with MatchType Any (181-190). LoadPhonologicalRule writes each right-hand side's ExclRuleFeatsRC into the subrule's ExcludedMprFeatures (2108) through LoadMprFeatures, which writes a chosen inflection class as the class and all its subclasses (2660-2673, LoadAllInflClasses 2643-2658). A stem gets the one class of its stem MSA (744-746).
+words:
+  - word: bok
+    note: >-
+      Reference defect (sillsdev/machine#668): bak should be excluded. prAO excludes classes A and B, but IsMatchExcluded excludes a word from an any group only when it carries both, so class A stem bak is rewritten.
+    parses:
+      - signature: "BAK|bok"
+        rules: [prAO]
+    exercises:
+      - "MPR features/groups"
+  - word: dok
+    note: "Reference defect: class B stem dak should be excluded but is rewritten too; one class is never both A and B."
+    parses:
+      - signature: "DAK|dok"
+        rules: [prAO]
+    exercises:
+      - "MPR features/groups"
+  - word: gok
+    note: "Control: class C is not named by the rule and is rewritten."
+    parses:
+      - signature: "GAK|gok"
+        rules: [prAO]
+    exercises:
+      - "MPR features/groups"
+  - word: bak
+    note: "Reference defect: bak should parse, since class A is excluded from the obligatory rule. The reference does not exclude it, so this form has no parse."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: dak
+    note: "Reference defect: dak should parse, since class B is excluded. The reference gives no parse."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: bek
+    note: "Control: prEI excludes the single class A, so class A stem bek keeps its e."
+    parses:
+      - signature: "BEK|bek"
+        rules: []
+    exercises:
+      - "MPR features/groups"
+  - word: dik
+    note: "Control: class B is not excluded by prEI, so dek is rewritten."
+    parses:
+      - signature: "DEK|dik"
+        rules: [prEI]
+    exercises:
+      - "MPR features/groups"
+  - word: bik
+    note: "Class A is excluded from prEI, so bek never becomes bik."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: dek
+    note: "Class B is not excluded, so dek is always rewritten to dik."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: myk
+    note: >-
+      Reference defect: muk should be excluded. prUY excludes icP and icP1, which is what FieldWorks writes for the parent class P with its subclass P1. The stem muk carries only P1, not both, so the reference rewrites it.
+    parses:
+      - signature: "MUK|myk"
+        rules: [prUY]
+    exercises:
+      - "MPR features/groups"
+  - word: nyk
+    note: "Reference defect: a stem of the parent class P should be excluded, but it carries only P, so the reference rewrites it too."
+    parses:
+      - signature: "NUK|nyk"
+        rules: [prUY]
+    exercises:
+      - "MPR features/groups"
+  - word: muk
+    note: "Reference defect: muk should parse, since P1 is excluded. The reference gives no parse."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: nuk
+    note: "Reference defect: nuk should parse, since P is excluded. The reference gives no parse."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
