@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- A phonological rule that excludes inflection classes. Read from FieldWorks main 5215421cc4. HCLoader
+     (Src/LexText/ParserCore/HCLoader.cs) puts every inflection class in one group with matchType any (LoadLanguage
+     181-190) and writes a rule's excluded rule features, class or exception feature, into the subrule's
+     excludedMPRFeatures (LoadPhonologicalRule 2108). An inflection class chosen as a rule feature is written as the
+     class and all its subclasses (LoadMprFeatures 2660-2673, LoadAllInflClasses 2643-2658).
+     FieldWorks means "none of these": LibLCM ExclRuleFeats is "the lexical entry must not contain ... any of the
+     feature names of this list". The reference (Machine MprFeatureSet.IsMatchExcluded, 85-91) excludes a word from
+     an any group only when it carries EVERY member named, and a stem carries one class (HCLoader 744-746), so two
+     or more excluded classes exclude no word. That is a reference defect (sillsdev/machine#668); the intended
+     answers are in status.yaml. Motif warns about it in sillsdev/motif#954.
+       prAO  a -> o before k, excludes icA and icB: should exclude both classes; the reference excludes neither.
+       prEI  e -> i before k, excludes icA only: a single class, so the rule is switched off for that class.
+       prUY  u -> y before k, excludes icP and its subclass icP1, as FieldWorks writes a parent class: should
+             exclude both; the reference excludes nothing. -->
+<HermitCrabInput>
+  <Language>
+    <Name>ExcludedClassesAnyOf</Name>
+    <PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech></PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="featId">
+        <Name>id</Name>
+        <Symbols>
+          <Symbol id="sA">a</Symbol>
+          <Symbol id="sO">o</Symbol>
+          <Symbol id="sE">e</Symbol>
+          <Symbol id="sI">i</Symbol>
+          <Symbol id="sU">u</Symbol>
+          <Symbol id="sY">y</Symbol>
+          <Symbol id="sB">b</Symbol>
+          <Symbol id="sD">d</Symbol>
+          <Symbol id="sG">g</Symbol>
+          <Symbol id="sK">k</Symbol>
+          <Symbol id="sM">m</Symbol>
+          <Symbol id="sN">n</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <MorphologicalPhonologicalRuleFeatures>
+      <MorphologicalPhonologicalRuleFeature id="icA">classA</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icB">classB</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icC">classC</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icP">classP</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icP1">classP1</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="icA icB icC icP icP1"><Name>inflClasses</Name></MorphologicalPhonologicalRuleFeatureGroup>
+    </MorphologicalPhonologicalRuleFeatures>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="sA" /></SegmentDefinition>
+        <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations><FeatureValue feature="featId" symbolValues="sO" /></SegmentDefinition>
+        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featId" symbolValues="sE" /></SegmentDefinition>
+        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featId" symbolValues="sI" /></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featId" symbolValues="sU" /></SegmentDefinition>
+        <SegmentDefinition id="cy"><Representations><Representation>y</Representation></Representations><FeatureValue feature="featId" symbolValues="sY" /></SegmentDefinition>
+        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations><FeatureValue feature="featId" symbolValues="sB" /></SegmentDefinition>
+        <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations><FeatureValue feature="featId" symbolValues="sD" /></SegmentDefinition>
+        <SegmentDefinition id="cg"><Representations><Representation>g</Representation></Representations><FeatureValue feature="featId" symbolValues="sG" /></SegmentDefinition>
+        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations><FeatureValue feature="featId" symbolValues="sK" /></SegmentDefinition>
+        <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations><FeatureValue feature="featId" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations><FeatureValue feature="featId" symbolValues="sN" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <SegmentNaturalClass id="ncA"><Name>A</Name><Segment segment="ca" /></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncE"><Name>E</Name><Segment segment="ce" /></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncU"><Name>U</Name><Segment segment="cu" /></SegmentNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prAO">
+        <Name>aToO</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncA" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule excludedMPRFeatures="icA icB">
+            <PhoneticOutput><PhoneticSequence><Segment segment="co" /></PhoneticSequence></PhoneticOutput>
+            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="ck" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prEI">
+        <Name>eToI</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncE" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule excludedMPRFeatures="icA">
+            <PhoneticOutput><PhoneticSequence><Segment segment="ci" /></PhoneticSequence></PhoneticOutput>
+            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="ck" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prUY">
+        <Name>uToY</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncU" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule excludedMPRFeatures="icP icP1">
+            <PhoneticOutput><PhoneticSequence><Segment segment="cy" /></PhoneticSequence></PhoneticOutput>
+            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="ck" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" phonologicalRules="prAO prEI prUY">
+        <Name>Main</Name>
+        <LexicalEntries>
+          <LexicalEntry partOfSpeech="posN" id="eBak" ruleFeatures="icA"><Allomorphs><Allomorph id="aBak"><PhoneticShape>bak</PhoneticShape></Allomorph></Allomorphs><MorphemeId>BAK</MorphemeId><Gloss>bak</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eDak" ruleFeatures="icB"><Allomorphs><Allomorph id="aDak"><PhoneticShape>dak</PhoneticShape></Allomorph></Allomorphs><MorphemeId>DAK</MorphemeId><Gloss>dak</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eGak" ruleFeatures="icC"><Allomorphs><Allomorph id="aGak"><PhoneticShape>gak</PhoneticShape></Allomorph></Allomorphs><MorphemeId>GAK</MorphemeId><Gloss>gak</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eBek" ruleFeatures="icA"><Allomorphs><Allomorph id="aBek"><PhoneticShape>bek</PhoneticShape></Allomorph></Allomorphs><MorphemeId>BEK</MorphemeId><Gloss>bek</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eDek" ruleFeatures="icB"><Allomorphs><Allomorph id="aDek"><PhoneticShape>dek</PhoneticShape></Allomorph></Allomorphs><MorphemeId>DEK</MorphemeId><Gloss>dek</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eMuk" ruleFeatures="icP1"><Allomorphs><Allomorph id="aMuk"><PhoneticShape>muk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MUK</MorphemeId><Gloss>muk</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eNuk" ruleFeatures="icP"><Allomorphs><Allomorph id="aNuk"><PhoneticShape>nuk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>NUK</MorphemeId><Gloss>nuk</Gloss></LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
