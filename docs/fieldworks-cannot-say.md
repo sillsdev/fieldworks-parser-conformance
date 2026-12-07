@@ -78,10 +78,10 @@ protocol's section 9 holds the rule that applies these to a test case.
 | 32 | The compound-rule options `inflectBeforeCompounding` and `deriveBeforeCompounding` | `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` write no such attribute and `AnalysisCompoundingRule.Apply` (`AnalysisCompoundingRule.cs:66-70`) keeps only a bare-root non-head. FieldWorks LT-22721 (open) proposes the inflection option; the derivation option is PanGloss's proposal, sillsdev/machine#676. Fixtures that set either are PanGloss-only until a loader writes them. | none |
 
 Rows 1 to 6, 8, 9, 10, 17 and 18 cover the 26 `No` rows of `fieldworks-producibility.tsv` (row 17
-holds nine, row 9 five, row 10 three, row 1 two, and rows 2 to 6, 8 and 18 one each). Rows 7, 11 to 16 and 19 to 31
+holds nine, row 9 five, row 10 three, row 1 two, and rows 2 to 6, 8 and 18 one each). Rows 7, 11 to 16 and 19 to 32
 are shapes that no per-attribute row can express: the usage-level and mechanical checks of the protocol's
 section 9 and the retirement record's list of what the suite no longer covers. Test cases were deleted for
-rows 1 to 5, 7 to 11 and 20; rows 6, 12 to 16, 19 and 21 to 31 cost no test case, though rows 24 and 27 cost
+rows 1 to 5, 7 to 11 and 20; rows 6, 12 to 16, 19 and 21 to 32 cost no test case, though rows 24 and 27 cost
 words.
 
 `fieldworks-writable-shapes.tsv` is the census behind rows 11 to 28: for each rule kind (slot rule, unslotted

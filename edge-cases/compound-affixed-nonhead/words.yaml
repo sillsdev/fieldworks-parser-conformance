@@ -3,44 +3,44 @@ inspired_by: ["noun-noun compounds in a noun-class language where each member ke
 sources:
   - "SIL.Machine HermitCrab AnalysisCompoundingRule.Apply keeps a split only if the non-head is a bare root (AnalysisCompoundingRule.cs:66-70)"
   - "FieldWorks LT-22721 (open): options to inflect before compounding"
-  - "sillsdev/machine#676: PanGloss's proposed option to derive before compounding"
+  - "sillsdev/machine#676: an option to derive before compounding"
 requires: []
 fieldworks_producible_notes: >-
   Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. The compound rule is what LoadEndoCompoundingRule writes; the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
 words:
   - word: mkal-mtum
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
   - word: mtum-mkal
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
   - word: mtum-mtum
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
   - word: mtum-nsop
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
   - word: nsop-mtum
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
   - word: nsop-nsop
     note: >-
-      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
