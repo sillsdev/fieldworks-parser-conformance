@@ -1,8 +1,9 @@
 language: CompoundAffixedNonhead
 inspired_by: ["noun-noun compounds in a noun-class language where each member keeps its class prefix (synthetic, invented forms)"]
 sources:
-  - "SIL.Machine HermitCrab AnalysisCompoundingRule.Apply keeps a split only if the non-head is a bare root (AnalysisCompoundingRule.cs:61-66)"
+  - "SIL.Machine HermitCrab AnalysisCompoundingRule.Apply keeps a split only if the non-head is a bare root (AnalysisCompoundingRule.cs:66-70)"
   - "FieldWorks LT-22721 (open): options to inflect before compounding"
+  - "sillsdev/machine#676: PanGloss's proposed option to derive before compounding"
 requires: []
 fieldworks_producible_notes: >-
   Read from HCLoader.cs, not witnessed by a project. The compound rule is what LoadEndoCompoundingRule writes; the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
@@ -12,37 +13,37 @@ words:
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: mtum-mkal
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: mtum-mtum
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: mtum-nsop
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: nsop-mtum
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: nsop-nsop
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour; PanGloss reads an opt-in rule option that parses it (docs/divergences/143 in PanGloss).
     expect_fail: true
     exercises:
-      - "CompoundingRule > feeds affixation"
+      - "CompoundingRule > non-head carries an affix"
   - word: mtum
     note: >-
       Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
@@ -50,7 +51,7 @@ words:
       - signature: "NCA+TUM|mtum"
         rules: ["rA"]
         exercises:
-          - "CompoundingRule > feeds affixation"
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
   - word: nsop
     note: >-
       Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
@@ -58,7 +59,7 @@ words:
       - signature: "NCB+SOP|nsop"
         rules: ["rB"]
         exercises:
-          - "CompoundingRule > feeds affixation"
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
   - word: mkal-tum
     note: >-
       Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.

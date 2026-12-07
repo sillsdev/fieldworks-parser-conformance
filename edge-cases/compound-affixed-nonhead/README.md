@@ -1,6 +1,6 @@
 # compound-affixed-nonhead
 
-A compound whose non-head member carries a class prefix has no parse in the reference build: `AnalysisCompoundingRule.Apply` keeps a split only if the non-head is a bare root (`AnalysisCompoundingRule.cs:61-66`). XAmple parses it, and FieldWorks LT-22721 proposes opt-in options on the compound rule. Forms are invented.
+A compound whose non-head member carries a class prefix has no parse in the reference build: `AnalysisCompoundingRule.Apply` keeps a split only if the non-head is a bare root (`AnalysisCompoundingRule.cs:66-70`). XAmple parses it, and FieldWorks LT-22721 proposes opt-in options on the compound rule. Forms are invented.
 
 | Word | Shape | Result |
 |---|---|---|
