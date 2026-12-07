@@ -6,7 +6,8 @@
     <!-- Synthetic. One noun category, one head feature (case: nom, ill), one stem name snIll whose single region is case=ill.
          crN is an endocentric head-last compound rule (HCLoader.cs LoadEndoCompoundingRule). Entry LST has a default allomorph dan and a
          stem-named allomorph da (stemName snIll). Entry KOR has no stem names (control). ILL assigns case=ill; PX assigns nothing (a possessive that carries no features).
-         The question: is the non-head member's stem name checked against the whole word (head's case included)? -->
+         The question: is the non-head member's stem name checked against the whole word (head's case included)?
+         MON is a head-side control with the same two allomorphs as LST (mon, and mo with snIll). TAV and PEM mirror a language whose compound first members take an oblique stem: TAV has a default tavlu and an oblique stem tavllu (stemName snIll) and is the left member of PEM. -->
     <PartsOfSpeech>
       <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
     </PartsOfSpeech>
@@ -34,6 +35,11 @@
         <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cr"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cv"><Representations><Representation>v</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -82,6 +88,21 @@
             <Allomorphs><Allomorph id="aLd"><PhoneticShape>dan</PhoneticShape></Allomorph><Allomorph id="aLs" stemName="snIll"><PhoneticShape>da</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>LST</MorphemeId>
             <Gloss>lst</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eM" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="eMd"><PhoneticShape>mon</PhoneticShape></Allomorph><Allomorph id="eMs" stemName="snIll"><PhoneticShape>mo</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MON</MorphemeId>
+            <Gloss>mon</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eG" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="eGd"><PhoneticShape>tavlu</PhoneticShape></Allomorph><Allomorph id="eGs" stemName="snIll"><PhoneticShape>tavllu</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TAV</MorphemeId>
+            <Gloss>tav</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eS" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="eSd"><PhoneticShape>pemra</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PEM</MorphemeId>
+            <Gloss>pem</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eK" partOfSpeech="posN">
             <Allomorphs><Allomorph id="aK"><PhoneticShape>kor</PhoneticShape></Allomorph></Allomorphs>

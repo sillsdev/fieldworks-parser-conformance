@@ -512,3 +512,35 @@ exceptions:
     ref_type: issue
     affects: loader
     reason: "FieldWorks will let a compound member exclude an exception feature (head input excludedMPRFeatures); HCLoader writes only the part of speech and required production restrictions today"
+  - case: edge-cases/compound-nonhead-stem-name
+    word: "dangilii"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "owner ruling on machine#663 (PanGloss#884, option E; PanGloss docs/divergences/142): a compound non-head's excluded stem names are checked against its own features (the owner's rule; XAmple checks nothing on a non-head); derived from the grammar under the ruling, no fixed build: the bare non-head carries no case, so snIll does not exclude its default allomorph (dan / tavlu); ILL attaches to the head or to the compound, hence two identical signatures Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "LST+GIL+ILL|dangilii; LST+GIL+ILL|dangilii"
+  - case: edge-cases/compound-nonhead-stem-name
+    word: "dagilma"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "owner ruling on machine#663 (PanGloss#884, option E; PanGloss docs/divergences/142): a compound non-head's required stem name is not enforced, as XAmple's MEC waiver for a stem-named allomorph beside another root (FxtM3ParserToXAmpleLex.xsl 864-883, FieldWorks 936ae91fe7); derived from the grammar under the ruling, no fixed build: the stem-named non-head allomorph (da / tavllu) is not required to match the word, which PX leaves outside snIll; PX attaches to the head or to the compound, hence two identical signatures Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "LST+GIL+PX|dagilma; LST+GIL+PX|dagilma"
+  - case: edge-cases/compound-nonhead-stem-name
+    word: "tavllupemrama"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "owner ruling on machine#663 (PanGloss#884, option E; PanGloss docs/divergences/142): a compound non-head's required stem name is not enforced, as XAmple's MEC waiver for a stem-named allomorph beside another root (FxtM3ParserToXAmpleLex.xsl 864-883, FieldWorks 936ae91fe7); derived from the grammar under the ruling, no fixed build: the stem-named non-head allomorph (da / tavllu) is not required to match the word, which PX leaves outside snIll; PX attaches to the head or to the compound, hence two identical signatures Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "TAV+PEM+PX|tavllupemrama; TAV+PEM+PX|tavllupemrama"
+  - case: edge-cases/compound-nonhead-stem-name
+    word: "tavlupemraii"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "owner ruling on machine#663 (PanGloss#884, option E; PanGloss docs/divergences/142): a compound non-head's excluded stem names are checked against its own features (the owner's rule; XAmple checks nothing on a non-head); derived from the grammar under the ruling, no fixed build: the bare non-head carries no case, so snIll does not exclude its default allomorph (dan / tavlu); ILL attaches to the head or to the compound, hence two identical signatures Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "TAV+PEM+ILL|tavlupemraii; TAV+PEM+ILL|tavlupemraii"
