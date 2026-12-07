@@ -16,7 +16,7 @@ The list has 192 test cases: 6 languages and 186 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-118 core, 25 regression, 59 extended.
+118 core, 26 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -60,6 +60,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/compound-after-an-insertion-keeps-the-bare-node` | regression | 757 words |
 | `edge-cases/compound-allomorph-identity` | extended |  |
 | `edge-cases/compound-max-applications` | core | carries CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
+| `edge-cases/compound-nonhead-prod-restriction-stacked` | regression | only test case citing pangloss#890 |
 | `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound non-head member |
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
@@ -236,7 +237,7 @@ All 183 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **65 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **66 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -277,6 +278,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/duplicate-slot-name`
 - `edge-cases/empty-required-template-slot`
 - `edge-cases/feature-gating-breadth`
+- `edge-cases/compound-nonhead-prod-restriction-stacked`
 - `edge-cases/compound-nonhead-stem-name`
 - `edge-cases/compound-output-inflection-class`
 - `edge-cases/fieldworks-compound-rules`
@@ -448,6 +450,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (36 words).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem-named allomorph is checked against the whole word's features (the head's case): the default allomorph is excluded, the stem-named one parses (5 words).
+- `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890).
 - `edge-cases/compound-output-inflection-class`: [XAmple] the inflection class a compound rule gives its output decides which class-restricted suffix applies to the compound; a root with no class gets neither (6 words).
 - `edge-cases/head-ambiguous-compounding`: [XAmple] compounds in which either root could be the head.
 - `edge-cases/recursive-endocentric-compounding`: [XAmple] a compounding rule that applies to its own output.
