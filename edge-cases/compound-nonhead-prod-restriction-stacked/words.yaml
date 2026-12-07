@@ -1,0 +1,79 @@
+language: CompoundNonheadProdRestrictionStacked
+inspired_by: ["Tamil N+V compound rule with a non-head exception feature, as in sillsdev/PanGloss#890 (synthetic, not modeling the language)"]
+sources:
+  - "SIL.Machine HermitCrab AnalysisCompoundingRule (NonHeadProdRestrictMprFeatures, checked against each first-member root allomorph)"
+  - "sillsdev/PanGloss#890"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. LoadEndoCompoundingRule writes a head-last compound rule with headPartsOfSpeech and nonHeadPartsOfSpeech from the rule's two MSAs and nonHeadProdRestrictionsMprFeatures from the non-head MSA's exception features; the root's exception features become its ruleFeatures; the suffixes are plain affix rules on the verb category.
+words:
+  - word: belsum
+    note: Control. BEL carries the non-head exception feature mprC, so it may be the first member of the compound with the verb SUM.
+    parses:
+      - signature: "BEL+SUM|belsum"
+        rules: ["crNV"]
+        exercises:
+          - "CompoundingRule"
+  - word: belsumta
+    note: Control. The allowed compound with the suffix TA, which attaches to the compound or to the head before it compounds, so two identical signatures with the two rule orders.
+    parses:
+      - signature: "BEL+SUM+TA|belsumta"
+        rules: ["crNV", "sufTa"]
+        exercises:
+          - "CompoundingRule"
+      - signature: "BEL+SUM+TA|belsumta"
+        rules: ["sufTa", "crNV"]
+        exercises:
+          - "CompoundingRule"
+  - word: belsumne
+    note: Control. The allowed compound with the suffix NE, which attaches to the compound or to the head before it compounds, so two identical signatures with the two rule orders.
+    parses:
+      - signature: "BEL+SUM+NE|belsumne"
+        rules: ["crNV", "sufNe"]
+        exercises:
+          - "CompoundingRule"
+      - signature: "BEL+SUM+NE|belsumne"
+        rules: ["sufNe", "crNV"]
+        exercises:
+          - "CompoundingRule"
+  - word: belsumlo
+    note: Control. The allowed compound with the suffix LO, which attaches to the compound or to the head before it compounds, so two identical signatures with the two rule orders.
+    parses:
+      - signature: "BEL+SUM+LO|belsumlo"
+        rules: ["crNV", "sufLo"]
+        exercises:
+          - "CompoundingRule"
+      - signature: "BEL+SUM+LO|belsumlo"
+        rules: ["sufLo", "crNV"]
+        exercises:
+          - "CompoundingRule"
+  - word: kotsum
+    note: KOT carries no exception feature, so the compound rule refuses it as a first member. Zero parses.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: kotsumta
+    note: The same refused first member with one verbal suffix on the head. Zero parses; every partly stripped word still offers the split kot+sumta.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: kotsumtane
+    note: Two stacked suffixes after the refused first member. Zero parses. An engine that walks the head of each split before reading the first member's exception feature spends more work here than on kotsumta, and the answer is unchanged.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: kotsumtanelo
+    note: Three stacked suffixes after the refused first member. Zero parses (the discriminating word for pruning on the first member's exception feature before the head is walked).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: kottostane
+    note: A refused first member with the other verb root TOS and two suffixes. Zero parses.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: belkotsum
+    note: Both nouns before the verb. The first member BEL is allowed, but the head kotsum is not a verb (the rule is not recursive). Zero parses.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
