@@ -1,0 +1,19 @@
+# Synthetic; no real language. su is a variant of mo, whose only stem allomorph is abstract; HCLoader skips that allomorph
+# (HCLoader.cs:556) but still loads su under mo's MSA (HCLoader.cs:639-668, 782-856).
+language: VariantOfAbstractOnlyMainEntry
+inspired_by: ["a variant of an entry whose only stem allomorph is abstract is still loaded under the main entry's MSA"]
+sources: ["HCLoader.cs:556 (abstract allomorph skipped)", "HCLoader.cs:639-668 (LoadLexEntries)", "HCLoader.cs:782-856 (LoadLexEntryOfVariant)"]
+requires: []
+words:
+  - word: su
+    note: >-
+      The variant su of the abstract-only main entry mo parses under mo's Noun MSA, with mo's morpheme name.
+    parses:
+      - signature: "MO|su"
+        rules: []
+        exercises: ["Variant entries (sense-less entry loaded under its component entry's MSA)"]
+  - word: mo
+    note: >-
+      Control: the abstract-only main entry has no loadable allomorph, so its own form has no analysis.
+    expect_fail: true
+    exercises: ["Variant entries (sense-less entry loaded under its component entry's MSA)"]
