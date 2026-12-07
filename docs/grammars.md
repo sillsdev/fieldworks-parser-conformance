@@ -16,7 +16,7 @@ The list has 192 test cases: 6 languages and 186 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-119 core, 26 regression, 59 extended.
+120 core, 26 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -217,6 +217,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-clitic-typed-form` | extended |  |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
+| `edge-cases/variant-of-abstract-only-main-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
@@ -238,7 +239,7 @@ All 183 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **67 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **68 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -311,6 +312,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/template-category-sharing`
 - `edge-cases/variant-clitic-typed-form`
 - `edge-cases/variant-complex-form-ref-senseless-entry`
+- `edge-cases/variant-of-abstract-only-main-entry`
 - `languages/suffixing-evidential-adjacency-chain`
 - `edge-cases/zero-width-morpheme-identity`
 
@@ -435,6 +437,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/guess-roots-settings`: root guessing turned on and off for the same words.
 - `edge-cases/loader-pattern-shapes`: [XAmple] lexical entries whose shape names a natural class.
 - `edge-cases/variant-complex-form-ref-senseless-entry`: [XAmple] a sense-less entry whose only entry ref is a complex-form ref, which HCLoader loads as a variant of its component (PanGloss#174).
+- `edge-cases/variant-of-abstract-only-main-entry`: [XAmple] a variant whose main entry has only an abstract stem allomorph is still loaded under the main entry's MSA, while the main entry's own form has no analysis (2 words; sillsdev/PanGloss#926, #927).
 
 ## Ad hoc prohibitions
 
