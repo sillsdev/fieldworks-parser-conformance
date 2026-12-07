@@ -38,3 +38,5 @@ edge-cases/pos-scoped-deletion-blocks-metathesis	mrSimpleMeta	Only the analysis 
 edge-cases/pos-scoped-deletion-blocks-metathesis	mrComplexMeta	Only the analysis of mu+i uses mrComplexMeta, and the C# oracle gives it no parse (sillsdev/machine#649), so no recorded parse uses it; the rule becomes exercised when #649 is fixed and MI+3SGU|mu+?i joins the recorded rows.
 edge-cases/pos-scoped-deletion-blocks-metathesis	mrUSuffix	Only the analysis of mu+i uses the suffix mrUSuffix, and the C# oracle gives it no parse (sillsdev/machine#649), so no recorded parse uses it; the rule becomes exercised when #649 is fixed.
 edge-cases/bad-data-metathesis-skipped-switch	mrLost	Names the skipped duplicate phoneme as a switch, so the loader drops the rule; no word can exercise it.
+edge-cases/compound-affixed-nonhead	rcA	The non-final prefix template applies to a non-head only under a rule option the reference does not read; every word that would use it is an expect_fail.
+edge-cases/compound-affixed-nonhead	rcB	The same non-final prefix template's second prefix; unexercised for the same reason.

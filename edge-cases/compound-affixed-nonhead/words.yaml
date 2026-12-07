@@ -1,0 +1,78 @@
+language: CompoundAffixedNonhead
+inspired_by: ["noun-noun compounds in a noun-class language where each member keeps its class prefix (synthetic, invented forms)"]
+sources:
+  - "SIL.Machine HermitCrab AnalysisCompoundingRule.Apply keeps a split only if the non-head is a bare root (AnalysisCompoundingRule.cs:66-70)"
+  - "FieldWorks LT-22721 (open): options to inflect before compounding"
+  - "sillsdev/machine#676: an option to derive before compounding"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. The compound rule is what LoadEndoCompoundingRule writes; the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
+words:
+  - word: mkal-mtum
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: mtum-mkal
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: mtum-mtum
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: mtum-nsop
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: nsop-mtum
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: nsop-nsop
+    note: >-
+      Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > non-head carries an affix"
+  - word: mtum
+    note: >-
+      Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
+    parses:
+      - signature: "NCA+TUM|mtum"
+        rules: ["rA"]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+  - word: nsop
+    note: >-
+      Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
+    parses:
+      - signature: "NCB+SOP|nsop"
+        rules: ["rB"]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+  - word: mkal-tum
+    note: >-
+      Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
+    parses:
+      - signature: "NCA+KAL+TUM|mkal-tum"
+        rules: ["cr1", "rA"]
+        exercises:
+          - "CompoundingRule > feeds affixation"
+  - word: nsop-tum
+    note: >-
+      Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
+    parses:
+      - signature: "NCB+SOP+TUM|nsop-tum"
+        rules: ["cr1", "rB"]
+        exercises:
+          - "CompoundingRule > feeds affixation"

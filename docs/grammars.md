@@ -16,7 +16,7 @@ The list has 192 test cases: 6 languages and 186 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-120 core, 26 regression, 59 extended.
+121 core, 26 regression, 59 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -57,6 +57,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/clitic-proclitic-after-final-template` | core | carries Clitics stratum: clitic designation by stratum name alone |
 | `edge-cases/clitic-rule-designation` | extended |  |
 | `edge-cases/clitic-stem-entry` | extended |  |
+| `edge-cases/compound-affixed-nonhead` | core | carries CompoundingRule > feeds affixation, CompoundingRule > non-head carries an affix |
 | `edge-cases/compound-after-an-insertion-keeps-the-bare-node` | regression | 757 words |
 | `edge-cases/compound-allomorph-identity` | extended |  |
 | `edge-cases/compound-head-excluded-exception-feature` | core | carries CompoundingRule > head excluded exception feature |
@@ -183,7 +184,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-compound-affix-feeds` | regression | 372 words |
 | `edge-cases/spelling-coverage-compound-allomorphs` | core | carries CompoundingRule > allomorph identity |
 | `edge-cases/spelling-coverage-compound-depth-limit` | core | carries CompoundingRule > depth limit |
-| `edge-cases/spelling-coverage-compound-depth-medial-suffix` | core | carries CompoundingRule > depth limit, CompoundingRule > feeds affixation |
+| `edge-cases/spelling-coverage-compound-depth-medial-suffix` | core | carries CompoundingRule > depth limit |
 | `edge-cases/spelling-coverage-compound-depth-mpr-output` | core | carries CompoundingRule > MPR on the compound |
 | `edge-cases/spelling-coverage-compound-depth-prefix-zone` | extended |  |
 | `edge-cases/spelling-coverage-compound-depth4` | extended |  |
@@ -239,7 +240,7 @@ All 183 conformance and 16 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **68 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **69 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
 `requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
 
@@ -264,6 +265,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/clitic-rule-designation`
 - `edge-cases/clitic-stem-entry`
 - `edge-cases/class-conditioned-allomorph-does-not-block`
+- `edge-cases/compound-affixed-nonhead`
 - `edge-cases/compound-max-applications` (needs `morpher-settings`)
 - `edge-cases/compounding-breadth` (needs `morpher-settings`)
 - `edge-cases/compounding-non-recursive`
@@ -454,6 +456,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compound-max-applications`: [XAmple] a recursive compounding rule capped at two applications, with the root limit raised to four (7 words).
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (36 words).
+- `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse (10 words; FieldWorks LT-22721).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem-named allomorph is checked against the whole word's features (the head's case): the default allomorph is excluded, the stem-named one parses (5 words).
 - `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890).
 - `edge-cases/compound-head-excluded-exception-feature`: [XAmple] a compound rule whose head input excludes an exception feature (aspirational: Jira LT-22941, HCLoader cannot write it yet): a barred root cannot head the compound, may be its first member, and parses alone (7 words).
