@@ -7,9 +7,9 @@
       A variant whose main entry has only abstract stem allomorphs is still loaded.
       In FieldWorks the stem mo is an entry with one Noun MoStemMsa and one stem allomorph, which is abstract. Its sibling su is an entry
       with no senses and no MSAs, one concrete stem allomorph, and one variant LexEntryRef whose component is mo. HCLoader skips the abstract
-      allomorph (LoadAllomorphs, HCLoader.cs:556), so mo contributes no allomorph to its own entry, but LoadLexEntries walks su's entry ref and
-      LoadLexEntryOfVariant (HCLoader.cs:782-856) loads su once under mo's Noun MSA with su's own allomorphs and mo's morpheme name. This
-      grammar is that per-copy form: one entry su, part of speech Noun, morpheme name MO; mo itself has no entry.
+      allomorph (IsValidLexEntryForm, HCLoader.cs:598; LoadLexEntries runs only when stemAllos.Count > 0, HCLoader.cs:279-299), so mo contributes no allomorph to its own entry, but LoadLexEntries walks su's entry ref and
+      LoadLexEntryOfVariant (HCLoader.cs:782-856) loads su once under mo's Noun MSA with su's own allomorphs and mo's sense gloss (HCLoader.cs:811, 959). This
+      grammar is that per-copy form: one entry su, part of speech Noun, gloss MO; mo itself has no entry.
     -->
     <PartsOfSpeech>
       <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
