@@ -1,0 +1,54 @@
+language: CompoundHeadExcludedExceptionFeature
+inspired_by: ["synthetic compounding probe for an excluded exception feature on the head of a compound (not modeling any language)"]
+sources:
+  - "SIL.Machine HermitCrab CompoundingSubrule.ExcludedMprFeatures (SynthesisCompoundingRule)"
+  - "FieldWorks Jira LT-22941"
+requires: []
+fieldworks_producible_notes: >-
+  Aspirational under ADR 0001. LoadEndoCompoundingRule (HCLoader.cs 1891) sets only the part of speech and the required production restrictions on a member, so FieldWorks cannot write HeadMorphologicalInput excludedMPRFeatures today; Jira LT-22941 asks for an excluded exception feature on a compound member. The rest is the loader's shape: a head-last endocentric rule, exception features as the exceptionFeatures group, an unordered stratum.
+words:
+  - word: bor
+    note: "Control. The barred root alone is an ordinary root; the exclusion concerns only its use as a compound head."
+    parses:
+      - signature: "BAR|bor"
+        rules: []
+        exercises:
+          - "CompoundingRule > head excluded exception feature"
+  - word: kul
+    note: "Control. A root without the exception feature alone."
+    parses:
+      - signature: "OKA|kul"
+        rules: []
+        exercises:
+          - "CompoundingRule > head excluded exception feature"
+  - word: tabkul
+    note: "An allowed head: neither member carries mprBar, so the compound parses."
+    parses:
+      - signature: "OKB+OKA|tabkul"
+        rules: ["crNN"]
+        exercises:
+          - "CompoundingRule > head excluded exception feature"
+  - word: tabbor
+    note: "The head BOR carries mprBar, which the head input excludes. Zero parses (an engine that ignores the exclusion parses it)."
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > head excluded exception feature"
+  - word: borkul
+    note: "The barred root BOR as the first member. The exclusion is on the head only, so this parses."
+    parses:
+      - signature: "BAR+OKA|borkul"
+        rules: ["crNN"]
+        exercises:
+          - "CompoundingRule > head excluded exception feature"
+  - word: kulgis
+    note: "A second barred root as head. Zero parses."
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > head excluded exception feature"
+  - word: gistab
+    note: "A second barred root as the first member: parses."
+    parses:
+      - signature: "BAR2+OKB|gistab"
+        rules: ["crNN"]
+        exercises:
+          - "CompoundingRule > head excluded exception feature"

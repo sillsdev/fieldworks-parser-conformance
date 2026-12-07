@@ -506,3 +506,9 @@ exceptions:
     affects: engine
     reason: "patched-build run (MprFeatureSet.cs:86 group.All -> group.Any on 002bef18), LCM ExclRuleFeats definition"
     intended: "NUK|nuk"
+  - case: edge-cases/compound-head-excluded-exception-feature
+    kind: pending-upstream
+    ref: "jira:LT-22941"
+    ref_type: issue
+    affects: loader
+    reason: "FieldWorks will let a compound member exclude an exception feature (head input excludedMPRFeatures); HCLoader writes only the part of speech and required production restrictions today"
