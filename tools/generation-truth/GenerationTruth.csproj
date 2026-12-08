@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk" InitialTargets="NeedMachineDir">
+  <!-- Built against a sillsdev/machine checkout named by -p:MachineDir=<path> or the MACHINE_DIR environment variable.
+       No default: the build stops when neither is set, so the answers always say which engine source they came from. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <MachineDir Condition="'$(MachineDir)' == ''">$(MACHINE_DIR)</MachineDir>
+  </PropertyGroup>
+  <Target Name="NeedMachineDir">
+    <Error Condition="'$(MachineDir)' == ''" Text="Set MACHINE_DIR (or -p:MachineDir=) to the sillsdev/machine checkout to build against: the reference.commit checkout, or the #670 stack for #670 rows." />
+  </Target>
+  <ItemGroup><AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MachineDir</_Parameter1><_Parameter2>$(MachineDir)</_Parameter2></AssemblyAttribute></ItemGroup>
+  <ItemGroup Condition="'$(MachineDir)' != ''">
+    <ProjectReference Include="$(MachineDir)/src/SIL.Machine.Morphology.HermitCrab/SIL.Machine.Morphology.HermitCrab.csproj" />
+  </ItemGroup>
+</Project>
