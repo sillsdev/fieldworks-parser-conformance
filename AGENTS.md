@@ -178,13 +178,16 @@ the links and the privacy lint.
   tests read this clone when `HC_CONFORMANCE_SUITE=<path to this clone>` is set).
   This repository cannot run an engine; CI here proves the files are well formed, not that an engine agrees
   with them.
-- Before you land, run sillsdev/machine #615's conformance gate tests against your branch. They check shape
+- Before you land, run Machine's conformance gate tests against your branch. They check shape
   producibility, `exercises:` labels, `blocked_by` rule ids and rule attribution, none of which the scripts above
-  see, and the pin in `conformance.commit` hides a failure until someone bumps it. In a checkout of machine #615
-  (`git fetch origin pull/658/head`, the #615 runner plus the status.yaml reader, until #658 lands), with `HC_CONFORMANCE_SUITE=<path to this clone>`, run
+  see, and the pin in `conformance.commit` hides a failure until someone bumps it. Check out the machine commit
+  named in this repository's `reference.commit` (detached), the tree the `reference-engine` job builds. Do not use
+  a machine pull request head: they lag the loader changes the fixtures need. With
+  `HC_CONFORMANCE_SUITE=<path to this clone>`, run
   `dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"`
-  (71 tests) and do not land on a failure. A failure that is the test's expectation going stale, not your data, is
-  fixed in that pull request instead, and you say so.
+  (71 tests at the time of writing, all passing on `main`) and do not land on a failure. A failure that is the
+  test's expectation going stale, not your data, is fixed in the machine pull request that owns the test, and you
+  say so.
 - CI builds the engine at `reference.commit` (the `reference-engine` job) and runs its self-check, the stress
   self-check and `--check-manifest` against your branch. A change that needs an engine fix bumps `reference.commit`
   to the machine commit that has it. A test case that waits on an unmerged engine fix gets a `pending-upstream` row in `status.yaml`.
