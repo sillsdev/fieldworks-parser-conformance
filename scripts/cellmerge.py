@@ -11,7 +11,7 @@ import sys, json, copy, re, os
 from lxml import etree
 import yaml
 
-LOWER_POOL = "bdfghjklmnopqrsvwxz" + "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ" + "aceituy"
+LOWER_POOL = "bdfghjklmnopqrsvwxz" + "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ" + "aceituy" + "αβγδεζηθικλμνξοπρστυφχψω" + "абвгдежзийклмнопрстуфхцчшщ"
 UPPER_POOL = "HJKLMNPQRWXYZVUBDE"
 TEXT_TAGS = ("Representation", "PhoneticShape")
 CONTAINERS = ("BoundaryDefinitions", "PartsOfSpeech", "PhonologicalFeatureSystem", "SegmentDefinitions", "NaturalClasses",
