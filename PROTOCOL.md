@@ -750,6 +750,12 @@ exceptions:
   reference in its own repository, citing the row and the upstream issue, and removes it when the row closes. A
   `pending-upstream` test case runs against the upstream PR's results. Consumer divergences still never enter
   `status.yaml`.
+- A `reference-defect` row whose `intended` picks between behaviours that are each defensible cites the owner's
+  ruling: `reason` contains the exact text `Owner ruling: <URL>`, the URL being the owner's comment on the upstream
+  issue, `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` with `<owner>/<repo>#<N>` equal to the
+  row's `ref` ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md)). A row where the reference is plainly
+  broken needs none. `suite.py check` validates the form, the issue and the kind; the LAND review enforces that a
+  choice row has one. No key carries it, so a strict reader of `status.yaml` is unaffected.
 - `status.yaml` is optional and additive for the reference's own gate. `words.yaml` has no `upstream` key.
 - `allows_never_shape()` in `scripts/upstream.py` is the producibility rule that the machine
   `FieldWorksProducibleShape` gate applies to the rows of a test case; fpc itself has no caller.

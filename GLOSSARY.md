@@ -37,6 +37,14 @@ _Avoid_: known limitation, aspirational, divergence (unqualified)
 A difference a consumer records in its own repo.
 _Avoid_: divergence (unqualified)
 
+**Intended answer**:
+The answer the reference should give for a word where it has a reference defect; consumers are graded against it.
+_Avoid_: expected result (that is the reference's actual output), fixed answer
+
+**Ruling**:
+The owner's statement, posted on the upstream issue, that picks the intended answer where more than one behaviour is defensible.
+_Avoid_: decision (unqualified), verdict
+
 ## Value and structure
 
 **Behaviour label**:

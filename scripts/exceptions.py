@@ -64,6 +64,29 @@ def intended_problems(intended: str, expected: list) -> list:
     return []
 
 
+RULING = "Owner ruling:"
+RULING_URL = re.compile(r"^ (https://github\.com/([\w.-]+/[\w.-]+)/issues/(\d+)#issuecomment-\d+)(?![\w#/-])")
+
+
+def ruling_problems(row: dict) -> list:
+    """Why an `Owner ruling:` in a row's reason is not a citation of the owner's comment on the row's own issue (ADR 0012).
+    Each occurrence must be followed by `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` with
+    `<owner>/<repo>#<N>` equal to the row's `ref`. Only a reference-defect row with `intended` may carry one."""
+    reason = row["reason"]
+    if RULING not in reason:
+        return []
+    if row["kind"] != "reference-defect" or "intended" not in row:
+        return [f"`{RULING}` appears only on a reference-defect row that has `intended` (ADR 0012)"]
+    found = []
+    for m in re.finditer(re.escape(RULING), reason):
+        url = RULING_URL.match(reason[m.end():])
+        if not url:
+            found.append(f"`{RULING}` must be followed by a URL of the form https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>")
+        elif f"{url.group(2)}#{url.group(3)}" != row["ref"]:
+            found.append(f"`{RULING}` cites {url.group(2)}#{url.group(3)}, and the row's ref is {row['ref']}")
+    return found
+
+
 def problems(path=STATUS, cases=None) -> list:
     from jsonschema import Draft202012Validator
 
@@ -88,6 +111,7 @@ def problems(path=STATUS, cases=None) -> list:
             found.append(f"{where}: the test case has no such word")
         elif "word" in row:
             found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], cases[row["case"]][row["word"]]))
+        found.extend(f"{where}: {m}" for m in ruling_problems(row))
         key = (row["case"], row.get("word"), row["ref"])
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")

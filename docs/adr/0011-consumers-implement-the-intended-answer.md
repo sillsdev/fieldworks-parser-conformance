@@ -2,6 +2,8 @@
 
 Status: accepted (owner, 2026-12-02); amends [ADR 0002](0002-reference-is-the-only-source-of-expected-results.md) and [ADR 0007](0007-exceptions-live-in-status-yaml.md)
 
+Amended 2026-12-07: a row that picks between defensible behaviours cites the owner's ruling; see [ADR 0012](0012-rulings-for-reference-defect-rows.md).
+
 ## Context
 
 When the reference gets a word wrong, ADR 0002 keeps the C# result as the expected result and records the intended answer only in `status.yaml`, as free prose (`intended: R2 (and NU0+R2)`). [PROTOCOL.md](../../PROTOCOL.md) section 12 said PanGloss ignores that file, and ADR 0007 keeps a consumer's own differences in the consumer's repository. Taken together, a consumer passed only by matching the C# bug. The owner's rule is the reverse: when Machine's HermitCrab is wrong, PanGloss does what Machine will do once it is fixed.
