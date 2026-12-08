@@ -73,7 +73,7 @@ Take the first rung that fits. Paste the evidence into the commit body.
    shows none), or a **named bug** (an issue id and the word whose result differs on the bug build). A
    language profile also needs typological territory none of the existing profiles covers.
 
-A staged family or a matrix is one test case with one cell per member (a rebuild merge in
+A family of related cases (a staged family, a matrix, or every case an upstream change needs) goes into one grammar, two at most, with more words rather than more grammars: give each case its own roots, affixes or target segments so the cases do not interact, and name the rung-4 reason for any further grammar (owner, 2026-12-08). A staged family or a matrix is one test case with one cell per member (a rebuild merge in
 [maintaining.md](maintaining.md)). A new id must not be a retired id of a different test case (`docs/renames.tsv`); restoring the same retired test case under its old id is allowed.
 Done when the commit body names the rung, its evidence and, for rungs 4 and 5, the reason.
 
@@ -81,7 +81,7 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
 
 1. **Producibility.** Name the `HCLoader.cs` function that writes each behaviour (AGENTS.md section 1). The
    only exception is ADR 0001's pending-upstream allowance.
-2. **Minimal grammar.** Start from the nearest sibling and vary **one feature**. Remove every element no word
+2. **Minimal grammar.** Minimal means the fewest grammars for the family (section 2), then the fewest elements in each. Start from the nearest sibling and vary **one feature**. Remove every element no word
    needs. Reduce a generator finding the same way.
 3. **Words.** At least one **detecting word** and one **control**, each with its behaviour label (ADR 0008). Take the label from `constructs.txt` or `labels.tsv`; admit a new child label there, with the labels you checked it against, only when it names something no existing label does.
    Show both by mutation: change the varying feature, run `--propose`, confirm the detecting word's result
