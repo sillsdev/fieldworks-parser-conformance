@@ -36,6 +36,27 @@ class Problems(unittest.TestCase):
     def test_valid_rows_have_no_problems(self):
         self.assertEqual(self.check(doc(CASE_ROW, WORD_ROW)), [])
 
+    def ruled(self, reason, row=WORD_ROW):
+        return self.check(doc(row.replace("reason: r\n", f"reason: \"{reason}\"\n")))
+
+    def test_an_owner_ruling_citing_the_rows_own_issue_is_valid(self):
+        url = "https://github.com/sillsdev/machine/issues/2#issuecomment-7413395603"
+        self.assertEqual(self.ruled(f"Whole span. Owner ruling: {url}"), [])
+
+    def test_an_owner_ruling_on_another_issue_is_refused(self):
+        url = "https://github.com/sillsdev/machine/issues/3#issuecomment-7413395603"
+        self.assertTrue(any("row's ref" in m for m in self.ruled(f"Owner ruling: {url}")))
+
+    def test_an_owner_ruling_in_a_bad_form_is_refused(self):
+        for bad in ("https://github.com/sillsdev/machine/issues/2", "https://github.com/sillsdev/machine/pull/2#issuecomment-1",
+                    "https://github.com/sillsdev/machine/issues/2#issuecomment-x", "the owner agreed"):
+            self.assertTrue(any("must be followed" in m for m in self.ruled(f"Owner ruling: {bad}")), bad)
+
+    def test_an_owner_ruling_on_a_pending_upstream_row_is_refused(self):
+        url = "https://github.com/sillsdev/FieldWorks/issues/1#issuecomment-5"
+        found = self.check(doc(CASE_ROW.replace("reason: r\n", f"reason: \"Owner ruling: {url}\"\n")))
+        self.assertTrue(any("reference-defect" in m for m in found))
+
     def test_a_stress_test_case_takes_no_exception(self):
         self.assertTrue(self.check(doc(CASE_ROW.replace("edge-cases/x", "stress/edge-cases/x"))))
 

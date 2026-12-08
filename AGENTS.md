@@ -44,7 +44,8 @@ not belong here, however expressible it is in the XML and however well an engine
 - Consumers: an engine other than the reference is graded on a `reference-defect` word row against its `intended`,
   never against the reference's defect ([ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). When
   you add such a row, write `intended` as `no parse` or sorted signatures joined by `; `, and say in `reason` where
-  the value comes from.
+  the value comes from. A row that chooses between defensible behaviours cites the owner's ruling in `reason` as
+  `Owner ruling: <URL>` ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md)).
 
 ## 2. Adding, changing or deleting a test case
 
