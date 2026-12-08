@@ -1,5 +1,5 @@
 # Parse rows: hc-conformance self-check at Machine 002bef18 (the PanGloss pin); the signatures are the reference engine's.
-# Synthetic; no real language. One simultaneous voicing rule after a voiceless segment, root ttt.
+# Synthetic; no real language. One simultaneous voicing rule after a voiceless segment, roots ttt and tttt.
 language: SimultaneousSelfOpaquingChain
 inspired_by: ["a simultaneous feature-changing rule whose own output contradicts its left environment, so the analysis side un-applies it to a fixpoint"]
 sources: ["AnalysisRewriteRule.cs (self-opaquing precheck, IsUnifiable on the right-hand side and each environment)"]
@@ -12,16 +12,24 @@ words:
     parses:
       - signature: "TTT|tkk"
         rules: [prVoice]
-        exercises: ["RewriteRule/SelfOpaquingSimultaneous"]
+        exercises: ["RewriteRule Simultaneous > self-opaquing subrule"]
   - word: ttt
     note: "Control, the rule is obligatory, so the unchanged root surface is not a word."
     expect_fail: true
-    exercises: ["RewriteRule/SelfOpaquingSimultaneous"]
+    exercises: ["RewriteRule Simultaneous > self-opaquing subrule"]
   - word: tkt
     note: "Control, no derivation of ttt gives tkt (the third t has a t on its left)."
     expect_fail: true
-    exercises: ["RewriteRule/SelfOpaquingSimultaneous"]
+    exercises: ["RewriteRule Simultaneous > self-opaquing subrule"]
   - word: ttk
     note: "Control, the middle t has a t on its left, so it must voice and ttk is not a surface form."
     expect_fail: true
-    exercises: ["RewriteRule/SelfOpaquingSimultaneous"]
+    exercises: ["RewriteRule Simultaneous > self-opaquing subrule"]
+  - word: tkkk
+    note: >-
+      Root tttt under the rule is tkkk. Analysis needs three un-application passes (tkkk, ttkk, tttk, tttt), so two
+      passes are not enough and only a repeat to a fixpoint finds the root.
+    parses:
+      - signature: "TTTT|tkkk"
+        rules: [prVoice]
+        exercises: ["RewriteRule Simultaneous > self-opaquing subrule"]
