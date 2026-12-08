@@ -1,6 +1,6 @@
 # Maintaining the suite: merge, retire, remove a word, rename, review
 
-Part of [building-grammars](SKILL.md); its terms and its "until epic S1 lands" note apply here. Merges,
+Part of [building-grammars](SKILL.md); its terms apply here. Merges,
 retirements, renames, and changes to the file format or to PROTOCOL.md go through a PR with a
 sonnet-reviewer LAND verdict (AGENTS.md, "Landing").
 

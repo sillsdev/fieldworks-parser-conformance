@@ -25,6 +25,9 @@ This skill decides whether a need gets a new test case, builds it, and keeps the
 | Exceptions, `status.yaml` | [ADR 0007](../../../docs/adr/0007-exceptions-live-in-status-yaml.md) |
 | What a test case is valued for | [ADR 0008](../../../docs/adr/0008-value-is-detection.md) |
 | Authored versus derived files, generated no-parse words | [ADR 0009](../../../docs/adr/0009-repo-commits-authored-files-only.md) |
+| Bad-data cases (a project item HCLoader drops with a warning) | [ADR 0010](../../../docs/adr/0010-bad-data-cases.md) |
+| Consumers grade a reference-defect row against its `intended` answer | [ADR 0011](../../../docs/adr/0011-consumers-implement-the-intended-answer.md) |
+| A row that chooses between defensible behaviours cites an owner ruling | [ADR 0012](../../../docs/adr/0012-rulings-for-reference-defect-rows.md) |
 | PR order, pins, reproducing a bug, `--propose` | [land-a-conformance-change](../land-a-conformance-change/SKILL.md) |
 | Merge, retire, rename, remove a word, periodic review | [maintaining.md](maintaining.md) |
 
@@ -57,14 +60,14 @@ Then classify the change with land-a-conformance-change section 1.
 Take the first rung that fits. Paste the evidence into the commit body.
 
 1. **Already detected.** `git grep` the issue id, behaviour label and word shape across `*/words.yaml`,
-   `*/README.md`, and the exception notes (`upstream` fields and word notes that name an upstream issue, until `status.yaml` exists). If a test case already fails on the bug build, add or update its exception
+   `*/README.md` and `status.yaml` (`python3 scripts/suite.py status` lists its rows). If a test case already fails on the bug build, add or update its exception
    if one is due, and stop.
 2. **Add words** to a test case whose grammar already produces the case, unchanged.
 3. **Extend a grammar** only when every existing word replays unchanged under `--propose`. A moved result means
    the extension interacts: go to rung 4.
 4. **Family member**: a new test case beside its family. Name the **cannot-merge reason**:
    - **settings**: different `morpher:` settings *and* a different grammar (settings alone are a `variants:`
-     run, PROTOCOL.md section 8);
+     run, PROTOCOL.md section 8; see "Settings alone" in section 3);
    - **grammar-wide**: a different character definition table, feature system or stratum structure;
    - **order**: depends on a rule order the sibling cannot take;
    - **loader**: witnesses a different `HCLoader.cs` function;
@@ -86,7 +89,7 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
 3. **Words.** At least one **detecting word** and one **control**, each with its behaviour label (ADR 0008). Take the label from `constructs.txt` or `labels.tsv`; admit a new child label there, with the labels you checked it against, only when it names something no existing label does.
    Show both by mutation: change the varying feature, run `--propose`, confirm the detecting word's result
    flips and the control's does not. Record the mutation in the README. No-parse words may be generated from a
-   declared rule (ADR 0009); the format is decided in epic S5, so until then list them.
+   declared rule (`generated_no_parse`, ADR 0009, PROTOCOL.md); otherwise list them.
 4. **Results from the reference only.** In a sillsdev/machine checkout at `reference.commit` (tag `fpc-ref-<first 8 characters>`), run
    `dotnet run --project src/SIL.Machine.Morphology.HermitCrab.Conformance -c Release -- --fixtures <suite clone> --propose`,
    apply its patch unedited, run it again. Never edit a result by hand or take one from a consumer. Read every result against
@@ -95,18 +98,60 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
 
 Done when the second `--propose` run prints no patch and the checks pass.
 
+**Settings alone** (a Morpher constructor setting such as `DelReapps`) is a `variants:` run on the same grammar, not a new
+test case. Each variant repeats every default word and starts from engine defaults (PROTOCOL.md section 8). From
+`edge-cases/deletion-reapplications/words.yaml`:
+
+```yaml
+variants:
+- name: del-reapps-zero
+  morpher:
+    DelReapps: 0
+  words:
+  - word: tuki
+    parses:
+    - signature: TUKI|tuki
+      rules: []
+    note: C# oracle observation with DelReapps = 0.
+  - word: tuiiki
+    expect_fail: true
+    note: C# oracle observation with DelReapps = 0.
+```
+
+A setting FieldWorks cannot set is not covered by the producibility rule for grammar constructs: the gate needs an
+argument for why the setting is reachable. The deletion-matrix design found `DelReapps` is not set by FieldWorks'
+`HCParser.cs` (around line 164); read that line at the FieldWorks commit you rely on and say what you found in the
+README before you add a variant for any setting.
+
 ## 4. Exceptions
 
-Exceptions live only in one `status.yaml` at the suite root (ADR 0007; created in epic S1), keyed by test case, plus word where
+Exceptions live only in one `status.yaml` at the suite root (ADR 0007), keyed by test case, plus word where
 needed. Each has a kind, an upstream ref and a reason:
 
 - **reference defect**: the reference is wrong. Keep the C# result as the expected result and record the
-  intended answer, so the gate fails when the fix lands; then delete the exception (ADR 0002).
+  intended answer (`intended`), so the gate fails when the fix lands; then delete the exception (ADR 0002). Consumers
+  are graded against `intended`, never against the defect (ADR 0011).
 - **pending upstream**: results come from a build of the upstream PR (ADR 0001).
 
 Record an exception as a row in `status.yaml` (PROTOCOL.md section 12). On a word row, `intended` is `no parse` or the sorted
-signatures joined by `; `, and `reason` says where that value comes from (AGENTS.md section 1, ADR 0011). An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
+signatures joined by `; `, and `reason` says where that value comes from (AGENTS.md section 1, ADR 0011): observed on a
+fixed build, or derived (a forward synthesis, the C# source); say which rows are which. An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
 by a C# bug is an exception, never deduplicated (ADR 0006). Never write a tier; it is computed.
+
+**`intended` and the ruling.** A reference-defect row whose `intended` picks between defensible behaviours, not one
+where the reference is plainly broken, cites the owner's comment on the upstream issue in `reason` as
+`Owner ruling: https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` (ADR 0012). The ruling must be on the
+same issue as the row's `ref`: `suite.py check` fails when `<owner>/<repo>#<N>` differs from `ref`, when the text
+appears on a row that is not `kind: reference-defect` with `intended`, or when the URL is malformed. It cannot tell
+whether a row is a choice, so the review does. If the ruling sits on a different issue, move the row's `ref` to that
+issue or get the ruling posted on the `ref` issue; do not paste a URL that does not match.
+
+**Which SHA a row records.** A row or `reference.commit` observed from an unmerged PR stack names the **head of the PR you
+ran** (the commit a runner is built from), and you verify the row on a stack that contains that head. Name the
+stack in the PR body and the row's `reason`: base, each PR in order, and the SHA you built (the way ADR 0003 names
+`d492d100 + machine#665`). Never record a head you did not run, and never a rebased stack's SHA in place of the head:
+a rebuild from the recorded head must reproduce the row, or the runner reports "head not in this build". Tag the commit
+`fpc-ref-<first 8>` in sillsdev/machine (ADR 0003).
 
 ## 5. Changed results
 

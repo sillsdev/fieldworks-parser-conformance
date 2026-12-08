@@ -91,27 +91,15 @@ bump. Keep steps 3 to 5 as short as review allows. If F is slow, hold the suite 
 
 Step 4 is why the order is suite first: machine's CI needs S1 to exist on the suite's `main`.
 
-#### When #32 is built
+#### What CI and `reference.commit` do now
 
-This subsection describes a PROPOSED process
-([suite issue #32](https://github.com/sillsdev/fieldworks-parser-conformance/issues/32)). It is not built.
-Check that `reference.commit` exists at the repository root before using it; if not, use the order above.
-
-Proposed: `reference.commit` names a machine commit. A suite CI job builds `hc-conformance` at that commit and runs
-it on every suite PR. A row may carry `pending: sillsdev/machine#N`. The job accepts a failure only on pending
-rows and reports a pending row that now passes. Machine's runner reports pending rows as pending, not failed.
-
-| Step | PR | Suite `main` | `reference.commit` | Machine pin |
-|---|---|---|---|---|
-| 1 | Machine fix PR F opened (as above). | S0 | R0 | S0 |
-| 2 | Suite PR: new rows marked `pending: sillsdev/machine#F`. Its CI passes on R0 because the failures are pending. | S0 -> S1 | R0 | S0 |
-| 3 | Machine pin bump to S1 may land with or before F: pending rows do not fail. | S1 | R0 | S1 |
-| 4 | F lands on machine `master` at commit R1. | S1 | R0 | S1 |
-| 5 | Follow-up suite PR: clear `pending` on the rows, bump `reference.commit` to R1. The job reports the rows now pass. | S2 | R1 | S1 |
-| 6 | Consumers bump to S2. | S2 | R1 | S2 |
-
-The hazard narrows to pending rows, which consumers report as pending. Do not describe this as current until the
-issue is closed and the file exists.
+`reference.commit` names the machine commit the rows come from (it may be an unmerged PR stack, ADR 0003). The
+`reference-engine` job in `.github/workflows/checks.yml` builds `hc-conformance` at it and runs the self-check, the
+stress self-check and `--check-manifest` against every suite PR, so a row the reference rejects cannot land. It does not
+run Machine's gate tests (section 4). A word the reference gets wrong or an unmerged fix is a `status.yaml` row of kind
+`reference-defect` (with `intended`) or `pending-upstream` (ADR 0001, 0007, 0011); the runner reports a satisfied row.
+When the upstream fix merges, a follow-up suite PR re-points `reference.commit` to a build that has it and retires the row
+(the rows' `ref` shows `closed` in `python3 scripts/suite.py status` until then).
 
 ### (c) PanGloss-only difference
 
@@ -148,13 +136,8 @@ fixed checker. A change that moves a manifest hash (anything in `generated/`) is
 
 ## 4. Checks before each PR
 
-Suite PR, from `<suite clone>` ([AGENTS.md](../../../AGENTS.md) section 4; the list is the one in
-`.github/workflows/checks.yml`):
-
-```
-python3 scripts/suite.py check
-python3 parity-check.py
-```
+Suite PR, from `<suite clone>`: run the commands in [AGENTS.md](../../../AGENTS.md) section 4 (the venv recipe, the
+unit tests, `suite.py check`, `parity-check.py`). That section is the one source; this page does not copy the list.
 
 Then run machine's runner against the suite branch, from `<machine clone>` with `<hc>` meaning
 `dotnet run --project src/SIL.Machine.Morphology.HermitCrab.Conformance -c Release --`:
@@ -163,15 +146,17 @@ Then run machine's runner against the suite branch, from `<machine clone>` with 
 <hc> --fixtures <suite clone> --include-pathological
 <hc> --fixtures <suite clone>/stress --include-pathological
 <hc> --fixtures <suite clone> --check-manifest
-HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~ConformanceFixtureGateTests|FullyQualifiedName~ConformanceManifestTests|FullyQualifiedName~FieldWorksProducibleShapeTests"
+HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"
 ```
 
-- Build the runner from the machine commit that supplies the rows: the fix PR head for class (b), `master` for (a).
+- Build the runner and run the gate tests from the machine commit named in `reference.commit` (detached), the tree the
+  `reference-engine` job builds; AGENTS.md section 4 has the filter and the count. For a row from a fix PR, record that PR's
+  head in `reference.commit` and name the stack (building-grammars section 4, "Which SHA a row records").
 - `--propose` prints the `words.yaml` patch for each mismatch and writes nothing. Read every row against the rules.
 - `HC_CONFORMANCE_SUITE` skips machine's pin check. That is intended for trying a suite branch. It also means a
   green local run says nothing about whether the pin is on the suite's `main`.
-- Suite CI runs no engine. A test case that machine's runner rejects can pass suite CI, land and be tagged. Always run
-  the runner locally before a test case change lands. (Until #32 is built, nothing else catches it.)
+- The `reference-engine` job runs the runner but not the gate tests, so a shape or label failure passes CI. Run the
+  gate tests locally before a test case change lands.
 
 Machine PR that bumps the pin ([machine runner README](https://github.com/sillsdev/machine/blob/master/src/SIL.Machine.Morphology.HermitCrab.Conformance/README.md)):
 
@@ -204,6 +189,7 @@ Tagging is a push. Do it only when the owner asks.
 - Which engine and which commit produced each changed row; whether a FieldWorks witness backs the claim
   ([AGENTS.md](../../../AGENTS.md) section 1).
 - Checks run, with the result of each. Name any check you skipped.
+- No workflow lines in the body ("Next: sonnet-reviewer"), and `Closes #N` only when every item of #N is done.
 - For class (b): the hazard window and who was told not to bump.
 - The line "Do not merge before `<PR>`" when the order matters.
 
