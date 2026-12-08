@@ -94,7 +94,7 @@ static string Git(string dir, string cmd)
 }
 string machineDir = typeof(Program).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == "MachineDir").Value;
 Console.WriteLine($"# generation-truth for {Path.GetFileName(Path.GetDirectoryName(Path.GetFullPath(grammarPath)))}");
-Console.WriteLine($"# engine assembly {typeof(Morpher).Assembly.Location}");
+Console.WriteLine($"# engine assembly {System.IO.Path.GetFileName(typeof(Morpher).Assembly.Location)}");
 if (Directory.Exists(machineDir))
     Console.WriteLine($"# machine {Git(machineDir, "rev-parse HEAD")}{(Git(machineDir, "status --porcelain --untracked-files=no").Length > 0 ? " (dirty)" : "")}");
 Console.WriteLine($"# max-affixes {maxAffixes} max-roots {maxRoots} compounds {compounds}");
@@ -120,7 +120,7 @@ var allCrules = strata.SelectMany(s => s.MorphologicalRules).OfType<CompoundingR
 string TemplateKey(AffixTemplate t) => Key(t.Slots.SelectMany(sl => sl.Rules).Select(r => r.Name).FirstOrDefault() ?? t.Name);
 var keys = allRoots.Select(r => Key(r.Id)).Distinct().ToList();
 
-var found = new SortedSet<string>(StringComparer.Ordinal);
+var found = new List<string>();
 var errors = 0;
 
 void Emit(Word w)
@@ -250,11 +250,12 @@ foreach (var head in roots)
 }
 }
 
+found.Sort(StringComparer.Ordinal);
 foreach (var line in found) Console.WriteLine(line);
 
 if (roundtrip)
 {
-    var byWord = found.Select(l => l.Split('\t')).GroupBy(p => p[0]).ToList();
+    var byWord = found.Distinct().Select(l => l.Split('\t')).GroupBy(p => p[0]).ToList();
     int missing = 0;
     foreach (var g in byWord)
     {

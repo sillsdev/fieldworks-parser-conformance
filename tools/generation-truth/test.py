@@ -42,10 +42,10 @@ def main():
         for line in r.stdout.splitlines():
             if not line.startswith("#"):
                 surface, sig = line.split("\t")
-                got.setdefault(surface, set()).add(sig)
+                got.setdefault(surface, []).append(sig)
         for w in words:
-            want = {p["signature"] for p in w["parses"]}
-            if got.get(w["word"], set()) != want:
+            want = [p["signature"] for p in w["parses"]]
+            if sorted(got.get(w["word"], [])) != sorted(want):
                 failures += 1
                 print(f"FAIL {fx} {w['word']}: committed {sorted(want)} tool {sorted(got.get(w['word'], []))}")
     print("generation-truth test:", "FAIL" if failures else "ok")

@@ -31,9 +31,9 @@ It drives the engine's own synthesis (`Morpher._synthesisRule` then `IsWordValid
   interleave is not stated anywhere a test could check.
 - Any exception during synthesis is printed (`ERROR ...`) and makes the exit status 1. Nothing is skipped quietly.
 
-Output is `surface<TAB>signature`, sorted, after `#` header lines (grammar, engine assembly, machine commit and
+Output is `surface<TAB>signature`, sorted, one line per derivation (a multiset, as ADR 0006 and PROTOCOL section 12 make an answer: a reading reached by two compounding rules, or two routes of one rule, prints twice), after `#` header lines (grammar, engine assembly, machine commit and
 whether its tracked files are dirty, the bounds used). The signature is the one the conformance runner prints:
-morpheme ids in morph order (a repeated root prints once), `|`, the surface shape. `--words` keeps only those surface
+morpheme ids in morph order (a repeated root prints once within one signature), `|`, the surface shape. `--words` keeps only those surface
 words. `--roundtrip --del-reapps N` also parses every generated word with the engine at that DelReapps and prints
 `MISSING` for each generated reading the engine's analysis did not find (information, not part of the answer).
 
