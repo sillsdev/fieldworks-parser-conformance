@@ -54,3 +54,75 @@ words:
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
+  - word: kormonii
+    note: >-
+      Head-side control: MON is the head, so its stem name is checked against the whole word as before. The illative puts the word in snIll, which excludes the default allomorph mon. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > compound head member"
+  - word: kormoii
+    note: >-
+      Head-side control: the head MON takes its stem-named allomorph mo, which snIll requires and the illative supplies.
+    parses:
+      - signature: "KOR+MON+ILL|kormoii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound head member"
+      - signature: "KOR+MON+ILL|kormoii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound head member"
+  - word: kormoma
+    note: >-
+      Head-side control: the stem-named head allomorph mo with the feature-less suffix. The word is outside snIll, so the required match fails. Zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > compound head member"
+  - word: kormonma
+    note: >-
+      Head-side control: the default head allomorph with the feature-less suffix parses.
+    parses:
+      - signature: "KOR+MON+PX|kormonma"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound head member"
+      - signature: "KOR+MON+PX|kormonma"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound head member"
+  - word: tavllupemraii
+    note: >-
+      Oblique-stem shape: TAV is the left member in its oblique stem tavllu (snIll) before an illative head. The head's case is inside snIll, so the stem-named allomorph matches the whole word and parses.
+    parses:
+      - signature: "TAV+PEM+ILL|tavllupemraii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
+      - signature: "TAV+PEM+ILL|tavllupemraii"
+        rules: ["crN", "sufIll"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: tavllupemrama
+    note: >-
+      Oblique-stem shape: the oblique stem tavllu before a head whose cell is outside snIll (a Sg Nom head). The left member is a Cmp/SgGen form whatever the head carries, but the reference required-matches it against the whole word and gives zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: tavlupemraii
+    note: >-
+      Oblique-stem shape: the default allomorph tavlu before an illative head. The reference excludes it by the head's case (snIll) and gives zero parses.
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: tavlupemrama
+    note: >-
+      Oblique-stem shape control: the default allomorph before a head outside snIll parses.
+    parses:
+      - signature: "TAV+PEM+PX|tavlupemrama"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound non-head member"
+      - signature: "TAV+PEM+PX|tavlupemrama"
+        rules: ["crN", "sufPx"]
+        exercises:
+          - "Stem names > compound non-head member"

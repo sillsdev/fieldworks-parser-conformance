@@ -63,7 +63,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/compound-head-excluded-exception-feature` | core | carries CompoundingRule > head excluded exception feature |
 | `edge-cases/compound-max-applications` | core | carries CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
 | `edge-cases/compound-nonhead-prod-restriction-stacked` | regression | only test case citing pangloss#890 |
-| `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound non-head member |
+| `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound head member, Stem names > compound non-head member |
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
 | `edge-cases/compounding-non-recursive` | extended |  |
@@ -457,7 +457,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (36 words).
 - `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse (10 words; FieldWorks LT-22721).
-- `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem-named allomorph is checked against the whole word's features (the head's case): the default allomorph is excluded, the stem-named one parses (5 words).
+- `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member) (13 words). PanGloss gives other answers on four words (status.yaml, sillsdev/machine#663).
 - `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890).
 - `edge-cases/compound-head-excluded-exception-feature`: [XAmple] a compound rule whose head input excludes an exception feature (aspirational: Jira LT-22941, HCLoader cannot write it yet): a barred root cannot head the compound, may be its first member, and parses alone (7 words).
 - `edge-cases/compound-output-inflection-class`: [XAmple] the inflection class a compound rule gives its output decides which class-restricted suffix applies to the compound; a root with no class gets neither (6 words).
