@@ -119,10 +119,10 @@ variants:
     note: C# oracle observation with DelReapps = 0.
 ```
 
-A setting FieldWorks cannot set is not covered by the producibility rule for grammar constructs: the gate needs an
-argument for why the setting is reachable. The deletion-matrix design found `DelReapps` is not set by FieldWorks'
-`HCParser.cs` (around line 164); read that line at the FieldWorks commit you rely on and say what you found in the
-README before you add a variant for any setting.
+A setting is admitted only when FieldWorks can set it. Cite the line that reads it, as for a construct. `DelReapps` is
+read by FieldWorks' `HCParser.cs:164-172` from `<ParserParameters><HC><DelReapps>` and passed as
+`DeletionReapplications` (line 197). A Morpher argument FieldWorks never passes (for example
+`RemoveRedundantDeletionUnapplications`) cannot be a variant; it runs at its default only.
 
 ## 4. Exceptions
 
