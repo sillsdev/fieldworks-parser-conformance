@@ -1,6 +1,6 @@
 # deletion-cells-cascade
 
-Deletion unapplication: cascades and stars that need copies, folded from 5 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells cannot interact. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
+Deletion unapplication: cascades and stars that need copies, folded from 5 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells share no segment, feature or rule name. They are not fully independent in the reference: see Interaction. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
 
 ## Why one grammar (admission ladder rung 4)
 
@@ -16,7 +16,15 @@ Rung 4: each cell owns its deletion rules and letters, so no cell can be a word 
 | `sta3` | star-metathesis | Synthetic. Swapping two consonants, then d -> 0: padd surfaces as pa; both switch groups of the swap take the one d star. | `a`→`ã`, `d`→`ä`, `p`→`å`, `t`→`æ` |
 | `env4` | env-needs-copy | Synthetic. delI deletes i before a consonant and i (simultaneous): aitiki surfaces as atki. The i before t has its environment only after the i before k is restored. | `a`→`ç`, `i`→`è`, `k`→`é`, `p`→`ê`, `t`→`ë` |
 
-Each detecting word has controls in the same cell (a root with no deleting segment, or a word that must not surface); each cell that was a part 1 fixture keeps its words and rows. Notes name the cell's own letters; map them with the table above.
+Most cells have a control word (a root with no deleting segment, or a word that must not surface). No control word: `lar1`, `env4`. Notes name the cell's own letters; map them with the table above.
+
+## Interaction
+
+The cells are not fully independent in the reference. At the default setting the standalone fixture for the cell `tra2` (a trailing star, part 1) missed the generated reading IPTT of its word `ip`. Folded in, the same word (`àá` here) finds it and agrees with generation at every setting, so it has no status row and nothing in the suite pins the standalone miss. A rule of another cell changes it (the same cause as `sta12` in `deletion-cells-affix`). A Machine issue is being filed; cite it here once it exists.
+
+## Producibility
+
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. The metathesis cell is a `MetathesisRule`; the multi-subrule deletion cells are rewrite rules with several subrules, both written by the same loader.
 
 ## Mutation evidence
 
@@ -32,7 +40,7 @@ Dropping the cell's own phonological rules from the stratum list (`phonologicalR
 
 ## Cases by setting
 
-Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. No setting finds a reading the grammar does not generate.
+Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. Readings are counted by derivation (route), as the rows are. No setting finds a reading the grammar does not generate.
 
 | Word | Cell | Generated | Reference at DelReapps 0 | Missing at 0 / 1 / 2 / 3 |
 |---|---|---|---|---|

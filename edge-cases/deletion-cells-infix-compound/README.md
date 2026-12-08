@@ -1,6 +1,6 @@
 # deletion-cells-infix-compound
 
-Deletion unapplication: infixes, compounds and haplology, folded from 12 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells cannot interact. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
+Deletion unapplication: infixes, compounds and haplology, folded from 12 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells share no segment, feature or rule name. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
 
 ## Why one grammar (admission ladder rung 4)
 
@@ -23,7 +23,11 @@ Rung 4: the infix and compound cells each own a deletion rule and cannot be word
 | `i7` | i-infix-supplies-env | an infix u inside a t-run (roots ptta, pttta, ptttta), so stars stand on both sides of the infix. | `a`→`ι`, `i`→`κ`, `p`→`λ`, `t`→`μ`, `u`→`ν` |
 | `hap11` | haplology-multisegment | Arabic-shaped haplology (a ta suffix after a stem ending in ta collapses): ta -> 0 after ta, a two-segment target, so one optional copy per pass whatever the star (sillsdev/machine#670, DelReapps 0 to 3). | `a`→`ξ`, `b`→`ο`, `k`→`π`, `t`→`ρ` |
 
-Each detecting word has controls in the same cell (a root with no deleting segment, or a word that must not surface); each cell that was a part 1 fixture keeps its words and rows. Notes name the cell's own letters; map them with the table above.
+Most cells have a control word (a root with no deleting segment, or a word that must not surface). No control word: `c4`, `hap11`. Notes name the cell's own letters; map them with the table above.
+
+## Producibility
+
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Infix cells use the infix branch of `LoadInflAffixProcessRule` (HCLoader.cs:1576-1594: left side any* or an anchor plus left environment, right side right environment plus any* or an anchor; valid-form check 575-577); infixes in an inflectional slot share the interfix branch. Compound cells use `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` (1891-2050: Copy, Insert +, Copy, so `+` needs a BoundaryDefinition); the linker is a suffixing interfix affix rule (568-570, 1537, 1554) on the head only. The haplology cell is a suffix rule.
 
 ## Mutation evidence
 
@@ -46,15 +50,15 @@ Dropping the cell's own phonological rules from the stratum list (`phonologicalR
 
 ## Cases by setting
 
-Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. No setting finds a reading the grammar does not generate.
+Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. Readings are counted by derivation (route), as the rows are. No setting finds a reading the grammar does not generate.
 
 | Word | Cell | Generated | Reference at DelReapps 0 | Missing at 0 / 1 / 2 / 3 |
 |---|---|---|---|---|
 | `papa` | c-junction-run | 15 | 5 | 10 / 1 / 4 / 4 |
 | `kike` | c-junction-run | 1 | 1 | 0 / 0 / 0 / 0 |
 | `ki` | c-junction-run | 1 | 1 | 0 / 0 / 0 / 0 |
-| `jdjd` | c-junction-both-orders | 15 | 10 | 10 / 1 / 4 / 4 |
-| `hghf` | c-junction-both-orders | 1 | 2 | 0 / 0 / 0 / 0 |
+| `jdjd` | c-junction-both-orders | 30 | 10 | 20 / 2 / 8 / 8 |
+| `hghf` | c-junction-both-orders | 2 | 2 | 0 / 0 / 0 / 0 |
 | `snsn` | c-junction-plus-suffix | 48 | 21 | 27 / 0 / 4 / 4 |
 | `rqro` | c-junction-plus-suffix | 3 | 3 | 0 / 0 / 0 / 0 |
 | `âxâx` | c-linker-deleted | 8 | 6 | 2 / 0 / 0 / 0 |

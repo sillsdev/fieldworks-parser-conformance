@@ -1,6 +1,6 @@
 # deletion-cells-affix
 
-Deletion unapplication: affixes and the star bound, folded from 14 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells cannot interact. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
+Deletion unapplication: affixes and the star bound, folded from 14 cells for sillsdev/machine#670 (the deletion star and DelReapps). Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses and carries its cell name as a suffix on ids, so cells share no segment, feature or rule name. They are not fully independent in the reference: see Interaction. Words run at the default setting and at DelReapps 1, 2 and 3 (the variants).
 
 ## Why one grammar (admission ladder rung 4)
 
@@ -25,7 +25,15 @@ Rung 4 (a cell that cannot be a word of an existing grammar, merged with its sib
 | `sta12` | star-feature-change-ltr | Synthetic. tt -> dd (two-target voicing, ltr) then d -> 0: pa, pad and patt all surface as "pa"; patd and pat surface as "pat". | `a`→`β`, `d`→`γ`, `p`→`δ`, `t`→`ε` |
 | `sta13` | star-feature-change-rtl | Synthetic. tt -> dd (two-target voicing, rtl) then d -> 0: pa, pad and patt all surface as "pa"; patd and pat surface as "pat". | `a`→`ζ`, `d`→`η`, `p`→`θ`, `t`→`ι` |
 
-Each detecting word has controls in the same cell (a root with no deleting segment, or a word that must not surface); each cell that was a part 1 fixture keeps its words and rows. Notes name the cell's own letters; map them with the table above.
+Most cells have a control word (a root with no deleting segment, or a word that must not surface). No control word: `bou5`, `bou6`, `nex8`, `sta12`, `sta13`. Notes name the cell's own letters; map them with the table above.
+
+## Interaction
+
+The cells are not fully independent in the reference. At the default setting the standalone fixture `deletion-star-feature-change-ltr` (part 1) gives its word `pa` two readings (PAD, PA) and misses the generated PATT. Folded in as the cell `sta12`, the same word (`δβ` here) gets all three, and agrees with generation at every setting, so it has no status row and nothing in the suite pins the standalone miss. Removing another cell's deletion rule from the stratum list restores two readings, so a rule of another cell changes this word. A Machine issue is being filed for it; cite it here once it exists.
+
+## Producibility
+
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Prefix and suffix cells are ordinary inflectional affix-process rules in template slots or outside them; the inflection-class cell uses the MPR gate on the input of the same loader (1015-1018).
 
 ## Mutation evidence
 
@@ -50,7 +58,7 @@ Dropping the cell's own phonological rules from the stratum list (`phonologicalR
 
 ## Cases by setting
 
-Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. No setting finds a reading the grammar does not generate.
+Readings the reference gives versus the readings the grammar generates (`tools/generation-truth`), per setting. "Missing" is a generated reading the reference does not find; a word with missing 0 at every setting is a control that agrees. Readings are counted by derivation (route), as the rows are. No setting finds a reading the grammar does not generate.
 
 | Word | Cell | Generated | Reference at DelReapps 0 | Missing at 0 / 1 / 2 / 3 |
 |---|---|---|---|---|
