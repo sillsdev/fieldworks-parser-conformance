@@ -1,0 +1,71 @@
+language: CompoundMemberStatedGenOnly
+inspired_by: ["a compound rule that states only the case of its first member, leaving number open (synthetic, invented forms)"]
+sources:
+  - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)"
+  - "sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head's stem name answers to the member's own features"
+  - "LT-22942: HCLoader does not read the compound rule member's inflection features"
+requires: []
+fieldworks_producible_notes: >-
+  Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule's member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member's category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.
+words:
+  - word: suppet
+    note: >-
+      Underspecified: the stated genitive unifies with sup's first region, so sup parses.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: soppet
+    note: >-
+      Underspecified: the stated genitive does not lie inside the region {gen sg} (number is open), so the default sop is not ruled out either. Two readings across the two words, by design: unknown is compatible.
+    parses:
+      - signature: "ESOP+EPET|soppet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: timpet
+    note: >-
+      Control: nothing stated about number, so tim (region number=pl) is compatible.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: tumpet
+    note: >-
+      Control: nor is tum ruled out.
+    parses:
+      - signature: "ETUM+EPET|tumpet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: tumpetee
+    note: >-
+      Control: a plural suffix on the head. Two identical signatures.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: tumpetii
+    note: >-
+      Control: an illative suffix on the head. Two identical signatures.
+    parses:
+      - signature: "ETUM+EPET+SUFILL|tumpetii"
+        rules: ["r", "sufIll"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+      - signature: "ETUM+EPET+SUFILL|tumpetii"
+        rules: ["r", "sufIll"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: timpetee
+    note: >-
+      Nothing is stated about number, so tim (region number=pl) is compatible; the head's plural suffix agrees (also exercises sufPl).
+    parses:
+      - signature: "ETUM+EPET+SUFPL|timpetee"
+        rules: ["r", "sufPl"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+      - signature: "ETUM+EPET+SUFPL|timpetee"
+        rules: ["r", "sufPl"]
+        exercises:
+          - "CompoundingRule > member states inflection features"

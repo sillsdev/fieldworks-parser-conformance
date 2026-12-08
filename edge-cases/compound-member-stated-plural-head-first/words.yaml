@@ -1,0 +1,58 @@
+language: CompoundMemberStatedPluralHeadFirst
+inspired_by: ["the plural-stating compound rule mirrored, head first (synthetic, invented forms)"]
+sources:
+  - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)"
+  - "sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head's stem name answers to the member's own features"
+  - "LT-22942: HCLoader does not read the compound rule member's inflection features"
+requires: []
+fieldworks_producible_notes: >-
+  Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule's member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member's category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.
+words:
+  - word: pettim
+    note: >-
+      The rule states plural for its non-head, now the second member: tim parses.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: pettum
+    note: >-
+      The stated plural rules the default tum out, as in the head-last grammar.
+      The reference gives EPET+ETUM|pettum; the intended answer is no parse (status.yaml).
+    parses:
+      - signature: "EPET+ETUM|pettum"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: petiitim
+    note: >-
+      A suffix on the head before the member does not change the member's answer: tim parses.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: petiitum
+    note: >-
+      Nor does it let the default through.
+      The reference gives EPET+SUFILL+ETUM|petiitum; the intended answer is no parse (status.yaml).
+    parses:
+      - signature: "EPET+SUFILL+ETUM|petiitum"
+        rules: ["r", "sufIll"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: timpetee
+    note: >-
+      Control: a plural suffix on the head with the head first; tim is the head here, plural word, so it parses.
+    parses:
+      - signature: "ETUM+EPET+SUFPL|timpetee"
+        rules: ["r", "sufPl"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: tumpet
+    note: >-
+      Control: with the head first, tum is the head and pet is the non-head; pet has no stem names, so it parses.
+    parses:
+      - signature: "ETUM+EPET|tumpet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"

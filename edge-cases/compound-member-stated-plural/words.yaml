@@ -1,0 +1,122 @@
+language: CompoundMemberStatedPlural
+inspired_by: ["a compound rule that states its non-head member as the plural form, in a language whose nouns have a plural stem (synthetic, invented forms)"]
+sources:
+  - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)"
+  - "sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head's stem name answers to the member's own features"
+  - "LT-22942: HCLoader does not read the compound rule member's inflection features"
+requires: []
+fieldworks_producible_notes: >-
+  Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule's member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member's category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.
+words:
+  - word: timpet
+    note: >-
+      Row 2 detecting word: the rule states the non-head as plural, so TUM takes its plural stem tim (region number=pl is compatible).
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: tumpet
+    note: >-
+      Row 2 detecting word: the stated plural lies inside tim's region, so the default allomorph tum is ruled out.
+      The reference gives ETUM+EPET|tumpet; the intended answer is no parse (status.yaml).
+    parses:
+      - signature: "ETUM+EPET|tumpet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: kilpet
+    note: >-
+      Several stem names: KAL's plural stem kil is compatible with the stated plural.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: kalpet
+    note: >-
+      Several stem names: the stated plural lies inside kil's region, so the default kal is ruled out.
+      The reference gives EKAL+EPET|kalpet; the intended answer is no parse (status.yaml).
+    parses:
+      - signature: "EKAL+EPET|kalpet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: kulpet
+    note: >-
+      Several stem names: kul (region number=du) is not compatible with the stated plural.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: timpetee
+    note: >-
+      The head's own plural suffix does not decide the member: tim parses because the rule says plural. The suffix attaches to the head or to the compound, so two identical signatures.
+    parses:
+      - signature: "ETUM+EPET+SUFPL|timpetee"
+        rules: ["r", "sufPl"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+      - signature: "ETUM+EPET+SUFPL|timpetee"
+        rules: ["r", "sufPl"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: tumpetee
+    note: >-
+      The head's plural suffix does not select tum: the rule says plural, so tum stays ruled out.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: suppet
+    note: >-
+      Underspecified region: SOP's sup has the regions {gen sg} and {ill}; the illative region is compatible with a stated plural, so sup parses.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: soppet
+    note: >-
+      Control: the stated plural does not lie inside either of sup's regions, so the default sop stays.
+    parses:
+      - signature: "ESOP+EPET|soppet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: timpetii
+    note: >-
+      The illative suffix on the head does not change the member: tim parses. Two identical signatures.
+      The reference gives no parse; the intended answer is a parse (status.yaml).
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: monpet
+    note: >-
+      Control: MON has no stem names and is unaffected by the stated form.
+    parses:
+      - signature: "ENO+EPET|monpet"
+        rules: ["r"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: tum
+    note: >-
+      Control: as a head, TUM is checked against the whole word, which is not plural, so the default parses.
+    parses:
+      - signature: "ETUM|tum"
+        rules: []
+        exercises:
+          - "CompoundingRule > member states inflection features"
+  - word: tim
+    note: >-
+      Control: as a head, tim needs a plural word and the word is not plural. No parse.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > member states inflection features"
+  - word: tumpetii
+    note: >-
+      The head's illative suffix does not let the default tum through: the stated plural lies inside tim's region, so tum stays ruled out (also exercises sufIll). The reference gives two parses; the intended answer is no parse (status.yaml).
+    parses:
+      - signature: "ETUM+EPET+SUFILL|tumpetii"
+        rules: ["r", "sufIll"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
+      - signature: "ETUM+EPET+SUFILL|tumpetii"
+        rules: ["r", "sufIll"]
+        exercises:
+          - "CompoundingRule > member states inflection features"
