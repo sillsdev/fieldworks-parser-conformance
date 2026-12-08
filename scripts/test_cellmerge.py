@@ -54,6 +54,15 @@ class CellMerge(unittest.TestCase):
         with open(os.path.join(out, "grammar.xml"), encoding="utf-8") as f:
             return words, f.read()
 
+    def test_letter_pool_exhausted_says_so(self):
+        old = c.LOWER_POOL
+        c.LOWER_POOL = ""
+        self.addCleanup(setattr, c, "LOWER_POOL", old)
+        with self.assertRaises(SystemExit) as caught:
+            self.merge([word("a", "s1+m1|a")])
+        self.assertIn("out of lower-case letters at cell 2 of 2", str(caught.exception))
+        self.assertNotIn("pop", str(caught.exception))
+
     def test_survivor_signatures_unchanged(self):
         before = [word("a", "s1+m1|a")]
         words, xml = self.merge(before)

@@ -241,17 +241,24 @@ def main(argv=None):
             cm = {}
         else:
             cm = {}
+
+            def take(pool, kind):
+                if not pool:
+                    raise SystemExit(
+                        f"cellmerge: out of {kind} letters at cell {i + 1} of {len(specs)} ({m}): "
+                        f"the pool holds {len(LOWER_POOL)} lower-case and {len(UPPER_POOL)} upper-case letters "
+                        f"and the members already use {len(all_used)}; merge fewer cells into one grammar"
+                    )
+                return pool.pop(0)
+
             for c in chars:
-                if c.isupper():
-                    cm[c] = pool_u.pop(0)
-                else:
-                    cm[c] = pool_l.pop(0)
+                cm[c] = take(pool_u, "upper-case") if c.isupper() else take(pool_l, "lower-case")
             for c in word_only[i]:
-                cm[c] = pool_u.pop(0) if c.isupper() else pool_l.pop(0)
+                cm[c] = take(pool_u, "upper-case") if c.isupper() else take(pool_l, "lower-case")
             for e in r.iter(*TEXT_TAGS):
                 for c in (e.text or ""):
                     if c in MAPP and c not in cm:
-                        cm[c] = pool_p.pop(0)
+                        cm[c] = take(pool_p, "punctuation")
         cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids)
         for el in cell.iter("SegmentDefinition", "FeatureNaturalClass"):
             seg_cell[el.get("id")] = suffix
