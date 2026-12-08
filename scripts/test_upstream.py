@@ -78,8 +78,8 @@ class Resolve(unittest.TestCase):
         for run in (fake_gh(exc=FileNotFoundError()), fake_gh(code=4, stderr="auth required"),
                     fake_gh(exc=subprocess.TimeoutExpired("gh", 30))):
             state, reason = upstream.resolve(self.pr("loader"), None, run=run)
-            self.assertEqual(state, "pending")
-            self.assertIn("pending", reason)
+            self.assertEqual(state, "unreadable")
+            self.assertNotIn("pending", reason)
 
     def test_jira(self):
         e = {"ref": "jira:LT-22699", "kind": "issue", "affects": "loader"}

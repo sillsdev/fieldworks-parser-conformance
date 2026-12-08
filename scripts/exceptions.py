@@ -18,6 +18,7 @@ GROUPS = [
     ("closed-unmerged", "CLOSED UNMERGED: decide, retire (docs/engine-only-fixture-retirement.md) or re-check"),
     ("issue-closed", "ISSUE CLOSED: decide, retire or re-check"),
     ("rejected", "REJECTED (Jira Won't Fix/Won't Do): decide, retire or re-check"),
+    ("unreadable", "UNREADABLE: gh could not read these GitHub refs, so the rows are unchecked (strict fails)"),
     ("pending", "PENDING"),
     ("satisfied", "SATISFIED"),
 ]
@@ -125,19 +126,27 @@ def entry(row: dict) -> dict:
 
 
 def report(machine_checkout=None, strict=False, rows=None, resolver=resolve) -> int:
-    """Print every row by state. Exit 0 always; with strict, 1 when any row is merged, closed-unmerged, issue-closed or rejected."""
+    """Print every row by state. Exit 0 always; with strict, 1 when any row is merged, closed-unmerged, issue-closed or
+    rejected, or when a GitHub ref could not be read (each such row is named with the fix). A Jira row with no
+    credentials stays pending and gets one warning line."""
     rows = load() if rows is None else rows
     found = {k: [] for k, _ in GROUPS}
     for row in rows:
         state, reason = resolver(entry(row), machine_checkout)
         word = f" {row['word']!r}" if "word" in row else ""
-        found[state].append(f"  {row['case']}{word}: {row['ref']} ({row['kind']}, affects {row['affects']}): {reason}")
+        line = f"  {row['case']}{word}: {row['ref']} ({row['kind']}, affects {row['affects']}): {reason}"
+        if state == "unreadable":
+            line += ("\n    fix: make `gh auth status` succeed (set GITHUB_TOKEN or run `gh auth login`) and check the network, "
+                     "then rerun; the row was NOT checked")
+        found[state].append(line)
+        if state == "pending" and reason.startswith("jira unchecked"):
+            print(f"WARNING: {row['case']}{word}: {row['ref']} not checked ({reason})")
     for key, title in GROUPS:
         if found[key]:
             print(f"{title} [{len(found[key])}]")
             print("\n".join(found[key]))
     print(f"status.yaml: {len(rows)} exceptions, " + ", ".join(f"{len(found[k])} {k}" for k, _ in GROUPS))
-    needs = sum(len(found[k]) for k in ("merged", "closed-unmerged", "issue-closed", "rejected"))
+    needs = sum(len(found[k]) for k in ("merged", "closed-unmerged", "issue-closed", "rejected", "unreadable"))
     return 1 if strict and needs else 0
 
 

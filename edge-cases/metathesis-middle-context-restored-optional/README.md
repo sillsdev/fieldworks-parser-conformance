@@ -16,16 +16,16 @@ left switch capture `[a]` and the right switch capture `[p?, s]`: the optional `
 switch's capture (`TraversalMethodBase.Advance` re-runs the arc's commands for each skipped optional annotation), and
 `AnalysisMetathesisRuleSpec.ApplyRhs` zips the two captures, so `a` is paired with the restored `p?`, the swap is never undone and the
 lexical lookup never sees `stapa`. The middle `t?` is the pattern's middle node, in neither capture. That is sillsdev/machine#649. #619 also
-applies in the code (the analysis pattern drops the middle node between the switch groups), but it is not what fails here: with the #619 fix
+applied in the code (the analysis pattern dropped the middle node between the switch groups; #620 fixed that), but it was not what failed here: with the #619 fix
 (`293f6f8d`) cherry-picked onto d492d100, the same four words give the same results (no parse for `asa` and `+asa`, `aa` and `sa`
-unchanged). A variant grammar without `td` (so the middle `t` is a real surface segment, `atsa`) is still unparsed with the #619 fix, because
+unchanged). A variant grammar without `td` (so the middle `t` is a real surface segment, `atsa`) was still unparsed with the #619 fix, because
 `pd` restores a `p?` between the switches too.
 
 **How it differs from its neighbours.** `metathesis-skipped-optional-both-pairings` (and `-rtl`) has a two-node rule with no middle
 node, and the skipped node is a `p` between the switches; the miss there is the clean pairing, derived. `metathesis-middle-context-emptied-edges`
-has a three-node rule `s p t -> t p s` whose middle `p` is a real surface segment: #619 alone. Here the middle node of a three-node rule is
+has a three-node rule `s p t -> t p s` whose middle `p` is a real surface segment: it failed on #619 alone, which #620 fixed. Here the middle node of a three-node rule is
 the segment a deletion restores, so the analysis has to both keep the middle context and not pair the restored node with a switch; the
-reference gets the second wrong whatever the first.
+reference keeps the context since #620 and still gets the second wrong.
 
 **Rule direction.** `pr1` is `leftToRightIterative` (the default). No right-to-left control was run.
 

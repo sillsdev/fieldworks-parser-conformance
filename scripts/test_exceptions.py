@@ -120,6 +120,25 @@ class Report(unittest.TestCase):
             self.assertEqual(self.run_with(state), 0, state)
         self.assertEqual(self.run_with("rejected", strict=False), 0)
 
+    def test_strict_fails_loudly_on_an_unreadable_github_ref(self):
+        rows = [{"case": "edge-cases/x", "word": "w", "kind": "reference-defect", "ref": "sillsdev/machine#1",
+                 "ref_type": "issue", "affects": "engine", "reason": "r"}]
+        with mock.patch("builtins.print") as out:
+            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("unreadable", "gh unavailable"))
+        text = "\n".join(str(c.args[0]) for c in out.call_args_list)
+        self.assertEqual(code, 1)
+        self.assertIn("edge-cases/x", text)
+        self.assertIn("sillsdev/machine#1", text)
+        self.assertIn("gh auth", text)
+
+    def test_a_jira_row_without_credentials_warns_but_passes(self):
+        rows = [{"case": "edge-cases/x", "kind": "pending-upstream", "ref": "jira:LT-1", "ref_type": "issue",
+                 "affects": "loader", "reason": "r"}]
+        with mock.patch("builtins.print") as out:
+            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("pending", "jira unchecked (x)"))
+        self.assertEqual(code, 0)
+        self.assertTrue(any(str(c.args[0]).startswith("WARNING") for c in out.call_args_list))
+
 
 if __name__ == "__main__":
     unittest.main()

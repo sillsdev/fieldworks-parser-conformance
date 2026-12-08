@@ -3,13 +3,15 @@
 
 resolve(entry, machine_checkout=None) -> (state, reason). States:
   satisfied        engine/pr: the checkout contains the PR head (or its merge commit)
-  pending          PR or issue still open, not in the checkout, or gh could not say (reason says which)
+  pending          PR or issue still open, or not in the checkout
+  unreadable       a GitHub ref gh could not read (not installed, no auth, offline, rate limited): the row is not checked
   merged           PR merged upstream: re-point citations to the merge commit
   closed-unmerged  PR closed without merging: needs a human decision
   issue-closed     issue closed (GitHub) or resolved Done/Fixed (Jira): retire or re-check
   rejected         Jira issue resolved Won't Fix/Won't Do: needs a human decision
 Git ancestry decides first (no network); gh is asked only when git cannot decide. A missing, unauthenticated or
-offline gh yields `pending` with the reason; this module never raises for a network or tooling failure.
+offline gh yields `unreadable` with the reason, never `pending`; this module never raises for a network or tooling
+failure. A Jira ref with no credentials stays `pending` ("jira unchecked") and the status report warns per row.
 """
 import base64
 import json
@@ -119,7 +121,7 @@ def resolve(entry, machine_checkout=None, run=subprocess.run, env=None, http=htt
     else:
         data, why = gh_json(["issue", "view", str(number), "-R", repo, "--json", "state,stateReason"], run)
     if data is None:
-        return "pending", f"{why}; treated as pending"
+        return "unreadable", why
     state = data.get("state")
     if state == "OPEN":
         return "pending", "open"
@@ -143,6 +145,6 @@ def allows_never_shape(entries, run=subprocess.run, env=None, http=http_get_json
         if e.get("affects") != "loader" or parse_ref(e["ref"])[0] not in ("sillsdev/FieldWorks", "jira"):
             continue
         state, reason = resolve(e, run=run, env=env, http=http)
-        if state == "pending":
+        if state in ("pending", "unreadable"):
             return True, (f"{e['ref']} not confirmed open ({reason})" if reason != "open" else "")
     return False, ""
