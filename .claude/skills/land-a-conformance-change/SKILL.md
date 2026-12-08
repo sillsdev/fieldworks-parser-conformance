@@ -4,7 +4,8 @@ description: >-
   Use when a change touches expected parses across the suite, sillsdev/machine and PanGloss. Triggers: fixing a
   parser bug that changes expected parses; adding or changing a test case or words; pinning a bug with a test case;
   bumping `conformance.commit` in machine or PanGloss; landing stacked PRs across the suite, machine and
-  PanGloss; "which order do these PRs land in"; a consumer fails rows the suite expects.
+  PanGloss; "which order do these PRs land in"; a consumer fails rows the suite expects; a design checkpoint for a
+  fixture family or matrix; a `status.yaml` row, an owner ruling or an intended answer for a reference defect.
 ---
 
 # Land a conformance change

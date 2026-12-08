@@ -4,7 +4,8 @@ description: >-
   Use for any new grammar need in the conformance suite, and before adding, extending, merging, retiring or
   renaming a test case or removing a word. Triggers: a reference bug or pending upstream change to record; a
   PanGloss conformance-staging case to graduate; a behaviour label, loader path or bug no test case detects; a
-  generated probe grammar that found a difference; a changed expected result; the periodic review.
+  generated probe grammar that found a difference; a changed expected result; the periodic review; a design
+  checkpoint for a fixture family or matrix; a `status.yaml` row; an owner ruling; an intended answer.
 ---
 
 # Building grammars
