@@ -35,6 +35,11 @@ jobs:
         run: python scripts/suite.py check
       - name: Constructs, coverage and words agree
         run: python parity-check.py
+      - name: Every status.yaml row names a pending, open upstream issue or PR (strict)
+        env:
+          # Every upstream row calls the GitHub API; the token lifts the unauthenticated rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/suite.py status --strict
 
   reference-engine:
     # Builds sillsdev/machine's hc-conformance at the commit named in reference.commit and runs it against this
