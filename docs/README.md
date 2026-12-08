@@ -86,6 +86,7 @@ schema/              Draft 2020-12 contracts for the authoring and product forma
 generated/           untracked: the manifests, coverage.csv, rules.csv and core-tier.txt that `scripts/suite.py generate` writes
 parity-check.py      the engine-free migration parity proof
 scripts/             the checks CI runs
+tools/               generation-truth: prints the readings a grammar generates (needs a machine checkout; not run by CI)
 PROTOCOL.md          the adapter contract
 reference.commit     the one engine build the ground truth comes from
 AGENTS.md            how to change the suite

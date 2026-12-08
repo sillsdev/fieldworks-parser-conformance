@@ -52,7 +52,7 @@ them. Read the grammars, not a line count.
 A cell is a member's grammar with every name moved so that no segment, class, rule or word of one cell is
 visible to another:
 
-- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; when the ASCII letters run out, take letters of the Latin-1 block).
+- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; when the ASCII letters run out, take Latin-1, then Greek and Cyrillic letters, as the pool in `scripts/cellmerge.py` lists them; when it runs out the script stops and says so).
   Map the words' input and the surface part of each expected signature with it. Words that share letters would be
   parsed by every cell's roots and the results would multiply.
 - **Ids.** The survivor's cell keeps its XML ids, rule ids and `MorphemeId`s unchanged, so its signatures do not

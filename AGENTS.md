@@ -118,6 +118,12 @@ own copy; none of these files is read from a checkout of this repository.
 | `fieldworks-writable-shapes.tsv` | the loader census changes (section 1). |
 | `reference.commit` | the reference engine build changes (ADR 0003). |
 
+### 2d. Tools outside the checks
+
+`tools/generation-truth/` is a C# tool that prints every reading a grammar generates, the source of `intended` answers
+for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it: it needs a machine
+checkout (`MACHINE_DIR=... python3 tools/generation-truth/test.py`). Delete its `obj` and `bin` before committing.
+
 ### 2c. Measuring what a test case detects
 
 Before a merge or retirement, `scripts/fixture_value.py` says which bugs a test case detects and which engine code only
