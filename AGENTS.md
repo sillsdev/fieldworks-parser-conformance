@@ -157,6 +157,15 @@ it never opens one. The PanGloss `xample-projector` tool produces and reads them
 
 Run each command from the repository root and read the output. Do not push on a partial run.
 
+On a machine without PyYAML and jsonschema, make a virtual environment once and use its `python` for every command below
+(`.venv/` is git-ignored):
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements.txt
+. .venv/bin/activate   # or call .venv/bin/python in place of python3
+```
+
 ```
 python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/suite.py check
