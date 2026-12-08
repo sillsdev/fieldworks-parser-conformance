@@ -1,0 +1,1800 @@
+# Rows are OBSERVED from the sillsdev/machine#670 build (see status.yaml) at DelReapps 0 and the variants below.
+# This grammar is the cell c3 of deletion-cells-infix-compound with the morpher block MaxRoots 3: a cell merge needs equal morpher blocks, so it cannot be a cell there.
+language: DeletionCompoundThreeRoots
+inspired_by:
+- synthetic probe
+sources:
+- sillsdev/machine#670
+requires:
+- phonology
+- morpher-settings
+morpher:
+  MaxRoots: 3
+words:
+- word: papapa
+  note: 'Detecting. A compound of three roots by either compounding rule, with t-runs at both junctions (the first compound is the head of the second): a t before p or t deletes at each junction, so the
+    stars multiply.'
+  parses:
+  - signature: PA+PAT|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+PAT|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA+TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PAT+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA+PA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  - signature: TPA|pa+?pa+?pa
+    rules:
+    - cr1
+    - cr2
+    - delJ
+  exercises:
+  - CompoundingRule > junction phonology
+- word: pa
+  note: Detecting. A single root and compounds of roots that all delete to pa; readings only the longer compound gives.
+  parses:
+  - signature: PA|pa
+    rules:
+    - delJ
+  - signature: TPA|pa
+    rules:
+    - delJ
+  exercises:
+  - CompoundingRule > junction phonology
+- word: kikeki
+  note: 'Control. ki+ke+ki has no t to delete: one reading at every setting.'
+  parses:
+  - signature: KI+KE|ki+?ke+?ki
+    rules:
+    - cr1
+    - cr2
+  - signature: KI+KE|ki+?ke+?ki
+    rules:
+    - cr1
+    - cr2
+  exercises:
+  - CompoundingRule > junction phonology
+variants:
+- name: del-reapps-one
+  morpher:
+    MaxRoots: 3
+    DelReapps: 1
+  words:
+  - word: papapa
+    note: 'Detecting. A compound of three roots by either compounding rule, with t-runs at both junctions (the first compound is the head of the second): a t before p or t deletes at each junction, so the
+      stars multiply.'
+    parses:
+    - signature: PA+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+  - word: pa
+    note: Detecting. A single root and compounds of roots that all delete to pa; readings only the longer compound gives.
+    parses:
+    - signature: PA|pa
+      rules:
+      - delJ
+    - signature: TPA|pa
+      rules:
+      - delJ
+    - signature: TTPA|pa
+      rules:
+      - delJ
+  - word: kikeki
+    note: 'Control. ki+ke+ki has no t to delete: one reading at every setting.'
+    parses:
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2
+- name: del-reapps-two
+  morpher:
+    MaxRoots: 3
+    DelReapps: 2
+  words:
+  - word: papapa
+    note: 'Detecting. A compound of three roots by either compounding rule, with t-runs at both junctions (the first compound is the head of the second): a t before p or t deletes at each junction, so the
+      stars multiply.'
+    parses:
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+  - word: pa
+    note: Detecting. A single root and compounds of roots that all delete to pa; readings only the longer compound gives.
+    parses:
+    - signature: PA|pa
+      rules:
+      - delJ
+    - signature: TPA|pa
+      rules:
+      - delJ
+    - signature: TTPA|pa
+      rules:
+      - delJ
+  - word: kikeki
+    note: 'Control. ki+ke+ki has no t to delete: one reading at every setting.'
+    parses:
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2
+- name: del-reapps-three
+  morpher:
+    MaxRoots: 3
+    DelReapps: 3
+  words:
+  - word: papapa
+    note: 'Detecting. A compound of three roots by either compounding rule, with t-runs at both junctions (the first compound is the head of the second): a t before p or t deletes at each junction, so the
+      stars multiply.'
+    parses:
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PATT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+PAT|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA+TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PAT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PATT+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA+PA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA+TPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+    - signature: TTPA|pa+?pa+?pa
+      rules:
+      - cr1
+      - cr2
+      - delJ
+  - word: pa
+    note: Detecting. A single root and compounds of roots that all delete to pa; readings only the longer compound gives.
+    parses:
+    - signature: PA|pa
+      rules:
+      - delJ
+    - signature: TPA|pa
+      rules:
+      - delJ
+    - signature: TTPA|pa
+      rules:
+      - delJ
+  - word: kikeki
+    note: 'Control. ki+ke+ki has no t to delete: one reading at every setting.'
+    parses:
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2
+    - signature: KI+KE|ki+?ke+?ki
+      rules:
+      - cr1
+      - cr2

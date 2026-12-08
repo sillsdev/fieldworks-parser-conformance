@@ -1,0 +1,2172 @@
+# Rows are OBSERVED from the sillsdev/machine#670 build (deletion-star stacked on #655, see status.yaml), at DelReapps 0 and
+# the three variants below. The notes name each cell's own letters; README.md has the cell and letter map.
+language: DeletionCellsAffix
+inspired_by:
+- synthetic probe
+- synthetic probe (not modeling any real language)
+- synthetic probe (not modeling any real language; hiatus resolution by deletion is common in Bantu)
+sources:
+- sillsdev/machine#670
+- src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+requires:
+- phonology
+- morpher-settings
+words:
+- word: pa
+  note: '[cell r6] Detecting. The affix dev devoices the last two d of its input to t (ModifyFromInput), and a t after a or t then deletes: padd+dev surfaces as pa next to the root pa.'
+  parses:
+  - signature: PA|pa
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: pi
+  note: '[cell r6] Control. The root pi: dev does not apply and nothing deletes.'
+  parses:
+  - signature: PI|pi
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: gbb
+  note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
+    as paa. The suffix run shares its deletion site with the root run.'
+  parses:
+  - signature: PA_r1+SUFTA_r1|gbb
+    rules:
+    - delT_r1
+    - sufTA_r1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: gb
+  note: '[cell r1] Detecting. The four roots alone: the root t-run deletes, so all four surface as pa.'
+  parses:
+  - signature: PAT_r1|gb
+    rules:
+    - delT_r1
+  - signature: PA_r1|gb
+    rules:
+    - delT_r1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: gfhb
+  note: '[cell r1] Detecting. pi+-ta, -tta or -ttta: the first t after i stays, the later suffix t deletes after t, so all three surface as pita.'
+  parses:
+  - signature: PI_r1+SUFTA_r1|gfhb
+    rules:
+    - delT_r1
+    - sufTA_r1
+  - signature: PI_r1+SUFTTA_r1|gfhb
+    rules:
+    - delT_r1
+    - sufTTA_r1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: gf
+  note: '[cell r1] Control. The root pi has no t to delete: one reading at every setting.'
+  parses:
+  - signature: PI_r1|gf
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: jmj
+  note: '[cell r2] Detecting. Prefix at-, att- or attt- before pa, apa or atpa: a t after a or t deletes, so the prefixed words surface as apa along with the root apa (five readings).'
+  parses:
+  - signature: APA_r2|jmj
+    rules:
+    - delT_r2
+  - signature: ATPA_r2|jmj
+    rules:
+    - delT_r2
+  - signature: PREAT_r2+PA_r2|jmj
+    rules:
+    - delT_r2
+    - preAT_r2
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: mj
+  note: '[cell r2] Control. Only the root pa surfaces as pa: no prefix and no t in the word.'
+  parses:
+  - signature: PA_r2|mj
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: ml
+  note: '[cell r2] Control. The root pi has no t to delete.'
+  parses:
+  - signature: PI_r2|ml
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: ro
+  note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
+    at the same place.'
+  parses:
+  - signature: PAT_r4|ro
+    rules:
+    - delT_r4
+  - signature: PA_r4+SUFT1_r4|ro
+    rules:
+    - delT_r4
+    - sufT1_r4
+  - signature: PA_r4+SUFT2_r4|ro
+    rules:
+    - delT_r4
+    - sufT2_r4
+  - signature: PA_r4+SUFT3_r4|ro
+    rules:
+    - delT_r4
+    - sufT3_r4
+  - signature: PA_r4|ro
+    rules:
+    - delT_r4
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: rqv
+  note: '[cell r4] Detecting. pi plus any non-empty subset of the three slots: the first t after i stays and the rest delete after t (seven readings).'
+  parses:
+  - signature: PI_r4+SUFT1_r4+SUFT2_r4|rqv
+    rules:
+    - delT_r4
+    - sufT1_r4
+    - sufT2_r4
+  - signature: PI_r4+SUFT1_r4+SUFT3_r4|rqv
+    rules:
+    - delT_r4
+    - sufT1_r4
+    - sufT3_r4
+  - signature: PI_r4+SUFT1_r4|rqv
+    rules:
+    - delT_r4
+    - sufT1_r4
+  - signature: PI_r4+SUFT2_r4+SUFT3_r4|rqv
+    rules:
+    - delT_r4
+    - sufT2_r4
+    - sufT3_r4
+  - signature: PI_r4+SUFT2_r4|rqv
+    rules:
+    - delT_r4
+    - sufT2_r4
+  - signature: PI_r4+SUFT3_r4|rqv
+    rules:
+    - delT_r4
+    - sufT3_r4
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: rq
+  note: '[cell r4] Control. The root pi has no t to delete.'
+  parses:
+  - signature: PI_r4|rq
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: zww
+  note: '[cell r5] Detecting. Same-form roots pa of class A and class B: class A takes the deleting -ta, class B the non-deleting -a, and pat (class A) and patt (class B) join them (four readings).'
+  parses:
+  - signature: PAA_r5+PLA_r5|zww
+    rules:
+    - delT_r5
+    - plA_r5
+  - signature: PAB_r5+PLB_r5|zww
+    rules:
+    - delT_r5
+    - plB_r5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: zw
+  note: '[cell r5] Detecting. The roots pa, pat and patt alone: pat and patt lose their t (four readings).'
+  parses:
+  - signature: PAA_r5|zw
+    rules:
+    - delT_r5
+  - signature: PAB_r5|zw
+    rules:
+    - delT_r5
+  - signature: PATA_r5|zw
+    rules:
+    - delT_r5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: zxàw
+  note: '[cell r5] Control. pi (class A) + -ta: the t follows i and stays; one reading at every setting.'
+  parses:
+  - signature: PIA_r5+PLA_r5|zxàw
+    rules:
+    - plA_r5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: zxw
+  note: '[cell r5] Control. pi (class B) + -a: nothing deletes.'
+  parses:
+  - signature: PIB_r5+PLB_r5|zxw
+    rules:
+    - plB_r5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: ãá
+  note: '[cell bou5] Every root with 0 to 3 t.'
+  parses:
+  - signature: PAT_bou5|ãá
+    rules:
+    - delT_bou5
+  - signature: PA_bou5|ãá
+    rules:
+    - delT_bou5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: ãáä
+  note: '[cell bou5] Roots with suffix -s.'
+  parses:
+  - signature: PAT_bou5+SUFS_bou5|ãáä
+    rules:
+    - delT_bou5
+    - sufS_bou5
+  - signature: PA_bou5+SUFS_bou5|ãáä
+    rules:
+    - delT_bou5
+    - sufS_bou5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: ãáää
+  note: '[cell bou5] Roots with suffix -ss.'
+  parses:
+  - signature: PAT_bou5+SUFSS_bou5|ãáää
+    rules:
+    - delT_bou5
+    - sufSS_bou5
+  - signature: PA_bou5+SUFSS_bou5|ãáää
+    rules:
+    - delT_bou5
+    - sufSS_bou5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: èæ
+  note: '[cell bou6] Root pa, pa+dd (devoiced to tt), roots with t, with suffixes.'
+  parses:
+  - signature: PAT_bou6|èæ
+    rules:
+    - delT_bou6
+    - devoice_bou6
+  - signature: PA_bou6+SUFT_bou6|èæ
+    rules:
+    - delT_bou6
+    - devoice_bou6
+    - sufT_bou6
+  - signature: PA_bou6|èæ
+    rules:
+    - delT_bou6
+    - devoice_bou6
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: îí
+  note: '[cell hia7] ki, ka+i, ka+e+i.'
+  parses:
+  - signature: KA_hia7+SUFE_hia7+SUFI_hia7|îí
+    rules:
+    - delA_hia7
+    - delE_hia7
+    - sufE_hia7
+    - sufI_hia7
+  - signature: KA_hia7+SUFI_hia7|îí
+    rules:
+    - delA_hia7
+    - delE_hia7
+    - sufI_hia7
+  - signature: KI_hia7|îí
+    rules:
+    - delA_hia7
+    - delE_hia7
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: îì
+  note: '[cell hia7] ka+e: a deletes before e.'
+  parses:
+  - signature: KA_hia7+SUFE_hia7|îì
+    rules:
+    - delA_hia7
+    - sufE_hia7
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: îíì
+  note: '[cell hia7] ki+e.'
+  parses:
+  - signature: KI_hia7+SUFE_hia7|îíì
+    rules:
+    - sufE_hia7
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: îëì
+  note: '[cell hia7] Never surfaces: a deletes before e.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: òð
+  note: '[cell nex8] Roots ti and taai (a before a vowel deletes, then again).'
+  parses:
+  - signature: TI_nex8|òð
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: òïïð
+  note: '[cell nex8] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: óöó
+  note: '[cell pre9] Root apa, root tapa, or either with prefix t-, tt- or ttt-.'
+  parses:
+  - signature: APA_pre9|óöó
+    rules:
+    - delT_pre9
+  - signature: PRET_pre9+APA_pre9|óöó
+    rules:
+    - delT_pre9
+    - preT_pre9
+  - signature: TAPA_pre9|óöó
+    rules:
+    - delT_pre9
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: õóöó
+  note: '[cell pre9] Control: kapa; k+apa is not a root.'
+  parses:
+  - signature: KAPA_pre9|õóöó
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: øóöó
+  note: '[cell pre9] Never surfaces: t before a always deletes.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: üù
+  note: '[cell run10] Every root of the lexicon with 0 to 6 t after a surfaces as pa.'
+  parses:
+  - signature: PAT_run10|üù
+    rules:
+    - delT_run10
+  - signature: PA_run10|üù
+    rules:
+    - delT_run10
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: ûúý
+  note: '[cell run10] Control. t after i does not delete.'
+  parses:
+  - signature: KIT_run10|ûúý
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: üùý
+  note: '[cell run10] Never surfaces: a t after a always deletes.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: ûú
+  note: '[cell run10] Control. Nothing surfaces as ki.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: yþ
+  note: '[cell suf11] Root pa, or root pa/pat/patt with suffix -t, -tt or -ttt: every t deletes.'
+  parses:
+  - signature: PAT_suf11|yþ
+    rules:
+    - delT_suf11
+  - signature: PA_suf11+SUFT_suf11|yþ
+    rules:
+    - delT_suf11
+    - sufT_suf11
+  - signature: PA_suf11|yþ
+    rules:
+    - delT_suf11
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: cÿα
+  note: '[cell suf11] ki+t: t after i keeps.'
+  parses:
+  - signature: KI_suf11+SUFTT_suf11|cÿα
+    rules:
+    - delT_suf11
+    - sufTT_suf11
+  - signature: KI_suf11+SUFT_suf11|cÿα
+    rules:
+    - delT_suf11
+    - sufT_suf11
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: cÿ
+  note: '[cell suf11] Control: ki.'
+  parses:
+  - signature: KI_suf11|cÿ
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: yþα
+  note: '[cell suf11] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: cÿαα
+  note: '[cell suf11] Never surfaces: the second t follows t and deletes.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: δβ
+  note: '[cell sta12] pa, pad, patt (not patd, pat).'
+  parses:
+  - signature: PAD_sta12|δβ
+    rules:
+    - delD_sta12
+    - voicing_sta12
+  - signature: PATT_sta12|δβ
+    rules:
+    - delD_sta12
+    - voicing_sta12
+  - signature: PA_sta12|δβ
+    rules:
+    - delD_sta12
+    - voicing_sta12
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: δβε
+  note: '[cell sta12] Roots pat and patd surface as pat.'
+  parses:
+  - signature: PATD_sta12|δβε
+    rules:
+    - delD_sta12
+    - voicing_sta12
+  - signature: PAT_sta12|δβε
+    rules:
+    - delD_sta12
+    - voicing_sta12
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: δβγγ
+  note: '[cell sta12] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: θζ
+  note: '[cell sta13] pa, pad, patt (not patd, pat).'
+  parses:
+  - signature: PAD_sta13|θζ
+    rules:
+    - delD_sta13
+  - signature: PA_sta13|θζ
+    rules:
+    - delD_sta13
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: θζι
+  note: '[cell sta13] Roots pat and patd surface as pat.'
+  parses:
+  - signature: PATD_sta13|θζι
+    rules:
+    - delD_sta13
+  - signature: PAT_sta13|θζι
+    rules:
+    - delD_sta13
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: θζηη
+  note: '[cell sta13] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+variants:
+- name: del-reapps-one
+  morpher:
+    DelReapps: 1
+  words:
+  - word: pa
+    note: '[cell r6] Detecting. The affix dev devoices the last two d of its input to t (ModifyFromInput), and a t after a or t then deletes: padd+dev surfaces as pa next to the root pa.'
+    parses:
+    - signature: PADD+DEV|pa
+      rules:
+      - delT
+      - dev
+    - signature: PA|pa
+      rules:
+      - delT
+  - word: pi
+    note: '[cell r6] Control. The root pi: dev does not apply and nothing deletes.'
+    parses:
+    - signature: PI|pi
+      rules: []
+  - word: gbb
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
+      as paa. The suffix run shares its deletion site with the root run.'
+    parses:
+    - signature: PATT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PAT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PAT_r1+SUFTTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+    - signature: PA_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PA_r1+SUFTTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+    - signature: PA_r1+SUFTTTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTTTA_r1
+  - word: gb
+    note: '[cell r1] Detecting. The four roots alone: the root t-run deletes, so all four surface as pa.'
+    parses:
+    - signature: PATTT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PATT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PAT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PA_r1|gb
+      rules:
+      - delT_r1
+  - word: gfhb
+    note: '[cell r1] Detecting. pi+-ta, -tta or -ttta: the first t after i stays, the later suffix t deletes after t, so all three surface as pita.'
+    parses:
+    - signature: PI_r1+SUFTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PI_r1+SUFTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+    - signature: PI_r1+SUFTTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTTA_r1
+  - word: gf
+    note: '[cell r1] Control. The root pi has no t to delete: one reading at every setting.'
+    parses:
+    - signature: PI_r1|gf
+      rules: []
+  - word: jmj
+    note: '[cell r2] Detecting. Prefix at-, att- or attt- before pa, apa or atpa: a t after a or t deletes, so the prefixed words surface as apa along with the root apa (five readings).'
+    parses:
+    - signature: APA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: ATPA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: PREATTT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preATTT_r2
+    - signature: PREATT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preATT_r2
+    - signature: PREAT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preAT_r2
+  - word: mj
+    note: '[cell r2] Control. Only the root pa surfaces as pa: no prefix and no t in the word.'
+    parses:
+    - signature: PA_r2|mj
+      rules: []
+  - word: ml
+    note: '[cell r2] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r2|ml
+      rules: []
+  - word: ro
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
+      at the same place.'
+    parses:
+    - signature: PAT_r4+SUFT1_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PAT_r4+SUFT1_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PAT_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PAT_r4+SUFT2_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PAT_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PAT_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PAT_r4|ro
+      rules:
+      - delT_r4
+    - signature: PA_r4+SUFT1_r4+SUFT2_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT1_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT1_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PA_r4+SUFT2_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PA_r4|ro
+      rules:
+      - delT_r4
+  - word: rqv
+    note: '[cell r4] Detecting. pi plus any non-empty subset of the three slots: the first t after i stays and the rest delete after t (seven readings).'
+    parses:
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT1_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PI_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT3_r4
+  - word: rq
+    note: '[cell r4] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r4|rq
+      rules: []
+  - word: zww
+    note: '[cell r5] Detecting. Same-form roots pa of class A and class B: class A takes the deleting -ta, class B the non-deleting -a, and pat (class A) and patt (class B) join them (four readings).'
+    parses:
+    - signature: PAA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PAB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+    - signature: PATA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PATTB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+  - word: zw
+    note: '[cell r5] Detecting. The roots pa, pat and patt alone: pat and patt lose their t (four readings).'
+    parses:
+    - signature: PAA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PAB_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATTB_r5|zw
+      rules:
+      - delT_r5
+  - word: zxàw
+    note: '[cell r5] Control. pi (class A) + -ta: the t follows i and stays; one reading at every setting.'
+    parses:
+    - signature: PIA_r5+PLA_r5|zxàw
+      rules:
+      - plA_r5
+  - word: zxw
+    note: '[cell r5] Control. pi (class B) + -a: nothing deletes.'
+    parses:
+    - signature: PIB_r5+PLB_r5|zxw
+      rules:
+      - plB_r5
+  - word: ãá
+    note: '[cell bou5] Every root with 0 to 3 t.'
+    parses:
+    - signature: PATT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PAT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PA_bou5|ãá
+      rules:
+      - delT_bou5
+  - word: ãáä
+    note: '[cell bou5] Roots with suffix -s.'
+    parses:
+    - signature: PATT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PAT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PA_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+  - word: ãáää
+    note: '[cell bou5] Roots with suffix -ss.'
+    parses:
+    - signature: PATT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PAT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PA_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+  - word: èæ
+    note: '[cell bou6] Root pa, pa+dd (devoiced to tt), roots with t, with suffixes.'
+    parses:
+    - signature: PATT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PAT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PAT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PA_bou6+SUFDD_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufDD_bou6
+    - signature: PA_bou6+SUFTT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufTT_bou6
+    - signature: PA_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PA_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+  - word: îí
+    note: '[cell hia7] ki, ka+i, ka+e+i.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufE_hia7
+      - sufI_hia7
+    - signature: KA_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufI_hia7
+    - signature: KI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+  - word: îì
+    note: '[cell hia7] ka+e: a deletes before e.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7|îì
+      rules:
+      - delA_hia7
+      - sufE_hia7
+  - word: îíì
+    note: '[cell hia7] ki+e.'
+    parses:
+    - signature: KI_hia7+SUFE_hia7|îíì
+      rules:
+      - sufE_hia7
+  - word: îëì
+    note: '[cell hia7] Never surfaces: a deletes before e.'
+    expect_fail: true
+  - word: òð
+    note: '[cell nex8] Roots ti and taai (a before a vowel deletes, then again).'
+    parses:
+    - signature: TAAI_nex8|òð
+      rules:
+      - r0_nex8
+    - signature: TI_nex8|òð
+      rules:
+      - r0_nex8
+  - word: òïïð
+    note: '[cell nex8] Never surfaces.'
+    expect_fail: true
+  - word: óöó
+    note: '[cell pre9] Root apa, root tapa, or either with prefix t-, tt- or ttt-.'
+    parses:
+    - signature: APA_pre9|óöó
+      rules:
+      - delT_pre9
+    - signature: PRETTT_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preTTT_pre9
+    - signature: PRETT_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preTT_pre9
+    - signature: PRETT_pre9+TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preTT_pre9
+    - signature: PRET_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: PRET_pre9+TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+  - word: õóöó
+    note: '[cell pre9] Control: kapa; k+apa is not a root.'
+    parses:
+    - signature: KAPA_pre9|õóöó
+      rules: []
+  - word: øóöó
+    note: '[cell pre9] Never surfaces: t before a always deletes.'
+    expect_fail: true
+  - word: üù
+    note: '[cell run10] Every root of the lexicon with 0 to 6 t after a surfaces as pa.'
+    parses:
+    - signature: PATTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PAT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PA_run10|üù
+      rules:
+      - delT_run10
+  - word: ûúý
+    note: '[cell run10] Control. t after i does not delete.'
+    parses:
+    - signature: KIT_run10|ûúý
+      rules: []
+  - word: üùý
+    note: '[cell run10] Never surfaces: a t after a always deletes.'
+    expect_fail: true
+  - word: ûú
+    note: '[cell run10] Control. Nothing surfaces as ki.'
+    expect_fail: true
+  - word: yþ
+    note: '[cell suf11] Root pa, or root pa/pat/patt with suffix -t, -tt or -ttt: every t deletes.'
+    parses:
+    - signature: PATT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PATT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PAT_suf11+SUFTT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: PAT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PAT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PA_suf11+SUFTTT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufTTT_suf11
+    - signature: PA_suf11+SUFTT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: PA_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PA_suf11|yþ
+      rules:
+      - delT_suf11
+  - word: cÿα
+    note: '[cell suf11] ki+t: t after i keeps.'
+    parses:
+    - signature: KI_suf11+SUFTTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTTT_suf11
+    - signature: KI_suf11+SUFTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: KI_suf11+SUFT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufT_suf11
+  - word: cÿ
+    note: '[cell suf11] Control: ki.'
+    parses:
+    - signature: KI_suf11|cÿ
+      rules: []
+  - word: yþα
+    note: '[cell suf11] Never surfaces.'
+    expect_fail: true
+  - word: cÿαα
+    note: '[cell suf11] Never surfaces: the second t follows t and deletes.'
+    expect_fail: true
+  - word: δβ
+    note: '[cell sta12] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PATT_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PA_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβε
+    note: '[cell sta12] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PAT_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβγγ
+    note: '[cell sta12] Never surfaces.'
+    expect_fail: true
+  - word: θζ
+    note: '[cell sta13] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PATT_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PA_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζι
+    note: '[cell sta13] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PAT_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζηη
+    note: '[cell sta13] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-two
+  morpher:
+    DelReapps: 2
+  words:
+  - word: pa
+    note: '[cell r6] Detecting. The affix dev devoices the last two d of its input to t (ModifyFromInput), and a t after a or t then deletes: padd+dev surfaces as pa next to the root pa.'
+    parses:
+    - signature: PA|pa
+      rules: []
+  - word: pi
+    note: '[cell r6] Control. The root pi: dev does not apply and nothing deletes.'
+    parses:
+    - signature: PI|pi
+      rules: []
+  - word: gbb
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
+      as paa. The suffix run shares its deletion site with the root run.'
+    parses:
+    - signature: PATTT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PATT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PAT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PA_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PA_r1+SUFTTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+  - word: gb
+    note: '[cell r1] Detecting. The four roots alone: the root t-run deletes, so all four surface as pa.'
+    parses:
+    - signature: PATTT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PATT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PAT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PA_r1|gb
+      rules:
+      - delT_r1
+  - word: gfhb
+    note: '[cell r1] Detecting. pi+-ta, -tta or -ttta: the first t after i stays, the later suffix t deletes after t, so all three surface as pita.'
+    parses:
+    - signature: PI_r1+SUFTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PI_r1+SUFTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+    - signature: PI_r1+SUFTTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTTA_r1
+  - word: gf
+    note: '[cell r1] Control. The root pi has no t to delete: one reading at every setting.'
+    parses:
+    - signature: PI_r1|gf
+      rules: []
+  - word: jmj
+    note: '[cell r2] Detecting. Prefix at-, att- or attt- before pa, apa or atpa: a t after a or t deletes, so the prefixed words surface as apa along with the root apa (five readings).'
+    parses:
+    - signature: APA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: ATPA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: PREATT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preATT_r2
+    - signature: PREAT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preAT_r2
+  - word: mj
+    note: '[cell r2] Control. Only the root pa surfaces as pa: no prefix and no t in the word.'
+    parses:
+    - signature: PA_r2|mj
+      rules: []
+  - word: ml
+    note: '[cell r2] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r2|ml
+      rules: []
+  - word: ro
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
+      at the same place.'
+    parses:
+    - signature: PAT_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PAT_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PAT_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PAT_r4|ro
+      rules:
+      - delT_r4
+    - signature: PA_r4+SUFT1_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT1_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PA_r4+SUFT2_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PA_r4|ro
+      rules:
+      - delT_r4
+  - word: rqv
+    note: '[cell r4] Detecting. pi plus any non-empty subset of the three slots: the first t after i stays and the rest delete after t (seven readings).'
+    parses:
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT1_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PI_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT3_r4
+  - word: rq
+    note: '[cell r4] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r4|rq
+      rules: []
+  - word: zww
+    note: '[cell r5] Detecting. Same-form roots pa of class A and class B: class A takes the deleting -ta, class B the non-deleting -a, and pat (class A) and patt (class B) join them (four readings).'
+    parses:
+    - signature: PAA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PAB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+    - signature: PATA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PATTB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+  - word: zw
+    note: '[cell r5] Detecting. The roots pa, pat and patt alone: pat and patt lose their t (four readings).'
+    parses:
+    - signature: PAA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PAB_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATTB_r5|zw
+      rules:
+      - delT_r5
+  - word: zxàw
+    note: '[cell r5] Control. pi (class A) + -ta: the t follows i and stays; one reading at every setting.'
+    parses:
+    - signature: PIA_r5+PLA_r5|zxàw
+      rules:
+      - plA_r5
+  - word: zxw
+    note: '[cell r5] Control. pi (class B) + -a: nothing deletes.'
+    parses:
+    - signature: PIB_r5+PLB_r5|zxw
+      rules:
+      - plB_r5
+  - word: ãá
+    note: '[cell bou5] Every root with 0 to 3 t.'
+    parses:
+    - signature: PATTT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PATT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PAT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PA_bou5|ãá
+      rules:
+      - delT_bou5
+  - word: ãáä
+    note: '[cell bou5] Roots with suffix -s.'
+    parses:
+    - signature: PATTT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PATT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PAT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PA_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+  - word: ãáää
+    note: '[cell bou5] Roots with suffix -ss.'
+    parses:
+    - signature: PATTT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PATT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PAT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PA_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+  - word: èæ
+    note: '[cell bou6] Root pa, pa+dd (devoiced to tt), roots with t, with suffixes.'
+    parses:
+    - signature: PATTT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PATTT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PATT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PATT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PAT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PAT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PA_bou6+SUFDD_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufDD_bou6
+    - signature: PA_bou6+SUFTT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufTT_bou6
+    - signature: PA_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PA_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+  - word: îí
+    note: '[cell hia7] ki, ka+i, ka+e+i.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufE_hia7
+      - sufI_hia7
+    - signature: KA_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufI_hia7
+    - signature: KI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+  - word: îì
+    note: '[cell hia7] ka+e: a deletes before e.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7|îì
+      rules:
+      - delA_hia7
+      - sufE_hia7
+  - word: îíì
+    note: '[cell hia7] ki+e.'
+    parses:
+    - signature: KI_hia7+SUFE_hia7|îíì
+      rules:
+      - sufE_hia7
+  - word: îëì
+    note: '[cell hia7] Never surfaces: a deletes before e.'
+    expect_fail: true
+  - word: òð
+    note: '[cell nex8] Roots ti and taai (a before a vowel deletes, then again).'
+    parses:
+    - signature: TAAI_nex8|òð
+      rules:
+      - r0_nex8
+    - signature: TI_nex8|òð
+      rules:
+      - r0_nex8
+  - word: òïïð
+    note: '[cell nex8] Never surfaces.'
+    expect_fail: true
+  - word: óöó
+    note: '[cell pre9] Root apa, root tapa, or either with prefix t-, tt- or ttt-.'
+    parses:
+    - signature: APA_pre9|óöó
+      rules:
+      - delT_pre9
+    - signature: PRETT_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preTT_pre9
+    - signature: PRET_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: PRET_pre9+TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+  - word: õóöó
+    note: '[cell pre9] Control: kapa; k+apa is not a root.'
+    parses:
+    - signature: KAPA_pre9|õóöó
+      rules: []
+  - word: øóöó
+    note: '[cell pre9] Never surfaces: t before a always deletes.'
+    expect_fail: true
+  - word: üù
+    note: '[cell run10] Every root of the lexicon with 0 to 6 t after a surfaces as pa.'
+    parses:
+    - signature: PATTTTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PAT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PA_run10|üù
+      rules:
+      - delT_run10
+  - word: ûúý
+    note: '[cell run10] Control. t after i does not delete.'
+    parses:
+    - signature: KIT_run10|ûúý
+      rules: []
+  - word: üùý
+    note: '[cell run10] Never surfaces: a t after a always deletes.'
+    expect_fail: true
+  - word: ûú
+    note: '[cell run10] Control. Nothing surfaces as ki.'
+    expect_fail: true
+  - word: yþ
+    note: '[cell suf11] Root pa, or root pa/pat/patt with suffix -t, -tt or -ttt: every t deletes.'
+    parses:
+    - signature: PATT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PATT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PAT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PAT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PA_suf11+SUFTT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: PA_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PA_suf11|yþ
+      rules:
+      - delT_suf11
+  - word: cÿα
+    note: '[cell suf11] ki+t: t after i keeps.'
+    parses:
+    - signature: KI_suf11+SUFTTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTTT_suf11
+    - signature: KI_suf11+SUFTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: KI_suf11+SUFT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufT_suf11
+  - word: cÿ
+    note: '[cell suf11] Control: ki.'
+    parses:
+    - signature: KI_suf11|cÿ
+      rules: []
+  - word: yþα
+    note: '[cell suf11] Never surfaces.'
+    expect_fail: true
+  - word: cÿαα
+    note: '[cell suf11] Never surfaces: the second t follows t and deletes.'
+    expect_fail: true
+  - word: δβ
+    note: '[cell sta12] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PATT_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PA_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβε
+    note: '[cell sta12] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PAT_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβγγ
+    note: '[cell sta12] Never surfaces.'
+    expect_fail: true
+  - word: θζ
+    note: '[cell sta13] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PATT_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PA_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζι
+    note: '[cell sta13] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PAT_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζηη
+    note: '[cell sta13] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-three
+  morpher:
+    DelReapps: 3
+  words:
+  - word: pa
+    note: '[cell r6] Detecting. The affix dev devoices the last two d of its input to t (ModifyFromInput), and a t after a or t then deletes: padd+dev surfaces as pa next to the root pa.'
+    parses:
+    - signature: PA|pa
+      rules: []
+  - word: pi
+    note: '[cell r6] Control. The root pi: dev does not apply and nothing deletes.'
+    parses:
+    - signature: PI|pi
+      rules: []
+  - word: gbb
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
+      as paa. The suffix run shares its deletion site with the root run.'
+    parses:
+    - signature: PATTT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PATT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PAT_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PA_r1+SUFTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PA_r1+SUFTTA_r1|gbb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+  - word: gb
+    note: '[cell r1] Detecting. The four roots alone: the root t-run deletes, so all four surface as pa.'
+    parses:
+    - signature: PATTT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PATT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PAT_r1|gb
+      rules:
+      - delT_r1
+    - signature: PA_r1|gb
+      rules:
+      - delT_r1
+  - word: gfhb
+    note: '[cell r1] Detecting. pi+-ta, -tta or -ttta: the first t after i stays, the later suffix t deletes after t, so all three surface as pita.'
+    parses:
+    - signature: PI_r1+SUFTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTA_r1
+    - signature: PI_r1+SUFTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTA_r1
+    - signature: PI_r1+SUFTTTA_r1|gfhb
+      rules:
+      - delT_r1
+      - sufTTTA_r1
+  - word: gf
+    note: '[cell r1] Control. The root pi has no t to delete: one reading at every setting.'
+    parses:
+    - signature: PI_r1|gf
+      rules: []
+  - word: jmj
+    note: '[cell r2] Detecting. Prefix at-, att- or attt- before pa, apa or atpa: a t after a or t deletes, so the prefixed words surface as apa along with the root apa (five readings).'
+    parses:
+    - signature: APA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: ATPA_r2|jmj
+      rules:
+      - delT_r2
+    - signature: PREATT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preATT_r2
+    - signature: PREAT_r2+PA_r2|jmj
+      rules:
+      - delT_r2
+      - preAT_r2
+  - word: mj
+    note: '[cell r2] Control. Only the root pa surfaces as pa: no prefix and no t in the word.'
+    parses:
+    - signature: PA_r2|mj
+      rules: []
+  - word: ml
+    note: '[cell r2] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r2|ml
+      rules: []
+  - word: ro
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
+      at the same place.'
+    parses:
+    - signature: PAT_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PAT_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PAT_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PAT_r4|ro
+      rules:
+      - delT_r4
+    - signature: PA_r4+SUFT1_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT1_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT1_r4|ro
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PA_r4+SUFT2_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PA_r4+SUFT2_r4|ro
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PA_r4+SUFT3_r4|ro
+      rules:
+      - delT_r4
+      - sufT3_r4
+    - signature: PA_r4|ro
+      rules:
+      - delT_r4
+  - word: rqv
+    note: '[cell r4] Detecting. pi plus any non-empty subset of the three slots: the first t after i stays and the rest delete after t (seven readings).'
+    parses:
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT1_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT1_r4|rqv
+      rules:
+      - delT_r4
+      - sufT1_r4
+    - signature: PI_r4+SUFT2_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+      - sufT3_r4
+    - signature: PI_r4+SUFT2_r4|rqv
+      rules:
+      - delT_r4
+      - sufT2_r4
+    - signature: PI_r4+SUFT3_r4|rqv
+      rules:
+      - delT_r4
+      - sufT3_r4
+  - word: rq
+    note: '[cell r4] Control. The root pi has no t to delete.'
+    parses:
+    - signature: PI_r4|rq
+      rules: []
+  - word: zww
+    note: '[cell r5] Detecting. Same-form roots pa of class A and class B: class A takes the deleting -ta, class B the non-deleting -a, and pat (class A) and patt (class B) join them (four readings).'
+    parses:
+    - signature: PAA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PAB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+    - signature: PATA_r5+PLA_r5|zww
+      rules:
+      - delT_r5
+      - plA_r5
+    - signature: PATTB_r5+PLB_r5|zww
+      rules:
+      - delT_r5
+      - plB_r5
+  - word: zw
+    note: '[cell r5] Detecting. The roots pa, pat and patt alone: pat and patt lose their t (four readings).'
+    parses:
+    - signature: PAA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PAB_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATA_r5|zw
+      rules:
+      - delT_r5
+    - signature: PATTB_r5|zw
+      rules:
+      - delT_r5
+  - word: zxàw
+    note: '[cell r5] Control. pi (class A) + -ta: the t follows i and stays; one reading at every setting.'
+    parses:
+    - signature: PIA_r5+PLA_r5|zxàw
+      rules:
+      - plA_r5
+  - word: zxw
+    note: '[cell r5] Control. pi (class B) + -a: nothing deletes.'
+    parses:
+    - signature: PIB_r5+PLB_r5|zxw
+      rules:
+      - plB_r5
+  - word: ãá
+    note: '[cell bou5] Every root with 0 to 3 t.'
+    parses:
+    - signature: PATTT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PATT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PAT_bou5|ãá
+      rules:
+      - delT_bou5
+    - signature: PA_bou5|ãá
+      rules:
+      - delT_bou5
+  - word: ãáä
+    note: '[cell bou5] Roots with suffix -s.'
+    parses:
+    - signature: PATTT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PATT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PAT_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+    - signature: PA_bou5+SUFS_bou5|ãáä
+      rules:
+      - delT_bou5
+      - sufS_bou5
+  - word: ãáää
+    note: '[cell bou5] Roots with suffix -ss.'
+    parses:
+    - signature: PATTT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PATT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PAT_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+    - signature: PA_bou5+SUFSS_bou5|ãáää
+      rules:
+      - delT_bou5
+      - sufSS_bou5
+  - word: èæ
+    note: '[cell bou6] Root pa, pa+dd (devoiced to tt), roots with t, with suffixes.'
+    parses:
+    - signature: PATTT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PATTT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PATT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PATT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PAT_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PAT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+    - signature: PA_bou6+SUFDD_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufDD_bou6
+    - signature: PA_bou6+SUFTT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufTT_bou6
+    - signature: PA_bou6+SUFT_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+      - sufT_bou6
+    - signature: PA_bou6|èæ
+      rules:
+      - delT_bou6
+      - devoice_bou6
+  - word: îí
+    note: '[cell hia7] ki, ka+i, ka+e+i.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufE_hia7
+      - sufI_hia7
+    - signature: KA_hia7+SUFI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+      - sufI_hia7
+    - signature: KI_hia7|îí
+      rules:
+      - delA_hia7
+      - delE_hia7
+  - word: îì
+    note: '[cell hia7] ka+e: a deletes before e.'
+    parses:
+    - signature: KA_hia7+SUFE_hia7|îì
+      rules:
+      - delA_hia7
+      - sufE_hia7
+  - word: îíì
+    note: '[cell hia7] ki+e.'
+    parses:
+    - signature: KI_hia7+SUFE_hia7|îíì
+      rules:
+      - sufE_hia7
+  - word: îëì
+    note: '[cell hia7] Never surfaces: a deletes before e.'
+    expect_fail: true
+  - word: òð
+    note: '[cell nex8] Roots ti and taai (a before a vowel deletes, then again).'
+    parses:
+    - signature: TAAI_nex8|òð
+      rules:
+      - r0_nex8
+    - signature: TI_nex8|òð
+      rules:
+      - r0_nex8
+  - word: òïïð
+    note: '[cell nex8] Never surfaces.'
+    expect_fail: true
+  - word: óöó
+    note: '[cell pre9] Root apa, root tapa, or either with prefix t-, tt- or ttt-.'
+    parses:
+    - signature: APA_pre9|óöó
+      rules:
+      - delT_pre9
+    - signature: PRETT_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preTT_pre9
+    - signature: PRET_pre9+APA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: PRET_pre9+TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+      - preT_pre9
+    - signature: TAPA_pre9|óöó
+      rules:
+      - delT_pre9
+  - word: õóöó
+    note: '[cell pre9] Control: kapa; k+apa is not a root.'
+    parses:
+    - signature: KAPA_pre9|õóöó
+      rules: []
+  - word: øóöó
+    note: '[cell pre9] Never surfaces: t before a always deletes.'
+    expect_fail: true
+  - word: üù
+    note: '[cell run10] Every root of the lexicon with 0 to 6 t after a surfaces as pa.'
+    parses:
+    - signature: PATTTTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATTT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PATT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PAT_run10|üù
+      rules:
+      - delT_run10
+    - signature: PA_run10|üù
+      rules:
+      - delT_run10
+  - word: ûúý
+    note: '[cell run10] Control. t after i does not delete.'
+    parses:
+    - signature: KIT_run10|ûúý
+      rules: []
+  - word: üùý
+    note: '[cell run10] Never surfaces: a t after a always deletes.'
+    expect_fail: true
+  - word: ûú
+    note: '[cell run10] Control. Nothing surfaces as ki.'
+    expect_fail: true
+  - word: yþ
+    note: '[cell suf11] Root pa, or root pa/pat/patt with suffix -t, -tt or -ttt: every t deletes.'
+    parses:
+    - signature: PATT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PATT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PAT_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PAT_suf11|yþ
+      rules:
+      - delT_suf11
+    - signature: PA_suf11+SUFTT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: PA_suf11+SUFT_suf11|yþ
+      rules:
+      - delT_suf11
+      - sufT_suf11
+    - signature: PA_suf11|yþ
+      rules:
+      - delT_suf11
+  - word: cÿα
+    note: '[cell suf11] ki+t: t after i keeps.'
+    parses:
+    - signature: KI_suf11+SUFTTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTTT_suf11
+    - signature: KI_suf11+SUFTT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufTT_suf11
+    - signature: KI_suf11+SUFT_suf11|cÿα
+      rules:
+      - delT_suf11
+      - sufT_suf11
+  - word: cÿ
+    note: '[cell suf11] Control: ki.'
+    parses:
+    - signature: KI_suf11|cÿ
+      rules: []
+  - word: yþα
+    note: '[cell suf11] Never surfaces.'
+    expect_fail: true
+  - word: cÿαα
+    note: '[cell suf11] Never surfaces: the second t follows t and deletes.'
+    expect_fail: true
+  - word: δβ
+    note: '[cell sta12] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PATT_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PA_sta12|δβ
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβε
+    note: '[cell sta12] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+    - signature: PAT_sta12|δβε
+      rules:
+      - delD_sta12
+      - voicing_sta12
+  - word: δβγγ
+    note: '[cell sta12] Never surfaces.'
+    expect_fail: true
+  - word: θζ
+    note: '[cell sta13] pa, pad, patt (not patd, pat).'
+    parses:
+    - signature: PAD_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PATT_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PA_sta13|θζ
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζι
+    note: '[cell sta13] Roots pat and patd surface as pat.'
+    parses:
+    - signature: PATD_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+    - signature: PAT_sta13|θζι
+      rules:
+      - delD_sta13
+      - voicing_sta13
+  - word: θζηη
+    note: '[cell sta13] Never surfaces.'
+    expect_fail: true

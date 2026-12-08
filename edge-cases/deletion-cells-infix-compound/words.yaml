@@ -1,0 +1,2833 @@
+# Rows are OBSERVED from the sillsdev/machine#670 build (deletion-star stacked on #655, see status.yaml), at DelReapps 0 and
+# the three variants below. The notes name each cell's own letters; README.md has the cell and letter map.
+language: DeletionCellsInfixCompound
+inspired_by:
+- synthetic probe
+- real-language shape (haplology, e.g. Arabic /ta/+/ta/ -> [ta]), simplified
+sources:
+- sillsdev/machine#670
+- src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+requires:
+- phonology
+- morpher-settings
+words:
+- word: papa
+  note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa
+    (fifteen readings).'
+  parses:
+  - signature: PA+TPA|pa+?pa
+    rules:
+    - cr1
+    - delJ
+  - signature: PAT+PA|pa+?pa
+    rules:
+    - cr1
+    - delJ
+  - signature: PA|pa+?pa
+    rules:
+    - cr1
+    - delJ
+  - signature: TPA+PA|pa+?pa
+    rules:
+    - cr1
+    - delJ
+  - signature: TPA|pa+?pa
+    rules:
+    - cr1
+    - delJ
+  exercises:
+  - CompoundingRule > junction phonology
+- word: kike
+  note: '[cell c1] Control. ki+ke: no t, one reading.'
+  parses:
+  - signature: KI+KE|ki+?ke
+    rules:
+    - cr1
+  exercises:
+  - CompoundingRule > junction phonology
+- word: ki
+  note: '[cell c1] Control. The root ki.'
+  parses:
+  - signature: KI|ki
+    rules: []
+  exercises:
+  - CompoundingRule > junction phonology
+- word: jdjd
+  note: '[cell c3] Detecting. Two compounding rules, head first and non-head first: the member that carries the t-run swaps with the rule, and every signature appears under each rule (fifteen readings).'
+  parses:
+  - signature: PAT_c3+PA_c3|jd+?jd
+    rules:
+    - cr1_c3
+    - delJ_c3
+  - signature: PAT_c3+PA_c3|jd+?jd
+    rules:
+    - cr2_c3
+    - delJ_c3
+  - signature: PA_c3+TPA_c3|jd+?jd
+    rules:
+    - cr1_c3
+    - delJ_c3
+  - signature: PA_c3+TPA_c3|jd+?jd
+    rules:
+    - cr2_c3
+    - delJ_c3
+  - signature: PA_c3|jd+?jd
+    rules:
+    - cr1_c3
+    - delJ_c3
+  - signature: PA_c3|jd+?jd
+    rules:
+    - cr2_c3
+    - delJ_c3
+  - signature: TPA_c3+PA_c3|jd+?jd
+    rules:
+    - cr1_c3
+    - delJ_c3
+  - signature: TPA_c3+PA_c3|jd+?jd
+    rules:
+    - cr2_c3
+    - delJ_c3
+  - signature: TPA_c3|jd+?jd
+    rules:
+    - cr1_c3
+    - delJ_c3
+  - signature: TPA_c3|jd+?jd
+    rules:
+    - cr2_c3
+    - delJ_c3
+  exercises:
+  - CompoundingRule > junction phonology
+- word: hghf
+  note: '[cell c3] Control. ki+ke by either rule: one reading.'
+  parses:
+  - signature: KI_c3+KE_c3|hg+?hf
+    rules:
+    - cr1_c3
+  - signature: KI_c3+KE_c3|hg+?hf
+    rules:
+    - cr2_c3
+  exercises:
+  - CompoundingRule > junction phonology
+- word: snsn
+  note: '[cell c4] Detecting. A junction t-run plus a word-final suffix -t or -tt after the compound: the junction and the suffix both need copies of the deleted t (forty-eight readings).'
+  parses:
+  - signature: PAT_c4+PA_c4+SUFTT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: PAT_c4+PA_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: PAT_c4+PA_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: PAT_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: PAT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: PA_c4+PAT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: PA_c4+SUFTT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: PA_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: PA_c4+TPA_c4+SUFTT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: PA_c4+TPA_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: PA_c4+TPA_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: PA_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: TPA_c4+PAT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: TPA_c4+PA_c4+SUFTT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: TPA_c4+PA_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: TPA_c4+PA_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  - signature: TPA_c4+SUFTT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: TPA_c4+SUFT_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: TPA_c4|sn+?sn
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  exercises:
+  - CompoundingRule > junction phonology
+- word: rqro
+  note: '[cell c4] Detecting. ki+ke with the suffix -t or -tt: a word-final t after e deletes (three readings).'
+  parses:
+  - signature: KI_c4+KE_c4+SUFTT_c4|rq+?ro
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufTT_c4
+  - signature: KI_c4+KE_c4+SUFT_c4|rq+?ro
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+    - sufT_c4
+  - signature: KI_c4+KE_c4|rq+?ro
+    rules:
+    - cr1_c4
+    - delF_c4
+    - delJ_c4
+  exercises:
+  - CompoundingRule > junction phonology
+- word: âxâx
+  note: '[cell c5] Detecting. The linker is a suffixing interfix t on the head before compounding; it deletes before the non-head p or t, like a t that belongs to the root (eight readings).'
+  parses:
+  - signature: PA_c5+LINKT_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+    - linkT_c5
+  - signature: PA_c5+TPA_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+  - signature: PA_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+  - signature: TPA_c5+LINKT_c5+PA_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+    - linkT_c5
+  - signature: TPA_c5+PA_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+  - signature: TPA_c5|âx+?âx
+    rules:
+    - cr1_c5
+    - delJ_c5
+  exercises:
+  - CompoundingRule > junction phonology
+- word: áàáz
+  note: '[cell c5] Control. ki+ke: the linker t after e would not delete, but no word surfaces as kike with a linker; one reading.'
+  parses:
+  - signature: KI_c5+KE_c5|áà+?áz
+    rules:
+    - cr1_c5
+  exercises:
+  - CompoundingRule > junction phonology
+- word: éåë
+  note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
+  parses:
+  - signature: PAT_i1+INFU_i1|éåë
+    rules:
+    - delFin_i1
+    - infU_i1
+  - signature: PA_i1+INFU_i1|éåë
+    rules:
+    - delFin_i1
+    - infU_i1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: éå
+  note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
+  parses:
+  - signature: PAT_i1|éå
+    rules:
+    - delFin_i1
+  - signature: PA_i1|éå
+    rules:
+    - delFin_i1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: èç
+  note: '[cell i1] Control. ki has no a and no t: the infix never applies and nothing deletes.'
+  parses:
+  - signature: KI_i1|èç
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: îì
+  note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
+    slot choices.'
+  parses:
+  - signature: PAT_i2|îì
+    rules:
+    - delT_i2
+  - signature: PA_i2+INFT_i2|îì
+    rules:
+    - delT_i2
+    - infT_i2
+  - signature: PA_i2|îì
+    rules:
+    - delT_i2
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: îìì
+  note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
+  parses:
+  - signature: PATA_i2|îìì
+    rules:
+    - delT_i2
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: îí
+  note: '[cell i2] Control. The root pi has no a to infix after.'
+  parses:
+  - signature: PI_i2|îí
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: óõñ
+  note: '[cell i3] Detecting. Infix u after p: the t of the roots pta, ptta and pttta then deletes after the infix u, so pua has four readings with the root pa.'
+  parses:
+  - signature: PA_i3+INFU_i3|óõñ
+    rules:
+    - delT_i3
+    - infU_i3
+  - signature: PTA_i3+INFU_i3|óõñ
+    rules:
+    - delT_i3
+    - infU_i3
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: óôñ
+  note: '[cell i3] Detecting. Without the infix the t after t deletes, so pta is pta, ptta and pttta (three readings).'
+  parses:
+  - signature: PTA_i3|óôñ
+    rules:
+    - delT_i3
+  - signature: PTTA_i3|óôñ
+    rules:
+    - delT_i3
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: óò
+  note: '[cell i3] Control. The root pi: no t, nothing is infixed.'
+  parses:
+  - signature: PI_i3|óò
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: ûöýö
+  note: '[cell i4] Detecting. Infix u after t (the infix environment contains the segment that deletes, right to left before u or t): roots pata, patta, pattta (three readings).'
+  parses:
+  - signature: PATA_i4+INFU_i4|ûöýö
+    rules:
+    - delT_i4
+    - infU_i4
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: ûöüö
+  note: '[cell i4] Detecting. The roots alone: pata, and patta and pattta with their extra t deleted before t (three readings).'
+  parses:
+  - signature: PATA_i4|ûöüö
+    rules:
+    - delT_i4
+  - signature: PATTA_i4|ûöüö
+    rules:
+    - delT_i4
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: úù
+  note: '[cell i4] Control. ki has no t, so nothing is infixed or deleted.'
+  parses:
+  - signature: KI_i4|úù
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: αþcþ
+  note: '[cell i5] Detecting. Infix u anchored after the first segment of tapa; the first t then deletes before u, so tapa+u surfaces as uapa.'
+  parses:
+  - signature: TAPA_i5+INFU_i5|αþcþ
+    rules:
+    - delT_i5
+    - infU_i5
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: yþcþ
+  note: '[cell i5] Detecting. The root alone: the first t deletes only before u, so tapa surfaces unchanged (one reading).'
+  parses:
+  - signature: TAPA_i5|yþcþ
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: cÿ
+  note: '[cell i5] Control. The root pi: no infix site, no t.'
+  parses:
+  - signature: PI_i5|cÿ
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: βεθβ
+  note: '[cell i6] Detecting. Infix u after k; the t-run before k (atka, attka, atttka) deletes, so akua has four readings with aka.'
+  parses:
+  - signature: AKA_i6+INFU_i6|βεθβ
+    rules:
+    - delT_i6
+    - infU_i6
+  - signature: ATKA_i6+INFU_i6|βεθβ
+    rules:
+    - delT_i6
+    - infU_i6
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: βεβ
+  note: '[cell i6] Detecting. The roots alone: the t-run before k deletes (four readings).'
+  parses:
+  - signature: AKA_i6|βεβ
+    rules:
+    - delT_i6
+  - signature: ATKA_i6|βεβ
+    rules:
+    - delT_i6
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: εδ
+  note: '[cell i6] Control. ki has no a and no t.'
+  parses:
+  - signature: KI_i6|εδ
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: λμνι
+  note: '[cell i7] Detecting. Infix u after a t of the roots ptta, pttta and ptttta (the infix site is inside the t-run): a t after u or t deletes, so stars stand on both sides of the infix (three readings).'
+  parses:
+  - signature: PTTA_i7+INFU_i7|λμνι
+    rules:
+    - delT_i7
+    - infU_i7
+  - signature: PTTTA_i7+INFU_i7|λμνι
+    rules:
+    - delT_i7
+    - infU_i7
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: λμι
+  note: '[cell i7] Detecting. The same roots without the infix: a t after t deletes, so the run collapses to one t (three readings).'
+  parses:
+  - signature: PTTA_i7|λμι
+    rules:
+    - delT_i7
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: λκ
+  note: '[cell i7] Control. The root pi: no t, nothing is infixed.'
+  parses:
+  - signature: PI_i7|λκ
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+- word: οξρξ
+  note: '[cell hap11] ba+ta, bata, bata+ta, and roots with more ta.'
+  parses:
+  - signature: BATATA_hap11|οξρξ
+    rules:
+    - haplology_hap11
+  - signature: BATA_hap11+SUFTA_hap11|οξρξ
+    rules:
+    - haplology_hap11
+    - sufTA_hap11
+  - signature: BATA_hap11|οξρξ
+    rules:
+    - haplology_hap11
+  - signature: BA_hap11+SUFTA_hap11|οξρξ
+    rules:
+    - haplology_hap11
+    - sufTA_hap11
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: ρξ
+  note: '[cell hap11] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+variants:
+- name: del-reapps-one
+  morpher:
+    DelReapps: 1
+  words:
+  - word: papa
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
+      pa+pa (fifteen readings).'
+    parses:
+    - signature: PA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PAT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PAT+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PAT+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PATT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PATT+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+  - word: kike
+    note: '[cell c1] Control. ki+ke: no t, one reading.'
+    parses:
+    - signature: KI+KE|ki+?ke
+      rules:
+      - cr1
+  - word: ki
+    note: '[cell c1] Control. The root ki.'
+    parses:
+    - signature: KI|ki
+      rules: []
+  - word: jdjd
+    note: '[cell c3] Detecting. Two compounding rules, head first and non-head first: the member that carries the t-run swaps with the rule, and every signature appears under each rule (fifteen readings).'
+    parses:
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+  - word: hghf
+    note: '[cell c3] Control. ki+ke by either rule: one reading.'
+    parses:
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr1_c3
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr2_c3
+  - word: snsn
+    note: '[cell c4] Detecting. A junction t-run plus a word-final suffix -t or -tt after the compound: the junction and the suffix both need copies of the deleted t (forty-eight readings).'
+    parses:
+    - signature: PAT_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: rqro
+    note: '[cell c4] Detecting. ki+ke with the suffix -t or -tt: a word-final t after e deletes (three readings).'
+    parses:
+    - signature: KI_c4+KE_c4+SUFTT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: KI_c4+KE_c4+SUFT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: KI_c4+KE_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: âxâx
+    note: '[cell c5] Detecting. The linker is a suffixing interfix t on the head before compounding; it deletes before the non-head p or t, like a t that belongs to the root (eight readings).'
+    parses:
+    - signature: PA_c5+LINKT_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5+LINKT_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+  - word: áàáz
+    note: '[cell c5] Control. ki+ke: the linker t after e would not delete, but no word surfaces as kike with a linker; one reading.'
+    parses:
+    - signature: KI_c5+KE_c5|áà+?áz
+      rules:
+      - cr1_c5
+  - word: éåë
+    note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
+    parses:
+    - signature: PATT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PAT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PA_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+  - word: éå
+    note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
+    parses:
+    - signature: PATT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PAT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PA_i1|éå
+      rules:
+      - delFin_i1
+  - word: èç
+    note: '[cell i1] Control. ki has no a and no t: the infix never applies and nothing deletes.'
+    parses:
+    - signature: KI_i1|èç
+      rules: []
+  - word: îì
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
+      slot choices.'
+    parses:
+    - signature: PATT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PAT_i2+INFTT_i2|îì
+      rules:
+      - delT_i2
+      - infTT_i2
+    - signature: PAT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PAT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PA_i2+INFTTT_i2|îì
+      rules:
+      - delT_i2
+      - infTTT_i2
+    - signature: PA_i2+INFTT_i2|îì
+      rules:
+      - delT_i2
+      - infTT_i2
+    - signature: PA_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PA_i2|îì
+      rules:
+      - delT_i2
+  - word: îìì
+    note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
+    parses:
+    - signature: PATA_i2+INFTT_i2|îìì
+      rules:
+      - delT_i2
+      - infTT_i2
+    - signature: PATA_i2+INFT_i2|îìì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATA_i2|îìì
+      rules:
+      - delT_i2
+  - word: îí
+    note: '[cell i2] Control. The root pi has no a to infix after.'
+    parses:
+    - signature: PI_i2|îí
+      rules: []
+  - word: óõñ
+    note: '[cell i3] Detecting. Infix u after p: the t of the roots pta, ptta and pttta then deletes after the infix u, so pua has four readings with the root pa.'
+    parses:
+    - signature: PA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+  - word: óôñ
+    note: '[cell i3] Detecting. Without the infix the t after t deletes, so pta is pta, ptta and pttta (three readings).'
+    parses:
+    - signature: PTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTTA_i3|óôñ
+      rules:
+      - delT_i3
+  - word: óò
+    note: '[cell i3] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i3|óò
+      rules: []
+  - word: ûöýö
+    note: '[cell i4] Detecting. Infix u after t (the infix environment contains the segment that deletes, right to left before u or t): roots pata, patta, pattta (three readings).'
+    parses:
+    - signature: PATA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+  - word: ûöüö
+    note: '[cell i4] Detecting. The roots alone: pata, and patta and pattta with their extra t deleted before t (three readings).'
+    parses:
+    - signature: PATA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTTA_i4|ûöüö
+      rules:
+      - delT_i4
+  - word: úù
+    note: '[cell i4] Control. ki has no t, so nothing is infixed or deleted.'
+    parses:
+    - signature: KI_i4|úù
+      rules: []
+  - word: αþcþ
+    note: '[cell i5] Detecting. Infix u anchored after the first segment of tapa; the first t then deletes before u, so tapa+u surfaces as uapa.'
+    parses:
+    - signature: TAPA_i5+INFU_i5|αþcþ
+      rules:
+      - delT_i5
+      - infU_i5
+  - word: yþcþ
+    note: '[cell i5] Detecting. The root alone: the first t deletes only before u, so tapa surfaces unchanged (one reading).'
+    parses:
+    - signature: TAPA_i5|yþcþ
+      rules: []
+  - word: cÿ
+    note: '[cell i5] Control. The root pi: no infix site, no t.'
+    parses:
+    - signature: PI_i5|cÿ
+      rules: []
+  - word: βεθβ
+    note: '[cell i6] Detecting. Infix u after k; the t-run before k (atka, attka, atttka) deletes, so akua has four readings with aka.'
+    parses:
+    - signature: AKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+  - word: βεβ
+    note: '[cell i6] Detecting. The roots alone: the t-run before k deletes (four readings).'
+    parses:
+    - signature: AKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTTKA_i6|βεβ
+      rules:
+      - delT_i6
+  - word: εδ
+    note: '[cell i6] Control. ki has no a and no t.'
+    parses:
+    - signature: KI_i6|εδ
+      rules: []
+  - word: λμνι
+    note: '[cell i7] Detecting. Infix u after a t of the roots ptta, pttta and ptttta (the infix site is inside the t-run): a t after u or t deletes, so stars stand on both sides of the infix (three readings).'
+    parses:
+    - signature: PTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+  - word: λμι
+    note: '[cell i7] Detecting. The same roots without the infix: a t after t deletes, so the run collapses to one t (three readings).'
+    parses:
+    - signature: PTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTTA_i7|λμι
+      rules:
+      - delT_i7
+  - word: λκ
+    note: '[cell i7] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i7|λκ
+      rules: []
+  - word: οξρξ
+    note: '[cell hap11] ba+ta, bata, bata+ta, and roots with more ta.'
+    parses:
+    - signature: BATATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+  - word: ρξ
+    note: '[cell hap11] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-two
+  morpher:
+    DelReapps: 2
+  words:
+  - word: papa
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
+      pa+pa (fifteen readings).'
+    parses:
+    - signature: PA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PAT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PATT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+  - word: kike
+    note: '[cell c1] Control. ki+ke: no t, one reading.'
+    parses:
+    - signature: KI+KE|ki+?ke
+      rules:
+      - cr1
+  - word: ki
+    note: '[cell c1] Control. The root ki.'
+    parses:
+    - signature: KI|ki
+      rules: []
+  - word: jdjd
+    note: '[cell c3] Detecting. Two compounding rules, head first and non-head first: the member that carries the t-run swaps with the rule, and every signature appears under each rule (fifteen readings).'
+    parses:
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+  - word: hghf
+    note: '[cell c3] Control. ki+ke by either rule: one reading.'
+    parses:
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr1_c3
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr2_c3
+  - word: snsn
+    note: '[cell c4] Detecting. A junction t-run plus a word-final suffix -t or -tt after the compound: the junction and the suffix both need copies of the deleted t (forty-eight readings).'
+    parses:
+    - signature: PAT_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: rqro
+    note: '[cell c4] Detecting. ki+ke with the suffix -t or -tt: a word-final t after e deletes (three readings).'
+    parses:
+    - signature: KI_c4+KE_c4+SUFTT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: KI_c4+KE_c4+SUFT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: KI_c4+KE_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: âxâx
+    note: '[cell c5] Detecting. The linker is a suffixing interfix t on the head before compounding; it deletes before the non-head p or t, like a t that belongs to the root (eight readings).'
+    parses:
+    - signature: PA_c5+LINKT_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5+LINKT_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+  - word: áàáz
+    note: '[cell c5] Control. ki+ke: the linker t after e would not delete, but no word surfaces as kike with a linker; one reading.'
+    parses:
+    - signature: KI_c5+KE_c5|áà+?áz
+      rules:
+      - cr1_c5
+  - word: éåë
+    note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
+    parses:
+    - signature: PATTT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PATT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PAT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PA_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+  - word: éå
+    note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
+    parses:
+    - signature: PATTT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PATT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PAT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PA_i1|éå
+      rules:
+      - delFin_i1
+  - word: èç
+    note: '[cell i1] Control. ki has no a and no t: the infix never applies and nothing deletes.'
+    parses:
+    - signature: KI_i1|èç
+      rules: []
+  - word: îì
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
+      slot choices.'
+    parses:
+    - signature: PATT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PAT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PAT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PA_i2+INFTT_i2|îì
+      rules:
+      - delT_i2
+      - infTT_i2
+    - signature: PA_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PA_i2|îì
+      rules:
+      - delT_i2
+  - word: îìì
+    note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
+    parses:
+    - signature: PATA_i2+INFT_i2|îìì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATA_i2|îìì
+      rules:
+      - delT_i2
+  - word: îí
+    note: '[cell i2] Control. The root pi has no a to infix after.'
+    parses:
+    - signature: PI_i2|îí
+      rules: []
+  - word: óõñ
+    note: '[cell i3] Detecting. Infix u after p: the t of the roots pta, ptta and pttta then deletes after the infix u, so pua has four readings with the root pa.'
+    parses:
+    - signature: PA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+  - word: óôñ
+    note: '[cell i3] Detecting. Without the infix the t after t deletes, so pta is pta, ptta and pttta (three readings).'
+    parses:
+    - signature: PTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTTA_i3|óôñ
+      rules:
+      - delT_i3
+  - word: óò
+    note: '[cell i3] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i3|óò
+      rules: []
+  - word: ûöýö
+    note: '[cell i4] Detecting. Infix u after t (the infix environment contains the segment that deletes, right to left before u or t): roots pata, patta, pattta (three readings).'
+    parses:
+    - signature: PATA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+  - word: ûöüö
+    note: '[cell i4] Detecting. The roots alone: pata, and patta and pattta with their extra t deleted before t (three readings).'
+    parses:
+    - signature: PATA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTTA_i4|ûöüö
+      rules:
+      - delT_i4
+  - word: úù
+    note: '[cell i4] Control. ki has no t, so nothing is infixed or deleted.'
+    parses:
+    - signature: KI_i4|úù
+      rules: []
+  - word: αþcþ
+    note: '[cell i5] Detecting. Infix u anchored after the first segment of tapa; the first t then deletes before u, so tapa+u surfaces as uapa.'
+    parses:
+    - signature: TAPA_i5+INFU_i5|αþcþ
+      rules:
+      - delT_i5
+      - infU_i5
+  - word: yþcþ
+    note: '[cell i5] Detecting. The root alone: the first t deletes only before u, so tapa surfaces unchanged (one reading).'
+    parses:
+    - signature: TAPA_i5|yþcþ
+      rules: []
+  - word: cÿ
+    note: '[cell i5] Control. The root pi: no infix site, no t.'
+    parses:
+    - signature: PI_i5|cÿ
+      rules: []
+  - word: βεθβ
+    note: '[cell i6] Detecting. Infix u after k; the t-run before k (atka, attka, atttka) deletes, so akua has four readings with aka.'
+    parses:
+    - signature: AKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+  - word: βεβ
+    note: '[cell i6] Detecting. The roots alone: the t-run before k deletes (four readings).'
+    parses:
+    - signature: AKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTTKA_i6|βεβ
+      rules:
+      - delT_i6
+  - word: εδ
+    note: '[cell i6] Control. ki has no a and no t.'
+    parses:
+    - signature: KI_i6|εδ
+      rules: []
+  - word: λμνι
+    note: '[cell i7] Detecting. Infix u after a t of the roots ptta, pttta and ptttta (the infix site is inside the t-run): a t after u or t deletes, so stars stand on both sides of the infix (three readings).'
+    parses:
+    - signature: PTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+  - word: λμι
+    note: '[cell i7] Detecting. The same roots without the infix: a t after t deletes, so the run collapses to one t (three readings).'
+    parses:
+    - signature: PTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTTA_i7|λμι
+      rules:
+      - delT_i7
+  - word: λκ
+    note: '[cell i7] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i7|λκ
+      rules: []
+  - word: οξρξ
+    note: '[cell hap11] ba+ta, bata, bata+ta, and roots with more ta.'
+    parses:
+    - signature: BATATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+  - word: ρξ
+    note: '[cell hap11] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-three
+  morpher:
+    DelReapps: 3
+  words:
+  - word: papa
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
+      pa+pa (fifteen readings).'
+    parses:
+    - signature: PA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PAT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PATT+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA+TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+PA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA+TPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+    - signature: TTPA|pa+?pa
+      rules:
+      - cr1
+      - delJ
+  - word: kike
+    note: '[cell c1] Control. ki+ke: no t, one reading.'
+    parses:
+    - signature: KI+KE|ki+?ke
+      rules:
+      - cr1
+  - word: ki
+    note: '[cell c1] Control. The root ki.'
+    parses:
+    - signature: KI|ki
+      rules: []
+  - word: jdjd
+    note: '[cell c3] Detecting. Two compounding rules, head first and non-head first: the member that carries the t-run swaps with the rule, and every signature appears under each rule (fifteen readings).'
+    parses:
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PATT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PAT_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3+TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+PA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3+TPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr1_c3
+      - delJ_c3
+    - signature: TTPA_c3|jd+?jd
+      rules:
+      - cr2_c3
+      - delJ_c3
+  - word: hghf
+    note: '[cell c3] Control. ki+ke by either rule: one reading.'
+    parses:
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr1_c3
+    - signature: KI_c3+KE_c3|hg+?hf
+      rules:
+      - cr2_c3
+  - word: snsn
+    note: '[cell c4] Detecting. A junction t-run plus a word-final suffix -t or -tt after the compound: the junction and the suffix both need copies of the deleted t (forty-eight readings).'
+    parses:
+    - signature: PAT_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PAT_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PAT_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: PA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: PA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TPA_c4+TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TPA_c4+TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PAT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+PA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+PA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+PA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4+SUFTT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: TTPA_c4+TPA_c4+SUFT_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: TTPA_c4+TPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+    - signature: TTPA_c4|sn+?sn
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: rqro
+    note: '[cell c4] Detecting. ki+ke with the suffix -t or -tt: a word-final t after e deletes (three readings).'
+    parses:
+    - signature: KI_c4+KE_c4+SUFTT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufTT_c4
+    - signature: KI_c4+KE_c4+SUFT_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+      - sufT_c4
+    - signature: KI_c4+KE_c4|rq+?ro
+      rules:
+      - cr1_c4
+      - delF_c4
+      - delJ_c4
+  - word: âxâx
+    note: '[cell c5] Detecting. The linker is a suffixing interfix t on the head before compounding; it deletes before the non-head p or t, like a t that belongs to the root (eight readings).'
+    parses:
+    - signature: PA_c5+LINKT_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: PA_c5+TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5+LINKT_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+LINKT_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+      - linkT_c5
+    - signature: TPA_c5+PA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+    - signature: TPA_c5|âx+?âx
+      rules:
+      - cr1_c5
+      - delJ_c5
+  - word: áàáz
+    note: '[cell c5] Control. ki+ke: the linker t after e would not delete, but no word surfaces as kike with a linker; one reading.'
+    parses:
+    - signature: KI_c5+KE_c5|áà+?áz
+      rules:
+      - cr1_c5
+  - word: éåë
+    note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
+    parses:
+    - signature: PATTT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PATT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PAT_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+    - signature: PA_i1+INFU_i1|éåë
+      rules:
+      - delFin_i1
+      - infU_i1
+  - word: éå
+    note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
+    parses:
+    - signature: PATTT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PATT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PAT_i1|éå
+      rules:
+      - delFin_i1
+    - signature: PA_i1|éå
+      rules:
+      - delFin_i1
+  - word: èç
+    note: '[cell i1] Control. ki has no a and no t: the infix never applies and nothing deletes.'
+    parses:
+    - signature: KI_i1|èç
+      rules: []
+  - word: îì
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
+      slot choices.'
+    parses:
+    - signature: PATT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PAT_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PAT_i2|îì
+      rules:
+      - delT_i2
+    - signature: PA_i2+INFTT_i2|îì
+      rules:
+      - delT_i2
+      - infTT_i2
+    - signature: PA_i2+INFT_i2|îì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PA_i2|îì
+      rules:
+      - delT_i2
+  - word: îìì
+    note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
+    parses:
+    - signature: PATA_i2+INFT_i2|îìì
+      rules:
+      - delT_i2
+      - infT_i2
+    - signature: PATA_i2|îìì
+      rules:
+      - delT_i2
+  - word: îí
+    note: '[cell i2] Control. The root pi has no a to infix after.'
+    parses:
+    - signature: PI_i2|îí
+      rules: []
+  - word: óõñ
+    note: '[cell i3] Detecting. Infix u after p: the t of the roots pta, ptta and pttta then deletes after the infix u, so pua has four readings with the root pa.'
+    parses:
+    - signature: PA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+    - signature: PTTTA_i3+INFU_i3|óõñ
+      rules:
+      - delT_i3
+      - infU_i3
+  - word: óôñ
+    note: '[cell i3] Detecting. Without the infix the t after t deletes, so pta is pta, ptta and pttta (three readings).'
+    parses:
+    - signature: PTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTA_i3|óôñ
+      rules:
+      - delT_i3
+    - signature: PTTTA_i3|óôñ
+      rules:
+      - delT_i3
+  - word: óò
+    note: '[cell i3] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i3|óò
+      rules: []
+  - word: ûöýö
+    note: '[cell i4] Detecting. Infix u after t (the infix environment contains the segment that deletes, right to left before u or t): roots pata, patta, pattta (three readings).'
+    parses:
+    - signature: PATA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+    - signature: PATTTA_i4+INFU_i4|ûöýö
+      rules:
+      - delT_i4
+      - infU_i4
+  - word: ûöüö
+    note: '[cell i4] Detecting. The roots alone: pata, and patta and pattta with their extra t deleted before t (three readings).'
+    parses:
+    - signature: PATA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTA_i4|ûöüö
+      rules:
+      - delT_i4
+    - signature: PATTTA_i4|ûöüö
+      rules:
+      - delT_i4
+  - word: úù
+    note: '[cell i4] Control. ki has no t, so nothing is infixed or deleted.'
+    parses:
+    - signature: KI_i4|úù
+      rules: []
+  - word: αþcþ
+    note: '[cell i5] Detecting. Infix u anchored after the first segment of tapa; the first t then deletes before u, so tapa+u surfaces as uapa.'
+    parses:
+    - signature: TAPA_i5+INFU_i5|αþcþ
+      rules:
+      - delT_i5
+      - infU_i5
+  - word: yþcþ
+    note: '[cell i5] Detecting. The root alone: the first t deletes only before u, so tapa surfaces unchanged (one reading).'
+    parses:
+    - signature: TAPA_i5|yþcþ
+      rules: []
+  - word: cÿ
+    note: '[cell i5] Control. The root pi: no infix site, no t.'
+    parses:
+    - signature: PI_i5|cÿ
+      rules: []
+  - word: βεθβ
+    note: '[cell i6] Detecting. Infix u after k; the t-run before k (atka, attka, atttka) deletes, so akua has four readings with aka.'
+    parses:
+    - signature: AKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+    - signature: ATTTKA_i6+INFU_i6|βεθβ
+      rules:
+      - delT_i6
+      - infU_i6
+  - word: βεβ
+    note: '[cell i6] Detecting. The roots alone: the t-run before k deletes (four readings).'
+    parses:
+    - signature: AKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTKA_i6|βεβ
+      rules:
+      - delT_i6
+    - signature: ATTTKA_i6|βεβ
+      rules:
+      - delT_i6
+  - word: εδ
+    note: '[cell i6] Control. ki has no a and no t.'
+    parses:
+    - signature: KI_i6|εδ
+      rules: []
+  - word: λμνι
+    note: '[cell i7] Detecting. Infix u after a t of the roots ptta, pttta and ptttta (the infix site is inside the t-run): a t after u or t deletes, so stars stand on both sides of the infix (three readings).'
+    parses:
+    - signature: PTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+    - signature: PTTTTA_i7+INFU_i7|λμνι
+      rules:
+      - delT_i7
+      - infU_i7
+  - word: λμι
+    note: '[cell i7] Detecting. The same roots without the infix: a t after t deletes, so the run collapses to one t (three readings).'
+    parses:
+    - signature: PTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTA_i7|λμι
+      rules:
+      - delT_i7
+    - signature: PTTTTA_i7|λμι
+      rules:
+      - delT_i7
+  - word: λκ
+    note: '[cell i7] Control. The root pi: no t, nothing is infixed.'
+    parses:
+    - signature: PI_i7|λκ
+      rules: []
+  - word: οξρξ
+    note: '[cell hap11] ba+ta, bata, bata+ta, and roots with more ta.'
+    parses:
+    - signature: BATATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BATA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+    - signature: BATA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+    - signature: BA_hap11+SUFTA_hap11|οξρξ
+      rules:
+      - haplology_hap11
+      - sufTA_hap11
+  - word: ρξ
+    note: '[cell hap11] Never surfaces.'
+    expect_fail: true

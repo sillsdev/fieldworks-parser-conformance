@@ -1,0 +1,416 @@
+# Rows are OBSERVED from the sillsdev/machine#670 build (deletion-star stacked on #655, see status.yaml), at DelReapps 0 and
+# the three variants below. The notes name each cell's own letters; README.md has the cell and letter map.
+language: DeletionCellsCascade
+inspired_by:
+- synthetic probe (not modeling any real language)
+- real-language shape (Lardil final deletions), simplified
+sources:
+- src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+- sillsdev/machine#670
+requires:
+- phonology
+- morpher-settings
+words:
+- word: bb
+  note: '[cell cas0] Roots bb and every b..b with a, u, i between, in the lexicon.'
+  parses:
+  - signature: BAB|bb
+    rules:
+    - rule1
+    - rule2
+    - rule3
+  - signature: BB|bb
+    rules:
+    - rule1
+    - rule2
+    - rule3
+  - signature: BIB|bb
+    rules:
+    - rule1
+    - rule2
+    - rule3
+  - signature: BUB|bb
+    rules:
+    - rule1
+    - rule2
+    - rule3
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: sa
+  note: '[cell cas0] Control.'
+  parses:
+  - signature: SA|sa
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: xwhfq
+  note: '[cell lar1] yukarpa: a apocope, then p after r at the end.'
+  parses:
+  - signature: YUKARPA_lar1|xwhfq
+    rules:
+    - apocope_lar1
+    - clusterReduction_lar1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: jwqhwlg
+  note: '[cell lar1] murkunima: a, then m after a vowel.'
+  parses:
+  - signature: MURKUNIMA_lar1|jwqhwlg
+    rules:
+    - apocope_lar1
+    - nonApical_lar1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: jw?hwjw
+  note: '[cell lar1] mu?kumu?ku: u, then k, then ? (? is the glottal stop).'
+  parses:
+  - signature: MUQKUMUQKU_lar1|jw?hwjw
+    rules:
+    - apocope_lar1
+    - glottal_lar1
+    - nonApical_lar1
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: xwhfqof
+  note: '[cell lar1] Never surfaces: the final vowel always deletes.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: àá
+  note: '[cell tra2] Root iptt: both t go back after the p.'
+  parses:
+  - signature: IPTT_tra2|àá
+    rules:
+    - delT_tra2
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: àáââ
+  note: '[cell tra2] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: àz
+  note: '[cell tra2] Control: ia.'
+  parses:
+  - signature: IA_tra2|àz
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: åã
+  note: '[cell sta3] padd.'
+  expect_fail: true
+  exercises:
+  - MetathesisRule > interaction with a rewrite rule
+- word: åãæ
+  note: '[cell sta3] Control: pat.'
+  parses:
+  - signature: PAT_sta3|åãæ
+    rules:
+    - delD_sta3
+    - swap_sta3
+  exercises:
+  - MetathesisRule > interaction with a rewrite rule
+- word: çëéè
+  note: '[cell env4] Root atki, and root aitiki (i before t and i before k both delete).'
+  parses:
+  - signature: ATKI_env4|çëéè
+    rules: []
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: çèëèéè
+  note: '[cell env4] Never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+variants:
+- name: del-reapps-one
+  morpher:
+    DelReapps: 1
+  words:
+  - word: bb
+    note: '[cell cas0] Roots bb and every b..b with a, u, i between, in the lexicon.'
+    parses:
+    - signature: BAB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BIB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BUB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+  - word: sa
+    note: '[cell cas0] Control.'
+    parses:
+    - signature: SA|sa
+      rules: []
+  - word: xwhfq
+    note: '[cell lar1] yukarpa: a apocope, then p after r at the end.'
+    parses:
+    - signature: YUKARPA_lar1|xwhfq
+      rules:
+      - apocope_lar1
+      - clusterReduction_lar1
+  - word: jwqhwlg
+    note: '[cell lar1] murkunima: a, then m after a vowel.'
+    parses:
+    - signature: MURKUNIMA_lar1|jwqhwlg
+      rules:
+      - apocope_lar1
+      - nonApical_lar1
+  - word: jw?hwjw
+    note: '[cell lar1] mu?kumu?ku: u, then k, then ? (? is the glottal stop).'
+    parses:
+    - signature: MUQKUMUQKU_lar1|jw?hwjw
+      rules:
+      - apocope_lar1
+      - glottal_lar1
+      - nonApical_lar1
+  - word: xwhfqof
+    note: '[cell lar1] Never surfaces: the final vowel always deletes.'
+    expect_fail: true
+  - word: àá
+    note: '[cell tra2] Root iptt: both t go back after the p.'
+    parses:
+    - signature: IPTT_tra2|àá
+      rules:
+      - delT_tra2
+  - word: àáââ
+    note: '[cell tra2] Never surfaces.'
+    expect_fail: true
+  - word: àz
+    note: '[cell tra2] Control: ia.'
+    parses:
+    - signature: IA_tra2|àz
+      rules: []
+  - word: åã
+    note: '[cell sta3] padd.'
+    parses:
+    - signature: PADD_sta3|åã
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: åãæ
+    note: '[cell sta3] Control: pat.'
+    parses:
+    - signature: PAT_sta3|åãæ
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: çëéè
+    note: '[cell env4] Root atki, and root aitiki (i before t and i before k both delete).'
+    parses:
+    - signature: AITIKI_env4|çëéè
+      rules:
+      - delI_env4
+    - signature: ATKI_env4|çëéè
+      rules:
+      - delI_env4
+  - word: çèëèéè
+    note: '[cell env4] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-two
+  morpher:
+    DelReapps: 2
+  words:
+  - word: bb
+    note: '[cell cas0] Roots bb and every b..b with a, u, i between, in the lexicon.'
+    parses:
+    - signature: BAB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BIB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BUB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+  - word: sa
+    note: '[cell cas0] Control.'
+    parses:
+    - signature: SA|sa
+      rules: []
+  - word: xwhfq
+    note: '[cell lar1] yukarpa: a apocope, then p after r at the end.'
+    parses:
+    - signature: YUKARPA_lar1|xwhfq
+      rules:
+      - apocope_lar1
+      - clusterReduction_lar1
+  - word: jwqhwlg
+    note: '[cell lar1] murkunima: a, then m after a vowel.'
+    parses:
+    - signature: MURKUNIMA_lar1|jwqhwlg
+      rules:
+      - apocope_lar1
+      - nonApical_lar1
+  - word: jw?hwjw
+    note: '[cell lar1] mu?kumu?ku: u, then k, then ? (? is the glottal stop).'
+    parses:
+    - signature: MUQKUMUQKU_lar1|jw?hwjw
+      rules:
+      - apocope_lar1
+      - glottal_lar1
+      - nonApical_lar1
+  - word: xwhfqof
+    note: '[cell lar1] Never surfaces: the final vowel always deletes.'
+    expect_fail: true
+  - word: àá
+    note: '[cell tra2] Root iptt: both t go back after the p.'
+    parses:
+    - signature: IPTT_tra2|àá
+      rules:
+      - delT_tra2
+  - word: àáââ
+    note: '[cell tra2] Never surfaces.'
+    expect_fail: true
+  - word: àz
+    note: '[cell tra2] Control: ia.'
+    parses:
+    - signature: IA_tra2|àz
+      rules: []
+  - word: åã
+    note: '[cell sta3] padd.'
+    parses:
+    - signature: PADD_sta3|åã
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: åãæ
+    note: '[cell sta3] Control: pat.'
+    parses:
+    - signature: PAT_sta3|åãæ
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: çëéè
+    note: '[cell env4] Root atki, and root aitiki (i before t and i before k both delete).'
+    parses:
+    - signature: AITIKI_env4|çëéè
+      rules:
+      - delI_env4
+    - signature: ATKI_env4|çëéè
+      rules:
+      - delI_env4
+  - word: çèëèéè
+    note: '[cell env4] Never surfaces.'
+    expect_fail: true
+- name: del-reapps-three
+  morpher:
+    DelReapps: 3
+  words:
+  - word: bb
+    note: '[cell cas0] Roots bb and every b..b with a, u, i between, in the lexicon.'
+    parses:
+    - signature: BAB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BIB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+    - signature: BUB|bb
+      rules:
+      - rule1
+      - rule2
+      - rule3
+  - word: sa
+    note: '[cell cas0] Control.'
+    parses:
+    - signature: SA|sa
+      rules: []
+  - word: xwhfq
+    note: '[cell lar1] yukarpa: a apocope, then p after r at the end.'
+    parses:
+    - signature: YUKARPA_lar1|xwhfq
+      rules:
+      - apocope_lar1
+      - clusterReduction_lar1
+  - word: jwqhwlg
+    note: '[cell lar1] murkunima: a, then m after a vowel.'
+    parses:
+    - signature: MURKUNIMA_lar1|jwqhwlg
+      rules:
+      - apocope_lar1
+      - nonApical_lar1
+  - word: jw?hwjw
+    note: '[cell lar1] mu?kumu?ku: u, then k, then ? (? is the glottal stop).'
+    parses:
+    - signature: MUQKUMUQKU_lar1|jw?hwjw
+      rules:
+      - apocope_lar1
+      - glottal_lar1
+      - nonApical_lar1
+  - word: xwhfqof
+    note: '[cell lar1] Never surfaces: the final vowel always deletes.'
+    expect_fail: true
+  - word: àá
+    note: '[cell tra2] Root iptt: both t go back after the p.'
+    parses:
+    - signature: IPTT_tra2|àá
+      rules:
+      - delT_tra2
+  - word: àáââ
+    note: '[cell tra2] Never surfaces.'
+    expect_fail: true
+  - word: àz
+    note: '[cell tra2] Control: ia.'
+    parses:
+    - signature: IA_tra2|àz
+      rules: []
+  - word: åã
+    note: '[cell sta3] padd.'
+    parses:
+    - signature: PADD_sta3|åã
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: åãæ
+    note: '[cell sta3] Control: pat.'
+    parses:
+    - signature: PAT_sta3|åãæ
+      rules:
+      - delD_sta3
+      - swap_sta3
+  - word: çëéè
+    note: '[cell env4] Root atki, and root aitiki (i before t and i before k both delete).'
+    parses:
+    - signature: AITIKI_env4|çëéè
+      rules:
+      - delI_env4
+    - signature: ATKI_env4|çëéè
+      rules:
+      - delI_env4
+  - word: çèëèéè
+    note: '[cell env4] Never surfaces.'
+    expect_fail: true
