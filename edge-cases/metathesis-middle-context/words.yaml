@@ -1,9 +1,8 @@
-# The plain form of sillsdev/machine#619: one metathesis rule `t i k -> k i t` with a middle segment `i`, two roots and nothing else (no prefix, no deletion,
-# no boundary, left to right). Synthesis keeps the `i` in its slot, so root TIKA surfaces as kita, and so does root KITA unchanged: kita has two analyses,
-# KITA and TIKA (observed: hc.dll Morpher.GenerateWords gives kita from both roots; the #619 fix, 293f6f8d on ba6dfa10, parses kita as both).
-# The reference finds only KITA: AnalysisMetathesisRuleSpec rebuilds its search pattern from the nodes before the first switch group and after the last,
-# so the middle context is dropped and the swap of TIKA is never undone (observed: hc.dll d492d100 gives KITA|kita alone). Unlike the other #619 cases this
-# one has a partial parse rather than none, and no other behaviour that could be blamed. status.yaml records the intended answer.
+# The plain form of sillsdev/machine#619 (fixed by machine#620): one metathesis rule `t i k -> k i t` with a middle segment `i`, two roots and nothing else (no prefix,
+# no deletion, no boundary, left to right). Synthesis keeps the `i` in its slot, so root TIKA surfaces as kita, and so does root KITA unchanged: kita has two
+# analyses, KITA and TIKA (observed: hc.dll Morpher.GenerateWords gives kita from both roots). Before #620 the reference found only KITA, because
+# AnalysisMetathesisRuleSpec rebuilt its search pattern from the nodes before the first switch group and after the last, dropping the middle context. #620
+# keeps the middle context, and the reference now parses kita as KITA and TIKA (observed at the fpc reference commit; no status.yaml row remains).
 language: MetathesisMiddleContext
 inspired_by: ["synthetic metathesis probe (not modeling any real language)"]
 sources:
@@ -14,11 +13,14 @@ requires: [phonology]
 words:
   - word: kita
     note: >-
-      Roots KITA and TIKA both surface as kita (TIKA by the rule, KITA unchanged). The reference records only KITA (observed);
-      the TIKA analysis is the derived one (sillsdev/machine#619).
+      Roots KITA and TIKA both surface as kita (TIKA by the rule, KITA unchanged). The reference gives both analyses (observed);
+      before sillsdev/machine#620 fixed #619 it gave only KITA.
     parses:
       - signature: "KITA|kita"
-        rules: []
+        rules: [mt]
+        exercises: ["MetathesisRule > middle context between the switches"]
+      - signature: "TIKA|kita"
+        rules: [mt]
         exercises: ["MetathesisRule > middle context between the switches"]
   - word: tika
     note: >-

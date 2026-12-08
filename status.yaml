@@ -140,14 +140,6 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse (hc.dll d492d100, observed): with a rightToLeftIterative rule its analysis misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer: the word's only derivation, PRE+R2. Evidence: the left-to-right control (same grammar, only multipleApplicationOrder changed) parses +astt as PRE+R2|+?astt, and hc.dll's GenerateWords gives astt from R2+PRE (the only derivation with a boundary)."
     intended: "PRE+R2|+?astt"
-  - case: edge-cases/metathesis-middle-context
-    word: "kita"
-    kind: reference-defect
-    ref: "sillsdev/machine#619"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives only KITA (hc.dll d492d100, observed): analysis of a metathesis rule drops the middle context and cannot undo the swap of TIKA (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, which parses kita as KITA and TIKA; hc.dll's GenerateWords gives kita from both roots."
-    intended: "KITA|kita; TIKA|kita"
   - case: edge-cases/pos-scoped-deletion-blocks-metathesis
     word: "nui"
     kind: reference-defect
@@ -236,38 +228,6 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
     intended: "NU0+R0+SU1|+?spaa; NU0+R0+SU1|+?spaa"
-  - case: edge-cases/metathesis-middle-context-emptied-edges
-    word: "tps"
-    kind: reference-defect
-    ref: "sillsdev/machine#619"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
-    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
-  - case: edge-cases/metathesis-middle-context-emptied-edges
-    word: "tp+s"
-    kind: reference-defect
-    ref: "sillsdev/machine#619"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
-    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
-  - case: edge-cases/metathesis-middle-context-emptied-edges
-    word: "t+ps"
-    kind: reference-defect
-    ref: "sillsdev/machine#619"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse: analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, signatures as printed."
-    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
-  - case: edge-cases/metathesis-middle-context-emptied-edges
-    word: "t+p+s"
-    kind: reference-defect
-    ref: "sillsdev/machine#619"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse (hc.dll d492d100, observed): analysis of a metathesis rule drops the middle context and cannot undo the swap (sillsdev/machine#619, open). Intended answer: run of the #619 fix (293f6f8d on ba6dfa10) through the loader and Morpher, which gives two parses of t+p+s as for tps; hc.dll's GenerateWords gives tps from R0+PR0+PR1 and R2+PR0+PR1."
-    intended: "R0+PR0+PR1|t+?p+?s; R2+PR0+PR1|t+?p+?s"
   - case: edge-cases/metathesis-middle-context-boundary-right-to-left
     word: "tps"
     kind: reference-defect
