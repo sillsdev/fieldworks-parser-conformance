@@ -43,6 +43,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
+| `edge-cases/class-to-class-voicing-pair-rule` | regression | only test case citing pangloss#957 |
 | `edge-cases/clitic-enclitic-and-proclitic` | core | carries Clitics stratum: clitic designation by stratum name alone |
 | `edge-cases/clitic-flex-layout-blocking-morphology` | core | carries Clitic rules (Clitics stratum) after a final template |
 | `edge-cases/clitic-proclitic-after-final-template` | core | carries Clitics stratum: clitic designation by stratum name alone |
@@ -457,6 +458,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/root-required-environment-after-epenthesis-before-suffix`: roots that require a segment on their right, with an epenthesis between a root and a suffix; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405).
 - `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix`: a deletion, then a metathesis whose two switches sit on both sides of the deleted node, which keeps its place between them, before a suffix (sillsdev/PanGloss#405).
 - `edge-cases/category-limited-phonological-rule`: a phonological rule whose right-hand side requires the category Verb (FieldWorks "Category", `PhSegRuleRHS.InputPOSes`): it fires on a verb root and not on a noun root with the same segments (sillsdev/motif#468).
+- `edge-cases/class-to-class-voicing-pair-rule`: a rewrite rule whose input and output are feature classes (voiceless to voiced after a nasal) with four to five members each, so a relation pairing every input member with every output member differs from the per-segment one (sillsdev/PanGloss#957).
 - `edge-cases/convergent-deletion-optional-reduplication`: an h-deletion rule undone before CV reduplication and homophonous suffixes, so the shapes carry optional segments and the copy alignment takes its optional-node path; guards an analysis-side match table (15 words).
 - `edge-cases/convergent-alpha-assimilation-homophonous`: nasal place assimilation written with one feature variable, a nasal-final prefix and homophonous suffixes, so undoing the rule leaves an unresolved variable in the shape; guards an analysis-side match table (19 words).
 

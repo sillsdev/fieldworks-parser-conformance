@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- A feature-class-to-feature-class rewrite rule with a large source class and a large target class: every
+     voiceless obstruent becomes its voiced counterpart after a nasal. The rule's input is the class of voiceless
+     segments and its output the class of voiced segments, so it changes only voice and keeps place and
+     continuancy. HCLoader.LoadRewriteRule writes a FieldWorks rule whose input and output are natural classes as
+     a Simple context with a naturalClass. A related-forms checker that treated the rule as relating every voiceless
+     segment to every voiced segment would accept far more surface forms than the grammar generates; the words
+     below pin the forms it does generate. Invented segments and roots. -->
+<HermitCrabInput>
+  <Language>
+    <Name>ClassToClassVoicingPairRule</Name>
+    <PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech></PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="featVoice"><Name>voice</Name><Symbols><Symbol id="voicePlus">+</Symbol><Symbol id="voiceMinus">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featPlace"><Name>place</Name><Symbols><Symbol id="placeLab">lab</Symbol><Symbol id="placeCor">cor</Symbol><Symbol id="placeDor">dor</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featCont"><Name>cont</Name><Symbols><Symbol id="contPlus">+</Symbol><Symbol id="contMinus">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featNas"><Name>nas</Name><Symbols><Symbol id="nasPlus">+</Symbol><Symbol id="nasMinus">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featVoc"><Name>voc</Name><Symbols><Symbol id="vocPlus">+</Symbol><Symbol id="vocMinus">-</Symbol></Symbols></SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="tbl">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cg"><Representations><Representation>g</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cz"><Representations><Representation>z</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasPlus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasPlus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncVoiceless"><Name>Voiceless</Name><FeatureValue feature="featVoice" symbolValues="voiceMinus" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVoiced"><Name>Voiced</Name><FeatureValue feature="featVoice" symbolValues="voicePlus" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNasal"><Name>Nasal</Name><FeatureValue feature="featNas" symbolValues="nasPlus" /></FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prVoicing">
+        <Name>postNasalVoicing</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncVoiceless" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncVoiced" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncNasal" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="prVoicing">
+        <Name>Main</Name>
+        <LexicalEntries>
+          <LexicalEntry id="eKANTA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKANTA"><PhoneticShape>kanta</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KANTA</MorphemeId><Gloss>kanta</Gloss></LexicalEntry>
+          <LexicalEntry id="eKAPA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKAPA"><PhoneticShape>kapa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAPA</MorphemeId><Gloss>kapa</Gloss></LexicalEntry>
+          <LexicalEntry id="eMANSA" partOfSpeech="posN"><Allomorphs><Allomorph id="aMANSA"><PhoneticShape>mansa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MANSA</MorphemeId><Gloss>mansa</Gloss></LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

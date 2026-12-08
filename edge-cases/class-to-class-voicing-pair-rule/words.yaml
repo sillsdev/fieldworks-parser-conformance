@@ -1,0 +1,41 @@
+language: ClassToClassVoicingPairRule
+inspired_by: ["a FieldWorks phonological rule whose input and output are natural classes (voiceless to voiced after a nasal)"]
+sources: ["sillsdev/PanGloss#957"]
+requires: [phonology]
+words:
+  - word: kanda
+    note: >-
+      The rule maps the voiceless t of the root kanta to its voiced counterpart d after the nasal n, keeping place
+      and continuancy. A screen over-approximation that related every voiceless segment to every voiced segment
+      must still say yes here, and the grammar's one reading is KANTA.
+    parses:
+      - signature: "KANTA|kanda"
+        rules: [prVoicing]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: manza
+    note: "The same rule on the fricative, s becoming z after m, one reading from the root mansa."
+    parses:
+      - signature: "MANSA|manza"
+        rules: [prVoicing]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kapa
+    note: "Control. The p of kapa follows a vowel, so the left context does not hold and it surfaces unchanged."
+    parses:
+      - signature: "KAPA|kapa"
+        rules: []
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kanta
+    note: "Control. The rule is obligatory, so the root kanta never surfaces as kanta after the nasal: no analysis."
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kanza
+    note: >-
+      Control. z is a voiced fricative but the rule keeps continuancy, so a stop never becomes z: kanza has no
+      analysis. A relation that paired every voiceless segment with every voiced one would let t become z here.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
