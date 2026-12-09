@@ -61,7 +61,7 @@ optionally a `README.md` and a `fieldworks/` witness. [docs/what-it-is.md](docs/
 
 **To add a test case, three steps:**
 
-1. Create `edge-cases/<name>/` with `grammar.xml` and `words.yaml`, the expected results taken from the reference run (step 3 below).
+1. Run `python3 scripts/suite.py new edge-cases/<name>`: it creates `grammar.xml` and `words.yaml` with the header, the `docs/grammars.md` bullet stub and the label line, and runs `fix`. Then fill in the grammar and the words, the expected results taken from the reference run (step 3 below). `suite.py check` fails on the scaffold until it has a word and no `TODO` is left.
 2. Add one bullet for it to `docs/grammars.md`, then run `python3 scripts/tiers.py --write` to refresh its tier table.
 3. Run `python3 scripts/suite.py check`.
 

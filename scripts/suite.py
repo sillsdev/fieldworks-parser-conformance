@@ -2,6 +2,7 @@
 
     python3 scripts/suite.py check                 run every check (this is what CI runs)
     python3 scripts/suite.py generate [--out DIR]  write the derived files: both manifests, coverage.csv, rules.csv, labels.csv, core-tier.txt
+    python3 scripts/suite.py new CASE              scaffold a test case (<tier>/<name>), then run fix; check fails until it is finished
     python3 scripts/suite.py fix                   regenerate the counts, tier table, XAmple lists, bullet stubs and cell-README tables the docs repeat
     python3 scripts/suite.py status [--strict]     list the rows of status.yaml by upstream state
     python3 scripts/suite.py labels [LABEL]        print the label-to-words table (or one label's words); never committed
@@ -185,6 +186,7 @@ CHECKS = (
     ("words.yaml matches the schema", "check_words_schema"),
     ("derived files generate and their invariants hold", "check_derived"),
     ("grammar.xml matches the DTD", "check_dtd"),
+    ("No unfinished `suite.py new` scaffold", "check_scaffold"),
     ("Every grammar element is reached by a word or listed in unused-allowed.tsv", "check_unused"),
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
     ("docs/grammars.md and stress/README.md list every test case", "check_grammars_md"),
@@ -216,6 +218,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="run every check")
+    new = sub.add_parser("new", help="scaffold a test case: directory, header, grammar skeleton, bullet stub, label line; then fix")
+    new.add_argument("case", help="<tier>/<name>: edge-cases/some-name or languages/some-name")
     sub.add_parser("fix", help="regenerate every derived count, table and stub in the docs (idempotent)")
     generate = sub.add_parser("generate", help="write the derived files")
     generate.add_argument("--out", default=str(ROOT / "generated"), help="directory to write into (default: generated/, untracked)")
@@ -229,6 +233,10 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.command == "check":
         return run_checks()
+    if args.command == "new":
+        import scaffold
+
+        return scaffold.new(args.case)
     if args.command == "fix":
         import fix
 
