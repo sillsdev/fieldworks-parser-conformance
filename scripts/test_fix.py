@@ -71,6 +71,12 @@ class WholeTree(unittest.TestCase):
                 self.assertEqual(fix.main(), 1)
         self.assertIn("python3 scripts/suite.py fix", "".join(str(c) for c in shown.call_args_list))
 
+    def test_fix_refuses_to_write_when_generation_has_problems(self):
+        texts = {"__problems__": ["x: bad row"], "README.md": "changed"}
+        with mock.patch.object(fix, "computed", return_value=texts), mock.patch("builtins.print"):
+            with self.assertRaises(SystemExit):
+                fix.write()
+
     def test_a_stale_count_makes_fix_report_the_file(self):
         real = (ROOT / "README.md").read_text(encoding="utf-8")
         stale_text = real.replace("**217 conformance", "**999 conformance", 1)

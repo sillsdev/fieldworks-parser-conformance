@@ -59,6 +59,13 @@ class CellReadmes(unittest.TestCase):
         self.assertIn("cell 'c2' has no words", joined)
         self.assertIn("no 'cells-by-setting' generated block", joined)
 
+    def test_a_word_row_without_the_missing_wording_is_a_problem_not_a_zero(self):
+        rows = [dict(ROWS[0], reason="The reference misses readings (no counts).")]
+        _, problems = cell_readmes.generate(README, WORDS, "edge-cases/z", rows)
+        joined = "\n".join(problems)
+        self.assertIn("edge-cases/z word 'aa'", joined)
+        self.assertIn("missing at DelReapps 0: a, 1: b, 2: c, 3: d", joined)
+
     def test_cell_readmes_are_found_by_marker_not_by_name(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

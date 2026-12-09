@@ -16,7 +16,7 @@ evidence, oracle). Everything else is derived from the fixture's words.yaml and 
     "Generated" is reference plus missing at 0.
   - cells-controls: the cells with no control word, a control being a word whose note begins `[cell ID] Control` (a word that never surfaces is not one)
 
-`problems()` also reports what the data contradicts: a word with no cell tag or an unknown cell, a cell with no
+`generate()` also reports what the data contradicts: a word with no cell tag or an unknown cell, a cell with no
 words, and a status row whose `intended` lists a different number of readings than reference plus missing at 0.
 """
 import re
@@ -55,16 +55,21 @@ def cell_sources(readme: str) -> dict:
 
 
 def missing_by_word(status_rows: list, case: str) -> dict:
-    """word -> (missing counts at 0/1/2/3, intended reading count) from the case's reference-defect rows."""
-    found = {}
+    """(word -> (missing counts at 0/1/2/3, intended reading count), problems) from the case's status.yaml word rows.
+
+    A word row whose reason lacks the 'missing at DelReapps 0: a, 1: b, 2: c, 3: d' wording is a problem, never a silent zero."""
+    found, problems = {}, []
     for row in status_rows:
         if row.get("case") != case or "word" not in row:
             continue
         match = MISSING.search(row.get("reason", ""))
-        if match:
-            intended = [part for part in (row.get("intended") or "").split(";") if part.strip()]
-            found[row["word"]] = ([int(g) for g in match.groups()], len(intended))
-    return found
+        if not match:
+            problems.append(f"status.yaml row for {case} word {row['word']!r} has no 'missing at DelReapps 0: a, 1: b, 2: c, 3: d' "
+                            "in its reason; the Cases by setting table cannot be generated without it")
+            continue
+        intended = [part for part in (row.get("intended") or "").split(";") if part.strip()]
+        found[row["word"]] = ([int(g) for g in match.groups()], len(intended))
+    return found, problems
 
 
 def word_rows(words: list, sources: dict, missing: dict):
@@ -114,19 +119,21 @@ def replace_region(text: str, name: str, new: str) -> str:
 
 
 def cell_fixtures(root: Path = ROOT):
-    """Yield (fixture dir, README text) for every fixture README that carries a generated block or a Cases-by-setting heading."""
+    """Yield (fixture dir, README text) for every fixture README that carries a generated-block marker."""
     for directory in fixture_dirs(root):
         readme = directory / "README.md"
         if readme.is_file():
             text = readme.read_text(encoding="utf-8")
-            if "<!-- cells-" in text or "\n## Cases by setting\n" in text:
+            if "<!-- cells-" in text:
                 yield directory, text
 
 
 def generate(readme: str, words: list, case: str, status_rows: list) -> tuple:
     """(new README text, problems) for one cell README."""
     sources = cell_sources(readme)
-    rows, problems = word_rows(words, sources, missing_by_word(status_rows, case))
+    missing, problems = missing_by_word(status_rows, case)
+    rows, more = word_rows(words, sources, missing)
+    problems += more
     for cell in sources:
         if not any(r[1] == cell for r in rows):
             problems.append(f"cell {cell!r} has no words")
@@ -142,21 +149,10 @@ def computed(root: Path = ROOT) -> dict:
     import exceptions
 
     status_rows = exceptions.load(root / "status.yaml")
-    texts = {}
+    texts, problems = {}, []
     for directory, readme in cell_fixtures(root):
         case = fixture_id(directory, root)
         words = load_words(directory / "words.yaml")["words"]
-        texts[f"{case}/README.md"], _ = generate(readme, words, case, status_rows)
-    return texts
-
-
-def problems(root: Path = ROOT) -> list:
-    import exceptions
-
-    status_rows = exceptions.load(root / "status.yaml")
-    found = []
-    for directory, readme in cell_fixtures(root):
-        case = fixture_id(directory, root)
-        words = load_words(directory / "words.yaml")["words"]
-        found += [f"{case}/README.md: {p}" for p in generate(readme, words, case, status_rows)[1]]
-    return found
+        texts[f"{case}/README.md"], found = generate(readme, words, case, status_rows)
+        problems += [f"{case}/README.md: {p}" for p in found]
+    return texts, problems

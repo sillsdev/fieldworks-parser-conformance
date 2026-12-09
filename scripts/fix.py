@@ -198,7 +198,9 @@ def computed(root: Path = ROOT) -> dict:
     dirs = {fixture_id(d, root): d for d in conformance}
     grammars = apply_tags_and_stubs(head, tagged, {}, root) + section + apply_tags_and_stubs(rest, tagged, dirs, root)
     texts["docs/grammars.md"] = grammars
-    texts.update(cell_readmes.computed(root))
+    cell_texts, cell_problems = cell_readmes.computed(root)
+    texts.update(cell_texts)
+    problems += cell_problems
     texts["__problems__"] = problems
     return texts
 
@@ -217,6 +219,10 @@ def write(root: Path = ROOT) -> list:
     """Rewrite every stale file; return the paths changed."""
     texts = computed(root)
     problems = texts.pop("__problems__")
+    if problems:
+        for problem in problems:
+            print(problem)
+        raise SystemExit("fix refused: the problems above make the generated content unreliable; correct them first")
     changed = []
     for path, new in sorted(texts.items()):
         target = root / path
