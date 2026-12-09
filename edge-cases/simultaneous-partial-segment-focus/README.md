@@ -16,6 +16,8 @@ It disagrees with the PanGloss request (HC-Rust: `kkknk` is root `kantk`, one an
 
 No `status.yaml` row is added. No screen rows: the screen decision is PanGloss's own gate.
 
+PanGloss answers this fixture differently on purpose: its permanent divergence 129 (owner ruling 2026-11-05, PanGloss ADR 0009) lets an unset feature match a rule's class, where C# uses subsumption. PanGloss records that as a known divergence for this fixture; the C# answers above stay the suite's reference.
+
 ## Producibility
 
 Phonemes with some features unset, feature-defined classes, segment classes and a simultaneous two-node rule are written by `HCLoader.cs` (phoneme feature structures hold only the features set; PhSegmentRule with PhSimpleContextNC/Seg). Relying on loader source, no FieldWorks witness.
