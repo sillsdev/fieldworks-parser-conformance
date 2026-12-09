@@ -46,8 +46,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/chained-output-feature-override-loss` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `edge-cases/change-epenthesis-prefix-deletion-chain` | extended |  |
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
-| `edge-cases/circumfix-cross-product-and-infix-drop` | extended |  |
-| `edge-cases/circumfix-in-template-slot` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
 | `edge-cases/clitic-enclitic-and-proclitic` | core | carries Clitics stratum: clitic designation by stratum name alone |
@@ -181,7 +179,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-copy-slots-completed` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots-one` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots-reversed` | extended |  |
-| `edge-cases/standalone-combining-mark` | extended |  |
+| `edge-cases/standalone-combining-mark` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/stem-name-elsewhere-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph |
 | `edge-cases/stem-name-multi-feature-region` | core | carries Stem names > multi-feature region |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names |
@@ -235,8 +233,6 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/authored-null-affix-allomorph`
 - `edge-cases/chained-output-feature-override-loss`
 - `edge-cases/circumfix-conditioned-halves`
-- `edge-cases/circumfix-cross-product-and-infix-drop`
-- `edge-cases/circumfix-in-template-slot`
 - `edge-cases/circumfix-infix-interior-action-precedence`
 - `edge-cases/clitic-enclitic-and-proclitic`
 - `edge-cases/clitic-proclitic-after-final-template`
@@ -333,9 +329,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 ## Affix shapes: circumfix, infix, null, truncation
 
-- `edge-cases/circumfix-conditioned-halves`: [XAmple] a circumfix built as a cross product of two prefix halves and two suffix halves, each pairing conditioned on the stem edges.
-- `edge-cases/circumfix-cross-product-and-infix-drop`: [XAmple] a two-prefix by two-suffix circumfix cross product, and an infix rule that drops material.
-- `edge-cases/circumfix-in-template-slot`: [XAmple] a circumfix rule that sits in an affix template slot.
+- `edge-cases/circumfix-conditioned-halves`: [XAmple] 3 cells in one grammar, each with its own rules and words. `halves`: a circumfix built as a cross product of two prefix halves and two suffix halves, each pairing conditioned on the stem edges; `crossprod`: a two-prefix by two-suffix circumfix cross product, and an infix rule that drops material; `slot`: a circumfix rule that sits in an affix template slot.
 - `edge-cases/circumfix-infix-interior-action-precedence`: [XAmple] 3 cells in one grammar, each with its own rules and words. `interior-action`: one allomorph that is both circumfixing and infixing in the same output; `non-first-allomorph`: a circumfix allomorph that is chosen after an ordinary suffix allomorph of the same rule fails; `reduplication`: one allomorph that is both circumfixing and reduplicating in the same output.
 - `edge-cases/copy-agreement-featureless-redup`: a first-consonant-and-vowel reduplication in a grammar with no phonological features, where the two copies must agree in spelling (19 words).
 - `edge-cases/discontinuous-morph-environment`: a root environment on a root split by a two-infix rule; the reference checks each contiguous piece, and whether that is intended is open (sillsdev/machine#630).

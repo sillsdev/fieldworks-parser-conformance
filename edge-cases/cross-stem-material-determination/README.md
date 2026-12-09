@@ -87,7 +87,7 @@ C# reference run (`hc-dotnet-wrapper.sh batch grammar.xml words.txt out.tsv`):
 ```
 
 Cross-checked against `pg_parse::Morpher` via the same throwaway `pg-parse` test as
-`circumfix-in-template-slot` (`zz_throwaway_transcribe_new_fixtures.rs`, deleted once
+`circumfix-conditioned-halves` (`zz_throwaway_transcribe_new_fixtures.rs`, deleted once
 transcription was confirmed). Both references agree exactly; the C# output above is transcribed
 verbatim into `words.yaml`.
 
