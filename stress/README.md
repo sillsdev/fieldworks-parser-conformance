@@ -30,7 +30,7 @@ change is the number of work steps, not wall-clock time; each `budget_ms` is onl
 The `master` commit and the #480 build were not recorded and could not be recovered, so the baseline is the one
 named here: all 16 test cases pass at sillsdev/machine
 `ba6dfa10`, in three identical runs, with no row changed. There were 18 test cases at the import; `mpr-bantu-concord`
-and `mpr-inflection-classes` were removed (below), which leaves 16.
+and `mpr-inflection-classes` were removed (below), which left 16; `affix-edge-environments` and `inflection-class-allomorph-density` were added on 2026-12-09, with their rows taken from the reference at `reference.commit` (three identical runs).
 
 ## Running them
 
@@ -74,33 +74,32 @@ test case was built for. "No parse" counts the words whose expected result is `e
 | `inflection-class-allomorph-density` | 4 inflectional suffix slots with 6 allomorphs each (24 in all), each gated by a list of one to three of eight inflection classes (the `inflClasses` MPR group HCLoader builds, required MPR features on the input), over 16 roots of which four shapes are roots in two classes, so only the suffix chain picks the class | 51 (5) | class gating of the allomorph loop (#10); replaces the removed `mpr-inflection-classes` |
 | `prefix-class-density` | 4 prefix rules (20 allomorphs in all) whose allomorphs are gated by the stem's first segment, written in the input pattern | 48 (3) | #560 (allomorph-loop cutoff) |
 | `derivation-chain-homophone-roots` | seven derivational suffixes that apply in any order, over verb and noun roots that share shapes, so verb-root candidates for a nominal derivation die at the required tense slot | 48 (0) | #601 (template replay at lookup, E3, dropped on cost) |
-| `env-bantu-concord` | allomorphs gated by the stem's edge segments in the input pattern; no `RequiredEnvironments` | 40 (8) | allomorph gating; built for the required-environment pre-check (#601, a dead end), which it no longer exercises |
-| `env-austronesian-nasal-prefix` | nasal-prefix allomorphs gated by the stem's first segment in the input pattern; no `RequiredEnvironments` | 40 (8) | allomorph gating; built for the required-environment pre-check (#601, a dead end), which it no longer exercises |
-| `env-zero-allomorphs` | zero allomorphs gated by rare segment classes in the input pattern; two prefix subrules (`subP1z`, `subP2z`) keep a left `RequiredEnvironments` | 40 (1) | allomorph gating; built for the required-environment pre-check (#601, a dead end), which it barely exercises |
+| `stem-edge-gating-bantu-concord` | allomorphs gated by the stem's edge segments in the input pattern; no `RequiredEnvironments` | 40 (8) | allomorph gating; built as `env-bantu-concord` for the required-environment pre-check (#601, a dead end), which it no longer exercises |
+| `stem-edge-gating-austronesian-nasal-prefix` | nasal-prefix allomorphs gated by the stem's first segment in the input pattern; no `RequiredEnvironments` | 40 (8) | allomorph gating; built as `env-austronesian-nasal-prefix` for the required-environment pre-check (#601, a dead end), which it no longer exercises |
+| `stem-edge-gating-zero-allomorphs` | zero allomorphs gated by rare segment classes in the input pattern; two prefix subrules (`subP1z`, `subP2z`) keep a left `RequiredEnvironments` | 40 (1) | allomorph gating; built as `env-zero-allomorphs` for the required-environment pre-check (#601, a dead end), which it barely exercises |
 
 State of those issues on 2026-11-02: #576 and #579 merged; #575, #574, #580 and #560 open; #572 and #490
 closed; #601 and #602 are open records of a rejected and a parked optimization. The issues are the authority.
 
-Five test cases (`allomorph-list-density`, `prefix-class-density`, `env-bantu-concord`, `env-austronesian-nasal-prefix`,
-`env-zero-allomorphs`) once wrote their stem-side context as a RequiredEnvironments on a lone prefix or suffix. HCLoader
+Five test cases (`allomorph-list-density`, `prefix-class-density`, `stem-edge-gating-bantu-concord`, `stem-edge-gating-austronesian-nasal-prefix`,
+`stem-edge-gating-zero-allomorphs`) once wrote their stem-side context as a RequiredEnvironments on a lone prefix or suffix. HCLoader
 never writes that, so the 68 subrules now carry the same context in the input pattern, as HCLoader does, and no expected
-row changed. The env- test cases were built for the environment input prefilter, which these grammars no longer
-exercise; they stay as allomorph-gating workloads. Their names are kept on purpose: sillsdev/machine reads
-the stress test case names, so a rename is a coordinated pin bump there, which the suite owners have declined for now. The names overstate what they
-now cover: only `env-zero-allomorphs` has any `RequiredEnvironments`, two left environments on a lone prefix.
+row changed. The three `stem-edge-gating-*` test cases were built as `env-*` for the environment input prefilter, which these grammars no longer
+exercise; they are allomorph-gating workloads, and the 2026-12-09 rename (`wave-2026-12-09-2` in `docs/renames.tsv`) gave them names that say so.
+sillsdev/machine reads the stress test case names, so its pin bump picks up the rename. Only `stem-edge-gating-zero-allomorphs` has any
+`RequiredEnvironments`, two left environments on a lone prefix.
 
-**Open item: a near-side density test case.** The only environments HCLoader can write on an affix are a right
-environment on a lone suffix and a left environment on a lone prefix (`HCLoader.cs` 1626 and 1653), so the
-environment checks a FieldWorks project can reach are suffix right environments (for example, conditioned
-on the next suffix's initial segment) and prefix left environments (conditioned on the preceding prefix's
-last segment). No stress test case carries either at density. Until one is built, there is no stress workload
-for environment checking, and any claim about its cost has no measurement behind it. Issue
-[#10](https://github.com/sillsdev/fieldworks-parser-conformance/issues/10) tracks it, with the renaming of the `env-` test cases.
+**The near-side density test case** is `affix-edge-environments`. The only environments HCLoader can write on an affix are a right
+environment on a lone suffix and a left environment on a lone prefix (`HCLoader.cs` 1626 and 1653), so the environment checks a FieldWorks
+project can reach are suffix right environments (here, conditioned on the next suffix's initial segment or the word end) and prefix left
+environments (conditioned on the preceding prefix's last segment or the word start). `affix-edge-environments` carries one such
+environment on each of its 40 allomorphs and nothing else separates them; deleting every environment makes its six no-parse words parse.
+Issue [#10](https://github.com/sillsdev/fieldworks-parser-conformance/issues/10) tracked it with the renames and with the inflection-class benchmark.
 
 `mpr-bantu-concord` and `mpr-inflection-classes` were removed: both used custom-named `MorphologicalPhonologicalRuleFeatureGroup`
 elements with `outputType="append"`, and HCLoader builds only three fixed groups (`inflClasses`, `exceptionFeatures`,
 `lexEntryInflTypes`) with the default overwrite output, so they could not be kept as grammars a real project can produce.
-An inflection-class benchmark can be rebuilt on the fixed `inflClasses` group, which a real project does produce.
+`inflection-class-allomorph-density` is the inflection-class benchmark rebuilt on the fixed `inflClasses` group, which a real project does produce; deleting its class lists makes 23 of its 51 words gain analyses.
 
 Three expected parses of `bantu-tam-fusion` use a fusion allomorph: `kosaiarewabutani`, `waoarekum` and `somauarewab`. Each plain subrule takes only a stem whose first segment is not a vowel and each fusion subrule only a stem whose first segment is a vowel, so the two cannot shadow each other. Only the `tam_are` prefix produces a vowel-initial stem. Deleting all 200 `fsub_*` subrules makes those three words fail, and widening the plain subrules to any stem makes the three plain-form negatives (`kosiarewabutani`, `woarekum`, `somuarewab`) parse and the three fused words fail. The other 59 words use plain allomorphs only.
 

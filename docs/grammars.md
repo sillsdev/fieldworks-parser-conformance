@@ -662,9 +662,9 @@ differ from the directory.
 - `stress/edge-cases/bantu-tam-templates-shared`: the same words and templates with three trailing slots shared across templates.
 - `stress/edge-cases/derivation-chain-homophone-roots`: [XAmple] seven free derivational suffixes over verb and noun roots that share shapes.
 - `stress/edge-cases/early-lexicon-agglutinative`: 25 rules and a vowel-harmony rule, where the 19 words that parse start with a root.
-- `stress/edge-cases/env-austronesian-nasal-prefix`: nasal-prefix allomorphs gated by the stem's first segment in the input pattern.
-- `stress/edge-cases/env-bantu-concord`: concord and tense allomorphs gated by the stem's edge segments in the input pattern.
-- `stress/edge-cases/env-zero-allomorphs`: zero allomorphs gated by rare segment classes, with two left environments on a lone prefix.
+- `stress/edge-cases/stem-edge-gating-austronesian-nasal-prefix`: nasal-prefix allomorphs gated by the stem's first segment in the input pattern.
+- `stress/edge-cases/stem-edge-gating-bantu-concord`: concord and tense allomorphs gated by the stem's edge segments in the input pattern.
+- `stress/edge-cases/stem-edge-gating-zero-allomorphs`: zero allomorphs gated by rare segment classes, with two left environments on a lone prefix.
 - `stress/edge-cases/excluded-cooccurrence`: [XAmple] six prefix slots of four fillers with 12 `exclude` rules and a zero-width filler.
 - `stress/edge-cases/inflection-class-allomorph-density`: four suffix slots with 24 allomorphs gated by lists of the eight classes of the `inflClasses` MPR group, over roots that are homophones in two classes.
 - `stress/edge-cases/prefix-class-density`: four prefix rules with 20 allomorphs gated by the stem's first segment.
