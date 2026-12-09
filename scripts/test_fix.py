@@ -1,4 +1,5 @@
 import tempfile
+import re
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -79,7 +80,7 @@ class WholeTree(unittest.TestCase):
 
     def test_a_stale_count_makes_fix_report_the_file(self):
         real = (ROOT / "README.md").read_text(encoding="utf-8")
-        stale_text = real.replace("**217 conformance", "**999 conformance", 1)
+        stale_text = re.sub(r"\*\*\d+ conformance", "**999 conformance", real, count=1)
         original = Path.read_text
 
         def fake(self, *a, **k):
