@@ -11,113 +11,211 @@
 # whole table. Every signature below is transcribed verbatim from hc.dll's own batch output, and was
 # then confirmed byte-identical against `pg_parse::Morpher` -- see STAGING.md's "Verification"
 # section for both commands and the exact outputs.
-
+#
+# Cell opaque (folded from simultaneous-self-opaquing-chain, fpc#74, wave-2026-12-10): letters k→f, t→g, ids suffixed _opaque. The text below is its own header, in its own letters' source spelling.
+# Parse rows: hc-conformance self-check at Machine 002bef18 (the PanGloss pin); the signatures are the reference engine's.
+# Synthetic; no real language. One simultaneous voicing rule after a voiceless segment, roots ttt and tttt.
+#
+# Cell insert (folded from simultaneous-insertion-subrules-at-one-gap, fpc#74, wave-2026-12-10): letters a→h, i→j, p→l, ids suffixed _insert. The text below is its own header, in its own letters' source spelling.
+#
+# Cell features (folded from simultaneous-subrules-changing-different-features, fpc#74, wave-2026-12-10): letters b→o, e→q, m→r, n→s, p→v, ids suffixed _features. The text below is its own header, in its own letters' source spelling.
+#
+# Cell expansion (folded from simultaneous-expansion-terminates, fpc#74, wave-2026-12-10): letters b→w, i→x, u→z, ids suffixed _expansion. The text below is its own header, in its own letters' source spelling.
+# Signatures verified against the C# founding oracle (hc-conformance self-check) built from
+# sillsdev/machine 18cf242f (the integrate-conformance-framework head). Ported from the
+# PanGloss conformance-staging fixture of the same name (branch exp/narrow-union-v1, 54497a01),
+# re-verified here rather than transcribed.
+#
+# Pins analysis-side TERMINATION of a simultaneous one-to-two expansion rule. prExpand: u -> i i,
+# multipleApplicationOrder="simultaneous". Root "buiibuii" surfaces as "biiiibiiii"; analysis must
+# contract both "i i" sites back to "u" and recover ROOT. The founding oracle unapplies an expansion
+# simultaneously over every site in one pass. An engine that instead unapplies it through an
+# iterative, re-applying pattern-rule path (sillsdev/machine PR #539 head) never reaches a fixpoint
+# on this word: analysis does not terminate, so this fixture must be run with a timeout on such an
+# engine and the timeout counts as the failure.
 language: SimultaneousSubruleGenuineOverlap
-inspired_by: ["synthetic simultaneous-subrule overlap probe (not modeling any real language)"]
+inspired_by:
+  - synthetic simultaneous-subrule overlap probe (not modeling any real language)
+  - a simultaneous feature-changing rule whose own output contradicts its left environment, so the analysis side un-applies it to a fixpoint
+  - synthetic simultaneous-subrule probe (not modeling any real language)
+  - synthetic simultaneous vowel-breaking probe (not modeling any real language)
 sources:
-  - "docs/adr/0001-honest-capability-boundary.md (simultaneous-subrule overlap, named as the unverified-oracle example)"
-  - "openspec/changes/plan-construct-coverage-completion design.md row 6 (SimultaneousRewrite, NEEDS-ORACLE) and tasks.md 5.2"
-requires: [phonology]
+  - docs/adr/0001-honest-capability-boundary.md (simultaneous-subrule overlap, named as the unverified-oracle example)
+  - openspec/changes/plan-construct-coverage-completion design.md row 6 (SimultaneousRewrite, NEEDS-ORACLE) and tasks.md 5.2
+  - AnalysisRewriteRule.cs (self-opaquing precheck, IsUnifiable on the right-hand side and each environment)
+  - 'PanGloss #735 and #761: one-token simultaneous rules whose subrules overlap, built as one parallel replace'
+  - sillsdev/machine#539 (narrowing-rule unapplication); PanGloss exp/narrow-union-v1 54497a01 T1
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+requires:
+  - phonology
 words:
-  # ---- The discriminating pair: this is what actually verifies overlap RESOLUTION -------------
-  # Root PE ("pe") sits at the one position where BOTH subrules match: subrule 1 rewrites p -> b
-  # before {back, mid} and subrule 2 rewrites p -> d before {mid, front}, and both contain the mid
-  # vowel "e". So the surface depends entirely on which subrule wins the overlap. hc.dll resolves it
-  # to subrule 1 (declared first), giving "be" and NOT "de" -- and pg_parse::Morpher agrees exactly.
-  # Agreement on this PAIR is the real evidence: a shared no-analysis on the underlying form alone
-  # would be consistent with both engines simply failing on overlap, whereas "be analyzes AND de does
-  # not" pins the resolution order itself.
   - word: be
-    note: >-
-      PE with the overlapping position resolved by subrule 1 (p -> b before mid "e"). The positive
-      half of the discriminating pair -- hc.dll and pg_parse::Morpher both analyze it.
-    provenance: "hc.dll batch output, verbatim (ADR 0001's named unverified-oracle configuration)"
+    note: '[cell overlap] PE with the overlapping position resolved by subrule 1 (p -> b before mid "e"). The positive half of the discriminating pair -- hc.dll and pg_parse::Morpher both analyze it.'
+    provenance: hc.dll batch output, verbatim (ADR 0001's named unverified-oracle configuration)
     parses:
-      - signature: "|be"
-        rules: [prOverlapDemo]
+      - signature: '|be'
+        rules:
+          - prOverlapDemo
         exercises:
-          - "RewriteRule Simultaneous"
-
+          - RewriteRule Simultaneous
   - word: de
-    note: >-
-      The SAME overlapping position resolved the other way (p -> d before mid "e") -- structurally
-      unreachable, because subrule 1 wins. The negative half of the discriminating pair: if subrule 2
-      had won the overlap instead, this would analyze and "be" would not. Both engines reject it.
-    provenance: "hc.dll batch output, verbatim (ADR 0001's named unverified-oracle configuration)"
+    note: '[cell overlap] The SAME overlapping position resolved the other way (p -> d before mid "e") -- structurally unreachable, because subrule 1 wins. The negative half of the discriminating pair: if subrule 2 had won the overlap instead, this would analyze and "be" would not. Both engines reject it.'
+    provenance: hc.dll batch output, verbatim (ADR 0001's named unverified-oracle configuration)
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
-
-  # ---- Non-overlapping controls: each subrule alone, at a position only it matches -----------
+      - RewriteRule Simultaneous
   - word: bu
-    note: >-
-      PU via subrule 1 only (p -> b before back "u"; subrule 2's class does not contain "u"). A
-      single-subrule control, so a regression in overlap handling does not silently take the ordinary
-      case with it.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] PU via subrule 1 only (p -> b before back "u"; subrule 2''s class does not contain "u"). A single-subrule control, so a regression in overlap handling does not silently take the ordinary case with it.'
+    provenance: hc.dll batch output, verbatim
     parses:
-      - signature: "|bu"
-        rules: [prOverlapDemo]
+      - signature: '|bu'
+        rules:
+          - prOverlapDemo
         exercises:
-          - "RewriteRule Simultaneous"
-
+          - RewriteRule Simultaneous
   - word: di
-    note: >-
-      PI via subrule 2 only (p -> d before front "i"; subrule 1's class does not contain "i"). The
-      mirror control, proving subrule 2 is genuinely live and not dead code that overlap resolution
-      merely happens to shadow.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] PI via subrule 2 only (p -> d before front "i"; subrule 1''s class does not contain "i"). The mirror control, proving subrule 2 is genuinely live and not dead code that overlap resolution merely happens to shadow.'
+    provenance: hc.dll batch output, verbatim
     parses:
-      - signature: "|di"
-        rules: [prOverlapDemo]
+      - signature: '|di'
+        rules:
+          - prOverlapDemo
         exercises:
-          - "RewriteRule Simultaneous"
-
-  # ---- Underlying forms never surface: the rule is obligatory wherever its focus matches -----
+          - RewriteRule Simultaneous
   - word: pu
-    note: The underlying shape of PU. Obligatory rewriting means it can never be a valid surface.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] The underlying shape of PU. Obligatory rewriting means it can never be a valid surface.'
+    provenance: hc.dll batch output, verbatim
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
-
+      - RewriteRule Simultaneous
   - word: pi
-    note: The underlying shape of PI, likewise never a valid surface.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] The underlying shape of PI, likewise never a valid surface.'
+    provenance: hc.dll batch output, verbatim
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
-
+      - RewriteRule Simultaneous
   - word: pe
-    note: >-
-      The underlying shape of PE -- the overlapping root itself. Never a valid surface either, which
-      is why the "be"/"de" pair above rather than this word is what verifies overlap resolution.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] The underlying shape of PE -- the overlapping root itself. Never a valid surface either, which is why the "be"/"de" pair above rather than this word is what verifies overlap resolution.'
+    provenance: hc.dll batch output, verbatim
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
-
-  # ---- Wrong-output controls: right vowel, wrong consonant for that vowel's subrule ----------
+      - RewriteRule Simultaneous
   - word: bi
-    note: >-
-      Subrule 1's output "b" in front of "i", which only subrule 2's class admits. No derivation
-      produces it.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] Subrule 1''s output "b" in front of "i", which only subrule 2''s class admits. No derivation produces it.'
+    provenance: hc.dll batch output, verbatim
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
-
+      - RewriteRule Simultaneous
   - word: du
-    note: >-
-      Subrule 2's output "d" in front of "u", which only subrule 1's class admits. The mirror
-      wrong-output control.
-    provenance: "hc.dll batch output, verbatim"
+    note: '[cell overlap] Subrule 2''s output "d" in front of "u", which only subrule 1''s class admits. The mirror wrong-output control.'
+    provenance: hc.dll batch output, verbatim
     expect_fail: true
-    blocked_by: [prOverlapDemo]
+    blocked_by:
+      - prOverlapDemo
     exercises:
-      - "RewriteRule Simultaneous"
+      - RewriteRule Simultaneous
+  - word: gff
+    note: '[cell opaque] Root ttt under the rule is tkk: both later t''s have a t on their left in the input. Analysis must un-apply both k''s, which it only does by repeating the un-application until nothing more changes.'
+    parses:
+      - signature: TTT_opaque|gff
+        rules:
+          - prVoice_opaque
+        exercises:
+          - RewriteRule Simultaneous > self-opaquing subrule
+  - word: ggg
+    note: '[cell opaque] Control, the rule is obligatory, so the unchanged root surface is not a word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: gfg
+    note: '[cell opaque] Control, no derivation of ttt gives tkt (the third t has a t on its left).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: ggf
+    note: '[cell opaque] Control, the middle t has a t on its left, so it must voice and ttk is not a surface form.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: gfff
+    note: '[cell opaque] Root tttt under the rule is tkkk. Analysis needs three un-application passes (tkkk, ttkk, tttk, tttt), so two passes are not enough and only a repeat to a fixpoint finds the root.'
+    parses:
+      - signature: TTTT_opaque|gfff
+        rules:
+          - prVoice_opaque
+        exercises:
+          - RewriteRule Simultaneous > self-opaquing subrule
+  - word: jlh
+    note: '[cell insert] Root p: the gap before p takes i (subrule 2, before p) and the gap after p takes a (subrule 1, after p); each gap fires one subrule.'
+    parses:
+      - signature: '|jlh'
+        rules:
+          - prX_insert
+        exercises:
+          - RewriteRule Simultaneous > insertion subrules at one gap
+  - word: jlhlh
+    note: '[cell insert] Root pp: the gap between the two p both subrules match (a after p, i before p); the first subrule wins there, giving a and not i.'
+    parses:
+      - signature: '|jlhlh'
+        rules:
+          - prX_insert
+        exercises:
+          - RewriteRule Simultaneous > insertion subrules at one gap
+  - word: jljlh
+    note: '[cell insert] The middle gap of pp resolved the other way (subrule 2, i) is unreachable because the first eligible subrule takes the gap.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > insertion subrules at one gap
+  - word: jlhjlh
+    note: '[cell insert] Both insertions at the shared gap (a and i) never occur: one insertion per gap.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > insertion subrules at one gap
+  - word: oq
+    note: '[cell features] Root pe: subrule 1 (p -> b, voicing) and subrule 2 (p -> m, nasalisation) both match before e; the first eligible subrule decides, so be is the only surface.'
+    parses:
+      - signature: '|oq'
+        rules:
+          - prX_features
+        exercises:
+          - RewriteRule Simultaneous > subrules changing different features
+  - word: rq
+    note: '[cell features] The overlap resolved the other way (subrule 2 wins) is unreachable, since the first matching subrule takes the site; an engine that offers every matching subrule''s output would wrongly analyze it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > subrules changing different features
+  - word: sq
+    note: '[cell features] Output of both subrules combined (voiced and nasal) is never produced; each subrule changes a different feature and only one applies per site.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > subrules changing different features
+  - word: vq
+    note: '[cell features] The underlying shape never surfaces; the rule is obligatory wherever its focus matches.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > subrules changing different features
+  - word: wxxxxwxxxx
+    note: '[cell expansion] Two simultaneous u -> ii expansion sites; both must be contracted in one analysis pass to recover the lexical root. This is the witness: an engine whose expansion unapplication re-applies iteratively hangs here instead of returning ROOT.'
+    provenance: 'sillsdev/machine#539 (T1: simultaneous expansion hangs at the PR head)'
+    parses:
+      - signature: ROOT_expansion|wxxxxwxxxx
+        gloss: root
+        rules:
+          - prExpand_expansion
+        exercises:
+          - RewriteRule Simultaneous
+  - word: wzxxwzxx
+    note: '[cell expansion] Negative control: the expansion is obligatory, so the unexpanded lexical form is not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous

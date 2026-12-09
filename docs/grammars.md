@@ -163,10 +163,8 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
 | `edge-cases/shared-template-unconstrained-suffix` | extended |  |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
-| `edge-cases/simultaneous-expansion-terminates` | core | carries RewriteRule Simultaneous |
-| `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
+| `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous, RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-feeding-control-iterative` | extended |  |
-| `edge-cases/simultaneous-insertion-subrules-at-one-gap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap |
 | `edge-cases/simultaneous-partial-segment-focus` | core | carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-self-opaquing-chain` | core | carries RewriteRule Simultaneous > self-opaquing subrule |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous |
@@ -193,7 +191,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
 | `edge-cases/swap-leaves-a-deleted-node-in-place-before-suffix` | core | carries MetathesisRule > interaction with a rewrite rule |
-| `edge-cases/syncope-redup-optional-vowel-lattice` | regression | only test case citing machine#635, pangloss#236, pangloss#237 |
+| `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | extended |  |
 | `edge-cases/truncate-morphotactic` | core | carries AffixProcessRule: subtraction/truncation |
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
@@ -485,14 +483,10 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/merge-then-metathesis`: a metathesis followed by a merge, undone in order on analysis.
 - `edge-cases/partial-rule-deleted-material`: partial affix rules whose inserted segment a phonological deletion rule removes from the surface form, under a final template.
 - `edge-cases/simultaneous-epenthesis-cascade`: a simultaneous epenthesis that inserts a vowel after any high vowel.
-- `edge-cases/simultaneous-expansion-terminates`: a simultaneous expansion that must be undone at two sites in one pass.
 - `edge-cases/simultaneous-feeding`: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of simultaneous-partial-segment-focus).
 - `edge-cases/simultaneous-partial-segment-focus`: a simultaneous two-node focus over a segment that leaves features unset (sillsdev/PanGloss#1030).
 - `edge-cases/simultaneous-feeding-control-iterative`: the same feature-changing rule applied iteratively, as a control.
-- `edge-cases/simultaneous-insertion-subrules-at-one-gap`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins.
-- `edge-cases/simultaneous-self-opaquing-chain`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint.
-- `edge-cases/simultaneous-subrules-changing-different-features`: two simultaneous subrules changing different features at one site; only the first applies.
-- `edge-cases/simultaneous-subrule-genuine-overlap`: two subrules that both match one position, where the first subrule wins.
+- `edge-cases/simultaneous-subrule-genuine-overlap`: 5 cells in one grammar, each with its own rules and words. `overlap`: two subrules that both match one position, where the first subrule wins; `opaque`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint; `insert`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins; `features`: two simultaneous subrules changing different features at one site; only the first applies; `expansion`: a simultaneous expansion that must be undone at two sites in one pass.
 - `edge-cases/two-merges-cascade-env`: a vowel-fronting rule feeding two merges, with and without a morpheme boundary.
 - `edge-cases/merge-subrules-pos-template`: a merge with subrules gated by part of speech and a verb template, in three cells that differ only in the rule's application order (left to right, right to left, simultaneous).
 - `edge-cases/prefix-required-environment-after-epenthesis`: a prefix that requires a segment on its right, with an epenthesis between the prefix and the root; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405). Aspirational: needs FieldWorks Jira LT-22922.

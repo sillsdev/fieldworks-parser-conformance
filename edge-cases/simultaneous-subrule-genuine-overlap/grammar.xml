@@ -41,67 +41,582 @@
          `words.yaml` signatures were transcribed from. Synthetic data only; "SimultaneousSubrule..."
          naming is construct-descriptive, never a real language name. -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posV"><Name>V</Name></PartOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>V</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_opaque">
+        <Name>N_opaque</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_insert">
+        <Name>V_insert</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_features">
+        <Name>V_features</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_expansion">
+        <Name>N_expansion</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
-      <SymbolicFeature id="featVoice"><Name>voice</Name><Symbols>
-        <Symbol id="symVless">vless</Symbol><Symbol id="symVd1">vd1</Symbol><Symbol id="symVd2">vd2</Symbol><Symbol id="symVoc">voc</Symbol>
-      </Symbols></SymbolicFeature>
-      <SymbolicFeature id="featPlace"><Name>place</Name><Symbols>
-        <Symbol id="symFront">front</Symbol><Symbol id="symMid">mid</Symbol><Symbol id="symBack">back</Symbol><Symbol id="symNeutral">neutral</Symbol>
-      </Symbols></SymbolicFeature>
+      <SymbolicFeature id="featVoice">
+        <Name>voice</Name>
+        <Symbols>
+          <Symbol id="symVless">vless</Symbol>
+          <Symbol id="symVd1">vd1</Symbol>
+          <Symbol id="symVd2">vd2</Symbol>
+          <Symbol id="symVoc">voc</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPlace">
+        <Name>place</Name>
+        <Symbols>
+          <Symbol id="symFront">front</Symbol>
+          <Symbol id="symMid">mid</Symbol>
+          <Symbol id="symBack">back</Symbol>
+          <Symbol id="symNeutral">neutral</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="voice_opaque">
+        <Name>voice_opaque</Name>
+        <Symbols>
+          <Symbol id="vless_opaque">vless</Symbol>
+          <Symbol id="vd_opaque">vd</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cons_insert">
+        <Name>cons_insert</Name>
+        <Symbols>
+          <Symbol id="cplus_insert">cplus</Symbol>
+          <Symbol id="cminus_insert">cminus</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="high_insert">
+        <Name>high_insert</Name>
+        <Symbols>
+          <Symbol id="hplus_insert">hplus</Symbol>
+          <Symbol id="hminus_insert">hminus</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="voice_features">
+        <Name>voice_features</Name>
+        <Symbols>
+          <Symbol id="vless_features">vless</Symbol>
+          <Symbol id="vd_features">vd</Symbol>
+          <Symbol id="voc_features">voc</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="place_features">
+        <Name>place_features</Name>
+        <Symbols>
+          <Symbol id="neutral_features">neutral</Symbol>
+          <Symbol id="mid_features">mid</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="nas_features">
+        <Name>nas_features</Name>
+        <Symbols>
+          <Symbol id="nminus_features">nminus</Symbol>
+          <Symbol id="nplus_features">nplus</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featSeg_expansion">
+        <Name>segment_expansion</Name>
+        <Symbols>
+          <Symbol id="symB_expansion">b</Symbol>
+          <Symbol id="symI_expansion">i</Symbol>
+          <Symbol id="symU_expansion">u</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_overlap">cell overlap</Symbol>
+          <Symbol id="cell_opaque">cell opaque</Symbol>
+          <Symbol id="cell_insert">cell insert</Symbol>
+          <Symbol id="cell_features">cell features</Symbol>
+          <Symbol id="cell_expansion">cell expansion</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVless" /><FeatureValue feature="featPlace" symbolValues="symNeutral" /></SegmentDefinition>
-        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVd1" /><FeatureValue feature="featPlace" symbolValues="symNeutral" /></SegmentDefinition>
-        <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVd2" /><FeatureValue feature="featPlace" symbolValues="symNeutral" /></SegmentDefinition>
-        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVoc" /><FeatureValue feature="featPlace" symbolValues="symFront" /></SegmentDefinition>
-        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVoc" /><FeatureValue feature="featPlace" symbolValues="symMid" /></SegmentDefinition>
-        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featVoice" symbolValues="symVoc" /><FeatureValue feature="featPlace" symbolValues="symBack" /></SegmentDefinition>
+        <SegmentDefinition id="cp">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVless"/>
+          <FeatureValue feature="featPlace" symbolValues="symNeutral"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cb">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVd1"/>
+          <FeatureValue feature="featPlace" symbolValues="symNeutral"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cd">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVd2"/>
+          <FeatureValue feature="featPlace" symbolValues="symNeutral"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVoc"/>
+          <FeatureValue feature="featPlace" symbolValues="symFront"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVoc"/>
+          <FeatureValue feature="featPlace" symbolValues="symMid"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="symVoc"/>
+          <FeatureValue feature="featPlace" symbolValues="symBack"/>
+          <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_opaque">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="voice_opaque" symbolValues="vless_opaque"/>
+          <FeatureValue feature="cell" symbolValues="cell_opaque"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_opaque">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="voice_opaque" symbolValues="vd_opaque"/>
+          <FeatureValue feature="cell" symbolValues="cell_opaque"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_insert">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="cons_insert" symbolValues="cplus_insert"/>
+          <FeatureValue feature="high_insert" symbolValues="hminus_insert"/>
+          <FeatureValue feature="cell" symbolValues="cell_insert"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_insert">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="cons_insert" symbolValues="cminus_insert"/>
+          <FeatureValue feature="high_insert" symbolValues="hminus_insert"/>
+          <FeatureValue feature="cell" symbolValues="cell_insert"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_insert">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="cons_insert" symbolValues="cminus_insert"/>
+          <FeatureValue feature="high_insert" symbolValues="hplus_insert"/>
+          <FeatureValue feature="cell" symbolValues="cell_insert"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_features">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="voice_features" symbolValues="vless_features"/>
+          <FeatureValue feature="place_features" symbolValues="neutral_features"/>
+          <FeatureValue feature="nas_features" symbolValues="nminus_features"/>
+          <FeatureValue feature="cell" symbolValues="cell_features"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cb_features">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="voice_features" symbolValues="vd_features"/>
+          <FeatureValue feature="place_features" symbolValues="neutral_features"/>
+          <FeatureValue feature="nas_features" symbolValues="nminus_features"/>
+          <FeatureValue feature="cell" symbolValues="cell_features"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_features">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="voice_features" symbolValues="vless_features"/>
+          <FeatureValue feature="place_features" symbolValues="neutral_features"/>
+          <FeatureValue feature="nas_features" symbolValues="nplus_features"/>
+          <FeatureValue feature="cell" symbolValues="cell_features"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_features">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="voice_features" symbolValues="vd_features"/>
+          <FeatureValue feature="place_features" symbolValues="neutral_features"/>
+          <FeatureValue feature="nas_features" symbolValues="nplus_features"/>
+          <FeatureValue feature="cell" symbolValues="cell_features"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_features">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="voice_features" symbolValues="voc_features"/>
+          <FeatureValue feature="place_features" symbolValues="mid_features"/>
+          <FeatureValue feature="nas_features" symbolValues="nminus_features"/>
+          <FeatureValue feature="cell" symbolValues="cell_features"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_expansion">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_expansion" symbolValues="symB_expansion"/>
+          <FeatureValue feature="cell" symbolValues="cell_expansion"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_expansion">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_expansion" symbolValues="symI_expansion"/>
+          <FeatureValue feature="cell" symbolValues="cell_expansion"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_expansion">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_expansion" symbolValues="symU_expansion"/>
+          <FeatureValue feature="cell" symbolValues="cell_expansion"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncStop"><Name>Stop</Name><FeatureValue feature="featVoice" symbolValues="symVless" /></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncBackOrMid"><Name>BackOrMid</Name><FeatureValue feature="featPlace" symbolValues="symBack symMid" /></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncMidOrFront"><Name>MidOrFront</Name><FeatureValue feature="featPlace" symbolValues="symMid symFront" /></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncB"><Name>B</Name><FeatureValue feature="featVoice" symbolValues="symVd1" /></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncD"><Name>D</Name><FeatureValue feature="featVoice" symbolValues="symVd2" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStop">
+        <Name>Stop</Name>
+        <FeatureValue feature="featVoice" symbolValues="symVless"/>
+        <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncBackOrMid">
+        <Name>BackOrMid</Name>
+        <FeatureValue feature="featPlace" symbolValues="symBack symMid"/>
+        <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncMidOrFront">
+        <Name>MidOrFront</Name>
+        <FeatureValue feature="featPlace" symbolValues="symMid symFront"/>
+        <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncB">
+        <Name>B</Name>
+        <FeatureValue feature="featVoice" symbolValues="symVd1"/>
+        <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncD">
+        <Name>D</Name>
+        <FeatureValue feature="featVoice" symbolValues="symVd2"/>
+        <FeatureValue feature="cell" symbolValues="cell_overlap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVless_opaque">
+        <Name>ncVless_opaque</Name>
+        <FeatureValue feature="voice_opaque" symbolValues="vless_opaque"/>
+        <FeatureValue feature="cell" symbolValues="cell_opaque"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVd_opaque">
+        <Name>ncVd_opaque</Name>
+        <FeatureValue feature="voice_opaque" symbolValues="vd_opaque"/>
+        <FeatureValue feature="cell" symbolValues="cell_opaque"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncP_insert">
+        <Name>ncP_insert</Name>
+        <FeatureValue feature="cons_insert" symbolValues="cplus_insert"/>
+        <FeatureValue feature="cell" symbolValues="cell_insert"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncA_insert">
+        <Name>ncA_insert</Name>
+        <FeatureValue feature="cons_insert" symbolValues="cminus_insert"/>
+        <FeatureValue feature="high_insert" symbolValues="hminus_insert"/>
+        <FeatureValue feature="cell" symbolValues="cell_insert"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncI_insert">
+        <Name>ncI_insert</Name>
+        <FeatureValue feature="cons_insert" symbolValues="cminus_insert"/>
+        <FeatureValue feature="high_insert" symbolValues="hplus_insert"/>
+        <FeatureValue feature="cell" symbolValues="cell_insert"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStop_features">
+        <Name>ncStop_features</Name>
+        <FeatureValue feature="voice_features" symbolValues="vless_features"/>
+        <FeatureValue feature="nas_features" symbolValues="nminus_features"/>
+        <FeatureValue feature="cell" symbolValues="cell_features"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncMid_features">
+        <Name>ncMid_features</Name>
+        <FeatureValue feature="place_features" symbolValues="mid_features"/>
+        <FeatureValue feature="cell" symbolValues="cell_features"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVd_features">
+        <Name>ncVd_features</Name>
+        <FeatureValue feature="voice_features" symbolValues="vd_features"/>
+        <FeatureValue feature="cell" symbolValues="cell_features"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNas_features">
+        <Name>ncNas_features</Name>
+        <FeatureValue feature="nas_features" symbolValues="nplus_features"/>
+        <FeatureValue feature="cell" symbolValues="cell_features"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
         <Name>simGenuineOverlapDemo</Name>
-        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncStop" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncStop"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <!-- Subrule 1 (declared first): p -> b / __ {back, mid} -->
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncB" /></PhoneticSequence></PhoneticOutput>
-            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncBackOrMid" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncB"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncBackOrMid"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
           </PhonologicalSubrule>
           <!-- Subrule 2 (declared second): p -> d / __ {mid, front} — shares 'mid' (e) with subrule 1 above. -->
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncD" /></PhoneticSequence></PhoneticOutput>
-            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncMidOrFront" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncD"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncMidOrFront"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <!-- Simultaneous voicing after a voiceless segment. The output [vd] cannot unify with the [vless] left environment, so the subrule is self-opaquing: analysis un-applies it repeatedly until nothing more un-applies. -->
+      <PhonologicalRule id="prVoice_opaque" multipleApplicationOrder="simultaneous">
+        <Name>prVoice_opaque</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncVless_opaque"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncVd_opaque"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncVless_opaque"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prX_insert" multipleApplicationOrder="simultaneous">
+        <Name>prX_insert</Name>
+        <PhoneticInput/>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncA_insert"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncP_insert"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncI_insert"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncP_insert"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prX_features" multipleApplicationOrder="simultaneous">
+        <Name>prX_features</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncStop_features"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncVd_features"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncMid_features"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncNas_features"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncMid_features"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prExpand_expansion" multipleApplicationOrder="simultaneous">
+        <Name>expandU_expansion</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cU_expansion"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cI_expansion"/>
+                <Segment segment="cI_expansion"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prOverlapDemo">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion">
         <Name>S</Name>
         <LexicalEntries>
           <LexicalEntry id="entryPU" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="alloPU"><PhoneticShape>pu</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="alloPU">
+                <PhoneticShape>pu</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <Gloss>PU</Gloss>
           </LexicalEntry>
           <LexicalEntry id="entryPI" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="alloPI"><PhoneticShape>pi</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="alloPI">
+                <PhoneticShape>pi</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <Gloss>PI</Gloss>
           </LexicalEntry>
           <LexicalEntry id="entryPE" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="alloPE"><PhoneticShape>pe</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="alloPE">
+                <PhoneticShape>pe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <Gloss>PE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTtt_opaque" partOfSpeech="posN_opaque">
+            <Allomorphs>
+              <Allomorph id="aTtt_opaque">
+                <PhoneticShape>ggg</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TTT_opaque</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eTttt_opaque" partOfSpeech="posN_opaque">
+            <Allomorphs>
+              <Allomorph id="aTttt_opaque">
+                <PhoneticShape>gggg</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TTTT_opaque</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e0_insert" partOfSpeech="posV_insert">
+            <Allomorphs>
+              <Allomorph id="a0_insert">
+                <PhoneticShape>ll</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>R0</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_insert" partOfSpeech="posV_insert">
+            <Allomorphs>
+              <Allomorph id="a1_insert">
+                <PhoneticShape>l</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>R1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e0_features" partOfSpeech="posV_features">
+            <Allomorphs>
+              <Allomorph id="a0_features">
+                <PhoneticShape>vq</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>R0</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eRoot_expansion">
+            <Allomorphs>
+              <Allomorph id="aRoot_expansion">
+                <PhoneticShape>wzxxwzxx</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_expansion</MorphemeId>
+            <Gloss>root</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
