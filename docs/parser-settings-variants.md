@@ -6,7 +6,7 @@ The following observations were collected from C# HC on 2026-10-22, with `maxDeg
 
 | Setting | Test case and witness | Observed result |
 | --- | --- | --- |
-| `DelReapps` | `edge-cases/deletion-reapplications`, `tuki` | 0: `TUKI`; 1: `TUKI`, `TUIIKI`, `TUIIIKI`; 2 adds `TUIIIIKI`. Every signature ends in `|tuki`. |
+| `DelReapps` | `edge-cases/deletion-cells-affix`, cell `rea14`, `λμκe` (tuki) | 0: `TUKI`; 1: `TUKI`, `TUIIKI`, `TUIIIKI`; 2 and 3 add `TUIIIIKI`. Every signature ends in `_rea14|λμκe`. |
 | `MaxRoots` | `edge-cases/compounding-breadth`, `katu` | 1: zero analyses; 2: `KA+TU|katu`. Bare `ka` and `tu` remain controls. |
 | `MakePartialsFinal` | `edge-cases/final-template-partial-discriminators`, `pilfbvb` | false: `PIL+FINTAGB+GATE2PARTIAL|pilfbvb`; true: zero analyses. `pilfb` still parses. |
 | `MergeAnalyses` | `edge-cases/final-template-merge-key`, `sagdss` | Both values: exactly `SAG+FINAL+TEMPLATE+NOM|sagdss`. This checks output preservation; it does not measure merge-fold counts. |

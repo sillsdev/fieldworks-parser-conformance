@@ -46,6 +46,9 @@
       <PartOfSpeech id="posN_sta13">
         <Name>n_sta13</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_rea14">
+        <Name>n_rea14</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f_cons">
@@ -555,6 +558,28 @@
           <Symbol id="cell_suf11">cell suf11</Symbol>
           <Symbol id="cell_sta12">cell sta12</Symbol>
           <Symbol id="cell_sta13">cell sta13</Symbol>
+          <Symbol id="cell_rea14">cell rea14</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_rea14">
+        <Name>cons_rea14</Name>
+        <Symbols>
+          <Symbol id="consPlus_rea14">+cons</Symbol>
+          <Symbol id="consMinus_rea14">-cons</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featHigh_rea14">
+        <Name>high_rea14</Name>
+        <Symbols>
+          <Symbol id="highPlus_rea14">+high</Symbol>
+          <Symbol id="highMinus_rea14">-high</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featFront_rea14">
+        <Name>front_rea14</Name>
+        <Symbols>
+          <Symbol id="frontPlus_rea14">+front</Symbol>
+          <Symbol id="frontMinus_rea14">-front</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -1261,6 +1286,51 @@
           <FeatureValue feature="f_high_sta13" symbolValues="highM_sta13"/>
           <FeatureValue feature="cell" symbolValues="cell_sta13"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cT_rea14">
+          <Representations>
+            <Representation>λ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_rea14" symbolValues="consPlus_rea14"/>
+          <FeatureValue feature="featHigh_rea14" symbolValues="highMinus_rea14"/>
+          <FeatureValue feature="featFront_rea14" symbolValues="frontPlus_rea14"/>
+          <FeatureValue feature="cell" symbolValues="cell_rea14"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_rea14">
+          <Representations>
+            <Representation>κ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_rea14" symbolValues="consPlus_rea14"/>
+          <FeatureValue feature="featHigh_rea14" symbolValues="highPlus_rea14"/>
+          <FeatureValue feature="featFront_rea14" symbolValues="frontMinus_rea14"/>
+          <FeatureValue feature="cell" symbolValues="cell_rea14"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_rea14">
+          <Representations>
+            <Representation>μ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_rea14" symbolValues="consMinus_rea14"/>
+          <FeatureValue feature="featHigh_rea14" symbolValues="highPlus_rea14"/>
+          <FeatureValue feature="featFront_rea14" symbolValues="frontMinus_rea14"/>
+          <FeatureValue feature="cell" symbolValues="cell_rea14"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_rea14">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_rea14" symbolValues="consMinus_rea14"/>
+          <FeatureValue feature="featHigh_rea14" symbolValues="highPlus_rea14"/>
+          <FeatureValue feature="featFront_rea14" symbolValues="frontPlus_rea14"/>
+          <FeatureValue feature="cell" symbolValues="cell_rea14"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_rea14">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_rea14" symbolValues="consMinus_rea14"/>
+          <FeatureValue feature="featHigh_rea14" symbolValues="highMinus_rea14"/>
+          <FeatureValue feature="featFront_rea14" symbolValues="frontMinus_rea14"/>
+          <FeatureValue feature="cell" symbolValues="cell_rea14"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -1416,6 +1486,12 @@
         <Name>ncVoiced_sta13</Name>
         <FeatureValue feature="f_vd_sta13" symbolValues="vdP_sta13"/>
         <FeatureValue feature="cell" symbolValues="cell_sta13"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncHighV_rea14">
+        <Name>highV_rea14</Name>
+        <FeatureValue feature="featCons_rea14" symbolValues="consMinus_rea14"/>
+        <FeatureValue feature="featHigh_rea14" symbolValues="highPlus_rea14"/>
+        <FeatureValue feature="cell" symbolValues="cell_rea14"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -1793,9 +1869,31 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prHiatusI_rea14">
+        <Name>hiatusI_rea14</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cI_rea14"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncHighV_rea14"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="delT delT_r1 delT_r2 delT_r4 delT_r5 delT_bou5 devoice_bou6 delT_bou6 delA_hia7 delE_hia7 r0_nex8 delT_pre9 delT_run10 delT_suf11 voicing_sta12 delD_sta12 voicing_sta13 delD_sta13" morphologicalRules="dev">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="delT delT_r1 delT_r2 delT_r4 delT_r5 delT_bou5 devoice_bou6 delT_bou6 delA_hia7 delE_hia7 r0_nex8 delT_pre9 delT_run10 delT_suf11 voicing_sta12 delD_sta12 voicing_sta13 delD_sta13 prHiatusI_rea14" morphologicalRules="dev">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="dev" requiredPartsOfSpeech="posN">
@@ -2924,6 +3022,51 @@
             </Allomorphs>
             <MorphemeId>PAT_sta13</MorphemeId>
             <Gloss>pat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTuki_rea14" partOfSpeech="posN_rea14">
+            <Allomorphs>
+              <Allomorph id="aTuki_rea14">
+                <PhoneticShape>λμκe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TUKI_rea14</MorphemeId>
+            <Gloss>tuki</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTuiiki_rea14" partOfSpeech="posN_rea14">
+            <Allomorphs>
+              <Allomorph id="aTuiiki_rea14">
+                <PhoneticShape>λμeeκe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TUIIKI_rea14</MorphemeId>
+            <Gloss>tuiiki</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTuiiiki_rea14" partOfSpeech="posN_rea14">
+            <Allomorphs>
+              <Allomorph id="aTuiiiki_rea14">
+                <PhoneticShape>λμeeeκe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TUIIIKI_rea14</MorphemeId>
+            <Gloss>tuiiiki</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTuiiiiki_rea14" partOfSpeech="posN_rea14">
+            <Allomorphs>
+              <Allomorph id="aTuiiiiki_rea14">
+                <PhoneticShape>λμeeeeκe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TUIIIIKI_rea14</MorphemeId>
+            <Gloss>tuiiiiki</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTaiki_rea14" partOfSpeech="posN_rea14">
+            <Allomorphs>
+              <Allomorph id="aTaiki_rea14">
+                <PhoneticShape>λseκe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAIKI_rea14</MorphemeId>
+            <Gloss>taiki</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

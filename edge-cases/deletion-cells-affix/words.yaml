@@ -5,9 +5,11 @@ inspired_by:
 - synthetic probe
 - synthetic probe (not modeling any real language)
 - synthetic probe (not modeling any real language; hiatus resolution by deletion is common in Bantu)
+- synthetic hiatus-resolution-by-deletion probe (not modeling any real language)
 sources:
 - sillsdev/machine#670
 - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+- src/SIL.Machine.Morphology.HermitCrab/Morpher.cs
 requires:
 - phonology
 - morpher-settings
@@ -27,8 +29,7 @@ words:
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: gbb
-  note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
-    as paa. The suffix run shares its deletion site with the root run.'
+  note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface as paa. The suffix run shares its deletion site with the root run.'
   parses:
   - signature: PA_r1+SUFTA_r1|gbb
     rules:
@@ -97,8 +98,7 @@ words:
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: ro
-  note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
-    at the same place.'
+  note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star at the same place.'
   parses:
   - signature: PAT_r4|ro
     rules:
@@ -473,6 +473,25 @@ words:
   expect_fail: true
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: λμκe
+  note: '[cell rea14] Detecting. TUKI is itself; TUIIKI, TUIIIKI and TUIIIIKI lose their i-runs to prHiatusI and also surface as "tuki", so four roots generate it. Analysis restores a bounded number of consecutive deleted i''s that grows with DelReapps; the grammar generates all four at every setting.'
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  parses:
+  - signature: TUKI_rea14|λμκe
+    rules: []
+- word: λμeeκe
+  note: '[cell rea14] Underlying shape of TUIIKI; the i''s after u always delete, so this never surfaces.'
+  expect_fail: true
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+- word: λseκe
+  note: '[cell rea14] Control. After the low vowel "a" nothing deletes, so TAIKI is itself at every setting.'
+  exercises:
+  - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  parses:
+  - signature: TAIKI_rea14|λseκe
+    rules: []
 variants:
 - name: del-reapps-one
   morpher:
@@ -494,8 +513,7 @@ variants:
     - signature: PI|pi
       rules: []
   - word: gbb
-    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
-      as paa. The suffix run shares its deletion site with the root run.'
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface as paa. The suffix run shares its deletion site with the root run.'
     parses:
     - signature: PATT_r1+SUFTA_r1|gbb
       rules:
@@ -588,8 +606,7 @@ variants:
     - signature: PI_r2|ml
       rules: []
   - word: ro
-    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
-      at the same place.'
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star at the same place.'
     parses:
     - signature: PAT_r4+SUFT1_r4+SUFT2_r4|ro
       rules:
@@ -1050,6 +1067,26 @@ variants:
   - word: θζηη
     note: '[cell sta13] Never surfaces.'
     expect_fail: true
+  - word: λμκe
+    note: '[cell rea14] Detecting. TUKI is itself; TUIIKI, TUIIIKI and TUIIIIKI lose their i-runs to prHiatusI and also surface as "tuki", so four roots generate it. Analysis restores a bounded number of consecutive deleted i''s that grows with DelReapps; the grammar generates all four at every setting.'
+    parses:
+    - signature: TUIIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+  - word: λμeeκe
+    expect_fail: true
+    note: '[cell rea14] Underlying shape of TUIIKI; the i''s after u always delete, so this never surfaces.'
+  - word: λseκe
+    note: '[cell rea14] Control. After the low vowel "a" nothing deletes, so TAIKI is itself at every setting.'
+    parses:
+    - signature: TAIKI_rea14|λseκe
+      rules: []
 - name: del-reapps-two
   morpher:
     DelReapps: 2
@@ -1065,8 +1102,7 @@ variants:
     - signature: PI|pi
       rules: []
   - word: gbb
-    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
-      as paa. The suffix run shares its deletion site with the root run.'
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface as paa. The suffix run shares its deletion site with the root run.'
     parses:
     - signature: PATTT_r1+SUFTA_r1|gbb
       rules:
@@ -1151,8 +1187,7 @@ variants:
     - signature: PI_r2|ml
       rules: []
   - word: ro
-    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
-      at the same place.'
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star at the same place.'
     parses:
     - signature: PAT_r4+SUFT1_r4|ro
       rules:
@@ -1610,6 +1645,29 @@ variants:
   - word: θζηη
     note: '[cell sta13] Never surfaces.'
     expect_fail: true
+  - word: λμκe
+    note: '[cell rea14] Detecting. TUKI is itself; TUIIKI, TUIIIKI and TUIIIIKI lose their i-runs to prHiatusI and also surface as "tuki", so four roots generate it. Analysis restores a bounded number of consecutive deleted i''s that grows with DelReapps; the grammar generates all four at every setting.'
+    parses:
+    - signature: TUIIIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUIIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+  - word: λμeeκe
+    expect_fail: true
+    note: '[cell rea14] Underlying shape of TUIIKI; the i''s after u always delete, so this never surfaces.'
+  - word: λseκe
+    note: '[cell rea14] Control. After the low vowel "a" nothing deletes, so TAIKI is itself at every setting.'
+    parses:
+    - signature: TAIKI_rea14|λseκe
+      rules: []
 - name: del-reapps-three
   morpher:
     DelReapps: 3
@@ -1625,8 +1683,7 @@ variants:
     - signature: PI|pi
       rules: []
   - word: gbb
-    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface
-      as paa. The suffix run shares its deletion site with the root run.'
+    note: '[cell r1] Detecting. Roots pa, pat, patt, pattt with suffix -ta, -tta or -ttta: a t after a or t deletes, so the root run and the suffix run both delete and all twelve root-and-suffix pairs surface as paa. The suffix run shares its deletion site with the root run.'
     parses:
     - signature: PATTT_r1+SUFTA_r1|gbb
       rules:
@@ -1711,8 +1768,7 @@ variants:
     - signature: PI_r2|ml
       rules: []
   - word: ro
-    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star
-      at the same place.'
+    note: '[cell r4] Detecting. Three one-t suffixes in three slots over roots pa and pat: every subset of the slots, filled in slot order, surfaces as pa (sixteen readings); each extra deleted t is a star at the same place.'
     parses:
     - signature: PAT_r4+SUFT1_r4|ro
       rules:
@@ -2170,3 +2226,26 @@ variants:
   - word: θζηη
     note: '[cell sta13] Never surfaces.'
     expect_fail: true
+  - word: λμκe
+    note: '[cell rea14] Detecting. TUKI is itself; TUIIKI, TUIIIKI and TUIIIIKI lose their i-runs to prHiatusI and also surface as "tuki", so four roots generate it. Analysis restores a bounded number of consecutive deleted i''s that grows with DelReapps; the grammar generates all four at every setting.'
+    parses:
+    - signature: TUIIIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUIIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUIIKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+    - signature: TUKI_rea14|λμκe
+      rules:
+      - prHiatusI_rea14
+  - word: λμeeκe
+    expect_fail: true
+    note: '[cell rea14] Underlying shape of TUIIKI; the i''s after u always delete, so this never surfaces.'
+  - word: λseκe
+    note: '[cell rea14] Control. After the low vowel "a" nothing deletes, so TAIKI is itself at every setting.'
+    parses:
+    - signature: TAIKI_rea14|λseκe
+      rules: []

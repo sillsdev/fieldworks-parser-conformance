@@ -853,6 +853,14 @@ exceptions:
     affects: engine
     reason: "The reference (#670 ac596464) misses generation-true readings: of 3 derivations, missing at DelReapps 0: 1, 1: 0, 2: 0, 3: 0 (`intended` counts routes, as ADR 0006 and PROTOCOL section 12 make an answer a multiset: a reading reached by two compounding rules is listed once per route, as the controls pin it; the variants carry the other settings; a word row can state only the default run). Generation (tools/generation-truth, over every root and every template-legal or compound-legal combination) gives exactly the intended readings. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PAD_sta13|θζ; PATT_sta13|θζ; PA_sta13|θζ"
+  - case: edge-cases/deletion-cells-affix
+    word: "λμκe"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (#670 ac596464) misses generation-true readings: of 4 derivations, missing at DelReapps 0: 3, 1: 1, 2: 0, 3: 0 (`intended` counts routes, as ADR 0006 and PROTOCOL section 12 make an answer a multiset: a reading reached by two compounding rules is listed once per route, as the controls pin it; the variants carry the other settings; a word row can state only the default run). Generation (tools/generation-truth, over every root and every template-legal or compound-legal combination) gives exactly the intended readings. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "TUIIIIKI_rea14|λμκe; TUIIIKI_rea14|λμκe; TUIIKI_rea14|λμκe; TUKI_rea14|λμκe"
   - case: edge-cases/deletion-cells-infix-compound
     kind: pending-upstream
     ref: "sillsdev/machine#670"
@@ -1042,11 +1050,3 @@ exceptions:
     affects: engine
     reason: "The reference (#670 ac596464) misses generation-true readings: of 3 derivations, missing at DelReapps 0: 1, 1: 0, 2: 0, 3: 0 (`intended` counts routes, as ADR 0006 and PROTOCOL section 12 make an answer a multiset: a reading reached by two compounding rules is listed once per route, as the controls pin it; the variants carry the other settings; a word row can state only the default run). Generation (tools/generation-truth, over every root and every template-legal or compound-legal combination) gives exactly the intended readings. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PA|pa; TPA|pa; TTPA|pa"
-  - case: edge-cases/deletion-reapplications
-    word: "tuki"
-    kind: reference-defect
-    ref: "sillsdev/machine#679"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives TUKI, TUIIKI and TUIIIKI at this fixture's DelReapps 1 (TUKI alone at 0; all four only at 2): the lexicon holds four roots that generate tuki, and a one-segment deletion should put back any number of copies, so no reading depends on DelReapps. Generation (hiatus i-deletion applied to each root) gives all four at every setting. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
-    intended: "TUIIIIKI|tuki; TUIIIKI|tuki; TUIIKI|tuki; TUKI|tuki"
