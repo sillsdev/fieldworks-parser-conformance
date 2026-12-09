@@ -101,22 +101,21 @@ Done when the second `--propose` run prints no patch and the checks pass.
 
 **Settings alone** (a Morpher constructor setting such as `DelReapps`) is a `variants:` run on the same grammar, not a new
 test case. Each variant repeats every default word and starts from engine defaults (PROTOCOL.md section 8). From
-`edge-cases/deletion-reapplications/words.yaml`:
+`edge-cases/deletion-cells-affix/words.yaml` (excerpt; the variant goes on to repeat every default word):
 
 ```yaml
 variants:
-- name: del-reapps-zero
+- name: del-reapps-one
   morpher:
-    DelReapps: 0
+    DelReapps: 1
   words:
-  - word: tuki
+  - word: pa
     parses:
-    - signature: TUKI|tuki
-      rules: []
-    note: C# oracle observation with DelReapps = 0.
-  - word: tuiiki
-    expect_fail: true
-    note: C# oracle observation with DelReapps = 0.
+    - signature: PADD+DEV|pa
+      rules:
+      - delT
+      - dev
+    - signature: PA|pa
 ```
 
 A setting is admitted only when FieldWorks can set it. Cite the line that reads it, as for a construct. `DelReapps` is

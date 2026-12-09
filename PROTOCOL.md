@@ -410,8 +410,9 @@ word-list equality, default-only coverage metadata, unique names, and exact capa
   (`CounterfactualGate`, from sillsdev/machine#480) still evaluate every test case at the defaults; their surface deltas for a
   test case with a block are therefore measured under the defaults, not under the block.
 
-`edge-cases/deletion-reapplications` is the first test case to use it (`DelReapps: 1`), observed from
-the C# reference at 0, 1 and 2 to show the setting is what moves its expected parses.
+`edge-cases/deletion-cells-affix` uses it (`DelReapps` 1 to 3 as variants); its cell `rea14` (folded from
+`deletion-reapplications`, fpc#153) is observed from the C# reference at 0 to 3 to show the setting is what moves
+its expected parses.
 
 ## 9. FieldWorks producibility
 
