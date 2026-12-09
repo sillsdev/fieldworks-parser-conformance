@@ -33,8 +33,15 @@ class TierRules(unittest.TestCase):
         found = tiers.facts()
         for label in {l for f in found.values() for l in f["labels"]}:
             holders = sorted((f["words"], c) for c, f in found.items() if label in f["labels"])
-            for _, case in holders[:2]:
+            cheap = [h for h in holders if not found[h[1]]["deep_reapps"]]
+            for _, case in (cheap if len(cheap) >= 2 else holders)[:2]:
                 self.assertEqual(self.all[case][0], "core", (label, case))
+
+    def test_a_deep_del_reapps_case_does_not_carry_when_cheaper_holders_exist(self):
+        found = tiers.facts()
+        for case, f in found.items():
+            if f["deep_reapps"] and f["labels"]:
+                self.assertNotIn("carries", self.all[case][1], case)
 
     def test_the_committed_block_is_current(self):
         text = tiers.GRAMMARS_MD.read_text(encoding="utf-8")
