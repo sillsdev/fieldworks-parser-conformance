@@ -97,10 +97,12 @@
 # WHAT THE WORDS PIN ABOUT SCOPE: "somewhere" versus "adjacent". Two words now separate the scopes.
 # walaknkichiktan (2SG+PL+ASSUM) is refused only under mrEvidAssum's somewhereToLeft; adjacentToLeft would
 # let it parse. siputukuchikshi (1PL.INCL+PL+REP) is refused only under mrPerson1PlIncl's somewhereToRight;
-# adjacentToRight would let it parse. What no word can separate: mrEvidMir (adjacent to the left) and
-# mrPerson2Pl (adjacent to the right) against their somewhere-scope twins, because the only morpheme that can
-# stand between is mrPlural and both rules refuse it. (The earlier measurement that switching every scope left
-# every row unchanged predates the two words and has not been repeated.)
+# adjacentToRight would let it parse. The other two scopes need a morpheme that stands between and that no rule
+# refuses: mrPlural is refused by mrEvidMir (adjacent to the left) and by mrPerson2Pl (adjacent to the right), so
+# slot 2 also holds the dual "-puk" (mrDual). walaknkipukwas (2SG+DU+MIR) parses only because 2SG is not adjacent to
+# MIR; "somewhereToLeft" would refuse it. sipulupapukshi (2PL+DU+REP) parses only because REP is not adjacent to 2PL;
+# "somewhereToRight" would refuse it. (The measurement that switching every scope left every row unchanged predates
+# these words and has not been repeated.)
 
 language: SuffixingEvidentialAdjacencyChain
 inspired_by: ["suffixing evidential-marking verbal morphology with morpheme-adjacency co-occurrence constraints (typological pattern, not any specific language)"]
@@ -471,3 +473,45 @@ words:
     blocked_by: [mrPerson1PlIncl]
     exercises:
       - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
+
+  - word: walaknkipukwas
+    note: >-
+      WALAK+2SG+DU("-puk")+MIR. mrEvidMir refuses every person other than mrPerson1 "adjacentToLeft". Here DU sits
+      between 2SG and MIR, so 2SG is to the left but not adjacent, and nothing is refused (mrDual carries no rule). This is the word
+      that tells "adjacentToLeft" from "somewhereToLeft"; walaknichikwas cannot, because PL is refused. Making the rule
+      "somewhereToLeft" would refuse this word.
+    parses:
+      - signature: "WALAK+2SG+DU+MIR|walaknkipukwas"
+        rules: [mrPerson2, mrDual, mrEvidMir]
+        exercises:
+          - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
+
+  - word: sipulupapukshi
+    note: >-
+      SIPU+2PL+DU+REP("-shi", after the consonant of "-puk"). mrPerson2Pl refuses mrEvidReportative "adjacentToRight".
+      Here DU sits between them, so REP is to the right but not adjacent, and nothing is refused. This is the word that tells
+      "adjacentToRight" from "somewhereToRight"; sipulupasi cannot, because its REP is adjacent. Making the rule "somewhereToRight"
+      would refuse this word.
+    parses:
+      - signature: "SIPU+2PL+DU+REP|sipulupapuk(sh)i"
+        rules: [mrPerson2Pl, mrDual, mrEvidReportative]
+        exercises:
+          - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
+
+  - word: walaknipukwas
+    note: >-
+      Control: WALAK+1SG+DU+MIR. mrPerson1 is the one person mrEvidMir does not refuse, so the word parses under either scope.
+    parses:
+      - signature: "WALAK+1SG+DU+MIR|walaknipukwas"
+        rules: [mrPerson1, mrDual, mrEvidMir]
+        exercises:
+          - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
+
+  - word: sipulupapuk
+    note: >-
+      Control: SIPU+2PL+DU, no evidential. DU is refused by no rule, so the word parses; it also keeps mrDual exercised.
+    parses:
+      - signature: "SIPU+2PL+DU|sipulupapuk"
+        rules: [mrPerson2Pl, mrDual]
+        exercises:
+          - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"

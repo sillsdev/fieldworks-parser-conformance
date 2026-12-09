@@ -53,7 +53,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrPerson1 mrPerson2 mrPerson3 mrPerson1PlIncl mrPerson2Pl mrPlural mrEvidDirect mrEvidReportative mrEvidConjectural mrEvidAssum mrEvidMir"
+        morphologicalRules="mrPerson1 mrPerson2 mrPerson3 mrPerson1PlIncl mrPerson2Pl mrPlural mrDual mrEvidDirect mrEvidReportative mrEvidConjectural mrEvidAssum mrEvidMir"
       >
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
@@ -135,7 +135,7 @@
             </MorphologicalSubrules>
             <MorphemeId>2PL</MorphemeId>
           </MorphologicalRule>
-          <!-- Slot 2 (optional) sole member: plural "-chik". -->
+          <!-- Slot 2 (optional) member 1/2: plural "-chik". -->
           <MorphologicalRule id="mrPlural" requiredPartsOfSpeech="posV">
             <Name>plural</Name>
             <MorphologicalSubrules>
@@ -145,6 +145,20 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PL</MorphemeId>
+          </MorphologicalRule>
+          <!-- Slot 2 (optional) member 2/2: dual "-puk". It exists only to stand between a person and an
+               evidential without being refused by any adjacency rule, so that a word can tell "adjacentToLeft"
+               and "adjacentToRight" from their somewhere twins (mrEvidMir and mrPerson2Pl refuse mrPlural,
+               the only other morpheme that can stand there, so no plural word can). -->
+          <MorphologicalRule id="mrDual" requiredPartsOfSpeech="posV">
+            <Name>dual</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subDual">
+                <MorphologicalInput><PhoneticSequence id="stemDu"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemDu" /><InsertSegments><PhoneticShape>puk</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DU</MorphemeId>
           </MorphologicalRule>
           <!-- Slot 3 (optional) member 1/3: direct-evidence "-mi". -->
           <MorphologicalRule id="mrEvidDirect" requiredPartsOfSpeech="posV">
@@ -230,7 +244,7 @@
                  the somewhereToRight/adjacentToRight adjacency tests (see their rule comments). -->
             <Slot morphologicalRules="mrPerson1 mrPerson2 mrPerson3 mrPerson1PlIncl mrPerson2Pl"><Name>person</Name></Slot>
             <!-- Slot 2: optional number. -->
-            <Slot optional="true" morphologicalRules="mrPlural"><Name>number</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrPlural mrDual"><Name>number</Name></Slot>
             <!-- Slot 3: optional evidential, originally 3-way choice - together with slots 1-2 this
                  is the "evidential suffix chain (>=3 slots incl. obligatory + optional)" task B
                  calls for. Now 5-way: mrEvidAssum/mrEvidMir (W6) exist solely to host the
@@ -315,8 +329,9 @@
            sits left of the optional number and evidential slots, so the persons other than
            mrPerson1 are exactly the complement of mrPerson1 to the left of an evidential. To the
            right of a person the complement of mrEvidDirect also includes "no evidential at all",
-           which an exclude rule cannot refuse. No word tells somewhere from adjacent apart: switching
-           every scope to the other leaves every row unchanged (see words.yaml). -->
+           which an exclude rule cannot refuse. The words named in the words.yaml header tell somewhere from
+           adjacent apart; mrDual (slot 2, refused by no rule) stands between a person and an evidential so that
+           it can be done for mrEvidMir and mrPerson2Pl as well. -->
       <!-- mrEvidAssum needs mrPerson1 somewhere to its left. -->
       <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="mrEvidAssum" otherMorphemes="mrPerson2" adjacency="somewhereToLeft" />
       <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="mrEvidAssum" otherMorphemes="mrPerson3" adjacency="somewhereToLeft" />
