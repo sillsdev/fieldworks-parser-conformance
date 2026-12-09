@@ -1,8 +1,18 @@
 language: nullable-disagree-bounded-ltr-left
 inspired_by:
   - synthetic feature disagreement at a word edge
+  - synthetic feature disagreement with a two-member partial segment class
+  - synthetic vowel neutralization with alpha environment
+  - synthetic repeated feature agreement
+  - feature-class ambiguous disagreement with a quantified rewrite context
+  - synthetic mixed alpha class membership
+  - synthetic repeated minus alpha with partial focus
 sources:
   - HCLoader.cs:2338-2344,2745-2770
+  - HCLoader.cs:2338-2344,2745-2770,2799-2808
+  - HCLoader.cs:2033-2067,2338-2344,2745-2770,2799-2808
+  - HCLoader.cs:2338-2344,2745-2770; Machine XmlLanguageLoader.cs:696-719
+  - HCLoader.cs:2745-2770,2799-2808
 requires:
   - phonology
 words:
@@ -753,3 +763,2317 @@ words:
     expect_fail: true
     exercises:
       - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: αα
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: απ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: αú
+    note: '[cell pc-bounded-ltr-left] Positive witness for partial class disagree bounded ltr left: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_bounded-ltr-left_pc|αú
+        rules:
+          - prDoubleAlpha_bounded-ltr-left_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: αμ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: πα
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ππ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: πú
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: πμ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: úα
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: úπ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: úú
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: úμ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: μα
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: μπ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: μú
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: μμ
+    note: '[cell pc-bounded-ltr-left] Negative control for partial class disagree bounded ltr left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: üü
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: üþ
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: üû
+    note: '[cell pc-bounded-rtl-left] Positive witness for partial class disagree bounded rtl left: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_bounded-rtl-left_pc|üû
+        rules:
+          - prDoubleAlpha_bounded-rtl-left_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: üý
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: þü
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: þþ
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: þû
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: þý
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ûü
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ûþ
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ûû
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ûý
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ýü
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ýþ
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ýû
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ýý
+    note: '[cell pc-bounded-rtl-left] Negative control for partial class disagree bounded rtl left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ββ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: βδ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: βÿ
+    note: '[cell pc-bounded-rtl-right] Positive witness for partial class disagree bounded rtl right: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_bounded-rtl-right_pc|βÿ
+        rules:
+          - prDoubleAlpha_bounded-rtl-right_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: βγ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: δβ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: δδ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: δÿ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: δγ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ÿβ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ÿδ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ÿÿ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ÿγ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: γβ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: γδ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: γÿ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: γγ
+    note: '[cell pc-bounded-rtl-right] Negative control for partial class disagree bounded rtl right: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ζζ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ζθ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ζε
+    note: '[cell pc-unbounded-ltr-right] Positive witness for partial class disagree unbounded ltr right: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_unbounded-ltr-right_pc|ζε
+        rules:
+          - prDoubleAlpha_unbounded-ltr-right_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ζη
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: θζ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: θθ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: θε
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: θη
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: εζ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: εθ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: εε
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: εη
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ηζ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ηθ
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ηε
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ηη
+    note: '[cell pc-unbounded-ltr-right] Negative control for partial class disagree unbounded ltr right: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: κκ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: κν
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: κι
+    note: '[cell pc-unbounded-rtl-left] Positive witness for partial class disagree unbounded rtl left: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_unbounded-rtl-left_pc|κι
+        rules:
+          - prDoubleAlpha_unbounded-rtl-left_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: κλ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: νκ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: νν
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: νι
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: νλ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ικ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ιν
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ιι
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ιλ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: λκ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: λν
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: λι
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: λλ
+    note: '[cell pc-unbounded-rtl-left] Negative control for partial class disagree unbounded rtl left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: οο
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: οσ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: οξ
+    note: '[cell pc-unbounded-rtl-right] Positive witness for partial class disagree unbounded rtl right: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_unbounded-rtl-right_pc|οξ
+        rules:
+          - prDoubleAlpha_unbounded-rtl-right_pc
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ορ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: σο
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: σσ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: σξ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: σρ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ξο
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ξσ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ξξ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ξρ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ρο
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ρσ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ρξ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ρρ
+    note: '[cell pc-unbounded-rtl-right] Negative control for partial class disagree unbounded rtl right: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: аа
+    note: '[cell oa-bounded-ltr-left] Positive witness for overridden alpha bounded ltr left: ''ii'' must retain the declared analysis.'
+    parses:
+      - signature: IU_bounded-ltr-left_oa|аа
+        rules:
+          - prDoubleAlpha_bounded-ltr-left_oa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ай
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: аτ
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ia'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: аи
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: йа
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: йй
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: йτ
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: йи
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: τа
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: τй
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ττ
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: τи
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: иа
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ий
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: иτ
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ии
+    note: '[cell oa-bounded-ltr-left] Negative control for overridden alpha bounded ltr left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: φφ
+    note: '[cell oa-bounded-rtl-left] Positive witness for overridden alpha bounded rtl left: ''ii'' must retain the declared analysis.'
+    parses:
+      - signature: IU_bounded-rtl-left_oa|φφ
+        rules:
+          - prDoubleAlpha_bounded-rtl-left_oa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: φψ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: φυ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ia'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: φχ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ψφ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ψψ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ψυ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ψχ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: υφ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: υψ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: υυ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: υχ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: χφ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: χψ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: χυ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: χχ
+    note: '[cell oa-bounded-rtl-left] Negative control for overridden alpha bounded rtl left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: бб
+    note: '[cell oa-plain-ltr-left] Positive witness for overridden alpha plain ltr left: ''ii'' must retain the declared analysis.'
+    parses:
+      - signature: IU_plain-ltr-left_oa|бб
+        rules:
+          - prDoubleAlpha_plain-ltr-left_oa
+        exercises:
+          - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: бг
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: бω
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ia'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: бв
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: гб
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: гг
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: гω
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: гв
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ωб
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ωг
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ωω
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ωв
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: вб
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: вг
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: вω
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: вв
+    note: '[cell oa-plain-ltr-left] Negative control for overridden alpha plain ltr left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ее
+    note: '[cell oa-unbounded-ltr-left] Positive witness for overridden alpha unbounded ltr left: ''ii'' must retain the declared analysis.'
+    parses:
+      - signature: IU_unbounded-ltr-left_oa|ее
+        rules:
+          - prDoubleAlpha_unbounded-ltr-left_oa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ез
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ед
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ia'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: еж
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: зе
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: зз
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: зд
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: зж
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: де
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: дз
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: дд
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: дж
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: же
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: жз
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: жд
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: жж
+    note: '[cell oa-unbounded-ltr-left] Negative control for overridden alpha unbounded ltr left: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ąомк
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''teca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąммо
+    note: '[cell qa-bounded-ltr-left] Positive witness for quantified alpha bounded ltr left: ''tcce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-ltr-left_qa|ąммо
+        rules:
+          - prRtlBq_bounded-ltr-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąмммк
+    note: '[cell qa-bounded-ltr-left] Positive witness for quantified alpha bounded ltr left: ''tccca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-ltr-left_qa|ąмммк
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąкмк
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąммк
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tcca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''te'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąк
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąкмо
+    note: '[cell qa-bounded-ltr-left] Positive witness for quantified alpha bounded ltr left: ''tace'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_bounded-ltr-left_qa|ąкмо
+        rules:
+          - prRtlBq_bounded-ltr-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąмąо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tcte'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąкąм
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tatc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąоąм
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tetc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąмммммк
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tccccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąмммммо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tccccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąмммо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąомо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''tece'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąąмк
+    note: '[cell qa-bounded-ltr-left] Positive witness for quantified alpha bounded ltr left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-ltr-left_qa|ąąмк
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ąąмо
+    note: '[cell qa-bounded-ltr-left] Negative control for quantified alpha bounded ltr left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лнпр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''acet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пннр
+    note: '[cell qa-bounded-ltr-right] Positive witness for quantified alpha bounded ltr right: ''ecct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-ltr-right_qa|пннр
+        rules:
+          - prRtlBq_bounded-ltr-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лнннр
+    note: '[cell qa-bounded-ltr-right] Positive witness for quantified alpha bounded ltr right: ''accct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-ltr-right_qa|лнннр
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лнлр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лннр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''acct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''et'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пнлр
+    note: '[cell qa-bounded-ltr-right] Positive witness for quantified alpha bounded ltr right: ''ecat'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_bounded-ltr-right_qa|пнлр
+        rules:
+          - prRtlBq_bounded-ltr-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: прнр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''etct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: нрлр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''ctat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: нрпр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''ctet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лнннннр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''accccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пнннннр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''eccccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пнннр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''eccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пнпр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''ecet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: лнрр
+    note: '[cell qa-bounded-ltr-right] Positive witness for quantified alpha bounded ltr right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-ltr-right_qa|лнрр
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: пнрр
+    note: '[cell qa-bounded-ltr-right] Negative control for quantified alpha bounded ltr right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: футс
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''teca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фтту
+    note: '[cell qa-bounded-rtl-left] Positive witness for quantified alpha bounded rtl left: ''tcce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-rtl-left_qa|фтту
+        rules:
+          - prRtlBq_bounded-rtl-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фтттс
+    note: '[cell qa-bounded-rtl-left] Positive witness for quantified alpha bounded rtl left: ''tccca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-rtl-left_qa|фтттс
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фстс
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фттс
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tcca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фу
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''te'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фс
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фсту
+    note: '[cell qa-bounded-rtl-left] Positive witness for quantified alpha bounded rtl left: ''tace'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_bounded-rtl-left_qa|фсту
+        rules:
+          - prRtlBq_bounded-rtl-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фтфу
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tcte'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фсфт
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tatc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фуфт
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tetc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фтттттс
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tccccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фттттту
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tccccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: фттту
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: футу
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''tece'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ффтс
+    note: '[cell qa-bounded-rtl-left] Positive witness for quantified alpha bounded rtl left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-rtl-left_qa|ффтс
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: ффту
+    note: '[cell qa-bounded-rtl-left] Negative control for quantified alpha bounded rtl left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хцчш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''acet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чццш
+    note: '[cell qa-bounded-rtl-right] Positive witness for quantified alpha bounded rtl right: ''ecct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-rtl-right_qa|чццш
+        rules:
+          - prRtlBq_bounded-rtl-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хцццш
+    note: '[cell qa-bounded-rtl-right] Positive witness for quantified alpha bounded rtl right: ''accct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-rtl-right_qa|хцццш
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хцхш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хццш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''acct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''et'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чцхш
+    note: '[cell qa-bounded-rtl-right] Positive witness for quantified alpha bounded rtl right: ''ecat'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_bounded-rtl-right_qa|чцхш
+        rules:
+          - prRtlBq_bounded-rtl-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чшцш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''etct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: цшхш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''ctat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: цшчш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''ctet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хцццццш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''accccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чцццццш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''eccccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чцццш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''eccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чцчш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''ecet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: хцшш
+    note: '[cell qa-bounded-rtl-right] Positive witness for quantified alpha bounded rtl right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-rtl-right_qa|хцшш
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: чцшш
+    note: '[cell qa-bounded-rtl-right] Negative control for quantified alpha bounded rtl right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat'
+  - word: щ
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''a'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ă
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''e'' must retain the declared analysis.'
+    parses:
+      - signature: ZERO_bounded-zero-left_qa|ă
+        rules:
+          - prRtlBq_bounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: āщ
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''ca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: āă
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''ce'' must retain the declared analysis.'
+    parses:
+      - signature: ONE_bounded-zero-left_qa|āă
+        rules:
+          - prRtlBq_bounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāщ
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''tca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXEDONE_bounded-zero-left_qa|ćāщ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāă
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''tce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćщ
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćă
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''te'' must retain the declared analysis.'
+    parses:
+      - signature: TRIG_bounded-zero-left_qa|ćă
+        rules:
+          - prRtlBq_bounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ććāщ
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-zero-left_qa|ććāщ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ććāă
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāāщ
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''tcca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-zero-left_qa|ćāāщ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāāă
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''tcce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāāāщ
+    note: '[cell qa-bounded-zero-left] Positive witness for quantified alpha bounded zero left: ''tccca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-zero-left_qa|ćāāāщ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćāāāă
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''tccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćщāщ
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ćщāă
+    note: '[cell qa-bounded-zero-left] Negative control for quantified alpha bounded zero left: ''tace'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉ
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''a'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: č
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''e'' must retain the declared analysis.'
+    parses:
+      - signature: ZERO_bounded-zero-right_qa|č
+        rules:
+          - prRtlBq_bounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċ
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''ac'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċ
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''ec'' must retain the declared analysis.'
+    parses:
+      - signature: ONE_bounded-zero-right_qa|čċ
+        rules:
+          - prRtlBq_bounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċď
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''act'' must retain the declared analysis.'
+    parses:
+      - signature: MIXEDONE_bounded-zero-right_qa|ĉċď
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''ect'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čď
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''et'' must retain the declared analysis.'
+    parses:
+      - signature: TRIG_bounded-zero-right_qa|čď
+        rules:
+          - prRtlBq_bounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċďď
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_bounded-zero-right_qa|ĉċďď
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċďď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċċď
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''acct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_bounded-zero-right_qa|ĉċċď
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċċď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''ecct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċċċď
+    note: '[cell qa-bounded-zero-right] Positive witness for quantified alpha bounded zero right: ''accct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_bounded-zero-right_qa|ĉċċċď
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċċċď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''eccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĉċĉď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: čċĉď
+    note: '[cell qa-bounded-zero-right] Negative control for quantified alpha bounded zero right: ''ecat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ėĕēđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''teca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēĕ
+    note: '[cell qa-unbounded-ltr-left] Positive witness for quantified alpha unbounded ltr left: ''tcce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-ltr-left_qa|ėēēĕ
+        rules:
+          - prRtlBq_unbounded-ltr-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēēđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėđēđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tcca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėĕ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''te'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėđēĕ
+    note: '[cell qa-unbounded-ltr-left] Positive witness for quantified alpha unbounded ltr left: ''tace'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_unbounded-ltr-left_qa|ėđēĕ
+        rules:
+          - prRtlBq_unbounded-ltr-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēėĕ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tcte'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėđėē
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tatc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėĕėē
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tetc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēēēēđ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tccccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēēēēĕ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tccccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėēēēĕ
+    note: '[cell qa-unbounded-ltr-left] Positive witness for quantified alpha unbounded ltr left: ''tccce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-ltr-left_qa|ėēēēĕ
+        rules:
+          - prRtlBq_unbounded-ltr-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėĕēĕ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''tece'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėėēđ
+    note: '[cell qa-unbounded-ltr-left] Positive witness for quantified alpha unbounded ltr left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-ltr-left_qa|ėėēđ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ėėēĕ
+    note: '[cell qa-unbounded-ltr-left] Negative control for quantified alpha unbounded ltr left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěĝğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''acet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěěğ
+    note: '[cell qa-unbounded-ltr-right] Positive witness for quantified alpha unbounded ltr right: ''ecct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-ltr-right_qa|ĝěěğ
+        rules:
+          - prRtlBq_unbounded-ltr-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěěěğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''accct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěęğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěěğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''acct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''et'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěęğ
+    note: '[cell qa-unbounded-ltr-right] Positive witness for quantified alpha unbounded ltr right: ''ecat'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_unbounded-ltr-right_qa|ĝěęğ
+        rules:
+          - prRtlBq_unbounded-ltr-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝğěğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''etct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ěğęğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''ctat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ěğĝğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''ctet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěěěěěğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''accccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěěěěěğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''eccccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěěěğ
+    note: '[cell qa-unbounded-ltr-right] Positive witness for quantified alpha unbounded ltr right: ''eccct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-ltr-right_qa|ĝěěěğ
+        rules:
+          - prRtlBq_unbounded-ltr-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěĝğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''ecet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ęěğğ
+    note: '[cell qa-unbounded-ltr-right] Positive witness for quantified alpha unbounded ltr right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-ltr-right_qa|ęěğğ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĝěğğ
+    note: '[cell qa-unbounded-ltr-right] Negative control for quantified alpha unbounded ltr right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħĥģġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''teca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģĥ
+    note: '[cell qa-unbounded-rtl-left] Positive witness for quantified alpha unbounded rtl left: ''tcce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-rtl-left_qa|ħģģĥ
+        rules:
+          - prRtlBq_unbounded-rtl-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģģġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħġģġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tcca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħĥ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''te'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħġģĥ
+    note: '[cell qa-unbounded-rtl-left] Positive witness for quantified alpha unbounded rtl left: ''tace'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_unbounded-rtl-left_qa|ħġģĥ
+        rules:
+          - prRtlBq_unbounded-rtl-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģħĥ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tcte'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħġħģ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tatc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħĥħģ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tetc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģģģģġ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tccccca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģģģģĥ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tccccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħģģģĥ
+    note: '[cell qa-unbounded-rtl-left] Positive witness for quantified alpha unbounded rtl left: ''tccce'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-rtl-left_qa|ħģģģĥ
+        rules:
+          - prRtlBq_unbounded-rtl-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħĥģĥ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''tece'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħħģġ
+    note: '[cell qa-unbounded-rtl-left] Positive witness for quantified alpha unbounded rtl left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-rtl-left_qa|ħħģġ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ħħģĥ
+    note: '[cell qa-unbounded-rtl-left] Negative control for quantified alpha unbounded rtl left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīĭį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''acet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīīį
+    note: '[cell qa-unbounded-rtl-right] Positive witness for quantified alpha unbounded rtl right: ''ecct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-rtl-right_qa|ĭīīį
+        rules:
+          - prRtlBq_unbounded-rtl-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīīīį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''accct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīĩį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīīį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''acct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''et'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīĩį
+    note: '[cell qa-unbounded-rtl-right] Positive witness for quantified alpha unbounded rtl right: ''ecat'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT1_unbounded-rtl-right_qa|ĭīĩį
+        rules:
+          - prRtlBq_unbounded-rtl-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭįīį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''etct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: īįĩį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''ctat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: īįĭį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''ctet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīīīīīį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''accccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīīīīīį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''eccccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīīīį
+    note: '[cell qa-unbounded-rtl-right] Positive witness for quantified alpha unbounded rtl right: ''eccct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-rtl-right_qa|ĭīīīį
+        rules:
+          - prRtlBq_unbounded-rtl-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīĭį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''ecet'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĩīįį
+    note: '[cell qa-unbounded-rtl-right] Positive witness for quantified alpha unbounded rtl right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-rtl-right_qa|ĩīįį
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĭīįį
+    note: '[cell qa-unbounded-rtl-right] Negative control for quantified alpha unbounded rtl right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ĳ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''a'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ķ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''e'' must retain the declared analysis.'
+    parses:
+      - signature: ZERO_unbounded-zero-left_qa|ķ
+        rules:
+          - prRtlBq_unbounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĵĳ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''ca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĵķ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''ce'' must retain the declared analysis.'
+    parses:
+      - signature: ONE_unbounded-zero-left_qa|ĵķ
+        rules:
+          - prRtlBq_unbounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵĳ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''tca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXEDONE_unbounded-zero-left_qa|ĺĵĳ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵķ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''tce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĳ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''ta'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺķ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''te'' must retain the declared analysis.'
+    parses:
+      - signature: TRIG_unbounded-zero-left_qa|ĺķ
+        rules:
+          - prRtlBq_unbounded-zero-left_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĺĵĳ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''ttca'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-zero-left_qa|ĺĺĵĳ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĺĵķ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''ttce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵĵĳ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''tcca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-zero-left_qa|ĺĵĵĳ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵĵķ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''tcce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵĵĵĳ
+    note: '[cell qa-unbounded-zero-left] Positive witness for quantified alpha unbounded zero left: ''tccca'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-zero-left_qa|ĺĵĵĵĳ
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĵĵĵķ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''tccce'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĳĵĳ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''taca'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ĺĳĵķ
+    note: '[cell qa-unbounded-zero-left] Negative control for quantified alpha unbounded zero left: ''tace'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļ
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''a'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀ
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''e'' must retain the declared analysis.'
+    parses:
+      - signature: ZERO_unbounded-zero-right_qa|ŀ
+        rules:
+          - prRtlBq_unbounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľ
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''ac'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľ
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''ec'' must retain the declared analysis.'
+    parses:
+      - signature: ONE_unbounded-zero-right_qa|ŀľ
+        rules:
+          - prRtlBq_unbounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľł
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''act'' must retain the declared analysis.'
+    parses:
+      - signature: MIXEDONE_unbounded-zero-right_qa|ļľł
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''ect'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''at'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀł
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''et'' must retain the declared analysis.'
+    parses:
+      - signature: TRIG_unbounded-zero-right_qa|ŀł
+        rules:
+          - prRtlBq_unbounded-zero-right_qa
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľłł
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''actt'' must retain the declared analysis.'
+    parses:
+      - signature: MIXED_unbounded-zero-right_qa|ļľłł
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľłł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''ectt'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľľł
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''acct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT2_unbounded-zero-right_qa|ļľľł
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľľł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''ecct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľľľł
+    note: '[cell qa-unbounded-zero-right] Positive witness for quantified alpha unbounded zero right: ''accct'' must retain the declared analysis.'
+    parses:
+      - signature: ROOT3_unbounded-zero-right_qa|ļľľľł
+        rules: []
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľľľł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''eccct'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ļľļł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''acat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: ŀľļł
+    note: '[cell qa-unbounded-zero-right] Negative control for quantified alpha unbounded zero right: ''ecat'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: őő
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: őţ
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: őń
+    note: '[cell ad-bounded-rtl] Positive witness for ambiguous disagree feature class bounded rtl: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_bounded-rtl_ad|[őţ]ń
+        rules:
+          - prDoubleAlpha_bounded-rtl_ad
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: őš
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ţő
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ţţ
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ţń
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ţš
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ńő
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ńţ
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ńń
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ńš
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: šő
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: šţ
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: šń
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: šš
+    note: '[cell ad-bounded-rtl] Negative control for ambiguous disagree feature class bounded rtl: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ňň
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ňō
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ňņ
+    note: '[cell ad-unbounded-ltr] Positive witness for ambiguous disagree feature class unbounded ltr: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_unbounded-ltr_ad|[ňō]ņ
+        rules:
+          - prDoubleAlpha_unbounded-ltr_ad
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ňŋ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ōň
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ōō
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ōņ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ōŋ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ņň
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ņō
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ņņ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ņŋ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ŋň
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ŋō
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ŋņ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: ŋŋ
+    note: '[cell ad-unbounded-ltr] Negative control for ambiguous disagree feature class unbounded ltr: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat'
+  - word: œœ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ii'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: œŗ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: œŏ
+    note: '[cell ad-mixed-plus] Positive witness for ambiguous disagree mixed plus class: ''ia'' must retain the declared analysis.'
+    parses:
+      - signature: AU_mixed-plus_ad|œŏ
+        rules:
+          - prDoubleAlpha_mixed-plus_ad
+        exercises:
+          - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: œŕ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŗœ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŗŗ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŗŏ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŗŕ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŏœ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŏŗ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŏŏ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŏŕ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŕœ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŕŗ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŕŏ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: ŕŕ
+    note: '[cell ad-mixed-plus] Negative control for ambiguous disagree mixed plus class: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: śś
+    note: '[cell ad-repeated-minus] Positive witness for ambiguous disagree repeated minus partial focus: ''ii'' must retain the declared analysis.'
+    parses:
+      - signature: IU_repeated-minus_ad|śś
+        rules:
+          - prDoubleAlpha_repeated-minus_ad
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: śş
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''iy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: śř
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ia'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: śŝ
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''iu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: şś
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''yi'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: şş
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''yy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: şř
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ya'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: şŝ
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''yu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: řś
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ai'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: řş
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ay'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: řř
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''aa'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: řŝ
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''au'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: ŝś
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ui'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: ŝş
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''uy'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: ŝř
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''ua'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
+  - word: ŝŝ
+    note: '[cell ad-repeated-minus] Negative control for ambiguous disagree repeated minus partial focus: ''uu'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star'
