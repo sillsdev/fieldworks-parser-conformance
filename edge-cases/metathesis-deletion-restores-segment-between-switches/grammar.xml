@@ -7,6 +7,9 @@
       <PartOfSpeech id="v">
         <Name>V</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_rtl">
+        <Name>V_rtl</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -23,6 +26,27 @@
           <Symbol id="gM">-</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_rtl">
+        <Name>f_rtl</Name>
+        <Symbols>
+          <Symbol id="fP_rtl">+</Symbol>
+          <Symbol id="fM_rtl">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_rtl">
+        <Name>g_rtl</Name>
+        <Symbols>
+          <Symbol id="gP_rtl">+</Symbol>
+          <Symbol id="gM_rtl">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_ltr">cell ltr</Symbol>
+          <Symbol id="cell_rtl">cell rtl</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t">
       <Name>Main</Name>
@@ -31,29 +55,65 @@
           <Representations>
             <Representation>a</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_ltr"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP">
           <Representations>
             <Representation>p</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_ltr"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT">
           <Representations>
             <Representation>t</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_ltr"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS">
           <Representations>
             <Representation>s</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_ltr"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_rtl">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtl" symbolValues="fP_rtl"/>
+          <FeatureValue feature="g_rtl" symbolValues="gP_rtl"/>
+          <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_rtl">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtl" symbolValues="fM_rtl"/>
+          <FeatureValue feature="g_rtl" symbolValues="gM_rtl"/>
+          <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_rtl">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtl" symbolValues="fM_rtl"/>
+          <FeatureValue feature="g_rtl" symbolValues="gP_rtl"/>
+          <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_rtl">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtl" symbolValues="fP_rtl"/>
+          <FeatureValue feature="g_rtl" symbolValues="gM_rtl"/>
+          <FeatureValue feature="cell" symbolValues="cell_rtl"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -67,8 +127,267 @@
     <NaturalClasses>
       <FeatureNaturalClass id="any">
         <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_ltr"/>
       </FeatureNaturalClass>
-    <FeatureNaturalClass id="T"><Name>T</Name><FeatureValue feature="f" symbolValues="fM" /><FeatureValue feature="g" symbolValues="gP" /></FeatureNaturalClass><FeatureNaturalClass id="P"><Name>P</Name><FeatureValue feature="f" symbolValues="fM" /><FeatureValue feature="g" symbolValues="gM" /></FeatureNaturalClass><FeatureNaturalClass id="Sx"><Name>Sx</Name><FeatureValue feature="f" symbolValues="fP" /><FeatureValue feature="g" symbolValues="gM" /></FeatureNaturalClass><FeatureNaturalClass id="A"><Name>A</Name><FeatureValue feature="f" symbolValues="fP" /><FeatureValue feature="g" symbolValues="gP" /></FeatureNaturalClass><SegmentNaturalClass id="scS"><Name>scS</Name><Segment segment="cS" /></SegmentNaturalClass><SegmentNaturalClass id="scT"><Name>scT</Name><Segment segment="cT" /></SegmentNaturalClass><SegmentNaturalClass id="scA"><Name>scA</Name><Segment segment="cA" /></SegmentNaturalClass><SegmentNaturalClass id="scSA"><Name>scSA</Name><Segment segment="cS" /><Segment segment="cA" /></SegmentNaturalClass><SegmentNaturalClass id="scTA"><Name>scTA</Name><Segment segment="cT" /><Segment segment="cA" /></SegmentNaturalClass><SegmentNaturalClass id="scST"><Name>scST</Name><Segment segment="cS" /><Segment segment="cT" /></SegmentNaturalClass></NaturalClasses>
-    <PhonologicalRuleDefinitions><MetathesisRule id="pr1" leftSwitch="pr1n1" rightSwitch="pr1n0"><Name>pr1</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence><Segment id="pr1n0" segment="cS" /><Segment id="pr1n1" segment="cT" /></PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule><PhonologicalRule id="pd"><Name>pd</Name><PhoneticInput><PhoneticSequence><Segment id="pdn0" segment="cP" /></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence /></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule></PhonologicalRuleDefinitions><Strata><Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE" phonologicalRules="pr1 pd"><Name>S0</Name><MorphologicalRuleDefinitions><MorphologicalRule id="PRE" requiredPartsOfSpeech="v"><Name>PRE</Name><MorphologicalSubrules><MorphologicalSubrule id="PRE0"><MorphologicalInput><PhoneticSequence id="PRES"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><InsertSegments><PhoneticShape>aps+</PhoneticShape></InsertSegments><CopyFromInput index="PRES" /></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>PRE</MorphemeId></MorphologicalRule></MorphologicalRuleDefinitions><LexicalEntries><LexicalEntry id="r0" partOfSpeech="v"><Allomorphs><Allomorph id="r0a"><PhoneticShape>t</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R0</MorphemeId></LexicalEntry><LexicalEntry id="r1" partOfSpeech="v"><Allomorphs><Allomorph id="r1a"><PhoneticShape>pt</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1</MorphemeId></LexicalEntry><LexicalEntry id="r2" partOfSpeech="v"><Allomorphs><Allomorph id="r2a"><PhoneticShape>tap</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2</MorphemeId></LexicalEntry></LexicalEntries></Stratum></Strata>
+      <FeatureNaturalClass id="T">
+        <Name>T</Name>
+        <FeatureValue feature="f" symbolValues="fM"/>
+        <FeatureValue feature="g" symbolValues="gP"/>
+        <FeatureValue feature="cell" symbolValues="cell_ltr"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="P">
+        <Name>P</Name>
+        <FeatureValue feature="f" symbolValues="fM"/>
+        <FeatureValue feature="g" symbolValues="gM"/>
+        <FeatureValue feature="cell" symbolValues="cell_ltr"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="Sx">
+        <Name>Sx</Name>
+        <FeatureValue feature="f" symbolValues="fP"/>
+        <FeatureValue feature="g" symbolValues="gM"/>
+        <FeatureValue feature="cell" symbolValues="cell_ltr"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="A">
+        <Name>A</Name>
+        <FeatureValue feature="f" symbolValues="fP"/>
+        <FeatureValue feature="g" symbolValues="gP"/>
+        <FeatureValue feature="cell" symbolValues="cell_ltr"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="scS">
+        <Name>scS</Name>
+        <Segment segment="cS"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scT">
+        <Name>scT</Name>
+        <Segment segment="cT"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scA">
+        <Name>scA</Name>
+        <Segment segment="cA"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scSA">
+        <Name>scSA</Name>
+        <Segment segment="cS"/>
+        <Segment segment="cA"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scTA">
+        <Name>scTA</Name>
+        <Segment segment="cT"/>
+        <Segment segment="cA"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scST">
+        <Name>scST</Name>
+        <Segment segment="cS"/>
+        <Segment segment="cT"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_rtl">
+        <Name>Any_rtl</Name>
+        <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="T_rtl">
+        <Name>T_rtl</Name>
+        <FeatureValue feature="f_rtl" symbolValues="fM_rtl"/>
+        <FeatureValue feature="g_rtl" symbolValues="gP_rtl"/>
+        <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="P_rtl">
+        <Name>P_rtl</Name>
+        <FeatureValue feature="f_rtl" symbolValues="fM_rtl"/>
+        <FeatureValue feature="g_rtl" symbolValues="gM_rtl"/>
+        <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="Sx_rtl">
+        <Name>Sx_rtl</Name>
+        <FeatureValue feature="f_rtl" symbolValues="fP_rtl"/>
+        <FeatureValue feature="g_rtl" symbolValues="gM_rtl"/>
+        <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="A_rtl">
+        <Name>A_rtl</Name>
+        <FeatureValue feature="f_rtl" symbolValues="fP_rtl"/>
+        <FeatureValue feature="g_rtl" symbolValues="gP_rtl"/>
+        <FeatureValue feature="cell" symbolValues="cell_rtl"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="scS_rtl">
+        <Name>scS_rtl</Name>
+        <Segment segment="cS_rtl"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scT_rtl">
+        <Name>scT_rtl</Name>
+        <Segment segment="cT_rtl"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scA_rtl">
+        <Name>scA_rtl</Name>
+        <Segment segment="cA_rtl"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scSA_rtl">
+        <Name>scSA_rtl</Name>
+        <Segment segment="cS_rtl"/>
+        <Segment segment="cA_rtl"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scTA_rtl">
+        <Name>scTA_rtl</Name>
+        <Segment segment="cT_rtl"/>
+        <Segment segment="cA_rtl"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="scST_rtl">
+        <Name>scST_rtl</Name>
+        <Segment segment="cS_rtl"/>
+        <Segment segment="cT_rtl"/>
+      </SegmentNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <MetathesisRule id="pr1" leftSwitch="pr1n1" rightSwitch="pr1n0">
+        <Name>pr1</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr1n0" segment="cS"/>
+              <Segment id="pr1n1" segment="cT"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pd">
+        <Name>pd</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pdn0" segment="cP"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="pr1_rtl" leftSwitch="pr1n1_rtl" rightSwitch="pr1n0_rtl" multipleApplicationOrder="rightToLeftIterative">
+        <Name>pr1_rtl</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr1n0_rtl" segment="cS_rtl"/>
+              <Segment id="pr1n1_rtl" segment="cT_rtl"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pd_rtl">
+        <Name>pd_rtl</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pdn0_rtl" segment="cP_rtl"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE PRE_rtl" phonologicalRules="pr1 pd pr1_rtl pd_rtl">
+        <Name>S0</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="PRE" requiredPartsOfSpeech="v">
+            <Name>PRE</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>aps+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PRE_rtl" requiredPartsOfSpeech="v_rtl">
+            <Name>PRE_rtl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_rtl">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_rtl">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_rtl"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>bdf+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_rtl"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_rtl</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="r0" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r0a">
+                <PhoneticShape>t</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r1a">
+                <PhoneticShape>pt</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r2a">
+                <PhoneticShape>tap</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_rtl" partOfSpeech="v_rtl">
+            <Allomorphs>
+              <Allomorph id="r0a_rtl">
+                <PhoneticShape>g</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_rtl</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_rtl" partOfSpeech="v_rtl">
+            <Allomorphs>
+              <Allomorph id="r1a_rtl">
+                <PhoneticShape>dg</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_rtl</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_rtl" partOfSpeech="v_rtl">
+            <Allomorphs>
+              <Allomorph id="r2a_rtl">
+                <PhoneticShape>gbd</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_rtl</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
   </Language>
 </HermitCrabInput>

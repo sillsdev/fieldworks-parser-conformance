@@ -108,38 +108,38 @@ exceptions:
     affects: engine
     reason: "The reference lacks an analysis: with a left-to-right-synthesis rule its analysis keeps only the pairing that hands the optional segment pd's analysis restored to a switch, and misses the clean pairing of the switches (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE+R2|+?astt; R2|astt; R3|astt"
-  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
-    word: "asa"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa; R0|asa; R1|asa"
-  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
-    word: "astt"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R0_rtl|+?bfb; R0_rtl|bfb; R1_rtl|bfb"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "bfgg"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R2|+?astt; R2|astt; R3|astt"
-  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
-    word: "+asa"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference lacks an analysis: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R2_rtl|+?bfgg; R2_rtl|bfgg; R3_rtl|bfgg"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "+bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa"
-  - case: edge-cases/metathesis-skipped-optional-both-pairings-rtl
-    word: "+astt"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference gives no parse: with a rightToLeftIterative rule its analysis keeps only the clean pairing of the switches and misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R0_rtl|+?bfb"
+  - case: edge-cases/metathesis-skipped-optional-both-pairings
+    word: "+bfgg"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse (hc.dll d492d100, observed): with a rightToLeftIterative rule its analysis misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer: the word's only derivation, PRE+R2. Evidence: the left-to-right control (same grammar, only multipleApplicationOrder changed) parses +astt as PRE+R2|+?astt, and hc.dll's GenerateWords gives astt from R2+PRE (the only derivation with a boundary)."
-    intended: "PRE+R2|+?astt"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference gives no parse (hc.dll d492d100, observed): with a rightToLeftIterative rule its analysis misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer: the word's only derivation, PRE+R2. Evidence: the left-to-right control (same grammar, only multipleApplicationOrder changed) parses +astt as PRE+R2|+?astt, and hc.dll's GenerateWords gives astt from R2+PRE (the only derivation with a boundary)."
+    intended: "PRE_rtl+R2_rtl|+?bfgg"
   - case: edge-cases/pos-scoped-deletion-blocks-metathesis
     word: "nui"
     kind: reference-defect
@@ -292,53 +292,53 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: gabs / # _ # holds at no single piece of the split root (sillsdev/machine#630, open). Over the whole root span both neighbours are word edges, so gabs applies; the build of the closed fix sillsdev/machine#631 (787d7600 merged onto d492d100) gives ROOT+INF|ginabs. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
     intended: "ROOT+INF|ginabs"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "ats"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "bgf"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|at+?s"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "at+s"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference parses it with the boundary before t (a+?ts): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R0_rtl|bg+?f"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "bg+f"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|at+?s"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "atsa"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R0_rtl|bg+?f"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "bgfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R2|at+?sa"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "at+sa"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference parses it with the boundary before t (a+?tsa): with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R2_rtl|bg+?fb"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "bg+fb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R2|at+?sa"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "a+ts"
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_rtl+R2_rtl|bg+?fb"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "b+gf"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference parses it as PRE+R0|a+?ts, but synthesis keeps the boundary between the switches (at+s), so a+ts is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
-  - case: edge-cases/metathesis-deletion-restores-segment-between-switches-rtl
-    word: "a+tsa"
+  - case: edge-cases/metathesis-deletion-restores-segment-between-switches
+    word: "b+gfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
   - case: edge-cases/metathesis-boundary-right-to-left-prefix
     word: "ts"

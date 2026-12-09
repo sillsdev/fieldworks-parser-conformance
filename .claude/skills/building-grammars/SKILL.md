@@ -79,6 +79,13 @@ Take the first rung that fits. Paste the evidence into the commit body.
 
 A family of related cases (a staged family, a matrix, or every case an upstream change needs) goes into one grammar, two at most, with more words rather than more grammars: give each case its own roots, affixes or target segments so the cases do not interact, and name the rung-4 reason for any further grammar (owner, 2026-12-08). A staged family or a matrix is one test case with one cell per member (a rebuild merge in
 [maintaining.md](maintaining.md)). A new id must not be a retired id of a different test case (`docs/renames.tsv`); restoring the same retired test case under its old id is allowed.
+
+**Naming** (for a new id; the existing edge-case directories are not renamed for style alone, and a rename needs a reason in the commit body and a `docs/renames.tsv` row):
+
+- Family prefix first, then what varies: `metathesis-`, `deletion-`, `quantified-alpha-`. Lowercase words joined by hyphens, never a tier, status, wave or exception state (ADR 0005).
+- `-rtl` is the suffix of a direction twin, a test case that repeats its sibling with the rule order `rightToLeftIterative`. A direction (`multipleApplicationOrder`) is a property of the rule, not a Morpher setting, so a `variants:` run cannot express it. Do not author a twin as a second grammar: add the right-to-left rule as a cell of the sibling (a rebuild merge in [maintaining.md](maintaining.md)), and keep a twin apart only when the two rules interact, with the evidence in its README. Read an existing `-rtl` or `right-to-left-` id as the direction of its own grammar, not as a twin to be paired.
+- A merged grammar of cells is named `<family>-cells-<area>`, as in `deletion-cells-affix` and `deletion-cells-cascade`: the survivor keeps its own id (section 2), a new cell-merge fixture takes this form, and the cells are named in its README.
+
 Done when the commit body names the rung, its evidence and, for rungs 4 and 5, the reason.
 
 ## 3. Build
