@@ -2,8 +2,8 @@
 
 None of it is committed. `python3 scripts/suite.py generate` writes a consumer's copy; the checks call the builders
 here directly. coverage.csv and rules.csv follow the shape of what sillsdev/machine's `hc-conformance --coverage-report`
-writes; rules.csv's `words` column also lists the words of `variants:` that use a rule, which the reference writer must do
-to agree (fpc#160), so a consumer may use either. Standard library plus PyYAML.
+writes; rules.csv's `words` column also lists the words of `variants:` that use a rule, as the reference writer does from
+sillsdev/machine#615 (f4fc4948) on (fpc#160), so a consumer may use either once its pinned Machine has that commit. Standard library plus PyYAML.
 """
 import csv
 import hashlib
