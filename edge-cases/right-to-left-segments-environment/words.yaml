@@ -1,61 +1,254 @@
-# Verified against the C# founding oracle (hc.dll, via hc-conformance self-check). The right
-# context was once an inline literal <Segments> node (a PanGloss lowering shape); it is now the
-# single segment "y", and all five words keep their signatures.
-
-language: RightToLeftSegmentsEnvironment
-inspired_by: ["synthetic right-to-left inline-pre-segmented-environment rewrite probe (not modeling any real language)"]
+language: right-to-left-segments-environment
+inspired_by:
+  - synthetic right-to-left inline-pre-segmented-environment rewrite probe (not modeling any real language)
+  - synthetic right-to-left bounded-quantifier rewrite probe (not modeling any real language)
+  - synthetic right-to-left word-boundary-anchored rewrite probe (not modeling any real language)
+  - synthetic right-to-left metathesis-reversal probe (not modeling any real language)
 sources:
-  - "openspec/changes/plan-construct-coverage-completion task 4.2 (RightToLeftRewrite: additional in-scope pattern shapes -- Segments)"
-requires: [phonology]
+  - 'openspec/changes/plan-construct-coverage-completion task 4.2 (RightToLeftRewrite: additional in-scope pattern shapes -- Segments)'
+  - 'docs/conformance/representative-typology-basis.md S1.2.2 (Right-to-left rewrite: additional in-scope pattern shapes)'
+  - 'openspec/changes/plan-construct-coverage-completion task 4.2 (RightToLeftRewrite: additional in-scope pattern shapes -- Anchor)'
+requires:
+  - phonology
+fieldworks_producible_notes: The second rule (prRtlBq2, ucdt and the words after it) has a PhIterationContext (minimum 1, maximum 2) whose member is a PhSequenceContext of two simple contexts, which HCLoader LoadPatternNode loads as a Quantifier over a Group. Not round-tripped through FieldWorks, so no witness is claimed.
 words:
   - word: ey
-    note: >-
-      ROOT1's correctly-rewritten surface form: underlying "ay". The rule (`prRtlSegEnv`) rewrites
-      "a" -> "e" only when immediately followed by "y" -- given a right
-      context of the segment "y".
-    provenance: "openspec/changes/plan-construct-coverage-completion task 4.2"
+    note: '[cell se] ROOT1''s correctly-rewritten surface form: underlying "ay". The rule (`prRtlSegEnv`) rewrites "a" -> "e" only when immediately followed by "y" -- given a right context of the segment "y".'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
     parses:
-      - signature: "ROOT1|ey"
-        rules: [prRtlSegEnv]
+      - signature: ROOT1|ey
+        rules:
+          - prRtlSegEnv
         exercises:
-          - "RewriteRule direction (Dir): right-to-left"
-
+          - 'RewriteRule direction (Dir): right-to-left'
   - word: a
-    note: >-
-      ROOT2's own (unchanged) spelling -- no "y" follows at all, so the right
-      environment correctly fails to match and the rule does not fire.
-    provenance: "openspec/changes/plan-construct-coverage-completion task 4.2"
+    note: '[cell se] ROOT2''s own (unchanged) spelling -- no "y" follows at all, so the right environment correctly fails to match and the rule does not fire.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
     parses:
-      - signature: "ROOT2|a"
+      - signature: ROOT2|a
         rules: []
         exercises:
-          - "RewriteRule direction (Dir): right-to-left"
-
+          - 'RewriteRule direction (Dir): right-to-left'
   - word: ay
-    note: >-
-      ROOT1's own RAW, un-rewritten underlying shape, queried directly as a surface string -- the
-      rule is obligatory wherever its environment matches, so this exact string is NOT a valid
-      surface form for ROOT1 at all (it should have rewritten to "ey"). Proves the rule genuinely
-      fires (obligatorily) via its right environment, rather than being vacuously
-      inapplicable.
-    provenance: "openspec/changes/plan-construct-coverage-completion task 4.2"
+    note: '[cell se] ROOT1''s own RAW, un-rewritten underlying shape, queried directly as a surface string -- the rule is obligatory wherever its environment matches, so this exact string is NOT a valid surface form for ROOT1 at all (it should have rewritten to "ey"). Proves the rule genuinely fires (obligatorily) via its right environment, rather than being vacuously inapplicable.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
     expect_fail: true
     exercises:
-      - "RewriteRule direction (Dir): right-to-left"
-
+      - 'RewriteRule direction (Dir): right-to-left'
   - word: e
-    note: >-
-      A structurally-invalid string: "a" rewritten to "e" with no "y" following at all (unlike
-      "ey", where the "y" that licensed the rewrite is still present after it). Never a valid
-      surface form for either root.
-    provenance: "openspec/changes/plan-construct-coverage-completion task 4.2"
+    note: '[cell se] A structurally-invalid string: "a" rewritten to "e" with no "y" following at all (unlike "ey", where the "y" that licensed the rewrite is still present after it). Never a valid surface form for either root.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
     expect_fail: true
     exercises:
-      - "RewriteRule direction (Dir): right-to-left"
-
-  - word: "y"
-    note: A bare "y" with no preceding root segment at all -- never a valid surface form for either root.
-    provenance: "openspec/changes/plan-construct-coverage-completion task 4.2"
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: y
+    note: '[cell se] A bare "y" with no preceding root segment at all -- never a valid surface form for either root.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
     expect_fail: true
     exercises:
-      - "RewriteRule direction (Dir): right-to-left"
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: gjlp
+    note: '[cell bq-bounded-quantifier] ROOT1''s correctly-rewritten surface form: underlying "acat", prRtlBq''s rightmost "a" (index 2, immediately before the trigger "t", 0 intervening consonants -- within the bounded OptionalSegmentSequence min=0 max=2) rewrites to "e"; the leftmost "a" (index 0, followed by "c" then another "a", never reaching the trigger within the environment shape) does not.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.2
+    parses:
+      - signature: ROOT1_bounded-quantifier_bq|gjlp
+        rules:
+          - prRtlBq_bounded-quantifier_bq
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: ljjp
+    note: '[cell bq-bounded-quantifier] ROOT2''s correctly-rewritten surface form: underlying "acct", the sole "a" is followed by EXACTLY 2 consonants ("cc") then the trigger "t" -- exactly saturating the bounded quantifier''s own max=2, the load-bearing positive witness that the bound is genuinely reachable, not just vacuously satisfied at 0.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.2
+    parses:
+      - signature: ROOT2_bounded-quantifier_bq|ljjp
+        rules:
+          - prRtlBq_bounded-quantifier_bq
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: gjjjp
+    note: '[cell bq-bounded-quantifier] ROOT3''s surface form, UNCHANGED from its own underlying shape: the sole "a" is followed by 3 consonants ("ccc") before the trigger "t" -- one past the bounded quantifier''s own max=2, so the environment genuinely fails to match and the obligatory rule does not fire. The load-bearing negative witness that the quantifier is truly BOUNDED (a finite max=2, not the DTD''s -1/unbounded sentinel): without this control, "acet"/"ecct" alone could not distinguish a genuinely-bounded rule from a rule that (incorrectly) treated the quantifier as unbounded.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.2
+    parses:
+      - signature: ROOT3_bounded-quantifier_bq|gjjjp
+        rules: []
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: gjgp
+    note: '[cell bq-bounded-quantifier] ROOT1''s own RAW underlying shape, queried directly as a surface string -- prRtlBq is obligatory wherever its environment matches, so this exact string is NOT a valid surface form for ROOT1 at all (it should have rewritten to "acet"). Proves the rule genuinely fires (obligatorily), rather than being vacuously never-applicable.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: gjjp
+    note: '[cell bq-bounded-quantifier] ROOT2''s own RAW underlying shape, queried directly -- same reasoning as acat (should have rewritten to "ecct").'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: vjkp
+    note: '[cell bq-bounded-quantifier] ROOT4 underlying ocdt. The second rule prRtlBq2 has a quantifier group of two children, (c d){1,2} t, and o is rewritten to u before one (c d) pair and t.'
+    parses:
+      - signature: ROOT4_bounded-quantifier_bq|vjkp
+        rules:
+          - prRtlBq2_bounded-quantifier_bq
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: vjkjkp
+    note: '[cell bq-bounded-quantifier] ROOT5 underlying ocdcdt, two (c d) pairs, within the bound of two.'
+    parses:
+      - signature: ROOT5_bounded-quantifier_bq|vjkjkp
+        rules:
+          - prRtlBq2_bounded-quantifier_bq
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: njkjkjkp
+    note: '[cell bq-bounded-quantifier] ROOT6, three pairs exceed the bound of two, so o stays. The load-bearing negative that the group is bounded.'
+    parses:
+      - signature: ROOT6_bounded-quantifier_bq|njkjkjkp
+        rules: []
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: nkjp
+    note: '[cell bq-bounded-quantifier] ROOT7 underlying odct, the control for the order of the group''s children. The environment needs c before d, and odct has d before c, so o stays. A reversal that left the two children in document order would read the group as d then c, match here, and rewrite o to u.'
+    parses:
+      - signature: ROOT7_bounded-quantifier_bq|nkjp
+        rules: []
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: njkp
+    note: '[cell bq-bounded-quantifier] Raw ROOT4, the rule is obligatory, so it is not a surface form.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: njkjkp
+    note: '[cell bq-bounded-quantifier] Raw ROOT5, the rule is obligatory.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: vjkjkjkp
+    note: '[cell bq-bounded-quantifier] Not derivable, three pairs never trigger the rule.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: vkjp
+    note: '[cell bq-bounded-quantifier] Not derivable, the rule never fires on ROOT7.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: hhm
+    note: '[cell bq-anchor-environment] ROOT1''s correctly-rewritten surface form: underlying "aaa" (three "a"s). The rule (`prRtlAnchor`) rewrites "a" -> "e" only when the "a" is IMMEDIATELY followed by the end of the word (`finalBoundaryCondition="true"`, a bare `PatternNode::Anchor` right environment, no other context node). Only the THIRD (word-final) "a" satisfies that; the first two do not (each is followed by another "a", never the boundary), so only the last one rewrites.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    parses:
+      - signature: ROOT1_anchor-environment_bq|hhm
+        rules:
+          - prRtlAnchor_anchor-environment_bq
+        exercises:
+          - 'RewriteRule direction (Dir): right-to-left'
+  - word: hm
+    note: '[cell bq-anchor-environment] ROOT2''s correctly-rewritten surface form: underlying "aa" (two "a"s). The second (word-final) "a" rewrites to "e"; the first does not (followed by the second "a", not the boundary).'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    parses:
+      - signature: ROOT2_anchor-environment_bq|hm
+        rules:
+          - prRtlAnchor_anchor-environment_bq
+        exercises:
+          - 'RewriteRule direction (Dir): right-to-left'
+  - word: hhh
+    note: '[cell bq-anchor-environment] ROOT1''s own RAW, un-rewritten underlying shape, queried directly as a surface string -- the rule is obligatory wherever its environment matches (the word-final "a" always satisfies `finalBoundaryCondition`), so this exact string is NOT a valid surface form for ROOT1 at all. Proves the rule genuinely fires (obligatorily), rather than being vacuously inapplicable.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: hh
+    note: '[cell bq-anchor-environment] ROOT2''s own RAW underlying shape, queried directly -- same reasoning as "aaa" (should have rewritten to "ae").'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: mhh
+    note: '[cell bq-anchor-environment] A WRONGLY-rewritten variant of ROOT1''s underlying "aaa": if the anchor were mis-swapped to "word-INITIAL" instead of "word-final" (exactly the mistake `crate::lower::Slot::Anchor`''s own doc warns the mirror-and-reverse construction must not make), the FIRST "a" would rewrite instead of the last, giving this string. Must have no analysis at all under either hypothesis (it is not a valid surface form for ROOT1: the correct rewrite is "aae", and this is neither the correct rewrite nor the raw underlying shape).'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: hmh
+    note: '[cell bq-anchor-environment] Another structurally-invalid variant of ROOT1''s underlying "aaa" (the MIDDLE "a" rewritten instead of the last) -- no position of the LHS class other than the true word-final one ever satisfies the anchored environment, so this is never a valid surface form either.'
+    provenance: openspec/changes/plan-construct-coverage-completion task 4.2
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: mhhh
+    note: '[cell bq-anchor-environment] ROOT3''s own raw underlying shape. prRtlAnchor''s final "a" and prSpread''s cascade both fire obligatorily, so this exact string is not a valid surface form.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: mmhm
+    note: '[cell bq-anchor-environment] ROOT3''s correctly-rewritten surface form. prRtlAnchor rewrites the word-final "a" to "e" first ("eaaa" -> "eaae"); prSpread then runs right-to-left over "eaae": the rightmost "a" (position 3) checks its left neighbor (position 2, still "a") first and does not qualify, so only position 2 (adjacent to the original seed "e") rewrites.'
+    neutralizes:
+      - prSpread_anchor-environment_bq
+    parses:
+      - signature: ROOT3_anchor-environment_bq|mmhm
+        rules:
+          - prRtlAnchor_anchor-environment_bq
+          - prSpread_anchor-environment_bq
+        exercises:
+          - 'RewriteRule direction (Dir): right-to-left'
+  - word: mmmm
+    note: '[cell bq-anchor-environment] What prSpread would produce on "eaae" if it ran leftToRightIterative instead: scanning left to right, each rewrite updates the string before the next "a" to its right is checked, so the "e" cascades across the whole word in one pass. Not a valid surface form under this fixture''s declared rightToLeftIterative order; kept as the negative control that shows direction matters.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: zw
+    note: '[cell mr] ROOT1''s correctly-metathesized surface form: underlying "qs" (SwitchA={q,r} then SwitchB={r,s,t}), leftSwitch tags SwitchB (physically last), so the swap puts SwitchB''s own value first and SwitchA''s second: "s"+"q" = "sq". ROOT1 has exactly one switch window, so this word alone cannot tell rightToLeftIterative from leftToRightIterative; ROOT3 below does.'
+    parses:
+      - signature: ROOT1_mr|zw
+        rules:
+          - mrRtlReversal_mr
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: àx
+    note: '[cell mr] ROOT2''s correctly-metathesized surface form: underlying "rt", same rule, same reorder algorithm -- "t"+"r" = "tr". A second, independent root so the "sr"/"tq" negative controls below are a genuine cross-contamination check (neither root''s own raw nor swapped form), not merely "no root exists with this shape at all".'
+    parses:
+      - signature: ROOT2_mr|àx
+        rules:
+          - mrRtlReversal_mr
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: wz
+    note: '[cell mr] ROOT1''s own RAW underlying shape, queried directly as a surface string -- metathesis is obligatory wherever its pattern matches, so this exact string is NOT a valid surface form for ROOT1 at all (it should have metathesized to "sq"). Proves the rule genuinely fires (obligatorily) under its own Dir::RightToLeft declaration, rather than being vacuously never-applicable.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: xà
+    note: '[cell mr] ROOT2''s own RAW underlying shape, queried directly -- same reasoning as "qs" (should have metathesized to "tr").'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: zx
+    note: '[cell mr] Every OTHER combination of SwitchA={q,r} x SwitchB={s,t} this rule''s own pattern could also match against SOME root -- but neither ROOT1 ("qs"/"sq") nor ROOT2 ("rt"/"tr") has this shape. Precision negative control: no root has this shape, so the swap does not cross-contaminate the members of the two classes.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: àw
+    note: '[cell mr] The remaining spurious combination -- same reasoning as "sr".'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: wzx
+    note: '[cell mr] ROOT3 (underlying "qrs") has two overlapping switch windows, q+r and r+s, because r is in both SwitchA and SwitchB. The rule is rightToLeftIterative, so it swaps the right window r+s and the surface is "qsr". leftToRightIterative would swap q+r and give "rqs" instead, so this is the word that tells the two directions apart.'
+    parses:
+      - signature: ROOT3_mr|wzx
+        rules:
+          - mrRtlReversal_mr
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: xwz
+    note: '[cell mr] The leftToRightIterative surface of ROOT3 (swap of q+r). It has no analysis here because the rule is rightToLeftIterative; if an engine reads the attribute the other way, this word parses and "qsr" does not.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: wxz
+    note: '[cell mr] ROOT3''s raw underlying shape. The rule is obligatory where a window matches, so it is not a surface form.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
