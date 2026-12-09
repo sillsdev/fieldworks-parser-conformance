@@ -2,7 +2,7 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>SpellingCompoundDepthPrefixZone</Name>
+    <Name>spelling-coverage-compound-depth-prefix-zone</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="v_prefix-zone_prefix-zone_prefix-zone">
         <Name>V_prefix-zone_prefix-zone_prefix-zone</Name>
@@ -18,6 +18,18 @@
       </PartOfSpeech>
       <PartOfSpeech id="v_asymmetric">
         <Name>V_asymmetric</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_depth-medial-suffix_ms">
+        <Name>V_depth-medial-suffix_ms</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_singleton_ms">
+        <Name>V_singleton_ms</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_mark_jm">
+        <Name>V_mark_jm</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_boundary-mark_jm">
+        <Name>V_boundary-mark_jm</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -119,6 +131,84 @@
           <Symbol id="outeroutercell_asymmetric">outeroutercell asymmetric</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_depth-medial-suffix_ms">
+        <Name>f_depth-medial-suffix_ms</Name>
+        <Symbols>
+          <Symbol id="fP_depth-medial-suffix_ms">+</Symbol>
+          <Symbol id="fM_depth-medial-suffix_ms">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_depth-medial-suffix_ms">
+        <Name>g_depth-medial-suffix_ms</Name>
+        <Symbols>
+          <Symbol id="gP_depth-medial-suffix_ms">+</Symbol>
+          <Symbol id="gM_depth-medial-suffix_ms">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_singleton_ms">
+        <Name>f_singleton_ms</Name>
+        <Symbols>
+          <Symbol id="fP_singleton_ms">+</Symbol>
+          <Symbol id="fM_singleton_ms">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_singleton_ms">
+        <Name>g_singleton_ms</Name>
+        <Symbols>
+          <Symbol id="gP_singleton_ms">+</Symbol>
+          <Symbol id="gM_singleton_ms">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell_ms">
+        <Name>cell_ms</Name>
+        <Symbols>
+          <Symbol id="cell_depth-medial-suffix_ms">cell depth-medial-suffix</Symbol>
+          <Symbol id="cell_singleton_ms">cell singleton</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_mark_jm">
+        <Name>f_mark_jm</Name>
+        <Symbols>
+          <Symbol id="fP_mark_jm">+</Symbol>
+          <Symbol id="fM_mark_jm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_mark_jm">
+        <Name>g_mark_jm</Name>
+        <Symbols>
+          <Symbol id="gP_mark_jm">+</Symbol>
+          <Symbol id="gM_mark_jm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_boundary-mark_jm">
+        <Name>f_boundary-mark_jm</Name>
+        <Symbols>
+          <Symbol id="fP_boundary-mark_jm">+</Symbol>
+          <Symbol id="fM_boundary-mark_jm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_boundary-mark_jm">
+        <Name>g_boundary-mark_jm</Name>
+        <Symbols>
+          <Symbol id="gP_boundary-mark_jm">+</Symbol>
+          <Symbol id="gM_boundary-mark_jm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell_jm">
+        <Name>cell_jm</Name>
+        <Symbols>
+          <Symbol id="cell_mark_jm">cell mark</Symbol>
+          <Symbol id="cell_boundary-mark_jm">cell boundary-mark</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="outerouteroutercell">
+        <Name>outerouteroutercell</Name>
+        <Symbols>
+          <Symbol id="outerouteroutercell_pz">outerouteroutercell pz</Symbol>
+          <Symbol id="outerouteroutercell_ms">outerouteroutercell ms</Symbol>
+          <Symbol id="outerouteroutercell_jm">outerouteroutercell jm</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="m1_asymmetric">m1_asymmetric</MorphologicalPhonologicalRuleFeature>
@@ -141,6 +231,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_prefix-zone_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -151,6 +242,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_prefix-zone_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -161,6 +253,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_prefix-zone_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -171,6 +264,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_prefix-zone_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -182,6 +276,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_reordered-prefix_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -192,6 +287,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_reordered-prefix_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -202,6 +298,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_reordered-prefix_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -212,6 +309,7 @@
           <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_reordered-prefix_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_depth3_depth3_prefix-zone">
           <Representations>
@@ -223,6 +321,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_depth3_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_depth3_depth3_prefix-zone">
           <Representations>
@@ -233,6 +332,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_depth3_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_depth3_depth3_prefix-zone">
           <Representations>
@@ -243,6 +343,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_depth3_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_depth3_depth3_prefix-zone">
           <Representations>
@@ -253,6 +354,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_depth3_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_singleton_depth3_prefix-zone">
           <Representations>
@@ -263,6 +365,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_singleton_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_singleton_depth3_prefix-zone">
           <Representations>
@@ -273,6 +376,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_singleton_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_singleton_depth3_prefix-zone">
           <Representations>
@@ -283,6 +387,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_singleton_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_singleton_depth3_prefix-zone">
           <Representations>
@@ -293,6 +398,7 @@
           <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_singleton_depth3_prefix-zone"/>
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_asymmetric">
           <Representations>
@@ -302,6 +408,7 @@
           <FeatureValue feature="f_asymmetric" symbolValues="fP_asymmetric"/>
           <FeatureValue feature="g_asymmetric" symbolValues="gP_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_asymmetric">
           <Representations>
@@ -310,6 +417,7 @@
           <FeatureValue feature="f_asymmetric" symbolValues="fM_asymmetric"/>
           <FeatureValue feature="g_asymmetric" symbolValues="gM_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_asymmetric">
           <Representations>
@@ -318,6 +426,7 @@
           <FeatureValue feature="f_asymmetric" symbolValues="fM_asymmetric"/>
           <FeatureValue feature="g_asymmetric" symbolValues="gP_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_asymmetric">
           <Representations>
@@ -326,6 +435,155 @@
           <FeatureValue feature="f_asymmetric" symbolValues="fP_asymmetric"/>
           <FeatureValue feature="g_asymmetric" symbolValues="gM_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_depth-medial-suffix_ms">
+          <Representations>
+            <Representation>ã</Representation>
+            <Representation>ì</Representation>
+          </Representations>
+          <FeatureValue feature="f_depth-medial-suffix_ms" symbolValues="fP_depth-medial-suffix_ms"/>
+          <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gP_depth-medial-suffix_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_depth-medial-suffix_ms">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+          <FeatureValue feature="f_depth-medial-suffix_ms" symbolValues="fM_depth-medial-suffix_ms"/>
+          <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gM_depth-medial-suffix_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_depth-medial-suffix_ms">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+          <FeatureValue feature="f_depth-medial-suffix_ms" symbolValues="fM_depth-medial-suffix_ms"/>
+          <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gP_depth-medial-suffix_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_depth-medial-suffix_ms">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+          <FeatureValue feature="f_depth-medial-suffix_ms" symbolValues="fP_depth-medial-suffix_ms"/>
+          <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gM_depth-medial-suffix_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_singleton_ms">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="f_singleton_ms" symbolValues="fP_singleton_ms"/>
+          <FeatureValue feature="g_singleton_ms" symbolValues="gP_singleton_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_singleton_ms">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="f_singleton_ms" symbolValues="fM_singleton_ms"/>
+          <FeatureValue feature="g_singleton_ms" symbolValues="gM_singleton_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_singleton_ms">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="f_singleton_ms" symbolValues="fM_singleton_ms"/>
+          <FeatureValue feature="g_singleton_ms" symbolValues="gP_singleton_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_singleton_ms">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+          <FeatureValue feature="f_singleton_ms" symbolValues="fP_singleton_ms"/>
+          <FeatureValue feature="g_singleton_ms" symbolValues="gM_singleton_ms"/>
+          <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_mark_jm">
+          <Representations>
+            <Representation>í</Representation>
+            <Representation>ö</Representation>
+          </Representations>
+          <FeatureValue feature="f_mark_jm" symbolValues="fP_mark_jm"/>
+          <FeatureValue feature="g_mark_jm" symbolValues="gP_mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_mark_jm">
+          <Representations>
+            <Representation>ó</Representation>
+          </Representations>
+          <FeatureValue feature="f_mark_jm" symbolValues="fM_mark_jm"/>
+          <FeatureValue feature="g_mark_jm" symbolValues="gM_mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_mark_jm">
+          <Representations>
+            <Representation>õ</Representation>
+            <Representation>́</Representation>
+          </Representations>
+          <FeatureValue feature="f_mark_jm" symbolValues="fM_mark_jm"/>
+          <FeatureValue feature="g_mark_jm" symbolValues="gP_mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_mark_jm">
+          <Representations>
+            <Representation>ô</Representation>
+          </Representations>
+          <FeatureValue feature="f_mark_jm" symbolValues="fP_mark_jm"/>
+          <FeatureValue feature="g_mark_jm" symbolValues="gM_mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_boundary-mark_jm">
+          <Representations>
+            <Representation>î</Representation>
+            <Representation>ò</Representation>
+          </Representations>
+          <FeatureValue feature="f_boundary-mark_jm" symbolValues="fP_boundary-mark_jm"/>
+          <FeatureValue feature="g_boundary-mark_jm" symbolValues="gP_boundary-mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_boundary-mark_jm">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+          <FeatureValue feature="f_boundary-mark_jm" symbolValues="fM_boundary-mark_jm"/>
+          <FeatureValue feature="g_boundary-mark_jm" symbolValues="gM_boundary-mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_boundary-mark_jm">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+          <FeatureValue feature="f_boundary-mark_jm" symbolValues="fM_boundary-mark_jm"/>
+          <FeatureValue feature="g_boundary-mark_jm" symbolValues="gP_boundary-mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_boundary-mark_jm">
+          <Representations>
+            <Representation>ð</Representation>
+          </Representations>
+          <FeatureValue feature="f_boundary-mark_jm" symbolValues="fP_boundary-mark_jm"/>
+          <FeatureValue feature="g_boundary-mark_jm" symbolValues="gM_boundary-mark_jm"/>
+          <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
+          <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -336,6 +594,21 @@
             <Representation>=</Representation>
           </Representations>
         </BoundaryDefinition>
+        <BoundaryDefinition id="b_mark">
+          <Representations>
+            <Representation>+</Representation>
+            <Representation>-</Representation>
+            <Representation>=</Representation>
+          </Representations>
+        </BoundaryDefinition>
+        <BoundaryDefinition id="b_boundary-mark">
+          <Representations>
+            <Representation>~</Representation>
+            <Representation>#</Representation>
+            <Representation>%</Representation>
+            <Representation>ø</Representation>
+          </Representations>
+        </BoundaryDefinition>
       </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -344,32 +617,57 @@
         <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_prefix-zone_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_reordered-prefix_prefix-zone_prefix-zone">
         <Name>Any_reordered-prefix_prefix-zone_prefix-zone</Name>
         <FeatureValue feature="cell_prefix-zone_prefix-zone" symbolValues="cell_reordered-prefix_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_depth3_depth3_prefix-zone">
         <Name>Any_depth3_depth3_prefix-zone</Name>
         <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_depth3_depth3_prefix-zone"/>
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_singleton_depth3_prefix-zone">
         <Name>Any_singleton_depth3_prefix-zone</Name>
         <FeatureValue feature="cell_depth3_prefix-zone" symbolValues="cell_singleton_depth3_prefix-zone"/>
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_asymmetric">
         <Name>Any_asymmetric</Name>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_depth-medial-suffix_ms">
+        <Name>Any_depth-medial-suffix_ms</Name>
+        <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_singleton_ms">
+        <Name>Any_singleton_ms</Name>
+        <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_mark_jm">
+        <Name>Any_mark_jm</Name>
+        <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_boundary-mark_jm">
+        <Name>Any_boundary-mark_jm</Name>
+        <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
+        <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t_prefix-zone_prefix-zone_prefix-zone" morphologicalRuleOrder="unordered" morphologicalRules="cr1_prefix-zone_prefix-zone_prefix-zone cr2_prefix-zone_prefix-zone_prefix-zone PRE_prefix-zone_prefix-zone_prefix-zone cr1_reordered-prefix_prefix-zone_prefix-zone cr2_reordered-prefix_prefix-zone_prefix-zone PRE_reordered-prefix_prefix-zone_prefix-zone cr1_depth3_depth3_prefix-zone cr2_depth3_depth3_prefix-zone PRE_depth3_depth3_prefix-zone cr1_singleton_depth3_prefix-zone cr2_singleton_depth3_prefix-zone PRE_singleton_depth3_prefix-zone cr1_asymmetric cr2_asymmetric">
+      <Stratum characterDefinitionTable="t_prefix-zone_prefix-zone_prefix-zone" morphologicalRuleOrder="unordered" morphologicalRules="cr1_prefix-zone_prefix-zone_prefix-zone cr2_prefix-zone_prefix-zone_prefix-zone PRE_prefix-zone_prefix-zone_prefix-zone cr1_reordered-prefix_prefix-zone_prefix-zone cr2_reordered-prefix_prefix-zone_prefix-zone PRE_reordered-prefix_prefix-zone_prefix-zone cr1_depth3_depth3_prefix-zone cr2_depth3_depth3_prefix-zone PRE_depth3_depth3_prefix-zone cr1_singleton_depth3_prefix-zone cr2_singleton_depth3_prefix-zone PRE_singleton_depth3_prefix-zone cr1_asymmetric cr2_asymmetric cr1_depth-medial-suffix_ms cr2_depth-medial-suffix_ms SUF_depth-medial-suffix_ms cr1_singleton_ms cr2_singleton_ms SUF_singleton_ms cr1_mark_jm cr2_mark_jm PRE_mark_jm cr1_boundary-mark_jm cr2_boundary-mark_jm PRE_boundary-mark_jm">
         <Name>Main_prefix-zone_prefix-zone_prefix-zone</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="cr1_prefix-zone_prefix-zone_prefix-zone">
@@ -747,6 +1045,308 @@
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
+          <CompoundingRule id="cr1_depth-medial-suffix_ms">
+            <Name>cr1_depth-medial-suffix_ms</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1h0_depth-medial-suffix_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_depth-medial-suffix_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1n0_depth-medial-suffix_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_depth-medial-suffix_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr1h0_depth-medial-suffix_ms"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr1n0_depth-medial-suffix_ms"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_depth-medial-suffix_ms">
+            <Name>cr2_depth-medial-suffix_ms</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2h0_depth-medial-suffix_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_depth-medial-suffix_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2n0_depth-medial-suffix_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_depth-medial-suffix_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2n0_depth-medial-suffix_ms"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr2h0_depth-medial-suffix_ms"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="SUF_depth-medial-suffix_ms" requiredPartsOfSpeech="v_depth-medial-suffix_ms">
+            <Name>SUF_depth-medial-suffix_ms</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SUF0_depth-medial-suffix_ms">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SUFS_depth-medial-suffix_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_depth-medial-suffix_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SUFS_depth-medial-suffix_ms"/>
+                  <InsertSegments>
+                    <PhoneticShape>ê</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_depth-medial-suffix_ms</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="cr1_singleton_ms">
+            <Name>cr1_singleton_ms</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1h0_singleton_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_singleton_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1n0_singleton_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_singleton_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr1h0_singleton_ms"/>
+                  <CopyFromInput index="cr1n0_singleton_ms"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_singleton_ms">
+            <Name>cr2_singleton_ms</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2h0_singleton_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_singleton_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2n0_singleton_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_singleton_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2n0_singleton_ms"/>
+                  <CopyFromInput index="cr2h0_singleton_ms"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="SUF_singleton_ms" requiredPartsOfSpeech="v_singleton_ms">
+            <Name>SUF_singleton_ms</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SUF0_singleton_ms">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SUFS_singleton_ms">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_singleton_ms"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SUFS_singleton_ms"/>
+                  <InsertSegments>
+                    <PhoneticShape>æ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_singleton_ms</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="cr1_mark_jm">
+            <Name>cr1_mark_jm</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1h0_mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1n0_mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr1h0_mark_jm"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr1n0_mark_jm"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_mark_jm">
+            <Name>cr2_mark_jm</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2h0_mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2n0_mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2n0_mark_jm"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr2h0_mark_jm"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="PRE_mark_jm" requiredPartsOfSpeech="v_mark_jm">
+            <Name>PRE_mark_jm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_mark_jm">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ô</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_mark_jm"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_mark_jm</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="cr1_boundary-mark_jm">
+            <Name>cr1_boundary-mark_jm</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1h0_boundary-mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_boundary-mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1n0_boundary-mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_boundary-mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr1h0_boundary-mark_jm"/>
+                  <InsertSegments>
+                    <PhoneticShape>~</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr1n0_boundary-mark_jm"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_boundary-mark_jm">
+            <Name>cr2_boundary-mark_jm</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2h0_boundary-mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_boundary-mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2n0_boundary-mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_boundary-mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2n0_boundary-mark_jm"/>
+                  <InsertSegments>
+                    <PhoneticShape>~</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr2h0_boundary-mark_jm"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="PRE_boundary-mark_jm" requiredPartsOfSpeech="v_boundary-mark_jm">
+            <Name>PRE_boundary-mark_jm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_boundary-mark_jm">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_boundary-mark_jm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_boundary-mark_jm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ð</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_boundary-mark_jm"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_boundary-mark_jm</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="x_prefix-zone_prefix-zone_prefix-zone" partOfSpeech="v_prefix-zone_prefix-zone_prefix-zone">
@@ -868,6 +1468,102 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>Z_asymmetric</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_depth-medial-suffix_ms" partOfSpeech="v_depth-medial-suffix_ms">
+            <Allomorphs>
+              <Allomorph id="x0_depth-medial-suffix_ms">
+                <PhoneticShape>ã</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_depth-medial-suffix_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_depth-medial-suffix_ms" partOfSpeech="v_depth-medial-suffix_ms">
+            <Allomorphs>
+              <Allomorph id="y0_depth-medial-suffix_ms">
+                <PhoneticShape>è</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_depth-medial-suffix_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_depth-medial-suffix_ms" partOfSpeech="v_depth-medial-suffix_ms">
+            <Allomorphs>
+              <Allomorph id="z0_depth-medial-suffix_ms">
+                <PhoneticShape>ë</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_depth-medial-suffix_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_singleton_ms" partOfSpeech="v_singleton_ms">
+            <Allomorphs>
+              <Allomorph id="x0_singleton_ms">
+                <PhoneticShape>ä</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_singleton_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_singleton_ms" partOfSpeech="v_singleton_ms">
+            <Allomorphs>
+              <Allomorph id="y0_singleton_ms">
+                <PhoneticShape>å</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_singleton_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_singleton_ms" partOfSpeech="v_singleton_ms">
+            <Allomorphs>
+              <Allomorph id="z0_singleton_ms">
+                <PhoneticShape>ç</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_singleton_ms</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_mark_jm" partOfSpeech="v_mark_jm">
+            <Allomorphs>
+              <Allomorph id="x0_mark_jm">
+                <PhoneticShape>í</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_mark_jm" partOfSpeech="v_mark_jm">
+            <Allomorphs>
+              <Allomorph id="y0_mark_jm">
+                <PhoneticShape>ó</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_mark_jm" partOfSpeech="v_mark_jm">
+            <Allomorphs>
+              <Allomorph id="z0_mark_jm">
+                <PhoneticShape>õ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_boundary-mark_jm" partOfSpeech="v_boundary-mark_jm">
+            <Allomorphs>
+              <Allomorph id="x0_boundary-mark_jm">
+                <PhoneticShape>î</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_boundary-mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_boundary-mark_jm" partOfSpeech="v_boundary-mark_jm">
+            <Allomorphs>
+              <Allomorph id="y0_boundary-mark_jm">
+                <PhoneticShape>ï</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_boundary-mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_boundary-mark_jm" partOfSpeech="v_boundary-mark_jm">
+            <Allomorphs>
+              <Allomorph id="z0_boundary-mark_jm">
+                <PhoneticShape>ñ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_boundary-mark_jm</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
