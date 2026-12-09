@@ -1,0 +1,100 @@
+language: SimultaneousPartialSegmentFocus
+inspired_by: ["synthetic simultaneous two-node focus over a partly specified segment (not modeling any real language)"]
+sources:
+  - "sillsdev/PanGloss#1030"
+  - "sillsdev/PanGloss#941"
+requires: [phonology]
+words:
+  - word: kantk
+    note: >-
+      Control: root kantk surfaces as itself. The rule never fires at a-n or n-t, so the C# reference does not take n (which authors only f2 +) as a member of ncFT or ncFA.
+    parses:
+      - signature: "KANTK|[kn]a[kn]t[kn]"
+        gloss: kantk
+        rules: []
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kan
+    note: >-
+      Control: root kan surfaces as itself; the rule does not fire at a-n.
+    parses:
+      - signature: "KAN|[kn]a[kn]"
+        gloss: kan
+        rules: []
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: knt
+    note: >-
+      Control: root knt surfaces as itself; the rule does not fire at n-t.
+    parses:
+      - signature: "KNT|[kn][kn]t"
+        gloss: knt
+        rules: [prSim]
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kat
+    note: >-
+      The fully specified pair a-t is rewritten (obligatory), so the underlying shape kat is not a surface form.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kkk
+    note: >-
+      Detecting word: the rule fires on a-t in root kat, so kkk is root KAT and nothing else (not KAN, KNT or KANTK).
+    parses:
+      - signature: "KAT|[kn][kn][kn]"
+        gloss: kat
+        rules: [prSim]
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kkknk
+    note: >-
+      The request's expectation for sillsdev/PanGloss#1030 (HC-Rust: root kantk, one analysis). The C# reference returns no parse, because it never rewrites a-n or n-t at all.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kknkk
+    note: >-
+      Sibling spelling of kkknk (n in the middle, k around it): no parse.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kkkkk
+    note: >-
+      Sibling spelling of kkknk (all k): no parse.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kknk
+    note: >-
+      Shorter sibling with n between ks: no parse.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kaktk
+    note: >-
+      Generation-truth surface of root KANTK: n has f2+ only, and its shape prints as the k that shares f2+, so kaktk parses too (the engine's own synthesis generates kaktk, never kkknk).
+    parses:
+      - signature: "KANTK|[kn]a[kn]t[kn]"
+        gloss: kantk
+        rules: []
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kak
+    note: >-
+      Generation-truth surface of root KAN, same reason as kaktk.
+    parses:
+      - signature: "KAN|[kn]a[kn]"
+        gloss: kan
+        rules: []
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"
+  - word: kkt
+    note: >-
+      Generation-truth surface of root KNT, same reason as kaktk.
+    parses:
+      - signature: "KNT|[kn][kn]t"
+        gloss: knt
+        rules: []
+    exercises:
+      - "RewriteRule Simultaneous > partly specified segment in a multi-node focus"

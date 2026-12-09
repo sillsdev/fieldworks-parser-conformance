@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- Synthetic. One simultaneous rule with a two-node focus (ncFA ncFT -> ncK ncK) over a segment that leaves
+     features unset: n authors only f2+, so a feature class that asks f0+ f1- (ncFA) or f0- f1+ (ncFT) still
+     matches n, because HermitCrab unifies and an unset feature matches both values. Two classes that look
+     disjoint by their written values therefore both match n, and in kantk the sites "a n" and "n t" overlap
+     on n. See README.md. -->
+<HermitCrabInput>
+  <Language>
+    <Name>SimultaneousPartialSegmentFocus</Name>
+    <PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech></PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="f0"><Name>f0</Name><Symbols><Symbol id="f0P">+</Symbol><Symbol id="f0M">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="f1"><Name>f1</Name><Symbols><Symbol id="f1P">+</Symbol><Symbol id="f1M">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="f2"><Name>f2</Name><Symbols><Symbol id="f2P">+</Symbol><Symbol id="f2M">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="f3"><Name>f3</Name><Symbols><Symbol id="f3P">+</Symbol><Symbol id="f3M">-</Symbol></Symbols></SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="tbl">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="f0" symbolValues="f0P" /><FeatureValue feature="f1" symbolValues="f1M" /><FeatureValue feature="f2" symbolValues="f2M" /><FeatureValue feature="f3" symbolValues="f3M" /></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="f0" symbolValues="f0M" /><FeatureValue feature="f1" symbolValues="f1P" /><FeatureValue feature="f2" symbolValues="f2M" /><FeatureValue feature="f3" symbolValues="f3M" /></SegmentDefinition>
+        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations><FeatureValue feature="f0" symbolValues="f0M" /><FeatureValue feature="f1" symbolValues="f1M" /><FeatureValue feature="f2" symbolValues="f2P" /><FeatureValue feature="f3" symbolValues="f3M" /></SegmentDefinition>
+        <SegmentDefinition id="cN"><Representations><Representation>n</Representation></Representations><FeatureValue feature="f2" symbolValues="f2P" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncFA"><Name>FA</Name><FeatureValue feature="f0" symbolValues="f0P" /><FeatureValue feature="f1" symbolValues="f1M" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFT"><Name>FT</Name><FeatureValue feature="f0" symbolValues="f0M" /><FeatureValue feature="f1" symbolValues="f1P" /></FeatureNaturalClass>
+      <SegmentNaturalClass id="ncK"><Name>K</Name><Segment segment="cK" /></SegmentNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prSim" multipleApplicationOrder="simultaneous">
+        <Name>simultaneousFocus</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncFA" /><SimpleContext naturalClass="ncFT" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncK" /><SimpleContext naturalClass="ncK" /></PhoneticSequence></PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="prSim">
+        <Name>Main</Name>
+        <LexicalEntries>
+          <LexicalEntry id="ekantk" partOfSpeech="posN"><Allomorphs><Allomorph id="akantk"><PhoneticShape>kantk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KANTK</MorphemeId><Gloss>kantk</Gloss></LexicalEntry>
+          <LexicalEntry id="ekat" partOfSpeech="posN"><Allomorphs><Allomorph id="akat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAT</MorphemeId><Gloss>kat</Gloss></LexicalEntry>
+          <LexicalEntry id="ekan" partOfSpeech="posN"><Allomorphs><Allomorph id="akan"><PhoneticShape>kan</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAN</MorphemeId><Gloss>kan</Gloss></LexicalEntry>
+          <LexicalEntry id="eknt" partOfSpeech="posN"><Allomorphs><Allomorph id="aknt"><PhoneticShape>knt</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KNT</MorphemeId><Gloss>knt</Gloss></LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
