@@ -1,297 +1,282 @@
 # kind: stress (timing and optimization parity fixture, not conformance; see stress/README.md)
-language: BantuConcordAllomorphy
-inspired_by: ["Synthetic Bantu-style noun-class concord and tense allomorphy (not modeling one real language): a concord prefix with four place-conditioned allomorphs plus a fallback, a negative prefix, and a tense suffix with a zero allomorph; conditioned allomorphs precede the fallback so synthesis tries them."]
+language: AustronesianNasalPrefixes
+inspired_by: ["Synthetic Austronesian nasal-assimilating meN- and peN- prefixes with place-conditioned allomorphs and a locative suffix with a zero allomorph (not modeling one real language)."]
 sources: []
 requires: []
 # Stress fixture for place-conditioned allomorphs. Null affixes insert FLEx-style boundaries;
 # expected analyses were checked against their input patterns and the rule order.
 # The place conditions sit in each allomorph's input pattern (the stem-side context), where HCLoader
-# writes them. The grammar carries no RequiredEnvironments, so despite its name this fixture does not
-# exercise environment checking. Open item: a near-side density fixture, in stress/README.md.
+# writes them. The grammar carries no RequiredEnvironments: it gates allomorphs by the stem's edge segments and does not
+# exercise environment checking (stress/edge-cases/affix-edge-environments does). Named env-* before the 2026-12-09 rename.
 budget_ms: 60000
 words:
-  - word: papa
+  - word: paba
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"
     parses:
-      - signature: "R00|papa"
+      - signature: "R00|paba"
         gloss: parse
         rules: []
-  - word: bipu
+  - word: bupi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R01|bipu"
+      - signature: "R01|bupi"
         gloss: parse
         rules: []
-  - word: pubi
+  - word: bapu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R02|pubi"
+      - signature: "R02|bapu"
         gloss: parse
         rules: []
-  - word: bapi
+  - word: tadi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R03|bapi"
+      - signature: "R03|tadi"
         gloss: parse
         rules: []
-  - word: tada
+  - word: dusa
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R04|tada"
+      - signature: "R04|dusa"
         gloss: parse
         rules: []
-  - word: didu
+  - word: sadu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R05|didu"
+      - signature: "R05|sadu"
         gloss: parse
         rules: []
-  - word: tuda
+  - word: kagu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R06|tuda"
+      - signature: "R06|kagu"
         gloss: parse
         rules: []
-  - word: kaki
+  - word: gaku
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R07|kaki"
+      - signature: "R07|gaku"
         gloss: parse
         rules: []
-  - word: gugu
+  - word: kuga
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R08|gugu"
+      - signature: "R08|kuga"
         gloss: parse
         rules: []
-  - word: kagi
+  - word: umi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R09|kagi"
+      - signature: "R09|umi"
         gloss: parse
         rules: []
-  - word: mama
+  - word: api
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R10|[(^0)(*0)(&0)∅]?+?mama"
-        gloss: parse
-        rules: [mrCONC]
-      - signature: "R10|mama"
+      - signature: "R10|api"
         gloss: parse
         rules: []
-  - word: nina
+  - word: ubu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R11|[(^0)(*0)(&0)∅]?+?nina"
-        gloss: parse
-        rules: [mrCONC]
-      - signature: "R11|nina"
+      - signature: "R11|ubu"
         gloss: parse
         rules: []
-  - word: mumi
+  - word: ata
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R12|[(^0)(*0)(&0)∅]?+?mumi"
-        gloss: parse
-        rules: [mrCONC]
-      - signature: "R12|mumi"
+      - signature: "R12|ata"
         gloss: parse
         rules: []
-  - word: apa
+  - word: isu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R13|apa"
+      - signature: "R13|isu"
         gloss: parse
         rules: []
-  - word: tauki
+  - word: peisui
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+CONC+R15|tauki"
+      - signature: "CAUS+R13+LOC|peisui"
         gloss: parse
-        rules: [mrNEG, mrCONC]
-  - word: mpubi
+        rules: [mrCAUS, mrLOC]
+      - signature: "CAUS+R13+LOC|peisui"
+        gloss: parse
+        rules: [mrLOC, mrCAUS]
+  - word: mempaba
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R02|mpubi"
+      - signature: "ACT+R00|mempaba"
         gloss: parse
-        rules: [mrCONC]
-  - word: tikugugu
+        rules: [mrACT]
+  - word: pemeata
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+CONC+R08|tikugugu"
+      - signature: "CAUS+ACT+R12|pemeata"
         gloss: parse
-        rules: [mrNEG, mrCONC]
-  - word: apani
+        rules: [mrCAUS, mrACT]
+  - word: kigui
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R13+TAM|apani"
+      - signature: "R18+LOC|kigui"
         gloss: parse
-        rules: [mrTAM]
-  - word: diduna
+        rules: [mrLOC]
+  - word: meata
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R05+TAM|diduna"
+      - signature: "ACT+R12|meata"
         gloss: parse
-        rules: [mrTAM]
-  - word: kakina
+        rules: [mrACT]
+  - word: tadii
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R07+TAM|kakina"
+      - signature: "R03+LOC|tadii"
         gloss: parse
-        rules: [mrTAM]
-  - word: tididu
+        rules: [mrLOC]
+  - word: mekgusi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+R05|tididu"
+      - signature: "ACT+R19|mekgusi"
         gloss: parse
-        rules: [mrNEG]
-  - word: auki
+        rules: [mrACT]
+  - word: pembapu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R15|auki"
+      - signature: "CAUS+R02|pembapu"
         gloss: parse
-        rules: [mrCONC]
-  - word: tukina
+        rules: [mrCAUS]
+  - word: meadu
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+R15+TAM|tukina"
+      - signature: "ACT+R14|meadu"
         gloss: parse
-        rules: [mrNEG, mrTAM]
-      - signature: "NEG+R15+TAM|tukina"
-        gloss: parse
-        rules: [mrTAM, mrNEG]
-  - word: ntigugu
+        rules: [mrACT]
+  - word: pentadi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+NEG+R08|ntigugu"
+      - signature: "CAUS+R03|pentadi"
         gloss: parse
-        rules: [mrCONC, mrNEG]
-  - word: aibuna
+        rules: [mrCAUS]
+  - word: mempendasi
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+R14+TAM|aibuna"
+      - signature: "ACT+CAUS+R17|mempendasi"
         gloss: parse
-        rules: [mrCONC, mrTAM]
-      - signature: "CONC+R14+TAM|aibuna"
-        gloss: parse
-        rules: [mrTAM, mrCONC]
-  - word: ibuna
+        rules: [mrACT, mrCAUS]
+  - word: gusii
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R14+TAM|ibuna"
+      - signature: "R19+LOC|gusii"
         gloss: parse
-        rules: [mrTAM]
-  - word: timumina
+        rules: [mrLOC]
+  - word: mekgaku
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+CONC+R12+TAM|ti[(^0)(*0)(&0)∅]?+?mumina"
+      - signature: "ACT+R07|mekgaku"
         gloss: parse
-        rules: [mrCONC, mrNEG, mrTAM]
-      - signature: "NEG+CONC+R12+TAM|ti[(^0)(*0)(&0)∅]?+?mumina"
-        gloss: parse
-        rules: [mrCONC, mrTAM, mrNEG]
-      - signature: "NEG+CONC+R12+TAM|ti[(^0)(*0)(&0)∅]?+?mumina"
-        gloss: parse
-        rules: [mrTAM, mrCONC, mrNEG]
-      - signature: "NEG+R12+TAM|timumina"
-        gloss: parse
-        rules: [mrNEG, mrTAM]
-      - signature: "NEG+R12+TAM|timumina"
-        gloss: parse
-        rules: [mrTAM, mrNEG]
-  - word: timbipu
+        rules: [mrACT]
+  - word: pemempaba
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+CONC+R01|timbipu"
+      - signature: "CAUS+ACT+R00|pemempaba"
         gloss: parse
-        rules: [mrNEG, mrCONC]
-  - word: bipuna
+        rules: [mrCAUS, mrACT]
+  - word: pemekkuga
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R01+TAM|bipuna"
+      - signature: "CAUS+ACT+R08|pemekkuga"
         gloss: parse
-        rules: [mrTAM]
-  - word: ntipubi
+        rules: [mrCAUS, mrACT]
+  - word: meapii
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "CONC+NEG+R02|ntipubi"
+      - signature: "ACT+R10+LOC|meapii"
         gloss: parse
-        rules: [mrCONC, mrNEG]
-  - word: kagina
+        rules: [mrACT, mrLOC]
+      - signature: "ACT+R10+LOC|meapii"
+        gloss: parse
+        rules: [mrLOC, mrACT]
+  - word: mempipai
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "R09+TAM|kagina"
+      - signature: "ACT+R15+LOC|mempipai"
         gloss: parse
-        rules: [mrTAM]
-  - word: timpapa
+        rules: [mrACT, mrLOC]
+      - signature: "ACT+R15+LOC|mempipai"
+        gloss: parse
+        rules: [mrLOC, mrACT]
+  - word: mekgakui
     note: >-
       Parse by allomorph selection: each prefix allomorph is chosen by the segment that follows it, the suffix by the segment before it, and an earlier conditioned allomorph whose context holds blocks the fallback.
     parses:
-      - signature: "NEG+CONC+R00|timpapa"
+      - signature: "ACT+R07+LOC|mekgakui"
         gloss: parse
-        rules: [mrNEG, mrCONC]
-  - word: atadani
+        rules: [mrACT, mrLOC]
+      - signature: "ACT+R07+LOC|mekgakui"
+        gloss: parse
+        rules: [mrLOC, mrACT]
+  - word: pekdusa
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: timkagi
+  - word: mepekadu
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: kakini
+  - word: mekdasi
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: kutodu
+  - word: pemmentadi
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: tkumumi
+  - word: pekmeapi
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: tkukagi
+  - word: mekpemkigu
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: tingugu
+  - word: penmengusi
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
-  - word: atatu
+  - word: mempekbupi
     note: >-
       Rejection: no allomorph choice matches every input pattern and passes every disjunctive block for this surface.
     expect_fail: true
