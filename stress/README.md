@@ -85,7 +85,7 @@ Five test cases (`allomorph-list-density`, `prefix-class-density`, `stem-edge-ga
 `stem-edge-gating-zero-allomorphs`) once wrote their stem-side context as a RequiredEnvironments on a lone prefix or suffix. HCLoader
 never writes that, so the 68 subrules now carry the same context in the input pattern, as HCLoader does, and no expected
 row changed. The three `stem-edge-gating-*` test cases were built as `env-*` for the environment input prefilter, which these grammars no longer
-exercise; they are allomorph-gating workloads, and the 2026-12-09 rename (`wave-2026-12-09-2` in `docs/renames.tsv`) gave them names that say so.
+exercise; they are allomorph-gating workloads, and the 2026-12-09 rename (`wave-2026-12-09-3` in `docs/renames.tsv`) gave them names that say so.
 sillsdev/machine reads the stress test case names, so its pin bump picks up the rename. Only `stem-edge-gating-zero-allomorphs` has any
 `RequiredEnvironments`, two left environments on a lone prefix.
 
