@@ -510,18 +510,6 @@ exceptions:
     affects: engine
     reason: "owner ruling on machine#663 (PanGloss#884, option E; PanGloss docs/divergences/142): a compound non-head's excluded stem names are checked against its own features (the owner's rule; XAmple checks nothing on a non-head); derived from the grammar under the ruling, no fixed build: the bare non-head carries no case, so snIll does not exclude its default allomorph (dan / tavlu); ILL attaches to the head or to the compound, hence two identical signatures Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "TAV+PEM+ILL|tavlupemraii; TAV+PEM+ILL|tavlupemraii"
-  - case: edge-cases/compound-member-stated-gen-only
-    kind: pending-upstream
-    ref: "jira:LT-22942"
-    ref_type: issue
-    affects: loader
-    reason: "HCLoader does not read the compound rule member MSA's inflection features (the stated form); expected rows are the reference's own, which ignores the stated features; the intended answers are the reference-defect word rows (PanGloss#939, machine#663, machine#677)"
-  - case: edge-cases/compound-member-stated-gen-sg
-    kind: pending-upstream
-    ref: "jira:LT-22942"
-    ref_type: issue
-    affects: loader
-    reason: "HCLoader does not read the compound rule member MSA's inflection features (the stated form); expected rows are the reference's own, which ignores the stated features; the intended answers are the reference-defect word rows (PanGloss#939, machine#663, machine#677)"
   - case: edge-cases/compound-member-stated-plural
     kind: pending-upstream
     ref: "jira:LT-22942"
@@ -534,60 +522,54 @@ exceptions:
     ref_type: issue
     affects: loader
     reason: "HCLoader does not read the compound rule member MSA's inflection features (the stated form); expected rows are the reference's own, which ignores the stated features; the intended answers are the reference-defect word rows (PanGloss#939, machine#663, machine#677)"
-  - case: edge-cases/compound-member-stated-singular
-    kind: pending-upstream
-    ref: "jira:LT-22942"
-    ref_type: issue
-    affects: loader
-    reason: "HCLoader does not read the compound rule member MSA's inflection features (the stated form); expected rows are the reference's own, which ignores the stated features; the intended answers are the reference-defect word rows (PanGloss#939, machine#663, machine#677)"
-  - case: edge-cases/compound-member-stated-gen-only
-    word: "suppet"
+  - case: edge-cases/compound-member-stated-plural
+    word: "íïììèî"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ESOP+EPET|suppet"
-  - case: edge-cases/compound-member-stated-gen-only
-    word: "timpet"
+    intended: "ESOP_go+EPET_go|íïììèî"
+  - case: edge-cases/compound-member-stated-plural
+    word: "îéêìèî"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ETUM+EPET|timpet"
-  - case: edge-cases/compound-member-stated-gen-only
-    word: "tumpetee"
+    intended: "ETUM_go+EPET_go|îéêìèî"
+  - case: edge-cases/compound-member-stated-plural
+    word: "îïêìèîèè"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ETUM+EPET+SUFPL|tumpetee; ETUM+EPET+SUFPL|tumpetee"
-  - case: edge-cases/compound-member-stated-gen-sg
-    word: "suppet"
+    intended: "ETUM_go+EPET_go+SUFPL_go|îïêìèîèè; ETUM_go+EPET_go+SUFPL_go|îïêìèîèè"
+  - case: edge-cases/compound-member-stated-plural
+    word: "åçääzæ"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ESOP+EPET|suppet"
-  - case: edge-cases/compound-member-stated-gen-sg
-    word: "soppet"
+    intended: "ESOP_gs+EPET_gs|åçääzæ"
+  - case: edge-cases/compound-member-stated-plural
+    word: "åãääzæ"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "no parse"
-  - case: edge-cases/compound-member-stated-gen-sg
-    word: "tumpetee"
+  - case: edge-cases/compound-member-stated-plural
+    word: "æçáäzæzz"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ETUM+EPET+SUFPL|tumpetee; ETUM+EPET+SUFPL|tumpetee"
+    intended: "ETUM_gs+EPET_gs+SUFPL_gs|æçáäzæzz; ETUM_gs+EPET_gs+SUFPL_gs|æçáäzæzz"
   - case: edge-cases/compound-member-stated-plural
     word: "timpet"
     kind: reference-defect
@@ -668,24 +650,24 @@ exceptions:
     affects: engine
     reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "no parse"
-  - case: edge-cases/compound-member-stated-singular
-    word: "tumpetee"
+  - case: edge-cases/compound-member-stated-plural
+    word: "wxjvdwdd"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
-    intended: "ETUM+EPET+SUFPL|tumpetee; ETUM+EPET+SUFPL|tumpetee"
-  - case: edge-cases/compound-member-stated-singular
-    word: "timpetee"
+    intended: "ETUM_sg+EPET_sg+SUFPL_sg|wxjvdwdd; ETUM_sg+EPET_sg+SUFPL_sg|wxjvdwdd"
+  - case: edge-cases/compound-member-stated-plural
+    word: "wfjvdwdd"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue
     affects: engine
     reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "no parse"
-  - case: edge-cases/compound-member-stated-gen-sg
-    word: "timpetee"
+  - case: edge-cases/compound-member-stated-plural
+    word: "æàáäzæzz"
     kind: reference-defect
     ref: "sillsdev/machine#663"
     ref_type: issue

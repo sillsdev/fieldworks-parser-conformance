@@ -1,42 +1,908 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
-<HermitCrabInput><Language><Name>MemberFeatures</Name>
-<PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech></PartsOfSpeech>
-<HeadFeatures>
-  <SymbolicFeature id="featCase"><Name>case</Name><Symbols><Symbol id="symGen">gen</Symbol><Symbol id="symIll">ill</Symbol></Symbols></SymbolicFeature>
-  <SymbolicFeature id="featNum"><Name>num</Name><Symbols><Symbol id="symSg">sg</Symbol><Symbol id="symPl">pl</Symbol><Symbol id="symDu">du</Symbol></Symbols></SymbolicFeature>
-</HeadFeatures>
-<StemNames><StemName id="snPl" partsOfSpeech="posN"><Name>snPl</Name><Regions><Region><AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></AssignedHeadFeatures></Region></Regions></StemName><StemName id="snDu" partsOfSpeech="posN"><Name>snDu</Name><Regions><Region><AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symDu" /></AssignedHeadFeatures></Region></Regions></StemName><StemName id="snObl" partsOfSpeech="posN"><Name>snObl</Name><Regions><Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symGen" /><FeatureValue feature="featNum" symbolValues="symSg" /></AssignedHeadFeatures></Region><Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></AssignedHeadFeatures></Region></Regions></StemName></StemNames>
-<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions><SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition><SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations></SegmentDefinition><SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations></SegmentDefinition><SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition><SegmentDefinition id="cl"><Representations><Representation>l</Representation></Representations></SegmentDefinition><SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition><SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations></SegmentDefinition><SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition><SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations></SegmentDefinition><SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition><SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition><SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition></SegmentDefinitions></CharacterDefinitionTable>
-<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>
-<Strata><Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="r sufIll sufPl">
-<Name>Main</Name>
-<MorphologicalRuleDefinitions><CompoundingRule id="r" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN" multipleApplication="1">
-  <Name>r</Name>
-  <CompoundingSubrules><CompoundingSubrule>
-    <HeadMorphologicalInput><PhoneticSequence id="rh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
-    <NonHeadMorphologicalInput><PhoneticSequence id="rn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
-    <MorphologicalOutput><CopyFromInput index="rn" /><CopyFromInput index="rh" /></MorphologicalOutput>
-  </CompoundingSubrule></CompoundingSubrules>
-  <NonHeadRequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></NonHeadRequiredHeadFeatures>
-</CompoundingRule><MorphologicalRule id="sufIll" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
-  <Name>sufIll</Name>
-  <MorphologicalSubrules><MorphologicalSubrule id="sufIll0">
-    <MorphologicalInput><PhoneticSequence id="sufIlls"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-    <MorphologicalOutput><CopyFromInput index="sufIlls" /><InsertSegments><PhoneticShape>ii</PhoneticShape></InsertSegments></MorphologicalOutput>
-  </MorphologicalSubrule></MorphologicalSubrules>
-  <OutputHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></OutputHeadFeatures>
-  <MorphemeId>SUFILL</MorphemeId>
-  <Gloss>sufIll</Gloss>
-</MorphologicalRule><MorphologicalRule id="sufPl" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
-  <Name>sufPl</Name>
-  <MorphologicalSubrules><MorphologicalSubrule id="sufPl0">
-    <MorphologicalInput><PhoneticSequence id="sufPls"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-    <MorphologicalOutput><CopyFromInput index="sufPls" /><InsertSegments><PhoneticShape>ee</PhoneticShape></InsertSegments></MorphologicalOutput>
-  </MorphologicalSubrule></MorphologicalSubrules>
-  <OutputHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></OutputHeadFeatures>
-  <MorphemeId>SUFPL</MorphemeId>
-  <Gloss>sufPl</Gloss>
-</MorphologicalRule></MorphologicalRuleDefinitions>
-<LexicalEntries><LexicalEntry id="eTum" partOfSpeech="posN"><Allomorphs><Allomorph id="eTum0"><PhoneticShape>tum</PhoneticShape></Allomorph><Allomorph id="eTum1" stemName="snPl"><PhoneticShape>tim</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ETUM</MorphemeId><Gloss>eTum</Gloss></LexicalEntry><LexicalEntry id="eSop" partOfSpeech="posN"><Allomorphs><Allomorph id="eSop0"><PhoneticShape>sop</PhoneticShape></Allomorph><Allomorph id="eSop1" stemName="snObl"><PhoneticShape>sup</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ESOP</MorphemeId><Gloss>eSop</Gloss></LexicalEntry><LexicalEntry id="eKal" partOfSpeech="posN"><Allomorphs><Allomorph id="eKal0"><PhoneticShape>kal</PhoneticShape></Allomorph><Allomorph id="eKal1" stemName="snPl"><PhoneticShape>kil</PhoneticShape></Allomorph><Allomorph id="eKal2" stemName="snDu"><PhoneticShape>kul</PhoneticShape></Allomorph></Allomorphs><MorphemeId>EKAL</MorphemeId><Gloss>eKal</Gloss></LexicalEntry><LexicalEntry id="ePet" partOfSpeech="posN"><Allomorphs><Allomorph id="ePet0"><PhoneticShape>pet</PhoneticShape></Allomorph></Allomorphs><MorphemeId>EPET</MorphemeId><Gloss>ePet</Gloss></LexicalEntry><LexicalEntry id="eNo" partOfSpeech="posN"><Allomorphs><Allomorph id="eNo0"><PhoneticShape>mon</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ENO</MorphemeId><Gloss>eNo</Gloss></LexicalEntry></LexicalEntries>
-</Stratum></Strata></Language></HermitCrabInput>
+<HermitCrabInput>
+  <Language>
+    <Name>compound-member-stated-plural</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_sg">
+        <Name>n_sg</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_gs">
+        <Name>n_gs</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_go">
+        <Name>n_go</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <HeadFeatures>
+      <SymbolicFeature id="featCase">
+        <Name>case</Name>
+        <Symbols>
+          <Symbol id="symGen">gen</Symbol>
+          <Symbol id="symIll">ill</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNum">
+        <Name>num</Name>
+        <Symbols>
+          <Symbol id="symSg">sg</Symbol>
+          <Symbol id="symPl">pl</Symbol>
+          <Symbol id="symDu">du</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCase_sg">
+        <Name>case_sg</Name>
+        <Symbols>
+          <Symbol id="symIll_sg">ill</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNum_sg">
+        <Name>num_sg</Name>
+        <Symbols>
+          <Symbol id="symSg_sg">sg</Symbol>
+          <Symbol id="symPl_sg">pl</Symbol>
+          <Symbol id="symDu_sg">du</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCase_gs">
+        <Name>case_gs</Name>
+        <Symbols>
+          <Symbol id="symGen_gs">gen</Symbol>
+          <Symbol id="symIll_gs">ill</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNum_gs">
+        <Name>num_gs</Name>
+        <Symbols>
+          <Symbol id="symSg_gs">sg</Symbol>
+          <Symbol id="symPl_gs">pl</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCase_go">
+        <Name>case_go</Name>
+        <Symbols>
+          <Symbol id="symGen_go">gen</Symbol>
+          <Symbol id="symIll_go">ill</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNum_go">
+        <Name>num_go</Name>
+        <Symbols>
+          <Symbol id="symSg_go">sg</Symbol>
+          <Symbol id="symPl_go">pl</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </HeadFeatures>
+    <StemNames>
+      <StemName id="snPl" partsOfSpeech="posN">
+        <Name>snPl</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum" symbolValues="symPl"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snDu" partsOfSpeech="posN">
+        <Name>snDu</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum" symbolValues="symDu"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snObl" partsOfSpeech="posN">
+        <Name>snObl</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase" symbolValues="symGen"/>
+              <FeatureValue feature="featNum" symbolValues="symSg"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase" symbolValues="symIll"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snPl_sg" partsOfSpeech="posN_sg">
+        <Name>snPl_sg</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_sg" symbolValues="symPl_sg"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snDu_sg" partsOfSpeech="posN_sg">
+        <Name>snDu_sg</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_sg" symbolValues="symDu_sg"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snPl_gs" partsOfSpeech="posN_gs">
+        <Name>snPl_gs</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_gs" symbolValues="symPl_gs"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snObl_gs" partsOfSpeech="posN_gs">
+        <Name>snObl_gs</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symGen_gs"/>
+              <FeatureValue feature="featNum_gs" symbolValues="symSg_gs"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symIll_gs"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snPl_go" partsOfSpeech="posN_go">
+        <Name>snPl_go</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_go" symbolValues="symPl_go"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snObl_go" partsOfSpeech="posN_go">
+        <Name>snObl_go</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symGen_go"/>
+              <FeatureValue feature="featNum_go" symbolValues="symSg_go"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symIll_go"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+    </StemNames>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="ca">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_sg">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_sg">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_sg">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_sg">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_sg">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_sg">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_sg">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_sg">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_sg">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_sg">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_sg">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_gs">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_gs">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_gs">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_gs">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_gs">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_gs">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_gs">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_gs">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_gs">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_go">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_go">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_go">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_go">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_go">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_go">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_go">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_go">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_sg">
+        <Name>Any_sg</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_gs">
+        <Name>Any_gs</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_go">
+        <Name>Any_go</Name>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="r sufIll sufPl r_sg sufIll_sg sufPl_sg r_gs sufIll_gs sufPl_gs r_go sufIll_go sufPl_go">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <CompoundingRule id="r" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN" multipleApplication="1">
+            <Name>r</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rh">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rn">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rn"/>
+                  <CopyFromInput index="rh"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featNum" symbolValues="symPl"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
+          <MorphologicalRule id="sufIll" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>sufIll</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufIll0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufIlls">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufIlls"/>
+                  <InsertSegments>
+                    <PhoneticShape>ii</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featCase" symbolValues="symIll"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFILL</MorphemeId>
+            <Gloss>sufIll</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="sufPl" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>sufPl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufPl0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufPls">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufPls"/>
+                  <InsertSegments>
+                    <PhoneticShape>ee</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featNum" symbolValues="symPl"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFPL</MorphemeId>
+            <Gloss>sufPl</Gloss>
+          </MorphologicalRule>
+          <CompoundingRule id="r_sg" headPartsOfSpeech="posN_sg" nonHeadPartsOfSpeech="posN_sg" multipleApplication="1">
+            <Name>r_sg</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rh_sg">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sg"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rn_sg">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sg"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rn_sg"/>
+                  <CopyFromInput index="rh_sg"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featNum_sg" symbolValues="symSg_sg"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
+          <MorphologicalRule id="sufIll_sg" requiredPartsOfSpeech="posN_sg" outputPartOfSpeech="posN_sg">
+            <Name>sufIll_sg</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufIll0_sg">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufIlls_sg">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sg"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufIlls_sg"/>
+                  <InsertSegments>
+                    <PhoneticShape>ff</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featCase_sg" symbolValues="symIll_sg"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFILL_sg</MorphemeId>
+            <Gloss>sufIll</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="sufPl_sg" requiredPartsOfSpeech="posN_sg" outputPartOfSpeech="posN_sg">
+            <Name>sufPl_sg</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufPl0_sg">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufPls_sg">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sg"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufPls_sg"/>
+                  <InsertSegments>
+                    <PhoneticShape>dd</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featNum_sg" symbolValues="symPl_sg"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFPL_sg</MorphemeId>
+            <Gloss>sufPl</Gloss>
+          </MorphologicalRule>
+          <CompoundingRule id="r_gs" headPartsOfSpeech="posN_gs" nonHeadPartsOfSpeech="posN_gs" multipleApplication="1">
+            <Name>r_gs</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rh_gs">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_gs"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rn_gs">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_gs"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rn_gs"/>
+                  <CopyFromInput index="rh_gs"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symGen_gs"/>
+              <FeatureValue feature="featNum_gs" symbolValues="symSg_gs"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
+          <MorphologicalRule id="sufIll_gs" requiredPartsOfSpeech="posN_gs" outputPartOfSpeech="posN_gs">
+            <Name>sufIll_gs</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufIll0_gs">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufIlls_gs">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_gs"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufIlls_gs"/>
+                  <InsertSegments>
+                    <PhoneticShape>àà</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symIll_gs"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFILL_gs</MorphemeId>
+            <Gloss>sufIll</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="sufPl_gs" requiredPartsOfSpeech="posN_gs" outputPartOfSpeech="posN_gs">
+            <Name>sufPl_gs</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufPl0_gs">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufPls_gs">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_gs"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufPls_gs"/>
+                  <InsertSegments>
+                    <PhoneticShape>zz</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featNum_gs" symbolValues="symPl_gs"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFPL_gs</MorphemeId>
+            <Gloss>sufPl</Gloss>
+          </MorphologicalRule>
+          <CompoundingRule id="r_go" headPartsOfSpeech="posN_go" nonHeadPartsOfSpeech="posN_go" multipleApplication="1">
+            <Name>r_go</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rh_go">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_go"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rn_go">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_go"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rn_go"/>
+                  <CopyFromInput index="rh_go"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symGen_go"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
+          <MorphologicalRule id="sufIll_go" requiredPartsOfSpeech="posN_go" outputPartOfSpeech="posN_go">
+            <Name>sufIll_go</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufIll0_go">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufIlls_go">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_go"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufIlls_go"/>
+                  <InsertSegments>
+                    <PhoneticShape>éé</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symIll_go"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFILL_go</MorphemeId>
+            <Gloss>sufIll</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="sufPl_go" requiredPartsOfSpeech="posN_go" outputPartOfSpeech="posN_go">
+            <Name>sufPl_go</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufPl0_go">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufPls_go">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_go"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufPls_go"/>
+                  <InsertSegments>
+                    <PhoneticShape>èè</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featNum_go" symbolValues="symPl_go"/>
+            </OutputHeadFeatures>
+            <MorphemeId>SUFPL_go</MorphemeId>
+            <Gloss>sufPl</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eTum" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eTum0">
+                <PhoneticShape>tum</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1" stemName="snPl">
+                <PhoneticShape>tim</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ETUM</MorphemeId>
+            <Gloss>eTum</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eSop" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eSop0">
+                <PhoneticShape>sop</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eSop1" stemName="snObl">
+                <PhoneticShape>sup</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ESOP</MorphemeId>
+            <Gloss>eSop</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKal" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eKal0">
+                <PhoneticShape>kal</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal1" stemName="snPl">
+                <PhoneticShape>kil</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal2" stemName="snDu">
+                <PhoneticShape>kul</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EKAL</MorphemeId>
+            <Gloss>eKal</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePet" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="ePet0">
+                <PhoneticShape>pet</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPET</MorphemeId>
+            <Gloss>ePet</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eNo" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eNo0">
+                <PhoneticShape>mon</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ENO</MorphemeId>
+            <Gloss>eNo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTum_sg" partOfSpeech="posN_sg">
+            <Allomorphs>
+              <Allomorph id="eTum0_sg">
+                <PhoneticShape>wxj</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1_sg" stemName="snPl_sg">
+                <PhoneticShape>wfj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ETUM_sg</MorphemeId>
+            <Gloss>eTum</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKal_sg" partOfSpeech="posN_sg">
+            <Allomorphs>
+              <Allomorph id="eKal0_sg">
+                <PhoneticShape>gbh</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal1_sg" stemName="snPl_sg">
+                <PhoneticShape>gfh</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal2_sg" stemName="snDu_sg">
+                <PhoneticShape>gxh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EKAL_sg</MorphemeId>
+            <Gloss>eKal</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePet_sg" partOfSpeech="posN_sg">
+            <Allomorphs>
+              <Allomorph id="ePet0_sg">
+                <PhoneticShape>vdw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPET_sg</MorphemeId>
+            <Gloss>ePet</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eNo_sg" partOfSpeech="posN_sg">
+            <Allomorphs>
+              <Allomorph id="eNo0_sg">
+                <PhoneticShape>jrq</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ENO_sg</MorphemeId>
+            <Gloss>eNo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTum_gs" partOfSpeech="posN_gs">
+            <Allomorphs>
+              <Allomorph id="eTum0_gs">
+                <PhoneticShape>æçá</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1_gs" stemName="snPl_gs">
+                <PhoneticShape>æàá</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ETUM_gs</MorphemeId>
+            <Gloss>eTum</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eSop_gs" partOfSpeech="posN_gs">
+            <Allomorphs>
+              <Allomorph id="eSop0_gs">
+                <PhoneticShape>åãä</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eSop1_gs" stemName="snObl_gs">
+                <PhoneticShape>åçä</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ESOP_gs</MorphemeId>
+            <Gloss>eSop</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePet_gs" partOfSpeech="posN_gs">
+            <Allomorphs>
+              <Allomorph id="ePet0_gs">
+                <PhoneticShape>äzæ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPET_gs</MorphemeId>
+            <Gloss>ePet</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eNo_gs" partOfSpeech="posN_gs">
+            <Allomorphs>
+              <Allomorph id="eNo0_gs">
+                <PhoneticShape>áãâ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ENO_gs</MorphemeId>
+            <Gloss>eNo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTum_go" partOfSpeech="posN_go">
+            <Allomorphs>
+              <Allomorph id="eTum0_go">
+                <PhoneticShape>îïê</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1_go" stemName="snPl_go">
+                <PhoneticShape>îéê</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ETUM_go</MorphemeId>
+            <Gloss>eTum</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eSop_go" partOfSpeech="posN_go">
+            <Allomorphs>
+              <Allomorph id="eSop0_go">
+                <PhoneticShape>íëì</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eSop1_go" stemName="snObl_go">
+                <PhoneticShape>íïì</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ESOP_go</MorphemeId>
+            <Gloss>eSop</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePet_go" partOfSpeech="posN_go">
+            <Allomorphs>
+              <Allomorph id="ePet0_go">
+                <PhoneticShape>ìèî</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPET_go</MorphemeId>
+            <Gloss>ePet</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

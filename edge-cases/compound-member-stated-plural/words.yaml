@@ -1,122 +1,316 @@
-language: CompoundMemberStatedPlural
-inspired_by: ["a compound rule that states its non-head member as the plural form, in a language whose nouns have a plural stem (synthetic, invented forms)"]
+language: compound-member-stated-plural
+inspired_by:
+  - a compound rule that states its non-head member as the plural form, in a language whose nouns have a plural stem (synthetic, invented forms)
+  - a compound rule that states its non-head member as the singular form (synthetic, invented forms)
+  - a North Sami-style first member stated as genitive singular, whose stem is the one its own paradigm uses for that cell (synthetic, invented forms)
+  - a compound rule that states only the case of its first member, leaving number open (synthetic, invented forms)
 sources:
-  - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)"
-  - "sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head's stem name answers to the member's own features"
-  - "LT-22942: HCLoader does not read the compound rule member's inflection features"
+  - SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)
+  - 'sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head''s stem name answers to the member''s own features'
+  - 'LT-22942: HCLoader does not read the compound rule member''s inflection features'
 requires: []
-fieldworks_producible_notes: >-
-  Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule's member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member's category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.
+fieldworks_producible_notes: 'Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule''s member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member''s category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.'
 words:
   - word: timpet
-    note: >-
-      Row 2 detecting word: the rule states the non-head as plural, so TUM takes its plural stem tim (region number=pl is compatible).
-      The reference gives no parse; the intended answer is a parse (status.yaml).
+    note: '[cell pl] Row 2 detecting word: the rule states the non-head as plural, so TUM takes its plural stem tim (region number=pl is compatible). The reference gives no parse; the intended answer is a parse (status.yaml).'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: tumpet
-    note: >-
-      Row 2 detecting word: the stated plural lies inside tim's region, so the default allomorph tum is ruled out.
-      The reference gives ETUM+EPET|tumpet; the intended answer is no parse (status.yaml).
+    note: '[cell pl] Row 2 detecting word: the stated plural lies inside tim''s region, so the default allomorph tum is ruled out. The reference gives ETUM+EPET|tumpet; the intended answer is no parse (status.yaml).'
     parses:
-      - signature: "ETUM+EPET|tumpet"
-        rules: ["r"]
+      - signature: ETUM+EPET|tumpet
+        rules:
+          - r
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: kilpet
-    note: >-
-      Several stem names: KAL's plural stem kil is compatible with the stated plural.
-      The reference gives no parse; the intended answer is a parse (status.yaml).
+    note: '[cell pl] Several stem names: KAL''s plural stem kil is compatible with the stated plural. The reference gives no parse; the intended answer is a parse (status.yaml).'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: kalpet
-    note: >-
-      Several stem names: the stated plural lies inside kil's region, so the default kal is ruled out.
-      The reference gives EKAL+EPET|kalpet; the intended answer is no parse (status.yaml).
+    note: '[cell pl] Several stem names: the stated plural lies inside kil''s region, so the default kal is ruled out. The reference gives EKAL+EPET|kalpet; the intended answer is no parse (status.yaml).'
     parses:
-      - signature: "EKAL+EPET|kalpet"
-        rules: ["r"]
+      - signature: EKAL+EPET|kalpet
+        rules:
+          - r
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: kulpet
-    note: >-
-      Several stem names: kul (region number=du) is not compatible with the stated plural.
+    note: '[cell pl] Several stem names: kul (region number=du) is not compatible with the stated plural.'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: timpetee
-    note: >-
-      The head's own plural suffix does not decide the member: tim parses because the rule says plural. The suffix attaches to the head or to the compound, so two identical signatures.
+    note: '[cell pl] The head''s own plural suffix does not decide the member: tim parses because the rule says plural. The suffix attaches to the head or to the compound, so two identical signatures.'
     parses:
-      - signature: "ETUM+EPET+SUFPL|timpetee"
-        rules: ["r", "sufPl"]
+      - signature: ETUM+EPET+SUFPL|timpetee
+        rules:
+          - r
+          - sufPl
         exercises:
-          - "CompoundingRule > member states inflection features"
-      - signature: "ETUM+EPET+SUFPL|timpetee"
-        rules: ["r", "sufPl"]
+          - CompoundingRule > member states inflection features
+      - signature: ETUM+EPET+SUFPL|timpetee
+        rules:
+          - r
+          - sufPl
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: tumpetee
-    note: >-
-      The head's plural suffix does not select tum: the rule says plural, so tum stays ruled out.
+    note: '[cell pl] The head''s plural suffix does not select tum: the rule says plural, so tum stays ruled out.'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: suppet
-    note: >-
-      Underspecified region: SOP's sup has the regions {gen sg} and {ill}; the illative region is compatible with a stated plural, so sup parses.
-      The reference gives no parse; the intended answer is a parse (status.yaml).
+    note: '[cell pl] Underspecified region: SOP''s sup has the regions {gen sg} and {ill}; the illative region is compatible with a stated plural, so sup parses. The reference gives no parse; the intended answer is a parse (status.yaml).'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: soppet
-    note: >-
-      Control: the stated plural does not lie inside either of sup's regions, so the default sop stays.
+    note: '[cell pl] Control: the stated plural does not lie inside either of sup''s regions, so the default sop stays.'
     parses:
-      - signature: "ESOP+EPET|soppet"
-        rules: ["r"]
+      - signature: ESOP+EPET|soppet
+        rules:
+          - r
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: timpetii
-    note: >-
-      The illative suffix on the head does not change the member: tim parses. Two identical signatures.
-      The reference gives no parse; the intended answer is a parse (status.yaml).
+    note: '[cell pl] The illative suffix on the head does not change the member: tim parses. Two identical signatures. The reference gives no parse; the intended answer is a parse (status.yaml).'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: monpet
-    note: >-
-      Control: MON has no stem names and is unaffected by the stated form.
+    note: '[cell pl] Control: MON has no stem names and is unaffected by the stated form.'
     parses:
-      - signature: "ENO+EPET|monpet"
-        rules: ["r"]
+      - signature: ENO+EPET|monpet
+        rules:
+          - r
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: tum
-    note: >-
-      Control: as a head, TUM is checked against the whole word, which is not plural, so the default parses.
+    note: '[cell pl] Control: as a head, TUM is checked against the whole word, which is not plural, so the default parses.'
     parses:
-      - signature: "ETUM|tum"
+      - signature: ETUM|tum
         rules: []
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
   - word: tim
-    note: >-
-      Control: as a head, tim needs a plural word and the word is not plural. No parse.
+    note: '[cell pl] Control: as a head, tim needs a plural word and the word is not plural. No parse.'
     expect_fail: true
     exercises:
-      - "CompoundingRule > member states inflection features"
+      - CompoundingRule > member states inflection features
   - word: tumpetii
-    note: >-
-      The head's illative suffix does not let the default tum through: the stated plural lies inside tim's region, so tum stays ruled out (also exercises sufIll). The reference gives two parses; the intended answer is no parse (status.yaml).
+    note: '[cell pl] The head''s illative suffix does not let the default tum through: the stated plural lies inside tim''s region, so tum stays ruled out (also exercises sufIll). The reference gives two parses; the intended answer is no parse (status.yaml).'
     parses:
-      - signature: "ETUM+EPET+SUFILL|tumpetii"
-        rules: ["r", "sufIll"]
+      - signature: ETUM+EPET+SUFILL|tumpetii
+        rules:
+          - r
+          - sufIll
         exercises:
-          - "CompoundingRule > member states inflection features"
-      - signature: "ETUM+EPET+SUFILL|tumpetii"
-        rules: ["r", "sufIll"]
+          - CompoundingRule > member states inflection features
+      - signature: ETUM+EPET+SUFILL|tumpetii
+        rules:
+          - r
+          - sufIll
         exercises:
-          - "CompoundingRule > member states inflection features"
+          - CompoundingRule > member states inflection features
+  - word: wxjvdw
+    note: '[cell sg] Row 3 detecting word: the rule states singular, so the default tum parses.'
+    parses:
+      - signature: ETUM_sg+EPET_sg|wxjvdw
+        rules:
+          - r_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: wfjvdw
+    note: '[cell sg] Row 3 detecting word: tim (region number=pl) is not compatible with a stated singular.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: gbhvdw
+    note: '[cell sg] Several stem names: the default kal parses under a stated singular.'
+    parses:
+      - signature: EKAL_sg+EPET_sg|gbhvdw
+        rules:
+          - r_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: gfhvdw
+    note: '[cell sg] Several stem names: kil is not compatible with singular.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: gxhvdw
+    note: '[cell sg] Several stem names: kul is not compatible with singular.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: wxjvdwdd
+    note: '[cell sg] The head''s plural suffix does not rule the member''s default out: the rule states singular. Two identical signatures (suffix on head or on compound). The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: wfjvdwdd
+    note: '[cell sg] The head''s plural suffix does not select tim: the member is stated singular. The reference gives ETUM+EPET+SUFPL|timpetee, ETUM+EPET+SUFPL|timpetee; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_sg+EPET_sg+SUFPL_sg|wfjvdwdd
+        rules:
+          - r_sg
+          - sufPl_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_sg+EPET_sg+SUFPL_sg|wfjvdwdd
+        rules:
+          - r_sg
+          - sufPl_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: wxjvdwff
+    note: '[cell sg] The illative suffix on the head does not change the member. Two identical signatures.'
+    parses:
+      - signature: ETUM_sg+EPET_sg+SUFILL_sg|wxjvdwff
+        rules:
+          - r_sg
+          - sufIll_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_sg+EPET_sg+SUFILL_sg|wxjvdwff
+        rules:
+          - r_sg
+          - sufIll_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: jrqvdw
+    note: '[cell sg] Control: MON has no stem names.'
+    parses:
+      - signature: ENO_sg+EPET_sg|jrqvdw
+        rules:
+          - r_sg
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: åçääzæ
+    note: '[cell gs] Several regions on one stem name: sup has the regions {gen sg} and {ill}; the stated genitive singular matches the first, so sup parses. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: åãääzæ
+    note: '[cell gs] The stated genitive singular lies inside the first region of sup''s stem name, so the default sop is ruled out. The reference gives ESOP+EPET|soppet; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ESOP_gs+EPET_gs|åãääzæ
+        rules:
+          - r_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: æçáäzæ
+    note: '[cell gs] Control: TUM''s plural region is not compatible with singular; the default parses.'
+    parses:
+      - signature: ETUM_gs+EPET_gs|æçáäzæ
+        rules:
+          - r_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: æçáäzæzz
+    note: '[cell gs] Control: a plural suffix on the head. Two identical signatures. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: æçáäzæàà
+    note: '[cell gs] Control: an illative suffix on the head. Two identical signatures.'
+    parses:
+      - signature: ETUM_gs+EPET_gs+SUFILL_gs|æçáäzæàà
+        rules:
+          - r_gs
+          - sufIll_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_gs+EPET_gs+SUFILL_gs|æçáäzæàà
+        rules:
+          - r_gs
+          - sufIll_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: áãâäzæ
+    note: '[cell gs] Control: MON has no stem names.'
+    parses:
+      - signature: ENO_gs+EPET_gs|áãâäzæ
+        rules:
+          - r_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: æàáäzæzz
+    note: '[cell gs] The head''s plural suffix does not select tim: the stated genitive singular is not compatible with tim''s region number=pl (also exercises sufPl). The reference gives two parses; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_gs+EPET_gs+SUFPL_gs|æàáäzæzz
+        rules:
+          - r_gs
+          - sufPl_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_gs+EPET_gs+SUFPL_gs|æàáäzæzz
+        rules:
+          - r_gs
+          - sufPl_gs
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: íïììèî
+    note: '[cell go] Underspecified: the stated genitive unifies with sup''s first region, so sup parses. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: íëììèî
+    note: '[cell go] Underspecified: the stated genitive does not lie inside the region {gen sg} (number is open), so the default sop is not ruled out either. Two readings across the two words, by design: unknown is compatible.'
+    parses:
+      - signature: ESOP_go+EPET_go|íëììèî
+        rules:
+          - r_go
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: îéêìèî
+    note: '[cell go] Control: nothing stated about number, so tim (region number=pl) is compatible. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: îïêìèî
+    note: '[cell go] Control: nor is tum ruled out.'
+    parses:
+      - signature: ETUM_go+EPET_go|îïêìèî
+        rules:
+          - r_go
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: îïêìèîèè
+    note: '[cell go] Control: a plural suffix on the head. Two identical signatures. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: îïêìèîéé
+    note: '[cell go] Control: an illative suffix on the head. Two identical signatures.'
+    parses:
+      - signature: ETUM_go+EPET_go+SUFILL_go|îïêìèîéé
+        rules:
+          - r_go
+          - sufIll_go
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_go+EPET_go+SUFILL_go|îïêìèîéé
+        rules:
+          - r_go
+          - sufIll_go
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: îéêìèîèè
+    note: '[cell go] Nothing is stated about number, so tim (region number=pl) is compatible; the head''s plural suffix agrees (also exercises sufPl).'
+    parses:
+      - signature: ETUM_go+EPET_go+SUFPL_go|îéêìèîèè
+        rules:
+          - r_go
+          - sufPl_go
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_go+EPET_go+SUFPL_go|îéêìèîèè
+        rules:
+          - r_go
+          - sufPl_go
+        exercises:
+          - CompoundingRule > member states inflection features

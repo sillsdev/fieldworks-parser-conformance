@@ -2,7 +2,7 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>VariantComplexFormRef</Name>
+    <Name>variant-complex-form-ref-senseless-entry</Name>
     <!--
       A complex-form LexEntryRef on a sense-less entry is a variant source for HCLoader.
       In FieldWorks the stem ta is an entry with one Noun MoStemMsa and a sense. Its sibling tu is an entry with no senses
@@ -12,32 +12,170 @@
       (HCLoader.cs:706-710), so tu is loaded once under ta's Noun MSA, with ta's morpheme name. This grammar is that per-copy form.
     -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_ao">
+        <Name>n_ao</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_ct">
+        <Name>n_ct</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cE"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_ao">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_ao">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_ao">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_ao">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_ct">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_ct">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_ct">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_ct">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_ct">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_ct">
+        <Name>Any_ct</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
       <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered">
+        <Name>Main_ct</Name>
+        <LexicalEntries>
+          <LexicalEntry id="eTa_ct" partOfSpeech="posN_ct">
+            <Allomorphs>
+              <Allomorph id="aTa_ct">
+                <PhoneticShape>nh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TA_ct</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrKe_ct">
         <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrKe_ct">
+            <Name>mrKe_ct</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subKe_ct">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subKe_ct">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_ct"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subKe_ct"/>
+                  <InsertSegments>
+                    <PhoneticShape>lj</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>TA_ct</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eTa" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="aTa"><PhoneticShape>ta</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aTa">
+                <PhoneticShape>ta</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>TA</MorphemeId>
           </LexicalEntry>
           <LexicalEntry id="eTu" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="aTu"><PhoneticShape>tu</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aTu">
+                <PhoneticShape>tu</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>TA</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eSu_ao" partOfSpeech="posN_ao">
+            <Allomorphs>
+              <Allomorph id="aSu_ao">
+                <PhoneticShape>fg</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>MO_ao</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eKe_ct" partOfSpeech="posN_ct">
+            <Allomorphs>
+              <Allomorph id="aKe_ct">
+                <PhoneticShape>lj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TA_ct</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

@@ -2,10 +2,13 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>DisjunctiveRecheckProbe</Name>
+    <Name>disjunctive-recheck</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="posRoot">
         <Name>root</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_ev">
+        <Name>v_ev</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <!-- Every segment gets a UNIQUE symbol of one phonological feature: without features, a
@@ -32,37 +35,188 @@
           <Symbol id="symY">y</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featKind_ev">
+        <Name>kind_ev</Name>
+        <Symbols>
+          <Symbol id="kV_ev">vowel</Symbol>
+          <Symbol id="kN_ev">nasal</Symbol>
+          <Symbol id="kL_ev">liquid</Symbol>
+          <Symbol id="kO_ev">stop</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_rc">cell rc</Symbol>
+          <Symbol id="cell_ev">cell ev</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="charW"><Representations><Representation>w</Representation></Representations><FeatureValue feature="featPh" symbolValues="symW" /></SegmentDefinition>
-        <SegmentDefinition id="charA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featPh" symbolValues="symA" /></SegmentDefinition>
-        <SegmentDefinition id="charO"><Representations><Representation>o</Representation></Representations><FeatureValue feature="featPh" symbolValues="symO" /></SegmentDefinition>
-        <SegmentDefinition id="charK"><Representations><Representation>k</Representation></Representations><FeatureValue feature="featPh" symbolValues="symK" /></SegmentDefinition>
-        <SegmentDefinition id="charT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featPh" symbolValues="symT" /></SegmentDefinition>
-        <SegmentDefinition id="charP"><Representations><Representation>p</Representation></Representations><FeatureValue feature="featPh" symbolValues="symP" /></SegmentDefinition>
-        <SegmentDefinition id="charI"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featPh" symbolValues="symI" /></SegmentDefinition>
-        <SegmentDefinition id="charZ"><Representations><Representation>z</Representation></Representations><FeatureValue feature="featPh" symbolValues="symZ" /></SegmentDefinition>
-        <SegmentDefinition id="charD"><Representations><Representation>d</Representation></Representations><FeatureValue feature="featPh" symbolValues="symD" /></SegmentDefinition>
-        <SegmentDefinition id="charG"><Representations><Representation>g</Representation></Representations><FeatureValue feature="featPh" symbolValues="symG" /></SegmentDefinition>
-        <SegmentDefinition id="charR"><Representations><Representation>r</Representation></Representations><FeatureValue feature="featPh" symbolValues="symR" /></SegmentDefinition>
-        <SegmentDefinition id="charE"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featPh" symbolValues="symE" /></SegmentDefinition>
-        <SegmentDefinition id="charY"><Representations><Representation>y</Representation></Representations><FeatureValue feature="featPh" symbolValues="symY" /></SegmentDefinition>
+        <SegmentDefinition id="charW">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symW"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symA"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charO">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symO"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symK"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symT"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symP"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symI"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charZ">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symZ"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charD">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symD"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charG">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symG"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charR">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symR"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symE"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charY">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symY"/>
+          <FeatureValue feature="cell" symbolValues="cell_rc"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_ev">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kV_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_ev">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kN_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_ev">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kL_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cr_ev">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kL_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_ev">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kO_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_ev">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="featKind_ev" symbolValues="kO_ev"/>
+          <FeatureValue feature="cell" symbolValues="cell_ev"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny">
         <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_rc"/>
       </FeatureNaturalClass>
       <SegmentNaturalClass id="ncT">
         <Name>Tclass</Name>
-        <Segment segment="charT" />
+        <Segment segment="charT"/>
       </SegmentNaturalClass>
       <SegmentNaturalClass id="ncK">
         <Name>Kclass</Name>
-        <Segment segment="charK" />
+        <Segment segment="charK"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_ev">
+        <Name>Any_ev</Name>
+        <FeatureValue feature="cell" symbolValues="cell_ev"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncV_ev">
+        <Name>V_ev</Name>
+        <FeatureValue feature="featKind_ev" symbolValues="kV_ev"/>
+        <FeatureValue feature="cell" symbolValues="cell_ev"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_ev">
+        <Name>N_ev</Name>
+        <FeatureValue feature="featKind_ev" symbolValues="kN_ev"/>
+        <FeatureValue feature="cell" symbolValues="cell_ev"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
       <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE">
@@ -77,12 +231,12 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="msubT_stem">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny" />
+                      <SimpleContext naturalClass="ncAny"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="msubT_stem" />
+                  <CopyFromInput index="msubT_stem"/>
                   <InsertSegments>
                     <PhoneticShape>ta</PhoneticShape>
                   </InsertSegments>
@@ -104,10 +258,15 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="msubD0">
                 <MorphologicalInput>
-                  <PhoneticSequence id="msubD0_stem"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence><SimpleContext naturalClass="ncK" /></PhoneticSequence>
+                  <PhoneticSequence id="msubD0_stem">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncK"/>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="msubD0_stem" />
+                  <CopyFromInput index="msubD0_stem"/>
                   <InsertSegments>
                     <PhoneticShape>za</PhoneticShape>
                   </InsertSegments>
@@ -117,12 +276,12 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="msubD1_stem">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny" />
+                      <SimpleContext naturalClass="ncAny"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="msubD1_stem" />
+                  <CopyFromInput index="msubD1_stem"/>
                   <InsertSegments>
                     <PhoneticShape>da</PhoneticShape>
                   </InsertSegments>
@@ -145,12 +304,12 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="msubE0_stem">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny" />
+                      <SimpleContext naturalClass="ncAny"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="msubE0_stem" />
+                  <CopyFromInput index="msubE0_stem"/>
                   <InsertSegments>
                     <PhoneticShape>ze</PhoneticShape>
                   </InsertSegments>
@@ -160,7 +319,7 @@
                     <RightEnvironment>
                       <PhoneticTemplate>
                         <PhoneticSequence>
-                          <SimpleContext naturalClass="ncT" />
+                          <SimpleContext naturalClass="ncT"/>
                         </PhoneticSequence>
                       </PhoneticTemplate>
                     </RightEnvironment>
@@ -171,12 +330,12 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="msubE1_stem">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny" />
+                      <SimpleContext naturalClass="ncAny"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="msubE1_stem" />
+                  <CopyFromInput index="msubE1_stem"/>
                   <InsertSegments>
                     <PhoneticShape>de</PhoneticShape>
                   </InsertSegments>
@@ -185,7 +344,53 @@
             </MorphologicalSubrules>
             <Gloss>E</Gloss>
           </MorphologicalRule>
+          <MorphologicalRule id="mrRa_ev" requiredPartsOfSpeech="posV_ev">
+            <Name>ra_ev</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subRaV_ev">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemRaV_ev">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_ev"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncV_ev"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemRaV_ev"/>
+                  <InsertSegments>
+                    <PhoneticShape>jb</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subRaN_ev">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemRaN_ev">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_ev"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncN_ev"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemRaN_ev"/>
+                  <InsertSegments>
+                    <PhoneticShape>jb</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RA_ev</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posV_ev">
+            <Name>TV_ev</Name>
+            <Slot optional="false" morphologicalRules="mrRa_ev">
+              <Name>SRa_ev</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
         <LexicalEntries>
           <!-- eWalk: the ROOT disjunctivity probe. Allomorph 0 "wok" requires a following t;
                allomorph 1 "wak" is the unconstrained elsewhere case. Per the disjunctive rule a
@@ -194,32 +399,39 @@
                allomorph would have matched and the two do not free-fluctuate. -->
           <LexicalEntry id="eWalk" partOfSpeech="posRoot">
             <Allomorphs>
-              <Allomorph id="aWok"><PhoneticShape>wok</PhoneticShape>
+              <Allomorph id="aWok">
+                <PhoneticShape>wok</PhoneticShape>
                 <RequiredEnvironments>
                   <Environment>
                     <RightEnvironment>
                       <PhoneticTemplate>
                         <PhoneticSequence>
-                          <SimpleContext naturalClass="ncT" />
+                          <SimpleContext naturalClass="ncT"/>
                         </PhoneticSequence>
                       </PhoneticTemplate>
                     </RightEnvironment>
                   </Environment>
                 </RequiredEnvironments>
               </Allomorph>
-              <Allomorph id="aWak"><PhoneticShape>wak</PhoneticShape></Allomorph>
+              <Allomorph id="aWak">
+                <PhoneticShape>wak</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <Gloss>walk</Gloss>
           </LexicalEntry>
           <LexicalEntry id="ePak" partOfSpeech="posRoot">
             <Allomorphs>
-              <Allomorph id="aPak"><PhoneticShape>pak</PhoneticShape></Allomorph>
+              <Allomorph id="aPak">
+                <PhoneticShape>pak</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <Gloss>pak</Gloss>
           </LexicalEntry>
           <LexicalEntry id="ePit" partOfSpeech="posRoot">
             <Allomorphs>
-              <Allomorph id="aPit"><PhoneticShape>pit</PhoneticShape></Allomorph>
+              <Allomorph id="aPit">
+                <PhoneticShape>pit</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <Gloss>pit</Gloss>
           </LexicalEntry>
@@ -229,10 +441,41 @@
                Allomorph.FreeFluctuatesWith short-circuiting the rejection. -->
           <LexicalEntry id="eGray" partOfSpeech="posRoot">
             <Allomorphs>
-              <Allomorph id="aGray"><PhoneticShape>gray</PhoneticShape></Allomorph>
-              <Allomorph id="aGrey"><PhoneticShape>grey</PhoneticShape></Allomorph>
+              <Allomorph id="aGray">
+                <PhoneticShape>gray</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="aGrey">
+                <PhoneticShape>grey</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <Gloss>gray</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="SATA_ev" partOfSpeech="posV_ev">
+            <Allomorphs>
+              <Allomorph id="aSata_ev">
+                <PhoneticShape>nbqb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SATA_ev</MorphemeId>
+            <Gloss>sata</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="TAM_ev" partOfSpeech="posV_ev">
+            <Allomorphs>
+              <Allomorph id="aTam_ev">
+                <PhoneticShape>qbh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAM_ev</MorphemeId>
+            <Gloss>tam</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="SAL_ev" partOfSpeech="posV_ev">
+            <Allomorphs>
+              <Allomorph id="aSal_ev">
+                <PhoneticShape>nbf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SAL_ev</MorphemeId>
+            <Gloss>sal</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

@@ -1,23 +1,95 @@
-language: SameFormAllomorphsByClass
-inspired_by: ["a suffix entry after FieldWorks Merge Entry: lexeme form ra in inflection class A, alternate form ra in inflection class B; synthetic, not modeling a language"]
-sources: ["sillsdev/motif#943"]
+language: same-form-allomorphs-by-class
+inspired_by:
+  - 'a suffix entry after FieldWorks Merge Entry: lexeme form ra in inflection class A, alternate form ra in inflection class B; synthetic, not modeling a language'
+  - a FieldWorks suffix with an alternate form conditioned on an inflection class ahead of an unconditioned form
+  - a FieldWorks suffix with an alternate form in an environment / n _ ahead of the lexeme form
+sources:
+  - sillsdev/motif#943
+  - sillsdev/motif#1159
+  - sillsdev/PanGloss#444
+  - 'Motif #316'
 requires: []
-fieldworks_producible_notes: >-
-  Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes each form's own required class, so the two allomorphs share a form and differ only in class. A stem entry carries its class through LoadLexEntry (hcEntry.MprFeatures). The slot is required (IMoInflAffixSlot.Optional false).
+fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes each form''s own required class, so the two allomorphs share a form and differ only in class. A stem entry carries its class through LoadLexEntry (hcEntry.MprFeatures). The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorphTags forms: LoadAffixProcessAllomorphs writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes the first form''s required class. The second form has no class.'
 words:
   - word: katra
-    note: Class A stem. The A allomorph of ra applies; the B allomorph does not.
+    note: '[cell bc] Class A stem. The A allomorph of ra applies; the B allomorph does not.'
     parses:
-      - signature: "KAT+RA|katra"
-        rules: [mrRa]
-        exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
+      - signature: KAT+RA|katra
+        rules:
+          - mrRa
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class
   - word: motra
-    note: Class B stem. The B allomorph of ra applies, although the A allomorph with the same form comes first.
+    note: '[cell bc] Class B stem. The B allomorph of ra applies, although the A allomorph with the same form comes first.'
     parses:
-      - signature: "MOT+RA|motra"
-        rules: [mrRa]
-        exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
+      - signature: MOT+RA|motra
+        rules:
+          - mrRa
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class
   - word: sutra
-    note: Detector. Class C stem. Neither allomorph of ra requires class C, so the required suffix slot cannot be filled and the word has no analysis. An engine that merges the two same-form allomorphs, or drops the class of one, parses it.
+    note: '[cell bc] Detector. Class C stem. Neither allomorph of ra requires class C, so the required suffix slot cannot be filled and the word has no analysis. An engine that merges the two same-form allomorphs, or drops the class of one, parses it.'
     expect_fail: true
-    exercises: ["Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class"]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class
+  - word: fdhgd
+    note: '[cell cc] Class A root takes allomorph 0 (icA, adds ka).'
+    parses:
+      - signature: BAN_cc+DAT_cc|fdhgd
+        rules:
+          - mrDat_cc
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: fdhgl
+    note: '[cell cc] Class A root: allomorph 0 applied, so its disjunctive property blocks allomorph 1; ban+ku has no parse.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: fdjgl
+    note: '[cell cc] The point of the case: bas is class B, so allomorph 0 (class A only) does not apply and does not block the later allomorph 1; bas+ku parses.'
+    parses:
+      - signature: BAS_cc+DAT_cc|fdjgl
+        rules:
+          - mrDat_cc
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: fdjgd
+    note: '[cell cc] Class B root cannot take allomorph 0, which requires class A.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: fdh
+    note: '[cell cc] Control: the bare root parses with no suffix.'
+    parses:
+      - signature: BAN_cc|fdh
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: qpwvz
+    note: '[cell fe] The one #444 shape: allomorph 0 (input stem* n, adds ka) matches ban, and with no environments its disjunctive property stops allomorph 1 (input stem+, adds ku) from applying, so ban+ku has no parse. The same holds when guided synthesis rejects allomorph 0 for the recorded allomorph 1.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: qpxvz
+    note: '[cell fe] Control: allomorph 0 does not match bas (no final n), so the lexeme-form allomorph 1 applies and bas+ku parses.'
+    parses:
+      - signature: BAS_fe+DAT_fe|qpxvz
+        rules:
+          - mrDat_fe
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: qpwvp
+    note: '[cell fe] The alternate itself still parses: allomorph 0 applies to ban and yields banka.'
+    parses:
+      - signature: BAN_fe+DAT_fe|qpwvp
+        rules:
+          - mrDat_fe
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: qpw
+    note: '[cell fe] Control: the bare root parses with no suffix.'
+    parses:
+      - signature: BAN_fe|qpw
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
