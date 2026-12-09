@@ -1,26 +1,87 @@
-# Synthetic; no real language. tu is a sense-less entry whose one LexEntryRef is a complex-form ref (no variant types) to ta;
-# HCLoader loads every entry ref of a sense-less entry as a variant source (HCLoader.cs:639-668, GetInflTypes 706-710).
-language: VariantComplexFormRef
-inspired_by: ["a sense-less entry whose only entry ref is a complex-form ref is a variant of its component for HCLoader"]
-sources: ["HCLoader.cs:639-668 (LoadLexEntries)", "HCLoader.cs:706-710 (GetInflTypes)"]
+language: variant-complex-form-ref-senseless-entry
+inspired_by:
+  - a sense-less entry whose only entry ref is a complex-form ref is a variant of its component for HCLoader
+  - a variant of an entry whose only stem allomorph is abstract is still loaded under the main entry's MSA
+  - a variant entry whose forms are clitic-typed is loaded in the Clitics stratum, as a stem copy and as a clitic rule
+sources:
+  - HCLoader.cs:639-668 (LoadLexEntries)
+  - HCLoader.cs:706-710 (GetInflTypes)
+  - HCLoader.cs:598 (IsValidLexEntryForm skips abstract stem allomorphs)
+  - HCLoader.cs:279-299 (LoadLexEntries runs only when stemAllos.Count > 0, so mo loads nothing)
+  - HCLoader.cs:782-856 (LoadLexEntryOfVariant)
+  - HCLoader.cs:299-305 (per-stratum form buckets)
+  - HCLoader.cs:896-924 (LoadMorphologicalRules)
 requires: []
 words:
   - word: ta
-    note: >-
-      Control: the main stem.
+    note: '[cell cf] Control: the main stem.'
     parses:
-      - signature: "TA|ta"
+      - signature: TA|ta
         rules: []
-        exercises: ["Variant entries (sense-less entry loaded under its component entry's MSA)"]
+        exercises:
+          - Variant entries (sense-less entry loaded under its component entry's MSA)
   - word: tu
-    note: >-
-      The sense-less entry tu with a complex-form ref to ta parses as ta's Noun MSA, like any variant. A loader that treats a complex-form ref as no variant source gives no analysis.
+    note: '[cell cf] The sense-less entry tu with a complex-form ref to ta parses as ta''s Noun MSA, like any variant. A loader that treats a complex-form ref as no variant source gives no analysis.'
     parses:
-      - signature: "TA|tu"
+      - signature: TA|tu
         rules: []
-        exercises: ["Variant entries (sense-less entry loaded under its component entry's MSA)"]
+        exercises:
+          - Variant entries (sense-less entry loaded under its component entry's MSA)
   - word: tata
-    note: >-
-      Control: no compounding, so a doubled stem has no analysis.
+    note: '[cell cf] Control: no compounding, so a doubled stem has no analysis.'
     expect_fail: true
-    exercises: ["Variant entries (sense-less entry loaded under its component entry's MSA)"]
+    exercises:
+      - Variant entries (sense-less entry loaded under its component entry's MSA)
+  - word: fg
+    note: '[cell ao] The variant su of the abstract-only main entry mo parses under mo''s Noun MSA, with mo''s sense gloss (HCLoader.cs:811, 959).'
+    parses:
+      - signature: MO_ao|fg
+        rules: []
+        exercises:
+          - Variant entries (sense-less entry loaded under its component entry's MSA)
+  - word: bd
+    note: '[cell ao] Control: the abstract-only main entry has no loadable allomorph, so its own form has no analysis.'
+    expect_fail: true
+    exercises:
+      - Variant entries (sense-less entry loaded under its component entry's MSA)
+  - word: nh
+    note: '[cell ct] Control: the main stem.'
+    parses:
+      - signature: TA_ct|nh
+        rules: []
+        exercises: []
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: lj
+    note: '[cell ct] The variant''s clitic-stratum stem copy parses on its own as ta''s Noun MSA.'
+    parses:
+      - signature: TA_ct|lj
+        rules: []
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: nhlj
+    note: '[cell ct] The variant''s clitic rule attaches to the stem ta.'
+    parses:
+      - signature: TA_ct+TA_ct|nhlj
+        rules:
+          - mrKe_ct
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: ljlj
+    note: '[cell ct] The clitic rule attaches to the variant''s own stem copy.'
+    parses:
+      - signature: TA_ct+TA_ct|ljlj
+        rules:
+          - mrKe_ct
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: np
+    note: '[cell ct] Control: a form no entry, variant or rule spells has no analysis.'
+    expect_fail: true
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: ljnh
+    note: '[cell ct] Control: the clitic is an enclitic, so it follows its host and never precedes it; the variant''s stem copy ke and the stem ta do not compound.'
+    expect_fail: true
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone'
