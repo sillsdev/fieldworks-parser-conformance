@@ -181,7 +181,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile |
 | `languages/suffixing-extension-slot-ordering` | core | language profile |
-| `languages/suffixing-vowel-harmony` | core | language profile |
+| `languages/suffixing-vowel-harmony` | core | language profile; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
 | `languages/templatic-root-modification` | core | language profile; carries MorphologicalOutputAction: CopyFromInput/InsertSegments, MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 <!-- tiers:end -->
 

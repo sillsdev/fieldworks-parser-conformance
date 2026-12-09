@@ -190,6 +190,42 @@ words:
     exercises:
       - "RewriteRule Simultaneous"
 
+  - word: tag
+    note: >-
+      TAK ("pull", posN) bare root, whose non-initial "k" prGradation weakens to "g" in synthesis: the surface form an
+      obligatory rule leaves, the parse the next word is measured against. Delete prGradation from the grammar and this
+      word loses its parse (the rule is what unapplies "g" back to "k"), while "tak" gains one.
+    parses:
+      - signature: "TAK|tag"
+        gloss: pull
+        rules: [prGradation]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  - word: tak
+    note: >-
+      The detecting word for the gained-word truth (fpc#115): TAK's bare form as the lexicon spells it. prGradation is
+      obligatory (FieldWorks has no optional phonological rule), so synthesis weakens the "k" to "g" and the surface
+      check (Morpher.IsMatch) rejects "tak": no parse. Mutation: with prGradation deleted from the grammar (and from the
+      stratum's phonologicalRules) "tak" gains the parse TAK|tak and "tag" loses its own. This is the reference's
+      answer for a form the rule would have changed; PanGloss's screen marks such a word `maybe` for the rule.
+    expect_fail: true
+    blocked_by: [prGradation]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  - word: kul
+    note: >-
+      KUL ("dig", posN) bare root: its "k" is word-initial, where prGradation's anchored first subrule leaves it at the
+      strong grade, so the rule applies with no change (the trace still names it) and the bare form parses. The control for
+      "tak": the same rule, a "k", and the same parse when the rule is deleted.
+    parses:
+      - signature: "KUL|kul"
+        gloss: dig
+        rules: [prGradation]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
   - word: guan
     note: GAN infixed with the intensive marker "-u-" after the first segment -- the discontinuous-morph positive/success control (no RequiredEnvironments at all, always succeeds), paired with etemig/esalig's negative circumfix demonstration below.
     parses:
