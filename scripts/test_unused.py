@@ -52,6 +52,12 @@ class Planted(unittest.TestCase):
         shape = '<LexicalEntry id="ePat" partOfSpeech="posN"><Allomorphs><Allomorph id="aPat"><PhoneticShape>[Zed]*</PhoneticShape></Allomorph></Allomorphs></LexicalEntry>'
         self.assertEqual(found(grammar={"extra_nc": nc, "extra_entry": shape}), [])
 
+    def test_the_empty_any_class_hcloader_writes_into_every_language_is_never_a_hit(self):
+        any_nc = '<FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>'
+        self.assertEqual(found(grammar={"extra_nc": any_nc}), [])
+        lower = '<FeatureNaturalClass id="ncAny"><Name>any</Name></FeatureNaturalClass>'
+        self.assertEqual(found(grammar={"extra_nc": lower}), [("FeatureNaturalClass", "ncAny")])
+
     def test_a_segment_is_a_hit_only_when_its_text_appears_nowhere(self):
         seg = '<SegmentDefinition id="sZ"><Representations><Representation>z</Representation></Representations></SegmentDefinition>'
         self.assertEqual(found(grammar={"extra_seg": seg}), [("SegmentDefinition", "sZ")])

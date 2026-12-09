@@ -21,6 +21,10 @@ kind, is whether grammar.xml and words.yaml alone can say, with no false positiv
         Has a MorphemeId, no signature of any default or variant run names that morpheme, no co-occurrence rule or other
         IDREF names its id, it is active, AND none of its allomorph shapes occurs in a word that expects no parse (an
         entry used only inside a refused word is the point of many cases, so that is ambiguous and not reported).
+    Exception: a FeatureNaturalClass named exactly "Any" with no feature value is never reported. HCLoader.Load adds
+        `new NaturalClass(FeatureStruct.New().Value) { Name = "Any" }` to every language it loads (FieldWorks
+        Src/LexText/ParserCore/HCLoader.cs, the `anyNC` lines of Load), so a fixture that carries one mirrors real FieldWorks output
+        whether or not a rule names it.
   Never reported (not decidable from grammar.xml and words.yaml alone):
     Allomorph (a signature names the morpheme, not the allomorph), AffixTemplate and Slot (a template with every slot
     optional applies with no rule showing), Stratum, CharacterDefinitionTable, MorphologicalSubrule and any rule
@@ -118,6 +122,8 @@ def unused(directory: Path, refs: dict, intended: frozenset = frozenset()) -> li
         if kind in ID_ONLY:
             name = (el.text if kind == "Symbol" else el.findtext("Name")) or ""
             if name.strip() and name.strip() in shapes_text:
+                continue
+            if kind == "FeatureNaturalClass" and name == "Any" and len(el) == 1:
                 continue
         if kind in TEXT_REACHED:
             reps = [(r.text or "") for r in el.iter("Representation")]
