@@ -13,7 +13,7 @@ language: RecursiveEndocentricCompounding
 inspired_by: ["synthetic recursive/self-feeding endocentric compounding probe (not modeling any real language)"]
 sources:
   - "docs/conformance/representative-typology-basis.md S1.2.1 (Compounding: recursive/self-feeding configuration)"
-requires: []
+requires: [morpher-settings]
 words:
   - word: tevi
     note: ROOT1 bare root, no compounding -- a plain control.
@@ -73,9 +73,48 @@ words:
       off, so a word is de-compounded once and never recursively re-compounded. The refusal is therefore
       attributed to that limit, not to cr1's application cap (compound-max-applications pins the cap).
       It is the fixture's load-bearing REFUSAL pin of the current behaviour, not a design goal.
-      The blocked_by entry below is kept as recorded; see fieldworks-parser-conformance#8.
+      The refusal belongs to a morpher setting, not to a rule, so the word names no blocked_by rule. The
+      variant three-roots below raises MaxRoots to 3 and the same word parses with cr1 applied twice, which
+      cr1's cap of 9 allows (fieldworks-parser-conformance#8).
     provenance: "stem-count limit (MaxStemCount default 2), PROTOCOL.md section 8"
     expect_fail: true
-    blocked_by: [cr1]
     exercises:
       - "CompoundingRule > recursion"
+
+variants:
+- name: three-roots
+  morpher:
+    MaxRoots: 3
+  words:
+  - word: tevi
+    parses:
+    - signature: ROOT1|tevi
+      rules: []
+    note: C# oracle observation with MaxRoots = 3.
+  - word: mafl
+    parses:
+    - signature: ROOT2|mafl
+      rules: []
+    note: C# oracle observation with MaxRoots = 3.
+  - word: isra
+    parses:
+    - signature: ROOT3|isra
+      rules: []
+    note: C# oracle observation with MaxRoots = 3.
+  - word: tevimafl
+    parses:
+    - signature: ROOT1+ROOT2|tevimafl
+      rules: [cr1]
+    note: C# oracle observation with MaxRoots = 3.
+  - word: maflisra
+    parses:
+    - signature: ROOT2+ROOT3|maflisra
+      rules: [cr1]
+    note: C# oracle observation with MaxRoots = 3.
+  - word: tevimaflisra
+    parses:
+    - signature: ROOT1+ROOT2+ROOT3|tevimaflisra
+      rules: [cr1, cr1]
+    note: >-
+      C# oracle observation with MaxRoots = 3: two applications of cr1, within its cap of 9. Mutation: with the
+      cap at 1 (and MaxRoots 3) the word has no analysis, so here the cap is what lets it parse.
