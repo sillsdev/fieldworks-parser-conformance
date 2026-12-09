@@ -2,6 +2,7 @@
 
     python3 scripts/suite.py check                 run every check (this is what CI runs)
     python3 scripts/suite.py generate [--out DIR]  write the derived files: both manifests, coverage.csv, rules.csv, labels.csv, core-tier.txt
+    python3 scripts/suite.py fix                   regenerate the counts, tier table, XAmple lists, bullet stubs and cell-README tables the docs repeat
     python3 scripts/suite.py status [--strict]     list the rows of status.yaml by upstream state
     python3 scripts/suite.py labels [LABEL]        print the label-to-words table (or one label's words); never committed
     python3 scripts/suite.py expand CASE           print a test case's words with generated no-parse words expanded
@@ -189,6 +190,7 @@ CHECKS = (
     ("FieldWorks witnesses are well formed", "check_fwdata"),
     ("Calibration families are well formed", "check_calibration"),
     ("docs/renames.tsv is a sound, append-only contract", "check_renames"),
+    ("Generated counts, tables and stubs are current (suite.py fix)", "fix"),
     ("Relative links resolve", "check_links"),
     ("No private paths, emails or user names", "privacy_lint"),
 )
@@ -213,6 +215,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="run every check")
+    sub.add_parser("fix", help="regenerate every derived count, table and stub in the docs (idempotent)")
     generate = sub.add_parser("generate", help="write the derived files")
     generate.add_argument("--out", default=str(ROOT / "generated"), help="directory to write into (default: generated/, untracked)")
     expand = sub.add_parser("expand", help="print a test case's expanded word list as JSON (the reference expander)")
@@ -225,6 +228,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.command == "check":
         return run_checks()
+    if args.command == "fix":
+        import fix
+
+        changed = fix.write()
+        for path in changed:
+            print(f"rewrote {path}")
+        print(f"fix: {len(changed)} files changed" if changed else "fix: nothing to change")
+        return 0
     if args.command == "generate":
         import derive
 

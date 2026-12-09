@@ -1,0 +1,87 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import fix
+from suite import ROOT
+
+SITES = (("a.md", r"^The list has (\d+) test cases: (\d+) languages", ("conformance", "languages")),)
+VALS = {"conformance": 10, "languages": 2}
+
+
+class CountSites(unittest.TestCase):
+    def test_rewrites_every_group_and_is_idempotent(self):
+        text = "x\nThe list has 3 test cases: 1 languages and more\n"
+        once, problems = fix.apply_sites("a.md", text, VALS, SITES)
+        self.assertEqual(once, "x\nThe list has 10 test cases: 2 languages and more\n")
+        self.assertEqual(problems, [])
+        self.assertEqual(fix.apply_sites("a.md", once, VALS, SITES)[0], once)
+
+    def test_a_site_that_matches_nothing_is_a_problem(self):
+        _, problems = fix.apply_sites("a.md", "nothing here", VALS, SITES)
+        self.assertEqual(len(problems), 1)
+
+    def test_other_files_are_untouched(self):
+        text = "The list has 3 test cases: 1 languages"
+        self.assertEqual(fix.apply_sites("b.md", text, VALS, SITES), (text, []))
+
+
+class SubsetListsAndStubs(unittest.TestCase):
+    SECTION = ("## Which engines run which grammars\n\n#### Conformance subset\n\nAll under x.\n\n"
+               "- `edge-cases/b`\n- `edge-cases/gone`\n- `edge-cases/a` (needs `morpher-settings`)\n\n"
+               "#### Stress subset\n\nAll under y.\n\n- `stress/edge-cases/s`\n")
+
+    def test_subset_list_keeps_order_drops_and_appends(self):
+        subsets = {"edge-cases/b": False, "edge-cases/a": False, "edge-cases/new": True, "stress/edge-cases/s": False}
+        out = fix.apply_subset_lists(self.SECTION, subsets)
+        self.assertIn("- `edge-cases/b`\n- `edge-cases/a`\n- `edge-cases/new` (needs `morpher-settings`)\n\n#### Stress", out)
+        self.assertNotIn("gone", out)
+        self.assertIn("- `stress/edge-cases/s`\n", out)
+        self.assertEqual(fix.apply_subset_lists(out, subsets), out)
+
+    def test_tags_follow_the_subset(self):
+        text = "- `edge-cases/a`: [XAmple] one.\n- `edge-cases/b`: two.\n- `edge-cases/c`: [XAmple] three.\n"
+        out = fix.apply_tags_and_stubs(text, {"edge-cases/a": True, "edge-cases/b": True, "edge-cases/c": False}, {}, ROOT)
+        self.assertEqual(out, "- `edge-cases/a`: [XAmple] one.\n- `edge-cases/b`: [XAmple] two.\n- `edge-cases/c`: three.\n")
+
+    def test_a_missing_case_gets_a_stub_from_its_header_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = root / "edge-cases" / "fresh"
+            case.mkdir(parents=True)
+            (case / "grammar.xml").write_text("<x/>", encoding="utf-8")
+            (case / "words.yaml").write_text(
+                "# What this pins: a thing happens. More detail follows.\nlanguage: Fresh\nwords:\n- word: ab\n  note: n\n- word: cd\n  note: n\n",
+                encoding="utf-8")
+            text = "- `edge-cases/old`: x.\n\n## Stress grammars\n\nrest\n"
+            tagged = {"edge-cases/old": False, "edge-cases/fresh": True}
+            out = fix.apply_tags_and_stubs(text, tagged, {"edge-cases/fresh": case}, root)
+            self.assertIn(fix.STUB_HEADING + "\n\n- `edge-cases/fresh`: [XAmple] a thing happens (2 words).\n\n## Stress grammars", out)
+            self.assertEqual(fix.apply_tags_and_stubs(out, tagged, {"edge-cases/fresh": case}, root), out)
+
+
+class WholeTree(unittest.TestCase):
+    def test_the_committed_tree_is_current(self):
+        self.assertEqual(fix.stale(), [])
+
+    def test_check_fails_with_the_hint_when_something_is_stale(self):
+        with mock.patch.object(fix, "stale", return_value=["README.md has stale generated content; " + fix.HINT]):
+            with mock.patch("builtins.print") as shown:
+                self.assertEqual(fix.main(), 1)
+        self.assertIn("python3 scripts/suite.py fix", "".join(str(c) for c in shown.call_args_list))
+
+    def test_a_stale_count_makes_fix_report_the_file(self):
+        real = (ROOT / "README.md").read_text(encoding="utf-8")
+        stale_text = real.replace("**217 conformance", "**999 conformance", 1)
+        original = Path.read_text
+
+        def fake(self, *a, **k):
+            return stale_text if self == ROOT / "README.md" else original(self, *a, **k)
+
+        with mock.patch.object(Path, "read_text", fake):
+            self.assertTrue(any("README.md" in p and "suite.py fix" in p for p in fix.stale()))
+
+
+if __name__ == "__main__":
+    unittest.main()
