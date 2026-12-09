@@ -1,181 +1,1032 @@
+#
+# Cell swapcompound (folded from metathesis-boundary-between-switches-compound, fpc#74, wave-2026-12-10): letters a→m, d→n, f→o, g→q, j→r, k→v, l→w, p→x, s→z, t→à, ids suffixed _swapcompound. The text below is its own header, in its own letters' source spelling.
+#
+# Cell ordercompound (folded from metathesis-boundary-morph-order-compound, fpc#74, wave-2026-12-10): letters a→á, d→â, f→ã, g→ä, p→å, s→æ, t→ç, ids suffixed _ordercompound. The text below is its own header, in its own letters' source spelling.
+#
+# Cell rtlprefix (folded from metathesis-boundary-right-to-left-prefix, fpc#74, wave-2026-12-10): letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï, ids suffixed _rtlprefix. The text below is its own header, in its own letters' source spelling.
+# Control: the same grammar with both rules leftToRightIterative (hc-conformance self-check, d492d100) parses ts, t+s as t+?s, gf, g+f as g+?f, and gives +ts, +gf no parse; that is the answer status.yaml records as intended for the right-to-left rows (sillsdev/machine#649).
+#
+# Cell rtlcontext (folded from metathesis-boundary-context-left-right-to-left, fpc#74, wave-2026-12-10): letters a→ð, b→ñ, d→ò, f→ó, g→ô, h→õ, j→ö, k→ø, l→ù, p→ú, s→û, t→ü, ids suffixed _rtlcontext. The text below is its own header, in its own letters' source spelling.
 language: MetathesisBoundaryNullPrefix
-requires: [phonology]
+requires:
+  - phonology
 words:
-  - word: "t"
-    note: >-
-      Root t, with or without the null prefix ^0+, which has no segment.
+  - word: t
+    note: '[cell nullprefix] Root t, with or without the null prefix ^0+, which has no segment.'
     parses:
-      - signature: "NUL+R0|[(^0)(*0)(&0)∅]?+?t"
-        rules: [NUL]
-      - signature: "R0|t"
+      - signature: NUL+R0|[(^0)(*0)(&0)∅]?+?t
+        rules:
+          - NUL
+      - signature: R0|t
         rules: []
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "+t"
-    note: >-
-      Null prefix spelled by its + boundary only.
+      - MetathesisRule > null prefix
+  - word: +t
+    note: '[cell nullprefix] Null prefix spelled by its + boundary only.'
     parses:
-      - signature: "NUL+R0|[(^0)(*0)(&0)∅]?+?t"
-        rules: [NUL]
+      - signature: NUL+R0|[(^0)(*0)(&0)∅]?+?t
+        rules:
+          - NUL
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "^0t"
-    note: >-
-      Null prefix spelled by its null marker only.
+      - MetathesisRule > null prefix
+  - word: ^0t
+    note: '[cell nullprefix] Null prefix spelled by its null marker only.'
     parses:
-      - signature: "NUL+R0|[(^0)(*0)(&0)∅]?+?t"
-        rules: [NUL]
+      - signature: NUL+R0|[(^0)(*0)(&0)∅]?+?t
+        rules:
+          - NUL
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "^0+t"
-    note: >-
-      Null prefix spelled in full.
+      - MetathesisRule > null prefix
+  - word: ^0+t
+    note: '[cell nullprefix] Null prefix spelled in full.'
     parses:
-      - signature: "NUL+R0|[(^0)(*0)(&0)∅]?+?t"
-        rules: [NUL]
+      - signature: NUL+R0|[(^0)(*0)(&0)∅]?+?t
+        rules:
+          - NUL
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "ta"
-    note: >-
-      Root ta, with or without the null prefix.
+      - MetathesisRule > null prefix
+  - word: ta
+    note: '[cell nullprefix] Root ta, with or without the null prefix.'
     parses:
-      - signature: "NUL+R1|[(^0)(*0)(&0)∅]?+?ta"
-        rules: [NUL]
-      - signature: "R1|ta"
+      - signature: NUL+R1|[(^0)(*0)(&0)∅]?+?ta
+        rules:
+          - NUL
+      - signature: R1|ta
         rules: []
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "tt"
-    note: >-
-      Root tt, with or without the null prefix.
+      - MetathesisRule > null prefix
+  - word: tt
+    note: '[cell nullprefix] Root tt, with or without the null prefix.'
     parses:
-      - signature: "NUL+R2|[(^0)(*0)(&0)∅]?+?tt"
-        rules: [NUL]
-      - signature: "R2|tt"
+      - signature: NUL+R2|[(^0)(*0)(&0)∅]?+?tt
+        rules:
+          - NUL
+      - signature: R2|tt
         rules: []
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "ats"
-    note: >-
-      Prefix as+ then root t, swapped to at+s; with the null prefix either outside as+ (NUL+PRE+R0) or between as+ and t. In the second case the boundaries + ^0 + are skipped after s and join s's group; only segments move, so t moves in front of them and C# lists the null prefix after the root (PRE+R0+NUL).
+      - MetathesisRule > null prefix
+  - word: ats
+    note: '[cell nullprefix] Prefix as+ then root t, swapped to at+s; with the null prefix either outside as+ (NUL+PRE+R0) or between as+ and t. In the second case the boundaries + ^0 + are skipped after s and join s''s group; only segments move, so t moves in front of them and C# lists the null prefix after the root (PRE+R0+NUL).'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
-      - signature: "PRE+R0|at+?s"
-        rules: [PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
+      - signature: PRE+R0|at+?s
+        rules:
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at+s"
-    note: >-
-      The same three analyses with one boundary written.
+      - MetathesisRule > null prefix
+  - word: at+s
+    note: '[cell nullprefix] The same three analyses with one boundary written.'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
-      - signature: "PRE+R0|at+?s"
-        rules: [PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
+      - signature: PRE+R0|at+?s
+        rules:
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at++s"
-    note: >-
-      Both boundaries written between t and s: only the analysis with the null prefix carried past the root fits.
+      - MetathesisRule > null prefix
+  - word: at++s
+    note: '[cell nullprefix] Both boundaries written between t and s: only the analysis with the null prefix carried past the root fits.'
     parses:
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at^0s"
-    note: >-
-      The null marker written between t and s: only PRE+R0+NUL fits.
+      - MetathesisRule > null prefix
+  - word: at^0s
+    note: '[cell nullprefix] The null marker written between t and s: only PRE+R0+NUL fits.'
     parses:
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at^0+s"
-    note: >-
-      The null marker and its boundary written between t and s.
+      - MetathesisRule > null prefix
+  - word: at^0+s
+    note: '[cell nullprefix] The null marker and its boundary written between t and s.'
     parses:
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at+^0+s"
-    note: >-
-      Every boundary of the moved run written between t and s.
+      - MetathesisRule > null prefix
+  - word: at+^0+s
+    note: '[cell nullprefix] Every boundary of the moved run written between t and s.'
     parses:
-      - signature: "PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s"
-        rules: [PRE, NUL, pr1]
+      - signature: PRE+R0+NUL|at+?[(^0)(*0)(&0)∅]?+?s
+        rules:
+          - PRE
+          - NUL
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "+ats"
-    note: >-
-      The null prefix written first: only NUL+PRE+R0 fits.
+      - MetathesisRule > null prefix
+  - word: +ats
+    note: '[cell nullprefix] The null prefix written first: only NUL+PRE+R0 fits.'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "^0ats"
-    note: >-
-      The null marker written first.
+      - MetathesisRule > null prefix
+  - word: ^0ats
+    note: '[cell nullprefix] The null marker written first.'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "^0+ats"
-    note: >-
-      The null prefix written first in full.
+      - MetathesisRule > null prefix
+  - word: ^0+ats
+    note: '[cell nullprefix] The null prefix written first in full.'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "+at+s"
-    note: >-
-      The null prefix written first and t moved in front of the as+ boundary.
+      - MetathesisRule > null prefix
+  - word: +at+s
+    note: '[cell nullprefix] The null prefix written first and t moved in front of the as+ boundary.'
     parses:
-      - signature: "NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s"
-        rules: [NUL, PRE, pr1]
+      - signature: NUL+PRE+R0|[(^0)(*0)(&0)∅]?+?at+?s
+        rules:
+          - NUL
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "atsa"
-    note: >-
-      Prefix as+ then root ta: the same three analyses as ats.
+      - MetathesisRule > null prefix
+  - word: atsa
+    note: '[cell nullprefix] Prefix as+ then root ta: the same three analyses as ats.'
     parses:
-      - signature: "NUL+PRE+R1|[(^0)(*0)(&0)∅]?+?at+?sa"
-        rules: [NUL, PRE, pr1]
-      - signature: "PRE+R1+NUL|at+?[(^0)(*0)(&0)∅]?+?sa"
-        rules: [PRE, NUL, pr1]
-      - signature: "PRE+R1|at+?sa"
-        rules: [PRE, pr1]
+      - signature: NUL+PRE+R1|[(^0)(*0)(&0)∅]?+?at+?sa
+        rules:
+          - NUL
+          - PRE
+          - pr1
+      - signature: PRE+R1+NUL|at+?[(^0)(*0)(&0)∅]?+?sa
+        rules:
+          - PRE
+          - NUL
+          - pr1
+      - signature: PRE+R1|at+?sa
+        rules:
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "at+sa"
-    note: >-
-      The same with one boundary written.
+      - MetathesisRule > null prefix
+  - word: at+sa
+    note: '[cell nullprefix] The same with one boundary written.'
     parses:
-      - signature: "NUL+PRE+R1|[(^0)(*0)(&0)∅]?+?at+?sa"
-        rules: [NUL, PRE, pr1]
-      - signature: "PRE+R1+NUL|at+?[(^0)(*0)(&0)∅]?+?sa"
-        rules: [PRE, NUL, pr1]
-      - signature: "PRE+R1|at+?sa"
-        rules: [PRE, pr1]
+      - signature: NUL+PRE+R1|[(^0)(*0)(&0)∅]?+?at+?sa
+        rules:
+          - NUL
+          - PRE
+          - pr1
+      - signature: PRE+R1+NUL|at+?[(^0)(*0)(&0)∅]?+?sa
+        rules:
+          - PRE
+          - NUL
+          - pr1
+      - signature: PRE+R1|at+?sa
+        rules:
+          - PRE
+          - pr1
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "as+t"
-    note: >-
-      Never a surface: the obligatory rule rewrites s+t, and C# rejects it.
+      - MetathesisRule > null prefix
+  - word: as+t
+    note: '[cell nullprefix] Never a surface: the obligatory rule rewrites s+t, and C# rejects it.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > null prefix"
-  - word: "ast"
-    note: >-
-      Never a surface: the obligatory rule rewrites it, and C# rejects it.
+      - MetathesisRule > null prefix
+  - word: ast
+    note: '[cell nullprefix] Never a surface: the obligatory rule rewrites it, and C# rejects it.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > null prefix"
+      - MetathesisRule > null prefix
+  - word: x
+    note: '[cell swapcompound] [cell compound] Root p alone: no compound, so no switch pair exists.'
+    parses:
+      - signature: Y_compound_swapcompound|x
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: à
+    note: '[cell swapcompound] [cell compound] Root t alone: no compound, so no switch pair exists.'
+    parses:
+      - signature: Z_compound_swapcompound|à
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: xx
+    note: '[cell swapcompound] [cell compound] Compound of p and p: no t-then-p pair, so nothing swaps.'
+    parses:
+      - signature: Y_compound_swapcompound|x+?x
+        rules:
+          - cr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: xà
+    note: '[cell swapcompound] [cell compound] Surface of the compound t then p with a junction boundary between the switches: the swap steps over the boundary and lists the morphs in surface order (Y+Z); C# returns the analysis twice.'
+    parses:
+      - signature: Y_compound_swapcompound+Z_compound_swapcompound|x+?à
+        rules:
+          - cr1_compound_swapcompound
+          - pr1_compound_swapcompound
+      - signature: Y_compound_swapcompound+Z_compound_swapcompound|x+?à
+        rules:
+          - cr1_compound_swapcompound
+          - pr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: àà
+    note: '[cell swapcompound] [cell compound] Compound of t and t: no p after the t, so nothing swaps.'
+    parses:
+      - signature: Z_compound_swapcompound|à+?à
+        rules:
+          - cr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: x+x
+    note: '[cell swapcompound] [cell compound] Compound of p and p with the junction boundary written: no swap.'
+    parses:
+      - signature: Y_compound_swapcompound|x+?x
+        rules:
+          - cr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: x+à
+    note: '[cell swapcompound] [cell compound] The pt surface with the junction boundary written: the same two analyses as pt.'
+    parses:
+      - signature: Y_compound_swapcompound+Z_compound_swapcompound|x+?à
+        rules:
+          - cr1_compound_swapcompound
+          - pr1_compound_swapcompound
+      - signature: Y_compound_swapcompound+Z_compound_swapcompound|x+?à
+        rules:
+          - cr1_compound_swapcompound
+          - pr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: à+à
+    note: '[cell swapcompound] [cell compound] Compound of t and t with the junction boundary written: no swap.'
+    parses:
+      - signature: Z_compound_swapcompound|à+?à
+        rules:
+          - cr1_compound_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: àx
+    note: '[cell swapcompound] [cell compound] Never a surface: the obligatory rule rewrites tp to pt, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: à+x
+    note: '[cell swapcompound] [cell compound] Never a surface: the obligatory rule rewrites t+p to p+t, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: n
+    note: '[cell swapcompound] [cell marker] Root p alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Y_marker_swapcompound|n
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: q
+    note: '[cell swapcompound] [cell marker] Root t alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Z_marker_swapcompound|q
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: qo
+    note: '[cell swapcompound] [cell marker] The rule writes a boundary marker between the switches and the prefix carries two boundaries: the swap steps over both and they stay between the swapped segments.'
+    parses:
+      - signature: Z_marker_swapcompound+PRE_marker_swapcompound|q+?+?o
+        rules:
+          - PRE_marker_swapcompound
+          - pr1_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: q+o
+    note: '[cell swapcompound] [cell marker] The same surface with one boundary written: C# accepts it.'
+    parses:
+      - signature: Z_marker_swapcompound+PRE_marker_swapcompound|q+?+?o
+        rules:
+          - PRE_marker_swapcompound
+          - pr1_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: q++o
+    note: '[cell swapcompound] [cell marker] The same surface with both boundaries written: C# accepts it.'
+    parses:
+      - signature: Z_marker_swapcompound+PRE_marker_swapcompound|q+?+?o
+        rules:
+          - PRE_marker_swapcompound
+          - pr1_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: 'on'
+    note: '[cell swapcompound] [cell marker] Prefix s then root p: p is not a switch target, so nothing swaps (PRE+Y).'
+    parses:
+      - signature: PRE_marker_swapcompound+Y_marker_swapcompound|o+?+?n
+        rules:
+          - PRE_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: o+n
+    note: '[cell swapcompound] [cell marker] Prefix s, one boundary, root p: no swap.'
+    parses:
+      - signature: PRE_marker_swapcompound+Y_marker_swapcompound|o+?+?n
+        rules:
+          - PRE_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: o++n
+    note: '[cell swapcompound] [cell marker] Prefix s, both boundaries, root p: no swap.'
+    parses:
+      - signature: PRE_marker_swapcompound+Y_marker_swapcompound|o+?+?n
+        rules:
+          - PRE_marker_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: oq
+    note: '[cell swapcompound] [cell marker] Never a surface: the obligatory rule rewrites st to ts, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: o+q
+    note: '[cell swapcompound] [cell marker] Never a surface: the obligatory rule rewrites s+t to t+s, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: r
+    note: '[cell swapcompound] [cell prefix] Root p alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Y_prefix_swapcompound|r
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: w
+    note: '[cell swapcompound] [cell prefix] Root t alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Z_prefix_swapcompound|w
+        rules: []
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: wv
+    note: '[cell swapcompound] [cell prefix] Surface of prefix s, a morph boundary, then root t: the switches are split by the boundary, the swap steps over it and the boundary stays between the swapped segments (t+?s).'
+    parses:
+      - signature: Z_prefix_swapcompound+PRE_prefix_swapcompound|w+?v
+        rules:
+          - PRE_prefix_swapcompound
+          - pr1_prefix_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: vr
+    note: '[cell swapcompound] [cell prefix] Prefix s then root p: p is not a switch target, so nothing swaps (PRE+Y).'
+    parses:
+      - signature: PRE_prefix_swapcompound+Y_prefix_swapcompound|v+?r
+        rules:
+          - PRE_prefix_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: w+v
+    note: '[cell swapcompound] [cell prefix] The same surface with the boundary written: C# accepts it and the boundary stays between the swapped segments.'
+    parses:
+      - signature: Z_prefix_swapcompound+PRE_prefix_swapcompound|w+?v
+        rules:
+          - PRE_prefix_swapcompound
+          - pr1_prefix_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: v+r
+    note: '[cell swapcompound] [cell prefix] Prefix s, boundary, root p: no swap, and the written boundary is the prefix boundary (PRE+Y).'
+    parses:
+      - signature: PRE_prefix_swapcompound+Y_prefix_swapcompound|v+?r
+        rules:
+          - PRE_prefix_swapcompound
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: vw
+    note: '[cell swapcompound] [cell prefix] Never a surface: the obligatory rule rewrites st to ts, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: v+w
+    note: '[cell swapcompound] [cell prefix] Never a surface: the obligatory rule rewrites s+t to t+s, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary between the switched segments
+  - word: å
+    note: '[cell ordercompound] [cell compound] Root p alone: no compound, so no switch pair exists.'
+    parses:
+      - signature: Y_compound_ordercompound|å
+        rules: []
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: ç
+    note: '[cell ordercompound] [cell compound] Root t alone: no compound, so no switch pair exists.'
+    parses:
+      - signature: Z_compound_ordercompound|ç
+        rules: []
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: åå
+    note: '[cell ordercompound] [cell compound] Compound of p and p: neither order forms the t-then-p switch pair, so nothing swaps.'
+    parses:
+      - signature: Y_compound_ordercompound|åå
+        rules:
+          - cr1_compound_ordercompound
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: åç
+    note: '[cell ordercompound] [cell compound] Surface of the compound t then p with no boundary written: the swap crosses the compound junction and the morphs are listed in surface order (Y+Z); C# returns the analysis twice.'
+    parses:
+      - signature: Y_compound_ordercompound+Z_compound_ordercompound|åç
+        rules:
+          - cr1_compound_ordercompound
+          - pr1_compound_ordercompound
+      - signature: Y_compound_ordercompound+Z_compound_ordercompound|åç
+        rules:
+          - cr1_compound_ordercompound
+          - pr1_compound_ordercompound
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: çç
+    note: '[cell ordercompound] [cell compound] Compound of t and t: no p after the t, so nothing swaps.'
+    parses:
+      - signature: Z_compound_ordercompound|çç
+        rules:
+          - cr1_compound_ordercompound
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: â
+    note: '[cell ordercompound] [cell prefix-root] Root p alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Y_prefix-root_ordercompound|â
+        rules: []
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: ä
+    note: '[cell ordercompound] [cell prefix-root] Root t alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Z_prefix-root_ordercompound|ä
+        rules: []
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: äã
+    note: '[cell ordercompound] [cell prefix-root] Underlying prefix s then root t with no boundary written: the swap crosses the morph boundary, so the analysis lists the root first (Z+PRE), in surface order.'
+    parses:
+      - signature: Z_prefix-root_ordercompound+PRE_prefix-root_ordercompound|äã
+        rules:
+          - PRE_prefix-root_ordercompound
+          - pr1_prefix-root_ordercompound
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: ãâ
+    note: '[cell ordercompound] [cell prefix-root] Prefix s then root p: p is not a switch target, so nothing swaps and the order stays PRE+Y.'
+    parses:
+      - signature: PRE_prefix-root_ordercompound+Y_prefix-root_ordercompound|ãâ
+        rules:
+          - PRE_prefix-root_ordercompound
+    exercises:
+      - MetathesisRule > morph order across the switch
+  - word: í
+    note: '[cell rtlprefix] [cell prefix] Root p alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Y_prefix_rtlprefix|í
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ï
+    note: '[cell rtlprefix] [cell prefix] Root t alone: no prefix, so no switch pair exists.'
+    parses:
+      - signature: Z_prefix_rtlprefix|ï
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ïî
+    note: '[cell rtlprefix] [cell prefix] Right-to-left rule on prefix s, boundary, root t. The reference gives +?ts: its traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair. A fixed Machine keeps the boundary between the switches (t+?s); status.yaml records that (sillsdev/machine#649).'
+    parses:
+      - signature: PRE_prefix_rtlprefix+Z_prefix_rtlprefix|+?ïî
+        rules:
+          - PRE_prefix_rtlprefix
+          - pr1_prefix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: +ïî
+    note: '[cell rtlprefix] [cell prefix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
+    parses:
+      - signature: PRE_prefix_rtlprefix+Z_prefix_rtlprefix|+?ïî
+        rules:
+          - PRE_prefix_rtlprefix
+          - pr1_prefix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: îí
+    note: '[cell rtlprefix] [cell prefix] Prefix s then root p: p is not a switch target, so nothing swaps (PRE+Y).'
+    parses:
+      - signature: PRE_prefix_rtlprefix+Y_prefix_rtlprefix|î+?í
+        rules:
+          - PRE_prefix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: î+í
+    note: '[cell rtlprefix] [cell prefix] Prefix s, boundary, root p: no swap.'
+    parses:
+      - signature: PRE_prefix_rtlprefix+Y_prefix_rtlprefix|î+?í
+        rules:
+          - PRE_prefix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: îè
+    note: '[cell rtlprefix] [cell prefix] Prefix s then root a: a is not a switch target, so nothing swaps (PRE+X).'
+    parses:
+      - signature: PRE_prefix_rtlprefix+X_prefix_rtlprefix|î+?è
+        rules:
+          - PRE_prefix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ï+î
+    note: '[cell rtlprefix] The reference rejects it: its right-to-left traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair, so it cannot stay between the swapped segments. A fixed Machine keeps the boundary between them and parses this word (sillsdev/machine#649; status.yaml).'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: îï
+    note: '[cell rtlprefix] [cell prefix] Never a surface: the obligatory rule rewrites st to ts, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: î+ï
+    note: '[cell rtlprefix] [cell prefix] Never a surface: the obligatory rule rewrites s+t to +ts, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ê
+    note: '[cell rtlprefix] [cell suffix] Root p alone: no suffix, so no switch pair exists.'
+    parses:
+      - signature: Y_suffix_rtlprefix|ê
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ë
+    note: '[cell rtlprefix] [cell suffix] Root s alone: no suffix, so no switch pair exists.'
+    parses:
+      - signature: Z_suffix_rtlprefix|ë
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: éì
+    note: '[cell rtlprefix] [cell suffix] Root a then suffix t: t is not preceded by a switch target, so nothing swaps (X+PRE).'
+    parses:
+      - signature: X_suffix_rtlprefix+PRE_suffix_rtlprefix|é+?ì
+        rules:
+          - PRE_suffix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: é+ì
+    note: '[cell rtlprefix] [cell suffix] Root a, boundary, suffix t: no swap.'
+    parses:
+      - signature: X_suffix_rtlprefix+PRE_suffix_rtlprefix|é+?ì
+        rules:
+          - PRE_suffix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ìë
+    note: '[cell rtlprefix] [cell suffix] Right-to-left rule on root s, boundary, suffix t. The reference gives +?gf (suffix listed before the root): the boundary moves ahead of the pair. A fixed Machine keeps it between the switches (g+?f); status.yaml records that (sillsdev/machine#649).'
+    parses:
+      - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|+?ìë
+        rules:
+          - PRE_suffix_rtlprefix
+          - pr1_suffix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: +ìë
+    note: '[cell rtlprefix] [cell suffix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
+    parses:
+      - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|+?ìë
+        rules:
+          - PRE_suffix_rtlprefix
+          - pr1_suffix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ì+ë
+    note: '[cell rtlprefix] [cell suffix] The surface with the boundary between the switches, where a fixed Machine puts it (sillsdev/machine#649; status.yaml). The reference rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: êì
+    note: '[cell rtlprefix] [cell suffix] Root p then suffix t: no swap (Y+PRE).'
+    parses:
+      - signature: Y_suffix_rtlprefix+PRE_suffix_rtlprefix|ê+?ì
+        rules:
+          - PRE_suffix_rtlprefix
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ìé
+    note: '[cell rtlprefix] [cell suffix] Never a surface in this grammar: no root or affix makes it, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ð
+    note: '[cell rtlcontext] [cell left-right-to-left] Root a alone: no s-t pair, nothing swaps.'
+    parses:
+      - signature: X_left-right-to-left_rtlcontext|ð
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ú
+    note: '[cell rtlcontext] [cell left-right-to-left] Root p alone: nothing swaps.'
+    parses:
+      - signature: Y_left-right-to-left_rtlcontext|ú
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ûü
+    note: '[cell rtlcontext] [cell left-right-to-left] Root st alone: the rule needs a preceding a, so st is not swapped.'
+    parses:
+      - signature: Z_left-right-to-left_rtlcontext|ûü
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ðð
+    note: '[cell rtlcontext] [cell left-right-to-left] Prefix a+ with root a: no s-t pair (PRE+X).'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+X_left-right-to-left_rtlcontext|ð+?ð
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ðú
+    note: '[cell rtlcontext] [cell left-right-to-left] Prefix a+ with root p: no s-t pair (PRE+Y).'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+Y_left-right-to-left_rtlcontext|ð+?ú
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ð+ð
+    note: '[cell rtlcontext] [cell left-right-to-left] Prefix a, boundary, root a: the boundary is optional on the surface.'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+X_left-right-to-left_rtlcontext|ð+?ð
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ð+ú
+    note: '[cell rtlcontext] [cell left-right-to-left] Prefix a, boundary, root p.'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+Y_left-right-to-left_rtlcontext|ð+?ú
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ðüû
+    note: '[cell rtlcontext] [cell left-right-to-left] Right-to-left rule a _ [s t] over prefix a+ and root st: traversal meets t, then s, then steps over the boundary. The reference gives that skipped boundary to s''s group, so the swap moves it after t and the surface is at+s (the row records that). A fixed Machine keeps the boundary ahead of the pair, as the reference''s own leftToRightIterative control does (a+ts); status.yaml records that as intended (sillsdev/machine#649).'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ðü+?û
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+          - pr1_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ðü+û
+    note: '[cell rtlcontext] [cell left-right-to-left] The surface with the boundary written before s: the reference accepts it because of the group it gives the boundary (see ats); a fixed Machine gives no parse (status.yaml, sillsdev/machine#649).'
+    parses:
+      - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ðü+?û
+        rules:
+          - PRE_left-right-to-left_rtlcontext
+          - pr1_left-right-to-left_rtlcontext
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ð+üû
+    note: '[cell rtlcontext] [cell left-right-to-left] The boundary left after the context, where a+st puts it. The reference rejects it because of the group it gives the boundary (see ats); a fixed Machine parses it as ats (status.yaml, sillsdev/machine#649).'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ð+ûü
+    note: '[cell rtlcontext] [cell left-right-to-left] Never a surface: the obligatory rule rewrites a+st, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ðûü
+    note: '[cell rtlcontext] [cell left-right-to-left] Never a surface: the obligatory rule rewrites it, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ñ
+    note: '[cell rtlcontext] [cell right] Root a alone: no s-t pair, nothing swaps.'
+    parses:
+      - signature: X_right_rtlcontext|ñ
+        rules: []
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ò
+    note: '[cell rtlcontext] [cell right] Root p alone: nothing swaps.'
+    parses:
+      - signature: Y_right_rtlcontext|ò
+        rules: []
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: óô
+    note: '[cell rtlcontext] [cell right] Root st alone: the rule needs a following a, so st is not swapped.'
+    parses:
+      - signature: Z_right_rtlcontext|óô
+        rules: []
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ññ
+    note: '[cell rtlcontext] [cell right] Root a with suffix +a: no s-t pair (X+SUF).'
+    parses:
+      - signature: X_right_rtlcontext+SUF_right_rtlcontext|ñ+?ñ
+        rules:
+          - SUF_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: òñ
+    note: '[cell rtlcontext] [cell right] Root p with suffix +a: no s-t pair (Y+SUF).'
+    parses:
+      - signature: Y_right_rtlcontext+SUF_right_rtlcontext|ò+?ñ
+        rules:
+          - SUF_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ñ+ñ
+    note: '[cell rtlcontext] [cell right] Root a, boundary, suffix a: the boundary is optional on the surface.'
+    parses:
+      - signature: X_right_rtlcontext+SUF_right_rtlcontext|ñ+?ñ
+        rules:
+          - SUF_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ò+ñ
+    note: '[cell rtlcontext] [cell right] Root p, boundary, suffix a.'
+    parses:
+      - signature: Y_right_rtlcontext+SUF_right_rtlcontext|ò+?ñ
+        rules:
+          - SUF_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ôóñ
+    note: '[cell rtlcontext] [cell right] Root st before suffix +a: the right context a is reached across the boundary, and C# gives the skipped boundary to t''s group, the switch matched before it; only segments move, so s moves after t and the boundary and the surface is t+sa.'
+    parses:
+      - signature: Z_right_rtlcontext+SUF_right_rtlcontext|ô+?óñ
+        rules:
+          - SUF_right_rtlcontext
+          - pr1_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ô+óñ
+    note: '[cell rtlcontext] [cell right] The same analysis with the moved boundary written after t: C# accepts it.'
+    parses:
+      - signature: Z_right_rtlcontext+SUF_right_rtlcontext|ô+?óñ
+        rules:
+          - SUF_right_rtlcontext
+          - pr1_right_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ôó+ñ
+    note: '[cell rtlcontext] [cell right] The boundary left before the context, where the pre-fix Rust HC put it: C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: óô+ñ
+    note: '[cell rtlcontext] [cell right] Never a surface: the obligatory rule rewrites st+a, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: óôñ
+    note: '[cell rtlcontext] [cell right] Never a surface: the obligatory rule rewrites it, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øù
+    note: '[cell rtlcontext] [cell segments] R0 is underlying st; nothing swaps: C# gives R0|st.'
+    parses:
+      - signature: R0_segments_rtlcontext|øù
+        rules: []
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: öøù
+    note: '[cell rtlcontext] [cell segments] R1 is underlying pst; nothing swaps: C# gives R1|pst.'
+    parses:
+      - signature: R1_segments_rtlcontext|öøù
+        rules: []
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øùõ
+    note: '[cell rtlcontext] [cell segments] R0+SUF0 is underlying st+a; nothing swaps: C# gives R0+SUF0|st+?a.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext|øù+?õ
+        rules:
+          - SUF0_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øùö
+    note: '[cell rtlcontext] [cell segments] R0+SUF1 is underlying st+p; nothing swaps: C# gives R0+SUF1|st+?p.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF1_segments_rtlcontext|øù+?ö
+        rules:
+          - SUF1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øù+õ
+    note: '[cell rtlcontext] [cell segments] R0+SUF0 is underlying st+a; nothing swaps: C# gives R0+SUF0|st+?a.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext|øù+?õ
+        rules:
+          - SUF0_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øù+ö
+    note: '[cell rtlcontext] [cell segments] R0+SUF1 is underlying st+p; nothing swaps: C# gives R0+SUF1|st+?p.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF1_segments_rtlcontext|øù+?ö
+        rules:
+          - SUF1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øùöõ
+    note: '[cell rtlcontext] [cell segments] R0+SUF1+SUF0 is underlying st+p+a; nothing swaps: C# gives R0+SUF1+SUF0|st+?p+?a.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF1_segments_rtlcontext+SUF0_segments_rtlcontext|øù+?ö+?õ
+        rules:
+          - SUF1_segments_rtlcontext
+          - SUF0_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ùøõö
+    note: '[cell rtlcontext] [cell segments] R0+SUF0+SUF1 is underlying st+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF0+SUF1|t+?sa+?p. R0+SUF2 is underlying st+ap; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF2|t+?sap.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|ù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+      - signature: R0_segments_rtlcontext+SUF2_segments_rtlcontext|ù+?øõö
+        rules:
+          - SUF2_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ù+øõö
+    note: '[cell rtlcontext] [cell segments] R0+SUF0+SUF1 is underlying st+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF0+SUF1|t+?sa+?p. R0+SUF2 is underlying st+ap; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF2|t+?sap.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|ù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+      - signature: R0_segments_rtlcontext+SUF2_segments_rtlcontext|ù+?øõö
+        rules:
+          - SUF2_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ùøõ+ö
+    note: '[cell rtlcontext] [cell segments] R0+SUF0+SUF1 is underlying st+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF0+SUF1|t+?sa+?p.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|ù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ù+øõ+ö
+    note: '[cell rtlcontext] [cell segments] R0+SUF0+SUF1 is underlying st+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF0+SUF1|t+?sa+?p.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|ù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: öùøõö
+    note: '[cell rtlcontext] [cell segments] R1+SUF0+SUF1 is underlying pst+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R1+SUF0+SUF1|pt+?sa+?p. R1+SUF2 is underlying pst+ap; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R1+SUF2|pt+?sap.'
+    parses:
+      - signature: R1_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|öù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+      - signature: R1_segments_rtlcontext+SUF2_segments_rtlcontext|öù+?øõö
+        rules:
+          - SUF2_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: öù+øõö
+    note: '[cell rtlcontext] [cell segments] R1+SUF0+SUF1 is underlying pst+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R1+SUF0+SUF1|pt+?sa+?p. R1+SUF2 is underlying pst+ap; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R1+SUF2|pt+?sap.'
+    parses:
+      - signature: R1_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|öù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+      - signature: R1_segments_rtlcontext+SUF2_segments_rtlcontext|öù+?øõö
+        rules:
+          - SUF2_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: öù+øõ+ö
+    note: '[cell rtlcontext] [cell segments] R1+SUF0+SUF1 is underlying pst+a+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R1+SUF0+SUF1|pt+?sa+?p.'
+    parses:
+      - signature: R1_segments_rtlcontext+SUF0_segments_rtlcontext+SUF1_segments_rtlcontext|öù+?øõ+?ö
+        rules:
+          - SUF0_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ùøõöõ
+    note: '[cell rtlcontext] [cell segments] R0+SUF2+SUF0 is underlying st+ap+a; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF2+SUF0|t+?sap+?a.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF2_segments_rtlcontext+SUF0_segments_rtlcontext|ù+?øõö+?õ
+        rules:
+          - SUF2_segments_rtlcontext
+          - SUF0_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ùøõöö
+    note: '[cell rtlcontext] [cell segments] R0+SUF2+SUF1 is underlying st+ap+p; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF2+SUF1|t+?sap+?p.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF2_segments_rtlcontext+SUF1_segments_rtlcontext|ù+?øõö+?ö
+        rules:
+          - SUF2_segments_rtlcontext
+          - SUF1_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ù+øõö+õ
+    note: '[cell rtlcontext] [cell segments] R0+SUF2+SUF0 is underlying st+ap+a; the root s and t swap before the context a p; only segments move, and the root''s boundary closes the group of t, so s lands after that boundary: C# gives R0+SUF2+SUF0|t+?sap+?a.'
+    parses:
+      - signature: R0_segments_rtlcontext+SUF2_segments_rtlcontext+SUF0_segments_rtlcontext|ù+?øõö+?õ
+        rules:
+          - SUF2_segments_rtlcontext
+          - SUF0_segments_rtlcontext
+          - pr1_segments_rtlcontext
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øùõö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øù+õö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øùõ+ö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øù+õ+ö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: øõö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
+  - word: ùõøö
+    note: '[cell rtlcontext] [cell segments] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > boundary in the switch context
