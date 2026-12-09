@@ -54,6 +54,17 @@ def case_variants() -> dict:
     return found
 
 
+# Checks no census row refines (the names the machine gate's `check/<name>` offences carry).
+NAMED_CHECKS = frozenset({"check/language-foot-features", "check/mpr-feature-groups"})
+SHAPES = ROOT / "fieldworks-writable-shapes.tsv"
+
+
+def census_keys(path=SHAPES) -> set:
+    """The keys a row's `shapes` may list: `<kind>/<member>` of every census row, plus the named checks."""
+    lines = path.read_text(encoding="utf-8").splitlines()[1:]
+    return {"/".join(line.split("\t")[:2]) for line in lines if line} | NAMED_CHECKS
+
+
 def _set_classes(signature: str) -> str:
     """A signature with the members of each bracketed class sorted: PROTOCOL.md section 4 compares them as a set.
     A member is one character or a parenthesized multi-character segment such as `(ch)`, which stays whole."""
@@ -101,7 +112,7 @@ def ruling_problems(row: dict) -> list:
     return found
 
 
-def problems(path=STATUS, cases=None, variants=None) -> list:
+def problems(path=STATUS, cases=None, variants=None, shapes=None) -> list:
     from jsonschema import Draft202012Validator
 
     if not path.is_file():
@@ -117,6 +128,7 @@ def problems(path=STATUS, cases=None, variants=None) -> list:
         return found
     variants = case_variants() if cases is None and variants is None else (variants or {})
     cases = test_cases() if cases is None else cases
+    shapes = census_keys() if shapes is None else shapes
     seen = set()
     for row in data["exceptions"]:
         where = (f"status.yaml: {row['case']}" + (f" word {row['word']!r}" if "word" in row else "")
@@ -135,6 +147,8 @@ def problems(path=STATUS, cases=None, variants=None) -> list:
                 found.append(f"{where}: the variant has no such word")
             else:
                 found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], expected))
+        found.extend(f"{where}: shapes lists {k!r}, which is no census row of fieldworks-writable-shapes.tsv "
+                     f"(<kind>/<member>) and no named check" for k in row.get("shapes", []) if k not in shapes)
         found.extend(f"{where}: {m}" for m in ruling_problems(row))
         key = (row["case"], row.get("word"), row.get("variant"), row["ref"])
         if key in seen:
@@ -145,13 +159,14 @@ def problems(path=STATUS, cases=None, variants=None) -> list:
 
 def entry(row: dict) -> dict:
     """A row as scripts/upstream.py reads an upstream entry."""
-    return {"ref": row["ref"], "kind": row["ref_type"], "head": row.get("head"), "affects": row["affects"], "note": row["reason"]}
+    return {"ref": row["ref"], "kind": row["ref_type"], "head": row.get("head"), "affects": row["affects"], "note": row["reason"],
+            "shapes": row.get("shapes")}
 
 
 def report(machine_checkout=None, strict=False, rows=None, resolver=resolve, check=problems) -> int:
     """Print every row by state. Exit 0 always; with strict, 1 when any row is merged, closed-unmerged, issue-closed or
     rejected, when a GitHub ref could not be read (each such row is named with the fix), or when `check()` finds a
-    problem in the file (a `variant` the test case does not define). A Jira row with
+    problem in the file (a `variant` the test case does not define, a `shapes` key no census row names). A Jira row with
     no credentials stays pending and gets one warning line."""
     rows = load() if rows is None else rows
     broken = check() if strict else []

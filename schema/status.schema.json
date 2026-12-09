@@ -24,13 +24,15 @@
           "affects": { "enum": ["engine", "loader"], "description": "engine: the reference lacks the behaviour. loader: only FieldWorks HCLoader lacks it." },
           "reason": { "type": "string", "minLength": 1 },
           "variant": { "type": "string", "pattern": "^[a-z0-9-]+$", "not": { "const": "default" }, "description": "A word row only: the name of a `variants` entry of the test case's words.yaml. The row then grades that variant's run of the word, whose `intended` must differ from that run's expected result, instead of the default run. Absent: the default run." },
+          "shapes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "A whole-test-case `affects: loader` row only: the never-written shapes the row covers, by census key (`<kind>/<member>` of a fieldworks-writable-shapes.tsv row, such as `derivational-rule/subrule/RequiredEnvironments`) or by the name of a check no row refines (`check/<name>`, PROTOCOL.md section 12). A consumer exempts only these and fails on any other never-written shape of the test case. Absent: every shape of the test case, as before." },
           "intended": { "type": "string", "minLength": 1, "description": "The answer the reference should give, required on a word row and machine-readable (ADR 0011): the literal `no parse`, or the parse signatures in words.yaml's signature form joined by `; `, sorted, repeats kept. A consumer other than the reference is graded against it. suite.py check validates the format and that it differs from the word's expected result." }
         },
         "allOf": [
           { "if": { "properties": { "ref_type": { "const": "pr" } }, "required": ["ref_type"] }, "then": { "required": ["head"] }, "else": { "not": { "required": ["head"] } } },
           { "if": { "properties": { "ref": { "pattern": "^jira:" } }, "required": ["ref"] }, "then": { "properties": { "ref_type": { "const": "issue" } } } },
           { "if": { "required": ["word"] }, "then": { "required": ["intended"] }, "else": { "not": { "required": ["intended"] } } },
-          { "if": { "required": ["variant"] }, "then": { "required": ["word"] } }
+          { "if": { "required": ["variant"] }, "then": { "required": ["word"] } },
+          { "if": { "required": ["shapes"] }, "then": { "required": ["affects"], "properties": { "affects": { "const": "loader" } }, "not": { "required": ["word"] } } }
         ]
       }
     }

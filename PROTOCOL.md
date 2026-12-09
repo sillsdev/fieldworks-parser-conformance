@@ -731,6 +731,14 @@ exceptions:
     affects: engine
     reason: the reference's DelReapps 2 run misses a reading
     intended: "PADD+DEV|pa; PA|pa"
+  - case: edge-cases/prefix-required-environment-after-epenthesis
+    kind: pending-upstream
+    ref: "jira:LT-22922"
+    ref_type: issue
+    affects: loader
+    reason: one line
+    shapes:                                          # optional, `affects: loader` whole-case row only
+      - derivational-rule/subrule/RequiredEnvironments
 ```
 
 - A word's expected result stays what the reference returns ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)).
@@ -751,6 +759,15 @@ exceptions:
   default row stays the unkeyed one, and the generated "Cases by setting" tables read only the unkeyed rows. A reader
   other than the reference grades a variant row against the same engine settings as that variant (ADR 0011 applies
   unchanged).
+- `shapes` (optional, whole-test-case `affects: loader` rows only) lists the never-written shapes the row covers, so the
+  producibility gate exempts those and no others. An entry is the census key of a
+  `fieldworks-writable-shapes.tsv` row, `<kind>/<member>` (the `kind` column, a slash, the `member` column, for example
+  `derivational-rule/subrule/RequiredEnvironments`), or one of the named checks no row refines
+  (`check/language-foot-features`, `check/mpr-feature-groups`). A hand-written shape check names the census row it refines:
+  every lone-prefix, lone-suffix and other required-environment offence of a derivational rule's subrule is
+  `derivational-rule/subrule/RequiredEnvironments`, so the key is as fine as the census, not finer. A row without
+  `shapes` keeps the earlier meaning: it exempts every never-written shape of the test case. `suite.py check` fails on
+  a key that names no census row and no named check.
 - States, from `scripts/upstream.py` (git ancestry first, `gh` second, `pending` with a reason when `gh` is
   unavailable): `satisfied`, `pending`, `merged` (re-point the reference commit, delete the row), `closed-unmerged`
   and `issue-closed` (retire or re-check). FieldWorks issues live in Jira: `jira:LT-12345` is checked only when
@@ -774,8 +791,9 @@ exceptions:
   broken needs none. `suite.py check` validates the form, the issue and the kind; the LAND review enforces that a
   choice row has one. No key carries it, so a strict reader of `status.yaml` is unaffected.
 - `status.yaml` is optional and additive for the reference's own gate. `words.yaml` has no `upstream` key.
-- `allows_never_shape()` in `scripts/upstream.py` is the producibility rule that the machine
-  `FieldWorksProducibleShape` gate applies to the rows of a test case; fpc itself has no caller.
+- `allows_never_shape(entries, shape)` in `scripts/upstream.py` is the producibility rule that the machine
+  `FieldWorksProducibleShape` gate applies to the rows of a test case, once per never-written shape; fpc itself has no
+  caller.
 
 ## 13. Generated no-parse words: `generated_no_parse`
 

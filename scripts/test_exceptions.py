@@ -9,6 +9,7 @@ import exceptions
 HEAD = "a" * 40
 CASES = {"edge-cases/x": {"w1": [], "w2": ["R1|x"]}}
 VARIANTS = {"edge-cases/x": {"two": {"w1": ["R0|a"], "w2": ["R1|x"]}, "three": {"w1": [], "w2": []}}}
+SHAPES = {"derivational-rule/subrule/RequiredEnvironments", "check/mpr-feature-groups"}
 
 
 def write(text):
@@ -32,7 +33,7 @@ class Problems(unittest.TestCase):
     def check(self, text):
         tmp, path = write(text)
         with tmp:
-            return exceptions.problems(path, CASES, VARIANTS)
+            return exceptions.problems(path, CASES, VARIANTS, SHAPES)
 
     def test_valid_rows_have_no_problems(self):
         self.assertEqual(self.check(doc(CASE_ROW, WORD_ROW)), [])
@@ -107,7 +108,7 @@ class Problems(unittest.TestCase):
         self.assertTrue(any("duplicate" in p for p in self.check(doc(CASE_ROW, CASE_ROW))))
 
 
-class Variants(unittest.TestCase):
+class VariantAndShapes(unittest.TestCase):
     check = Problems.check
 
     def test_a_variant_row_is_graded_against_that_variants_run(self):
@@ -126,6 +127,21 @@ class Variants(unittest.TestCase):
         self.assertTrue(self.check(doc(CASE_ROW + "    variant: two\n")), "a case row has no variant")
         self.assertTrue(self.check(doc(WORD_ROW + "    variant: default\n")), "default is the unkeyed run")
         self.assertTrue(self.check(doc(WORD_ROW + "    variant: Two\n")))
+
+    def test_shapes_name_census_rows_or_named_checks_on_a_whole_case_loader_row(self):
+        listed = CASE_ROW + "    shapes:\n    - derivational-rule/subrule/RequiredEnvironments\n    - check/mpr-feature-groups\n"
+        self.assertEqual(self.check(doc(listed)), [])
+        self.assertTrue(any("no census row" in p for p in self.check(doc(CASE_ROW + "    shapes:\n    - nonsense/key\n"))))
+        self.assertTrue(self.check(doc(CASE_ROW + "    shapes: []\n")))
+        self.assertTrue(self.check(doc(CASE_ROW + "    shapes:\n    - check/mpr-feature-groups\n    - check/mpr-feature-groups\n")))
+        self.assertTrue(self.check(doc(CASE_ROW.replace("affects: loader", "affects: engine") + "    shapes:\n    - check/mpr-feature-groups\n")))
+        self.assertTrue(self.check(doc(WORD_ROW + "    shapes:\n    - check/mpr-feature-groups\n")))
+
+    def test_the_real_census_lists_every_key_the_checked_in_rows_use(self):
+        keys = exceptions.census_keys()
+        self.assertIn("derivational-rule/subrule/RequiredEnvironments", keys)
+        self.assertIn("check/language-foot-features", keys)
+        self.assertTrue(all(k.count("/") >= 1 for k in keys))
 
 
 class Report(unittest.TestCase):

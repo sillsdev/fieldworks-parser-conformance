@@ -137,12 +137,16 @@ def resolve(entry, machine_checkout=None, run=subprocess.run, env=None, http=htt
     return "pending", f"unrecognised upstream state {state!r}"
 
 
-def allows_never_shape(entries, run=subprocess.run, env=None, http=http_get_json):
-    """FieldWorks-producible gate: a shape HCLoader never writes is allowed iff the fixture has an open
-    `affects: loader` entry for sillsdev/FieldWorks (a GitHub PR/issue or a Jira LT key). This is the rule the machine repository's FieldWorksProducibleShape gate
-    applies; fpc has no caller, because no fpc check reads the shape census. Returns (allowed, note); note is non-empty when offline."""
+def allows_never_shape(entries, shape, run=subprocess.run, env=None, http=http_get_json):
+    """FieldWorks-producible gate: the shape HCLoader never writes, named by its census key `shape` (`<kind>/<member>`),
+    is allowed iff the fixture has an open `affects: loader` entry for sillsdev/FieldWorks (a GitHub PR/issue or a Jira LT
+    key) that covers it: an entry without `shapes` covers every shape, an entry with them only those. This is the rule the
+    machine repository's FieldWorksProducibleShape gate applies; fpc has no caller, because no fpc check reads the shape
+    census. Returns (allowed, note); note is non-empty when offline."""
     for e in entries or []:
         if e.get("affects") != "loader" or parse_ref(e["ref"])[0] not in ("sillsdev/FieldWorks", "jira"):
+            continue
+        if e.get("shapes") and shape not in e["shapes"]:
             continue
         state, reason = resolve(e, run=run, env=env, http=http)
         if state in ("pending", "unreadable"):
