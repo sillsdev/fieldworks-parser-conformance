@@ -1,6 +1,6 @@
 # Stress test cases
 
-These 16 grammars are for timing and optimization work on the analysis pass. They are not conformance
+These 17 grammars are for timing and optimization work on the analysis pass. They are not conformance
 test cases: they live under `stress/`, outside `edge-cases/` and `languages/`, so the conformance manifest,
 the coverage files and a runner pointed at the suite root do not see them. Each `words.yaml` starts with
 `# kind: stress`. [docs/grammars.md](../docs/grammars.md#stress-grammars) lists them too, and
@@ -13,8 +13,8 @@ The stress test cases follow the one rule of the suite: only what a real FieldWo
 "Producible" means a real FieldWorks project round-trips to the grammar: a project built in FieldWorks, put
 through `HCLoader.cs`, yields the test case's `grammar.xml`.
 
-All 16 test cases are claims read from the loader, not certificates.
-**0 of 16 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
+All 17 test cases are claims read from the loader, not certificates.
+**0 of 17 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
 [PROTOCOL.md](../PROTOCOL.md) section 10), so none is certified; the 9 certified test cases in this repository are
 all conformance test cases. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
 generating witnesses for the rest. `scripts/check_grammars_md.py` recounts the witnesses on disk and fails if
@@ -69,6 +69,7 @@ test case was built for. "No parse" counts the words whose expected result is `e
 | `required-template-slot` | a required TAM prefix and a required noun class prefix, with verb and noun roots that share shapes, so bare stems die at the required slot | 51 (4) | #601 (template replay at lookup, E3, dropped on cost) |
 | `athabaskan-prefix-complex` | six optional prefix slots of four or five homophonous prefixes, 51 `exclude` rules between paired slots, and a zero-width prefix | 40 (0) | #602 (excluded co-occurrence check, parked) |
 | `excluded-cooccurrence` | six optional prefix slots of four fillers, 12 `exclude` rules over pairs and triples, and a zero-width filler | 44 (5) | #602 (excluded co-occurrence check, parked) |
+| `affix-edge-environments` | 4 prefix rules and 4 suffix rules in one template, five allomorphs each (40 in all), whose allomorphs differ only in their environment: each suffix allomorph requires a right environment on the first segment of the next suffix (or the word end), each prefix allomorph a left environment on the last segment of the previous prefix (or the word start), the two sides HCLoader keeps on a lone affix | 50 (6) | environment checking on affix allomorphs; no optimization targets it yet (#10) |
 | `allomorph-list-density` | 5 suffix rules (30 allomorphs in all) whose allomorphs are gated by the stem's final context (last vowel, final vowel or consonant, final voicing), written in the input pattern | 46 (6) | #560 (allomorph-loop cutoff) |
 | `prefix-class-density` | 4 prefix rules (20 allomorphs in all) whose allomorphs are gated by the stem's first segment, written in the input pattern | 48 (3) | #560 (allomorph-loop cutoff) |
 | `derivation-chain-homophone-roots` | seven derivational suffixes that apply in any order, over verb and noun roots that share shapes, so verb-root candidates for a nominal derivation die at the required tense slot | 48 (0) | #601 (template replay at lookup, E3, dropped on cost) |

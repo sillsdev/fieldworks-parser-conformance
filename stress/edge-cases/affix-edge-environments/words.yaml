@@ -1,0 +1,361 @@
+# kind: stress (timing and optimization parity fixture, not conformance; see stress/README.md)
+# HAND DERIVATION. Four prefix rules (PA outermost to PD innermost) and four suffix rules (SA innermost to SD outermost) in one
+# affix template, every slot optional. Each rule has five allomorphs with the same any-segment stem pattern, so the only thing that
+# chooses between them is the one environment HCLoader keeps on a lone affix (HCLoader.cs 1626, 1653): a suffix allomorph
+# requires a RIGHT environment on the first segment of the next suffix (or the word end), and a prefix allomorph a LEFT environment
+# on the last segment of the previous prefix (or the word start). Allomorph forms:
+#   PA: #->pa, a->pi, ei->pu, o->pe, u->po  (env = previous prefix's last segment, # = word start)
+#   PB: #->te, a->to, ei->ta, o->ti, u->tu  (env = previous prefix's last segment, # = word start)
+#   PC: #->ki, a->ku, ei->ke, o->ko, u->ka  (env = previous prefix's last segment, # = word start)
+#   PD: #->mo, a->ma, ei->mi, o->mu, u->me  (env = previous prefix's last segment, # = word start)
+#   SA: #->ta, ptk->da, bdg->na, mn->pa, ls->ba  (env = next suffix's first segment, # = word end)
+#   SB: #->be, ptk->me, bdg->se, mn->ke, ls->ge  (env = next suffix's first segment, # = word end)
+#   SC: #->gi, ptk->li, bdg->ti, mn->di, ls->ni  (env = next suffix's first segment, # = word end)
+#   SD: #->no, ptk->po, bdg->bo, mn->mo, ls->so  (env = next suffix's first segment, # = word end)
+# Prefixes apply innermost first, so each prefix sees the last segment of the one outside it; a suffix sees the first segment of the one outside it.
+# The expected parses are the reference's output (stress/README.md), checked against this derivation.
+language: StressAffixEdgeEnvironments
+inspired_by: ["synthetic affix environments on the neighbouring affix's edge segment; not modeling any real language"]
+sources:
+  - "fieldworks-parser-conformance#10, a near-side environment density fixture"
+requires: []
+budget_ms: 60000
+words:
+  - word: batu
+    note: >-
+      bare root batu: no affix, so no environment is checked.
+    parses:
+      - signature: "R0|batu"
+        rules: []
+        exercises: []
+  - word: kida
+    note: >-
+      bare root kida: no affix, so no environment is checked.
+    parses:
+      - signature: "R1|kida"
+        rules: []
+        exercises: []
+  - word: gupi
+    note: >-
+      bare root gupi: no affix, so no environment is checked.
+    parses:
+      - signature: "R2|gupi"
+        rules: []
+        exercises: []
+  - word: lemo
+    note: >-
+      bare root lemo: no affix, so no environment is checked.
+    parses:
+      - signature: "R3|lemo"
+        rules: []
+        exercises: []
+  - word: nasu
+    note: >-
+      bare root nasu: no affix, so no environment is checked.
+    parses:
+      - signature: "R4|nasu"
+        rules: []
+        exercises: []
+  - word: tepe
+    note: >-
+      bare root tepe: no affix, so no environment is checked.
+    parses:
+      - signature: "R5|tepe"
+        rules: []
+        exercises: []
+  - word: soli
+    note: >-
+      bare root soli: no affix, so no environment is checked.
+    parses:
+      - signature: "R6|soli"
+        rules: []
+        exercises: []
+  - word: domu
+    note: >-
+      bare root domu: no affix, so no environment is checked.
+    parses:
+      - signature: "R7|domu"
+        rules: []
+        exercises: []
+  - word: kitepe
+    note: >-
+      tepe; PC -> ki (left environment: the word start).
+    parses:
+      - signature: "PC+R5|kitepe"
+        rules: [rPC]
+        exercises: []
+  - word: nasuno
+    note: >-
+      nasu; SD -> no (right environment: the word end).
+    parses:
+      - signature: "R4+SD|nasuno"
+        rules: [rSD]
+        exercises: []
+  - word: kilemota
+    note: >-
+      lemo; PC -> ki (left environment: the word start); SA -> ta (right environment: the word end).
+    parses:
+      - signature: "PC+R3+SA|kilemota"
+        rules: [rPC, rSA]
+        exercises: []
+  - word: tekelemo
+    note: >-
+      lemo; PB -> te (left environment: the word start); PC -> ke (left environment: a preceding prefix ending in e/i).
+    parses:
+      - signature: "PB+PC+R3|tekelemo"
+        rules: [rPC, rPB]
+        exercises: []
+  - word: gupinabe
+    note: >-
+      gupi; SA -> na (right environment: a following suffix starting with b/d/g); SB -> be (right environment: the word end).
+    parses:
+      - signature: "R2+SA+SB|gupinabe"
+        rules: [rSA, rSB]
+        exercises: []
+  - word: pakubatuno
+    note: >-
+      batu; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+PC+R0+SD|pakubatuno"
+        rules: [rPC, rPA, rSD]
+        exercises: []
+  - word: kinasukeno
+    note: >-
+      nasu; PC -> ki (left environment: the word start); SB -> ke (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PC+R4+SB+SD|kinasukeno"
+        rules: [rPC, rSB, rSD]
+        exercises: []
+  - word: temigupikeno
+    note: >-
+      gupi; PB -> te (left environment: the word start); PD -> mi (left environment: a preceding prefix ending in e/i); SB -> ke (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PB+PD+R2+SB+SD|temigupikeno"
+        rules: [rPD, rPB, rSB, rSD]
+        exercises: []
+  - word: pakumekida
+    note: >-
+      kida; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a); PD -> me (left environment: a preceding prefix ending in u).
+    parses:
+      - signature: "PA+PC+PD+R1|pakumekida"
+        rules: [rPD, rPC, rPA]
+        exercises: []
+  - word: batusedino
+    note: >-
+      batu; SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "R0+SB+SC+SD|batusedino"
+        rules: [rSB, rSC, rSD]
+        exercises: []
+  - word: pakumekidata
+    note: >-
+      kida; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a); PD -> me (left environment: a preceding prefix ending in u); SA -> ta (right environment: the word end).
+    parses:
+      - signature: "PA+PC+PD+R1+SA|pakumekidata"
+        rules: [rPD, rPC, rPA, rSA]
+        exercises: []
+  - word: tetepenadino
+    note: >-
+      tepe; PB -> te (left environment: the word start); SA -> na (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PB+R5+SA+SC+SD|tetepenadino"
+        rules: [rPB, rSA, rSC, rSD]
+        exercises: []
+  - word: patokogupisegi
+    note: >-
+      gupi; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); SB -> se (right environment: a following suffix starting with b/d/g); SC -> gi (right environment: the word end).
+    parses:
+      - signature: "PA+PB+PC+R2+SB+SC|patokogupisegi"
+        rules: [rPC, rPB, rPA, rSB, rSC]
+        exercises: []
+  - word: teminasunadino
+    note: >-
+      nasu; PB -> te (left environment: the word start); PD -> mi (left environment: a preceding prefix ending in e/i); SA -> na (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PB+PD+R4+SA+SC+SD|teminasunadino"
+        rules: [rPD, rPB, rSA, rSC, rSD]
+        exercises: []
+  - word: pakumedomusedino
+    note: >-
+      domu; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a); PD -> me (left environment: a preceding prefix ending in u); SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+PC+PD+R7+SB+SC+SD|pakumedomusedino"
+        rules: [rPD, rPC, rPA, rSB, rSC, rSD]
+        exercises: []
+  - word: patokomudomu
+    note: >-
+      domu; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); PD -> mu (left environment: a preceding prefix ending in o).
+    parses:
+      - signature: "PA+PB+PC+PD+R7|patokomudomu"
+        rules: [rPD, rPC, rPB, rPA]
+        exercises: []
+  - word: kidabasedino
+    note: >-
+      kida; SA -> ba (right environment: a following suffix starting with l/s); SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "R1+SA+SB+SC+SD|kidabasedino"
+        rules: [rSA, rSB, rSC, rSD]
+        exercises: []
+  - word: patokomudomunabe
+    note: >-
+      domu; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); PD -> mu (left environment: a preceding prefix ending in o); SA -> na (right environment: a following suffix starting with b/d/g); SB -> be (right environment: the word end).
+    parses:
+      - signature: "PA+PB+PC+PD+R7+SA+SB|patokomudomunabe"
+        rules: [rPD, rPC, rPB, rPA, rSA, rSB]
+        exercises: []
+  - word: pamalemobasedino
+    note: >-
+      lemo; PA -> pa (left environment: the word start); PD -> ma (left environment: a preceding prefix ending in a); SA -> ba (right environment: a following suffix starting with l/s); SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+PD+R3+SA+SB+SC+SD|pamalemobasedino"
+        rules: [rPD, rPA, rSA, rSB, rSC, rSD]
+        exercises: []
+  - word: patokomusolibasedino
+    note: >-
+      soli; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); PD -> mu (left environment: a preceding prefix ending in o); SA -> ba (right environment: a following suffix starting with l/s); SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+PB+PC+PD+R6+SA+SB+SC+SD|patokomusolibasedino"
+        rules: [rPD, rPC, rPB, rPA, rSA, rSB, rSC, rSD]
+        exercises: []
+  - word: modomu
+    note: >-
+      domu; PD -> mo (left environment: the word start).
+    parses:
+      - signature: "PD+R7|modomu"
+        rules: [rPD]
+        exercises: []
+  - word: batube
+    note: >-
+      batu; SB -> be (right environment: the word end).
+    parses:
+      - signature: "R0+SB|batube"
+        rules: [rSB]
+        exercises: []
+  - word: motepeta
+    note: >-
+      tepe; PD -> mo (left environment: the word start); SA -> ta (right environment: the word end).
+    parses:
+      - signature: "PD+R5+SA|motepeta"
+        rules: [rPD, rSA]
+        exercises: []
+  - word: pakudomu
+    note: >-
+      domu; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a).
+    parses:
+      - signature: "PA+PC+R7|pakudomu"
+        rules: [rPC, rPA]
+        exercises: []
+  - word: solidino
+    note: >-
+      soli; SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "R6+SC+SD|solidino"
+        rules: [rSC, rSD]
+        exercises: []
+  - word: pakulemota
+    note: >-
+      lemo; PA -> pa (left environment: the word start); PC -> ku (left environment: a preceding prefix ending in a); SA -> ta (right environment: the word end).
+    parses:
+      - signature: "PA+PC+R3+SA|pakulemota"
+        rules: [rPC, rPA, rSA]
+        exercises: []
+  - word: pagupipano
+    note: >-
+      gupi; PA -> pa (left environment: the word start); SA -> pa (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+R2+SA+SD|pagupipano"
+        rules: [rPA, rSA, rSD]
+        exercises: []
+  - word: tekelemosegi
+    note: >-
+      lemo; PB -> te (left environment: the word start); PC -> ke (left environment: a preceding prefix ending in e/i); SB -> se (right environment: a following suffix starting with b/d/g); SC -> gi (right environment: the word end).
+    parses:
+      - signature: "PB+PC+R3+SB+SC|tekelemosegi"
+        rules: [rPC, rPB, rSB, rSC]
+        exercises: []
+  - word: patokokida
+    note: >-
+      kida; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o).
+    parses:
+      - signature: "PA+PB+PC+R1|patokokida"
+        rules: [rPC, rPB, rPA]
+        exercises: []
+  - word: batunadino
+    note: >-
+      batu; SA -> na (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "R0+SA+SC+SD|batunadino"
+        rules: [rSA, rSC, rSD]
+        exercises: []
+  - word: patokotepegi
+    note: >-
+      tepe; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); SC -> gi (right environment: the word end).
+    parses:
+      - signature: "PA+PB+PC+R5+SC|patokotepegi"
+        rules: [rPC, rPB, rPA, rSC]
+        exercises: []
+  - word: kitepesedino
+    note: >-
+      tepe; PC -> ki (left environment: the word start); SB -> se (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PC+R5+SB+SC+SD|kitepesedino"
+        rules: [rPC, rSB, rSC, rSD]
+        exercises: []
+  - word: patokogupinabe
+    note: >-
+      gupi; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); SA -> na (right environment: a following suffix starting with b/d/g); SB -> be (right environment: the word end).
+    parses:
+      - signature: "PA+PB+PC+R2+SA+SB|patokogupinabe"
+        rules: [rPC, rPB, rPA, rSA, rSB]
+        exercises: []
+  - word: patosolidakeno
+    note: >-
+      soli; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); SA -> da (right environment: a following suffix starting with p/t/k); SB -> ke (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PA+PB+R6+SA+SB+SD|patosolidakeno"
+        rules: [rPB, rPA, rSA, rSB, rSD]
+        exercises: []
+  - word: tekemigupinadino
+    note: >-
+      gupi; PB -> te (left environment: the word start); PC -> ke (left environment: a preceding prefix ending in e/i); PD -> mi (left environment: a preceding prefix ending in e/i); SA -> na (right environment: a following suffix starting with b/d/g); SC -> di (right environment: a following suffix starting with m/n); SD -> no (right environment: the word end).
+    parses:
+      - signature: "PB+PC+PD+R2+SA+SC+SD|tekemigupinadino"
+        rules: [rPD, rPC, rPB, rSA, rSC, rSD]
+        exercises: []
+  - word: patokomukida
+    note: >-
+      kida; PA -> pa (left environment: the word start); PB -> to (left environment: a preceding prefix ending in a); PC -> ko (left environment: a preceding prefix ending in o); PD -> mu (left environment: a preceding prefix ending in o).
+    parses:
+      - signature: "PA+PB+PC+PD+R1|patokomukida"
+        rules: [rPD, rPC, rPB, rPA]
+        exercises: []
+  - word: kilemoda
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []
+  - word: temagupikeno
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []
+  - word: patakugupisegi
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []
+  - word: patakumedomunabe
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []
+  - word: motepeda
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []
+  - word: tekulemosegi
+    note: >-
+      No allomorph choice and root combination yields this surface: one affix is in the allomorph its neighbour's edge segment does not allow.
+    expect_fail: true
+    exercises: []

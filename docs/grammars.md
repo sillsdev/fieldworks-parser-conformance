@@ -244,7 +244,7 @@ Engines need different amounts of phonology: what a grammar says about sounds, i
 - **Hermit Crab** needs a complete phonology: every letter of every form and word is defined as a segment. An undefined letter makes the word unanalyzable, and FieldWorks' Hermit Crab loader drops allomorphs it cannot segment. It needs features only where a rule or natural class uses them.
 - **PanGloss** runs grammars with no phonology, with incomplete phonology or with complete phonology. For incomplete phonology ("underdefined" in PanGloss's own terms) it supplies provisional definitions where FieldWorks' Hermit Crab loader drops material.
 
-All 214 conformance and 16 stress grammars are Hermit Crab grammars, and PanGloss runs all of them. The suite has no grammar with incomplete phonology today; that is a gap.
+All 214 conformance and 17 stress grammars are Hermit Crab grammars, and PanGloss runs all of them. The suite has no grammar with incomplete phonology today; that is a gap.
 
 ### The XAmple subset
 
@@ -644,14 +644,15 @@ A FieldWorks project can hold data that HCLoader drops with a warning, such as a
 
 ## Stress grammars
 
-The 16 grammars under `stress/` (at the repository root, beside `edge-cases/`) are timing
+The 17 grammars under `stress/` (at the repository root, beside `edge-cases/`) are timing
 probes for the analysis pass, not test cases, and no coverage ledger counts them. They follow the same rule: only
-grammars a FieldWorks project can produce. All 16 are claims read from the loader, and
+grammars a FieldWorks project can produce. All 17 are claims read from the loader, and
 none has a FieldWorks witness yet (issue #1). Their expected output is a parity check against an engine, not a
 conformance claim. [stress/README.md](../stress/README.md) says what each really exercises and which
 sillsdev/machine optimization it was built for; `scripts/check_grammars_md.py` fails if this list and that table
 differ from the directory.
 
+- `stress/edge-cases/affix-edge-environments`: four prefix and four suffix rules with 40 allomorphs, each gated by a left or right environment on the neighbouring affix's edge segment.
 - `stress/edge-cases/allomorph-list-density`: five suffix rules with 30 allomorphs, each gated by the stem's final context.
 - `stress/edge-cases/athabaskan-prefix-complex`: [XAmple] six prefix slots of homophonous prefixes with 51 paired-slot `exclude` rules.
 - `stress/edge-cases/bantu-extension-chain`: [XAmple] seven suffix slots of homophonous suffixes with 52 `exclude` rules.
