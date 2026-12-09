@@ -113,9 +113,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/head-ambiguous-compounding` | core | carries CompoundingRule > head selection |
 | `edge-cases/infix-ambiguous-site` | regression | only test case citing ?#39, ?#638, pangloss#297, pangloss#299 |
 | `edge-cases/infix-interdigitation` | extended |  |
-| `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml |
-| `edge-cases/infix-split-root-allomorph-environment-compound` | core | carries CompoundingRule |
-| `edge-cases/infix-split-root-allomorph-word-boundary-environment` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
+| `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml; only test case citing pangloss#300 |
 | `edge-cases/interposed-optional-multi-rhs` | regression | only test case citing machine#540 |
 | `edge-cases/iterative-epenthesis-cascade` | extended |  |
 | `edge-cases/lexical-lookup-sibling-allomorphs` | regression | only test case citing ?#627, machine#627 |
@@ -143,7 +141,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/multisymbol-environment-containment` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/narrowing-boundary-first-alpha-lhs` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
 | `edge-cases/narrowing-boundary-order-alpha-lhs` | extended |  |
-| `edge-cases/nfa-literal-allomorph-environment` | regression | only test case citing pangloss#300 |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
 | `edge-cases/null-prefix-root-initial-deletion-later-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/nullable-copy-partition-ltr` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): left-to-right |
@@ -156,7 +153,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/partial-rule-truncated-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material, Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material, Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
 | `edge-cases/pattern-root-required-environment` | extended |  |
 | `edge-cases/pos-scoped-deletion-blocks-metathesis` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum |
-| `edge-cases/prefix-required-environment-after-epenthesis` | regression | exception in status.yaml |
+| `edge-cases/prefix-required-environment-after-epenthesis` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-suffix` | regression | exception in status.yaml |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
@@ -346,10 +343,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/copy-agreement-featureless-redup`: a first-consonant-and-vowel reduplication in a grammar with no phonological features, where the two copies must agree in spelling (19 words).
 - `edge-cases/discontinuous-morph-environment`: a root environment on a root split by a two-infix rule; the reference checks each contiguous piece, and whether that is intended is open (sillsdev/machine#630).
 - `edge-cases/infix-ambiguous-site`: [XAmple] two infixes written as FieldWorks writes a form-allomorph infix, applied to a root with two places each could go; the reference uses one place.
-- `edge-cases/nfa-literal-allomorph-environment`: required literal right context on a stem allomorph, with suffix and infix controls.
-- `edge-cases/infix-split-root-allomorph-environment`: a root allomorph conditioned on a following vowel, with an infix inside the root; infix segments are not the root's neighbours.
-- `edge-cases/infix-split-root-allomorph-environment-compound`: a root allomorph conditioned on `# _ V`, an infix inside the root and a compounding rule; a split root is tested around its whole span and a root compounded with itself around each copy.
-- `edge-cases/infix-split-root-allomorph-word-boundary-environment`: a root allomorph conditioned on `# _ #` (word alone), with an infix inside the root; over the whole root span both neighbours are word edges, so the allomorph applies and blocks the elsewhere form.
+- `edge-cases/infix-split-root-allomorph-environment`: 4 cells in one grammar, each with its own rules and words. `infix`: a root allomorph conditioned on a following vowel, with an infix inside the root; infix segments are not the root's neighbours; `compound`: a root allomorph conditioned on `# _ V`, an infix inside the root and a compounding rule; a split root is tested around its whole span and a root compounded with itself around each copy; `wordedge`: a root allomorph conditioned on `# _ #` (word alone), with an infix inside the root; over the whole root span both neighbours are word edges, so the allomorph applies and blocks the elsewhere form; `nfa`: required literal right context on a stem allomorph, with suffix and infix controls.
 - `edge-cases/flex-null-affix-environments`: null prefixes whose environments look at the neighbouring prefix.
 - `edge-cases/affix-multiple-application`: [XAmple] derivational suffixes with `multipleApplication` 2 (CAUS, APPL) beside a default-count suffix (CTL): two applications parse, a third and a repeat of the default are refused (15 words).
 - `edge-cases/affix-optional-parts-late-mismatch`: a suffix with two free-fluctuating allomorphs whose input has three optional single-segment parts before the stem; words that parse and words that fail only at the last suffix segment (4 words).
