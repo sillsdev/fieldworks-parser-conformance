@@ -2,34 +2,751 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>PartialRuleTruncatedMaterial</Name>
-    <PartsOfSpeech><PartOfSpeech id="posB"><Name>B</Name></PartOfSpeech></PartsOfSpeech>
-    <CharacterDefinitionTable id="tbl"><Name>Main</Name><SegmentDefinitions>
-<SegmentDefinition id="sa"><Representations><Representation>a</Representation></Representations></SegmentDefinition><SegmentDefinition id="sb"><Representations><Representation>b</Representation></Representations></SegmentDefinition><SegmentDefinition id="sd"><Representations><Representation>d</Representation></Representations></SegmentDefinition><SegmentDefinition id="se"><Representations><Representation>e</Representation></Representations></SegmentDefinition><SegmentDefinition id="sg"><Representations><Representation>g</Representation></Representations></SegmentDefinition><SegmentDefinition id="si"><Representations><Representation>i</Representation></Representations></SegmentDefinition><SegmentDefinition id="sk"><Representations><Representation>k</Representation></Representations></SegmentDefinition><SegmentDefinition id="sl"><Representations><Representation>l</Representation></Representations></SegmentDefinition><SegmentDefinition id="sn"><Representations><Representation>n</Representation></Representations></SegmentDefinition><SegmentDefinition id="so"><Representations><Representation>o</Representation></Representations></SegmentDefinition><SegmentDefinition id="sp"><Representations><Representation>p</Representation></Representations></SegmentDefinition><SegmentDefinition id="sq"><Representations><Representation>q</Representation></Representations></SegmentDefinition><SegmentDefinition id="sr"><Representations><Representation>r</Representation></Representations></SegmentDefinition><SegmentDefinition id="ss"><Representations><Representation>s</Representation></Representations></SegmentDefinition><SegmentDefinition id="st"><Representations><Representation>t</Representation></Representations></SegmentDefinition><SegmentDefinition id="su"><Representations><Representation>u</Representation></Representations></SegmentDefinition><SegmentDefinition id="sw"><Representations><Representation>w</Representation></Representations></SegmentDefinition><SegmentDefinition id="sx"><Representations><Representation>x</Representation></Representations></SegmentDefinition><SegmentDefinition id="sy"><Representations><Representation>y</Representation></Representations></SegmentDefinition><SegmentDefinition id="sz"><Representations><Representation>z</Representation></Representations></SegmentDefinition>
-    </SegmentDefinitions></CharacterDefinitionTable>
-    <NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>
+    <Name>partial-rule-truncated-material</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posB">
+        <Name>B</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posB_infixed">
+        <Name>B_infixed</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posB_wrapped">
+        <Name>B_wrapped</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="tbl">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="sa">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sb">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sd">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="se">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sg">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="si">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sk">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sl">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sn">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="so">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sp">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sq">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sr">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ss">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="st">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="su">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sw">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sx">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sy">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sz">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sa_infixed">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sb_infixed">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sd_infixed">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="se_infixed">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sg_infixed">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="si_infixed">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sk_infixed">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sl_infixed">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sn_infixed">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="so_infixed">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sp_infixed">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sq_infixed">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sr_infixed">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ss_infixed">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="st_infixed">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="su_infixed">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sw_infixed">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sx_infixed">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sy_infixed">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sz_infixed">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sa_wrapped">
+          <Representations>
+            <Representation>ð</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sb_wrapped">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sd_wrapped">
+          <Representations>
+            <Representation>ò</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="se_wrapped">
+          <Representations>
+            <Representation>ó</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sg_wrapped">
+          <Representations>
+            <Representation>ô</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="si_wrapped">
+          <Representations>
+            <Representation>õ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sk_wrapped">
+          <Representations>
+            <Representation>ö</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sl_wrapped">
+          <Representations>
+            <Representation>ø</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sm_wrapped">
+          <Representations>
+            <Representation>ù</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sn_wrapped">
+          <Representations>
+            <Representation>ú</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="so_wrapped">
+          <Representations>
+            <Representation>û</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sp_wrapped">
+          <Representations>
+            <Representation>ü</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sq_wrapped">
+          <Representations>
+            <Representation>ý</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sr_wrapped">
+          <Representations>
+            <Representation>þ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ss_wrapped">
+          <Representations>
+            <Representation>ÿ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="st_wrapped">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="su_wrapped">
+          <Representations>
+            <Representation>α</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sw_wrapped">
+          <Representations>
+            <Representation>β</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sx_wrapped">
+          <Representations>
+            <Representation>γ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sy_wrapped">
+          <Representations>
+            <Representation>δ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sz_wrapped">
+          <Representations>
+            <Representation>ε</Representation>
+          </Representations>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_infixed">
+        <Name>Any_infixed</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_wrapped">
+        <Name>Any_wrapped</Name>
+      </FeatureNaturalClass>
+    </NaturalClasses>
     <Strata>
-<Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="pk r tr" isActive="yes"><Name>Main</Name>
-<MorphologicalRuleDefinitions><MorphologicalRule id="pk" partial="true"><Name>pk</Name><MorphologicalSubrules><MorphologicalSubrule id="subpk">
-<MorphologicalInput><PhoneticSequence id="stpk"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-<MorphologicalOutput><CopyFromInput index="stpk" /><InsertSegments><PhoneticShape>ko</PhoneticShape></InsertSegments></MorphologicalOutput>
-</MorphologicalSubrule></MorphologicalSubrules><MorphemeId>PK</MorphemeId><Gloss>pk</Gloss></MorphologicalRule>
-<MorphologicalRule id="t" requiredPartsOfSpeech="posB"><Name>t</Name><MorphologicalSubrules><MorphologicalSubrule id="subt">
-<MorphologicalInput><PhoneticSequence id="stt"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-<MorphologicalOutput><CopyFromInput index="stt" /><InsertSegments><PhoneticShape>t</PhoneticShape></InsertSegments></MorphologicalOutput>
-</MorphologicalSubrule></MorphologicalSubrules><MorphemeId>T</MorphemeId><Gloss>t</Gloss></MorphologicalRule>
-<MorphologicalRule id="r" requiredPartsOfSpeech="posB" outputPartOfSpeech="posB"><Name>r</Name><MorphologicalSubrules><MorphologicalSubrule id="subr">
-<MorphologicalInput><PhoneticSequence id="str"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-<MorphologicalOutput><CopyFromInput index="str" /><InsertSegments><PhoneticShape>r</PhoneticShape></InsertSegments></MorphologicalOutput>
-</MorphologicalSubrule></MorphologicalSubrules><MorphemeId>R</MorphemeId><Gloss>r</Gloss></MorphologicalRule>
-<MorphologicalRule id="tr" requiredPartsOfSpeech="posB" outputPartOfSpeech="posB"><Name>tr</Name><MorphologicalSubrules><MorphologicalSubrule id="subtr">
-<MorphologicalInput><PhoneticSequence id="trp0"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence><PhoneticSequence id="trp1"><Segment segment="so" /></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="trp0" /><InsertSegments><PhoneticShape>a</PhoneticShape></InsertSegments></MorphologicalOutput>
-</MorphologicalSubrule></MorphologicalSubrules><MorphemeId>TR</MorphemeId><Gloss>tr</Gloss></MorphologicalRule>
-</MorphologicalRuleDefinitions>
-<AffixTemplates><AffixTemplate requiredPartsOfSpeech="posB" final="true"><Name>T1</Name><Slot morphologicalRules="t"><Name>slotT1</Name></Slot></AffixTemplate>
-</AffixTemplates>
-<LexicalEntries><LexicalEntry id="elip" partOfSpeech="posB"><Allomorphs><Allomorph id="alip"><PhoneticShape>lip</PhoneticShape></Allomorph></Allomorphs><MorphemeId>LIP</MorphemeId><Gloss>lip</Gloss></LexicalEntry>
-</LexicalEntries></Stratum>
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="pk r tr pk_infixed pc_infixed r_infixed ix_infixed pk_wrapped pc_wrapped r_wrapped n_wrapped m_wrapped rd_wrapped" isActive="yes">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="pk" partial="true">
+            <Name>pk</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subpk">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stpk">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stpk"/>
+                  <InsertSegments>
+                    <PhoneticShape>ko</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PK</MorphemeId>
+            <Gloss>pk</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="t" requiredPartsOfSpeech="posB">
+            <Name>t</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subt">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stt">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stt"/>
+                  <InsertSegments>
+                    <PhoneticShape>t</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>T</MorphemeId>
+            <Gloss>t</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="r" requiredPartsOfSpeech="posB" outputPartOfSpeech="posB">
+            <Name>r</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subr">
+                <MorphologicalInput>
+                  <PhoneticSequence id="str">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="str"/>
+                  <InsertSegments>
+                    <PhoneticShape>r</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>R</MorphemeId>
+            <Gloss>r</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="tr" requiredPartsOfSpeech="posB" outputPartOfSpeech="posB">
+            <Name>tr</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subtr">
+                <MorphologicalInput>
+                  <PhoneticSequence id="trp0">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="trp1">
+                    <Segment segment="so"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="trp0"/>
+                  <InsertSegments>
+                    <PhoneticShape>a</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>TR</MorphemeId>
+            <Gloss>tr</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="pk_infixed" partial="true">
+            <Name>pk_infixed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subpk_infixed">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stpk_infixed">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_infixed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stpk_infixed"/>
+                  <InsertSegments>
+                    <PhoneticShape>âå</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PK_infixed</MorphemeId>
+            <Gloss>pk</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="pc_infixed" partial="true">
+            <Name>pc_infixed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subpc_infixed">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stpc_infixed">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_infixed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>âf</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stpc_infixed"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PC_infixed</MorphemeId>
+            <Gloss>pc</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="t_infixed" requiredPartsOfSpeech="posB_infixed">
+            <Name>t_infixed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subt_infixed">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stt_infixed">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_infixed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stt_infixed"/>
+                  <InsertSegments>
+                    <PhoneticShape>ê</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>T_infixed</MorphemeId>
+            <Gloss>t</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="r_infixed" requiredPartsOfSpeech="posB_infixed" outputPartOfSpeech="posB_infixed">
+            <Name>r_infixed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subr_infixed">
+                <MorphologicalInput>
+                  <PhoneticSequence id="str_infixed">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_infixed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="str_infixed"/>
+                  <InsertSegments>
+                    <PhoneticShape>è</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>R_infixed</MorphemeId>
+            <Gloss>r</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="ix_infixed" requiredPartsOfSpeech="posB_infixed" outputPartOfSpeech="posB_infixed">
+            <Name>ix_infixed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subix_infixed">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ixp0_infixed">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_infixed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="ixp1_infixed">
+                    <SimpleContext naturalClass="ncAny_infixed"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ixp0_infixed"/>
+                  <InsertSegments>
+                    <PhoneticShape>í</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="ixp1_infixed"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IX_infixed</MorphemeId>
+            <Gloss>ix</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="pk_wrapped" partial="true">
+            <Name>pk_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subpk_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stpk_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stpk_wrapped"/>
+                  <InsertSegments>
+                    <PhoneticShape>öû</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PK_wrapped</MorphemeId>
+            <Gloss>pk</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="pc_wrapped" partial="true">
+            <Name>pc_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subpc_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stpc_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>öð</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stpc_wrapped"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PC_wrapped</MorphemeId>
+            <Gloss>pc</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="t_wrapped" requiredPartsOfSpeech="posB_wrapped">
+            <Name>t_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subt_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stt_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stt_wrapped"/>
+                  <InsertSegments>
+                    <PhoneticShape>c</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>T_wrapped</MorphemeId>
+            <Gloss>t</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="r_wrapped" requiredPartsOfSpeech="posB_wrapped" outputPartOfSpeech="posB_wrapped">
+            <Name>r_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subr_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="str_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="str_wrapped"/>
+                  <InsertSegments>
+                    <PhoneticShape>þ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>R_wrapped</MorphemeId>
+            <Gloss>r</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="n_wrapped" requiredPartsOfSpeech="posB_wrapped" outputPartOfSpeech="posB_wrapped">
+            <Name>n_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subn_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stn_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stn_wrapped"/>
+                  <InsertSegments>
+                    <PhoneticShape>ú</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>N_wrapped</MorphemeId>
+            <Gloss>n</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="m_wrapped" requiredPartsOfSpeech="posB_wrapped" outputPartOfSpeech="posB_wrapped">
+            <Name>m_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subm_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stm_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ùõ</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stm_wrapped"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>M_wrapped</MorphemeId>
+            <Gloss>m</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="rd_wrapped" requiredPartsOfSpeech="posB_wrapped" outputPartOfSpeech="posB_wrapped">
+            <Name>rd_wrapped</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subrd_wrapped">
+                <MorphologicalInput>
+                  <PhoneticSequence id="rdp0_wrapped">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wrapped"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rdp0_wrapped"/>
+                  <CopyFromInput index="rdp0_wrapped"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RD_wrapped</MorphemeId>
+            <Gloss>rd</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posB" final="true">
+            <Name>T1</Name>
+            <Slot morphologicalRules="t">
+              <Name>slotT1</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posB_infixed" final="true">
+            <Name>T1_infixed</Name>
+            <Slot morphologicalRules="t_infixed">
+              <Name>slotT1_infixed</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posB_wrapped" final="true">
+            <Name>T1_wrapped</Name>
+            <Slot morphologicalRules="t_wrapped">
+              <Name>slotT1_wrapped</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="elip" partOfSpeech="posB">
+            <Allomorphs>
+              <Allomorph id="alip">
+                <PhoneticShape>lip</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>LIP</MorphemeId>
+            <Gloss>lip</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="elop_infixed" partOfSpeech="posB_infixed">
+            <Allomorphs>
+              <Allomorph id="alop_infixed">
+                <PhoneticShape>ãåæ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>LOP_infixed</MorphemeId>
+            <Gloss>lop</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="elop_wrapped" partOfSpeech="posB_wrapped">
+            <Allomorphs>
+              <Allomorph id="alop_wrapped">
+                <PhoneticShape>øûü</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>LOP_wrapped</MorphemeId>
+            <Gloss>lop</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
     </Strata>
   </Language>
 </HermitCrabInput>

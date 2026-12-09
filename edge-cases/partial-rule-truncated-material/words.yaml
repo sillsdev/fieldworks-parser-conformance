@@ -1,61 +1,464 @@
-# Partial rule pk adds the suffix ko; the ordinary truncation rule tr replaces the final o of its input with a. The truncation consumes the partial rule's last segment, so the partial material is not visible in the surface form. The final template T1 closes the word.
-language: PartialRuleTruncatedMaterial
-inspired_by: ["synthetic partial-rule probe (not modeling any real language)"]
+language: partial-rule-truncated-material
+inspired_by:
+  - synthetic partial-rule probe (not modeling any real language)
 sources:
-  - "https://github.com/sillsdev/machine/issues/643"
+  - https://github.com/sillsdev/machine/issues/643
 requires: []
 words:
   - word: lipkatr
-    note: >-
-      Analysis applies the partial rule pk in the derivation.
+    note: '[cell truncated] Analysis applies the partial rule pk in the derivation.'
     parses:
-      - signature: "LIP+PK+TR+T+R|lipkatr"
-        rules: [pk, tr, t, r]
+      - signature: LIP+PK+TR+T+R|lipkatr
+        rules:
+          - pk
+          - tr
+          - t
+          - r
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: lipkat
-    note: >-
-      Analysis applies the partial rule pk in the derivation.
+    note: '[cell truncated] Analysis applies the partial rule pk in the derivation.'
     parses:
-      - signature: "LIP+PK+TR+T|lipkat"
-        rules: [pk, tr, t]
+      - signature: LIP+PK+TR+T|lipkat
+        rules:
+          - pk
+          - tr
+          - t
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: lipatr
-    note: >-
-      No analysis: no sequence of the grammar's rules builds this string.
+    note: '[cell truncated] No analysis: no sequence of the grammar''s rules builds this string.'
     expect_fail: true
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: liptr
-    note: >-
-      No analysis: no sequence of the grammar's rules builds this string.
+    note: '[cell truncated] No analysis: no sequence of the grammar''s rules builds this string.'
     expect_fail: true
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: lipkotr
-    note: >-
-      Analysis applies the partial rule pk in the derivation.
+    note: '[cell truncated] Analysis applies the partial rule pk in the derivation.'
     parses:
-      - signature: "LIP+PK+T+R|lipkotr"
-        rules: [pk, t, r]
+      - signature: LIP+PK+T+R|lipkotr
+        rules:
+          - pk
+          - t
+          - r
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: lipkaktr
-    note: >-
-      No analysis: no sequence of the grammar's rules builds this string.
+    note: '[cell truncated] No analysis: no sequence of the grammar''s rules builds this string.'
     expect_fail: true
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
-
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
   - word: kalipatr
-    note: >-
-      No analysis: no sequence of the grammar's rules builds this string.
+    note: '[cell truncated] No analysis: no sequence of the grammar''s rules builds this string.'
     expect_fail: true
     exercises:
-      - "Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material"
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material'
+  - word: ãåæâåêè
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+PK_infixed+T_infixed+R_infixed|ãåæâåêè
+        rules:
+          - pk_infixed
+          - t_infixed
+          - r_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâåê
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+PK_infixed+T_infixed|ãåæâåê
+        rules:
+          - pk_infixed
+          - t_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæê
+    note: '[cell infixed] Control: no partial rule is involved.'
+    parses:
+      - signature: LOP_infixed+T_infixed|ãåæê
+        rules:
+          - t_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæåêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæêâåè
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+T_infixed+PK_infixed+R_infixed|ãåæêâåè
+        rules:
+          - t_infixed
+          - pk_infixed
+          - r_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâåêâåè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: âfãåæêè
+    note: '[cell infixed] Analysis applies the partial rule pc in the derivation.'
+    parses:
+      - signature: PC_infixed+LOP_infixed+T_infixed+R_infixed|âfãåæêè
+        rules:
+          - pc_infixed
+          - t_infixed
+          - r_infixed
+      - signature: PC_infixed+LOP_infixed+T_infixed+R_infixed|âfãåæêè
+        rules:
+          - pc_infixed
+          - t_infixed
+          - r_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: âfãåæâåêè
+    note: '[cell infixed] Analysis applies the partial rules pc, pk in the derivation.'
+    parses:
+      - signature: PC_infixed+LOP_infixed+PK_infixed+T_infixed+R_infixed|âfãåæâåêè
+        rules:
+          - pc_infixed
+          - pk_infixed
+          - t_infixed
+          - r_infixed
+      - signature: PC_infixed+LOP_infixed+PK_infixed+T_infixed+R_infixed|âfãåæâåêè
+        rules:
+          - pc_infixed
+          - pk_infixed
+          - t_infixed
+          - r_infixed
+      - signature: PC_infixed+LOP_infixed+PK_infixed+T_infixed+R_infixed|âfãåæâåêè
+        rules:
+          - pc_infixed
+          - pk_infixed
+          - t_infixed
+          - r_infixed
+      - signature: PC_infixed+LOP_infixed+PK_infixed+T_infixed+R_infixed|âfãåæâåêè
+        rules:
+          - pc_infixed
+          - pk_infixed
+          - t_infixed
+          - r_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæêèâå
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæêâè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâåè
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+PK_infixed+R_infixed|ãåæâåè
+        rules:
+          - pk_infixed
+          - r_infixed
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãåæâíåêè
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+PK_infixed+IX_infixed+T_infixed+R_infixed|ãåæâíåêè
+        rules:
+          - pk_infixed
+          - ix_infixed
+          - t_infixed
+          - r_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâíåê
+    note: '[cell infixed] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_infixed+PK_infixed+IX_infixed+T_infixed|ãåæâíåê
+        rules:
+          - pk_infixed
+          - ix_infixed
+          - t_infixed
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåíæêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæíêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: âfãíåæêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: ãåæâíåíêè
+    note: '[cell infixed] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material'
+  - word: øûüöûcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|øûüöûcþ
+        rules:
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûücþ
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûc
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+T_wrapped|øûüöûc
+        rules:
+          - pk_wrapped
+          - t_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüc
+    note: '[cell wrapped] Control: no partial rule is involved.'
+    parses:
+      - signature: LOP_wrapped+T_wrapped|øûüc
+        rules:
+          - t_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöcþ
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüûcþ
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûücöûþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+T_wrapped+PK_wrapped+R_wrapped|øûücöûþ
+        rules:
+          - t_wrapped
+          - pk_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûcöûþ
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: öðøûücþ
+    note: '[cell wrapped] Analysis applies the partial rule pc in the derivation.'
+    parses:
+      - signature: PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|öðøûücþ
+        rules:
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|öðøûücþ
+        rules:
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: öðøûüöûcþ
+    note: '[cell wrapped] Analysis applies the partial rules pc, pk in the derivation.'
+    parses:
+      - signature: PC_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|öðøûüöûcþ
+        rules:
+          - pc_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: PC_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|öðøûüöûcþ
+        rules:
+          - pc_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: PC_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|öðøûüöûcþ
+        rules:
+          - pc_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: PC_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|öðøûüöûcþ
+        rules:
+          - pc_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûücþöû
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûücöþ
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+R_wrapped|øûüöûþ
+        rules:
+          - pk_wrapped
+          - r_wrapped
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: øûüöûúcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+N_wrapped+T_wrapped+R_wrapped|øûüöûúcþ
+        rules:
+          - pk_wrapped
+          - n_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: ùõøûüöûcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: M_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|ùõøûüöûcþ
+        rules:
+          - m_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|ùõøûüöûcþ
+        rules:
+          - m_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|ùõøûüöûcþ
+        rules:
+          - m_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+LOP_wrapped+PK_wrapped+T_wrapped+R_wrapped|ùõøûüöûcþ
+        rules:
+          - m_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: ùõöðøûücþ
+    note: '[cell wrapped] Analysis applies the partial rule pc in the derivation.'
+    parses:
+      - signature: M_wrapped+PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|ùõöðøûücþ
+        rules:
+          - m_wrapped
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|ùõöðøûücþ
+        rules:
+          - m_wrapped
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|ùõöðøûücþ
+        rules:
+          - m_wrapped
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|ùõöðøûücþ
+        rules:
+          - m_wrapped
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+      - signature: M_wrapped+PC_wrapped+LOP_wrapped+T_wrapped+R_wrapped|ùõöðøûücþ
+        rules:
+          - m_wrapped
+          - pc_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûøûüöûcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+RD_wrapped+T_wrapped+R_wrapped|øûüöûøûüöûcþ
+        rules:
+          - pk_wrapped
+          - rd_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: öðøûüöðøûücþ
+    note: '[cell wrapped] Analysis applies the partial rule pc in the derivation.'
+    parses:
+      - signature: PC_wrapped+LOP_wrapped+RD_wrapped+T_wrapped+R_wrapped|öðøûüöðøûücþ
+        rules:
+          - pc_wrapped
+          - rd_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûúúc
+    note: '[cell wrapped] No analysis: no sequence of the grammar''s rules builds this string.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüúöûcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+N_wrapped+PK_wrapped+T_wrapped+R_wrapped|øûüúöûcþ
+        rules:
+          - n_wrapped
+          - pk_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
+  - word: øûüöûøûüöûúcþ
+    note: '[cell wrapped] Analysis applies the partial rule pk in the derivation.'
+    parses:
+      - signature: LOP_wrapped+PK_wrapped+RD_wrapped+N_wrapped+T_wrapped+R_wrapped|øûüöûøûüöûúcþ
+        rules:
+          - pk_wrapped
+          - rd_wrapped
+          - n_wrapped
+          - t_wrapped
+          - r_wrapped
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material'
