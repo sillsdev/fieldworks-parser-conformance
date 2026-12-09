@@ -1,10 +1,10 @@
-# deletion-compound-three-roots
+# deletion-cells-compound-three-roots
 
 Compounds of three roots under the deletion star (sillsdev/machine#670). It is the cell `c3` of `deletion-cells-infix-compound` (two compounding rules, a deleting t before p or t at the junction), with the morpher block `MaxRoots: 3`, so a compound can be the head of another compound. Words run at the default setting and at DelReapps 1, 2 and 3 (each variant sets `MaxRoots: 3` too).
 
-## Why its own grammar (admission ladder rung 4)
+## Why its own grammar (admission ladder rung 4, reason: settings)
 
-Cannot merge: `scripts/cellmerge.py` requires every cell of a grammar to share one `morpher` block, and this test case needs `MaxRoots: 3` where the cells of `deletion-cells-infix-compound` use the default. It is the smallest case of the cost the brief calls C7: three-root compounds multiply every junction run; it runs in about 4 s in all four settings on the stack below, so it needs no further split.
+It is the second grammar of the compound family, named with the family prefix (fpc#155; it was `deletion-compound-three-roots`, see `docs/renames.tsv`). It cannot be a cell of `deletion-cells-infix-compound`: `scripts/cellmerge.py` requires every cell of a grammar to share one `morpher` block, and this grammar needs `MaxRoots: 3` where the cells there use the default. Folding it in with a `MaxRoots: 3` variant does not work either: a variant repeats every default word of the grammar (PROTOCOL.md section 8), so every cell of the infix-compound grammar would be re-run and re-pinned at three roots, and a variant that carries a subset of the words is a format change this wave does not make. It is the smallest case of the cost the brief calls C7: three-root compounds multiply every junction run; it runs in about 4 s in all four settings on the stack below, so it needs no further split.
 
 ## Producibility
 
