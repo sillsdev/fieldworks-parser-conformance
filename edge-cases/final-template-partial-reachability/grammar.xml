@@ -22,6 +22,9 @@
       <PartOfSpeech id="posV_trace">
         <Name>V_trace</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_trace">
+        <Name>N_trace</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="tbl_reachability">
       <Name>Main_reachability</Name>
@@ -220,7 +223,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="tbl_reachability" morphologicalRuleOrder="unordered" isActive="yes" morphologicalRules="mrPartial_trace mrTail_trace">
+      <Stratum characterDefinitionTable="tbl_reachability" morphologicalRuleOrder="unordered" isActive="yes" morphologicalRules="mrPartial_trace mrTail_trace mrNmlz_trace">
         <Name>Lower_root</Name>
         <MorphologicalRuleDefinitions>
           <!-- Slot rule of the non-final template. Its suffix f is the final template's suffix too. -->
@@ -310,6 +313,28 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>TAIL_trace</MorphemeId>
+          </MorphologicalRule>
+          <!-- Derivational and it changes the part of speech to one no template takes. After the final template it is refused by the gate alone: with the gate removed nothing else stops it, because no template is left owed to a noun (mrTail keeps the verb part of speech, so a template is owed after it and refuses the word whether or not the gate does). -->
+          <MorphologicalRule id="mrNmlz_trace" requiredPartsOfSpeech="posV_trace" outputPartOfSpeech="posN_trace">
+            <Name>Noun suffix_trace</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subNmlz_trace">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemNmlz_trace">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_trace"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemNmlz_trace"/>
+                  <InsertSegments>
+                    <PhoneticShape>ëë</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NMLZ_trace</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>

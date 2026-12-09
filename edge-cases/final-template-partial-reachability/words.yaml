@@ -285,6 +285,30 @@ words:
       - mrTail_trace
     exercises:
       - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: êæèëë
+    note: >-
+      [cell trace] Control for êæèçëë. The noun suffix straight on the root. It gives a noun, which no template
+      takes, so no template is owed and the word is complete.
+    parses:
+      - signature: SAG_trace+NMLZ_trace|êæèëë
+        rules:
+          - mrNmlz_trace
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: êæèçëë
+    note: >-
+      [cell trace] The noun suffix after a template. ç is both templates' suffix, so the word has two
+      candidate readings. The non-final reading parses, because a rule may follow a non-final template. The
+      final reading, SAG+FINAL+NMLZ, is refused by NonPartialRuleProhibitedAfterFinalTemplate, and nothing
+      else would refuse it (the noun owes no template), so removing the gate adds that second analysis.
+      Here the gate alone decides: it is not hidden by a template owed after the rule, as it is for êæèçë.
+    parses:
+      - signature: SAG_trace+NONFINAL_trace+NMLZ_trace|êæèçëë
+        rules:
+          - mrNonFinal_trace
+          - mrNmlz_trace
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
   - word: êæèç
     note: '[cell trace] The final template alone parses.'
     parses:
