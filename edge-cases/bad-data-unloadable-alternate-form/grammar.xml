@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- The grammar as a FieldWorks project holds it before HCLoader drops anything (docs/adr/0010). Forms HCLoader
+     cannot load come first in their entry's order and the loadable alternate follows.
+     - eEmpty: an alternate form with empty text (IsValidLexEntryForm 592 at 598, string.IsNullOrEmpty) ahead of kat.
+     - eUnseg: a form that spells q, which is no phoneme, ahead of tun (LoadLexEntry 773-776 catches InvalidShapeException).
+     - mrSfxUnseg: a suffix whose first allomorph spells q ahead of -n (LoadAffixProcessAllomorphs catches it at 1181).
+     - eCtl and mrSfxCtl: controls, every form loadable. -->
+<HermitCrabInput>
+  <Language>
+    <Name>BadDataUnloadableAlternateForm</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxUnseg mrSfxCtl">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrSfxUnseg" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>unsegFirst</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subUnsegQ">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subUnsegQ_stem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subUnsegQ_stem"/>
+                  <InsertSegments>
+                    <PhoneticShape>q</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subUnsegN">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subUnsegN_stem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subUnsegN_stem"/>
+                  <InsertSegments>
+                    <PhoneticShape>n</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXU</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxCtl" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>ctl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subCtlK">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subCtlK_stem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subCtlK_stem"/>
+                  <InsertSegments>
+                    <PhoneticShape>k</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subCtlU">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subCtlU_stem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subCtlU_stem"/>
+                  <InsertSegments>
+                    <PhoneticShape>u</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXC</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eEmpty" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eEmpty_0">
+                <PhoneticShape></PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eEmpty_1">
+                <PhoneticShape>kat</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R_EMPTY</MorphemeId>
+            <Gloss>empty</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eUnseg" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eUnseg_0">
+                <PhoneticShape>qa</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eUnseg_1">
+                <PhoneticShape>tun</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R_UNSEG</MorphemeId>
+            <Gloss>unseg</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eCtl" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="eCtl_0">
+                <PhoneticShape>nak</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eCtl_1">
+                <PhoneticShape>nuk</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R_CTL</MorphemeId>
+            <Gloss>ctl</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

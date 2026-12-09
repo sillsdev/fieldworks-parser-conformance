@@ -1,0 +1,73 @@
+# Bad project data: alternate forms HCLoader never loads sit first in their entry's order, and the loadable alternate behind them still parses (docs/adr/0010).
+# An alternate form with empty text is skipped (HCLoader.IsValidLexEntryForm, string.IsNullOrEmpty); a form that spells a non-phoneme
+# throws InvalidShapeException and is dropped alone (LoadLexEntry 773-776 for a root, LoadAffixProcessAllomorphs 1181 for an affix
+# allomorph). Motif's alternate-order guard mirrors these skips (sillsdev/motif#1184, PR #1479).
+# Controls: R_CTL and SFXC have only loadable forms.
+language: BadDataUnloadableAlternateForm
+inspired_by:
+  - a FieldWorks entry whose alternate form has empty text or spells a character the project's phoneme set lacks, ahead of a loadable alternate (sillsdev/motif#1184)
+sources:
+  - FieldWorks HCLoader.IsValidLexEntryForm, LoadLexEntry and LoadAffixProcessAllomorphs
+  - sillsdev/motif#1184
+  - sillsdev/fieldworks-parser-conformance#174
+requires: []
+words:
+  - word: kat
+    note: 'Root R_EMPTY: its alternate form with empty text comes first and HCLoader never loads it, so the entry parses by kat alone.'
+    parses:
+      - signature: R_EMPTY|kat
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with empty text is dropped
+  - word: tun
+    note: 'Root R_UNSEG: its first form qa cannot be segmented and is dropped, so the entry parses by tun.'
+    parses:
+      - signature: R_UNSEG|tun
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: qa
+    note: 'The first form of R_UNSEG spells q, which is no segment, so the engine skips the word. Adding q to the character table makes qa a word of R_UNSEG.'
+    expect_skip: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: nak
+    note: 'Control: both forms of R_CTL are loadable, and the first parses.'
+    parses:
+      - signature: R_CTL|nak
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: nuk
+    note: 'Control: both forms of R_CTL are loadable, and the second parses as well, so a loadable alternate behind a loadable form is not special.'
+    parses:
+      - signature: R_CTL|nuk
+        rules: []
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: katn
+    note: 'Suffix SFXU: its first allomorph spells q and is dropped, so the second allomorph -n applies.'
+    parses:
+      - signature: R_EMPTY+SFXU|katn
+        rules: [mrSfxUnseg]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: katq
+    note: 'The first allomorph of SFXU spells q, so the engine skips the word. Adding q to the character table makes katq a word of SFXU.'
+    expect_skip: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: katk
+    note: 'Control: SFXC has two loadable allomorphs, and the first applies.'
+    parses:
+      - signature: R_EMPTY+SFXC|katk
+        rules: [mrSfxCtl]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: katu
+    note: 'Control: the second loadable allomorph of SFXC applies as well.'
+    parses:
+      - signature: R_EMPTY+SFXC|katu
+        rules: [mrSfxCtl]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
