@@ -112,7 +112,7 @@ class Resolve(unittest.TestCase):
             raise OSError("offline")
         env = {"JIRA_URL": "https://j", "JIRA_PAT_TOKEN": "p"}
         self.assertIn("jira unchecked", upstream.resolve(e, env=env, http=down)[1])
-        self.assertTrue(upstream.allows_never_shape([e], env=env, http=down)[0])
+        self.assertTrue(upstream.allows_never_shape([e], "a/b", env=env, http=down)[0])
 
     def test_invalid_entries_never_reach_git_or_gh(self):
         def boom(cmd, **kw):
@@ -130,13 +130,24 @@ class Resolve(unittest.TestCase):
 
     def test_never_shape_gate(self):
         loader = {"ref": "sillsdev/FieldWorks#1263", "kind": "pr", "head": HEAD40, "affects": "loader"}
-        self.assertEqual(upstream.allows_never_shape([loader], run=fake_gh({"state": "OPEN"})), (True, ""))
-        self.assertFalse(upstream.allows_never_shape([loader], run=fake_gh({"state": "CLOSED"}))[0])
-        allowed, note = upstream.allows_never_shape([loader], run=fake_gh(exc=FileNotFoundError()))
+        self.assertEqual(upstream.allows_never_shape([loader], "a/b", run=fake_gh({"state": "OPEN"})), (True, ""))
+        self.assertFalse(upstream.allows_never_shape([loader], "a/b", run=fake_gh({"state": "CLOSED"}))[0])
+        allowed, note = upstream.allows_never_shape([loader], "a/b", run=fake_gh(exc=FileNotFoundError()))
         self.assertTrue(allowed)
         self.assertIn("not confirmed open", note)
-        self.assertFalse(upstream.allows_never_shape([self.pr()], run=fake_gh({"state": "OPEN"}))[0])
-        self.assertFalse(upstream.allows_never_shape([])[0])
+        self.assertFalse(upstream.allows_never_shape([self.pr()], "a/b", run=fake_gh({"state": "OPEN"}))[0])
+        self.assertFalse(upstream.allows_never_shape([], "a/b")[0])
+
+    def test_never_shape_gate_covers_only_the_listed_shapes(self):
+        open_gh = fake_gh({"state": "OPEN"})
+        listed = {"ref": "jira:LT-1", "kind": "issue", "affects": "loader", "shapes": ["x/y"]}
+        env = {}
+        self.assertTrue(upstream.allows_never_shape([listed], "x/y", env=env)[0])
+        self.assertFalse(upstream.allows_never_shape([listed], "x/z", env=env)[0])
+        unlisted = {"ref": "jira:LT-1", "kind": "issue", "affects": "loader", "shapes": None}
+        self.assertTrue(upstream.allows_never_shape([unlisted], "x/z", env=env)[0])
+        other = {"ref": "jira:LT-2", "kind": "issue", "affects": "loader", "shapes": ["x/z"]}
+        self.assertTrue(upstream.allows_never_shape([listed, other], "x/z", env=env)[0])
 
 
 if __name__ == "__main__":
