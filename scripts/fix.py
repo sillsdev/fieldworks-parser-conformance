@@ -7,6 +7,7 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
   - the XAmple subset lists of docs/grammars.md and the `[XAmple]` tag on each fixture bullet;
   - a stub bullet in docs/grammars.md for each test case with no bullet, taken from the header sentence of its
     words.yaml (move the bullet to its group and say what it pins);
+  - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py).
 
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
@@ -171,6 +172,7 @@ def apply_tags_and_stubs(rest: str, tagged: dict, dirs: dict, root: Path) -> str
 
 def computed(root: Path = ROOT) -> dict:
     """{relative path: regenerated text} for every file fix owns, as it should read now."""
+    import cell_readmes
     import check_grammars_md as cg
     import tiers
 
@@ -196,6 +198,7 @@ def computed(root: Path = ROOT) -> dict:
     dirs = {fixture_id(d, root): d for d in conformance}
     grammars = apply_tags_and_stubs(head, tagged, {}, root) + section + apply_tags_and_stubs(rest, tagged, dirs, root)
     texts["docs/grammars.md"] = grammars
+    texts.update(cell_readmes.computed(root))
     texts["__problems__"] = problems
     return texts
 
