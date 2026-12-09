@@ -61,14 +61,11 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
 | `edge-cases/compounding-non-recursive` | extended |  |
-| `edge-cases/convergent-affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
+| `edge-cases/convergent-affix-multiple-application` | regression | exception in status.yaml |
 | `edge-cases/convergent-alpha-assimilation-homophonous` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/convergent-clitic-stratum-homophonous` | extended |  |
-| `edge-cases/convergent-compound-homophonous-suffixes` | extended |  |
 | `edge-cases/convergent-deletion-optional-reduplication` | extended |  |
-| `edge-cases/convergent-homophonous-suffix-reduplication` | extended |  |
 | `edge-cases/convergent-stemname-mpr-homophones` | regression | only test case citing pangloss#481 |
-| `edge-cases/convergent-zero-derivation-identity` | extended |  |
 | `edge-cases/copy-agreement-featureless-redup` | extended |  |
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
@@ -234,10 +231,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/compounding-non-recursive`
 - `edge-cases/convergent-affix-multiple-application`
 - `edge-cases/convergent-clitic-stratum-homophonous`
-- `edge-cases/convergent-compound-homophonous-suffixes`
-- `edge-cases/convergent-homophonous-suffix-reduplication`
 - `edge-cases/convergent-stemname-mpr-homophones`
-- `edge-cases/convergent-zero-derivation-identity`
 - `edge-cases/cross-stem-material-determination`
 - `edge-cases/deep-optional-affix-nesting`
 - `edge-cases/diacritic-segments`
@@ -338,9 +332,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/truncate-morphotactic-copy-u`: 3 cells in one grammar, each with its own rules and words. `copy-u`: the truncation grammar with explicit morpheme ids and a copying suffix rule, so one surface form has several parses with different rule histories; `subsumption`: a prefix rule, a leading truncation and an insertion rule over the root `ag`, so a rule can remove what an earlier rule added; `identity`: the truncation grammar with explicit morpheme ids, so repeated signatures stay distinct rows.
 - `edge-cases/nullable-copy-partition-ltr`: 2 cells in one grammar, each with its own rules and words. A suffix rule with two input parts that may each be empty and are both copied twice, over a root with one obligatory left-to-right nasal deletion; `accept` takes parts of up to two segments and `reject` takes parts of at most one over a nasal-first root.
 - `edge-cases/nullable-copy-partition-rtl`: the same two cells with the nasal deletion applied right to left.
-- `edge-cases/convergent-affix-multiple-application`: [XAmple] four suffixes spelled `ta`: a noun-to-noun one that may apply twice and a verb-to-verb one that may apply three times beside two one-shot category changers, so one shape is reached with different per-rule counts; guards an analysis-side match table that must not carry a count decision from another path (15 words).
-- `edge-cases/convergent-homophonous-suffix-reduplication`: [XAmple] a CV reduplication prefix beside four homophonous category-changing suffixes and two homophonous agreement suffixes in one template slot, so the copy-agreement check runs on one shape reached by many suffix histories; guards an analysis-side match table (21 words).
-- `edge-cases/convergent-zero-derivation-identity`: [XAmple] three null affixes beside two homophonous `-ti` suffixes, so un-applying a null affix returns the same shape and every rule is retried on it under a different history; guards an analysis-side match table (13 words).
+- `edge-cases/convergent-affix-multiple-application`: [XAmple] 4 cells in one grammar, each with its own rules and words. `multiple`: four suffixes spelled `ta`: a noun-to-noun one that may apply twice and a verb-to-verb one that may apply three times beside two one-shot category changers, so one shape is reached with different per-rule counts; guards an analysis-side match table that must not carry a count decision from another path (15 words); `zeroderiv`: three null affixes beside two homophonous `-ti` suffixes, so un-applying a null affix returns the same shape and every rule is retried on it under a different history; guards an analysis-side match table (13 words); `compound`: a right-headed noun-noun and a left-headed verb-noun endocentric compound rule beside four homophonous category-changing suffixes, so the compound path meets one shape from several histories; guards an analysis-side match table (18 words); `reduplication`: a CV reduplication prefix beside four homophonous category-changing suffixes and two homophonous agreement suffixes in one template slot, so the copy-agreement check runs on one shape reached by many suffix histories; guards an analysis-side match table (21 words).
 - `edge-cases/zero-width-morpheme-identity`: [XAmple] a zero-width noun-to-verb rule beside two overt category toggles, so the same surface is reached through different rule histories (machine issue 506, an open investigation); `sagui` is pinned from the C# run (4 words).
 
 ## Templates, slots and parts of speech
@@ -423,7 +415,6 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/spelling-coverage-compound-depth-prefix-zone`: 2 cells in one grammar, each with its own rules and words. `prefix-zone`: 2 cells in one grammar, each with its own rules and words. `prefix-zone`: 2 cells in one grammar, each with its own rules and words. `prefix-zone`: A suffix-first compounding rule has a prefix rule beside it; `reordered-prefix`: the prefix copies both input parts in reverse order; `depth3`: 2 cells in one grammar, each with its own rules and words. `depth3`: the two rules grow the head at opposite ends; `singleton`: two compounding rules over single-segment roots, with no written boundary, grow past two stems; `asymmetric`: the head-first rule licenses different entries on each side; also the depth-medial-suffix and junction-mark compound families as cells (`ms`, `jm`), folded in by wave-2026-12-10-2.
 - `edge-cases/spelling-coverage-compound-singleton-boundary`: 2 cells in one grammar, each with its own rules and words. `singleton-boundary`: 4 cells in one grammar, each with its own rules and words. `boundary`: at two stems, the literal `+` boundary is typed in accepted compounds of single-segment roots; `quote-boundary`: A literal double quote is a spelling of the `+` boundary used by both compounding rules; `thai-mark`: thai mai ek (U+0E48), a combining mark, is listed as a segment and starts a root; `merging-mark`: A segment U+0301 (a combining acute) follows a root, and neither compounding rule writes a boundary at the junction; `boundary`: the compound inserts a `+` morpheme boundary between the stems, as the loader writes it; the boundary may also be declared explicitly in the character table (the same grammar), and a doubled boundary is not a route.
 - `edge-cases/spelling-coverage-compound-singleton-quote-segment`: A literal double quote is a phoneme code in both a root and a prefix.
-- `edge-cases/convergent-compound-homophonous-suffixes`: [XAmple] a right-headed noun-noun and a left-headed verb-noun endocentric compound rule beside four homophonous category-changing suffixes, so the compound path meets one shape from several histories; guards an analysis-side match table (18 words).
 
 ## Phonological rules: deletion, epenthesis, merge, expansion
 
