@@ -455,3 +455,19 @@ words:
     provenance: "fpc#108"
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context"
+
+  - word: kelideler
+    note: >-
+      Detector (fpc#21). KEL + PAST (tense slot) + PL (number slot): every one of mrPast, mrPlural is listed on both
+      the Main stratum and the verbTemplate slots, as HCLoader writes every slotted inflectional affix, and a rule
+      has one IsTemplateRule flag whichever way it is invoked. Reference analysis treats the stratum route and the
+      template route of a shared rule as one state, so the word has one parse. An engine that tracked the actual
+      invocation role would keep two states per shared rule and report the parse twice (machine#507). The same holds
+      for every word of this profile that uses the template (semitide, kutagida, unitide ...).
+    provenance: "fpc#21"
+    parses:
+      - signature: "KEL+PAST+PL|kelideler"
+        gloss: bend-PAST-PL
+        rules: [mrPast, mrPlural, prEpenthesis, prGradation]
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot"
