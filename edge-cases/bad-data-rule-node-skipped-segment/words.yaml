@@ -157,6 +157,32 @@ words:
     expect_skip: true
     exercises:
       - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: dbff
+    note: '[cell affixenv] Suffix SFXQ has two allomorphs: the first spells g, which is no segment, so only that allomorph is dropped and the second (-ff) applies.'
+    parses:
+      - signature: R1_affixenv+SFXQ_affixenv|dbff
+        rules: [mrSfxQ_affixenv]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: dbg
+    note: '[cell affixenv] The first allomorph of SFXQ spells g, so the engine cannot segment the word and skips it. Respelling dup as z q makes g a segment of the table and the word SFXQ on R1.'
+    expect_skip: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: dbfd
+    note: '[cell affixenv] Control: suffix SFXC has two loadable allomorphs, and the first applies.'
+    parses:
+      - signature: R1_affixenv+SFXC_affixenv|dbfd
+        rules: [mrSfxC_affixenv]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
+  - word: dbfj
+    note: '[cell affixenv] Control: the second loadable allomorph of SFXC applies as well.'
+    parses:
+      - signature: R1_affixenv+SFXC_affixenv|dbfj
+        rules: [mrSfxC_affixenv]
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped
   - word: nl
     note: '[cell allomorphenv] The environment that named the skipped phoneme is dropped, so root ka parses alone. Kept and unsatisfiable, or with its allomorph dropped, it would not.'
     parses:

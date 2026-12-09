@@ -20,12 +20,12 @@ This test case holds 5 cells in one grammar, folded in wave-2026-12-10 (fpc#74).
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
 | `rulenode` | `edge-cases/bad-data-rule-node-skipped-segment` | a rewrite rule node that names a skipped phoneme is dropped alone, in the environment, the input and the output, and the rule keeps its other nodes (8 words). | unchanged |
-| `affixenv` | `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph` | a suffix allomorph with one valid and one broken required environment applies after any stem, and lexicon forms that spell a skipped phoneme drop only that allomorph or, when it is the only one, the entry (7 words). | `a`→`b`, `k`→`d`, `m`→`f`, `q`→`g`, `t`→`h`, `y`→`j` |
+| `affixenv` | `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph` | a suffix allomorph with one valid and one broken required environment applies after any stem, and lexicon forms that spell a skipped phoneme drop only that allomorph or, when it is the only one, the entry; a suffix allomorph that spells one is dropped alone (11 words). | `a`→`b`, `k`→`d`, `m`→`f`, `q`→`g`, `t`→`h`, `y`→`j` |
 | `allomorphenv` | `edge-cases/bad-data-allomorph-environment-skipped-segment` | a root allomorph whose only required environment names a skipped phoneme loses that environment and applies anywhere (2 words). | `a`→`l`, `k`→`n`, `m`→`p`, `q`→`r`, `y`→`w` |
 | `classmember` | `edge-cases/bad-data-class-skipped-member` | a segment class that lists a skipped phoneme is dropped whole, so the rule that names it loses that environment node (6 words). | `a`→`x`, `e`→`z`, `q`→`à`, `y`→`á` |
 | `switch` | `edge-cases/bad-data-metathesis-skipped-switch` | a metathesis rule with a skipped phoneme as a switch is dropped, and another metathesis rule still applies (4 words). | `a`→`â`, `q`→`ã`, `t`→`ä`, `u`→`å`, `v`→`æ` |
 
-Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 7 + 2 + 6 + 4 = 27 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 11 + 2 + 6 + 4 = 31 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
 ## Folded from
 
@@ -47,7 +47,8 @@ the reference loader that mirrors the drops is sillsdev/machine#665 (`reference.
   `InvalidShapeException`, logs it and leaves that allomorph out; `AddEntry` (730-737) adds an entry only if it has an allomorph.
   Root `R2` has `qa` and `ma`: only `qa` goes, `ma` parses. Root `R3` has `kq` alone and is dropped. `qa` and `kq` are `expect_skip` words:
   the engine cannot segment them, and with `dup` respelled `z q` they become words of `R2` and `R3`, so they catch a loader that keeps the
-  skipped definition's second spelling. The affix-allomorph paths (1122, 1149, 1181, 1204) catch the same exception and are not exercised here.
+  skipped definition's second spelling. The affix-allomorph path catches the same exception (`LoadAffixProcessAllomorphs`, 1181; the circumfix, process and variant paths at 1122, 1149 and 1204 are not exercised). Suffix `SFXQ` has two allomorphs, one spelling `q` (unsegmentable) and one `-ff`: only the first is dropped, so `dbff` parses (`R1`+`SFXQ`) and `dbg` is skipped. `SFXC` has two loadable allomorphs (`fd`, `fj`) and is the control: `dbfd` and `dbfj` parse. HermitCrab ignores allomorph order, so these words do not pin an order, only that the loadable allomorph survives the dropped one. Line numbers here are FieldWorks origin/main 87fa0be9c0.
+- Not pinned, on purpose: an empty affix form is unreachable from FieldWorks (`IsValidRuleForm` 549-558 drops it, and an empty affix-process insert throws `InvalidAffixProcessException`, 1438-1455), so there is no Machine issue; an empty root form (`IsValidLexEntryForm` 598) detects nothing because the entry parses either way; abstract and clitic-type forms leave no trace in the grammar XML, so the loader's skip of them is untestable here (`IsValidRuleForm` 556, 561-584; `IsValidLexEntryForm` 598, 601).
 
 Shape: HCLoader makes one allomorph per environment (1166-1191), the blank one included. This grammar has one subrule with two
 required environments, which stands for one FieldWorks allomorph with two environments. That is the only shape that detects what #665

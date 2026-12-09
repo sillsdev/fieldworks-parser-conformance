@@ -445,7 +445,7 @@
       </MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs prAE_classmember mrLost_switch mrKept_switch" morphologicalRules="mrSfxT_affixenv mrSfxK_affixenv mrSfxY_affixenv">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs prAE_classmember mrLost_switch mrKept_switch" morphologicalRules="mrSfxT_affixenv mrSfxK_affixenv mrSfxY_affixenv mrSfxQ_affixenv mrSfxC_affixenv">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSfxT_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
@@ -541,6 +541,78 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFXY_affixenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxQ_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
+            <Name>qSuffix_affixenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subQg_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemsubQg_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemsubQg_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>g</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subQff_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemsubQff_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemsubQff_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>ff</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXQ_affixenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxC_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
+            <Name>ctlSuffix_affixenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subCfd_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemsubCfd_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemsubCfd_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>fd</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subCfj_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemsubCfj_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemsubCfj_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>fj</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXC_affixenv</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
