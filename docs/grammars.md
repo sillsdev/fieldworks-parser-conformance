@@ -164,7 +164,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/shared-template-unconstrained-suffix` | extended |  |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous, RewriteRule Simultaneous > partly specified segment in a multi-node focus |
-| `edge-cases/simultaneous-feeding-control-iterative` | extended |  |
 | `edge-cases/simultaneous-partial-segment-focus` | core | carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-self-opaquing-chain` | core | carries RewriteRule Simultaneous > self-opaquing subrule |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous |
@@ -483,9 +482,8 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/merge-then-metathesis`: a metathesis followed by a merge, undone in order on analysis.
 - `edge-cases/partial-rule-deleted-material`: partial affix rules whose inserted segment a phonological deletion rule removes from the surface form, under a final template.
 - `edge-cases/simultaneous-epenthesis-cascade`: a simultaneous epenthesis that inserts a vowel after any high vowel.
-- `edge-cases/simultaneous-feeding`: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of simultaneous-partial-segment-focus).
+- `edge-cases/simultaneous-feeding`: 2 cells in one grammar, each with its own rules and words. `feeding`: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of simultaneous-partial-segment-focus); `iterative`: the same feature-changing rule applied iteratively, as a control.
 - `edge-cases/simultaneous-partial-segment-focus`: a simultaneous two-node focus over a segment that leaves features unset (sillsdev/PanGloss#1030).
-- `edge-cases/simultaneous-feeding-control-iterative`: the same feature-changing rule applied iteratively, as a control.
 - `edge-cases/simultaneous-subrule-genuine-overlap`: 5 cells in one grammar, each with its own rules and words. `overlap`: two subrules that both match one position, where the first subrule wins; `opaque`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint; `insert`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins; `features`: two simultaneous subrules changing different features at one site; only the first applies; `expansion`: a simultaneous expansion that must be undone at two sites in one pass.
 - `edge-cases/two-merges-cascade-env`: a vowel-fronting rule feeding two merges, with and without a morpheme boundary.
 - `edge-cases/merge-subrules-pos-template`: a merge with subrules gated by part of speech and a verb template, in three cells that differ only in the rule's application order (left to right, right to left, simultaneous).
