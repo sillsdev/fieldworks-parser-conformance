@@ -348,18 +348,34 @@ class Gaps(unittest.TestCase):
 
 
 class CurrentMembers(unittest.TestCase):
-    """The members the pruning review named (rows 15 and 20), as they stand in this tree."""
+    """The members the pruning review named (rows 15 and 20), read from git at PINNED, so the tests do not depend on which
+    test cases are live (a merge removes its members from the tree)."""
+
+    PINNED = "d8b4f87"
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp)
+
+    def pinned_suite(self, names):
+        """A suite directory holding the pinned grammar.xml and words.yaml of each named edge case."""
+        suite = os.path.join(self.tmp, "suite")
+        for n in names:
+            os.makedirs(os.path.join(suite, "edge-cases", n), exist_ok=True)
+            for f in ("grammar.xml", "words.yaml"):
+                r = subprocess.run(["git", "-C", ROOT, "show", f"{self.PINNED}:edge-cases/{n}/{f}"], capture_output=True)
+                if r.returncode:
+                    self.skipTest(f"{self.PINNED} is not in this clone")
+                with open(os.path.join(suite, "edge-cases", n, f), "wb") as fh:
+                    fh.write(r.stdout)
+        return suite
 
     def test_compound_member_stated_family_merges_with_one_head_feature_set_per_cell(self):
         from lxml import etree
         out = os.path.join(self.tmp, "out")
         names = ["compound-member-stated-plural", "compound-member-stated-singular", "compound-member-stated-gen-sg",
                  "compound-member-stated-gen-only"]
-        c.main([ROOT, out, "X"] + [f"{n}:{n.rsplit('stated-', 1)[1]}" for n in names])
+        c.main([self.pinned_suite(names), out, "X"] + [f"{n}:{n.rsplit('stated-', 1)[1]}" for n in names])
         root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
         feats = [f.get("id") for f in root.findall("Language/HeadFeatures/SymbolicFeature")]
         self.assertEqual(len(feats), 8)
@@ -370,7 +386,8 @@ class CurrentMembers(unittest.TestCase):
     def test_depth_mpr_output_merges_into_valid_mpr_groups(self):
         from lxml import etree
         out = os.path.join(self.tmp, "out")
-        c.main([ROOT, out, "X", "spelling-coverage-compound-depth-prefix-zone:prefix-zone",
+        suite = self.pinned_suite(["spelling-coverage-compound-depth-prefix-zone", "spelling-coverage-compound-depth-mpr-output"])
+        c.main([suite, out, "X", "spelling-coverage-compound-depth-prefix-zone:prefix-zone",
                 "spelling-coverage-compound-depth-mpr-output:mpr-output"])
         root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
         groups = root.findall("Language/MorphologicalPhonologicalRuleFeatures/MorphologicalPhonologicalRuleFeatureGroup")
