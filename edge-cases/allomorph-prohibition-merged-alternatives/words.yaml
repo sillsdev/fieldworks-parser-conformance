@@ -1,7 +1,11 @@
 language: AllomorphProhibitionMergedAlternatives
 inspired_by: ["synthetic; a suffix with two same-form free-variant allomorphs and an ad hoc prohibition on one of them (sillsdev/machine#648 review)"]
 sources: ["HCLoader.cs:2213-2236 (LoadAllomorphCoOccurrenceRules), HCLoader.cs:1160-1178 (one affix allomorph per MoAffixAllomorph)"]
-requires: []
+requires: [morpher-settings]
+# HermitCrab merges equivalent analyses only when it is not tracing and MergeEquivalentAnalyses is true. FieldWorks
+# batch parsing parses untraced with the default true; the block names it so an engine with the setting runs the merged path.
+morpher:
+  MergeAnalyses: true
 words:
   - word: sag
     note: Control, the bare root parses.
@@ -11,9 +15,9 @@ words:
         exercises: ["MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"]
   - word: sagd
     note: >-
-      Detector. sag may take the first allomorph of -d but not the second. Both analyses of sagd differ only in
-      which allomorph was unapplied, so an engine that merges them and then tests the prohibition on one
-      allomorph alone loses the word. The first allomorph is allowed, so sagd parses.
+      Control. sag may take the first allomorph of -d but not the second. Both analyses of sagd differ only in
+      which allomorph was unapplied, and an engine that merges them and tests the prohibition on the first one
+      keeps the allowed analysis, so it parses sagd as a correct engine does. tagd is the detector.
     parses:
       - signature: "SAG+PAST|sagd"
         gloss: sag-PAST
@@ -22,7 +26,9 @@ words:
   - word: tagd
     note: >-
       Detector, mirror of sagd. tag may take the second allomorph of -d but not the first, so the allowed
-      analysis is the one an engine that keeps the first of the merged analyses would not test.
+      analysis is the one an engine that keeps the first of the merged analyses would not test. It needs the
+      merge: the run must be untraced with MergeAnalyses true (see the morpher block), as in FieldWorks batch
+      parsing. A traced parse never merges and so cannot fail here (fpc#102).
     parses:
       - signature: "TAG+PAST|tagd"
         gloss: tag-PAST
