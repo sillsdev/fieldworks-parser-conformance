@@ -201,7 +201,7 @@ the links and the privacy lint.
   a machine pull request head: they lag the loader changes the fixtures need. With
   `HC_CONFORMANCE_SUITE=<path to this clone>`, run
   `dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"`
-  (77 tests at the reference, all passing) and do not land on a failure. A failure that is the
+  (90 tests at the reference, all passing) and do not land on a failure. A failure that is the
   test's expectation going stale, not your data, is fixed in the machine pull request that owns the test, and you
   say so.
 - CI builds the engine at `reference.commit` (the `reference-engine` job) and runs its self-check, the stress
@@ -253,7 +253,7 @@ a witness yet (0 of 18), and `stress/README.md` states the count.
    true. Update the counts in [docs/README.md](docs/README.md) (`stress/ ... 16 timing` and "The 16 timing grammars") and the numbers line of the root README.
 7. Run `python3 scripts/suite.py check`.
 8. Delete a test case by removing its directory, its README row and its bullet. Rename one only
-   with the consumers in step 9: the directory name `stress/` and the test case names are read by sillsdev/machine.
+   with the consumers in step 9: sillsdev/machine discovers the test cases under `stress/` by directory, so a rename reaches it at its next pin bump.
 9. Tell the consumers (section 2, step 8). sillsdev/machine's stress test and runner discover the directory
    themselves; a rename or a changed row there is a bump of its pin.
 
