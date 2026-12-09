@@ -722,6 +722,15 @@ exceptions:
     affects: engine
     reason: the reference gives no parse
     intended: "NU0+R2|+?sp"                          # required on a word row; `no parse`, or signatures joined by "; "
+  - case: edge-cases/deletion-cells-affix
+    word: pa
+    variant: del-reapps-two                          # optional, word row only: grade that variant's run of the word
+    kind: reference-defect
+    ref: sillsdev/machine#679
+    ref_type: issue
+    affects: engine
+    reason: the reference's DelReapps 2 run misses a reading
+    intended: "PADD+DEV|pa; PA|pa"
 ```
 
 - A word's expected result stays what the reference returns ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)).
@@ -735,6 +744,13 @@ exceptions:
   test case normally, and the producibility gate accepts a shape the loader never writes only while a
   `sillsdev/FieldWorks` row for that test case is open (offline counts as open, with a note). PanGloss runs every
   test case regardless. A word row never causes a skip.
+- `variant` (optional, word rows only) names an entry of the test case's `variants` (section 8's
+  named runs). The row then grades that variant's run of the word instead of the default run: `intended` must differ
+  from that run's expected result, and `suite.py check` and `status --strict` fail on a name the test case's
+  `words.yaml` does not define. A word with a row for the default run and rows for variants has one row each; the
+  default row stays the unkeyed one, and the generated "Cases by setting" tables read only the unkeyed rows. A reader
+  other than the reference grades a variant row against the same engine settings as that variant (ADR 0011 applies
+  unchanged).
 - States, from `scripts/upstream.py` (git ancestry first, `gh` second, `pending` with a reason when `gh` is
   unavailable): `satisfied`, `pending`, `merged` (re-point the reference commit, delete the row), `closed-unmerged`
   and `issue-closed` (retire or re-check). FieldWorks issues live in Jira: `jira:LT-12345` is checked only when

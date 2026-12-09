@@ -41,6 +41,19 @@ def test_cases() -> dict:
     return found
 
 
+def case_variants() -> dict:
+    """Every test case id -> {variant name: {word: its expected signatures in that variant's run, sorted}}; {} when the
+    test case has no `variants`."""
+    found = {}
+    for d in fixture_dirs():
+        variants = (load_words(d / "words.yaml") or {}).get("variants") or []
+        found[fixture_id(d)] = {
+            v["name"]: {w["word"]: sorted(p["signature"] for p in w.get("parses") or []) for w in v.get("words") or []}
+            for v in variants
+        }
+    return found
+
+
 def _set_classes(signature: str) -> str:
     """A signature with the members of each bracketed class sorted: PROTOCOL.md section 4 compares them as a set.
     A member is one character or a parenthesized multi-character segment such as `(ch)`, which stays whole."""
@@ -88,7 +101,7 @@ def ruling_problems(row: dict) -> list:
     return found
 
 
-def problems(path=STATUS, cases=None) -> list:
+def problems(path=STATUS, cases=None, variants=None) -> list:
     from jsonschema import Draft202012Validator
 
     if not path.is_file():
@@ -102,18 +115,28 @@ def problems(path=STATUS, cases=None) -> list:
     ]
     if found:
         return found
+    variants = case_variants() if cases is None and variants is None else (variants or {})
     cases = test_cases() if cases is None else cases
     seen = set()
     for row in data["exceptions"]:
-        where = f"status.yaml: {row['case']}" + (f" word {row['word']!r}" if "word" in row else "")
+        where = (f"status.yaml: {row['case']}" + (f" word {row['word']!r}" if "word" in row else "")
+                 + (f" variant {row['variant']!r}" if "variant" in row else ""))
+        expected = None
         if row["case"] not in cases:
             found.append(f"{where}: names no test case")
         elif "word" in row and row["word"] not in cases[row["case"]]:
             found.append(f"{where}: the test case has no such word")
+        elif "variant" in row and row["variant"] not in variants.get(row["case"], {}):
+            found.append(f"{where}: the test case has no such variant (its words.yaml `variants` name "
+                         f"{', '.join(sorted(variants.get(row['case'], {}))) or 'none'})")
         elif "word" in row:
-            found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], cases[row["case"]][row["word"]]))
+            expected = (variants[row["case"]][row["variant"]] if "variant" in row else cases[row["case"]]).get(row["word"])
+            if expected is None:
+                found.append(f"{where}: the variant has no such word")
+            else:
+                found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], expected))
         found.extend(f"{where}: {m}" for m in ruling_problems(row))
-        key = (row["case"], row.get("word"), row["ref"])
+        key = (row["case"], row.get("word"), row.get("variant"), row["ref"])
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")
         seen.add(key)
@@ -125,15 +148,19 @@ def entry(row: dict) -> dict:
     return {"ref": row["ref"], "kind": row["ref_type"], "head": row.get("head"), "affects": row["affects"], "note": row["reason"]}
 
 
-def report(machine_checkout=None, strict=False, rows=None, resolver=resolve) -> int:
+def report(machine_checkout=None, strict=False, rows=None, resolver=resolve, check=problems) -> int:
     """Print every row by state. Exit 0 always; with strict, 1 when any row is merged, closed-unmerged, issue-closed or
-    rejected, or when a GitHub ref could not be read (each such row is named with the fix). A Jira row with no
-    credentials stays pending and gets one warning line."""
+    rejected, when a GitHub ref could not be read (each such row is named with the fix), or when `check()` finds a
+    problem in the file (a `variant` the test case does not define). A Jira row with
+    no credentials stays pending and gets one warning line."""
     rows = load() if rows is None else rows
+    broken = check() if strict else []
+    for line in broken:
+        print(line)
     found = {k: [] for k, _ in GROUPS}
     for row in rows:
         state, reason = resolver(entry(row), machine_checkout)
-        word = f" {row['word']!r}" if "word" in row else ""
+        word = (f" {row['word']!r}" if "word" in row else "") + (f" (variant {row['variant']})" if "variant" in row else "")
         line = f"  {row['case']}{word}: {row['ref']} ({row['kind']}, affects {row['affects']}): {reason}"
         if state == "unreadable":
             line += ("\n    fix: make `gh auth status` succeed (set GITHUB_TOKEN or run `gh auth login`) and check the network, "
@@ -147,7 +174,7 @@ def report(machine_checkout=None, strict=False, rows=None, resolver=resolve) -> 
             print("\n".join(found[key]))
     print(f"status.yaml: {len(rows)} exceptions, " + ", ".join(f"{len(found[k])} {k}" for k, _ in GROUPS))
     needs = sum(len(found[k]) for k in ("merged", "closed-unmerged", "issue-closed", "rejected", "unreadable"))
-    return 1 if strict and needs else 0
+    return 1 if strict and (needs or broken) else 0
 
 
 def main() -> int:

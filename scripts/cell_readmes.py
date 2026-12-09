@@ -55,12 +55,12 @@ def cell_sources(readme: str) -> dict:
 
 
 def missing_by_word(status_rows: list, case: str) -> dict:
-    """(word -> (missing counts at 0/1/2/3, intended reading count), problems) from the case's status.yaml word rows.
+    """(word -> (missing counts at 0/1/2/3, intended reading count), problems) from the case's status.yaml default-run word rows (a row with a `variant` grades another run and is not read).
 
     A word row whose reason lacks the 'missing at DelReapps 0: a, 1: b, 2: c, 3: d' wording is a problem, never a silent zero."""
     found, problems = {}, []
     for row in status_rows:
-        if row.get("case") != case or "word" not in row:
+        if row.get("case") != case or "word" not in row or "variant" in row:
             continue
         match = MISSING.search(row.get("reason", ""))
         if not match:

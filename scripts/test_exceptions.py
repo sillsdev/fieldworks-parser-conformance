@@ -8,6 +8,7 @@ import exceptions
 
 HEAD = "a" * 40
 CASES = {"edge-cases/x": {"w1": [], "w2": ["R1|x"]}}
+VARIANTS = {"edge-cases/x": {"two": {"w1": ["R0|a"], "w2": ["R1|x"]}, "three": {"w1": [], "w2": []}}}
 
 
 def write(text):
@@ -31,7 +32,7 @@ class Problems(unittest.TestCase):
     def check(self, text):
         tmp, path = write(text)
         with tmp:
-            return exceptions.problems(path, CASES)
+            return exceptions.problems(path, CASES, VARIANTS)
 
     def test_valid_rows_have_no_problems(self):
         self.assertEqual(self.check(doc(CASE_ROW, WORD_ROW)), [])
@@ -106,12 +107,33 @@ class Problems(unittest.TestCase):
         self.assertTrue(any("duplicate" in p for p in self.check(doc(CASE_ROW, CASE_ROW))))
 
 
+class Variants(unittest.TestCase):
+    check = Problems.check
+
+    def test_a_variant_row_is_graded_against_that_variants_run(self):
+        row = WORD_ROW + "    variant: two\n"
+        self.assertTrue(any("no defect" in p for p in self.check(doc(row))), "intended equals variant two's w1")
+        self.assertEqual(self.check(doc(row.replace("intended: R0|a", "intended: no parse"))), [])
+        three = WORD_ROW.replace("w1", "w2") + "    variant: three\n"
+        self.assertEqual(self.check(doc(three.replace("R0|a", "R1|x"))), [])
+
+    def test_a_default_row_and_a_variant_row_for_one_word_are_not_duplicates(self):
+        self.assertEqual(self.check(doc(WORD_ROW, WORD_ROW.replace("R0|a", "R9|a") + "    variant: two\n")), [])
+        self.assertTrue(any("duplicate" in p for p in self.check(doc(WORD_ROW + "    variant: two\n", WORD_ROW + "    variant: two\n"))))
+
+    def test_a_variant_must_exist_and_belongs_to_a_word_row(self):
+        self.assertTrue(any("no such variant" in p for p in self.check(doc(WORD_ROW + "    variant: nine\n"))))
+        self.assertTrue(self.check(doc(CASE_ROW + "    variant: two\n")), "a case row has no variant")
+        self.assertTrue(self.check(doc(WORD_ROW + "    variant: default\n")), "default is the unkeyed run")
+        self.assertTrue(self.check(doc(WORD_ROW + "    variant: Two\n")))
+
+
 class Report(unittest.TestCase):
     def run_with(self, state, strict=True):
         rows = [{"case": "edge-cases/x", "kind": "pending-upstream", "ref": "jira:LT-1", "ref_type": "issue",
                  "affects": "loader", "reason": "r"}]
         with mock.patch("builtins.print"):
-            return exceptions.report(strict=strict, rows=rows, resolver=lambda e, c: (state, "r"))
+            return exceptions.report(strict=strict, rows=rows, resolver=lambda e, c: (state, "r"), check=lambda: [])
 
     def test_strict_fails_on_every_state_that_needs_a_human_decision(self):
         for state in ("merged", "closed-unmerged", "issue-closed", "rejected"):
@@ -120,11 +142,21 @@ class Report(unittest.TestCase):
             self.assertEqual(self.run_with(state), 0, state)
         self.assertEqual(self.run_with("rejected", strict=False), 0)
 
+    def test_strict_fails_on_a_row_the_file_check_refuses_and_plain_status_does_not(self):
+        rows = [{"case": "edge-cases/x", "word": "w", "variant": "nine", "kind": "reference-defect", "ref": "sillsdev/machine#1",
+                 "ref_type": "issue", "affects": "engine", "reason": "r", "intended": "R|a"}]
+        refused = lambda: ["status.yaml: edge-cases/x word 'w' variant 'nine': the test case has no such variant"]
+        with mock.patch("builtins.print") as out:
+            strict = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("pending", "open"), check=refused)
+            plain = exceptions.report(strict=False, rows=rows, resolver=lambda e, c: ("pending", "open"), check=refused)
+        self.assertEqual((strict, plain), (1, 0))
+        self.assertTrue(any("no such variant" in str(c.args[0]) for c in out.call_args_list))
+
     def test_strict_fails_loudly_on_an_unreadable_github_ref(self):
         rows = [{"case": "edge-cases/x", "word": "w", "kind": "reference-defect", "ref": "sillsdev/machine#1",
                  "ref_type": "issue", "affects": "engine", "reason": "r"}]
         with mock.patch("builtins.print") as out:
-            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("unreadable", "gh unavailable"))
+            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("unreadable", "gh unavailable"), check=lambda: [])
         text = "\n".join(str(c.args[0]) for c in out.call_args_list)
         self.assertEqual(code, 1)
         self.assertIn("edge-cases/x", text)
@@ -135,7 +167,7 @@ class Report(unittest.TestCase):
         rows = [{"case": "edge-cases/x", "kind": "pending-upstream", "ref": "jira:LT-1", "ref_type": "issue",
                  "affects": "loader", "reason": "r"}]
         with mock.patch("builtins.print") as out:
-            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("pending", "jira unchecked (x)"))
+            code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("pending", "jira unchecked (x)"), check=lambda: [])
         self.assertEqual(code, 0)
         self.assertTrue(any(str(c.args[0]).startswith("WARNING") for c in out.call_args_list))
 
