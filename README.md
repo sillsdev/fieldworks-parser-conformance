@@ -3,7 +3,7 @@
 **One suite of grammars, words and expected parses, so every FieldWorks parser engine can prove it gives the same answers.**
 A linguist's project should parse a word the same way whichever engine runs it. This suite checks that it does.
 
-**197 conformance grammars** (6 languages, 191 edge cases) · **18 stress grammars** · **6 FieldWorks witnesses**
+**195 conformance grammars** (6 languages, 189 edge cases) · **18 stress grammars** · **6 FieldWorks witnesses**
 
 > **Provenance note.** The HermitCrab build behind every expected result is the one commit in `reference.commit`, the tip of
 > unmerged machine PR #615 (`hermitcrab-conformance-runner`), stacked on #500 and #556. Once those PRs land, re-point that one file
@@ -25,9 +25,9 @@ A FieldWorks project switches between the two with one setting (`ActiveParser`).
 
 | Engine | Phonology it needs | Grammars |
 |---|---|---|
-| XAmple | None: letters only; it ignores features and rules | 70 conformance + 6 stress, the [XAmple subset](docs/grammars.md#the-xample-subset) |
-| Hermit Crab (machine) | Complete: every letter defined as a segment | all 197 + 18 |
-| PanGloss | None, incomplete or complete | all 197 + 18 |
+| XAmple | None: letters only; it ignores features and rules | 68 conformance + 6 stress, the [XAmple subset](docs/grammars.md#the-xample-subset) |
+| Hermit Crab (machine) | Complete: every letter defined as a segment | all 195 + 18 |
+| PanGloss | None, incomplete or complete | all 195 + 18 |
 
 The suite has no grammar with incomplete phonology yet.
 

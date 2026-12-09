@@ -1,39 +1,347 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
-<HermitCrabInput><Language><Name>SameFormAllomorphsByClass</Name>
-<!-- The shape of a FieldWorks project after Merge Entry joins two suffix entries spelled ra: one entry, one inflectional MSA,
+<HermitCrabInput>
+  <Language>
+    <Name>same-form-allomorphs-by-class</Name>
+    <!-- The shape of a FieldWorks project after Merge Entry joins two suffix entries spelled ra: one entry, one inflectional MSA,
      whose lexeme form ra is restricted to inflection class A and whose alternate form ra is restricted to class B. The loader
      writes one allomorph per form (HCLoader.LoadAffixProcessAllomorphs, MoAffixAllomorphTags case) and gives each the form's own
      classes (LoadAllInflClasses(affixAllo.InflectionClassesRC)), so the rule has two allomorphs with the same form that differ only
      in their required class. The stems are kat (A), mot (B) and sut (C), and the suffix slot is required. -->
-<PartsOfSpeech><PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech></PartsOfSpeech>
-<MorphologicalPhonologicalRuleFeatures>
-<MorphologicalPhonologicalRuleFeature id="clsA">A</MorphologicalPhonologicalRuleFeature>
-<MorphologicalPhonologicalRuleFeature id="clsB">B</MorphologicalPhonologicalRuleFeature>
-<MorphologicalPhonologicalRuleFeature id="clsC">C</MorphologicalPhonologicalRuleFeature>
-<MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA clsB clsC"><Name>inflClasses</Name></MorphologicalPhonologicalRuleFeatureGroup>
-</MorphologicalPhonologicalRuleFeatures>
-<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>
-<SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="cr"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-<SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
-</SegmentDefinitions></CharacterDefinitionTable>
-<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>
-<Strata><Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered"><Name>Main</Name><MorphologicalRuleDefinitions>
-<MorphologicalRule id="mrRa" requiredPartsOfSpeech="posV"><Name>ra</Name><MorphologicalSubrules>
-<MorphologicalSubrule id="subRaA"><MorphologicalInput requiredMPRFeatures="clsA"><PhoneticSequence id="stemRaA"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaA" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
-<MorphologicalSubrule id="subRaB"><MorphologicalInput requiredMPRFeatures="clsB"><PhoneticSequence id="stemRaB"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="stemRaB" /><InsertSegments><PhoneticShape>ra</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule>
-</MorphologicalSubrules><MorphemeId>RA</MorphemeId></MorphologicalRule>
-</MorphologicalRuleDefinitions><AffixTemplates>
-<AffixTemplate final="true" requiredPartsOfSpeech="posV"><Name>TV</Name><Slot optional="false" morphologicalRules="mrRa"><Name>SRa</Name></Slot></AffixTemplate>
-</AffixTemplates>
-<LexicalEntries>
-<LexicalEntry id="KAT" partOfSpeech="posV" ruleFeatures="clsA"><Allomorphs><Allomorph id="aKat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAT</MorphemeId><Gloss>kat</Gloss></LexicalEntry>
-<LexicalEntry id="MOT" partOfSpeech="posV" ruleFeatures="clsB"><Allomorphs><Allomorph id="aMot"><PhoneticShape>mot</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MOT</MorphemeId><Gloss>mot</Gloss></LexicalEntry>
-<LexicalEntry id="SUT" partOfSpeech="posV" ruleFeatures="clsC"><Allomorphs><Allomorph id="aSut"><PhoneticShape>sut</PhoneticShape></Allomorph></Allomorphs><MorphemeId>SUT</MorphemeId><Gloss>sut</Gloss></LexicalEntry>
-</LexicalEntries></Stratum></Strata></Language></HermitCrabInput>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>v</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_cc">
+        <Name>n_cc</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_fe">
+        <Name>n_fe</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <MorphologicalPhonologicalRuleFeatures>
+      <MorphologicalPhonologicalRuleFeature id="clsA">A</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="clsB">B</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="clsC">C</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icA_cc">classA_cc</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="icB_cc">classB_cc</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA clsB clsC icA_cc icB_cc">
+        <Name>inflClasses</Name>
+      </MorphologicalPhonologicalRuleFeatureGroup>
+    </MorphologicalPhonologicalRuleFeatures>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="ca">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cr">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_cc">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cb_cc">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_cc">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_cc">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_cc">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_cc">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_fe">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cb_fe">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_fe">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_fe">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_fe">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_fe">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_cc">
+        <Name>Any_cc</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_fe">
+        <Name>Any_fe</Name>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncN_fe">
+        <Name>nOnly_fe</Name>
+        <Segment segment="cn_fe"/>
+      </SegmentNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrDat_fe">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrRa" requiredPartsOfSpeech="posV">
+            <Name>ra</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subRaA">
+                <MorphologicalInput requiredMPRFeatures="clsA">
+                  <PhoneticSequence id="stemRaA">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemRaA"/>
+                  <InsertSegments>
+                    <PhoneticShape>ra</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subRaB">
+                <MorphologicalInput requiredMPRFeatures="clsB">
+                  <PhoneticSequence id="stemRaB">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemRaB"/>
+                  <InsertSegments>
+                    <PhoneticShape>ra</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RA</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrDat_cc" requiredPartsOfSpeech="posN_cc">
+            <Name>mrDat_cc</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subKa_cc">
+                <MorphologicalInput requiredMPRFeatures="icA_cc">
+                  <PhoneticSequence id="kaStem_cc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_cc"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="kaStem_cc"/>
+                  <InsertSegments>
+                    <PhoneticShape>gd</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subKu_cc">
+                <MorphologicalInput>
+                  <PhoneticSequence id="kuStem_cc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_cc"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="kuStem_cc"/>
+                  <InsertSegments>
+                    <PhoneticShape>gl</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DAT_cc</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrDat_fe" requiredPartsOfSpeech="posN_fe">
+            <Name>mrDat_fe</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subKa_fe">
+                <MorphologicalInput>
+                  <PhoneticSequence id="kaStem_fe">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_fe"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="kaN_fe">
+                    <SimpleContext naturalClass="ncN_fe"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="kaStem_fe"/>
+                  <CopyFromInput index="kaN_fe"/>
+                  <InsertSegments>
+                    <PhoneticShape>vp</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subKu_fe">
+                <MorphologicalInput>
+                  <PhoneticSequence id="kuStem_fe">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_fe"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="kuStem_fe"/>
+                  <InsertSegments>
+                    <PhoneticShape>vz</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DAT_fe</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posV">
+            <Name>TV</Name>
+            <Slot optional="false" morphologicalRules="mrRa">
+              <Name>SRa</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posN_cc">
+            <Name>TN_cc</Name>
+            <Slot optional="true" morphologicalRules="mrDat_cc">
+              <Name>SN_cc</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="KAT" partOfSpeech="posV" ruleFeatures="clsA">
+            <Allomorphs>
+              <Allomorph id="aKat">
+                <PhoneticShape>kat</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAT</MorphemeId>
+            <Gloss>kat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="MOT" partOfSpeech="posV" ruleFeatures="clsB">
+            <Allomorphs>
+              <Allomorph id="aMot">
+                <PhoneticShape>mot</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>MOT</MorphemeId>
+            <Gloss>mot</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="SUT" partOfSpeech="posV" ruleFeatures="clsC">
+            <Allomorphs>
+              <Allomorph id="aSut">
+                <PhoneticShape>sut</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SUT</MorphemeId>
+            <Gloss>sut</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eBan_cc" partOfSpeech="posN_cc" ruleFeatures="icA_cc">
+            <Allomorphs>
+              <Allomorph id="aBan_cc">
+                <PhoneticShape>fdh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BAN_cc</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eBas_cc" partOfSpeech="posN_cc" ruleFeatures="icB_cc">
+            <Allomorphs>
+              <Allomorph id="aBas_cc">
+                <PhoneticShape>fdj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BAS_cc</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eBan_fe" partOfSpeech="posN_fe">
+            <Allomorphs>
+              <Allomorph id="aBan_fe">
+                <PhoneticShape>qpw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BAN_fe</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eBas_fe" partOfSpeech="posN_fe">
+            <Allomorphs>
+              <Allomorph id="aBas_fe">
+                <PhoneticShape>qpx</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BAS_fe</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
