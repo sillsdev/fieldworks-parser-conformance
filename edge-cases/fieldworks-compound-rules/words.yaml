@@ -116,6 +116,7 @@ words:
     expect_fail: true
     exercises:
       - "CompoundingRule"
+      - "CompoundingRule > loader default compounding rules"
   - word: bagokesure
     note: >-
       EndoHeadLast, no override: the result keeps the head's (right member's) category B, so the B suffix reaches it. The suffix also attaches to the head stem before compounding, so both engines return two identical-signature analyses.
@@ -282,3 +283,10 @@ words:
     expect_fail: true
     exercises:
       - "CompoundingRule"
+  - word: kesukesu
+    note: >-
+      The same stem twice, category B on both sides. The loader's default compounding rules (fieldworks-default-compounding) ask for no category and parse it twice; a project with an authored compound rule has no defaults (HCLoader.cs line 248), and EndoHeadLast needs category A on the left, so it has no analysis. A detecting word for the switch, apart from the order of kesubago.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+      - "CompoundingRule > loader default compounding rules"

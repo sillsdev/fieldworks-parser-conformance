@@ -90,7 +90,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/featureless-target` | extended |  |
 | `edge-cases/fieldworks-compound-rules` | regression | only test case citing ?#248 |
 | `edge-cases/fieldworks-default-compounding` | core | carries CompoundingRule > loader default compounding rules |
-| `edge-cases/fieldworks-default-compounding-first-rule` | core | carries CompoundingRule > loader default compounding rules |
 | `edge-cases/final-template-merge-key` | core | carries Affix template slots (obligatory/disjunctive/ordering) |
 | `edge-cases/final-template-partial-discriminators` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
 | `edge-cases/final-template-partial-reachability` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
@@ -242,7 +241,6 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/compound-output-inflection-class`
 - `edge-cases/fieldworks-compound-rules`
 - `edge-cases/fieldworks-default-compounding`
-- `edge-cases/fieldworks-default-compounding-first-rule`
 - `edge-cases/final-template-merge-key` (needs `morpher-settings`)
 - `edge-cases/final-template-partial-discriminators` (needs `morpher-settings`)
 - `edge-cases/final-template-partial-reachability`
@@ -393,9 +391,8 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-breadth`: [XAmple] head and non-head feature requirements, a compound output part of speech that a suffix rejects, and a switched-off compounding rule (7 words, replayed under two settings variants).
 - `edge-cases/compound-max-applications`: [XAmple] a recursive compounding rule capped at two applications, with the root limit raised to four (7 words).
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
-- `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (36 words).
-- `edge-cases/fieldworks-default-compounding`: [XAmple] a project with no compound rule gets the loader's two default compounding rules, so any two stems compound in either order (5 words; FieldWorks HCLoader.cs lines 248 and 1856; fpc#119).
-- `edge-cases/fieldworks-default-compounding-first-rule`: [XAmple] the same stems in a project with one authored head-last compound rule: the defaults are gone, so the head-first order and the same-category compound have no parse (5 words; FieldWorks HCLoader.cs line 248; fpc#119).
+- `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (37 words).
+- `edge-cases/fieldworks-default-compounding`: [XAmple] a project with no compound rule gets the loader's two default compounding rules, so any two stems compound in either order (5 words; FieldWorks HCLoader.cs lines 248 and 1856; fpc#119); `fieldworks-compound-rules` is the other side.
 - `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse (10 words; FieldWorks LT-22721).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member) (13 words). PanGloss gives other answers on four words (status.yaml, sillsdev/machine#663).
 - `edge-cases/compound-member-stated-plural`: [XAmple] a compound rule states its non-head member's form (plural); the member's stem name answers to it. Seven cells: `pl` the plural, and, folded in by wave-2026-12-10-2, `sg` the singular, `gs` a gender and singular, `go` a gender alone, plus `po` a stated genitive plural against a stem name whose region is genitive singular, so the region only partly overlaps the stated features, and `tm` three members, the rule applied twice (`MaxRoots` 3), each non-head answering to the singular the rule states, and `ns` a North Sami-style first member whose stated form (genitive singular or genitive plural) is chosen by an exception feature, one rule each (59 words).
