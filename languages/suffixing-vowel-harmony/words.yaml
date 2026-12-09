@@ -419,3 +419,39 @@ words:
     blocked_by: [prAlphaHighHarmony]
     exercises:
       - "RewriteRule Simultaneous"
+
+  - word: kele
+    note: >-
+      Detector (fpc#108). KEL ("bend") + PRES: kel+le is a geminate ll before the vowel e, and prDegemination
+      (l -> 0 / l _ V, the alpha variables for place and voice shared by Input and left context) deletes the second l
+      before prEpenthesis can split the pair. Analysis restores a copy of the identical left consonant.
+    provenance: "fpc#108, SME R14 consonant gradation"
+    parses:
+      - signature: "KEL+PRES|kele"
+        gloss: bend-PRES
+        rules: [mrPres, prDegemination, prGradation]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context"
+
+  - word: kelide
+    note: >-
+      Control, place-only near miss. KEL + PAST: l and d agree in voice but not place, so the alpha variable for place
+      does not match, nothing is deleted and epenthesis splits the l-d seam as usual.
+    provenance: "fpc#108"
+    parses:
+      - signature: "KEL+PAST|kelide"
+        gloss: bend-PAST
+        rules: [mrPast, prEpenthesis, prGradation]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context"
+
+  - word: semite
+    note: >-
+      Negative, voice-only near miss. SEMIT + PAST is t+d: same place, different voice, so the alpha variable for voice
+      does not match and the d is not deleted. An analysis that restored any dental, or ignored the voice variable,
+      would accept this surface form; semitide is the only parse of SEMIT+PAST.
+    expect_fail: true
+    blocked_by: [prDegemination]
+    provenance: "fpc#108"
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context"

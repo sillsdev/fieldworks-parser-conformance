@@ -208,6 +208,12 @@
       <FeatureNaturalClass id="ncHighVowelAnyBack"><Name>HighVowelAnyBack</Name>
         <FeatureValue feature="featCons" symbolValues="fConsMinus" /><FeatureValue feature="featHigh" symbolValues="fHighPlus" />
       </FeatureNaturalClass>
+      <!-- Identical-consonant deletion (fpc#108): ncVowelOnly is the right context, ncConsonantAnyPlaceVoice
+           the Input and left context; neither fixes featPlace or featVoice, so the two alpha variables of
+           prDegemination supply them. -->
+      <FeatureNaturalClass id="ncVowelOnly"><Name>VowelOnly</Name>
+        <FeatureValue feature="featCons" symbolValues="fConsMinus" />
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <!-- Iterative long-distance backness harmony: the front suffix vowel "e" backs to "a" whenever
@@ -313,6 +319,50 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <!-- Identical-consonant deletion, "C -> 0 / C _ V" with the SAME two alpha variables on the Input
+           and on the left context (fpc#108; the shape North Sami gradation folds many deletion rules into).
+           Only a consonant identical in place AND voice to its left neighbour is deleted, before a vowel; the
+           place-only (t-n) and voice-only (t-d) near misses are left alone. Listed BEFORE prEpenthesis,
+           otherwise epenthesis splits every geminate first. -->
+      <PhonologicalRule id="prDegemination">
+        <Name>degemination</Name>
+        <VariableFeatures>
+          <VariableFeature id="varPlace" name="α" phonologicalFeature="featPlace" />
+          <VariableFeature id="varVoice" name="β" phonologicalFeature="featVoice" />
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncConsonant">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varPlace" polarity="plus" />
+                <AlphaVariable variableFeature="varVoice" polarity="plus" />
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput />
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncConsonant">
+                      <AlphaVariables>
+                        <AlphaVariable variableFeature="varPlace" polarity="plus" />
+                        <AlphaVariable variableFeature="varVoice" polarity="plus" />
+                      </AlphaVariables>
+                    </SimpleContext>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncVowelOnly" /></PhoneticSequence></PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
       <!-- Simultaneous-mode epenthesis (ledger: cross-cutting/disjunctive-tense-simultaneous-epenthesis,
            unified here with the SAME obligatory/disjunctive tense slot rather than kept as a separate
            word - an ordinary tense-marked word exercises both at once, per the v2 restructure's
@@ -386,7 +436,7 @@
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
         morphologicalRules="mrPast mrPres mrPlural ruleCollective ruleInfixDemo mrAlphaSuf"
-        phonologicalRules="prBacknessHarmony prVowelMerge prVowelMultiMerge prGradation prEpenthesis prAlphaHighHarmony"
+        phonologicalRules="prBacknessHarmony prVowelMerge prVowelMultiMerge prGradation prDegemination prEpenthesis prAlphaHighHarmony"
       >
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
@@ -595,6 +645,12 @@
             <Allomorphs><Allomorph id="aKalt"><PhoneticShape>kalt</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>KALT</MorphemeId>
             <Gloss>probe</Gloss>
+          </LexicalEntry>
+          <!-- Roots for prDegemination (fpc#108): kel ends in l, so kel+PRES (-le) makes a geminate ll before e. -->
+          <LexicalEntry id="eKel" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="aKel"><PhoneticShape>kel</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KEL</MorphemeId>
+            <Gloss>bend</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
