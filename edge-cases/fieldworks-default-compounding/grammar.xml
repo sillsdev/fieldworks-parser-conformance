@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>FieldWorksDefaultCompounding</Name>
+    <!-- Synthetic (invented CVCV stems). The shape HCLoader.cs writes for a project that has NO compound rule and
+         does not set NoDefaultCompounding: the two rules DefaultCompoundingRules builds ("Default Left Head
+         Compounding" and "Default Right Head Compounding", HCLoader.cs line 1856), added to the Morphology stratum
+         when CompoundRulesOS is empty (line 248). Each has an any-segment head and non-head and no part-of-speech or
+         feature requirement, so any two stems compound in either order. Here both stems are roots of different
+         categories, which the default rules ignore. FieldWorks puts a "+" boundary between the members; the
+         other compound test cases omit it and so does this one. Sibling: fieldworks-default-compounding-first-rule,
+         the same stems with one authored compound rule, where the defaults are gone. -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posA"><Name>leftA</Name></PartOfSpeech>
+      <PartOfSpeech id="posB"><Name>rightB</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cg"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="dcL dcR">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <CompoundingRule id="dcL">
+            <Name>DefaultLeftHeadCompounding</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="dcLh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="dcLn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="dcLh" />
+                  <CopyFromInput index="dcLn" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="dcR">
+            <Name>DefaultRightHeadCompounding</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="dcRh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="dcRn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="dcRn" />
+                  <CopyFromInput index="dcRh" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eA" partOfSpeech="posA">
+            <Allomorphs><Allomorph id="aA"><PhoneticShape>bago</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BAGO</MorphemeId>
+            <Gloss>bago</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eB" partOfSpeech="posB">
+            <Allomorphs><Allomorph id="aB"><PhoneticShape>kesu</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KESU</MorphemeId>
+            <Gloss>kesu</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

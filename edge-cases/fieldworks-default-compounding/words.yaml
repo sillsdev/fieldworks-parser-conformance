@@ -1,0 +1,64 @@
+language: FieldWorksDefaultCompounding
+inspired_by: ["synthetic FieldWorks default-compounding probe (not modeling any real language)"]
+sources:
+  - "FieldWorks HCLoader.cs line 248 (the CompoundRulesOS.Count == 0 && !NoDefaultCompounding switch) and DefaultCompoundingRules (line 1856)"
+requires: []
+fieldworks_producible_notes: >-
+  Read from HCLoader.cs, not witnessed by a project (fpc#119 asks for a fieldworks/ witness; the PanGloss xample-projector
+  `author` command refuses CompoundingRule and always writes NoDefaultCompounding=true, so it cannot author either side of
+  this pair). A project with no compound rule and NoDefaultCompounding unset gets, in the Morphology stratum,
+  the two rules DefaultCompoundingRules returns: head and non-head are any segments, output is head then non-head
+  ("Default Left Head Compounding") or non-head then head ("Default Right Head Compounding"); neither has a part of speech.
+  The loader writes a "+" boundary between the members, which no test case here spells.
+words:
+  - word: bago
+    note: >-
+      Bare stem control (category A).
+    parses:
+      - signature: "BAGO|bago"
+        rules: []
+    exercises:
+      - "CompoundingRule > loader default compounding rules"
+
+  - word: kesu
+    note: >-
+      Bare stem control (category B).
+    parses:
+      - signature: "KESU|kesu"
+        rules: []
+    exercises:
+      - "CompoundingRule > loader default compounding rules"
+
+  - word: bagokesu
+    note: >-
+      Both defaults compound the two stems, one with each as head: the left-head rule (head BAGO, non-head KESU) and the right-head rule (non-head BAGO, head KESU) give the same surface. The control shared with the first-rule sibling, where its one authored rule still parses it.
+    parses:
+      - signature: "BAGO+KESU|bagokesu"
+        rules: [dcL]
+      - signature: "BAGO+KESU|bagokesu"
+        rules: [dcR]
+    exercises:
+      - "CompoundingRule > loader default compounding rules"
+
+  - word: kesubago
+    note: >-
+      The head-first order of the pair: KESU then BAGO. The defaults parse it in both head choices; the authored rule of the first-rule sibling writes non-head then head only (BAGO then KESU), so there it has no parse. The detecting word for the switch.
+    parses:
+      - signature: "KESU+BAGO|kesubago"
+        rules: [dcL]
+      - signature: "KESU+BAGO|kesubago"
+        rules: [dcR]
+    exercises:
+      - "CompoundingRule > loader default compounding rules"
+
+  - word: kesukesu
+    note: >-
+      The same stem twice, the same category on both sides. The defaults ask for no category, so it parses; the authored rule of the sibling needs category A before category B, so there it does not. A second detecting word for the switch, apart from the order.
+    parses:
+      - signature: "KESU|kesukesu"
+        rules: [dcL]
+      - signature: "KESU|kesukesu"
+        rules: [dcR]
+    exercises:
+      - "CompoundingRule > loader default compounding rules"
+
