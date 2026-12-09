@@ -185,6 +185,7 @@ CHECKS = (
     ("words.yaml matches the schema", "check_words_schema"),
     ("derived files generate and their invariants hold", "check_derived"),
     ("grammar.xml matches the DTD", "check_dtd"),
+    ("Every grammar element is reached by a word or listed in unused-allowed.tsv", "check_unused"),
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
     ("docs/grammars.md and stress/README.md list every test case", "check_grammars_md"),
     ("FieldWorks witnesses are well formed", "check_fwdata"),

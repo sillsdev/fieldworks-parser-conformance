@@ -78,6 +78,7 @@ stress/              18 timing and optimisation-parity grammars (not conformance
                      docs/grammars.md and that README list each; the derived stress manifest hashes them
 docs/grammars.md     one line for every fixture above; scripts/check_grammars_md.py keeps it complete
 dead-rules-allowed.tsv  rules a fixture declares on purpose that no word exercises, with the reason
+unused-allowed.tsv   other grammar elements no word reaches (natural classes, segments, entries ...), with the reason
 constructs.txt       the top level of the behaviour-label vocabulary, which `exercises:` values are drawn from
 labels.tsv          the child levels of that vocabulary, each with the labels it was checked against
 fieldworks-writable-shapes.tsv  the census of which DTD members HCLoader.cs writes (see below)
