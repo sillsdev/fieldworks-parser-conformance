@@ -231,5 +231,154 @@ class RealMembers(unittest.TestCase):
         self.assertEqual([w.get("parses") for w in old], [w.get("parses") for w in new[:len(old)]])
 
 
+class Gaps(unittest.TestCase):
+    """The cases the pruning review (fpc#74) found cellmerge unable to merge."""
+
+    def merge_with(self, surv_lang, abs_lang, surv_words=None, abs_extra=None, surv_mor=None, abs_mor=None):
+        """Merge two members whose <Language> carries the given extra children (placed after PartsOfSpeech)."""
+        from lxml import etree
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
+        write_member(suite, "surv", "a", "m1", "s1", [word("a", "s1+m1|a")])
+        write_member(suite, "abs", "a", "m1", "s1", [word("a", "s1+m1|a")])
+        for name, extra in (("surv", surv_lang), ("abs", abs_lang)):
+            path = os.path.join(suite, "edge-cases", name, "grammar.xml")
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            text = text.replace("</PartsOfSpeech>", "</PartsOfSpeech>" + extra, 1)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        c.main([suite, out, "L", "surv:one", "abs:two"])
+        return etree.parse(os.path.join(out, "grammar.xml")).getroot()
+
+    def test_head_features_of_the_absorbed_cell_join_the_survivors_with_suffixed_ids(self):
+        hf = ('<HeadFeatures><SymbolicFeature id="fNum"><Name>num</Name><Symbols><Symbol id="sSg">sg</Symbol></Symbols>'
+              '</SymbolicFeature></HeadFeatures>')
+        root = self.merge_with(hf, hf)
+        feats = root.findall("Language/HeadFeatures/SymbolicFeature")
+        self.assertEqual([f.get("id") for f in feats], ["fNum", "fNum_two"])
+        self.assertEqual([f.find("Name").text for f in feats], ["num", "num_two"])
+        self.assertEqual([s.get("id") for s in root.iter("Symbol")], ["sSg", "sSg_two"])
+        ids = [e.get("id") for e in root.iter() if e.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_head_features_only_in_the_absorbed_cell_create_the_container_in_schema_order(self):
+        hf = '<HeadFeatures><SymbolicFeature id="fNum"><Name>num</Name><Symbols><Symbol id="sSg">sg</Symbol></Symbols></SymbolicFeature></HeadFeatures>'
+        root = self.merge_with("", hf)
+        tags = [x.tag for x in root.find("Language")]
+        self.assertEqual(tags.index("HeadFeatures"), tags.index("PartsOfSpeech") + 1)
+        self.assertEqual([f.get("id") for f in root.iter("SymbolicFeature")], ["fNum_two"])
+
+    def test_foot_features_merge_like_head_features(self):
+        ff = '<FootFeatures><SymbolicFeature id="fFoot"><Name>foot</Name><Symbols><Symbol id="sF">f</Symbol></Symbols></SymbolicFeature></FootFeatures>'
+        root = self.merge_with(ff, ff)
+        self.assertEqual([f.get("id") for f in root.findall("Language/FootFeatures/SymbolicFeature")], ["fFoot", "fFoot_two"])
+
+    def test_survivor_without_phonological_rules_gets_the_container_before_strata(self):
+        prd = '<PhonologicalRuleDefinitions><PhonologicalRule id="p1"><Name>p</Name></PhonologicalRule></PhonologicalRuleDefinitions>'
+        root = self.merge_with("", prd)
+        tags = [x.tag for x in root.find("Language")]
+        self.assertEqual(tags.index("PhonologicalRuleDefinitions") + 1, tags.index("Strata"))
+        self.assertEqual([r.get("id") for r in root.iter("PhonologicalRule")], ["p1_two"])
+
+    def test_phonological_rules_in_both_cells_join_one_container(self):
+        prd = '<PhonologicalRuleDefinitions><PhonologicalRule id="p1"><Name>p</Name></PhonologicalRule></PhonologicalRuleDefinitions>'
+        root = self.merge_with(prd, prd)
+        self.assertEqual([r.get("id") for r in root.iter("PhonologicalRule")], ["p1", "p1_two"])
+        self.assertEqual(len(root.findall("Language/PhonologicalRuleDefinitions")), 1)
+
+    MPR = ('<MorphologicalPhonologicalRuleFeatures><MorphologicalPhonologicalRuleFeature id="m1">m1</MorphologicalPhonologicalRuleFeature>'
+           '<MorphologicalPhonologicalRuleFeatureGroup matchType="{match}" outputType="overwrite" features="m1">'
+           '<Name>exceptionFeatures</Name></MorphologicalPhonologicalRuleFeatureGroup></MorphologicalPhonologicalRuleFeatures>')
+
+    def test_mpr_group_attributes_are_not_renamed_when_an_id_equals_their_value(self):
+        # `any` is the value of matchType and also the id of a part of speech in the absorbed cell
+        clash = '<PartsOfSpeech><PartOfSpeech id="any"><Name>any</Name></PartOfSpeech></PartsOfSpeech>'
+        root = self.merge_with(self.MPR.format(match="any"), clash + self.MPR.format(match="any"))
+        groups = root.findall("Language/MorphologicalPhonologicalRuleFeatures/MorphologicalPhonologicalRuleFeatureGroup")
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0].get("matchType"), "any")
+        self.assertEqual(groups[0].get("outputType"), "overwrite")
+        self.assertEqual(groups[0].get("features"), "m1 m1_two")
+
+    def test_mpr_groups_of_one_name_with_different_match_types_are_refused(self):
+        with self.assertRaises(SystemExit) as caught:
+            self.merge_with(self.MPR.format(match="any"), self.MPR.format(match="all"))
+        self.assertIn("exceptionFeatures", str(caught.exception))
+        self.assertIn("matchType", str(caught.exception))
+
+    def test_differing_boundary_is_refused_with_the_reason(self):
+        def bd(rep):
+            return f'<BoundaryDefinitions><BoundaryDefinition id="b"><Name>b</Name><Representations><Representation>{rep}</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>'
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
+        for name, rep in (("surv", "+"), ("abs", "-")):
+            write_member(suite, name, "a", "m1", "s1", [word("a", "s1+m1|a")])
+            path = os.path.join(suite, "edge-cases", name, "grammar.xml")
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text.replace("</Language>", "<CharacterDefinitionTable id=\"t\"><Name>T</Name>" + bd(rep) + "</CharacterDefinitionTable></Language>"))
+        with self.assertRaises(SystemExit) as caught:
+            c.main([suite, out, "L", "surv:one", "abs:two"])
+        message = str(caught.exception)
+        self.assertIn("boundary b is defined differently", message)
+        self.assertIn("SEPB=1", message)
+
+    def test_differing_morpher_settings_are_refused_with_the_reason(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
+        for name, ent, morpher in (("surv", "s1", {"MaxRoots": 2}), ("abs", "s2", {"MaxRoots": 3})):
+            write_member(suite, name, "a", "m1", ent, [word("a", f"{ent}+m1|a")])
+            path = os.path.join(suite, "edge-cases", name, "words.yaml")
+            with open(path, encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+            data["morpher"] = morpher
+            with open(path, "w", encoding="utf-8") as f:
+                yaml.safe_dump(data, f)
+        with self.assertRaises(SystemExit) as caught:
+            c.main([suite, out, "L", "surv:one", "abs:two"])
+        message = str(caught.exception)
+        self.assertIn("morpher settings", message)
+        self.assertIn("cell two", message)
+        self.assertIn("variants", message)
+
+
+class CurrentMembers(unittest.TestCase):
+    """The members the pruning review named (rows 15 and 20), as they stand in this tree."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def test_compound_member_stated_family_merges_with_one_head_feature_set_per_cell(self):
+        from lxml import etree
+        out = os.path.join(self.tmp, "out")
+        names = ["compound-member-stated-plural", "compound-member-stated-singular", "compound-member-stated-gen-sg",
+                 "compound-member-stated-gen-only"]
+        c.main([ROOT, out, "X"] + [f"{n}:{n.rsplit('stated-', 1)[1]}" for n in names])
+        root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
+        feats = [f.get("id") for f in root.findall("Language/HeadFeatures/SymbolicFeature")]
+        self.assertEqual(len(feats), 8)
+        self.assertEqual(len(feats), len(set(feats)))
+        ids = [e.get("id") for e in root.iter() if e.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_depth_mpr_output_merges_into_valid_mpr_groups(self):
+        from lxml import etree
+        out = os.path.join(self.tmp, "out")
+        c.main([ROOT, out, "X", "spelling-coverage-compound-depth-prefix-zone:prefix-zone",
+                "spelling-coverage-compound-depth-mpr-output:mpr-output"])
+        root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
+        groups = root.findall("Language/MorphologicalPhonologicalRuleFeatures/MorphologicalPhonologicalRuleFeatureGroup")
+        self.assertEqual(sorted(g.find("Name").text for g in groups), ["exceptionFeatures", "inflClasses"])
+        for g in groups:
+            self.assertIn(g.get("matchType"), ("any", "all"))
+            self.assertIn(g.get("outputType"), ("overwrite", "append"))
+
+
 if __name__ == "__main__":
     unittest.main()

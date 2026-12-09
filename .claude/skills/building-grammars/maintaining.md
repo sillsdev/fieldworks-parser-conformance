@@ -72,10 +72,15 @@ visible to another:
 
 `python3 scripts/cellmerge.py SUITE OUTDIR LANGNAME survivor:cell member:cell ...` writes the merged `grammar.xml`,
 `words.yaml` and a `cellmap.json` into OUTDIR (it changes nothing else). It maps letters per cell, keeps the
-survivor's ids and suffixes the absorbed cells' ids as above, joins the MPR groups of one name into one group, merges
-boundaries (it stops when a shared boundary differs between cells) and strata, carries `blocked_by`, `neutralizes`
+survivor's ids and suffixes the absorbed cells' ids as above, joins the MPR groups of one name into one group (it stops
+when the groups of one name differ in `matchType`, `outputType` or `isActive`), merges boundaries (it stops when a shared
+boundary differs between cells, and says so; `SEPB=1` gives each cell its own boundary ids and `UNIONB=1` unions the
+representations, each only when that is right for the members) and strata, gives each cell its own `HeadFeatures` and
+`FootFeatures` (ids and names suffixed, one container in the merged grammar), creates `PhonologicalRuleDefinitions`,
+`NaturalClasses` and `StemNames` in the survivor when only an absorbed cell has them, renames only the attributes the DTD
+declares as `ID`, `IDREF` or `IDREFS` (so `matchType="any"` survives a cell with an element whose id is `any`), carries `blocked_by`, `neutralizes`
 and `generated_no_parse`, and adds the `cell` feature (named `outercell` when the survivor already has a `cell`
-feature from an earlier merge). A member may itself be a merged grammar: its ids stay as they are when it is the survivor and get the new suffix when it is absorbed. Members with `variants:` merge them by name, each merged variant holding every cell's mapped words in cell order; it stops when the members' variants differ in name, order or settings. It stops when members' `morpher` settings differ. It does not write the README,
+feature from an earlier merge). A member may itself be a merged grammar: its ids stay as they are when it is the survivor and get the new suffix when it is absorbed. Members with `variants:` merge them by name, each merged variant holding every cell's mapped words in cell order; it stops when the members' variants differ in name, order or settings. It stops, naming the cell and the settings, when members' `morpher` settings differ (a grammar runs with one set; a different setting is a `variants:` run). It does not write the README,
 `renames.tsv` or the tier table, and the results still come from `--propose` (step 4).
 
 ## Retire

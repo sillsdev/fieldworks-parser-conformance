@@ -39,13 +39,23 @@ UPPER_POOL = ("HJKLMNPQRWXYZVUBDE" + _cased(range(0xE0, 0x100)).upper() + _cased
               + _cased(range(0x430, 0x450)).upper() + _cased(range(0x100, 0x180)).upper() + _cased(range(0x561, 0x587)).upper())
 TEXT_TAGS = ("Representation", "PhoneticShape")
 CONTAINERS = ("BoundaryDefinitions", "PartsOfSpeech", "PhonologicalFeatureSystem", "SegmentDefinitions", "NaturalClasses",
-              "MorphologicalPhonologicalRuleFeatures", "PhonologicalRuleDefinitions", "MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries",
+              "MorphologicalPhonologicalRuleFeatures", "StemNames", "PhonologicalRuleDefinitions", "MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries",
               "MorphemeCoOccurrenceRules", "AllomorphCoOccurrenceRules")
 
 
 class Ind(yaml.SafeDumper):
     def increase_indent(self, flow=False, indentless=False):
         return super().increase_indent(flow, False)
+
+
+def _reference_attributes():
+    """{(element, attribute)} for every ID, IDREF and IDREFS attribute the DTD declares. Only these hold ids: an attribute
+    such as matchType="any" or outputType="overwrite" must stay as written even when some element's id is `any`."""
+    dtd = etree.DTD(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "HermitCrabInput.dtd"))
+    return {(el.name, at.name) for el in dtd.iterelements() for at in el.iterattributes() if at.type in ("id", "idref", "idrefs")}
+
+
+REFERENCE_ATTRIBUTES = _reference_attributes()
 
 
 def load(suite, member):
@@ -93,6 +103,8 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
         midmap = {m: rename(m, suffix, taken_mids) for m in sorted(mids)}
     for e in root.iter():
         for k, v in list(e.attrib.items()):
+            if (e.tag, k) not in REFERENCE_ATTRIBUTES:
+                continue
             toks = v.split()
             if toks and any(t in ids for t in toks) and not all(t in ids or t in shared for t in toks):
                 raise SystemExit(f"mixed id/non-id attribute {k}={v}")
@@ -152,13 +164,35 @@ def merge_stratum(tgt, ch):
     merge(tgt, ch)
 
 
+LANGUAGE_ORDER = ("Name", "PartsOfSpeech", "PhonologicalFeatureSystem", "HeadFeatures", "FootFeatures",
+                  "MorphologicalPhonologicalRuleFeatures", "StemNames", "CharacterDefinitionTable", "NaturalClasses",
+                  "Families", "PhonologicalRuleDefinitions", "Strata", "MorphemeCoOccurrenceRules",
+                  "AllomorphCoOccurrenceRules", "SyntacticRules")
+
+
+def language_position(language, tag):
+    """The index at which a new `tag` child goes among a Language's children (HermitCrabInput.dtd order)."""
+    rank = LANGUAGE_ORDER.index(tag)
+    later = [i for i, x in enumerate(language) if isinstance(x.tag, str) and x.tag in LANGUAGE_ORDER
+             and LANGUAGE_ORDER.index(x.tag) <= rank]
+    return max(later) + 1 if later else 0
+
+
 def merge(a, b):
     for ch in list(b):
         if not isinstance(ch.tag, str):
             continue
         if ch.tag in ("HeadFeatures", "FootFeatures"):
-            if len(ch) or (ch.text or "").strip():
-                raise SystemExit("non-empty " + ch.tag)
+            # Each cell keeps its own features: ids and names are suffixed per cell, so the survivor's list gains the
+            # absorbed cell's features and every rule, entry and class still names its own cell's feature.
+            if not len(ch):
+                continue
+            tgt = a.find(ch.tag)
+            if tgt is None:
+                tgt = etree.Element(ch.tag)
+                a.insert(language_position(a, ch.tag), tgt)
+            for x in list(ch):
+                tgt.append(x)
             continue
         if ch.tag in CONTAINERS:
             tgt = a.find(ch.tag)
@@ -176,6 +210,10 @@ def merge(a, b):
                     if pos is None:
                         pos = a.find("Strata")
                     a.insert(list(a).index(pos) + 1, tgt)
+            if tgt is None and a.tag == "Language" and ch.tag in ("NaturalClasses", "StemNames", "PhonologicalRuleDefinitions"):
+                # The survivor has none of this container, a member does: the container is created in schema order.
+                tgt = etree.Element(ch.tag)
+                a.insert(language_position(a, ch.tag), tgt)
             if tgt is None and a.tag == "Stratum" and ch.tag in ("MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries"):
                 order = ["Name", "MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries"]
                 idx = max([i for i, x in enumerate(a) if order.index(x.tag) < order.index(ch.tag)] + [-1]) + 1
@@ -189,7 +227,11 @@ def merge(a, b):
                     old = [y for y in tgt if y.get("id") == x.get("id")][0]
                     if etree.tostring(old) != etree.tostring(x):
                         if not os.environ.get("UNIONB"):
-                            raise SystemExit("boundary %s differs between cells" % x.get("id"))
+                            raise SystemExit(
+                                f"cellmerge: boundary {x.get('id')} is defined differently in two cells (a boundary id is shared "
+                                f"by every cell, so one definition cannot stand for both); merge them only if separate boundaries "
+                                f"per cell are right (SEPB=1) or the representations may be unioned (UNIONB=1), else the members "
+                                f"cannot be merged")
                         have = {r.text for r in old.iter("Representation")}
                         reps = old.find("Representations")
                         for r in x.iter("Representation"):
@@ -331,7 +373,10 @@ def main(argv=None):
                     front[k] = v
                 elif k == "morpher":
                     if front[k] != v:
-                        raise SystemExit("morpher differs: %s vs %s" % (front[k], v))
+                        raise SystemExit(
+                            f"cellmerge: cell {suffix} ({m}) has morpher settings {v} and the survivor has {front[k]}; a grammar "
+                            f"runs with one set of morpher settings, so the cells cannot be merged (a different setting is a "
+                            f"`variants:` run of one test case)")
                 elif isinstance(v, list) and isinstance(front[k], list):
                     for x in v:
                         if x not in front[k]:
@@ -339,10 +384,14 @@ def main(argv=None):
                 elif front[k] != v:
                     front[k] = str(front[k]) + " | " + str(v) if isinstance(v, str) else front[k]
             if "morpher" in front and "morpher" not in w and front["morpher"] != {"MaxRoots": 2}:
-                raise SystemExit("cell %s has no morpher but earlier cells do" % suffix)
+                raise SystemExit(
+                    f"cellmerge: cell {suffix} ({m}) has no morpher settings but earlier cells have {front['morpher']}; "
+                    f"a grammar runs with one set of morpher settings, so the cells cannot be merged")
             if "morpher" in w and "morpher" not in front:
                 if w["morpher"] != {"MaxRoots": 2}:
-                    raise SystemExit("late morpher %s" % w["morpher"])
+                    raise SystemExit(
+                        f"cellmerge: cell {suffix} ({m}) has morpher settings {w['morpher']} and the survivor has none; "
+                        f"a grammar runs with one set of morpher settings, so the cells cannot be merged")
                 front["morpher"] = w["morpher"]
             merge(merged, cell)
     variants = merge_variants(specs, cell_variants)
@@ -374,6 +423,12 @@ def main(argv=None):
             if k.tag == "MorphologicalPhonologicalRuleFeatureGroup":
                 nm = k.find("Name").text
                 if nm in groups:
+                    for att, default in (("matchType", "any"), ("outputType", "overwrite"), ("isActive", "yes")):
+                        if groups[nm].get(att, default) != k.get(att, default):
+                            raise SystemExit(
+                                f"cellmerge: MPR feature group {nm} has {att}={groups[nm].get(att, default)} in one cell and "
+                                f"{k.get(att, default)} in another; the loader builds one group of that name, so the cells "
+                                f"cannot be merged")
                     groups[nm].set("features", groups[nm].get("features") + " " + k.get("features"))
                     kids.remove(k)
                 else:
