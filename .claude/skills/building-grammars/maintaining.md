@@ -52,7 +52,7 @@ them. Read the grammars, not a line count.
 A cell is a member's grammar with every name moved so that no segment, class, rule or word of one cell is
 visible to another:
 
-- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; when the ASCII letters run out, take Latin-1, then Greek and Cyrillic letters, as the pool in `scripts/cellmerge.py` lists them; when it runs out the script stops and says so).
+- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; the pool in `scripts/cellmerge.py` is, in order, the ASCII letters, Latin-1 (U+00E0-U+00FF), Greek (U+03B1-U+03C9), Cyrillic (U+0430-U+0448), Latin Extended-A (U+0100-U+017F) and Armenian (U+0561-U+0586), 206 lower-case and 204 upper-case letters, leaving out letters that fold into another (dotless i, long s); when it runs out the script stops and says which cell, the pool size and how many letters the members already use).
   Map the words' input and the surface part of each expected signature with it. Words that share letters would be
   parsed by every cell's roots and the results would multiply.
 - **Ids.** The survivor's cell keeps its XML ids, rule ids and `MorphemeId`s unchanged, so its signatures do not
@@ -75,7 +75,7 @@ visible to another:
 survivor's ids and suffixes the absorbed cells' ids as above, joins the MPR groups of one name into one group, merges
 boundaries (it stops when a shared boundary differs between cells) and strata, carries `blocked_by`, `neutralizes`
 and `generated_no_parse`, and adds the `cell` feature (named `outercell` when the survivor already has a `cell`
-feature from an earlier merge). It stops when members' `morpher` settings differ. It does not write the README,
+feature from an earlier merge). A member may itself be a merged grammar: its ids stay as they are when it is the survivor and get the new suffix when it is absorbed. Members with `variants:` merge them by name, each merged variant holding every cell's mapped words in cell order; it stops when the members' variants differ in name, order or settings. It stops when members' `morpher` settings differ. It does not write the README,
 `renames.tsv` or the tier table, and the results still come from `--propose` (step 4).
 
 ## Retire

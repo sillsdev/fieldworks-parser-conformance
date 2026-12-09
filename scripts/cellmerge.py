@@ -11,8 +11,32 @@ import sys, json, copy, re, os
 from lxml import etree
 import yaml
 
-LOWER_POOL = "bdfghjklmnopqrsvwxz" + "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ" + "aceituy" + "αβγδεζηθικλμνξοπρστυφχψω" + "абвгдежзийклмнопрстуфхцчшщ"
-UPPER_POOL = "HJKLMNPQRWXYZVUBDE"
+import unicodedata
+
+
+def _cased(codes):
+    """The letters among `codes` that are one code point, lower-case, and round-trip through upper and lower case
+    (so no dotless i, long s or ligature, which fold into other letters)."""
+    out = []
+    for code in codes:
+        c = chr(code)
+        up = c.upper()
+        if (c.isalpha() and c.islower() and unicodedata.normalize("NFC", c) == c and len(up) == 1
+                and up.isupper() and up.lower() == c):
+            out.append(c)
+    return "".join(out)
+
+
+# The letter pools, in the order cells take them. The pools before the ranges from Latin Extended-A on are the original
+# pools, so a merge made before they grew maps its letters the same way.
+# Lower case: ASCII letters no ordinary cell uses, Latin-1 (U+00E0-U+00FF), the ASCII vowels and y last, Greek
+# (U+03B1-U+03C9), Cyrillic (U+0430-U+0448), then Latin Extended-A (U+0100-U+017F) and Armenian (U+0561-U+0586).
+# Upper case: ASCII, then the upper-case forms of the Latin-1, Greek, Cyrillic, Latin Extended-A and Armenian ranges.
+LOWER_POOL = ("bdfghjklmnopqrsvwxz" + "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ" + "aceituy" + "αβγδεζηθικλμνξοπρστυφχψω"
+              + "абвгдежзийклмнопрстуфхцчшщ"
+              + _cased(range(0x100, 0x180)) + _cased(range(0x561, 0x587)))
+UPPER_POOL = ("HJKLMNPQRWXYZVUBDE" + _cased(range(0xE0, 0x100)).upper() + _cased(range(0x3B1, 0x3CA)).upper()
+              + _cased(range(0x430, 0x450)).upper() + _cased(range(0x100, 0x180)).upper() + _cased(range(0x561, 0x587)).upper())
 TEXT_TAGS = ("Representation", "PhoneticShape")
 CONTAINERS = ("BoundaryDefinitions", "PartsOfSpeech", "PhonologicalFeatureSystem", "SegmentDefinitions", "NaturalClasses",
               "MorphologicalPhonologicalRuleFeatures", "PhonologicalRuleDefinitions", "MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries",
@@ -204,6 +228,22 @@ def merge(a, b):
             raise SystemExit(f"unmerged tag {ch.tag}")
 
 
+def merge_variants(specs, cell_variants):
+    """The merged `variants:` list. A variant repeats the default list, so every cell must carry the same variants (same
+    names in the same order, same settings) and each merged variant holds every cell's mapped variant words, cell by cell."""
+    shapes = [[(v["name"], v["morpher"]) for v, _ in cv] for cv in cell_variants]
+    for (member, _), shape in zip(specs, shapes):
+        if shape != shapes[0]:
+            raise SystemExit(f"cellmerge: {member} has different variants than {specs[0][0]}; "
+                             f"every cell must carry the same variants (names, order and settings)")
+    merged = []
+    for j, (variant, _) in enumerate(cell_variants[0]):
+        entry = {k: v for k, v in variant.items() if k != "words"}
+        entry["words"] = [x for cv in cell_variants for x in cv[j][1]]
+        merged.append(entry)
+    return merged
+
+
 def main(argv=None):
     suite, out, lang, *members = sys.argv[1:] if argv is None else argv
     specs = [s.split(":") for s in members]
@@ -235,6 +275,7 @@ def main(argv=None):
     front = None
     seg_cell = {}
     taken_ids, taken_mids = set(), set()
+    cell_variants = []
     for i, ((m, suffix), (r, w)) in enumerate(zip(specs, roots)):
         chars = sorted(used_chars(r))
         if i == 0:
@@ -247,6 +288,7 @@ def main(argv=None):
                     raise SystemExit(
                         f"cellmerge: out of {kind} letters at cell {i + 1} of {len(specs)} ({m}): "
                         f"the pool holds {len(LOWER_POOL)} lower-case and {len(UPPER_POOL)} upper-case letters "
+                        f"(ASCII, Latin-1, Greek, Cyrillic, Latin Extended-A and Armenian letters) "
                         f"and the members already use {len(all_used)}; merge fewer cells into one grammar"
                     )
                 return pool.pop(0)
@@ -266,6 +308,8 @@ def main(argv=None):
         # letter must not be reused by a later cell: pop already removes it.
         mapped = [map_word(x, idmap, midmap, suffix, cm, i == 0) for x in w["words"]]
         words_out += mapped
+        cell_variants.append([(v, [map_word(x, idmap, midmap, suffix, cm, i == 0) for x in v["words"]])
+                              for v in w.get("variants") or []])
         cellmap.append({"member": m, "suffix": suffix, "chars": cm, "ids": sorted(idmap), "morphemeIds": sorted(midmap), "idMap": idmap, "morphemeIdMap": midmap})
         if merged is None:
             merged = cell
@@ -274,6 +318,8 @@ def main(argv=None):
             for k, v in w.items():
                 if k == "words" or k == "language":
                     continue
+                if k == "variants":
+                    continue  # merged after the loop, by name, with every cell's words mapped
                 if k == "generated_no_parse":
                     for rule in v:
                         rule = copy.deepcopy(rule)
@@ -299,6 +345,9 @@ def main(argv=None):
                     raise SystemExit("late morpher %s" % w["morpher"])
                 front["morpher"] = w["morpher"]
             merge(merged, cell)
+    variants = merge_variants(specs, cell_variants)
+    if variants:
+        front["variants"] = variants
     fs = merged.find("Language/PhonologicalFeatureSystem")
     if fs is not None and not os.environ.get("NOCELL"):
         # Unspecified features match anything, so a class of one cell would accept another cell's segments.
