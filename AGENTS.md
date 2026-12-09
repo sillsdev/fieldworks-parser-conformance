@@ -214,7 +214,7 @@ conformance test cases, and this section says how they differ from sections 1 to
 
 **What stays the same.** The one rule applies: only what FieldWorks can produce, with the same evidence
 (section 1), and the same claim (read from the loader until a `fieldworks/` witness exists, section 3). None has
-a witness yet (0 of 17), and `stress/README.md` states the count.
+a witness yet (0 of 18), and `stress/README.md` states the count.
 
 **What differs.**
 

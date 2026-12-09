@@ -244,7 +244,7 @@ Engines need different amounts of phonology: what a grammar says about sounds, i
 - **Hermit Crab** needs a complete phonology: every letter of every form and word is defined as a segment. An undefined letter makes the word unanalyzable, and FieldWorks' Hermit Crab loader drops allomorphs it cannot segment. It needs features only where a rule or natural class uses them.
 - **PanGloss** runs grammars with no phonology, with incomplete phonology or with complete phonology. For incomplete phonology ("underdefined" in PanGloss's own terms) it supplies provisional definitions where FieldWorks' Hermit Crab loader drops material.
 
-All 214 conformance and 17 stress grammars are Hermit Crab grammars, and PanGloss runs all of them. The suite has no grammar with incomplete phonology today; that is a gap.
+All 214 conformance and 18 stress grammars are Hermit Crab grammars, and PanGloss runs all of them. The suite has no grammar with incomplete phonology today; that is a gap.
 
 ### The XAmple subset
 
@@ -644,9 +644,9 @@ A FieldWorks project can hold data that HCLoader drops with a warning, such as a
 
 ## Stress grammars
 
-The 17 grammars under `stress/` (at the repository root, beside `edge-cases/`) are timing
+The 18 grammars under `stress/` (at the repository root, beside `edge-cases/`) are timing
 probes for the analysis pass, not test cases, and no coverage ledger counts them. They follow the same rule: only
-grammars a FieldWorks project can produce. All 17 are claims read from the loader, and
+grammars a FieldWorks project can produce. All 18 are claims read from the loader, and
 none has a FieldWorks witness yet (issue #1). Their expected output is a parity check against an engine, not a
 conformance claim. [stress/README.md](../stress/README.md) says what each really exercises and which
 sillsdev/machine optimization it was built for; `scripts/check_grammars_md.py` fails if this list and that table
@@ -666,6 +666,7 @@ differ from the directory.
 - `stress/edge-cases/env-bantu-concord`: concord and tense allomorphs gated by the stem's edge segments in the input pattern.
 - `stress/edge-cases/env-zero-allomorphs`: zero allomorphs gated by rare segment classes, with two left environments on a lone prefix.
 - `stress/edge-cases/excluded-cooccurrence`: [XAmple] six prefix slots of four fillers with 12 `exclude` rules and a zero-width filler.
+- `stress/edge-cases/inflection-class-allomorph-density`: four suffix slots with 24 allomorphs gated by lists of the eight classes of the `inflClasses` MPR group, over roots that are homophones in two classes.
 - `stress/edge-cases/prefix-class-density`: four prefix rules with 20 allomorphs gated by the stem's first segment.
 - `stress/edge-cases/required-template-slot`: [XAmple] a required TAM prefix and a required noun class prefix, with decoy branches.
 - `stress/edge-cases/truncating-slot-chain`: five slot templates whose suffix slots each delete the vowel before them.

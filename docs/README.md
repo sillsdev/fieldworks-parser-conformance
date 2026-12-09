@@ -39,7 +39,7 @@ against them.
 |---|---|
 | [consuming.md](consuming.md) | who uses the suite, how they pin it, what passing means, and the manifest and test case files |
 | [grammars.md](grammars.md) | the six-language table and every test case, and the XAmple subset |
-| [../stress/README.md](../stress/README.md) | the 17 stress grammars and what their expected output means |
+| [../stress/README.md](../stress/README.md) | the 18 stress grammars and what their expected output means |
 
 ### Contributing
 
@@ -74,7 +74,7 @@ repo stores the witnesses but never executes them.
 ```
 languages/<name>/    grammar.xml + words.yaml   -- 6 typologically-selected synthetic languages
 edge-cases/<name>/   grammar.xml + words.yaml   -- 210 focused micro-grammars for things no shared grammar hosts
-stress/              17 timing and optimisation-parity grammars (not conformance; see stress/README.md)
+stress/              18 timing and optimisation-parity grammars (not conformance; see stress/README.md)
                      docs/grammars.md and that README list each; the derived stress manifest hashes them
 docs/grammars.md     one line for every fixture above; scripts/check_grammars_md.py keeps it complete
 dead-rules-allowed.tsv  rules a fixture declares on purpose that no word exercises, with the reason
@@ -93,6 +93,6 @@ AGENTS.md            how to change the suite
 CONTRIBUTING.md      the growth policy and how to run the checks
 ```
 
-The 17 timing grammars in `stress/` are listed in that directory's README and in `docs/grammars.md`. The manifest above does not
+The 18 timing grammars in `stress/` are listed in that directory's README and in `docs/grammars.md`. The manifest above does not
 count them; the derived stress manifest does, in the same layout.
 None of the 16 has a FieldWorks witness yet; the rule and the expected-output meaning are in `stress/README.md`.

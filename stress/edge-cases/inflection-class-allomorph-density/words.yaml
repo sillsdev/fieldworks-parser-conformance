@@ -1,0 +1,377 @@
+# kind: stress (timing and optimization parity fixture, not conformance; see stress/README.md)
+# HAND DERIVATION. Eight inflection classes c1-c8 in the one MPR group HCLoader builds (inflClasses, matchType any, outputType overwrite);
+# a root carries one class as its rule feature and an inflectional suffix allomorph requires a list of classes. Four slots in one template,
+# every slot optional, innermost first, with the classes each allomorph takes:
+#   CASE: c1/c2 -> pa, c3 -> ta, c4/c5 -> ka, c6 -> ba, c7 -> da, c8 -> ga
+#   NUM: c1 -> me, c2/c3 -> ne, c4 -> le, c5 -> se, c6/c7 -> ge, c8 -> pe
+#   POSS: c1/c8 -> ti, c2 -> ki, c3/c4 -> bi, c5 -> di, c6 -> li, c7 -> mi
+#   EMPH: c1/c2/c3 -> so, c4 -> no, c5 -> mo, c6 -> lo, c7 -> ko, c8 -> to
+# Roots: batu (c1), kida (c2), gupi (c3), lemo (c4), nasu (c5), tepe (c6), soli (c7), domu (c8), pudo (c1), migu (c2), noka (c3), sabi (c4), batu (c5), kida (c6), gupi (c7), lemo (c8)
+# batu, kida, gupi and lemo are each a root in two classes (c1/c5, c2/c6, c3/c7, c4/c8), so a bare form is ambiguous and a suffix picks the class.
+# Expected parses are the reference's output (stress/README.md), checked against this derivation.
+language: StressInflectionClassDensity
+inspired_by: ["synthetic noun inflection classes whose suffix allomorphs are gated by class lists; not modeling any real language"]
+sources:
+  - "fieldworks-parser-conformance#10, an inflection-class benchmark on the inflClasses MPR group"
+requires: []
+budget_ms: 60000
+words:
+  - word: batu
+    note: >-
+      batu is a root in classes c1 and c5, so the bare form has both analyses.
+    parses:
+      - signature: "N0|batu"
+        rules: []
+        exercises: []
+      - signature: "N12|batu"
+        rules: []
+        exercises: []
+  - word: kida
+    note: >-
+      kida is a root in classes c2 and c6, so the bare form has both analyses.
+    parses:
+      - signature: "N13|kida"
+        rules: []
+        exercises: []
+      - signature: "N1|kida"
+        rules: []
+        exercises: []
+  - word: gupi
+    note: >-
+      gupi is a root in classes c3 and c7, so the bare form has both analyses.
+    parses:
+      - signature: "N14|gupi"
+        rules: []
+        exercises: []
+      - signature: "N2|gupi"
+        rules: []
+        exercises: []
+  - word: lemo
+    note: >-
+      lemo is a root in classes c4 and c8, so the bare form has both analyses.
+    parses:
+      - signature: "N15|lemo"
+        rules: []
+        exercises: []
+      - signature: "N3|lemo"
+        rules: []
+        exercises: []
+  - word: nasu
+    note: >-
+      nasu is class c5.
+    parses:
+      - signature: "N4|nasu"
+        rules: []
+        exercises: []
+  - word: tepe
+    note: >-
+      tepe is class c6.
+    parses:
+      - signature: "N5|tepe"
+        rules: []
+        exercises: []
+  - word: soli
+    note: >-
+      soli is class c7.
+    parses:
+      - signature: "N6|soli"
+        rules: []
+        exercises: []
+  - word: domu
+    note: >-
+      domu is class c8.
+    parses:
+      - signature: "N7|domu"
+        rules: []
+        exercises: []
+  - word: pudo
+    note: >-
+      pudo is class c1.
+    parses:
+      - signature: "N8|pudo"
+        rules: []
+        exercises: []
+  - word: migu
+    note: >-
+      migu is class c2.
+    parses:
+      - signature: "N9|migu"
+        rules: []
+        exercises: []
+  - word: noka
+    note: >-
+      noka is class c3.
+    parses:
+      - signature: "N10|noka"
+        rules: []
+        exercises: []
+  - word: sabi
+    note: >-
+      sabi is class c4.
+    parses:
+      - signature: "N11|sabi"
+        rules: []
+        exercises: []
+  - word: migupa
+    note: >-
+      migu is class c2; CASE -> pa.
+    parses:
+      - signature: "N9+CASE|migupa"
+        rules: [rCASE]
+        exercises: []
+  - word: lemope
+    note: >-
+      lemo is class c8; NUM -> pe.
+    parses:
+      - signature: "N15+NUM|lemope"
+        rules: [rNUM]
+        exercises: []
+  - word: lemoti
+    note: >-
+      lemo is class c8; POSS -> ti.
+    parses:
+      - signature: "N15+POSS|lemoti"
+        rules: [rPOSS]
+        exercises: []
+  - word: domuto
+    note: >-
+      domu is class c8; EMPH -> to.
+    parses:
+      - signature: "N7+EMPH|domuto"
+        rules: [rEMPH]
+        exercises: []
+  - word: nasukase
+    note: >-
+      nasu is class c5; CASE -> ka; NUM -> se.
+    parses:
+      - signature: "N4+CASE+NUM|nasukase"
+        rules: [rCASE, rNUM]
+        exercises: []
+  - word: kidabali
+    note: >-
+      kida is class c6; CASE -> ba; POSS -> li.
+    parses:
+      - signature: "N13+CASE+POSS|kidabali"
+        rules: [rCASE, rPOSS]
+        exercises: []
+  - word: miguneso
+    note: >-
+      migu is class c2; NUM -> ne; EMPH -> so.
+    parses:
+      - signature: "N9+NUM+EMPH|miguneso"
+        rules: [rNUM, rEMPH]
+        exercises: []
+  - word: migupaneki
+    note: >-
+      migu is class c2; CASE -> pa; NUM -> ne; POSS -> ki.
+    parses:
+      - signature: "N9+CASE+NUM+POSS|migupaneki"
+        rules: [rCASE, rNUM, rPOSS]
+        exercises: []
+  - word: lemokalebino
+    note: >-
+      lemo is class c4; CASE -> ka; NUM -> le; POSS -> bi; EMPH -> no.
+    parses:
+      - signature: "N3+CASE+NUM+POSS+EMPH|lemokalebino"
+        rules: [rCASE, rNUM, rPOSS, rEMPH]
+        exercises: []
+  - word: sabibino
+    note: >-
+      sabi is class c4; POSS -> bi; EMPH -> no.
+    parses:
+      - signature: "N11+POSS+EMPH|sabibino"
+        rules: [rPOSS, rEMPH]
+        exercises: []
+  - word: nasuka
+    note: >-
+      nasu is class c5; CASE -> ka.
+    parses:
+      - signature: "N4+CASE|nasuka"
+        rules: [rCASE]
+        exercises: []
+  - word: tepege
+    note: >-
+      tepe is class c6; NUM -> ge.
+    parses:
+      - signature: "N5+NUM|tepege"
+        rules: [rNUM]
+        exercises: []
+  - word: gupimi
+    note: >-
+      gupi is class c7; POSS -> mi.
+    parses:
+      - signature: "N14+POSS|gupimi"
+        rules: [rPOSS]
+        exercises: []
+  - word: kidaso
+    note: >-
+      kida is class c2; EMPH -> so.
+    parses:
+      - signature: "N1+EMPH|kidaso"
+        rules: [rEMPH]
+        exercises: []
+  - word: gupitane
+    note: >-
+      gupi is class c3; CASE -> ta; NUM -> ne.
+    parses:
+      - signature: "N2+CASE+NUM|gupitane"
+        rules: [rCASE, rNUM]
+        exercises: []
+  - word: domugati
+    note: >-
+      domu is class c8; CASE -> ga; POSS -> ti.
+    parses:
+      - signature: "N7+CASE+POSS|domugati"
+        rules: [rCASE, rPOSS]
+        exercises: []
+  - word: gupigeko
+    note: >-
+      gupi is class c7; NUM -> ge; EMPH -> ko.
+    parses:
+      - signature: "N14+NUM+EMPH|gupigeko"
+        rules: [rNUM, rEMPH]
+        exercises: []
+  - word: lemokalebi
+    note: >-
+      lemo is class c4; CASE -> ka; NUM -> le; POSS -> bi.
+    parses:
+      - signature: "N3+CASE+NUM+POSS|lemokalebi"
+        rules: [rCASE, rNUM, rPOSS]
+        exercises: []
+  - word: nokatanebiso
+    note: >-
+      noka is class c3; CASE -> ta; NUM -> ne; POSS -> bi; EMPH -> so.
+    parses:
+      - signature: "N10+CASE+NUM+POSS+EMPH|nokatanebiso"
+        rules: [rCASE, rNUM, rPOSS, rEMPH]
+        exercises: []
+  - word: batudimo
+    note: >-
+      batu is class c5; POSS -> di; EMPH -> mo.
+    parses:
+      - signature: "N12+POSS+EMPH|batudimo"
+        rules: [rPOSS, rEMPH]
+        exercises: []
+  - word: lemoga
+    note: >-
+      lemo is class c8; CASE -> ga.
+    parses:
+      - signature: "N15+CASE|lemoga"
+        rules: [rCASE]
+        exercises: []
+  - word: batume
+    note: >-
+      batu is class c1; NUM -> me.
+    parses:
+      - signature: "N0+NUM|batume"
+        rules: [rNUM]
+        exercises: []
+  - word: batudi
+    note: >-
+      batu is class c5; POSS -> di.
+    parses:
+      - signature: "N12+POSS|batudi"
+        rules: [rPOSS]
+        exercises: []
+  - word: batumo
+    note: >-
+      batu is class c5; EMPH -> mo.
+    parses:
+      - signature: "N12+EMPH|batumo"
+        rules: [rEMPH]
+        exercises: []
+  - word: nokatane
+    note: >-
+      noka is class c3; CASE -> ta; NUM -> ne.
+    parses:
+      - signature: "N10+CASE+NUM|nokatane"
+        rules: [rCASE, rNUM]
+        exercises: []
+  - word: pudomeso
+    note: >-
+      pudo is class c1; NUM -> me; EMPH -> so.
+    parses:
+      - signature: "N8+NUM+EMPH|pudomeso"
+        rules: [rNUM, rEMPH]
+        exercises: []
+  - word: kidabageli
+    note: >-
+      kida is class c6; CASE -> ba; NUM -> ge; POSS -> li.
+    parses:
+      - signature: "N13+CASE+NUM+POSS|kidabageli"
+        rules: [rCASE, rNUM, rPOSS]
+        exercises: []
+  - word: kidapa
+    note: >-
+      kida is class c2; CASE -> pa.
+    parses:
+      - signature: "N1+CASE|kidapa"
+        rules: [rCASE]
+        exercises: []
+  - word: sabile
+    note: >-
+      sabi is class c4; NUM -> le.
+    parses:
+      - signature: "N11+NUM|sabile"
+        rules: [rNUM]
+        exercises: []
+  - word: solidage
+    note: >-
+      soli is class c7; CASE -> da; NUM -> ge.
+    parses:
+      - signature: "N6+CASE+NUM|solidage"
+        rules: [rCASE, rNUM]
+        exercises: []
+  - word: lemokabi
+    note: >-
+      lemo is class c4; CASE -> ka; POSS -> bi.
+    parses:
+      - signature: "N3+CASE+POSS|lemokabi"
+        rules: [rCASE, rPOSS]
+        exercises: []
+  - word: lemopeto
+    note: >-
+      lemo is class c8; NUM -> pe; EMPH -> to.
+    parses:
+      - signature: "N15+NUM+EMPH|lemopeto"
+        rules: [rNUM, rEMPH]
+        exercises: []
+  - word: pudopameti
+    note: >-
+      pudo is class c1; CASE -> pa; NUM -> me; POSS -> ti.
+    parses:
+      - signature: "N8+CASE+NUM+POSS|pudopameti"
+        rules: [rCASE, rNUM, rPOSS]
+        exercises: []
+  - word: sabikalebino
+    note: >-
+      sabi is class c4; CASE -> ka; NUM -> le; POSS -> bi; EMPH -> no.
+    parses:
+      - signature: "N11+CASE+NUM+POSS+EMPH|sabikalebino"
+        rules: [rCASE, rNUM, rPOSS, rEMPH]
+        exercises: []
+  - word: batupane
+    note: >-
+      One suffix is in the allomorph of a class other than its root's, so no root and class list yields this surface.
+    expect_fail: true
+    exercises: []
+  - word: lemopa
+    note: >-
+      One suffix is in the allomorph of a class other than its root's, so no root and class list yields this surface.
+    expect_fail: true
+    exercises: []
+  - word: tepegeti
+    note: >-
+      One suffix is in the allomorph of a class other than its root's, so no root and class list yields this surface.
+    expect_fail: true
+    exercises: []
+  - word: migutaneki
+    note: >-
+      One suffix is in the allomorph of a class other than its root's, so no root and class list yields this surface.
+    expect_fail: true
+    exercises: []
+  - word: sabiso
+    note: >-
+      One suffix is in the allomorph of a class other than its root's, so no root and class list yields this surface.
+    expect_fail: true
+    exercises: []
