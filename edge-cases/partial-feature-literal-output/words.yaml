@@ -1,3 +1,6 @@
+#
+# Cell norewrite (folded from partial-feature-no-rewrite, fpc#74, wave-2026-12-10): letters a→l, i→m, k→n, s→o, t→p, z→q, ids suffixed _norewrite. The text below is its own header, in its own letters' source spelling.
+# Grammar comment: Synthetic partial-feature rewrite. One declared feature has no segment values. The class bundle can unify with several spellings and both lexical roots.
 language: FeaturelessSegmentClassRewrite
 requires:
   - phonology
@@ -37,3 +40,17 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: lnl
+    note: '[cell norewrite] Both roots unify with the underspecified output shape.'
+    parses:
+      - signature: AKA_norewrite|[npoqlm][npoqlm][npoqlm]
+        rules: []
+      - signature: ITA_norewrite|[npoqlm][npoqlm][npoqlm]
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: ll
+    note: '[cell norewrite] Length control has no three-segment lexical root.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
