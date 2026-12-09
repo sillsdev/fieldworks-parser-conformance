@@ -46,7 +46,7 @@ Plus **non-ASCII multi-codepoint glyphs in root spellings** (the tokenization-bu
 root is spelled with U+02BC MODIFIER LETTER APOSTROPHE (ʼ), exercised through a real affixed
 derivation (`katoʼata`), not just a bare-tokenization smoke test.
 
-All lexemes (`sipu`, `monu`, `waru`, `toʼa`, `kidi`, `nasu`, `lemo`, `dosi`) are invented; none are
+All lexemes (`sipu`, `monu`, `waru`, `toʼa`) are invented; none are
 copied from the real (gitignored, uncommitted) reference corpus.
 
 ## What it pins

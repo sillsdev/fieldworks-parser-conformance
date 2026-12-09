@@ -30,11 +30,12 @@ EMPTY = {"extra_pos": "", "extra_seg": "", "extra_nc": "", "extra_entry": ""}
 def found(**plant):
     """The hits of a one-case tree whose grammar holds the base material plus whatever is planted."""
     with tempfile.TemporaryDirectory() as tmp:
+        intended = plant.pop("intended", frozenset())
         case = Path(tmp) / "edge-cases" / "probe"
         case.mkdir(parents=True)
         (case / "grammar.xml").write_text(GRAMMAR % {**EMPTY, **plant.pop("grammar", {})}, encoding="utf-8")
         (case / "words.yaml").write_text(yaml.safe_dump({**WORDS, **plant}), encoding="utf-8")
-        return check_unused.unused(case, check_unused.idref_attributes(ROOT))
+        return check_unused.unused(case, check_unused.idref_attributes(ROOT), intended)
 
 
 class Planted(unittest.TestCase):
@@ -71,6 +72,19 @@ class Planted(unittest.TestCase):
         inactive = '<LexicalEntry id="eOff" isActive="no" partOfSpeech="posN"><Allomorphs><Allomorph id="aOff"><PhoneticShape>zu</PhoneticShape></Allomorph></Allomorphs><MorphemeId>OFF</MorphemeId></LexicalEntry>'
         bare = '<LexicalEntry id="eBare" partOfSpeech="posN"><Allomorphs><Allomorph id="aBare"><PhoneticShape>zu</PhoneticShape></Allomorph></Allomorphs></LexicalEntry>'
         self.assertEqual(found(grammar={"extra_entry": inactive + bare}), [])
+
+    def test_a_morpheme_named_by_a_status_row_intended_answer_is_reached(self):
+        entry = '<LexicalEntry id="eZa" partOfSpeech="posN"><Allomorphs><Allomorph id="aZa"><PhoneticShape>zu</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ZA</MorphemeId></LexicalEntry>'
+        status = {"version": 1, "exceptions": [
+            {"case": "edge-cases/probe", "word": "kazu", "intended": "KA+ZA|kazu; KA|ka"},
+            {"case": "edge-cases/probe", "word": "x", "intended": "no parse"},
+            {"case": "edge-cases/other", "word": "y", "intended": "OTHER|y"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "status.yaml").write_text(yaml.safe_dump(status), encoding="utf-8")
+            named = check_unused.intended_morphemes(Path(tmp))
+        self.assertEqual(named, {"edge-cases/probe": {"KA", "ZA"}, "edge-cases/other": {"OTHER"}})
+        self.assertEqual(found(grammar={"extra_entry": entry}), [("LexicalEntry", "eZa")])
+        self.assertEqual(found(grammar={"extra_entry": entry}, intended=frozenset(named["edge-cases/probe"])), [])
 
 
 class AllowList(unittest.TestCase):
