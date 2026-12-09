@@ -1,6 +1,7 @@
-language: SpellingCompoundAffixFeeds
+language: spelling-coverage-compound-affix-feeds
 requires: []
-fieldworks_producible_notes: Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed.
+fieldworks_producible_notes: Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Literal stem, partial feature definition and ordinary non-recursive compounding rule; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature
+  aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed. | Fully specified literal segments with partial-feature aliases and ordinary non-recursive compounding or affix rules; no fwdata round-trip witness is claimed.
 words:
   - word: a
     note: '[cell affix-feeds] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
@@ -2739,5 +2740,3875 @@ words:
         rules:
           - cr1_suffix-feeds
           - SUF_suffix-feeds
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ñ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù]
+        rules: []
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: η
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù]
+        rules: []
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: γδ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù]
+        rules: []
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ÿ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|ÿ
+        rules: []
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ññ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù][ñη(γδ)ôù]
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñÿ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT+ROOT|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al+ROOT_allomorphs_al|[ñη(γδ)ôù]ÿ
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ÿñ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT+ROOT|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al+ROOT_allomorphs_al|ÿ[ñη(γδ)ôù]
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ÿÿ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|pp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|ÿÿ
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ηÿ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT+ROOT|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al+ROOT_allomorphs_al|[ñη(γδ)ôù]ÿ
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ÿγδ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT+ROOT|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al+ROOT_allomorphs_al|ÿ[ñη(γδ)ôù]
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: γδγδ
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù][ñη(γδ)ôù]
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñηÿ
+    note: '[cell al-allomorphs] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñññ
+    note: '[cell al-allomorphs] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñÿÿ
+    note: '[cell al-allomorphs] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ÿñÿ
+    note: '[cell al-allomorphs] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñ^0ÿ
+    note: '[cell al-allomorphs] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ô
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù]
+        rules: []
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ñô
+    note: '[cell al-allomorphs] C# returns 1 analysis (ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_allomorphs_al|[ñη(γδ)ôù][ñη(γδ)ôù]
+        rules:
+          - cr1_allomorphs_al
+    exercises:
+      - CompoundingRule > allomorph identity
+  - word: ò
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: úû
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: òò
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei][a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ][ò(úû)óõ]
+        rules:
+          - cr1_alias-deleted_al
+        exercises:
+          - CompoundingRule
+  - word: òúû
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei][a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ][ò(úû)óõ]
+        rules:
+          - cr1_alias-deleted_al
+        exercises:
+          - CompoundingRule
+  - word: úûò
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei][a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ][ò(úû)óõ]
+        rules:
+          - cr1_alias-deleted_al
+        exercises:
+          - CompoundingRule
+  - word: òó
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei][a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ][ò(úû)óõ]
+        rules:
+          - cr1_alias-deleted_al
+        exercises:
+          - CompoundingRule
+  - word: òö
+    note: '[cell al-alias-deleted] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ö
+    note: '[cell al-alias-deleted] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ó
+    note: '[cell al-alias-deleted] C# returns 1 analysis (ROOT|[a(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_alias-deleted_al|[ò(úû)óõ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: ψ
+    note: '[cell al-alias-deleted] C# rejects this input as an invalid shape.'
+    expect_skip: true
+    exercises:
+      - CompoundingRule
+  - word: òψ
+    note: '[cell al-alias-deleted] C# rejects this input as an invalid shape.'
+    expect_skip: true
+    exercises:
+      - CompoundingRule
+  - word: ü
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: ε
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: αβ
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: üü
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: üε
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: üαβ
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: αβü
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: üþ
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: üý
+    note: '[cell al-completed] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: üc
+    note: '[cell al-completed] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: c
+    note: '[cell al-completed] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ý
+    note: '[cell al-completed] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: þ
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: þü
+    note: '[cell al-completed] C# returns 1 analysis (ROOT|[aá(xy)i][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_completed_al|[üε(αβ)þ][üε(αβ)þ]
+        rules:
+          - cr1_completed_al
+        exercises:
+          - CompoundingRule
+  - word: ζ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    parses:
+      - signature: ROOT_repeated-root_al|[ζξ(μν)θι]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: ζζ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    parses:
+      - signature: ROOT_repeated-root_al|[ζξ(μν)θι][ζξ(μν)θι]
+        rules:
+          - cr1_repeated-root_al
+        exercises:
+          - CompoundingRule
+  - word: ζξ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    parses:
+      - signature: ROOT_repeated-root_al|[ζξ(μν)θι][ζξ(μν)θι]
+        rules:
+          - cr1_repeated-root_al
+        exercises:
+          - CompoundingRule
+  - word: ζθ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    parses:
+      - signature: ROOT_repeated-root_al|[ζξ(μν)θι][ζξ(μν)θι]
+        rules:
+          - cr1_repeated-root_al
+        exercises:
+          - CompoundingRule
+  - word: ζκ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ζζζ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: κ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: κζ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ζ^0ζ
+    note: '[cell al-repeated-root] Spelling and morphology control; every observed C# signature occurrence is retained.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ο
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: χ
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: υφ
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: οο
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)][ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)][ρποχ(υφ)]
+        rules:
+          - cr1_reversed-table_al
+        exercises:
+          - CompoundingRule
+  - word: οχ
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)][ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)][ρποχ(υφ)]
+        rules:
+          - cr1_reversed-table_al
+        exercises:
+          - CompoundingRule
+  - word: ουφ
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)][ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)][ρποχ(υφ)]
+        rules:
+          - cr1_reversed-table_al
+        exercises:
+          - CompoundingRule
+  - word: υφο
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)][ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)][ρποχ(υφ)]
+        rules:
+          - cr1_reversed-table_al
+        exercises:
+          - CompoundingRule
+  - word: οπ
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)][ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)][ρποχ(υφ)]
+        rules:
+          - cr1_reversed-table_al
+        exercises:
+          - CompoundingRule
+  - word: οσ
+    note: '[cell al-reversed-table] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: οοο
+    note: '[cell al-reversed-table] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: σ
+    note: '[cell al-reversed-table] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: π
+    note: '[cell al-reversed-table] C# returns 1 analysis (ROOT|[ieaá(xy)]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_reversed-table_al|[ρποχ(υφ)]
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: ω
+    note: '[cell op-pos] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_pos_op|[ωц(уф)вж]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: н
+    note: '[cell op-pos] C# returns 1 analysis (Y|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_pos_op|н
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: р
+    note: '[cell op-pos] C# returns 1 analysis (Z|s): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Z_pos_op|р
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωн
+    note: '[cell op-pos] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_pos_op+Y_pos_op|[ωц(уф)вж]н
+        rules:
+          - cr1_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: нω
+    note: '[cell op-pos] C# returns 1 analysis (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_pos_op+X_pos_op|н[ωц(уф)вж]
+        rules:
+          - cr2_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωω
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: нн
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωр
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: рω
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: нр
+    note: '[cell op-pos] C# returns 1 analysis (Y+Z|ps): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_pos_op+Z_pos_op|нр
+        rules:
+          - cr2_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: рн
+    note: '[cell op-pos] C# returns 1 analysis (Z+Y|sp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Z_pos_op+Y_pos_op|рн
+        rules:
+          - cr1_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: рр
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: цн
+    note: '[cell op-pos] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_pos_op+Y_pos_op|[ωц(уф)вж]н
+        rules:
+          - cr1_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: нуф
+    note: '[cell op-pos] C# returns 1 analysis (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_pos_op+X_pos_op|н[ωц(уф)вж]
+        rules:
+          - cr2_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: уфн
+    note: '[cell op-pos] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_pos_op+Y_pos_op|[ωц(уф)вж]н
+        rules:
+          - cr1_pos_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: нωω
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωнн
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωωн
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: в
+    note: '[cell op-pos] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_pos_op|[ωц(уф)вж]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ωв
+    note: '[cell op-pos] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: а
+    note: '[cell op-orders] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op|[ай(зи)бг]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: д
+    note: '[cell op-orders] C# returns 1 analysis (Y|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_orders_op|д
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: е
+    note: '[cell op-orders] C# returns 1 analysis (Z|s): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Z_orders_op|е
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ад
+    note: '[cell op-orders] C# returns 2 analyses (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr1_orders_op
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: да
+    note: '[cell op-orders] C# returns 2 analyses (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_orders_op+X_orders_op|д[ай(зи)бг]
+        rules:
+          - cr1_orders_op
+      - signature: Y_orders_op+X_orders_op|д[ай(зи)бг]
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: аа
+    note: '[cell op-orders] C# returns 2 analyses (X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op|[ай(зи)бг][ай(зи)бг]
+        rules:
+          - cr1_orders_op
+      - signature: X_orders_op|[ай(зи)бг][ай(зи)бг]
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: дд
+    note: '[cell op-orders] C# returns 2 analyses (Y|pp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_orders_op|дд
+        rules:
+          - cr1_orders_op
+      - signature: Y_orders_op|дд
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: йд
+    note: '[cell op-orders] C# returns 2 analyses (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr1_orders_op
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: дзи
+    note: '[cell op-orders] C# returns 2 analyses (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_orders_op+X_orders_op|д[ай(зи)бг]
+        rules:
+          - cr1_orders_op
+      - signature: Y_orders_op+X_orders_op|д[ай(зи)бг]
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: зид
+    note: '[cell op-orders] C# returns 2 analyses (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr1_orders_op
+      - signature: X_orders_op+Y_orders_op|[ай(зи)бг]д
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: еа
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ае
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: де
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ед
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ее
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: даа
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: адд
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: аад
+    note: '[cell op-orders] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: б
+    note: '[cell op-orders] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op|[ай(зи)бг]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: аб
+    note: '[cell op-orders] C# returns 2 analyses (X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_orders_op|[ай(зи)бг][ай(зи)бг]
+        rules:
+          - cr1_orders_op
+      - signature: X_orders_op|[ай(зи)бг][ай(зи)бг]
+        rules:
+          - cr2_orders_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: к
+    note: '[cell op-asymmetric] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_asymmetric_op|[кх(ст)лм]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: о
+    note: '[cell op-asymmetric] C# returns 1 analysis (Y|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_asymmetric_op|о
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ко
+    note: '[cell op-asymmetric] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_asymmetric_op+Y_asymmetric_op|[кх(ст)лм]о
+        rules:
+          - cr1_asymmetric_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ок
+    note: '[cell op-asymmetric] C# returns 1 analysis (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_asymmetric_op+X_asymmetric_op|о[кх(ст)лм]
+        rules:
+          - cr2_asymmetric_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: кк
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: оо
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: хо
+    note: '[cell op-asymmetric] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_asymmetric_op+Y_asymmetric_op|[кх(ст)лм]о
+        rules:
+          - cr1_asymmetric_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ост
+    note: '[cell op-asymmetric] C# returns 1 analysis (Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_asymmetric_op+X_asymmetric_op|о[кх(ст)лм]
+        rules:
+          - cr2_asymmetric_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: сто
+    note: '[cell op-asymmetric] C# returns 1 analysis (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_asymmetric_op+Y_asymmetric_op|[кх(ст)лм]о
+        rules:
+          - cr1_asymmetric_op
+    exercises:
+      - CompoundingRule > constituent order
+  - word: окк
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: коо
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: кко
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: л
+    note: '[cell op-asymmetric] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_asymmetric_op|[кх(ст)лм]
+        rules: []
+    exercises:
+      - CompoundingRule > constituent order
+  - word: кл
+    note: '[cell op-asymmetric] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > constituent order
+  - word: ч
+    note: '[cell mr-affixes] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr|[чę(ĕė)āĉ]
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đ
+    note: '[cell mr-affixes] C# returns 1 analysis (Y|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr|đ
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉ
+    note: '[cell mr-affixes] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr|[чę(ĕė)āĉ]
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чч
+    note: '[cell mr-affixes] C# returns 3 analyses (X+SUF|[aá(xy)ei][aá(xy)i]; X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđ
+    note: '[cell mr-affixes] C# returns 2 analyses (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]đ
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]đ
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (X+SUF|[aá(xy)ei][aá(xy)i]; X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đч
+    note: '[cell mr-affixes] C# returns 3 analyses (Y+SUF|p[aá(xy)i]; Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr|đ[чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr|đ[чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đđ
+    note: '[cell mr-affixes] C# returns 2 analyses (Y|pp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr|đđ
+        rules:
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr|đđ
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (Y+SUF|p[aá(xy)i]; Y+X|p[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr|đ[чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr|đ[чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēч
+    note: '[cell mr-affixes] C# returns 1 analysis (PRE+X|s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ēđ
+    note: '[cell mr-affixes] C# returns 1 analysis (PRE+Y|sp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+Y_affixes_mr|ēđ
+        rules:
+          - PRE_affixes_mr
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ēē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĉ
+    note: '[cell mr-affixes] C# returns 1 analysis (PRE+X|s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ĉч
+    note: '[cell mr-affixes] C# returns 3 analyses (X+SUF|[aá(xy)ei][aá(xy)i]; X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉđ
+    note: '[cell mr-affixes] C# returns 2 analyses (X+Y|[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]đ
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]đ
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (X+SUF|[aá(xy)ei][aá(xy)i]; X|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr1_affixes_mr
+      - signature: X_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ччч
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ччđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+SUF+Y|[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ччē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ччĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđч
+    note: '[cell mr-affixes] C# returns 3 analyses (X+Y+SUF|[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđđ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (X+Y+SUF|[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чēч
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE|[aá(xy)ei]s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr|[чę(ĕė)āĉ]ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чēđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE+Y|[aá(xy)ei]sp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]ēđ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чēē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чēĉ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE|[aá(xy)ei]s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr|[чę(ĕė)āĉ]ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉч
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+SUF+Y|[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đчч
+    note: '[cell mr-affixes] C# returns 4 analyses (Y+SUF+X|p[aá(xy)i][aá(xy)ei]; Y+X+SUF|p[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr+X_affixes_mr|đ[чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đчđ
+    note: '[cell mr-affixes] C# returns 1 analysis (Y+SUF|p[aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đчē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đчĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (Y+SUF+X|p[aá(xy)i][aá(xy)ei]; Y+X+SUF|p[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr+X_affixes_mr|đ[чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đđч
+    note: '[cell mr-affixes] C# returns 3 analyses (Y+SUF|pp[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đđđ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đđē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đđĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (Y+SUF|pp[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+SUF_affixes_mr|đđ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đēч
+    note: '[cell mr-affixes] C# returns 1 analysis (Y+PRE+X|ps[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+PRE_affixes_mr+X_affixes_mr|đē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đēđ
+    note: '[cell mr-affixes] C# returns 1 analysis (Y+PRE|psp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+PRE_affixes_mr|đēđ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đēē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đēĉ
+    note: '[cell mr-affixes] C# returns 1 analysis (Y+PRE+X|ps[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+PRE_affixes_mr+X_affixes_mr|đē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đĉч
+    note: '[cell mr-affixes] C# returns 4 analyses (Y+SUF+X|p[aá(xy)i][aá(xy)ei]; Y+X+SUF|p[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr+X_affixes_mr|đ[чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đĉđ
+    note: '[cell mr-affixes] C# returns 1 analysis (Y+SUF|p[aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đĉē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đĉĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (Y+SUF+X|p[aá(xy)i][aá(xy)ei]; Y+X+SUF|p[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_affixes_mr+SUF_affixes_mr+X_affixes_mr|đ[чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: Y_affixes_mr+X_affixes_mr+SUF_affixes_mr|đ[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчч
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)i]; PRE+X|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчđ
+    note: '[cell mr-affixes] C# returns 3 analyses (PRE+X+Y|s[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчĉ
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)i]; PRE+X|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēđч
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+Y+SUF|sp[aá(xy)i]; PRE+Y+X|sp[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ēđ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ēđ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēđđ
+    note: '[cell mr-affixes] C# returns 3 analyses (PRE+Y|spp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+Y_affixes_mr|ēđđ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr|ēđđ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr|ēđđ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēđē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēđĉ
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+Y+SUF|sp[aá(xy)i]; PRE+Y+X|sp[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ēđ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ēđ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+Y_affixes_mr+X_affixes_mr|ēđ[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēēч
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēēđ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēēē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēēĉ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĉч
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)i]; PRE+X|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĉđ
+    note: '[cell mr-affixes] C# returns 3 analyses (PRE+X+Y|s[aá(xy)ei]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĉē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĉĉ
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)i]; PRE+X|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉчч
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉчđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+SUF+Y|[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉчē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉчĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉđч
+    note: '[cell mr-affixes] C# returns 3 analyses (X+Y+SUF|[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉđđ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉđē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉđĉ
+    note: '[cell mr-affixes] C# returns 3 analyses (X+Y+SUF|[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉēч
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE|[aá(xy)ei]s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr|[чę(ĕė)āĉ]ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉēđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE+Y|[aá(xy)ei]sp): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ]ēđ
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉēē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉēĉ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+PRE|[aá(xy)ei]s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+PRE_affixes_mr|[чę(ĕė)āĉ]ē[чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉĉч
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉĉđ
+    note: '[cell mr-affixes] C# returns 1 analysis (X+SUF+Y|[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉĉē
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĉĉĉ
+    note: '[cell mr-affixes] C# returns 4 analyses (X+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]; X+SUF|[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: X_affixes_mr+SUF_affixes_mr|[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчĉđ
+    note: '[cell mr-affixes] C# returns 3 analyses (PRE+X+SUF+Y|s[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчđĉ
+    note: '[cell mr-affixes] C# returns 6 analyses (PRE+X+Y+SUF|s[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+Y_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ]đ[чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчĉđĉ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчđĉĉ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чĉđĉ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: чđĉĉ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: đчĉđ
+    note: '[cell mr-affixes] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ĕė
+    note: '[cell mr-affixes] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_affixes_mr|[чę(ĕė)āĉ]
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĕėĉ
+    note: '[cell mr-affixes] C# returns 5 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)i]; PRE+X|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - cr2_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēчĉĕė
+    note: '[cell mr-affixes] C# returns 9 analyses (PRE+X+SUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]; PRE+X+SUF|s[aá(xy)ei][aá(xy)i][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)āĉ][чę(ĕė)ĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr2_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ][чę(ĕė)āĉ]
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ēĕėĉđ
+    note: '[cell mr-affixes] C# returns 3 analyses (PRE+X+SUF+Y|s[aá(xy)ei][aá(xy)i]p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+      - signature: PRE_affixes_mr+X_affixes_mr+SUF_affixes_mr+Y_affixes_mr|ē[чę(ĕė)āĉ][чę(ĕė)ĉ]đ
+        rules:
+          - PRE_affixes_mr
+          - SUF_affixes_mr
+          - cr1_affixes_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш
+    note: '[cell mr-multirule] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč
+    note: '[cell mr-multirule] C# returns 1 analysis (X|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą
+    note: '[cell mr-multirule] C# returns 1 analysis (Y|p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr|ą
+        rules: []
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: '~'
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шш
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шċč
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шą
+    note: '[cell mr-multirule] C# returns 2 analyses (X+Y|[aá(xy)ei]+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčш
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčċč
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčą
+    note: '[cell mr-multirule] C# returns 2 analyses (X+Y|[aá(xy)ei]+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąш
+    note: '[cell mr-multirule] C# returns 2 analyses (Y+X|p+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąċč
+    note: '[cell mr-multirule] C# returns 2 analyses (Y+X|p+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąą
+    note: '[cell mr-multirule] C# returns 2 analyses (Y|p+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr|ą~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr|ą~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шшш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шшċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шшą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шш~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шċčш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шċčċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шċčą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шċč~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шąш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шąċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шąą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шą~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~ш
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~ċč
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~ą
+    note: '[cell mr-multirule] C# returns 2 analyses (X+Y|[aá(xy)ei]+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčшш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčшċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčшą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčш~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčċčш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčċčċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčċčą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčċč~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčąш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčąċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčąą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċčą~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč~ш
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč~ċč
+    note: '[cell mr-multirule] C# returns 2 analyses (X|[aá(xy)ei]+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr|[шď(ċč)щă]~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč~ą
+    note: '[cell mr-multirule] C# returns 2 analyses (X+Y|[aá(xy)ei]+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: X_multirule_mr+Y_multirule_mr|[шď(ċč)щă]~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ċč~~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąшш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąшċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąшą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąш~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąċčш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąċčċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąċčą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąċč~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąąш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąąċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąąą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąą~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą~ш
+    note: '[cell mr-multirule] C# returns 2 analyses (Y+X|p+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą~ċč
+    note: '[cell mr-multirule] C# returns 2 analyses (Y+X|p+?[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr+X_multirule_mr|ą~?[шď(ċč)щă]
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą~ą
+    note: '[cell mr-multirule] C# returns 2 analyses (Y|p+?p): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: Y_multirule_mr|ą~?ą
+        rules:
+          - cr1_multirule_mr
+      - signature: Y_multirule_mr|ą~?ą
+        rules:
+          - cr2_multirule_mr
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ą~~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~шш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~шċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~шą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ш~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ċčш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ċčċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ċčą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ċč~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ąш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ąċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ąą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~ą~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~~ш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~~ċč
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~~ą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ~~~
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шш~ш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ш~ąą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ąą~ш
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: шą~ą
+    note: '[cell mr-multirule] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > several rewrite rules
+  - word: ě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěěě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěěĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěěŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěěġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěĺě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěĺĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěĺŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěŀě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěŀĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěŀŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěŀġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺěě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺěĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺěŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺěġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺĺě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺĺĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺĺŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺŀě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺŀĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺŀŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺŀġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺġě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺġŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĺġġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěě
+    note: '[cell tf-free-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ][ěō(ņň)ĩ]
+        rules:
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ŀěĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀĺě
+    note: '[cell tf-free-feeds] C# returns 1 analysis (TPRE+Y+TSUF|sp[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+Y_free-feeds_tf+TSUF_free-feeds_tf|ŀĺ[ěō(ņň)ĩ]
+        rules:
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ŀĺĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀĺŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀŀě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀŀĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀŀŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀŀġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀġě
+    note: '[cell tf-free-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ][ěō(ņň)ĩ]
+        rules:
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ŀġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀġŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀġġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġěě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġěĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġěŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġěġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġĺě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġĺĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġĺŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġŀě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġŀĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġŀŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġŀġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġġě
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġġŀ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ġġġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěġĺĩ
+    note: '[cell tf-free-feeds] C# returns 1 analysis (TPRE+X+DSUF+Y+TSUF|s[aá(xy)ei][aá(xy)e]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+DSUF_free-feeds_tf+Y_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ][ěō(ņň)ġ]ĺ[ěō(ņň)ĩ]
+        rules:
+          - DSUF_free-feeds_tf
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+          - cr1_free-feeds_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěĺġĩ
+    note: '[cell tf-free-feeds] C# returns 1 analysis (TPRE+X+Y+DSUF+TSUF|s[aá(xy)ei]p[aá(xy)e][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+Y_free-feeds_tf+DSUF_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ]ĺ[ěō(ņň)ġ][ěō(ņň)ĩ]
+        rules:
+          - DSUF_free-feeds_tf
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+          - cr1_free-feeds_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěĩĺġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ěġĺĩ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ņň
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀņňġ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀěġņň
+    note: '[cell tf-free-feeds] C# returns 2 analyses (TPRE+X+DSUF+TSUF|s[aá(xy)ei][aá(xy)e][aá(xy)i]; TPRE+X+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+DSUF_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ][ěō(ņň)ġ][ěō(ņň)ĩ]
+        rules:
+          - DSUF_free-feeds_tf
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+      - signature: TPRE_free-feeds_tf+X_free-feeds_tf+TSUF_free-feeds_tf|ŀ[ěō(ņň)ġĩ][ěō(ņň)ġĩ][ěō(ņň)ĩ]
+        rules:
+          - TPRE_free-feeds_tf
+          - TSUF_free-feeds_tf
+          - cr1_free-feeds_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŀņňġĺ
+    note: '[cell tf-free-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝģ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - TSUF_template_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ĝĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - TSUF_template_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ĝĝģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝģ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - cr1_template_tf
+          - TSUF_template_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝħĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝģĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝħĝģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: īĭ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħīĭ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: īĭģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝĝĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝħĝ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĝģĝģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝĝģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝģģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝīĭģ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - cr1_template_tf
+          - TSUF_template_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħīĭĝģ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - cr1_template_tf
+          - TSUF_template_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħīĭīĭģ
+    note: '[cell tf-template] C# returns 1 analysis (TPRE+ROOT+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_template_tf+ROOT_template_tf+TSUF_template_tf|ħ[ĝį(īĭ)ğģ][ĝį(īĭ)ğģ][ĝį(īĭ)ģ]
+        rules:
+          - TPRE_template_tf
+          - cr1_template_tf
+          - TSUF_template_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝīĭģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħīĭĝīĭģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝīĭīĭģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ħĝĝĝīĭģ
+    note: '[cell tf-template] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳĳĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳĳļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳĳľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳĳķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳľĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳľļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳľľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳľķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļĳĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļĳļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļĳľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļĳķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļļĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļļļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļļľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļľĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļľļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļľľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļľķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļķĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļķľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ļķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳĳ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľĳļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳķ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľļĳ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+Y+TSUF|sp[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+Y_feeds_tf+TSUF_feeds_tf|ľļ[ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľļļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľļľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľļķ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+Y+TSUF|sp[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+Y_feeds_tf+TSUF_feeds_tf|ľļ[ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľľĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľľļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľľľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľľķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľķĳ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľķľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľķķ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ķĳĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķĳļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķĳľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķĳķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķļĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķļļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķļľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķľĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķľļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķľľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķľķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķķĳ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķķľ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ķķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳļķ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+Y+TSUF|s[aá(xy)ei]p[aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+Y_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ]ļ[ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - cr1_feeds_tf
+          - TSUF_feeds_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳķļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľĳļķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳķļķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ĳļķķ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: łń
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľłńķ
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - TSUF_feeds_tf
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ľĳķłń
+    note: '[cell tf-feeds] C# returns 1 analysis (TPRE+X+TSUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: TPRE_feeds_tf+X_feeds_tf+TSUF_feeds_tf|ľ[ĳŋ(łń)ĵķ][ĳŋ(łń)ĵķ][ĳŋ(łń)ķ]
+        rules:
+          - TPRE_feeds_tf
+          - cr1_feeds_tf
+          - TSUF_feeds_tf
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ľłńķļ
+    note: '[cell tf-feeds] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏ
+    note: '[cell st] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st|[ŏŝ(řś)őœ]
+        rules: []
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏ
+    note: '[cell st] C# returns 1 analysis (PRE+ROOT|s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ŏœ
+    note: '[cell st] C# returns 2 analyses (ROOT+SUF|[aá(xy)ei][aá(xy)i]; ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - SUF_st
+      - signature: ROOT_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - cr1_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏŏ
+    note: '[cell st] C# returns 3 analyses (PRE+ROOT+SUF|s[aá(xy)ei][aá(xy)i]; PRE+ROOT|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - SUF_st
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+          - cr1_st
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+          - cr1_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏŏ
+    note: '[cell st] C# returns 2 analyses (ROOT+SUF|[aá(xy)ei][aá(xy)i]; ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - SUF_st
+      - signature: ROOT_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - cr1_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏŏœ
+    note: '[cell st] C# returns 1 analysis (ROOT+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - cr1_st
+          - SUF_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏŏœ
+    note: '[cell st] C# returns 2 analyses (PRE+ROOT+SUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - cr1_st
+          - SUF_st
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - cr1_st
+          - SUF_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏœ
+    note: '[cell st] C# returns 3 analyses (PRE+ROOT+SUF|s[aá(xy)ei][aá(xy)i]; PRE+ROOT|s[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - SUF_st
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+          - cr1_st
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+          - cr1_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: řś
+    note: '[cell st] C# returns 1 analysis (ROOT|[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st|[ŏŝ(řś)őœ]
+        rules: []
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗřś
+    note: '[cell st] C# returns 1 analysis (PRE+ROOT|s[aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st|ŗ[ŏŝ(řś)őœ]
+        rules:
+          - PRE_st
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: řśœ
+    note: '[cell st] C# returns 2 analyses (ROOT+SUF|[aá(xy)ei][aá(xy)i]; ROOT|[aá(xy)ei][aá(xy)ei]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - SUF_st
+      - signature: ROOT_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ]
+        rules:
+          - cr1_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏŏŏ
+    note: '[cell st] C# returns 1 analysis (ROOT+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - cr1_st
+          - SUF_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏŗŏ
+    note: '[cell st] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏœŏœ
+    note: '[cell st] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŗŏœŏ
+    note: '[cell st] C# returns 2 analyses (PRE+ROOT+SUF|s[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - cr1_st
+          - SUF_st
+      - signature: PRE_st+ROOT_st+SUF_st|ŗ[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - PRE_st
+          - cr1_st
+          - SUF_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏœŏ
+    note: '[cell st] C# returns 1 analysis (ROOT+SUF|[aá(xy)ei][aá(xy)ei][aá(xy)i]): pins that this spelling is a route and its morpheme sequence.'
+    parses:
+      - signature: ROOT_st+SUF_st|[ŏŝ(řś)őœ][ŏŝ(řś)őœ][ŏŝ(řś)œ]
+        rules:
+          - cr1_st
+          - SUF_st
+    exercises:
+      - CompoundingRule > feeds affixation
+  - word: ŏŗŏ
+    note: '[cell st] C# finds no analysis: pins that this spelling is not a route of the grammar.'
+    expect_fail: true
     exercises:
       - CompoundingRule > feeds affixation
