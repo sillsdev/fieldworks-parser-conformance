@@ -260,7 +260,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/adhoc-prohibition-variant-enclitic-first`
 - `edge-cases/adhoc-prohibition-variant-msa-copies`
 - `edge-cases/adhoc-prohibition-whynot`
-- `edge-cases/allomorph-prohibition-merged-alternatives`
+- `edge-cases/allomorph-prohibition-merged-alternatives` (needs `morpher-settings`)
 - `edge-cases/affix-multiple-application`
 - `edge-cases/authored-null-affix-allomorph`
 - `edge-cases/chained-output-feature-override-loss`
@@ -436,7 +436,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/disjunctive-folded-env-blocks`: [XAmple] a suffix whose earlier allomorph has its left context folded into its input pattern (no environments), so for `banku` its disjunctive property blocks the later lexeme-form allomorph and the word has no parse; `basku` and `banka` parse.
 - `edge-cases/class-conditioned-allomorph-does-not-block`: [XAmple] a suffix whose earlier allomorph requires an inflection class blocks the later unconditioned allomorph only for roots of that class (`basku` parses, `banku` does not).
 - `edge-cases/excluded-classes-any-of`: a phonological rule that excludes two inflection classes excludes no word, because the reference excludes from an any-of group only a word that carries every member, though FieldWorks means "none of these" (reference defect, sillsdev/machine#668; `bok` and `dok` are rewritten; the single excluded class `bek` is not; sillsdev/motif#954).
-- `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (sillsdev/machine#648).
+- `edge-cases/archiphoneme-environment-surface-input`: an archiphoneme with no place that a rule fills from the next stop, and suffixes whose labial left environment holds only where the filled segment is labial (raised in the sillsdev/machine#648 review; it passes on that PR's head build, so it is not a #648 detector).
 - `edge-cases/multisymbol-environment-containment`: a rule rewrites an archiphoneme as a segment natural class {m n}, so the output segment's place is both labial and coronal, and a root whose left environment needs a labial segment fails after it (subsumption needs containment, not overlap; sillsdev/PanGloss#634).
 - `edge-cases/free-fluctuating-allomorph-pair`: two allomorphs that can both apply, so a word has one parse per allomorph.
 - `edge-cases/affix-free-fluctuation-class-tags`: affix allomorphs a/ra with identical class tags both parse; a differing or non-adjacent allomorph between them makes the first block the second.
