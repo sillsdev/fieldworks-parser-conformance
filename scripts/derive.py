@@ -1,8 +1,9 @@
 """Everything derived from the authored files: the two manifests, coverage.csv and rules.csv (ADR 0009).
 
 None of it is committed. `python3 scripts/suite.py generate` writes a consumer's copy; the checks call the builders
-here directly. coverage.csv and rules.csv are byte-for-byte what sillsdev/machine's `hc-conformance --coverage-report`
-writes, so a consumer may use either. Standard library plus PyYAML.
+here directly. coverage.csv and rules.csv follow the shape of what sillsdev/machine's `hc-conformance --coverage-report`
+writes; rules.csv's `words` column also lists the words of `variants:` that use a rule, which the reference writer must do
+to agree (fpc#160), so a consumer may use either. Standard library plus PyYAML.
 """
 import csv
 import hashlib
@@ -119,6 +120,17 @@ def coverage(root: Path = ROOT, per_fixture: bool = False):
                         cover.append((language, case["word"], parse["signature"], construct))
                     for rule in parse.get("rules") or []:
                         exercising[rule].append(case["word"])
+        # A variant is a complete run at other morpher settings (ADR 0009 keeps coverage metadata default-only, so no
+        # construct row comes from it), but its words do exercise rules: a rule only a variant word uses is not dead.
+        for variant in data.get("variants") or []:
+            for case in variant["words"]:
+                if case.get("expect_fail") or case.get("expect_skip"):
+                    for rule in case.get("blocked_by") or []:
+                        exercising[rule].append("!" + case["word"])
+                else:
+                    for parse in case.get("parses") or []:
+                        for rule in parse.get("rules") or []:
+                            exercising[rule].append(case["word"])
         for rule in sorted(dict.fromkeys(rule_ids(d / "grammar.xml"))):
             row = (language, rule, ";".join(dict.fromkeys(exercising.get(rule, []))))
             rules.append((fixture_id(d, root),) + row if per_fixture else row)
