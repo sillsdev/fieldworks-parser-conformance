@@ -200,7 +200,7 @@ the links and the privacy lint.
   a machine pull request head: they lag the loader changes the fixtures need. With
   `HC_CONFORMANCE_SUITE=<path to this clone>`, run
   `dotnet test tests/SIL.Machine.Morphology.HermitCrab.Tests -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"`
-  (77 tests at reference e6b8651a, all passing) and do not land on a failure. A failure that is the
+  (77 tests at the reference, all passing) and do not land on a failure. A failure that is the
   test's expectation going stale, not your data, is fixed in the machine pull request that owns the test, and you
   say so.
 - CI builds the engine at `reference.commit` (the `reference-engine` job) and runs its self-check, the stress
