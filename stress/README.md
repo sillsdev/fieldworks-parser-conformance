@@ -86,7 +86,7 @@ Five test cases (`allomorph-list-density`, `prefix-class-density`, `stem-edge-ga
 never writes that, so the 68 subrules now carry the same context in the input pattern, as HCLoader does, and no expected
 row changed. The three `stem-edge-gating-*` test cases were built as `env-*` for the environment input prefilter, which these grammars no longer
 exercise; they are allomorph-gating workloads, and the 2026-12-09 rename (`wave-2026-12-09-3` in `docs/renames.tsv`) gave them names that say so.
-sillsdev/machine reads the stress test case names, so its pin bump picks up the rename. Only `stem-edge-gating-zero-allomorphs` has any
+sillsdev/machine discovers the stress test cases by directory (no name is hard-coded), so its pin bump picks up the rename. Only `stem-edge-gating-zero-allomorphs` has any
 `RequiredEnvironments`, two left environments on a lone prefix.
 
 **The near-side density test case** is `affix-edge-environments`. The only environments HCLoader can write on an affix are a right
