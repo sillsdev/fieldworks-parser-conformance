@@ -43,7 +43,7 @@ produces it is something a FieldWorks user can have and HCLoader drops with a wa
   for a metathesis rule that lost a switch. A gap is filed against Machine.
 - The reference commit is a merge of sillsdev/machine #665 into the previous reference (ADR 0003), so these cases are
   ordinary expected results and carry no `pending-upstream` row for #665. A case that needs a build beyond the
-  reference has one (ADR 0001), naming the Machine pull request and its head. `bad-data-metathesis-skipped-switch` keeps
+  reference has one (ADR 0001), naming the Machine pull request and its head. `bad-data-rule-node-skipped-segment` keeps
   its row for FieldWorks#1274 and `duplicate-representation-first-wins` has one for FieldWorks#1273, which HCLoader does
   not do yet. FieldWorks#1273 fixes LT-22937 and was also reported as sillsdev/PanGloss#640.
 
