@@ -170,22 +170,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse (hc.dll d492d100, observed): the same failure as mu+i without the written boundary (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mui as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
     intended: "MI+3SGU|mu+?i"
-  - case: edge-cases/metathesis-middle-context-restored-optional
-    word: "asa"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa; R0|asa"
-  - case: edge-cases/metathesis-middle-context-restored-optional
-    word: "+asa"
+    reason: "Cell restored (letters a→b, p→d, s→f, t→g here, so the signatures and rows below spell them so). The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_restored+R0_restored|+?bfb; R0_restored|bfb"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "+bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa"
+    reason: "Cell restored (letters a→b, p→d, s→f, t→g here, so the signatures and rows below spell them so). The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_restored+R0_restored|+?bfb"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
     kind: reference-defect

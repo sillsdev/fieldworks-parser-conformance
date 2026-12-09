@@ -2,10 +2,19 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>G411</Name>
+    <Name>MetathesisSwapThenGap</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="v">
         <Name>V</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_restored">
+        <Name>V_restored</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="n_restored">
+        <Name>N_restored</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_emptied">
+        <Name>V_emptied</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -23,6 +32,42 @@
           <Symbol id="gM">-</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_restored">
+        <Name>f_restored</Name>
+        <Symbols>
+          <Symbol id="fP_restored">+</Symbol>
+          <Symbol id="fM_restored">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_restored">
+        <Name>g_restored</Name>
+        <Symbols>
+          <Symbol id="gP_restored">+</Symbol>
+          <Symbol id="gM_restored">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_emptied">
+        <Name>f_emptied</Name>
+        <Symbols>
+          <Symbol id="fP_emptied">+</Symbol>
+          <Symbol id="fM_emptied">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_emptied">
+        <Name>g_emptied</Name>
+        <Symbols>
+          <Symbol id="gP_emptied">+</Symbol>
+          <Symbol id="gM_emptied">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_gap">cell gap</Symbol>
+          <Symbol id="cell_restored">cell restored</Symbol>
+          <Symbol id="cell_emptied">cell emptied</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t">
       <Name>Main</Name>
@@ -31,29 +76,97 @@
           <Representations>
             <Representation>a</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_gap"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP">
           <Representations>
             <Representation>p</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_gap"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT">
           <Representations>
             <Representation>t</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_gap"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS">
           <Representations>
             <Representation>s</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_gap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_restored">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="f_restored" symbolValues="fP_restored"/>
+          <FeatureValue feature="g_restored" symbolValues="gP_restored"/>
+          <FeatureValue feature="cell" symbolValues="cell_restored"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_restored">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="f_restored" symbolValues="fM_restored"/>
+          <FeatureValue feature="g_restored" symbolValues="gM_restored"/>
+          <FeatureValue feature="cell" symbolValues="cell_restored"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_restored">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="f_restored" symbolValues="fM_restored"/>
+          <FeatureValue feature="g_restored" symbolValues="gP_restored"/>
+          <FeatureValue feature="cell" symbolValues="cell_restored"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_restored">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="f_restored" symbolValues="fP_restored"/>
+          <FeatureValue feature="g_restored" symbolValues="gM_restored"/>
+          <FeatureValue feature="cell" symbolValues="cell_restored"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_emptied">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="f_emptied" symbolValues="fP_emptied"/>
+          <FeatureValue feature="g_emptied" symbolValues="gP_emptied"/>
+          <FeatureValue feature="cell" symbolValues="cell_emptied"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_emptied">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="f_emptied" symbolValues="fM_emptied"/>
+          <FeatureValue feature="g_emptied" symbolValues="gM_emptied"/>
+          <FeatureValue feature="cell" symbolValues="cell_emptied"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_emptied">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="f_emptied" symbolValues="fM_emptied"/>
+          <FeatureValue feature="g_emptied" symbolValues="gP_emptied"/>
+          <FeatureValue feature="cell" symbolValues="cell_emptied"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_emptied">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="f_emptied" symbolValues="fP_emptied"/>
+          <FeatureValue feature="g_emptied" symbolValues="gM_emptied"/>
+          <FeatureValue feature="cell" symbolValues="cell_emptied"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -67,8 +180,315 @@
     <NaturalClasses>
       <FeatureNaturalClass id="any">
         <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_gap"/>
       </FeatureNaturalClass>
-</NaturalClasses>
-    <PhonologicalRuleDefinitions><MetathesisRule id="pm0" leftSwitch="pm0n1" rightSwitch="pm0n0"><Name>pm0</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence><Segment id="pm0n0" segment="cP" /><Segment id="pm0n1" segment="cS" /></PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule><PhonologicalRule id="pd0"><Name>pd0</Name><PhoneticInput><PhoneticSequence><Segment id="pd0n0" segment="cT" /></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule></PhonologicalRuleDefinitions><Strata><Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1" phonologicalRules="pm0 pd0"><Name>S0</Name><MorphologicalRuleDefinitions><MorphologicalRule id="NU0" requiredPartsOfSpeech="v"><Name>NU0</Name><MorphologicalSubrules><MorphologicalSubrule id="NU00"><MorphologicalInput><PhoneticSequence id="NU0S"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="NU0S" /></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>NU0</MorphemeId></MorphologicalRule><MorphologicalRule id="SU1" requiredPartsOfSpeech="v"><Name>SU1</Name><MorphologicalSubrules><MorphologicalSubrule id="SU10"><MorphologicalInput><PhoneticSequence id="SU1S"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="SU1S" /><InsertSegments><PhoneticShape>a</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>SU1</MorphemeId></MorphologicalRule></MorphologicalRuleDefinitions><LexicalEntries><LexicalEntry id="r0" partOfSpeech="v"><Allomorphs><Allomorph id="r0a"><PhoneticShape>tpsa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R0</MorphemeId></LexicalEntry><LexicalEntry id="r1" partOfSpeech="v"><Allomorphs><Allomorph id="r1a"><PhoneticShape>ptsa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1</MorphemeId></LexicalEntry><LexicalEntry id="r2" partOfSpeech="v"><Allomorphs><Allomorph id="r2a"><PhoneticShape>pst</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2</MorphemeId></LexicalEntry></LexicalEntries></Stratum></Strata>
+      <FeatureNaturalClass id="any_restored">
+        <Name>Any_restored</Name>
+        <FeatureValue feature="cell" symbolValues="cell_restored"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_emptied">
+        <Name>Any_emptied</Name>
+        <FeatureValue feature="cell" symbolValues="cell_emptied"/>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <MetathesisRule id="pm0" leftSwitch="pm0n1" rightSwitch="pm0n0">
+        <Name>pm0</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pm0n0" segment="cP"/>
+              <Segment id="pm0n1" segment="cS"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pd0">
+        <Name>pd0</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0" segment="cT"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="pr1_restored" leftSwitch="pr1n2_restored" rightSwitch="pr1n0_restored">
+        <Name>pr1_restored</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr1n0_restored" segment="cS_restored"/>
+              <Segment id="pr1n1_restored" segment="cT_restored"/>
+              <Segment id="pr1n2_restored" segment="cA_restored"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pd_restored">
+        <Name>pd_restored</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pdn0_restored" segment="cP_restored"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="td_restored">
+        <Name>td_restored</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="tdn0_restored" segment="cT_restored"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="pr0_emptied" leftSwitch="pr0n2_emptied" rightSwitch="pr0n0_emptied">
+        <Name>pr0_emptied</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr0n0_emptied" segment="cS_emptied"/>
+              <Segment id="pr0n1_emptied" segment="cP_emptied"/>
+              <Segment id="pr0n2_emptied" segment="cT_emptied"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pd0_emptied">
+        <Name>pd0_emptied</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0_emptied" segment="cA_emptied"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied">
+        <Name>S0</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
+            <Name>NU0</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="NU00">
+                <MorphologicalInput>
+                  <PhoneticSequence id="NU0S">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="NU0S"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NU0</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SU1" requiredPartsOfSpeech="v">
+            <Name>SU1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU10">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU1S">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU1S"/>
+                  <InsertSegments>
+                    <PhoneticShape>a</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PRE_restored" requiredPartsOfSpeech="v_restored">
+            <Name>PRE_restored</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_restored">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_restored">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_restored"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>dd+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_restored"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_restored</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PR0_emptied" requiredPartsOfSpeech="v_emptied">
+            <Name>PR0_emptied</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PR00_emptied">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PR0S_emptied">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_emptied"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>k+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PR0S_emptied"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PR0_emptied</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PR1_emptied" requiredPartsOfSpeech="v_emptied">
+            <Name>PR1_emptied</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PR10_emptied">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PR1S_emptied">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_emptied"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>j+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PR1S_emptied"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PR1_emptied</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="r0" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r0a">
+                <PhoneticShape>tpsa</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r1a">
+                <PhoneticShape>ptsa</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r2a">
+                <PhoneticShape>pst</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_restored" partOfSpeech="v_restored">
+            <Allomorphs>
+              <Allomorph id="r0a_restored">
+                <PhoneticShape>fgbdb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_restored</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_restored" partOfSpeech="n_restored">
+            <Allomorphs>
+              <Allomorph id="r1a_restored">
+                <PhoneticShape>bgb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_restored</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_restored" partOfSpeech="v_restored">
+            <Allomorphs>
+              <Allomorph id="r2a_restored">
+                <PhoneticShape>fgdb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_restored</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r3_restored" partOfSpeech="n_restored">
+            <Allomorphs>
+              <Allomorph id="r3a_restored">
+                <PhoneticShape>dgfb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_restored</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r5_restored" partOfSpeech="n_restored">
+            <Allomorphs>
+              <Allomorph id="r5a_restored">
+                <PhoneticShape>fdgb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R5_restored</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_emptied" partOfSpeech="v_emptied">
+            <Allomorphs>
+              <Allomorph id="r0a_emptied">
+                <PhoneticShape>l</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_emptied</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_emptied" partOfSpeech="v_emptied">
+            <Allomorphs>
+              <Allomorph id="r1a_emptied">
+                <PhoneticShape>kl</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_emptied</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_emptied" partOfSpeech="v_emptied">
+            <Allomorphs>
+              <Allomorph id="r2a_emptied">
+                <PhoneticShape>hl</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_emptied</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
   </Language>
 </HermitCrabInput>
