@@ -86,3 +86,7 @@ jobs:
       - name: The reference engine accepts the manifest
         if: always()
         run: dotnet run --no-build -c Release --project "$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance" -- --fixtures "$GITHUB_WORKSPACE" --check-manifest
+      - name: Machine gate tests (Conformance, FieldWorksProducibleShape, StatusYaml)
+        # AGENTS.md section 4: the tests that caught two P1 holds by hand (#109, #124) run here, against this checkout.
+        if: always()
+        run: dotnet test "$RUNNER_TEMP/machine/tests/SIL.Machine.Morphology.HermitCrab.Tests" -c Release --filter "FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml"
