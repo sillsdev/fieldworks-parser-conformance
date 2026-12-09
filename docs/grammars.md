@@ -40,7 +40,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/boundary-narrowing-probe` | core | carries Boundary markers (CharacterDefinitionTable), RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
 | `edge-cases/category-limited-phonological-rule` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/chained-output-feature-override-loss` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
-| `edge-cases/change-epenthesis-prefix-deletion-chain` | extended |  |
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
@@ -50,7 +49,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/clitic-rule-designation` | extended |  |
 | `edge-cases/clitic-stem-entry` | extended |  |
 | `edge-cases/compound-affixed-nonhead` | core | carries CompoundingRule > feeds affixation, CompoundingRule > non-head carries an affix |
-| `edge-cases/compound-after-an-insertion-keeps-the-bare-node` | regression | 757 words |
 | `edge-cases/compound-allomorph-identity` | extended |  |
 | `edge-cases/compound-head-excluded-exception-feature` | core | carries CompoundingRule > head excluded exception feature |
 | `edge-cases/compound-max-applications` | core | carries CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
@@ -82,7 +80,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/duplicate-slot-name` | core | carries Affix template slots (obligatory/disjunctive/ordering) > two slots share a name |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
-| `edge-cases/epenthesis-beside-prefix-then-prefix-deletion` | extended |  |
 | `edge-cases/epenthesis-fed-merge` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | extended |  |
 | `edge-cases/excluded-classes-any-of` | regression | exception in status.yaml |
@@ -127,7 +124,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/narrowing-boundary-first-alpha-lhs` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
 | `edge-cases/narrowing-boundary-order-alpha-lhs` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
-| `edge-cases/null-prefix-root-initial-deletion-later-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
+| `edge-cases/null-prefix-root-initial-deletion-later-suffix` | regression | only test case citing pangloss#405, pangloss#406; 779 words |
 | `edge-cases/nullable-copy-partition-ltr` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/nullable-copy-partition-rtl` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): right-to-left |
 | `edge-cases/nullable-disagree-bounded-ltr-left` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
@@ -140,7 +137,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/pos-scoped-deletion-blocks-metathesis` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum |
 | `edge-cases/prefix-required-environment-after-epenthesis` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | regression | exception in status.yaml |
-| `edge-cases/prefix-required-environment-after-epenthesis-later-suffix` | regression | exception in status.yaml |
+| `edge-cases/prefix-required-environment-after-epenthesis-later-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 | `edge-cases/recursive-endocentric-compounding` | core | carries CompoundingRule > recursion |
 | `edge-cases/right-to-left-segments-environment` | core | carries RewriteRule direction (Dir): right-to-left |
@@ -173,8 +170,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/strrep-identity` | extended |  |
 | `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
 | `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
-| `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
-| `edge-cases/swap-leaves-a-deleted-node-in-place-before-suffix` | core | carries MetathesisRule > interaction with a rewrite rule |
+| `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | core | carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | extended |  |
 | `edge-cases/truncate-morphotactic` | core | carries AffixProcessRule: subtraction/truncation |
@@ -418,9 +414,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 ## Phonological rules: deletion, epenthesis, merge, expansion
 
-- `edge-cases/change-epenthesis-prefix-deletion-chain`: the same chain with a segment change ahead of the epenthesis and the deletion (sillsdev/PanGloss#406).
 - `edge-cases/class-deletion-reinsertion-strrep`: a deletion whose target is a natural class, in a grammar with no phonological features.
-- `edge-cases/compound-after-an-insertion-keeps-the-bare-node`: an epenthesis beside a prefix, then a compounding rule that rebuilds the shape: the inserted node stays outside every morph (sillsdev/PanGloss#405).
 - `edge-cases/deletion-elsewhere-pair-root-recovery`: two deletion rules, one with an after-i and an elsewhere subrule, whose analysis must re-insert three segments to find the root of "i" (sillsdev/machine#655).
 - `edge-cases/deletion-cells-affix`: 15 cells in one grammar, each with its own rules and words. `r-modify-bound`: a suffix whose ModifyFromInput devoices dd to tt before the deleting t rule applies; `r-medial-runs`: a t-run inside the root and a suffix t-run after it, sharing one deletion site; roots pa, pat, patt, pattt and the suffixes -ta, -tta, -ttta; `r-prefix-medial`: prefixes at-, att-, attt- whose t-run joins the root t-run at one site; `r-three-slots`: three one-t suffixes in three template slots, so a run of t crosses morpheme boundaries in slot order; `r-class-choice`: two same-form roots of different inflection classes, one taking the deleting suffix -ta and the other the non-deleting -a; `bound-one-star`: Synthetic; `bound-two-stars`: Synthetic; `hiatus-root-and-affix`: Synthetic hiatus resolution (sillsdev/machine#670, DelReapps 0 to 3); `next-to-optional-node`: Synthetic; `prefix-runs`: Synthetic; `run-roots`: Synthetic; `suffix-runs`: Synthetic; `star-feature-change-ltr`: Synthetic; `star-feature-change-rtl`: Synthetic; `hiatus-reapplications`: Synthetic hiatus resolution that deletes a run of i's after a high vowel, analysed with the deletion reapplication limit (DelReapps 0 to 3).
 - `edge-cases/deletion-cells-infix-compound`: 12 cells in one grammar, each with its own rules and words. `c-junction-run`: a compound whose t-run on either side of the junction, or split across it, deletes before p or t; `c-junction-both-orders`: two compounding rules, head first and non-head first, so every signature appears under each rule; `c-junction-plus-suffix`: a junction t-run plus a word-final suffix -t or -tt after the compound; `c-linker-deleted`: a suffixing linker t on the head that deletes before the non-head; `i-final-run-right-of-site`: an infix u with the word-final t-run to its right; `i-infix-deleted-run`: infixes -t, -tt and -ttt (one optional slot) that are deleted runs sharing a site with the root t-run; `i-infix-supplies-env`: an infix u after p supplies the environment of the t that deletes (roots pta, ptta, pttta); `i-deleted-env-segment`: an infix u after t whose environment contains the segment that deletes (roots pata, patta, pattta); `i-anchored-first-segment-deleted`: an infix anchored after the first segment of tapa, and that segment (t) deletes before u; `i-deleted-left-of-env`: an infix u after k with the t-run to its left deleting (roots atka, attka, atttka); `i-infix-supplies-env`: an infix u inside a t-run (roots ptta, pttta, ptttta), so stars stand on both sides of the infix; `haplology-multisegment`: Arabic-shaped haplology (a ta suffix after a stem ending in ta collapses): ta -> 0 after ta, a two-segment target, so one optional copy per pass whatever the star (sillsdev/machine#670, DelReapps 0 to 3).
@@ -428,7 +422,6 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/deletion-cells-cascade`: 5 cells in one grammar, each with its own rules and words. `cascaded-blowup`: Synthetic; `lardil-final-cascade`: Lardil (Hale 1973; Klokeid 1976) (sillsdev/machine#670, DelReapps 0 to 3); `trailing-star`: Synthetic; `star-metathesis`: Synthetic; `env-needs-copy`: Synthetic.
 - `edge-cases/deletion-reduplication-exception-composite`: deletion, reduplication and a feature-conferred exception in one word.
 - `edge-cases/deletion-reinserted-feature-unapply`: final devoicing followed by cluster simplification, undone in the right order on analysis.
-- `edge-cases/epenthesis-beside-prefix-then-prefix-deletion`: an epenthesis beside a prefix segment that a later deletion removes, with a later suffix (sillsdev/PanGloss#406).
 - `edge-cases/epenthesis-fed-merge`: an epenthesis whose output is merged by a later rule.
 - `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge`: 2 cells in one grammar, each with its own rules and words. `with-root`: the same chain with the metathesis swapping the inserted segment with the root's first segment (sillsdev/PanGloss#374); `before-suffix`: an epenthesis between a prefix and a root, then a metathesis that swaps the prefix segment with the inserted one, before a suffix (sillsdev/PanGloss#374).
 - `edge-cases/expansion-interposed-optional`: an expansion rule undone across an optional segment between its two output segments.
@@ -447,7 +440,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/pos-scoped-deletion-blocks-metathesis`: a part-of-speech-gated deletion in a later stratum whose analysis restores an optional `h`, so the metathesis rules of the earlier strata cannot undo their swaps in `nui`, `mu+i` and `mui` (sillsdev/machine#649; original report sillsdev/machine#520, PanGloss#28).
 - `edge-cases/metathesis-middle-context-boundary-right-to-left`: a right-to-left metathesis `s p t -> t p s` with a middle segment, over the prefix `sp+`, so the boundary lies between the middle segment and the later switch. The reference gives no parse to any swapped word (its analysis has kept the middle context since sillsdev/machine#620 fixed #619); its synthesis hands that boundary to the later switch so only `s` moves, where its left-to-right control and both candidate fixes give `tp+s` (sillsdev/machine#649, in status.yaml).
 - `edge-cases/metathesis-swap-then-gap`: 3 cells in one grammar, each with its own rules and words. `gap`: a metathesis swap followed by a deletion whose analysis restores an optional segment between the switches; the reference cannot parse six words it generates (sillsdev/machine#649, PanGloss#411); `restored`: a three-node metathesis (`s t a -> a t s`) whose middle segment t a deletion restores as an optional node; the reference joins the optional p that pd restores to a switch and cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; the #619 fix alone does not change it); `emptied`: a metathesis with a middle segment between the switches, which the reference's analysis keeps since sillsdev/machine#620, so it parses the four words it generates (they had no parse while analysis dropped the middle context, #619; PanGloss#388).
-- `edge-cases/null-prefix-root-initial-deletion-later-suffix`: a null prefix before a root that loses its first segment to a later deletion, with a later suffix (sillsdev/PanGloss#405).
+- `edge-cases/null-prefix-root-initial-deletion-later-suffix`: 5 cells in one grammar, each with its own rules and words. `nullprefix`: a null prefix before a root that loses its first segment to a later deletion, with a later suffix (sillsdev/PanGloss#405); `swap`: a deletion, then a metathesis whose switches sit beside the deleted node, which stays where it was, before a suffix (sillsdev/PanGloss#405); `epenth`: an epenthesis beside a prefix segment that a later deletion removes, with a later suffix (sillsdev/PanGloss#406); `chain`: the same chain with a segment change ahead of the epenthesis and the deletion (sillsdev/PanGloss#406); `compound`: an epenthesis beside a prefix, then a compounding rule that rebuilds the shape: the inserted node stays outside every morph (sillsdev/PanGloss#405).
 - `edge-cases/merge-then-metathesis`: a metathesis followed by a merge, undone in order on analysis.
 - `edge-cases/partial-rule-deleted-material`: partial affix rules whose inserted segment a phonological deletion rule removes from the surface form, under a final template.
 - `edge-cases/simultaneous-epenthesis-cascade`: a simultaneous epenthesis that inserts a vowel after any high vowel.
@@ -461,7 +454,6 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/prefix-required-environment-after-epenthesis-later-suffix`: the same required environment with a suffix in a later stratum (sillsdev/PanGloss#405). Aspirational: needs FieldWorks Jira LT-22922.
 - `edge-cases/root-required-environment-after-epenthesis-before-suffix`: roots that require a segment on their right, with an epenthesis between a root and a suffix; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405).
 - `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix`: a deletion, then a metathesis whose two switches sit on both sides of the deleted node, which keeps its place between them, before a suffix (sillsdev/PanGloss#405).
-- `edge-cases/swap-leaves-a-deleted-node-in-place-before-suffix`: a deletion, then a metathesis whose switches sit beside the deleted node, which stays where it was, before a suffix (sillsdev/PanGloss#405).
 - `edge-cases/category-limited-phonological-rule`: a phonological rule whose right-hand side requires the category Verb (FieldWorks "Category", `PhSegRuleRHS.InputPOSes`): it fires on a verb root and not on a noun root with the same segments (sillsdev/motif#468).
 - `edge-cases/convergent-deletion-optional-reduplication`: an h-deletion rule undone before CV reduplication and homophonous suffixes, so the shapes carry optional segments and the copy alignment takes its optional-node path; guards an analysis-side match table (15 words).
 - `edge-cases/convergent-alpha-assimilation-homophonous`: nasal place assimilation written with one feature variable, a nasal-final prefix and homophonous suffixes, so undoing the rule leaves an unresolved variable in the shape; guards an analysis-side match table (19 words).

@@ -7,6 +7,18 @@
       <PartOfSpeech id="v">
         <Name>V</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_swap">
+        <Name>V_swap</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_epenth">
+        <Name>V_epenth</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_chain">
+        <Name>V_chain</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_compound">
+        <Name>V_compound</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -23,6 +35,72 @@
           <Symbol id="gM">-</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_swap">
+        <Name>f_swap</Name>
+        <Symbols>
+          <Symbol id="fP_swap">+</Symbol>
+          <Symbol id="fM_swap">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_swap">
+        <Name>g_swap</Name>
+        <Symbols>
+          <Symbol id="gP_swap">+</Symbol>
+          <Symbol id="gM_swap">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_epenth">
+        <Name>f_epenth</Name>
+        <Symbols>
+          <Symbol id="fP_epenth">+</Symbol>
+          <Symbol id="fM_epenth">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_epenth">
+        <Name>g_epenth</Name>
+        <Symbols>
+          <Symbol id="gP_epenth">+</Symbol>
+          <Symbol id="gM_epenth">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_chain">
+        <Name>f_chain</Name>
+        <Symbols>
+          <Symbol id="fP_chain">+</Symbol>
+          <Symbol id="fM_chain">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_chain">
+        <Name>g_chain</Name>
+        <Symbols>
+          <Symbol id="gP_chain">+</Symbol>
+          <Symbol id="gM_chain">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_compound">
+        <Name>f_compound</Name>
+        <Symbols>
+          <Symbol id="fP_compound">+</Symbol>
+          <Symbol id="fM_compound">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_compound">
+        <Name>g_compound</Name>
+        <Symbols>
+          <Symbol id="gP_compound">+</Symbol>
+          <Symbol id="gM_compound">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_nullprefix">cell nullprefix</Symbol>
+          <Symbol id="cell_swap">cell swap</Symbol>
+          <Symbol id="cell_epenth">cell epenth</Symbol>
+          <Symbol id="cell_chain">cell chain</Symbol>
+          <Symbol id="cell_compound">cell compound</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t">
       <Name>Main</Name>
@@ -31,29 +109,161 @@
           <Representations>
             <Representation>a</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_nullprefix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP">
           <Representations>
             <Representation>p</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_nullprefix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT">
           <Representations>
             <Representation>t</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fM" />
-          <FeatureValue feature="g" symbolValues="gP" />
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_nullprefix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS">
           <Representations>
             <Representation>s</Representation>
           </Representations>
-          <FeatureValue feature="f" symbolValues="fP" />
-          <FeatureValue feature="g" symbolValues="gM" />
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_nullprefix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_swap">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="f_swap" symbolValues="fP_swap"/>
+          <FeatureValue feature="g_swap" symbolValues="gP_swap"/>
+          <FeatureValue feature="cell" symbolValues="cell_swap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_swap">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="f_swap" symbolValues="fM_swap"/>
+          <FeatureValue feature="g_swap" symbolValues="gM_swap"/>
+          <FeatureValue feature="cell" symbolValues="cell_swap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_swap">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="f_swap" symbolValues="fM_swap"/>
+          <FeatureValue feature="g_swap" symbolValues="gP_swap"/>
+          <FeatureValue feature="cell" symbolValues="cell_swap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_swap">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="f_swap" symbolValues="fP_swap"/>
+          <FeatureValue feature="g_swap" symbolValues="gM_swap"/>
+          <FeatureValue feature="cell" symbolValues="cell_swap"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_epenth">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="f_epenth" symbolValues="fP_epenth"/>
+          <FeatureValue feature="g_epenth" symbolValues="gP_epenth"/>
+          <FeatureValue feature="cell" symbolValues="cell_epenth"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_epenth">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="f_epenth" symbolValues="fM_epenth"/>
+          <FeatureValue feature="g_epenth" symbolValues="gM_epenth"/>
+          <FeatureValue feature="cell" symbolValues="cell_epenth"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_epenth">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="f_epenth" symbolValues="fM_epenth"/>
+          <FeatureValue feature="g_epenth" symbolValues="gP_epenth"/>
+          <FeatureValue feature="cell" symbolValues="cell_epenth"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_epenth">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="f_epenth" symbolValues="fP_epenth"/>
+          <FeatureValue feature="g_epenth" symbolValues="gM_epenth"/>
+          <FeatureValue feature="cell" symbolValues="cell_epenth"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_chain">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="f_chain" symbolValues="fP_chain"/>
+          <FeatureValue feature="g_chain" symbolValues="gP_chain"/>
+          <FeatureValue feature="cell" symbolValues="cell_chain"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_chain">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="f_chain" symbolValues="fM_chain"/>
+          <FeatureValue feature="g_chain" symbolValues="gM_chain"/>
+          <FeatureValue feature="cell" symbolValues="cell_chain"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_chain">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="f_chain" symbolValues="fM_chain"/>
+          <FeatureValue feature="g_chain" symbolValues="gP_chain"/>
+          <FeatureValue feature="cell" symbolValues="cell_chain"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_chain">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="f_chain" symbolValues="fP_chain"/>
+          <FeatureValue feature="g_chain" symbolValues="gM_chain"/>
+          <FeatureValue feature="cell" symbolValues="cell_chain"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_compound">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
+          <FeatureValue feature="g_compound" symbolValues="gP_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_compound">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="f_compound" symbolValues="fM_compound"/>
+          <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_compound">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="f_compound" symbolValues="fM_compound"/>
+          <FeatureValue feature="g_compound" symbolValues="gP_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_compound">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
+          <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -67,8 +277,570 @@
     <NaturalClasses>
       <FeatureNaturalClass id="any">
         <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_nullprefix"/>
       </FeatureNaturalClass>
-</NaturalClasses>
-    <PhonologicalRuleDefinitions><PhonologicalRule id="pd0"><Name>pd0</Name><PhoneticInput><PhoneticSequence><Segment id="pd0n0" segment="cT" /></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule></PhonologicalRuleDefinitions><Strata><Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0" phonologicalRules="pd0"><Name>S0</Name><MorphologicalRuleDefinitions><MorphologicalRule id="NU0" requiredPartsOfSpeech="v"><Name>NU0</Name><MorphologicalSubrules><MorphologicalSubrule id="NU00"><MorphologicalInput><PhoneticSequence id="NU0S"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="NU0S" /></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>NU0</MorphemeId></MorphologicalRule></MorphologicalRuleDefinitions><LexicalEntries><LexicalEntry id="r0" partOfSpeech="v"><Allomorphs><Allomorph id="r0a"><PhoneticShape>tps</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R0</MorphemeId></LexicalEntry><LexicalEntry id="r1" partOfSpeech="v"><Allomorphs><Allomorph id="r1a"><PhoneticShape>pts</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1</MorphemeId></LexicalEntry></LexicalEntries></Stratum><Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="SU1"><Name>S1</Name><MorphologicalRuleDefinitions><MorphologicalRule id="SU1" requiredPartsOfSpeech="v"><Name>SU1</Name><MorphologicalSubrules><MorphologicalSubrule id="SU10"><MorphologicalInput><PhoneticSequence id="SU1S"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="SU1S" /><InsertSegments><PhoneticShape>a</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>SU1</MorphemeId></MorphologicalRule></MorphologicalRuleDefinitions></Stratum></Strata>
+      <FeatureNaturalClass id="any_swap">
+        <Name>Any_swap</Name>
+        <FeatureValue feature="cell" symbolValues="cell_swap"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="P_swap">
+        <Name>P_swap</Name>
+        <FeatureValue feature="f_swap" symbolValues="fM_swap"/>
+        <FeatureValue feature="g_swap" symbolValues="gM_swap"/>
+        <FeatureValue feature="cell" symbolValues="cell_swap"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="scS_swap">
+        <Name>scS_swap</Name>
+        <Segment segment="cS_swap"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_epenth">
+        <Name>Any_epenth</Name>
+        <FeatureValue feature="cell" symbolValues="cell_epenth"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_chain">
+        <Name>Any_chain</Name>
+        <FeatureValue feature="cell" symbolValues="cell_chain"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_compound">
+        <Name>Any_compound</Name>
+        <FeatureValue feature="cell" symbolValues="cell_compound"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="Sx_compound">
+        <Name>Sx_compound</Name>
+        <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
+        <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
+        <FeatureValue feature="cell" symbolValues="cell_compound"/>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="pd0">
+        <Name>pd0</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0" segment="cT"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pd0_swap">
+        <Name>pd0_swap</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0_swap" segment="cT_swap"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="pm_swap" leftSwitch="pmn1_swap" rightSwitch="pmn0_swap" multipleApplicationOrder="leftToRightIterative">
+        <Name>pm_swap</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <SimpleContext id="pmn0_swap" naturalClass="P_swap"/>
+              <SimpleContext id="pmn1_swap" naturalClass="scS_swap"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pe0_epenth">
+        <Name>pe0_epenth</Name>
+        <PhoneticInput>
+          <PhoneticSequence/>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment id="pe0on0_epenth" segment="cA_epenth"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0ln0_epenth" segment="cT_epenth"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0rn0_epenth" segment="cS_epenth"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pd0_epenth">
+        <Name>pd0_epenth</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0_epenth" segment="cT_epenth"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pd0rn0_epenth" segment="cA_epenth"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pc0_chain">
+        <Name>pc0_chain</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pc0n0_chain" segment="cP_chain"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment id="pc0on0_chain" segment="cT_chain"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pe0_chain">
+        <Name>pe0_chain</Name>
+        <PhoneticInput>
+          <PhoneticSequence/>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment id="pe0on0_chain" segment="cA_chain"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0ln0_chain" segment="cT_chain"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0rn0_chain" segment="cS_chain"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pd0_chain">
+        <Name>pd0_chain</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment id="pd0n0_chain" segment="cT_chain"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pd0rn0_chain" segment="cA_chain"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pe0_compound">
+        <Name>pe0_compound</Name>
+        <PhoneticInput>
+          <PhoneticSequence/>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment id="pe0on0_compound" segment="cA_compound"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0ln0_compound" segment="cP_compound"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0rn0_compound" segment="cS_compound"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 NU0_swap PR0_epenth PR0_chain SU0_compound" phonologicalRules="pd0 pd0_swap pm_swap pe0_epenth pd0_epenth pc0_chain pe0_chain pd0_chain pe0_compound">
+        <Name>S0</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
+            <Name>NU0</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="NU00">
+                <MorphologicalInput>
+                  <PhoneticSequence id="NU0S">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="NU0S"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NU0</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="NU0_swap" requiredPartsOfSpeech="v_swap">
+            <Name>NU0_swap</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="NU00_swap">
+                <MorphologicalInput>
+                  <PhoneticSequence id="NU0S_swap">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_swap"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="NU0S_swap"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NU0_swap</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PR0_epenth" requiredPartsOfSpeech="v_epenth">
+            <Name>PR0_epenth</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PR00_epenth">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PR0S_epenth">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_epenth"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>l</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PR0S_epenth"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PR0_epenth</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PR0_chain" requiredPartsOfSpeech="v_chain">
+            <Name>PR0_chain</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PR00_chain">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PR0S_chain">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_chain"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>n</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PR0S_chain"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PR0_chain</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SU0_compound" requiredPartsOfSpeech="v_compound">
+            <Name>SU0_compound</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU00_compound">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU0S_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU0S_compound"/>
+                  <InsertSegments>
+                    <PhoneticShape>w</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU0_compound</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="r0" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r0a">
+                <PhoneticShape>tps</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="r1a">
+                <PhoneticShape>pts</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_swap" partOfSpeech="v_swap">
+            <Allomorphs>
+              <Allomorph id="r0a_swap">
+                <PhoneticShape>gdf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_swap</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_swap" partOfSpeech="v_swap">
+            <Allomorphs>
+              <Allomorph id="r1a_swap">
+                <PhoneticShape>dgf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_swap</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_epenth" partOfSpeech="v_epenth">
+            <Allomorphs>
+              <Allomorph id="r0a_epenth">
+                <PhoneticShape>kh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_epenth</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_epenth" partOfSpeech="v_epenth">
+            <Allomorphs>
+              <Allomorph id="r1a_epenth">
+                <PhoneticShape>kj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_epenth</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_chain" partOfSpeech="v_chain">
+            <Allomorphs>
+              <Allomorph id="r0a_chain">
+                <PhoneticShape>om</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_chain</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_chain" partOfSpeech="v_chain">
+            <Allomorphs>
+              <Allomorph id="r1a_chain">
+                <PhoneticShape>on</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_chain</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_compound" partOfSpeech="v_compound">
+            <Allomorphs>
+              <Allomorph id="r0a_compound">
+                <PhoneticShape>xv</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="Sx_compound"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_compound</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_compound" partOfSpeech="v_compound">
+            <Allomorphs>
+              <Allomorph id="r1a_compound">
+                <PhoneticShape>rv</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_compound</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="SU1 SU1_swap SU1_epenth SU1_chain KO1_compound">
+        <Name>S1</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="SU1" requiredPartsOfSpeech="v">
+            <Name>SU1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU10">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU1S">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU1S"/>
+                  <InsertSegments>
+                    <PhoneticShape>a</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SU1_swap" requiredPartsOfSpeech="v_swap">
+            <Name>SU1_swap</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU10_swap">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU1S_swap">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_swap"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU1S_swap"/>
+                  <InsertSegments>
+                    <PhoneticShape>b</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU1_swap</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SU1_epenth" requiredPartsOfSpeech="v_epenth">
+            <Name>SU1_epenth</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU10_epenth">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU1S_epenth">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_epenth"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU1S_epenth"/>
+                  <InsertSegments>
+                    <PhoneticShape>k</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU1_epenth</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SU1_chain" requiredPartsOfSpeech="v_chain">
+            <Name>SU1_chain</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU10_chain">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU1S_chain">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_chain"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU1S_chain"/>
+                  <InsertSegments>
+                    <PhoneticShape>o</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU1_chain</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="KO1_compound">
+            <Name>KO1_compound</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="KO1h_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="KO1n_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="KO1h_compound"/>
+                  <CopyFromInput index="KO1n_compound"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="k0_compound" partOfSpeech="v_compound">
+            <Allomorphs>
+              <Allomorph id="r0b_compound">
+                <PhoneticShape>xr</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_compound</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
   </Language>
 </HermitCrabInput>

@@ -3,64 +3,4158 @@
 # ps once pd0 deletes the t. For psa C# gives R0+NU0+SU1 and NU0+R1+SU1 (the null prefix on either side of the
 # root in the sequence) as well as the prefixless R0+SU1 and R1+SU1. Every other word of the 1803-word probe space
 # has no parse and is pinned as expect_fail.
+#
+# Cell swap (folded from swap-leaves-a-deleted-node-in-place-before-suffix, fpc#74, wave-2026-12-10): letters a→b, p→d, s→f, t→g, ids suffixed _swap. The text below is its own header, in its own letters' source spelling.
+# Pins the deleted-node positions after a metathesis rule swaps beside a deleted node (a boundary prefix, roots R0 and R1, a suffix; a deletion rule, then a swap rule whose switches sit beside the deleted node). C# SynthesisMetathesisRuleSpec.ApplyRhs moves only the two switch groups, so a deleted node keeps its position and `spa` keeps four analyses;
+# a Rust port that moves the deleted-node marks with the swap flips both roots. Every word of the 1364-word probe space (length 1 to 5 over a p s t) that is not listed with a parse is pinned as expect_fail.
+#
+# Cell epenth (folded from epenthesis-beside-prefix-then-prefix-deletion, fpc#74, wave-2026-12-10): letters a→h, p→j, s→k, t→l, ids suffixed _epenth. The text below is its own header, in its own letters' source spelling.
+# Pins sillsdev/PanGloss#406: a prefix PR0 inserts t before the root; pe0 epenthesises a beside a t that sits between
+# t and s (t _ s), then pd0 deletes t before a. Roots R0 = sa, R1 = sp; suffix SU1 = +s in a later stratum.
+# For asas C# gives R0+PR0+SU1 (root, prefix, suffix). Every other word of the 1364-word probe space has no
+# parse and is pinned as listed; the no-parse words stay expect_fail.
+#
+# Cell chain (folded from change-epenthesis-prefix-deletion-chain, fpc#74, wave-2026-12-10): letters a→m, p→n, s→o, t→q, ids suffixed _chain. The text below is its own header, in its own letters' source spelling.
+# Pins sillsdev/PanGloss#406 with one more rule than epenthesis-beside-prefix-then-prefix-deletion: pc0 (p -> t)
+# runs before pe0 (epenthesis of a between t and s) and pd0 (t deleted before a), and the prefix PR0 inserts p.
+# Roots R0 = sa, R1 = sp, suffix SU1 = +s. For asas C# gives R0+PR0+SU1. The remaining words of the 1364-word
+# probe space have no parse and stay expect_fail.
+#
+# Cell compound (folded from compound-after-an-insertion-keeps-the-bare-node, fpc#74, wave-2026-12-10): letters a→r, p→v, s→w, t→x, ids suffixed _compound. The text below is its own header, in its own letters' source spelling.
+# Pins compound after an insertion keeps the bare node (a prefix, roots, an epenthesis rule and a later compounding rule). C# re-marks morphs after a compounding rule from the copied annotations, so an inserted node at a morph edge stays outside every morph; `tpasta` is the probe word.
+# a Rust port that clears the bare marks on a compound rebuild counts the inserted node as part of its neighbour. Every word of the 2116-word probe space that is not listed with a parse is pinned as expect_fail.
 language: NullPrefixRootInitialDeletionLaterSuffix
-inspired_by: ["synthetic probe (not modeling any real language)"]
+inspired_by:
+  - synthetic probe (not modeling any real language)
 sources:
-  - "sillsdev/PanGloss issue 405: C# analyses a null or inserted segment beside a prefix that a later rule deletes"
-  - "FieldWorks HCLoader.LoadAffixProcessRule (prefix and null prefix), HCLoader.LoadRewriteRule (the deletion, epenthesis and change)"
-requires: [phonology]
-words:
-  - word: "ps"
-    note: "C# e63b8863 returns 4 analyses (NU0+R0|+?ps ; NU0+R1|+?ps ; R0|ps ; R1|ps): pins the morpheme sequence."
-    parses:
-      - signature: "NU0+R0|+?ps"
-        rules: [NU0, pd0]
-      - signature: "NU0+R1|+?ps"
-        rules: [NU0, pd0]
-      - signature: "R0|ps"
-        rules: [pd0]
-      - signature: "R1|ps"
-        rules: [pd0]
-    exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
-  - word: "psa"
-    note: "C# e63b8863 returns 4 analyses (NU0+R1+SU1|+?psa ; R0+NU0+SU1|psa ; R0+SU1|psa ; R1+SU1|psa): pins the morpheme sequence."
-    parses:
-      - signature: "NU0+R1+SU1|+?psa"
-        rules: [NU0, SU1, pd0]
-      - signature: "R0+NU0+SU1|psa"
-        rules: [NU0, SU1, pd0]
-      - signature: "R0+SU1|psa"
-        rules: [SU1, pd0]
-      - signature: "R1+SU1|psa"
-        rules: [SU1, pd0]
-    exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
-  - word: "+ps"
-    note: "C# e63b8863 returns 2 analyses (NU0+R0|+?ps ; NU0+R1|+?ps): pins the morpheme sequence."
-    parses:
-      - signature: "NU0+R0|+?ps"
-        rules: [NU0, pd0]
-      - signature: "NU0+R1|+?ps"
-        rules: [NU0, pd0]
-    exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
-  - word: "+psa"
-    note: "C# e63b8863 returns 1 analysis (NU0+R1+SU1|+?psa): pins the morpheme sequence."
-    parses:
-      - signature: "NU0+R1+SU1|+?psa"
-        rules: [NU0, SU1, pd0]
-    exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
+  - 'sillsdev/PanGloss issue 405: C# analyses a null or inserted segment beside a prefix that a later rule deletes'
+  - FieldWorks HCLoader.LoadAffixProcessRule (prefix and null prefix), HCLoader.LoadRewriteRule (the deletion, epenthesis and change)
+  - C# AnnotationList.cs:131-138 (a node nests only inside a range that contains it), SynthesisMetathesisRuleSpec.ApplyRhs
+  - FieldWorks HCLoader.LoadAffixProcessRule, LoadRewriteRule (deletion), LoadMetathesisRule
+  - 'sillsdev/PanGloss issue 406: C# analyses a null or inserted segment beside a prefix that a later rule deletes'
+  - C# SynthesisMetathesisRuleSpec.ApplyRhs, AnnotationList.cs:131-138
+  - FieldWorks HCLoader.LoadAffixProcessRule, LoadRewriteRule (epenthesis), LoadCompoundingRule
+requires:
+  - phonology
 generated_no_parse:
-  - alphabet: [a, p, t, s]
+  - alphabet:
+      - a
+      - p
+      - t
+      - s
     max_length: 5
-    note: "C# e63b8863 returns no analysis: pins that this spelling is not a route."
+    note: 'C# e63b8863 returns no analysis: pins that this spelling is not a route.'
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
-  - alphabet: [a, p, t, s, "+"]
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - alphabet:
+      - a
+      - p
+      - t
+      - s
+      - +
     min_length: 2
     max_length: 4
-    note: "C# e63b8863 returns no analysis: pins that this spelling is not a route."
+    note: 'C# e63b8863 returns no analysis: pins that this spelling is not a route.'
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - alphabet:
+      - b
+      - d
+      - g
+      - f
+    max_length: 5
+    note: '[cell swap] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - alphabet:
+      - h
+      - j
+      - l
+      - k
+    max_length: 5
+    note: '[cell epenth] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - alphabet:
+      - m
+      - n
+      - q
+      - o
+    max_length: 5
+    note: '[cell chain] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - alphabet:
+      - r
+      - v
+      - x
+      - w
+    max_length: 5
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    exercises:
+      - CompoundingRule
+words:
+  - word: ps
+    note: '[cell nullprefix] C# e63b8863 returns 4 analyses (NU0+R0|+?ps ; NU0+R1|+?ps ; R0|ps ; R1|ps): pins the morpheme sequence.'
+    parses:
+      - signature: NU0+R0|+?ps
+        rules:
+          - NU0
+          - pd0
+      - signature: NU0+R1|+?ps
+        rules:
+          - NU0
+          - pd0
+      - signature: R0|ps
+        rules:
+          - pd0
+      - signature: R1|ps
+        rules:
+          - pd0
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: psa
+    note: '[cell nullprefix] C# e63b8863 returns 4 analyses (NU0+R1+SU1|+?psa ; R0+NU0+SU1|psa ; R0+SU1|psa ; R1+SU1|psa): pins the morpheme sequence.'
+    parses:
+      - signature: NU0+R1+SU1|+?psa
+        rules:
+          - NU0
+          - SU1
+          - pd0
+      - signature: R0+NU0+SU1|psa
+        rules:
+          - NU0
+          - SU1
+          - pd0
+      - signature: R0+SU1|psa
+        rules:
+          - SU1
+          - pd0
+      - signature: R1+SU1|psa
+        rules:
+          - SU1
+          - pd0
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: +ps
+    note: '[cell nullprefix] C# e63b8863 returns 2 analyses (NU0+R0|+?ps ; NU0+R1|+?ps): pins the morpheme sequence.'
+    parses:
+      - signature: NU0+R0|+?ps
+        rules:
+          - NU0
+          - pd0
+      - signature: NU0+R1|+?ps
+        rules:
+          - NU0
+          - pd0
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: +psa
+    note: '[cell nullprefix] C# e63b8863 returns 1 analysis (NU0+R1+SU1|+?psa): pins the morpheme sequence.'
+    parses:
+      - signature: NU0+R1+SU1|+?psa
+        rules:
+          - NU0
+          - SU1
+          - pd0
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: fd
+    note: '[cell swap] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: NU0_swap+R0_swap|+?fd
+        rules:
+          - NU0_swap
+          - pd0_swap
+          - pm_swap
+      - signature: NU0_swap+R1_swap|+?fd
+        rules:
+          - NU0_swap
+          - pd0_swap
+          - pm_swap
+      - signature: R0_swap|fd
+        rules:
+          - pd0_swap
+          - pm_swap
+      - signature: R1_swap|fd
+        rules:
+          - pd0_swap
+          - pm_swap
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: fdb
+    note: '[cell swap] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: NU0_swap+R1_swap+SU1_swap|+?fdb
+        rules:
+          - NU0_swap
+          - SU1_swap
+          - pd0_swap
+          - pm_swap
+      - signature: R0_swap+NU0_swap+SU1_swap|fdb
+        rules:
+          - NU0_swap
+          - SU1_swap
+          - pd0_swap
+          - pm_swap
+      - signature: R0_swap+SU1_swap|fdb
+        rules:
+          - SU1_swap
+          - pd0_swap
+          - pm_swap
+      - signature: R1_swap+SU1_swap|fdb
+        rules:
+          - SU1_swap
+          - pd0_swap
+          - pm_swap
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: kh
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R0|sa): pins the morpheme sequence.'
+    parses:
+      - signature: R0_epenth|kh
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: kj
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R1|sp): pins the morpheme sequence.'
+    parses:
+      - signature: R1_epenth|kj
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: hkh
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (PR0+R0|asa): pins the morpheme sequence.'
+    parses:
+      - signature: PR0_epenth+R0_epenth|hkh
+        rules:
+          - PR0_epenth
+          - pd0_epenth
+          - pe0_epenth
+    exercises:
+      - Boundary markers (CharacterDefinitionTable)
+  - word: hkj
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (PR0+R1|asp): pins the morpheme sequence.'
+    parses:
+      - signature: PR0_epenth+R1_epenth|hkj
+        rules:
+          - PR0_epenth
+          - pd0_epenth
+          - pe0_epenth
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: khk
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R0+SU1|sas): pins the morpheme sequence.'
+    parses:
+      - signature: R0_epenth+SU1_epenth|khk
+        rules:
+          - SU1_epenth
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: kjk
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R1+SU1|sps): pins the morpheme sequence.'
+    parses:
+      - signature: R1_epenth+SU1_epenth|kjk
+        rules:
+          - SU1_epenth
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: hkhk
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R0+PR0+SU1|asas): pins the morpheme sequence.'
+    parses:
+      - signature: R0_epenth+PR0_epenth+SU1_epenth|hkhk
+        rules:
+          - PR0_epenth
+          - SU1_epenth
+          - pd0_epenth
+          - pe0_epenth
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: hkjk
+    note: '[cell epenth] C# e63b8863 returns 1 analysis (R1+PR0+SU1|asps): pins the morpheme sequence.'
+    parses:
+      - signature: R1_epenth+PR0_epenth+SU1_epenth|hkjk
+        rules:
+          - PR0_epenth
+          - SU1_epenth
+          - pd0_epenth
+          - pe0_epenth
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: om
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R0|sa): pins the morpheme sequence.'
+    parses:
+      - signature: R0_chain|om
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: oq
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R1|st): pins the morpheme sequence.'
+    parses:
+      - signature: R1_chain|oq
+        rules:
+          - pc0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: mom
+    note: '[cell chain] C# e63b8863 returns 1 analysis (PR0+R0|asa): pins the morpheme sequence.'
+    parses:
+      - signature: PR0_chain+R0_chain|mom
+        rules:
+          - PR0_chain
+          - pc0_chain
+          - pd0_chain
+          - pe0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: moq
+    note: '[cell chain] C# e63b8863 returns 1 analysis (PR0+R1|ast): pins the morpheme sequence.'
+    parses:
+      - signature: PR0_chain+R1_chain|moq
+        rules:
+          - PR0_chain
+          - pc0_chain
+          - pd0_chain
+          - pe0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: omo
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R0+SU1|sas): pins the morpheme sequence.'
+    parses:
+      - signature: R0_chain+SU1_chain|omo
+        rules:
+          - SU1_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: oqo
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R1+SU1|sts): pins the morpheme sequence.'
+    parses:
+      - signature: R1_chain+SU1_chain|oqo
+        rules:
+          - SU1_chain
+          - pc0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: momo
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R0+PR0+SU1|asas): pins the morpheme sequence.'
+    parses:
+      - signature: R0_chain+PR0_chain+SU1_chain|momo
+        rules:
+          - PR0_chain
+          - SU1_chain
+          - pc0_chain
+          - pd0_chain
+          - pe0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: moqo
+    note: '[cell chain] C# e63b8863 returns 1 analysis (R1+PR0+SU1|asts): pins the morpheme sequence.'
+    parses:
+      - signature: R1_chain+PR0_chain+SU1_chain|moqo
+        rules:
+          - PR0_chain
+          - SU1_chain
+          - pc0_chain
+          - pd0_chain
+          - pe0_chain
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: rv
+    note: '[cell compound] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R1_compound|rv
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: xr
+    note: '[cell compound] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R0_compound|xr
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: rvrw
+    note: '[cell compound] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R1_compound+SU0_compound|rvrw
+        rules:
+          - SU0_compound
+          - pe0_compound
+    exercises:
+      - CompoundingRule
+  - word: rvxr
+    note: '[cell compound] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R1_compound+R0_compound|rvxr
+        rules:
+          - KO1_compound
+    exercises:
+      - CompoundingRule
+  - word: xrxr
+    note: '[cell compound] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R0_compound|xrxr
+        rules:
+          - KO1_compound
+    exercises:
+      - CompoundingRule
+  - word: vrrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrvww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrxww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrrwww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrvwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrxwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vrwwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vvwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vxwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vwwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrvww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrxww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrrwww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrvwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrxwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xrwwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xvwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xxwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrvv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrvx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrvw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrxv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrxx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrxw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrwv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrwx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrrww
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrvwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrxwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwrwwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwvwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwxwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrrv
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrrx
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrrw
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrvr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrxr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwrwr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwvrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwxrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: xwwwrr
+    note: '[cell compound] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
