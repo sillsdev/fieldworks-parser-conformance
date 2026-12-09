@@ -236,7 +236,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/feature-gating-breadth`
 - `edge-cases/compound-head-excluded-exception-feature`
 - `edge-cases/compound-nonhead-prod-restriction-stacked`
-- `edge-cases/compound-member-stated-plural`
+- `edge-cases/compound-member-stated-plural` (needs `morpher-settings`)
 - `edge-cases/compound-member-stated-plural-head-first`
 - `edge-cases/compound-nonhead-stem-name`
 - `edge-cases/compound-output-inflection-class`
@@ -398,7 +398,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/fieldworks-default-compounding-first-rule`: [XAmple] the same stems in a project with one authored head-last compound rule: the defaults are gone, so the head-first order and the same-category compound have no parse (5 words; FieldWorks HCLoader.cs line 248; fpc#119).
 - `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse (10 words; FieldWorks LT-22721).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member) (13 words). PanGloss gives other answers on four words (status.yaml, sillsdev/machine#663).
-- `edge-cases/compound-member-stated-plural`: [XAmple] a compound rule states its non-head member's form (plural); the member's stem name answers to it. Four cells: `pl` the plural, and, folded in by wave-2026-12-10-2, `sg` the singular, `gs` a gender and singular, `go` a gender alone (37 words).
+- `edge-cases/compound-member-stated-plural`: [XAmple] a compound rule states its non-head member's form (plural); the member's stem name answers to it. Seven cells: `pl` the plural, and, folded in by wave-2026-12-10-2, `sg` the singular, `gs` a gender and singular, `go` a gender alone, plus `po` a stated genitive plural against a stem name whose region is genitive singular, so the region only partly overlaps the stated features, and `tm` three members, the rule applied twice (`MaxRoots` 3), each non-head answering to the singular the rule states, and `ns` a North Sami-style first member whose stated form (genitive singular or genitive plural) is chosen by an exception feature, one rule each (59 words).
 - `edge-cases/compound-member-stated-plural-head-first`: [XAmple] a compound rule states its non-head member's form (plural, head first); the member's stem name answers to it (6 words).
 - `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890).
 - `edge-cases/compound-head-excluded-exception-feature`: [XAmple] a compound rule whose head input excludes an exception feature (aspirational: Jira LT-22941, HCLoader cannot write it yet): a barred root cannot head the compound, may be its first member, and parses alone (7 words).

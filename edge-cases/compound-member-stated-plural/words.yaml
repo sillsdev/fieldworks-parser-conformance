@@ -8,7 +8,9 @@ sources:
   - SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)
   - 'sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head''s stem name answers to the member''s own features'
   - 'LT-22942: HCLoader does not read the compound rule member''s inflection features'
-requires: []
+requires: [morpher-settings]
+morpher:
+  MaxRoots: 3
 fieldworks_producible_notes: 'Not producible by HCLoader today (aspirational, ADR 0001, LT-22942). The rule''s member stated form is NonHeadRequiredHeadFeatures; HCLoader reads only the member''s category and exception features (HCLoader.cs:1899-1917). Everything else is what the loader writes: stem names with regions, a compound rule, two suffix rules.'
 words:
   - word: timpet
@@ -314,3 +316,217 @@ words:
           - sufPl_go
         exercises:
           - CompoundingRule > member states inflection features
+  - word: öùõõðø
+    note: '[cell po] A region that partly overlaps the stated features: sup''s first region is {gen sg} and the rule states genitive plural, so the number conflicts and no region of sup is compatible (the second is {ill}); sup is out. The reference also gives no parse (it asks the head, which states nothing and does not match a region); no difference.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: öôõõðø
+    note: '[cell po] The default allomorph stays when the stated features partly overlap a region: genitive plural does not lie inside sup''s region {gen sg} (number differs), so sop is not ruled out. The reference gives ESOP_po+EPET_po|soppet as well; no difference (compare cell gs, where the stated genitive singular lies inside the region and rules sop out).'
+    parses:
+      - signature: ESOP_po+EPET_po|öôõõðø
+        rules:
+          - r_po
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: öùõõðøññ
+    note: '[cell po] The head''s case does not decide the member: the head carries the illative (sup''s region {ill}), but the stated genitive plural is compatible with neither region of sup, so sup is out. The reference tests sup against the whole word, whose illative matches the second region, and gives two parses; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ESOP_po+EPET_po+SUFILL_po|öùõõðøññ
+        rules:
+          - r_po
+          - sufIll_po
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ESOP_po+EPET_po+SUFILL_po|öùõõðøññ
+        rules:
+          - r_po
+          - sufIll_po
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: öôõõðøññ
+    note: '[cell po] The same head illative rules sop out in the reference (the whole word lies inside sup''s region {ill}) and the reference gives no parse. Under the stated genitive plural the member lies inside no region of sup, so sop is allowed: two parses (the illative on the head or on the compound), the intended answer (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: øùòõðø
+    note: '[cell po] The stated genitive plural lies inside TUM''s plural region, so the default tum is ruled out (the stated number is plural). The reference gives ETUM_po+EPET_po|tumpet, because it asks the head, which is not plural; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_po+EPET_po|øùòõðø
+        rules:
+          - r_po
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: øñòõðø
+    note: '[cell po] The stated genitive plural is compatible with TUM''s plural region, so tim is allowed (the unstated case is unknown, and unknown is compatible). The reference gives no parse (the head is not plural, so the required stem name fails); the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: øñòõðøðð
+    note: '[cell po] Control: a plural suffix on the head. The stated plural and the head''s plural agree, so tim is allowed in the reference and under the stated form alike. Two identical signatures (the plural on the head or on the compound).'
+    parses:
+      - signature: ETUM_po+EPET_po+SUFPL_po|øñòõðøðð
+        rules:
+          - r_po
+          - sufPl_po
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_po+EPET_po+SUFPL_po|øñòõðøðð
+        rules:
+          - r_po
+          - sufPl_po
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: òôóõðø
+    note: '[cell po] Control: MON has no stem names, so the stated features do not touch it.'
+    parses:
+      - signature: ENO_po+EPET_po|òôóõðø
+        rules:
+          - r_po
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ēĕċđăē
+    note: '[cell tm] Control: two members, one application of the rule, as in the other cells. The stated singular keeps the default tum.'
+    parses:
+      - signature: ETUM_tm+EPET_tm|ēĕċđăē
+        rules:
+          - r_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ēĕċćāĉđăē
+    note: '[cell tm] Three members (MaxRoots 3, the rule applies twice): each non-head answers to the form the rule states for it, singular, so the defaults tum and kal parse. The head states nothing, so the reference agrees.'
+    parses:
+      - signature: ETUM_tm+EKAL_tm+EPET_tm|ēĕċćāĉđăē
+        rules:
+          - r_tm
+          - r_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ēĕċćāĉđăēăă
+    note: '[cell tm] Three members, the head carries the plural suffix: the rule''s singular is stated for every non-head it cuts off, so neither tum nor kal answers to the head''s plural and both defaults parse. The reference asks the head''s whole word, plural, and rules both defaults out: no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: ēąċćąĉđăēăă
+    note: '[cell tm] Three members, the head carries the plural suffix: tim and kil need a plural member and the rule states singular for both, so neither is allowed. The reference asks the whole word, plural, and allows both, with three analyses (the suffix on the head, on the inner compound or on the outer one); the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFPL_tm|ēąċćąĉđăēăă
+        rules:
+          - r_tm
+          - r_tm
+          - sufPl_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFPL_tm|ēąċćąĉđăēăă
+        rules:
+          - r_tm
+          - r_tm
+          - sufPl_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFPL_tm|ēąċćąĉđăēăă
+        rules:
+          - r_tm
+          - r_tm
+          - sufPl_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ēĕċćąĉđăēăă
+    note: '[cell tm] Three members, one of each stem: the middle member kil is out under the stated singular, whatever the head and the first member say. No parse in the reference as well (tum is ruled out by the head''s plural there); no difference.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: ċďčćāĉđăē
+    note: '[cell tm] Control: three members, the first without stem names (MON): the stated singular does not touch it and kal keeps its default.'
+    parses:
+      - signature: ENO_tm+EKAL_tm+EPET_tm|ċďčćāĉđăē
+        rules:
+          - r_tm
+          - r_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ēĕċćāĉđăēąą
+    note: '[cell tm] Control: three members, the head carries the illative suffix, which no stem name of tum or kal looks at. Three analyses (the suffix on the head, on the inner compound or on the outer one).'
+    parses:
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFILL_tm|ēĕċćāĉđăēąą
+        rules:
+          - r_tm
+          - r_tm
+          - sufIll_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFILL_tm|ēĕċćāĉđăēąą
+        rules:
+          - r_tm
+          - r_tm
+          - sufIll_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_tm+EKAL_tm+EPET_tm+SUFILL_tm|ēĕċćāĉđăēąą
+        rules:
+          - r_tm
+          - r_tm
+          - sufIll_tm
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: śşÿÿúŝ
+    note: '[cell ns] A North Sami-style first member whose compound stem depends on an exception feature: SOP carries Reg, and the rule that requires Reg states genitive singular, so sup is the member''s stem (one reading, from this rule only; the other rule needs Cmp). The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: śþÿÿúŝ
+    note: '[cell ns] The Reg rule states genitive singular, which lies inside sup''s region {gen sg}, so the default sop is ruled out. The reference gives ESOP_ns+EPET_ns|soppet; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ESOP_ns+EPET_ns|śþÿÿúŝ
+        rules:
+          - r_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ŝûüÿúŝ
+    note: '[cell ns] TUM carries Cmp (the Cmp/PlGen-style lexeme): the rule that requires Cmp states genitive plural, so its plural-region stem tim is the member''s stem, one reading. The reference gives no parse (the head states no plural); the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: ŝşüÿúŝ
+    note: '[cell ns] The Cmp rule''s genitive plural lies inside tim''s region {pl}, so the default tum is ruled out. The reference gives ETUM_ns+EPET_ns|tumpet through the Cmp rule; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_ns+EPET_ns|ŝşüÿúŝ
+        rules:
+          - rCmp_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: śşÿÿúŝûû
+    note: '[cell ns] The head''s case never decides the member: with the illative on the head the Reg rule still picks sup, as in suppet. Two identical signatures (the suffix on the head or on the compound). The reference also gives two parses (sup''s region {ill} matches the head''s case); no difference.'
+    parses:
+      - signature: ESOP_ns+EPET_ns+SUFILL_ns|śşÿÿúŝûû
+        rules:
+          - r_ns
+          - sufIll_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ESOP_ns+EPET_ns+SUFILL_ns|śşÿÿúŝûû
+        rules:
+          - r_ns
+          - sufIll_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: ŝûüÿúŝúú
+    note: '[cell ns] Control: a plural suffix on the head. The Cmp rule''s genitive plural and the head''s plural agree, so tim parses in the reference and under the stated form alike. Two identical signatures.'
+    parses:
+      - signature: ETUM_ns+EPET_ns+SUFPL_ns|ŝûüÿúŝúú
+        rules:
+          - rCmp_ns
+          - sufPl_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+      - signature: ETUM_ns+EPET_ns+SUFPL_ns|ŝûüÿúŝúú
+        rules:
+          - rCmp_ns
+          - sufPl_ns
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: üþýÿúŝ
+    note: '[cell ns] Control: MON carries neither Reg nor Cmp, so neither rule takes it as a first member: no parse in the reference and under the stated forms alike.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
