@@ -3,67 +3,260 @@
 # AnalysisMetathesisRuleSpec pairs the captures node by node: the swap is never undone and no root matches. Same
 # mechanism as metathesis-deletion-restores-segment-between-switches. When #649 is fixed and the reference commit includes it, flip the
 # six rows to the intended answers in status.yaml and delete their status.yaml rows.
+#
+# Cell restored (folded from metathesis-middle-context-restored-optional, fpc#74, wave-2026-12-10): letters a→b, p→d, s→f, t→g, ids suffixed _restored. The text below is its own header, in its own letters' source spelling.
+# Rule pr1 `s t a -> a t s` (switches s and a, middle t; default leftToRightIterative), deletions pd `p -> 0` and td `t -> 0`
+# (phonologicalRules order pr1 pd td); prefix PRE `pp+` takes verbs only. Forward, hc.dll's own GenerateWords (d492d100) gives
+# asa from R0 (stapa: pr1 atspa, pd, td) and from PRE+R0 (pp+stapa -> pp+atspa -> +asa); no other root or prefixed root surfaces as asa.
+# The reference cannot parse either (sillsdev/machine#649): pd's analysis restores an optional p at every gap, and pr1's analysis
+# pairs the optional p that pd restores next to the right switch with the left switch instead of undoing the swap. status.yaml records the intended answers.
+#
+# Cell emptied (folded from metathesis-middle-context-emptied-edges, fpc#74, wave-2026-12-10): letters a→h, p→j, s→k, t→l, ids suffixed _emptied. The text below is its own header, in its own letters' source spelling.
+# sillsdev/machine#619 (fixed by machine#620; divergence 127): AnalysisMetathesisRuleSpec used to drop everything between the switch groups, so analysis of
+# pr0 (s p t -> t p s) looked for adjacent switches and could not undo the swap. #620 keeps the middle context, and tps, tp+s, t+ps and t+p+s now parse as
+# R0+PR0+PR1 and R2+PR0+PR1 on the reference (observed); the control st is unchanged. No status.yaml row remains.
 language: MetathesisSwapThenGap
-inspired_by: ["synthetic metathesis rule followed by a deletion that restores an optional node between the switches (not modeling any real language)"]
-sources: ["sillsdev/PanGloss#411", "sillsdev/machine#649", "FieldWorks HCLoader.LoadMetathesisRule (the switches), HCLoader.LoadRewriteRule (t -> 0), HCLoader.LoadAffixProcessRule (prefix +, suffix a)"]
-requires: [phonology]
+inspired_by:
+  - synthetic metathesis rule followed by a deletion that restores an optional node between the switches (not modeling any real language)
+  - synthetic metathesis probe (not modeling any real language)
+  - synthetic metathesis rule with a middle segment and a deletion (not modeling any real language)
+sources:
+  - sillsdev/PanGloss#411
+  - sillsdev/machine#649
+  - FieldWorks HCLoader.LoadMetathesisRule (the switches), HCLoader.LoadRewriteRule (t -> 0), HCLoader.LoadAffixProcessRule (prefix +, suffix a)
+  - sillsdev/machine#619
+  - sillsdev/PanGloss#763
+  - sillsdev/PanGloss#388
+  - FieldWorks HCLoader.LoadMetathesisRule (switches and middle context), HCLoader.LoadRewriteRule (a -> 0), HCLoader.LoadAffixProcessRule (prefixes s+, p+)
+requires:
+  - phonology
 words:
-  - word: "+sp"
-    note: >-
-      Root pst: pm0 swaps `p s` to `s p`, and pd0 then deletes `t`; hc.dll generates `+sp` from NU0+R2 but cannot parse it, because analysis restores `t?` between the switches and pairs it with a switch. The reference gives no parse; status.yaml records the intended answer.
+  - word: +sp
+    note: '[cell gap] Root pst: pm0 swaps `p s` to `s p`, and pd0 then deletes `t`; hc.dll generates `+sp` from NU0+R2 but cannot parse it, because analysis restores `t?` between the switches and pairs it with a switch. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
-  - word: "+spa"
-    note: >-
-      As +sp, with root tpsa (R0) or pst plus suffix SU1. The reference gives no parse; status.yaml records the intended answer.
+      - MetathesisRule > interaction with a rewrite rule
+  - word: +spa
+    note: '[cell gap] As +sp, with root tpsa (R0) or pst plus suffix SU1. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
+      - MetathesisRule > interaction with a rewrite rule
   - word: sp
-    note: >-
-      As +sp without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.
+    note: '[cell gap] As +sp without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
+      - MetathesisRule > interaction with a rewrite rule
   - word: spa
-    note: >-
-      As +spa without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.
+    note: '[cell gap] As +spa without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
+      - MetathesisRule > interaction with a rewrite rule
   - word: spaa
-    note: >-
-      Root tpsa plus suffix SU1 `a`. The reference gives no parse; status.yaml records the intended answer.
+    note: '[cell gap] Root tpsa plus suffix SU1 `a`. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
-  - word: "+spaa"
-    note: >-
-      As spaa with the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.
+      - MetathesisRule > interaction with a rewrite rule
+  - word: +spaa
+    note: '[cell gap] As spaa with the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
+      - MetathesisRule > interaction with a rewrite rule
   - word: psa
-    note: >-
-      Control: root ptsa after pd0 deletes `t`; the letters already stand as p then s, so no swap is undone and nothing restored between switches changes the result. Both engines agree, so the six rejections above come from the swap-then-gap path alone. Removing pd0 (and the `t` of the roots) makes all six parse in C#.
+    note: '[cell gap] Control: root ptsa after pd0 deletes `t`; the letters already stand as p then s, so no swap is undone and nothing restored between switches changes the result. Both engines agree, so the six rejections above come from the swap-then-gap path alone. Removing pd0 (and the `t` of the roots) makes all six parse in C#.'
     parses:
-      - signature: "NU0+R1|+?psa"
-        rules: [NU0, pd0, pm0]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
-      - signature: "R1|psa"
-        rules: [pd0, pm0]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+      - signature: NU0+R1|+?psa
+        rules:
+          - NU0
+          - pd0
+          - pm0
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R1|psa
+        rules:
+          - pd0
+          - pm0
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: psaa
-    note: >-
-      Control with the suffix: root ptsa plus SU1 `a` after pd0 deletes `t`; again no swap is needed. The prefixed signature appears twice because the two unordered orders of NU0 and SU1 give separate derivations.
+    note: '[cell gap] Control with the suffix: root ptsa plus SU1 `a` after pd0 deletes `t`; again no swap is needed. The prefixed signature appears twice because the two unordered orders of NU0 and SU1 give separate derivations.'
     parses:
-      - signature: "NU0+R1+SU1|+?psaa"
-        rules: [NU0, SU1, pd0, pm0]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
-      - signature: "NU0+R1+SU1|+?psaa"
-        rules: [NU0, SU1, pd0, pm0]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
-      - signature: "R1+SU1|psaa"
-        rules: [SU1, pd0, pm0]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+      - signature: NU0+R1+SU1|+?psaa
+        rules:
+          - NU0
+          - SU1
+          - pd0
+          - pm0
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: NU0+R1+SU1|+?psaa
+        rules:
+          - NU0
+          - SU1
+          - pd0
+          - pm0
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R1+SU1|psaa
+        rules:
+          - SU1
+          - pd0
+          - pm0
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: bfb
+    note: '[cell restored] R0 (stapa) surfaces as asa and so does PRE+R0 (observed: GenerateWords R0 and R0+PRE). The reference gives no parse (observed), so the expected result is empty and status.yaml records R0 and PRE+R0 as the intended answer (derived: the forward derivations above, undone). R1 (ata) surfaces as aa, not asa.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: +bfb
+    note: '[cell restored] The prefixed word written with its boundary; only PRE+R0 has one. The reference gives no parse (observed); the intended analysis PRE+R0 is derived.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: bb
+    note: '[cell restored] Control, no s, so pr1 does not apply: R1 (ata) loses its t to td. Parses in the reference.'
+    parses:
+      - signature: R1_restored|bb
+        rules:
+          - td_restored
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: fb
+    note: '[cell restored] Control for the prefix and both deletions with no a after the s, so pr1 does not apply: R2 (stpa), R3 (ptsa) and R5 (spta) lose their p and t, and PRE+R2 keeps the prefix boundary. Parses in the reference.'
+    parses:
+      - signature: PRE_restored+R2_restored|+?fb
+        rules:
+          - PRE_restored
+          - pd_restored
+          - td_restored
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R2_restored|fb
+        rules:
+          - pd_restored
+          - td_restored
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R3_restored|fb
+        rules:
+          - pd_restored
+          - td_restored
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R5_restored|fb
+        rules:
+          - pd_restored
+          - td_restored
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: ljk
+    note: '[cell emptied] Rule pr0 is `s p t -> t p s`, with the middle `p` between the switches; prefixes PR0 `s+` and PR1 `p+` on root t make `s+p+t`, which pr0 turns into `t+p+s` (shown as tps). Analysis keeps the middle context since sillsdev/machine#620, so it undoes the swap; before #620 the reference gave no parse.'
+    parses:
+      - signature: R0_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pd0_emptied
+          - pr0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+      - signature: R2_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pr0_emptied
+          - pd0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+  - word: lj+k
+    note: '[cell emptied] As tps with a boundary after the middle segment. The reference parses it as tps does (before sillsdev/machine#620 it gave no parse).'
+    parses:
+      - signature: R0_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pd0_emptied
+          - pr0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+      - signature: R2_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pr0_emptied
+          - pd0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+  - word: l+jk
+    note: '[cell emptied] As tps with a boundary after the first switch. The reference parses it as tps does (before sillsdev/machine#620 it gave no parse).'
+    parses:
+      - signature: R0_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pd0_emptied
+          - pr0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+      - signature: R2_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pr0_emptied
+          - pd0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+  - word: l+j+k
+    note: '[cell emptied] As tps with a boundary after each of the first two segments, the word written as the prefixes s+ and p+ before root t leave it. The reference parses it as tps does (before sillsdev/machine#620 it gave no parse).'
+    parses:
+      - signature: R0_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pd0_emptied
+          - pr0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+      - signature: R2_emptied+PR0_emptied+PR1_emptied|l+?j+?k
+        rules:
+          - PR0_emptied
+          - PR1_emptied
+          - pr0_emptied
+          - pd0_emptied
+        exercises:
+          - MetathesisRule > middle context between the switches
+  - word: kl
+    note: '[cell emptied] Control: the switches are adjacent in the surface form with no middle segment, so pr0 does not apply and the C# engine agrees with a correct one. R1 is the root `st`; PR0+R0 and PR0+R2 are prefix s+ before root t (R2 `at` loses its a to pd0). The #619 fix leaves this row unchanged.'
+    parses:
+      - signature: PR0_emptied+R0_emptied|k+?l
+        rules:
+          - PR0_emptied
+          - pd0_emptied
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: PR0_emptied+R2_emptied|k+?l
+        rules:
+          - PR0_emptied
+          - pd0_emptied
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: R1_emptied|kl
+        rules:
+          - pd0_emptied
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: j+l
+    note: '[cell emptied] Control for the prefix PR1 alone: `p+` before root t (or before `at`, which loses its a to pd0). There is no `s` in the word, so pr0 does not apply and both engines agree.'
+    parses:
+      - signature: PR1_emptied+R0_emptied|j+?l
+        rules:
+          - PR1_emptied
+          - pd0_emptied
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+      - signature: PR1_emptied+R2_emptied|j+?l
+        rules:
+          - PR1_emptied
+          - pd0_emptied
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)

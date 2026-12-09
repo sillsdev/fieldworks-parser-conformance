@@ -13,88 +13,696 @@
       prRhs  o -> dup i           the output keeps i: o becomes i
     -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posN"><Name>N</Name></PartOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>N</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_affixenv">
+        <Name>N_affixenv</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_allomorphenv">
+        <Name>N_allomorphenv</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_classmember">
+        <Name>N_classmember</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_switch">
+        <Name>N_switch</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featId">
         <Name>id</Name>
         <Symbols>
-          <Symbol id="symA">a</Symbol><Symbol id="symE">e</Symbol><Symbol id="symY">y</Symbol><Symbol id="symT">t</Symbol><Symbol id="symS">s</Symbol><Symbol id="symO">o</Symbol><Symbol id="symI">i</Symbol><Symbol id="symU">u</Symbol><Symbol id="symDup">dup</Symbol>
+          <Symbol id="symA">a</Symbol>
+          <Symbol id="symE">e</Symbol>
+          <Symbol id="symY">y</Symbol>
+          <Symbol id="symT">t</Symbol>
+          <Symbol id="symS">s</Symbol>
+          <Symbol id="symO">o</Symbol>
+          <Symbol id="symI">i</Symbol>
+          <Symbol id="symU">u</Symbol>
+          <Symbol id="symDup">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_affixenv">
+        <Name>id_affixenv</Name>
+        <Symbols>
+          <Symbol id="symA_affixenv">a</Symbol>
+          <Symbol id="symK_affixenv">k</Symbol>
+          <Symbol id="symM_affixenv">m</Symbol>
+          <Symbol id="symY_affixenv">y</Symbol>
+          <Symbol id="symT_affixenv">t</Symbol>
+          <Symbol id="symDup_affixenv">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_allomorphenv">
+        <Name>id_allomorphenv</Name>
+        <Symbols>
+          <Symbol id="symA_allomorphenv">a</Symbol>
+          <Symbol id="symK_allomorphenv">k</Symbol>
+          <Symbol id="symM_allomorphenv">m</Symbol>
+          <Symbol id="symY_allomorphenv">y</Symbol>
+          <Symbol id="symDup_allomorphenv">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_classmember">
+        <Name>id_classmember</Name>
+        <Symbols>
+          <Symbol id="symA_classmember">a</Symbol>
+          <Symbol id="symE_classmember">e</Symbol>
+          <Symbol id="symY_classmember">y</Symbol>
+          <Symbol id="symDup_classmember">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_switch">
+        <Name>id_switch</Name>
+        <Symbols>
+          <Symbol id="symA_switch">a</Symbol>
+          <Symbol id="symT_switch">t</Symbol>
+          <Symbol id="symU_switch">u</Symbol>
+          <Symbol id="symV_switch">v</Symbol>
+          <Symbol id="symDup_switch">dup</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_rulenode">cell rulenode</Symbol>
+          <Symbol id="cell_affixenv">cell affixenv</Symbol>
+          <Symbol id="cell_allomorphenv">cell allomorphenv</Symbol>
+          <Symbol id="cell_classmember">cell classmember</Symbol>
+          <Symbol id="cell_switch">cell switch</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="symA" /></SegmentDefinition>
-        <SegmentDefinition id="cE"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featId" symbolValues="symE" /></SegmentDefinition>
-        <SegmentDefinition id="cY"><Representations><Representation>y</Representation></Representations><FeatureValue feature="featId" symbolValues="symY" /></SegmentDefinition>
-        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featId" symbolValues="symT" /></SegmentDefinition>
-        <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations><FeatureValue feature="featId" symbolValues="symS" /></SegmentDefinition>
-        <SegmentDefinition id="cO"><Representations><Representation>o</Representation></Representations><FeatureValue feature="featId" symbolValues="symO" /></SegmentDefinition>
-        <SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featId" symbolValues="symI" /></SegmentDefinition>
-        <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featId" symbolValues="symU" /></SegmentDefinition>
-        <SegmentDefinition id="cDup"><Representations><Representation>a</Representation><Representation>q</Representation></Representations><FeatureValue feature="featId" symbolValues="symDup" /></SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symA"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symE"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symY"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symT"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symS"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symO"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symI"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symU"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDup">
+          <Representations>
+            <Representation>a</Representation>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="symDup"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_affixenv">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symA_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_affixenv">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symK_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_affixenv">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symM_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_affixenv">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symY_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_affixenv">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symT_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDup_affixenv">
+          <Representations>
+            <Representation>b</Representation>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="featId_affixenv" symbolValues="symDup_affixenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_allomorphenv">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="featId_allomorphenv" symbolValues="symA_allomorphenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_allomorphenv">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="featId_allomorphenv" symbolValues="symK_allomorphenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_allomorphenv">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featId_allomorphenv" symbolValues="symM_allomorphenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_allomorphenv">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="featId_allomorphenv" symbolValues="symY_allomorphenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDup_allomorphenv">
+          <Representations>
+            <Representation>l</Representation>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featId_allomorphenv" symbolValues="symDup_allomorphenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_classmember">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symA_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_classmember">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symE_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_classmember">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symY_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDup_classmember">
+          <Representations>
+            <Representation>x</Representation>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symDup_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_switch">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+          <FeatureValue feature="featId_switch" symbolValues="symA_switch"/>
+          <FeatureValue feature="cell" symbolValues="cell_switch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_switch">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="featId_switch" symbolValues="symT_switch"/>
+          <FeatureValue feature="cell" symbolValues="cell_switch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_switch">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="featId_switch" symbolValues="symU_switch"/>
+          <FeatureValue feature="cell" symbolValues="cell_switch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cV_switch">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+          <FeatureValue feature="featId_switch" symbolValues="symV_switch"/>
+          <FeatureValue feature="cell" symbolValues="cell_switch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDup_switch">
+          <Representations>
+            <Representation>â</Representation>
+            <Representation>ã</Representation>
+          </Representations>
+          <FeatureValue feature="featId_switch" symbolValues="symDup_switch"/>
+          <FeatureValue feature="cell" symbolValues="cell_switch"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="any"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="any">
+        <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_rulenode"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_affixenv">
+        <Name>Any_affixenv</Name>
+        <FeatureValue feature="cell" symbolValues="cell_affixenv"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_allomorphenv">
+        <Name>Any_allomorphenv</Name>
+        <FeatureValue feature="cell" symbolValues="cell_allomorphenv"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncDup_classmember">
+        <Name>DupAndE_classmember</Name>
+        <Segment segment="cDup_classmember"/>
+        <Segment segment="cE_classmember"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_switch">
+        <Name>Any_switch</Name>
+        <FeatureValue feature="cell" symbolValues="cell_switch"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prEnv">
         <Name>a becomes e before the skipped dup then y</Name>
-        <PhoneticInput><PhoneticSequence><Segment segment="cA" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cA"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><Segment segment="cE" /></PhoneticSequence></PhoneticOutput>
-            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cDup" /><Segment segment="cY" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cE"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cDup"/>
+                    <Segment segment="cY"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
       <PhonologicalRule id="prLhs">
         <Name>the skipped dup then t becomes s</Name>
-        <PhoneticInput><PhoneticSequence><Segment segment="cDup" /><Segment segment="cT" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cDup"/>
+            <Segment segment="cT"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><Segment segment="cS" /></PhoneticSequence></PhoneticOutput>
-            
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cS"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
       <PhonologicalRule id="prRhs">
         <Name>o becomes the skipped dup then i</Name>
-        <PhoneticInput><PhoneticSequence><Segment segment="cO" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cO"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><Segment segment="cDup" /><Segment segment="cI" /></PhoneticSequence></PhoneticOutput>
-            
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cDup"/>
+                <Segment segment="cI"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prAE_classmember">
+        <Name>a becomes e before the class_classmember</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cA_classmember"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cE_classmember"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncDup_classmember"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="mrLost_switch" leftSwitch="lostR_switch" rightSwitch="lostL_switch">
+        <Name>swap the skipped dup with t_switch</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="lostL_switch" segment="cDup_switch"/>
+              <Segment id="lostR_switch" segment="cT_switch"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="mrKept_switch" leftSwitch="keptR_switch" rightSwitch="keptL_switch">
+        <Name>swap u with v_switch</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="keptL_switch" segment="cU_switch"/>
+              <Segment id="keptR_switch" segment="cV_switch"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs prAE_classmember mrLost_switch mrKept_switch" morphologicalRules="mrSfxT_affixenv mrSfxK_affixenv mrSfxY_affixenv">
         <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrSfxT_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
+            <Name>tSuffix_affixenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subT_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemT_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemT_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>h</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cY_affixenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cDup_affixenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXT_affixenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxK_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
+            <Name>kSuffix_affixenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subK_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemK_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemK_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>d</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cY_affixenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXK_affixenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxY_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
+            <Name>ySuffix_affixenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subY_affixenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemY_affixenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemY_affixenv"/>
+                  <InsertSegments>
+                    <PhoneticShape>j</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXY_affixenv</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="e1" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="a1"><PhoneticShape>ay</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a1">
+                <PhoneticShape>ay</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>R1</MorphemeId>
             <Gloss>r1</Gloss>
           </LexicalEntry>
           <LexicalEntry id="e2" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="a2"><PhoneticShape>a</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a2">
+                <PhoneticShape>a</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>R2</MorphemeId>
             <Gloss>r2</Gloss>
           </LexicalEntry>
           <LexicalEntry id="e3" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="a3"><PhoneticShape>ut</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a3">
+                <PhoneticShape>ut</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>R3</MorphemeId>
             <Gloss>r3</Gloss>
           </LexicalEntry>
           <LexicalEntry id="e4" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="a4"><PhoneticShape>uo</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a4">
+                <PhoneticShape>uo</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>R4</MorphemeId>
             <Gloss>r4</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_affixenv" partOfSpeech="posN_affixenv">
+            <Allomorphs>
+              <Allomorph id="a1_affixenv">
+                <PhoneticShape>db</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_affixenv</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_affixenv" partOfSpeech="posN_affixenv">
+            <Allomorphs>
+              <Allomorph id="a2q_affixenv">
+                <PhoneticShape>gb</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="a2m_affixenv">
+                <PhoneticShape>fb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_affixenv</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_affixenv" partOfSpeech="posN_affixenv">
+            <Allomorphs>
+              <Allomorph id="a3_affixenv">
+                <PhoneticShape>dg</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_affixenv</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_allomorphenv" partOfSpeech="posN_allomorphenv">
+            <Allomorphs>
+              <Allomorph id="a1_allomorphenv">
+                <PhoneticShape>nl</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cDup_allomorphenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_allomorphenv</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_allomorphenv" partOfSpeech="posN_allomorphenv">
+            <Allomorphs>
+              <Allomorph id="a2_allomorphenv">
+                <PhoneticShape>pl</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cY_allomorphenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_allomorphenv</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_classmember" partOfSpeech="posN_classmember">
+            <Allomorphs>
+              <Allomorph id="a1_classmember">
+                <PhoneticShape>xz</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_classmember</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_classmember" partOfSpeech="posN_classmember">
+            <Allomorphs>
+              <Allomorph id="a2_classmember">
+                <PhoneticShape>xá</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_classmember</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_classmember" partOfSpeech="posN_classmember">
+            <Allomorphs>
+              <Allomorph id="a3_classmember">
+                <PhoneticShape>x</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_classmember</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_switch" partOfSpeech="posN_switch">
+            <Allomorphs>
+              <Allomorph id="a1_switch">
+                <PhoneticShape>åæ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_switch</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_switch" partOfSpeech="posN_switch">
+            <Allomorphs>
+              <Allomorph id="a2_switch">
+                <PhoneticShape>âä</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_switch</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_switch" partOfSpeech="posN_switch">
+            <Allomorphs>
+              <Allomorph id="a3_switch">
+                <PhoneticShape>äâ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_switch</MorphemeId>
+            <Gloss>r3</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

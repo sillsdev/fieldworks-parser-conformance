@@ -1,40 +1,304 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
-<!-- Synthetic probe: a root with an environment-conditioned allomorph (gabs / _ V) before its elsewhere
-     form (gabas), plus an infix that splits the root. Infix segments must not count as the root's
-     neighbours: the environment is tested left of the first root piece and right of the last. -->
 <HermitCrabInput>
   <Language>
     <Name>InfixSplitRootAllomorphEnvironment</Name>
     <PartsOfSpeech>
-      <PartOfSpeech id="posV"><Name>verb</Name></PartOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>verb</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_compound">
+        <Name>verb_compound</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_wordedge">
+        <Name>verb_wordedge</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_nfa">
+        <Name>verb_nfa</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featId">
         <Name>id</Name>
         <Symbols>
-          <Symbol id="sG">g</Symbol><Symbol id="sA">a</Symbol><Symbol id="sB">b</Symbol>
-          <Symbol id="sS">s</Symbol><Symbol id="sI">i</Symbol><Symbol id="sN">n</Symbol>
+          <Symbol id="sG">g</Symbol>
+          <Symbol id="sA">a</Symbol>
+          <Symbol id="sB">b</Symbol>
+          <Symbol id="sS">s</Symbol>
+          <Symbol id="sI">i</Symbol>
+          <Symbol id="sN">n</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_compound">
+        <Name>id_compound</Name>
+        <Symbols>
+          <Symbol id="sG_compound">g</Symbol>
+          <Symbol id="sA_compound">a</Symbol>
+          <Symbol id="sB_compound">b</Symbol>
+          <Symbol id="sS_compound">s</Symbol>
+          <Symbol id="sI_compound">i</Symbol>
+          <Symbol id="sN_compound">n</Symbol>
+          <Symbol id="sD_compound">d</Symbol>
+          <Symbol id="sO_compound">o</Symbol>
+          <Symbol id="sM_compound">m</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_wordedge">
+        <Name>id_wordedge</Name>
+        <Symbols>
+          <Symbol id="sG_wordedge">g</Symbol>
+          <Symbol id="sA_wordedge">a</Symbol>
+          <Symbol id="sB_wordedge">b</Symbol>
+          <Symbol id="sS_wordedge">s</Symbol>
+          <Symbol id="sI_wordedge">i</Symbol>
+          <Symbol id="sN_wordedge">n</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_nfa">
+        <Name>id_nfa</Name>
+        <Symbols>
+          <Symbol id="sG_nfa">g</Symbol>
+          <Symbol id="sA_nfa">a</Symbol>
+          <Symbol id="sB_nfa">b</Symbol>
+          <Symbol id="sS_nfa">s</Symbol>
+          <Symbol id="sI_nfa">i</Symbol>
+          <Symbol id="sN_nfa">n</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_infix">cell infix</Symbol>
+          <Symbol id="cell_compound">cell compound</Symbol>
+          <Symbol id="cell_wordedge">cell wordedge</Symbol>
+          <Symbol id="cell_nfa">cell nfa</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cG"><Representations><Representation>g</Representation></Representations><FeatureValue feature="featId" symbolValues="sG" /></SegmentDefinition>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="sA" /></SegmentDefinition>
-        <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations><FeatureValue feature="featId" symbolValues="sB" /></SegmentDefinition>
-        <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations><FeatureValue feature="featId" symbolValues="sS" /></SegmentDefinition>
-        <SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featId" symbolValues="sI" /></SegmentDefinition>
-        <SegmentDefinition id="cN"><Representations><Representation>n</Representation></Representations><FeatureValue feature="featId" symbolValues="sN" /></SegmentDefinition>
+        <SegmentDefinition id="cG">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sG"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sA"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sB"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sS"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sI"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="featId" symbolValues="sN"/>
+          <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_compound">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sG_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_compound">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sA_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_compound">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sB_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_compound">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sS_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_compound">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sI_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_compound">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sN_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_compound">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sD_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_compound">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sO_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_compound">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featId_compound" symbolValues="sM_compound"/>
+          <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_wordedge">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sG_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_wordedge">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sA_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_wordedge">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sB_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_wordedge">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sS_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_wordedge">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sI_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_wordedge">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+          <FeatureValue feature="featId_wordedge" symbolValues="sN_wordedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_nfa">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sG_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_nfa">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sA_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_nfa">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sB_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_nfa">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sS_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_nfa">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sI_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_nfa">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="featId_nfa" symbolValues="sN_nfa"/>
+          <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
-      <SegmentNaturalClass id="ncV"><Name>V</Name><Segment segment="cA" /><Segment segment="cI" /></SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_infix"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncV">
+        <Name>V</Name>
+        <Segment segment="cA"/>
+        <Segment segment="cI"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_compound">
+        <Name>Any_compound</Name>
+        <FeatureValue feature="cell" symbolValues="cell_compound"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncV_compound">
+        <Name>V_compound</Name>
+        <Segment segment="cA_compound"/>
+        <Segment segment="cI_compound"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_wordedge">
+        <Name>Any_wordedge</Name>
+        <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_nfa">
+        <Name>Any_nfa</Name>
+        <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix mrInfix_compound mrSuffix_compound crV_compound mrInfix_wordedge mrInfix_nfa mrSuffix_nfa">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrInfix" requiredPartsOfSpeech="posV" outputPartOfSpeech="posV">
@@ -42,11 +306,21 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subInfix">
                 <MorphologicalInput>
-                  <PhoneticSequence id="first"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
-                  <PhoneticSequence id="rest"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="first">
+                    <SimpleContext naturalClass="ncAny"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="rest">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="first" /><InsertSegments><PhoneticShape>in</PhoneticShape></InsertSegments><CopyFromInput index="rest" />
+                  <CopyFromInput index="first"/>
+                  <InsertSegments>
+                    <PhoneticShape>in</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rest"/>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
@@ -56,20 +330,277 @@
             <Name>aSuffix</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subSuffix">
-                <MorphologicalInput><PhoneticSequence id="stem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stem" /><InsertSegments><PhoneticShape>a</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem"/>
+                  <InsertSegments>
+                    <PhoneticShape>a</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFX</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrInfix_compound" requiredPartsOfSpeech="posV_compound" outputPartOfSpeech="posV_compound">
+            <Name>inInfix_compound</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subInfix_compound">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_compound">
+                    <SimpleContext naturalClass="ncAny_compound"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="rest_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="first_compound"/>
+                  <InsertSegments>
+                    <PhoneticShape>lq</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rest_compound"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INF_compound</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSuffix_compound" requiredPartsOfSpeech="posV_compound" outputPartOfSpeech="posV_compound">
+            <Name>aSuffix_compound</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSuffix_compound">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_compound"/>
+                  <InsertSegments>
+                    <PhoneticShape>f</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFX_compound</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="crV_compound" headPartsOfSpeech="posV_compound" nonHeadPartsOfSpeech="posV_compound" outputPartOfSpeech="posV_compound">
+            <Name>verbVerb_compound</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="hd_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="nh_compound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_compound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="nh_compound"/>
+                  <CopyFromInput index="hd_compound"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="mrInfix_wordedge" requiredPartsOfSpeech="posV_wordedge" outputPartOfSpeech="posV_wordedge">
+            <Name>inInfix_wordedge</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subInfix_wordedge">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_wordedge">
+                    <SimpleContext naturalClass="ncAny_wordedge"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="rest_wordedge">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_wordedge"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="first_wordedge"/>
+                  <InsertSegments>
+                    <PhoneticShape>àá</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rest_wordedge"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INF_wordedge</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrInfix_nfa" requiredPartsOfSpeech="posV_nfa" outputPartOfSpeech="posV_nfa">
+            <Name>inInfix_nfa</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subInfix_nfa">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_nfa">
+                    <SimpleContext naturalClass="ncAny_nfa"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="rest_nfa">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_nfa"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="first_nfa"/>
+                  <InsertSegments>
+                    <PhoneticShape>æç</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rest_nfa"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INF_nfa</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSuffix_nfa" requiredPartsOfSpeech="posV_nfa" outputPartOfSpeech="posV_nfa">
+            <Name>aSuffix_nfa</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSuffix_nfa">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_nfa">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_nfa"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_nfa"/>
+                  <InsertSegments>
+                    <PhoneticShape>ã</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFX_nfa</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eRoot" partOfSpeech="posV">
             <Allomorphs>
-              <Allomorph id="aGabs"><PhoneticShape>gabs</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncV" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph>
-              <Allomorph id="aGabas"><PhoneticShape>gabas</PhoneticShape></Allomorph>
+              <Allomorph id="aGabs">
+                <PhoneticShape>gabs</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncV"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="aGabas">
+                <PhoneticShape>gabas</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
-            <MorphemeId>ROOT</MorphemeId><Gloss>root</Gloss>
+            <MorphemeId>ROOT</MorphemeId>
+            <Gloss>root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eRoot_compound" partOfSpeech="posV_compound">
+            <Allomorphs>
+              <Allomorph id="aGabs_compound">
+                <PhoneticShape>kfhv</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate initialBoundaryCondition="true">
+                        <PhoneticSequence/>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncV_compound"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="aGabas_compound">
+                <PhoneticShape>kfhfv</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_compound</MorphemeId>
+            <Gloss>root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFree_compound" partOfSpeech="posV_compound">
+            <Allomorphs>
+              <Allomorph id="aDom_compound">
+                <PhoneticShape>jrp</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>FREE_compound</MorphemeId>
+            <Gloss>free</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eRoot_wordedge" partOfSpeech="posV_wordedge">
+            <Allomorphs>
+              <Allomorph id="aGabs_wordedge">
+                <PhoneticShape>zwxâ</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate initialBoundaryCondition="true">
+                        <PhoneticSequence/>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                    <RightEnvironment>
+                      <PhoneticTemplate finalBoundaryCondition="true">
+                        <PhoneticSequence/>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="aGabas_wordedge">
+                <PhoneticShape>zwxwâ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_wordedge</MorphemeId>
+            <Gloss>root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eRoot_nfa" partOfSpeech="posV_nfa">
+            <Allomorphs>
+              <Allomorph id="aGabs_nfa">
+                <PhoneticShape>åãäè</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segments>
+                            <PhoneticShape>ã</PhoneticShape>
+                          </Segments>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="aGabas_nfa">
+                <PhoneticShape>åãäãè</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_nfa</MorphemeId>
+            <Gloss>root</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

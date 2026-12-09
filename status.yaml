@@ -74,30 +74,30 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "PRE+R2|at+?sa"
-  - case: edge-cases/metathesis-boundary-context-left-right-to-left
-    word: "ats"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ðüû"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts"
-  - case: edge-cases/metathesis-boundary-context-left-right-to-left
-    word: "at+s"
+    reason: "Cell rtlcontext (letters a→ð, b→ñ, d→ò, f→ó, g→ô, h→õ, j→ö, k→ø, l→ù, p→ú, s→û, t→ü here, so the signatures and rows below spell them so). The reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ð+?üû"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ðü+û"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse. Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "Cell rtlcontext (letters a→ð, b→ñ, d→ò, f→ó, g→ô, h→õ, j→ö, k→ø, l→ù, p→ú, s→û, t→ü here, so the signatures and rows below spell them so). The reference parses it: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). The control gives it no parse. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
-  - case: edge-cases/metathesis-boundary-context-left-right-to-left
-    word: "a+ts"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ð+üû"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE_left-right-to-left+Z_left-right-to-left|a+?ts"
+    reason: "Cell rtlcontext (letters a→ð, b→ñ, d→ò, f→ó, g→ô, h→õ, j→ö, k→ø, l→ù, p→ú, s→û, t→ü here, so the signatures and rows below spell them so). The reference gives no parse: the reference gives the skipped boundary between context a and switch s to s's group (TraversalMethodBase.Advance, then SynthesisMetathesisRuleSpec.MoveNodesAfter), so a+st swaps to at+s, not a+ts; its leftToRightIterative control gives a+ts (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ð+?üû"
   - case: edge-cases/metathesis-skipped-optional-both-pairings
     word: "asa"
     kind: reference-defect
@@ -170,22 +170,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse (hc.dll d492d100, observed): the same failure as mu+i without the written boundary (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mui as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
     intended: "MI+3SGU|mu+?i"
-  - case: edge-cases/metathesis-middle-context-restored-optional
-    word: "asa"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa; R0|asa"
-  - case: edge-cases/metathesis-middle-context-restored-optional
-    word: "+asa"
+    reason: "Cell restored (letters a→b, p→d, s→f, t→g here, so the signatures and rows below spell them so). The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_restored+R0_restored|+?bfb; R0_restored|bfb"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "+bfb"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE+R0|+?asa"
+    reason: "Cell restored (letters a→b, p→d, s→f, t→g here, so the signatures and rows below spell them so). The reference gives no parse: analysis restores an optional p at every gap (pd) and the one next to the right switch joins that switch's capture, so pr1's analysis pairs it with the left switch and the swap is never undone (instrumented ApplyRhs: left capture [a], right capture [p?, s]). The #619 fix (293f6f8d) alone does not change it (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_restored+R0_restored|+?bfb"
   - case: edge-cases/metathesis-swap-then-gap
     word: "+sp"
     kind: reference-defect
@@ -274,30 +274,30 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open; the fix in sillsdev/machine#631 was closed unmerged). Run on the build of 787d7600 merged onto d492d100, which gives ROOT+INF|ginabas. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
     intended: "ROOT+INF|ginabas"
-  - case: edge-cases/infix-split-root-allomorph-environment-compound
-    word: "ginabasgabas"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "klqfhfvkfhfv"
     kind: reference-defect
     ref: "sillsdev/machine#630"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: it tests the root allomorph environment gabs / # _ V at each piece of the infix-split root (sillsdev/machine#630, open), so gabs applies at the piece g and blocks gabas. Around the whole copy the right neighbour is a consonant, so gabas parses. The closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run) gives ROOT+INF|ginabasgabas, as PanGloss does. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
-    intended: "ROOT+INF|ginabasgabas"
-  - case: edge-cases/infix-split-root-allomorph-word-boundary-environment
-    word: "ginabas"
+    reason: "Cell compound (letters a→f, b→h, d→j, g→k, i→l, m→p, n→q, o→r, s→v here, so the signatures and rows below spell them so). The reference gives no parse: it tests the root allomorph environment gabs / # _ V at each piece of the infix-split root (sillsdev/machine#630, open), so gabs applies at the piece g and blocks gabas. Around the whole copy the right neighbour is a consonant, so gabas parses. The closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run) gives ROOT+INF|ginabasgabas, as PanGloss does. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "ROOT_compound+INF_compound|klqfhfvkfhfv"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "zàáwxwâ"
     kind: reference-defect
     ref: "sillsdev/machine#630"
     ref_type: issue
     affects: engine
-    reason: "The reference parses ROOT+INF|ginabas: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open), so gabs / # _ # holds at no piece and does not block gabas. Over the whole root span, the reading of the closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run: ginabas gives no parse), both neighbours are word edges, gabs applies and blocks gabas. The same whole-span rule that licenses ginabas in the neighbouring case infix-split-root-allomorph-environment blocks it here. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    reason: "Cell wordedge (letters a→w, b→x, g→z, i→à, n→á, s→â here, so the signatures and rows below spell them so). The reference parses ROOT+INF|ginabas: it tests the root allomorph environment at each infix piece (sillsdev/machine#630, open), so gabs / # _ # holds at no piece and does not block gabas. Over the whole root span, the reading of the closed fix sillsdev/machine#631 (787d7600, merged onto d492d100 and run: ginabas gives no parse), both neighbours are word edges, gabs applies and blocks gabas. The same whole-span rule that licenses ginabas in the neighbouring case infix-split-root-allomorph-environment blocks it here. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
     intended: "no parse"
-  - case: edge-cases/infix-split-root-allomorph-word-boundary-environment
-    word: "ginabs"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "zàáwxâ"
     kind: reference-defect
     ref: "sillsdev/machine#630"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: gabs / # _ # holds at no single piece of the split root (sillsdev/machine#630, open). Over the whole root span both neighbours are word edges, so gabs applies; the build of the closed fix sillsdev/machine#631 (787d7600 merged onto d492d100) gives ROOT+INF|ginabs. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
-    intended: "ROOT+INF|ginabs"
+    reason: "Cell wordedge (letters a→w, b→x, g→z, i→à, n→á, s→â here, so the signatures and rows below spell them so). The reference gives no parse: gabs / # _ # holds at no single piece of the split root (sillsdev/machine#630, open). Over the whole root span both neighbours are word edges, so gabs applies; the build of the closed fix sillsdev/machine#631 (787d7600 merged onto d492d100) gives ROOT+INF|ginabs. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "ROOT_wordedge+INF_wordedge|zàáwxâ"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "bgf"
     kind: reference-defect
@@ -346,61 +346,61 @@ exceptions:
     affects: engine
     reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference parses it as PRE+R2|a+?tsa, but synthesis keeps the boundary between the switches (at+sa), so a+tsa is never a surface (sillsdev/machine#649, open). Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "ts"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ïî"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives +?ts: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for ts. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "Z_prefix+PRE_prefix|t+?s"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "t+s"
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference gives +?ts: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for ts. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "Z_prefix_rtlprefix+PRE_prefix_rtlprefix|ï+?î"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ï+î"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for t+s. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "Z_prefix+PRE_prefix|t+?s"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "+ts"
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives t+?s for t+s. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "Z_prefix_rtlprefix+PRE_prefix_rtlprefix|ï+?î"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "+ïî"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as +?ts, but synthesis keeps the boundary between the switches, so +ts is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +ts. Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference parses it as +?ts, but synthesis keeps the boundary between the switches, so +ts is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +ts. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "gf"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ìë"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives +?gf: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for gf. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE_suffix+Z_suffix|g+?f"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "g+f"
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference gives +?gf: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for gf. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_suffix_rtlprefix+Z_suffix_rtlprefix|ì+?ë"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ì+ë"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for g+f. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "PRE_suffix+Z_suffix|g+?f"
-  - case: edge-cases/metathesis-boundary-right-to-left-prefix
-    word: "+gf"
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference gives no parse: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives g+?f for g+f. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "PRE_suffix_rtlprefix+Z_suffix_rtlprefix|ì+?ë"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "+ìë"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf. Intended answer as stated by the row's author, not rerun against a fixed build."
+    reason: "Cell rtlprefix (letters a→è, b→é, d→ê, f→ë, g→ì, p→í, s→î, t→ï here, so the signatures and rows below spell them so). The reference parses it as +?gf, but synthesis keeps the boundary between the switches, so +gf is never a surface: with a rightToLeftIterative rule its traversal gives the skipped boundary between the switches to the switch matched first, and the swap carries it ahead of the swapped segments (sillsdev/machine#649, open). Evidence for the intended answer: the same grammar with the rule leftToRightIterative (hc-conformance self-check at d492d100) gives no parse for +gf. Intended answer as stated by the row's author, not rerun against a fixed build."
     intended: "no parse"
-  - case: edge-cases/bad-data-metathesis-skipped-switch
+  - case: edge-cases/bad-data-rule-node-skipped-segment
     kind: pending-upstream
     ref: "sillsdev/FieldWorks#1274"
     ref_type: pr
     head: ece1416293fae080e0fb3b79f1960a2e8a7a8ca0
     affects: loader
-    reason: "FieldWorks will drop a metathesis rule that lost a switch and warn, instead of loading a rule that throws when applied (LT-22930, fix PR sillsdev/FieldWorks#1274, open)"
+    reason: "Cell switch. FieldWorks will drop a metathesis rule that lost a switch and warn, instead of loading a rule that throws when applied (LT-22930, fix PR sillsdev/FieldWorks#1274, open)"
   - case: edge-cases/duplicate-representation-first-wins
     kind: pending-upstream
     ref: "sillsdev/FieldWorks#1273"

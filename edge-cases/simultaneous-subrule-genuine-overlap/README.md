@@ -107,3 +107,52 @@ mechanically, not eyeballed.
 the evidence method (a real `hc.dll` run through the documented adapter contract), and checks both the
 Rust HermitCrab and the FST-plus-Rust outcomes. Unusually for this repo, upstream acceptance would
 *not* need to re-derive ground truth against the reference — it already is that.
+
+## Cells
+
+This test case holds 5 cells in one grammar, folded in wave-2026-12-10 (fpc#74). The survivor keeps its id; the other 4 ids are in `docs/renames.tsv`. Cell `overlap` (the survivor, `edge-cases/simultaneous-subrule-genuine-overlap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+
+| Cell | Source | What it pins | Letters (source to cell) |
+|---|---|---|---|
+| `overlap` | `edge-cases/simultaneous-subrule-genuine-overlap` | two subrules that both match one position, where the first subrule wins. | unchanged |
+| `opaque` | `edge-cases/simultaneous-self-opaquing-chain` | a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint. | `k`→`f`, `t`→`g` |
+| `insert` | `edge-cases/simultaneous-insertion-subrules-at-one-gap` | two simultaneous insertion subrules whose environments both hold at one gap; the first wins. | `a`→`h`, `i`→`j`, `p`→`l` |
+| `features` | `edge-cases/simultaneous-subrules-changing-different-features` | two simultaneous subrules changing different features at one site; only the first applies. | `b`→`o`, `e`→`q`, `m`→`r`, `n`→`s`, `p`→`v` |
+| `expansion` | `edge-cases/simultaneous-expansion-terminates` | a simultaneous expansion that must be undone at two sites in one pass. | `b`→`w`, `i`→`x`, `u`→`z` |
+
+Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (9 + 5 + 4 + 4 + 2 = 24 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+
+## Folded from
+
+### Cell `opaque`: `edge-cases/simultaneous-self-opaquing-chain`
+
+Its README before the fold. Ids and letters in it are the source ones; the cell table above translates them.
+
+
+Synthetic. A simultaneous voicing rule `[vless] -> [vd] / [vless] _` over roots `ttt` and `tttt`. The output `[vd]` contradicts the `[vless]` left environment, so C# `AnalysisRewriteRule` marks the subrule self-opaquing and its analysis repeats the un-application until nothing more un-applies.
+
+##### What it pins
+
+- `tkk`: parses as root `ttt` (signature `TTT|tkk`). One un-application pass turns `tkk` into `ttk` only (the second `k` has a `k` on its left); the repeat turns it into `ttt`. A parser that computes the flag as false, as one compile path once did for every feature-changing simultaneous subrule, finds no analysis.
+- `tkkk`: parses as root `tttt` (signature `TTTT|tkkk`). It needs three un-application passes (`tkkk`, `ttkk`, `tttk`, `tttt`), so a parser that stops after two passes finds no analysis; only a repeat to a fixpoint does.
+- `ttt`, `tkt`, `ttk`: no analysis. `tkk` is the only word that tells the alternatives apart (repeat to a fixpoint, single pass, no un-application); `ttt`, `tkt` and `ttk` guard against an analysis accepted without the synthesis check.
+
+##### Producibility
+
+Read from the loader, with no FieldWorks witness (AGENTS.md section 1): `HCLoader.LoadRewriteRule` writes the simultaneous rule (`ApplicationMode = RewriteApplicationMode.Simultaneous`, census row `phonological-rule @multipleApplicationOrder=simultaneous`).
+
+##### Status
+
+The rows come from the reference engine (see `words.yaml`). Written by the PanGloss grammar builder work (#970); not a FieldWorks round trip.
+
+### Cell `insert`: `edge-cases/simultaneous-insertion-subrules-at-one-gap`
+
+It had no README; its words.yaml header and grammar comment are carried in this test case's `words.yaml`.
+
+### Cell `features`: `edge-cases/simultaneous-subrules-changing-different-features`
+
+It had no README; its words.yaml header and grammar comment are carried in this test case's `words.yaml`.
+
+### Cell `expansion`: `edge-cases/simultaneous-expansion-terminates`
+
+It had no README; its words.yaml header and grammar comment are carried in this test case's `words.yaml`.

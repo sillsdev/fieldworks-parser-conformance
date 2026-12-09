@@ -6,59 +6,232 @@
 #   prLhs  dup t becomes s             input keeps t
 #   prRhs  o becomes dup i             output keeps i
 # The expected rows need the Machine change that makes the loader skip and warn the same way (sillsdev/machine#665).
+#
+# Cell affixenv (folded from bad-data-affix-environment-and-unsegmentable-allomorph, fpc#74, wave-2026-12-10): letters a→b, k→d, m→f, q→g, t→h, y→j, ids suffixed _affixenv. The text below is its own header, in its own letters' source spelling.
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme); its second
+# spelling q is then no segment. Suffix -t has two required environments, left y and left dup. Dup is skipped, so
+# HCLoader.GetValidEnvironments (1227-1248) adds a blank environment beside the valid one and -t applies after any
+# stem. Suffix -k has only the valid environment, the control. Root R2 has an unsegmentable allomorph qa beside ma:
+# only qa is dropped (HCLoader.LoadLexEntry 773-776). Root R3's only allomorph kq is unsegmentable, so the entry is
+# dropped (HCLoader.AddEntry 730-737). Expected rows need the Machine change that mirrors both (sillsdev/machine#665).
+#
+# Cell allomorphenv (folded from bad-data-allomorph-environment-skipped-segment, fpc#74, wave-2026-12-10): letters a→l, k→n, m→p, q→r, y→w, ids suffixed _allomorphenv. The text below is its own header, in its own letters' source spelling.
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme). Root ka's
+# only required environment names it, so that environment is dropped and logged (HCLoader.LoadRootAllomorph:
+# IsValidEnvironment is false, InvalidEnvironment, nothing added) and ka has no environment: it applies anywhere.
+# Root ma requires a following y, which a bare word never has, so it never parses alone: the control. The expected
+# rows need the Machine change that makes the loader skip and warn the same way (sillsdev/machine#665).
+#
+# Cell classmember (folded from bad-data-class-skipped-member, fpc#74, wave-2026-12-10): letters a→x, e→z, q→à, y→á, ids suffixed _classmember. The text below is its own header, in its own letters' source spelling.
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme) and drops
+# every segment class that lists it, whole (HCLoader.TryLoadNaturalClass). Class ncDup lists dup and e. The rule
+# prAE (a becomes e before ncDup) therefore loses its environment node and applies before anything. Had the class
+# kept its survivor e, prAE would apply only before e. The expected rows need the Machine change that makes the
+# loader skip and warn the same way (sillsdev/machine#665).
+#
+# Cell switch (folded from bad-data-metathesis-skipped-switch, fpc#74, wave-2026-12-10): letters a→â, q→ã, t→ä, u→å, v→æ, ids suffixed _switch. The text below is its own header, in its own letters' source spelling.
+# Bad project data: the grammar as the project holds it, parsed as FieldWorks parses it once its loader bugs are fixed (docs/adr/0010).
+# The phoneme dup repeats the spelling a of an earlier phoneme, so HCLoader skips it (DuplicateGrapheme). Metathesis
+# rule mrLost names it as a switch, so it loses that switch context and is dropped, because a rule without both
+# switch groups throws when applied (sillsdev/FieldWorks#1274). mrKept swaps u and v and is the control. The load must
+# survive and mrKept must still apply. The expected rows need the Machine change that makes the loader drop it the
+# same way (sillsdev/machine#665).
 language: BadDataRuleNodeSkippedSegment
-inspired_by: ["a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so rule nodes name a skipped phoneme"]
+inspired_by:
+  - a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so rule nodes name a skipped phoneme
+  - a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so an affix allomorph environment and lexicon forms name a skipped phoneme
+  - a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so an allomorph environment names a skipped phoneme
+  - a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so a natural class lists a skipped phoneme
+  - a FieldWorks project whose phoneme repeats an earlier phoneme's spelling, so a metathesis switch names a skipped phoneme
 sources:
-  - "FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRewriteRule"
-  - "sillsdev/machine#665"
-  - "sillsdev/PanGloss#640"
-requires: [phonology]
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRewriteRule
+  - sillsdev/machine#665
+  - sillsdev/PanGloss#640
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme), GetValidEnvironments, LoadLexEntry and AddEntry
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadRootAllomorph
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and TryLoadNaturalClass
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable (DuplicateGrapheme) and LoadMetathesisRule
+  - sillsdev/FieldWorks#1274
+requires:
+  - phonology
 words:
-  - word: "ey"
-    note: >-
-      Root ay. prEnv lost its dup node and keeps y, so a becomes e before y.
+  - word: ey
+    note: '[cell rulenode] Root ay. prEnv lost its dup node and keeps y, so a becomes e before y.'
     parses:
-      - signature: "R1|ey"
-        rules: [prEnv]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "ay"
-    note: >-
-      Root ay unrewritten. A rule dropped whole would leave it a parse, so this word fails only if prEnv survived.
+      - signature: R1|ey
+        rules:
+          - prEnv
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: ay
+    note: '[cell rulenode] Root ay unrewritten. A rule dropped whole would leave it a parse, so this word fails only if prEnv survived.'
     expect_fail: true
-    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "a"
-    note: >-
-      Root a. Nothing follows, so the kept y still blocks prEnv. A rule that lost its whole environment would rewrite it.
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: a
+    note: '[cell rulenode] Root a. Nothing follows, so the kept y still blocks prEnv. A rule that lost its whole environment would rewrite it.'
     parses:
-      - signature: "R2|a"
+      - signature: R2|a
         rules: []
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "e"
-    note: >-
-      No root spells e. An environment-free prEnv would turn root a into e, so this word fails only if the y survived.
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: e
+    note: '[cell rulenode] No root spells e. An environment-free prEnv would turn root a into e, so this word fails only if the y survived.'
     expect_fail: true
-    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "us"
-    note: >-
-      Root ut. prLhs lost its dup node and keeps t, so t becomes s.
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: us
+    note: '[cell rulenode] Root ut. prLhs lost its dup node and keeps t, so t becomes s.'
     parses:
-      - signature: "R3|us"
-        rules: [prLhs]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "ut"
-    note: >-
-      Root ut unrewritten. A rule dropped whole would leave it a parse.
+      - signature: R3|us
+        rules:
+          - prLhs
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: ut
+    note: '[cell rulenode] Root ut unrewritten. A rule dropped whole would leave it a parse.'
     expect_fail: true
-    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "ui"
-    note: >-
-      Root uo. prRhs lost its dup node and keeps i, so o becomes i.
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: ui
+    note: '[cell rulenode] Root uo. prRhs lost its dup node and keeps i, so o becomes i.'
     parses:
-      - signature: "R4|ui"
-        rules: [prRhs]
-        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
-  - word: "uo"
-    note: >-
-      Root uo unrewritten. A rule dropped whole would leave it a parse.
+      - signature: R4|ui
+        rules:
+          - prRhs
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: uo
+    note: '[cell rulenode] Root uo unrewritten. A rule dropped whole would leave it a parse.'
     expect_fail: true
-    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept"]
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept
+  - word: dbh
+    note: '[cell affixenv] Suffix -t with nothing after it: its valid environment (right y) fails, so it parses only if the dropped broken environment left the allomorph unconstrained.'
+    parses:
+      - signature: R1_affixenv+SFXT_affixenv|dbh
+        rules:
+          - mrSfxT_affixenv
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none
+  - word: dbhj
+    note: '[cell affixenv] Suffix -t before the outer suffix -y, where the valid environment holds.'
+    parses:
+      - signature: R1_affixenv+SFXT_affixenv+SFXY_affixenv|dbhj
+        rules:
+          - mrSfxT_affixenv
+          - mrSfxY_affixenv
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none
+  - word: dbd
+    note: '[cell affixenv] Control: suffix -k keeps its one valid environment (right y), so it does not apply word-finally.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none
+  - word: dbdj
+    note: '[cell affixenv] Control: suffix -k applies before the outer suffix -y.'
+    parses:
+      - signature: R1_affixenv+SFXK_affixenv+SFXY_affixenv|dbdj
+        rules:
+          - mrSfxK_affixenv
+          - mrSfxY_affixenv
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none
+  - word: fb
+    note: '[cell affixenv] Root R2 parses by its valid allomorph ma, so only the unsegmentable allomorph qa was dropped.'
+    parses:
+      - signature: R2_affixenv|fb
+        rules: []
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: gb
+    note: '[cell affixenv] Allomorph qa cannot be segmented, so it was dropped and the word is skipped. Respelling dup as z q makes qa a word of R2, so this catches a loader that keeps the skipped definition''s second spelling.'
+    expect_skip: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: dg
+    note: '[cell affixenv] The only allomorph of R3 cannot be segmented, so the entry was dropped and the word is skipped. Respelling dup as z q makes kq a word of R3.'
+    expect_skip: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped
+  - word: nl
+    note: '[cell allomorphenv] The environment that named the skipped phoneme is dropped, so root ka parses alone. Kept and unsatisfiable, or with its allomorph dropped, it would not.'
+    parses:
+      - signature: R1_allomorphenv|nl
+        rules: []
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped
+  - word: pl
+    note: '[cell allomorphenv] Root ma requires a following y that a bare word lacks, so it has no parse. This pins that only the broken environment is dropped, not every environment.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped
+  - word: zá
+    note: '[cell classmember] Root ay before y. The class is gone, so prAE applies before y as before anything else.'
+    parses:
+      - signature: R2_classmember|zá
+        rules:
+          - prAE_classmember
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: zz
+    note: '[cell classmember] Root ae. prAE applies before e, which the surviving member would also allow, so this word alone cannot tell the two readings apart.'
+    parses:
+      - signature: R1_classmember|zz
+        rules:
+          - prAE_classmember
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: z
+    note: '[cell classmember] Root a at the end of the word. prAE applies with nothing after it, which only an environment-free rule allows.'
+    parses:
+      - signature: R3_classmember|z
+        rules:
+          - prAE_classmember
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: xá
+    note: '[cell classmember] Root ay unrewritten. prAE is obligatory before y once its environment is dropped, so this is no surface form. A class that kept e would leave it a parse.'
+    expect_fail: true
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: x
+    note: '[cell classmember] Root a unrewritten. An environment-free prAE rewrites it, so it is no surface form.'
+    expect_fail: true
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: xz
+    note: '[cell classmember] Root ae unrewritten: prAE changes its a, so it is no surface form.'
+    expect_fail: true
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole'
+  - word: æå
+    note: '[cell switch] Root uv. mrKept swaps u and v, so the grammar still applies its other metathesis rule.'
+    parses:
+      - signature: R1_switch|æå
+        rules:
+          - mrKept_switch
+        exercises:
+          - MetathesisRule
+  - word: åæ
+    note: '[cell switch] Root uv unswapped. mrKept is obligatory, so this is no surface form.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: âä
+    note: '[cell switch] Root at. mrLost would swap the skipped phoneme with t, and it is gone: the word is unchanged.'
+    parses:
+      - signature: R2_switch|âä
+        rules: []
+        exercises:
+          - MetathesisRule > switch naming a skipped segment drops the rule
+  - word: äâ
+    note: '[cell switch] Root ta, the other order of the same two letters; also unchanged.'
+    parses:
+      - signature: R3_switch|äâ
+        rules: []
+        exercises:
+          - MetathesisRule > switch naming a skipped segment drops the rule

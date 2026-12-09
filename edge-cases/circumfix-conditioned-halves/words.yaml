@@ -1,80 +1,184 @@
 # Graduation rechecks complete word/status/signature multiplicities and rule traces.
 # Earlier provenance comments below describe the original authoring history.
+#
+# Cell crossprod (folded from circumfix-cross-product-and-infix-drop, fpc#74, wave-2026-12-10): letters a→f, b→g, d→h, i→j, m→q, n→r, p→s, t→v, u→w, ids suffixed _crossprod. The text below is its own header, in its own letters' source spelling.
+# Graduation rechecks complete word/status/signature multiplicities and rule traces.
+# Earlier provenance comments below describe the original authoring history.
+# RECONCILED 2026-08-31: rust/tools/oracle-conformance.ps1's hc-conformance.exe self-check PASSED
+# against every word below (signature AND traced rules: both matched). Any older "NOT the C#
+# founding oracle" / "Oracle: pangloss" sentence elsewhere in this file's own header describes how
+# it was originally authored, not its current verification status -- superseded by the marker above.
+# Synthetic construct-shaped mimic -- see STAGING.md and grammar.xml's own header comment. Oracle:
+# pangloss (`pg_parse::Morpher`, driven directly -- see STAGING.md's "Verification" section), NOT the
+# C# founding oracle -- authored and verified against this repo's own Rust engine only. Signatures
+# below are transcribed verbatim from that run, not hand-derived.
+#
+# Cell slot (folded from circumfix-in-template-slot, fpc#74, wave-2026-12-10): letters a→x, d→à, e→á, i→â, l→ã, m→ä, n→å, o→æ, t→ç, u→è, ids suffixed _slot. The text below is its own header, in its own letters' source spelling.
+# Graduation rechecks complete word/status/signature multiplicities and rule traces.
+# Earlier provenance comments below describe the original authoring history.
+# RECONCILED 2026-08-31: rust/tools/oracle-conformance.ps1's hc-conformance.exe self-check PASSED
+# against every word below (signature AND traced rules: both matched). Any older "NOT the C#
+# founding oracle" / "Oracle: pangloss" sentence elsewhere in this file's own header describes how
+# it was originally authored, not its current verification status -- superseded by the marker above.
+# Synthetic construct-shaped mimic -- see STAGING.md and grammar.xml's own header comment. Oracle:
+# C# founding oracle (SIL.Machine.Morphology.HermitCrab.Tool / hc.dll, via
+# machine/conformance/adapters/hc-dotnet-wrapper.sh) AND pangloss (`pg_parse::Morpher`, driven
+# directly), cross-checked to agree -- see STAGING.md's "Verification" section for both runs.
 language: CircumfixConditionedHalves
-inspired_by: ["synthetic circumfix cross-product with live per-side V/C conditioning (not modeling any real language)"]
+inspired_by:
+  - synthetic circumfix cross-product with live per-side V/C conditioning (not modeling any real language)
+  - synthetic circumfix-cross-product and infix-with-drop probe (not modeling any real language)
+  - synthetic template-slot circumfix probe (not modeling any real language)
 sources:
-  - "docs/research/circumfix-cross-product-loading.md"
+  - docs/research/circumfix-cross-product-loading.md
+  - docs/research/circumfix-composite-precedence-census.md
+  - template-slot circumfix containment regression
 requires: []
-fieldworks_producible_notes: >-
-  This is the IsCircumfix() cross-product shape (HCLoader.cs:1051-1082): one prefix-half allomorph x
-  suffix-half allomorph pairing per MorphologicalSubrule, with each half's phonological context
-  embedded as literal mandatory pattern nodes inside the ONE shared stem Lhs (HCLoader.cs:1289-1290
-  for the prefix-side first segment, :1298-1299 for the suffix-side last segment), never as a
-  RequiredEnvironments element. The earlier encoding of this fixture stacked two separate
-  RequiredEnvironments/Environment entries on one MorphologicalSubrule to gate each half; that shape
-  has no HCLoader code path (LoadCircumfixAffixProcessAllomorph, HCLoader.cs:1273-1332, calls
-  hcAllo.Environments.Add at most once, :1322) and was dropped 2026-09-16 as unproducible.
+fieldworks_producible_notes: 'This is the IsCircumfix() cross-product shape (HCLoader.cs:1051-1082): one prefix-half allomorph x suffix-half allomorph pairing per MorphologicalSubrule, with each half''s phonological context embedded as literal mandatory pattern nodes inside the ONE shared stem Lhs (HCLoader.cs:1289-1290 for the prefix-side first segment, :1298-1299 for the suffix-side last segment), never as a RequiredEnvironments element. The earlier encoding of this fixture stacked two separate RequiredEnvironments/Environment entries on one MorphologicalSubrule to gate each half; that shape has no HCLoader code path (LoadCircumfixAffixProcessAllomorph, HCLoader.cs:1273-1332, calls hcAllo.Environments.Add at most once, :1322) and was dropped 2026-09-16 as unproducible.'
 words:
   - word: aa
-    note: "ROOTAA bare, no mrCirc applied -- a plain control."
+    note: '[cell halves] ROOTAA bare, no mrCirc applied -- a plain control.'
     parses:
-      - signature: "ROOTAA|aa"
+      - signature: ROOTAA|aa
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: puaamo
-    note: "ROOTAA + mrCirc's subVV (prefix pu-, suffix -mo) -- a V-initial, V-final stem satisfies subVV's own embedded first-segment [V] and last-segment [V] stem-pattern gates."
+    note: '[cell halves] ROOTAA + mrCirc''s subVV (prefix pu-, suffix -mo) -- a V-initial, V-final stem satisfies subVV''s own embedded first-segment [V] and last-segment [V] stem-pattern gates.'
     parses:
-      - signature: "CIRC+ROOTAA|puaamo"
-        rules: [mrCirc]
+      - signature: CIRC+ROOTAA|puaamo
+        rules:
+          - mrCirc
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: puabzo
-    note: "ROOTAB + mrCirc's subVC (prefix pu-, suffix -zo) -- a V-initial, C-final stem satisfies subVC's own embedded first-segment [V] and last-segment [C] stem-pattern gates."
+    note: '[cell halves] ROOTAB + mrCirc''s subVC (prefix pu-, suffix -zo) -- a V-initial, C-final stem satisfies subVC''s own embedded first-segment [V] and last-segment [C] stem-pattern gates.'
     parses:
-      - signature: "CIRC+ROOTAB|puabzo"
-        rules: [mrCirc]
+      - signature: CIRC+ROOTAB|puabzo
+        rules:
+          - mrCirc
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kibamo
-    note: "ROOTBA + mrCirc's subCV (prefix ki-, suffix -mo) -- a C-initial, V-final stem satisfies subCV's own embedded first-segment [C] and last-segment [V] stem-pattern gates."
+    note: '[cell halves] ROOTBA + mrCirc''s subCV (prefix ki-, suffix -mo) -- a C-initial, V-final stem satisfies subCV''s own embedded first-segment [C] and last-segment [V] stem-pattern gates.'
     parses:
-      - signature: "CIRC+ROOTBA|kibamo"
-        rules: [mrCirc]
+      - signature: CIRC+ROOTBA|kibamo
+        rules:
+          - mrCirc
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kibbzo
-    note: "ROOTBB + mrCirc's subCC (prefix ki-, suffix -zo) -- a C-initial, C-final stem satisfies subCC's own embedded first-segment [C] and last-segment [C] stem-pattern gates."
+    note: '[cell halves] ROOTBB + mrCirc''s subCC (prefix ki-, suffix -zo) -- a C-initial, C-final stem satisfies subCC''s own embedded first-segment [C] and last-segment [C] stem-pattern gates.'
     parses:
-      - signature: "CIRC+ROOTBB|kibbzo"
-        rules: [mrCirc]
+      - signature: CIRC+ROOTBB|kibbzo
+        rules:
+          - mrCirc
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: pubbmo
-    note: >-
-      Over-generation control: subVV's literal affixes (pu-...-mo) wrapped around a C-initial,
-      C-final stem, which satisfies neither of subVV's embedded [V] stem-pattern gates -- must not
-      parse. No other subrule shares the literal pu-...-mo affix pair.
+    note: '[cell halves] Over-generation control: subVV''s literal affixes (pu-...-mo) wrapped around a C-initial, C-final stem, which satisfies neither of subVV''s embedded [V] stem-pattern gates -- must not parse. No other subrule shares the literal pu-...-mo affix pair.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: puabmo
-    note: >-
-      Over-generation control: subVV's literal affixes (pu-...-mo) wrapped around a V-initial,
-      C-final stem -- only the first-segment [V] gate holds, the last-segment [V] gate does not, so
-      this must still fail (proves the stem pattern requires BOTH embedded gates, not just one).
+    note: '[cell halves] Over-generation control: subVV''s literal affixes (pu-...-mo) wrapped around a V-initial, C-final stem -- only the first-segment [V] gate holds, the last-segment [V] gate does not, so this must still fail (proves the stem pattern requires BOTH embedded gates, not just one).'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: aamo
-    note: "Structurally invalid control -- missing the required leading prefix material entirely."
+    note: '[cell halves] Structurally invalid control -- missing the required leading prefix material entirely.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: gfvjh
+    note: '[cell crossprod] ROOT bare, no mrCross/mrInfixDrop applied -- a plain control.'
+    parses:
+      - signature: ROOT_crossprod|gfvjh
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: sfgfvjhfr
+    note: '[cell crossprod] ROOT + mrCross''s subCrossAA (prefix pa-, suffix -an) -- cross-product cell 1 of 4.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    parses:
+      - signature: CROSS_crossprod+ROOT_crossprod|sfgfvjhfr
+        rules:
+          - mrCross_crossprod
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: sfgfvjhjr
+    note: '[cell crossprod] ROOT + mrCross''s subCrossAB (prefix pa-, suffix -in) -- cross-product cell 2 of 4.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    parses:
+      - signature: CROSS_crossprod+ROOT_crossprod|sfgfvjhjr
+        rules:
+          - mrCross_crossprod
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: qfgfvjhfr
+    note: '[cell crossprod] ROOT + mrCross''s subCrossBA (prefix ma-, suffix -an): cross-product cell 3 of 4, declared 3rd (non-first) among mrCross''s 4 subrules, echoing census C1''s own "declared later" reachability concern.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    parses:
+      - signature: CROSS_crossprod+ROOT_crossprod|qfgfvjhfr
+        rules:
+          - mrCross_crossprod
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: qfgfvjhjr
+    note: '[cell crossprod] ROOT + mrCross''s subCrossBB (prefix ma-, suffix -in): cross-product cell 4 of 4, declared last -- a lowering that mapped 2 prefix allomorphs and 2 suffix allomorphs onto only 2+2 independent subrules rather than a true 2x2 product would still produce the other 3 words correctly but miss this one outright.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    parses:
+      - signature: CROSS_crossprod+ROOT_crossprod|qfgfvjhjr
+        rules:
+          - mrCross_crossprod
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: gwqfv
+    note: '[cell crossprod] ROOT + mrInfixDrop''s one subrule: "b" (Copy idP0) + "um" (interior insert) + "at" (Copy idP1) -- idP2 ("id") is never copied, so the rule genuinely drops LHS material while classifying Role::Infix (not a misclassified circumfix). The companion test file (`rust/crates/pg-foma/tests/circumfix_cross_product_and_infix_drop_candidate_selection.rs`) shows this surface is reachable through `build_structural_composites`; the rule is a structural candidate and is excluded from pre-expansion so candidate ownership is unique.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    parses:
+      - signature: ROOT_crossprod+INFIXDROP_crossprod|gwqfv
+        rules:
+          - mrInfixDrop_crossprod
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: sjhfvfr
+    note: '[cell crossprod] Structurally-invalid negative control: does not begin with either mrCross prefix ("pa"/ "ma"), so no subrule can peel it and no other analysis applies either.'
+    provenance: docs/research/circumfix-composite-precedence-census.md
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãæàâ
+    note: '[cell slot] ROOT bare, no template slot filled (slotMain is optional) -- a plain control.'
+    parses:
+      - signature: ROOT_slot|ãæàâ
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: çxãæàâáå
+    note: '[cell slot] ROOT + mrCircum occupying templateMain''s slotMain: leading InsertSegments("ta") + one CopyFromInput + trailing InsertSegments("en") -- classifies Role::CircumfixPrefix. This is the fixture''s actual pin: a circumfix rule reachable ONLY through an AffixTemplate Slot, a shape no existing fixture exercises. The regression pins that every backend proposes the complete two-sided circumfix rather than dropping either insertion half.'
+    provenance: template-slot circumfix containment regression
+    parses:
+      - signature: CIRCUM_slot+ROOT_slot|çxãæàâáå
+        rules:
+          - mrCircum_slot
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: äèãæàâ
+    note: '[cell slot] ROOT + mrOrdPfx occupying the SAME templateMain slot with an ORDINARY (non-discontinuous) prefix -- the control proving templateMain itself is reachable and correct on every backend when the occupying rule isn''t a circumfix.'
+    provenance: template-slot circumfix containment regression
+    parses:
+      - signature: ORDPFX_slot+ROOT_slot|äèãæàâ
+        rules:
+          - mrOrdPfx_slot
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: áåãæàâ
+    note: '[cell slot] Negative control: the circumfix''s trailing material ("en") alone, with no matching leading "ta" and no mrOrdPfx prefix either -- no subrule of any rule in templateMain''s slot produces this shape (a circumfix''s two pieces are inseparable within one subrule application), so it has no valid derivation.'
+    provenance: template-slot circumfix containment regression
+    expect_fail: true
+    blocked_by:
+      - mrCircum_slot
+      - mrOrdPfx_slot
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'

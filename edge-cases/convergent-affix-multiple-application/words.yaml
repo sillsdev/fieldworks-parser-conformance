@@ -1,172 +1,1524 @@
+#
+# Cell zeroderiv (folded from convergent-zero-derivation-identity, fpc#74, wave-2026-12-10): letters a→b, i→d, k→f, m→g, s→h, t→j, u→l, x→o, ids suffixed _zeroderiv. The text below is its own header, in its own letters' source spelling.
+#
+# Cell compound (folded from convergent-compound-homophonous-suffixes, fpc#74, wave-2026-12-10): letters a→p, i→q, k→r, m→v, s→w, t→z, u→à, ids suffixed _compound. The text below is its own header, in its own letters' source spelling.
+#
+# Cell reduplication (folded from convergent-homophonous-suffix-reduplication, fpc#74, wave-2026-12-10): letters a→á, i→â, k→ã, m→ä, n→å, s→æ, t→ç, u→è, x→é, ids suffixed _reduplication. The text below is its own header, in its own letters' source spelling.
 language: ConvergentAffixMultipleApplication
-inspired_by: ["synthetic iterable suffixes that are homophonous with one-shot suffixes of other categories (not modeling any real language)"]
-sources: ["sillsdev/machine#653", "PanGloss issue 477", "PanGloss issue 481", "PanGloss PR 480", "PanGloss issue 470", "PanGloss PR 476", "FieldWorks LT-22699", "FieldWorks PR #1263 @ 0ead571c (HCLoader.cs 131-138 and 970-971)"]
+inspired_by:
+  - synthetic iterable suffixes that are homophonous with one-shot suffixes of other categories (not modeling any real language)
+  - synthetic zero derivation (conversion) between noun and verb beside homophonous overt suffixes (not modeling any real language)
+  - synthetic noun-noun and verb-noun compounds under homophonous category-changing suffixes (not modeling any real language)
+  - synthetic CV reduplication prefix beside homophonous category-changing suffixes (not modeling any real language)
+sources:
+  - sillsdev/machine#653
+  - PanGloss issue 477
+  - PanGloss issue 481
+  - PanGloss PR 480
+  - PanGloss issue 470
+  - PanGloss PR 476
+  - FieldWorks LT-22699
+  - 'FieldWorks PR #1263 @ 0ead571c (HCLoader.cs 131-138 and 970-971)'
+  - FieldWorks HCLoader.cs null-affix form table
+  - FieldWorks HCLoader.cs LoadEndoCompoundingRule
+  - FieldWorks HCLoader.cs LoadReduplicationPatterns
 requires: []
-fieldworks_producible_notes: >-
-  Four suffixes share the form ta. The noun-to-noun one may apply twice and the verb-to-verb one three
-  times; the two category-changing ones apply once. FieldWorks writes a per-affix count from the
-  HC/AffixRules/AffixRule maxApps parser setting (HCLoader.cs 131-138 and 970-971 at FieldWorks PR #1263 @
-  0ead571c65df55e88525fe19a1a20e1d1ffe0054, unmerged: re-point on merge). The phonemes carry no
-  phonological features.
+fieldworks_producible_notes: 'Four suffixes share the form ta. The noun-to-noun one may apply twice and the verb-to-verb one three times; the two category-changing ones apply once. FieldWorks writes a per-affix count from the HC/AffixRules/AffixRule maxApps parser setting (HCLoader.cs 131-138 and 970-971 at FieldWorks PR #1263 @ 0ead571c65df55e88525fe19a1a20e1d1ffe0054, unmerged: re-point on merge). The phonemes carry no phonological features. | Three null affixes (noun to verb, verb to noun, noun to noun) each insert only the boundary pair +∅, the shape FieldWorks writes for an affix whose form is ∅. Un-applying one maps a shape to itself, so every other rule is tried again on an unchanged shape under a different rule history. The two -ti suffixes are homophonous and differ in category. The phonemes carry no phonological features. | Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous
+  derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The two compounding rules are the endocentric shape the loader writes: head and non-head are any one or more segments, joined by the + boundary; the noun-noun rule is right-headed and carries the compound maxApps setting, the verb-noun rule is left-headed. The phonemes carry no phonological features. | Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The prefix is the reduplication bracket pattern [C^1][V^1] / _ [C^1][V^1], which the loader turns into two copies of the same input parts. The two agreement suffixes sit in one optional slot of a verb template and are not in the stratum''s rule list, as the loader places inflectional slot affixes. The phonemes carry no phonological features. Affix forms are inserted with the + boundary, as the loader does.'
 words:
   - word: kat
-    note: "Bare noun root control."
+    note: '[cell multiple] Bare noun root control.'
     parses:
-      - signature: "KAT|kat"
+      - signature: KAT|kat
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: katta
-    note: "The two noun-taking -ta suffixes."
+    note: '[cell multiple] The two noun-taking -ta suffixes.'
     parses:
-      - signature: "KAT+TANN|kat+?ta"
-        rules: [taNN]
-      - signature: "KAT+TANV|kat+?ta"
-        rules: [taNV]
+      - signature: KAT+TANN|kat+?ta
+        rules:
+          - taNN
+      - signature: KAT+TANV|kat+?ta
+        rules:
+          - taNV
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kattata
-    note: "The iterable noun -ta twice, or one -ta of each category chain."
+    note: '[cell multiple] The iterable noun -ta twice, or one -ta of each category chain.'
     parses:
-      - signature: "KAT+TANN+TANV|kat+?ta+?ta"
-        rules: [taNN, taNV]
-      - signature: "KAT+TANN|kat+?ta+?ta"
-        rules: [taNN]
-      - signature: "KAT+TANV+TAVN|kat+?ta+?ta"
-        rules: [taNV, taVN]
-      - signature: "KAT+TANV+TAVV|kat+?ta+?ta"
-        rules: [taNV, taVV]
+      - signature: KAT+TANN+TANV|kat+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+      - signature: KAT+TANN|kat+?ta+?ta
+        rules:
+          - taNN
+      - signature: KAT+TANV+TAVN|kat+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+      - signature: KAT+TANV+TAVV|kat+?ta+?ta
+        rules:
+          - taNV
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: kattatata
-    note: "Three -ta: the noun -ta stops at two applications, on every path that reaches the shape."
+    note: '[cell multiple] Three -ta: the noun -ta stops at two applications, on every path that reaches the shape.'
     parses:
-      - signature: "KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVV]
-      - signature: "KAT+TANN+TANV|kat+?ta+?ta+?ta"
-        rules: [taNN, taNV]
-      - signature: "KAT+TANV+TAVN+TANN|kat+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "KAT+TANV+TAVV+TAVN|kat+?ta+?ta+?ta"
-        rules: [taNV, taVN, taVV]
-      - signature: "KAT+TANV+TAVV|kat+?ta+?ta+?ta"
-        rules: [taNV, taVV]
+      - signature: KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVV
+      - signature: KAT+TANN+TANV|kat+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+      - signature: KAT+TANV+TAVN+TANN|kat+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: KAT+TANV+TAVV+TAVN|kat+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+          - taVV
+      - signature: KAT+TANV+TAVV|kat+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: kattatatata
-    note: "Four -ta: both counts are counted per path."
+    note: '[cell multiple] Four -ta: both counts are counted per path.'
     parses:
-      - signature: "KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "KAT+TANN+TANV+TAVV+TAVN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN, taVV]
-      - signature: "KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVV]
-      - signature: "KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVV]
-      - signature: "KAT+TANV+TAVN+TANN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "KAT+TANV+TAVV+TAVN+TANN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN, taVV]
-      - signature: "KAT+TANV+TAVV+TAVN|kat+?ta+?ta+?ta+?ta"
-        rules: [taNV, taVN, taVV]
-      - signature: "KAT+TANV+TAVV|kat+?ta+?ta+?ta+?ta"
-        rules: [taNV, taVV]
+      - signature: KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: KAT+TANN+TANV+TAVN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: KAT+TANN+TANV+TAVV+TAVN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+          - taVV
+      - signature: KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVV
+      - signature: KAT+TANN+TANV+TAVV|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVV
+      - signature: KAT+TANV+TAVN+TANN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: KAT+TANV+TAVV+TAVN+TANN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+          - taVV
+      - signature: KAT+TANV+TAVV+TAVN|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+          - taVV
+      - signature: KAT+TANV+TAVV|kat+?ta+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: sum
-    note: "Bare verb root control."
+    note: '[cell multiple] Bare verb root control.'
     parses:
-      - signature: "SUM|sum"
+      - signature: SUM|sum
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: sumta
-    note: "The two verb-taking -ta suffixes."
+    note: '[cell multiple] The two verb-taking -ta suffixes.'
     parses:
-      - signature: "SUM+TAVN|sum+?ta"
-        rules: [taVN]
-      - signature: "SUM+TAVV|sum+?ta"
-        rules: [taVV]
+      - signature: SUM+TAVN|sum+?ta
+        rules:
+          - taVN
+      - signature: SUM+TAVV|sum+?ta
+        rules:
+          - taVV
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: sumtata
-    note: "The iterable verb -ta twice, or a category chain."
+    note: '[cell multiple] The iterable verb -ta twice, or a category chain.'
     parses:
-      - signature: "SUM+TAVN+TANN|sum+?ta+?ta"
-        rules: [taNN, taVN]
-      - signature: "SUM+TAVN+TANV|sum+?ta+?ta"
-        rules: [taNV, taVN]
-      - signature: "SUM+TAVV+TAVN|sum+?ta+?ta"
-        rules: [taVN, taVV]
-      - signature: "SUM+TAVV|sum+?ta+?ta"
-        rules: [taVV]
+      - signature: SUM+TAVN+TANN|sum+?ta+?ta
+        rules:
+          - taNN
+          - taVN
+      - signature: SUM+TAVN+TANV|sum+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+      - signature: SUM+TAVV+TAVN|sum+?ta+?ta
+        rules:
+          - taVN
+          - taVV
+      - signature: SUM+TAVV|sum+?ta+?ta
+        rules:
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: sumtatata
-    note: "Three -ta from the verb root; the verb -ta may reach three."
+    note: '[cell multiple] Three -ta from the verb root; the verb -ta may reach three.'
     parses:
-      - signature: "SUM+TAVN+TANN+TANV|sum+?ta+?ta+?ta"
-        rules: [taNN, taNV, taVN]
-      - signature: "SUM+TAVN+TANN|sum+?ta+?ta+?ta"
-        rules: [taNN, taVN]
-      - signature: "SUM+TAVN+TANV+TAVV|sum+?ta+?ta+?ta"
-        rules: [taNV, taVN, taVV]
-      - signature: "SUM+TAVV+TAVN+TANN|sum+?ta+?ta+?ta"
-        rules: [taNN, taVN, taVV]
-      - signature: "SUM+TAVV+TAVN+TANV|sum+?ta+?ta+?ta"
-        rules: [taNV, taVN, taVV]
-      - signature: "SUM+TAVV+TAVN|sum+?ta+?ta+?ta"
-        rules: [taVN, taVV]
-      - signature: "SUM+TAVV|sum+?ta+?ta+?ta"
-        rules: [taVV]
+      - signature: SUM+TAVN+TANN+TANV|sum+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taNV
+          - taVN
+      - signature: SUM+TAVN+TANN|sum+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taVN
+      - signature: SUM+TAVN+TANV+TAVV|sum+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+          - taVV
+      - signature: SUM+TAVV+TAVN+TANN|sum+?ta+?ta+?ta
+        rules:
+          - taNN
+          - taVN
+          - taVV
+      - signature: SUM+TAVV+TAVN+TANV|sum+?ta+?ta+?ta
+        rules:
+          - taNV
+          - taVN
+          - taVV
+      - signature: SUM+TAVV+TAVN|sum+?ta+?ta+?ta
+        rules:
+          - taVN
+          - taVV
+      - signature: SUM+TAVV|sum+?ta+?ta+?ta
+        rules:
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: takat
-    note: "The -ta rules are suffixes."
+    note: '[cell multiple] The -ta rules are suffixes.'
     expect_fail: true
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: kattasu
-    note: "-su needs a verb, so the -ta below it is the verbalizer."
+    note: '[cell multiple] -su needs a verb, so the -ta below it is the verbalizer.'
     parses:
-      - signature: "KAT+TANV+SU|kat+?ta+?su"
-        rules: [su, taNV]
+      - signature: KAT+TANV+SU|kat+?ta+?su
+        rules:
+          - su
+          - taNV
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kattatasu
-    note: "Two -ta under -su."
+    note: '[cell multiple] Two -ta under -su.'
     parses:
-      - signature: "KAT+TANN+TANV+SU|kat+?ta+?ta+?su"
-        rules: [su, taNN, taNV]
-      - signature: "KAT+TANV+TAVV+SU|kat+?ta+?ta+?su"
-        rules: [su, taNV, taVV]
+      - signature: KAT+TANN+TANV+SU|kat+?ta+?ta+?su
+        rules:
+          - su
+          - taNN
+          - taNV
+      - signature: KAT+TANV+TAVV+SU|kat+?ta+?ta+?su
+        rules:
+          - su
+          - taNV
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: sumtasu
-    note: "Only the verb-to-verb -ta leaves a verb for -su."
+    note: '[cell multiple] Only the verb-to-verb -ta leaves a verb for -su.'
     parses:
-      - signature: "SUM+TAVV+SU|sum+?ta+?su"
-        rules: [su, taVV]
+      - signature: SUM+TAVV+SU|sum+?ta+?su
+        rules:
+          - su
+          - taVV
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: sumtatasu
-    note: "Two -ta under -su from the verb root."
+    note: '[cell multiple] Two -ta under -su from the verb root.'
     parses:
-      - signature: "SUM+TAVN+TANV+SU|sum+?ta+?ta+?su"
-        rules: [su, taNV, taVN]
-      - signature: "SUM+TAVV+SU|sum+?ta+?ta+?su"
-        rules: [su, taVV]
+      - signature: SUM+TAVN+TANV+SU|sum+?ta+?ta+?su
+        rules:
+          - su
+          - taNV
+          - taVN
+      - signature: SUM+TAVV+SU|sum+?ta+?ta+?su
+        rules:
+          - su
+          - taVV
     exercises:
-      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: sumsu
-    note: "-su directly on the verb root."
+    note: '[cell multiple] -su directly on the verb root.'
     parses:
-      - signature: "SUM+SU|sum+?su"
-        rules: [su]
+      - signature: SUM+SU|sum+?su
+        rules:
+          - su
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbj
+    note: '[cell zeroderiv] Noun root: every chain of distinct null affixes the categories allow.'
+    parses:
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?∅?+?∅?
+        rules:
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|fbj+?∅?+?∅?
+        rules:
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv|fbj+?∅?
+        rules:
+          - zNN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?∅?+?∅?
+        rules:
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?∅?
+        rules:
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv|fbj+?∅?
+        rules:
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv|fbj
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: hlg
+    note: '[cell zeroderiv] Verb root: the null chains must start with the nominalizer.'
+    parses:
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?∅?+?∅?+?∅?
+        rules:
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|hlg+?∅?+?∅?
+        rules:
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv|hlg+?∅?+?∅?
+        rules:
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv|hlg+?∅?
+        rules:
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv|hlg
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjjd
+    note: '[cell zeroderiv] One overt -ti placed at every point of each null chain.'
+    parses:
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|fbj+?jd+?∅?+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|fbj+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv|fbj+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|fbj+?jd+?∅?+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|fbj+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|fbj+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv|fbj+?jd
+        rules:
+          - tiN_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|fbj+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?∅?+?jd+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|fbj+?∅?+?∅?+?jd
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?jd+?∅?+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?jd+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|fbj+?∅?+?jd
+        rules:
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: hlgjd
+    note: '[cell zeroderiv] The same from the verb root.'
+    parses:
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?∅?+?∅?+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|hlg+?jd+?∅?+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?∅?+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|hlg+?jd+?∅?
+        rules:
+          - tiV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv|hlg+?jd
+        rules:
+          - tiV_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?∅?+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv|hlg+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|hlg+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|hlg+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|hlg+?∅?+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv|hlg+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|hlg+?∅?+?∅?+?∅?+?jd
+        rules:
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|hlg+?∅?+?∅?+?jd
+        rules:
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjjdjd
+    note: '[cell zeroderiv] Both -ti suffixes; a null verbalizer must stand between them.'
+    parses:
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|fbj+?jd+?∅?+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|fbj+?jd+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|fbj+?jd+?∅?+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|fbj+?jd+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|fbj+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv|fbj+?∅?+?jd+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|fbj+?∅?+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?∅?+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?jd+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv|fbj+?∅?+?jd+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: hlgjdjd
+    note: '[cell zeroderiv] Both -ti suffixes from the verb root.'
+    parses:
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?∅?+?jd+?∅?+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv|hlg+?jd+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv|hlg+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?∅?+?∅?+?jd+?∅?
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv|hlg+?jd+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|hlg+?∅?+?jd+?∅?+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|hlg+?∅?+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv|hlg+?∅?+?∅?+?jd+?∅?+?jd
+        rules:
+          - tiN_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjjdjdjd
+    note: '[cell zeroderiv] Each -ti applies once, so three cannot be built.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: jdfbj
+    note: '[cell zeroderiv] The -ti rules are suffixes.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjhl
+    note: '[cell zeroderiv] -su needs a verb, which only the null verbalizer supplies.'
+    parses:
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|fbj+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|fbj+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - zNV_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjjdhl
+    note: '[cell zeroderiv] -ti and -su with null affixes between.'
+    parses:
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|fbj+?jd+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|fbj+?jd+?∅?+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|fbj+?jd+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|fbj+?∅?+?jd+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv|fbj+?∅?+?∅?+?jd+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|fbj+?∅?+?jd+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: KAT_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv|fbj+?∅?+?jd+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: hlghl
+    note: '[cell zeroderiv] -su on the verb root, then the null chains over the resulting noun.'
+    parses:
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|hlg+?hl+?∅?+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?hl+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|hlg+?hl+?∅?+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|hlg+?hl+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv+ZNV_zeroderiv|hlg+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - zNV_zeroderiv
+      - signature: SUM_zeroderiv+SU_zeroderiv|hlg+?hl
+        rules:
+          - su_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?∅?+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?∅?+?∅?+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: hlgjdhl
+    note: '[cell zeroderiv] -ti, -su and null affixes from the verb root.'
+    parses:
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|hlg+?jd+?hl+?∅?+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv|hlg+?jd+?hl+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?jd+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv|hlg+?jd+?hl+?∅?+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNV_zeroderiv+ZVN_zeroderiv|hlg+?jd+?hl+?∅?+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNV_zeroderiv|hlg+?jd+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+SU_zeroderiv|hlg+?jd+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?jd+?∅?+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?jd+?∅?+?∅?+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+TIV_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?jd+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?∅?+?jd+?∅?+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?∅?+?jd+?∅?+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?∅?+?jd+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+TIN_zeroderiv+ZNV_zeroderiv+SU_zeroderiv|hlg+?∅?+?∅?+?jd+?∅?+?hl
+        rules:
+          - su_zeroderiv
+          - tiN_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv|hlg+?∅?+?∅?+?∅?+?jd+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv+ZNN_zeroderiv|hlg+?∅?+?∅?+?jd+?hl+?∅?
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNN_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+      - signature: SUM_zeroderiv+ZVN_zeroderiv+ZNV_zeroderiv+TIV_zeroderiv+SU_zeroderiv|hlg+?∅?+?∅?+?jd+?hl
+        rules:
+          - su_zeroderiv
+          - tiV_zeroderiv
+          - zNV_zeroderiv
+          - zVN_zeroderiv
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: fbjo
+    note: '[cell zeroderiv] x is outside the inventory.'
+    expect_skip: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: rpz
+    note: '[cell compound] Bare noun root control.'
+    parses:
+      - signature: KAT_compound|rpz
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: vqw
+    note: '[cell compound] Bare verb root control.'
+    parses:
+      - signature: MIS_compound|vqw
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: rpzrpz
+    note: '[cell compound] Right-headed noun-noun compound of one root with itself.'
+    parses:
+      - signature: KAT_compound|rpz+?rpz
+        rules:
+          - cmpNN_compound
+    exercises:
+      - CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features)
+  - word: rpzrpzrpz
+    note: '[cell compound] Three stems exceed the stem limit.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: rpzrpzrpzrpz
+    note: '[cell compound] Four stems exceed the stem limit.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: vqwrpz
+    note: '[cell compound] Left-headed verb-noun compound.'
+    parses:
+      - signature: MIS_compound+KAT_compound|vqw+?rpz
+        rules:
+          - cmpVN_compound
+    exercises:
+      - CompoundingRule
+  - word: vqwrpzrpz
+    note: '[cell compound] No rule takes a compound verb and a further noun within the stem limit.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: rpzvqwwq
+    note: '[cell compound] The verb must be nominalized before it can head a noun-noun compound.'
+    parses:
+      - signature: KAT_compound+MIS_compound+SIVN_compound|rpz+?vqw+?wq
+        rules:
+          - cmpNN_compound
+          - siVN_compound
+    exercises:
+      - CompoundingRule
+  - word: rpzvqwwqwq
+    note: '[cell compound] Two stacked -si over the compound: suffix un-application converges before the compound rule is tried.'
+    parses:
+      - signature: KAT_compound+MIS_compound+SIVN_compound+SINN_compound|rpz+?vqw+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+          - siVN_compound
+      - signature: KAT_compound+MIS_compound+SIVN_compound+SINN_compound|rpz+?vqw+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+          - siVN_compound
+      - signature: KAT_compound+MIS_compound+SIVN_compound+SINV_compound|rpz+?vqw+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNV_compound
+          - siVN_compound
+      - signature: KAT_compound+MIS_compound+SIVV_compound+SIVN_compound|rpz+?vqw+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siVN_compound
+          - siVV_compound
+    exercises:
+      - CompoundingRule
+  - word: rpzrpzwq
+    note: '[cell compound] Noun-taking -si over the noun-noun compound; the suffix may also sit on the head inside it.'
+    parses:
+      - signature: KAT_compound+SINN_compound|rpz+?rpz+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+      - signature: KAT_compound+SINN_compound|rpz+?rpz+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+      - signature: KAT_compound+SINV_compound|rpz+?rpz+?wq
+        rules:
+          - cmpNN_compound
+          - siNV_compound
+    exercises:
+      - CompoundingRule
+  - word: rpzrpzwqwq
+    note: '[cell compound] Two stacked -si over the noun-noun compound.'
+    parses:
+      - signature: KAT_compound+SINN_compound+SINV_compound|rpz+?rpz+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+          - siNV_compound
+      - signature: KAT_compound+SINN_compound+SINV_compound|rpz+?rpz+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNN_compound
+          - siNV_compound
+      - signature: KAT_compound+SINV_compound+SIVN_compound|rpz+?rpz+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNV_compound
+          - siVN_compound
+      - signature: KAT_compound+SINV_compound+SIVN_compound|rpz+?rpz+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNV_compound
+          - siVN_compound
+      - signature: KAT_compound+SINV_compound+SIVV_compound|rpz+?rpz+?wq+?wq
+        rules:
+          - cmpNN_compound
+          - siNV_compound
+          - siVV_compound
+    exercises:
+      - CompoundingRule
+  - word: vqwrpzwq
+    note: '[cell compound] Verb-taking -si over the verb-noun compound.'
+    parses:
+      - signature: MIS_compound+KAT_compound+SIVN_compound|vqw+?rpz+?wq
+        rules:
+          - cmpVN_compound
+          - siVN_compound
+      - signature: MIS_compound+KAT_compound+SIVV_compound|vqw+?rpz+?wq
+        rules:
+          - cmpVN_compound
+          - siVV_compound
+    exercises:
+      - CompoundingRule
+  - word: vqwrpzwqwq
+    note: '[cell compound] Two stacked -si over the verb-noun compound.'
+    parses:
+      - signature: MIS_compound+KAT_compound+SIVN_compound+SINN_compound|vqw+?rpz+?wq+?wq
+        rules:
+          - cmpVN_compound
+          - siNN_compound
+          - siVN_compound
+      - signature: MIS_compound+KAT_compound+SIVN_compound+SINV_compound|vqw+?rpz+?wq+?wq
+        rules:
+          - cmpVN_compound
+          - siNV_compound
+          - siVN_compound
+      - signature: MIS_compound+KAT_compound+SIVV_compound+SIVN_compound|vqw+?rpz+?wq+?wq
+        rules:
+          - cmpVN_compound
+          - siVN_compound
+          - siVV_compound
+    exercises:
+      - CompoundingRule
+  - word: vqwwq
+    note: '[cell compound] The verb-taking -si suffixes.'
+    parses:
+      - signature: MIS_compound+SIVN_compound|vqw+?wq
+        rules:
+          - siVN_compound
+      - signature: MIS_compound+SIVV_compound|vqw+?wq
+        rules:
+          - siVV_compound
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: rpzwq
+    note: '[cell compound] The noun-taking -si suffixes.'
+    parses:
+      - signature: KAT_compound+SINN_compound|rpz+?wq
+        rules:
+          - siNN_compound
+      - signature: KAT_compound+SINV_compound|rpz+?wq
+        rules:
+          - siNV_compound
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: rpzvqw
+    note: '[cell compound] Noun then bare verb fits neither compound rule.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: rpzwqvqw
+    note: '[cell compound] Noun then bare verb fits neither compound rule, suffixed or not.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: rpzrpzvqwwq
+    note: '[cell compound] Three stems exceed the stem limit.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: ãèäá
+    note: '[cell reduplication] Bare noun root control.'
+    parses:
+      - signature: KUMA_reduplication|ãèäá
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãèãèäá
+    note: '[cell reduplication] Reduplication alone.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication|ãè+?ãèäá
+        rules:
+          - red_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ãèäáæâ
+    note: '[cell reduplication] The two noun-taking -si suffixes; no reduplication.'
+    parses:
+      - signature: KUMA_reduplication+SINN_reduplication|ãèäá+?æâ
+        rules:
+          - siNN_reduplication
+      - signature: KUMA_reduplication+SINV_reduplication|ãèäá+?æâ
+        rules:
+          - siNV_reduplication
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãèãèäáæâ
+    note: '[cell reduplication] Two -si readings times two rule orders: the copy rule is tried on kukuma once per -si that reaches it.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication|ãè+?ãèäá+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication|ãè+?ãèäá+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ãèãèäáæâæâ
+    note: '[cell reduplication] Two stacked -si: all four suffixes reach the shape kukumasi, and each reaches kukuma again below it.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: çâãèäáæâ
+    note: '[cell reduplication] The copy must agree with the stem''s own first CV on every arrival at the shape.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ãèäáãèäáæâ
+    note: '[cell reduplication] Only one CV is copied, never the whole stem.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: çâæè
+    note: '[cell reduplication] Bare verb root control.'
+    parses:
+      - signature: TISU_reduplication|çâæè
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: çâçâæè
+    note: '[cell reduplication] Reduplication on the verb root.'
+    parses:
+      - signature: RED_reduplication+TISU_reduplication|çâ+?çâæè
+        rules:
+          - red_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: çâçâæèæâ
+    note: '[cell reduplication] The verb-taking -si readings with reduplication.'
+    parses:
+      - signature: RED_reduplication+TISU_reduplication+SIVN_reduplication|çâ+?çâæè+?æâ
+        rules:
+          - red_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVN_reduplication|çâ+?çâæè+?æâ
+        rules:
+          - red_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication|çâ+?çâæè+?æâ
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication|çâ+?çâæè+?æâ
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: çâæèæâ
+    note: '[cell reduplication] The two verb-taking -si suffixes.'
+    parses:
+      - signature: TISU_reduplication+SIVN_reduplication|çâæè+?æâ
+        rules:
+          - siVN_reduplication
+      - signature: TISU_reduplication+SIVV_reduplication|çâæè+?æâ
+        rules:
+          - siVV_reduplication
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: çâæèæâæâ
+    note: '[cell reduplication] Stacked -si on the verb root; category chains decide which pairs survive.'
+    parses:
+      - signature: TISU_reduplication+SIVN_reduplication+SINN_reduplication|çâæè+?æâ+?æâ
+        rules:
+          - siNN_reduplication
+          - siVN_reduplication
+      - signature: TISU_reduplication+SIVN_reduplication+SINV_reduplication|çâæè+?æâ+?æâ
+        rules:
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: TISU_reduplication+SIVV_reduplication+SIVN_reduplication|çâæè+?æâ+?æâ
+        rules:
+          - siVN_reduplication
+          - siVV_reduplication
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãèçâæèæâ
+    note: '[cell reduplication] A copied CV that is not the stem''s.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ãèãèäáåá
+    note: '[cell reduplication] Agreement needs a verb; the bare noun root has no verb reading.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: ãèãèäáæâåá
+    note: '[cell reduplication] Template agreement outside a verbalizing -si: two homophonous slot fillers.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - tB_reduplication
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: ãèãèäáæâæâåá
+    note: '[cell reduplication] Both homophonous slot fillers above two stacked -si and reduplication.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRA_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+AGRB_reduplication|ãè+?ãèäá+?æâ+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+          - tB_reduplication
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: çâçâæèåá
+    note: '[cell reduplication] Agreement directly on the reduplicated verb.'
+    parses:
+      - signature: RED_reduplication+TISU_reduplication+AGRA_reduplication|çâ+?çâæè+?åá
+        rules:
+          - red_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+TISU_reduplication+AGRB_reduplication|çâ+?çâæè+?åá
+        rules:
+          - red_reduplication
+          - tB_reduplication
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: çâçâæèæâåá
+    note: '[cell reduplication] Only the verb-to-verb -si can stand under agreement.'
+    parses:
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication+AGRA_reduplication|çâ+?çâæè+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication+AGRA_reduplication|çâ+?çâæè+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+          - tA_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication+AGRB_reduplication|çâ+?çâæè+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+          - tB_reduplication
+      - signature: RED_reduplication+TISU_reduplication+SIVV_reduplication+AGRB_reduplication|çâ+?çâæè+?æâ+?åá
+        rules:
+          - red_reduplication
+          - siVV_reduplication
+          - tB_reduplication
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: ãèãèãèäáæâ
+    note: '[cell reduplication] The reduplication rule applies once.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ãèäáé
+    note: '[cell reduplication] x is outside the inventory.'
+    expect_skip: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ãèãèäáæâæâæâ
+    note: '[cell reduplication] Reduplication and three homophonous si suffixes: the multiset repeats analyses that differ only by the order of same-form affixes.'
+    parses:
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINN_reduplication+SINV_reduplication+SIVV_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVN_reduplication+SINN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNN_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+          - siVV_reduplication
+      - signature: RED_reduplication+KUMA_reduplication+SINV_reduplication+SIVV_reduplication+SIVN_reduplication|ãè+?ãèäá+?æâ+?æâ+?æâ
+        rules:
+          - red_reduplication
+          - siNV_reduplication
+          - siVN_reduplication
+          - siVV_reduplication
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'

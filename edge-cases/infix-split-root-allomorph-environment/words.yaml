@@ -3,67 +3,181 @@
 # #631 was closed unmerged and sillsdev/machine#630 is still open, so the reference has no such fix and ginabas has no
 # parse. ginabas is pinned to that outcome; status.yaml records the intended answer. When #630 is fixed upstream and
 # the reference commit includes it, flip ginabas to the intended parse and delete its status.yaml row.
+# Grammar comment of the survivor: Synthetic probe: a root with an environment-conditioned allomorph (gabs / _ V) before its elsewhere form (gabas), plus an infix that splits the root. Infix segments must not count as the root's neighbours: the environment is tested left of the first root piece and right of the last.
+#
+# Cell compound (folded from infix-split-root-allomorph-environment-compound, fpc#74, wave-2026-12-10): letters a→f, b→h, d→j, g→k, i→l, m→p, n→q, o→r, s→v, ids suffixed _compound. The text below is its own header, in its own letters' source spelling.
+# Root gabs is conditioned on `# _ V` (word-initial, vowel follows); gabas is the elsewhere form. An infix splits a root and a
+# compounding rule joins two roots (non-head first). The reference tests the environment at each piece of a split root (sillsdev/machine#630,
+# open), so ginabasgabas has no parse; status.yaml records the intended parse, which the closed fix sillsdev/machine#631 gives.
+# Grammar comment: Synthetic probe: gabs / # _ V before the elsewhere form gabas, an infix that splits the root, a suffix, and a compounding rule that joins two roots. A split root is tested around its whole span; a root compounded with itself is tested around each copy.
+#
+# Cell wordedge (folded from infix-split-root-allomorph-word-boundary-environment, fpc#74, wave-2026-12-10): letters a→w, b→x, g→z, i→à, n→á, s→â, ids suffixed _wordedge. The text below is its own header, in its own letters' source spelling.
+# The root gabs is conditioned on `# _ #` (word alone); gabas is the elsewhere form. An infix splits the root.
+# The reference tests the environment at each root piece, so no single piece sits between both word edges and gabs is
+# never applicable to a split root. Both directions of the intended whole-span reading (sillsdev/machine#630) differ
+# from the reference: ginabas is blocked (gabs applies and blocks gabas) and ginabs parses as gabs. status.yaml records both.
+# Grammar comment: Synthetic probe: a root with a word-alone allomorph (gabs / # _ #) before its elsewhere form (gabas), plus an infix that splits the root. Over the whole root span the infix's neighbours are both word edges, so gabs applies.
+#
+# Cell nfa (folded from nfa-literal-allomorph-environment, fpc#74, wave-2026-12-10): letters a→ã, b→ä, g→å, i→æ, n→ç, s→è, ids suffixed _nfa. The text below is its own header, in its own letters' source spelling.
+# Grammar comment: Synthetic root allomorph conditioned by a literal right context, plus suffix and infix controls. The Segments node is an unnamed Group in the C# XML loader, as the corresponding literal environment is in FieldWorks HCLoader.LoadEnvironmentPattern.
 language: InfixSplitRootAllomorphEnvironment
-inspired_by: ["synthetic allomorph environment and infixation probe (not modeling any real language)"]
+inspired_by:
+  - synthetic allomorph environment and infixation probe (not modeling any real language)
+  - synthetic allomorph environment, infixation and compounding probe (not modeling any real language)
+  - synthetic literal root-allomorph environment and infixation probe
 sources:
-  - "sillsdev/machine issue 630: Allomorph.IsWordValid tested environments once per root piece"
+  - 'sillsdev/machine issue 630: Allomorph.IsWordValid tested environments once per root piece'
+  - FieldWorks HCLoader.LoadRootAllomorph and LoadEnvironmentPattern
+  - sillsdev/PanGloss issue 300
 requires: []
 words:
   - word: gabsa
-    note: >-
-      Suffix a follows the root, so gabs / _ V applies and the root parses as gabs plus the suffix.
+    note: '[cell infix] Suffix a follows the root, so gabs / _ V applies and the root parses as gabs plus the suffix.'
     parses:
-      - signature: "ROOT+SFX|gabsa"
-        rules: [mrSuffix]
-        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+      - signature: ROOT+SFX|gabsa
+        rules:
+          - mrSuffix
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: gabas
-    note: >-
-      Word-final root: gabs / _ V does not apply, so the elsewhere form gabas parses.
+    note: '[cell infix] Word-final root: gabs / _ V does not apply, so the elsewhere form gabas parses.'
     parses:
-      - signature: "ROOT|gabas"
+      - signature: ROOT|gabas
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ginabas
-    note: >-
-      The infix splits gabas into g and abas; the infix's i follows the first piece but is not the root's right context,
-      and the root is word-final, so gabs / _ V does not apply and should not block gabas. The reference tests the
-      allomorph environment at each piece, counts gabs as applicable, and so gives no parse. status.yaml records the
-      intended answer.
+    note: '[cell infix] The infix splits gabas into g and abas; the infix''s i follows the first piece but is not the root''s right context, and the root is word-final, so gabs / _ V does not apply and should not block gabas. The reference tests the allomorph environment at each piece, counts gabs as applicable, and so gives no parse. status.yaml records the intended answer.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ginabsa
-    note: >-
-      The infix splits gabs into g and abs; the suffix a follows the last piece, so gabs / _ V holds and the root parses as gabs. Two rule orders (infix then suffix, suffix then infix) give the same surface.
+    note: '[cell infix] The infix splits gabs into g and abs; the suffix a follows the last piece, so gabs / _ V holds and the root parses as gabs. Two rule orders (infix then suffix, suffix then infix) give the same surface.'
     parses:
-      - signature: "ROOT+INF+SFX|ginabsa"
-        rules: [mrInfix, mrSuffix]
-      - signature: "ROOT+INF+SFX|ginabsa"
-        rules: [mrSuffix, mrInfix]
+      - signature: ROOT+INF+SFX|ginabsa
+        rules:
+          - mrInfix
+          - mrSuffix
+      - signature: ROOT+INF+SFX|ginabsa
+        rules:
+          - mrSuffix
+          - mrInfix
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ginabs
-    note: >-
-      Rejection: gabs is word-final with the infix inside it, so gabs / _ V does not hold at the last piece and no other form fits.
+    note: '[cell infix] Rejection: gabs is word-final with the infix inside it, so gabs / _ V does not hold at the last piece and no other form fits.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: gabs
-    note: >-
-      Rejection: gabs / _ V needs a vowel after the root.
+    note: '[cell infix] Rejection: gabs / _ V needs a vowel after the root.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: gabasa
-    note: >-
-      Rejection: a vowel follows the root, so gabs / _ V applies and blocks the elsewhere form gabas; gabs does not spell this word.
+    note: '[cell infix] Rejection: a vowel follows the root, so gabs / _ V applies and blocks the elsewhere form gabas; gabs does not spell this word.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ginabasa
-    note: >-
-      Rejection: as gabasa with the infix inside the root; a vowel follows the last piece, so gabs / _ V blocks gabas.
+    note: '[cell infix] Rejection: as gabasa with the infix inside the root; a vowel follows the last piece, so gabs / _ V blocks gabas.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: kfhvf
+    note: '[cell compound] Control: the suffix a follows gabs, so gabs / # _ V holds and the root parses as gabs.'
+    parses:
+      - signature: ROOT_compound+SFX_compound|kfhvf
+        rules:
+          - mrSuffix_compound
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: jlqrp
+    note: '[cell compound] Control: the infix splits dom, a root with no environment, and parses in the reference.'
+    parses:
+      - signature: FREE_compound+INF_compound|jlqrp
+        rules:
+          - mrInfix_compound
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: kfhfvkfhfv
+    note: '[cell compound] Control, a root compounded with itself: each copy is tested around itself, the elsewhere form gabas fits both copies.'
+    parses:
+      - signature: ROOT_compound|kfhfvkfhfv
+        rules:
+          - crV_compound
+        exercises:
+          - CompoundingRule
+  - word: kfhvkfhfv
+    note: '[cell compound] Rejection: the first copy gabs is followed by g, not a vowel, so gabs / # _ V does not hold around it.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: kfhvkfhvf
+    note: '[cell compound] Rejection: the second copy of gabs would need to be word-initial, which it is not inside a compound, and the first copy is followed by g, not a vowel.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: klqfhfvkfhfv
+    note: '[cell compound] The infix splits the first copy gabas into g and abas. Around the whole copy, gabs / # _ V does not apply (word-initial but a consonant follows), so gabas parses and the compound has a parse. The reference tests each piece, counts gabs as applicable at the piece g, and gives no parse. status.yaml records the intended parse.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: zwxâ
+    note: '[cell wordedge] Control: the root stands alone, gabs / # _ # holds and gabs parses.'
+    parses:
+      - signature: ROOT_wordedge|zwxâ
+        rules: []
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: zwxwâ
+    note: '[cell wordedge] Control: the lone root satisfies gabs / # _ #, which blocks the elsewhere form gabas, and gabs does not spell this word.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: zàáwxwâ
+    note: '[cell wordedge] The infix splits gabas into g and abas. Over the whole root the neighbours are both word edges, so gabs / # _ # applies and blocks gabas, and no parse remains. The reference tests each piece, finds no piece between both edges, and parses gabas plus the infix. status.yaml records the intended answer, no parse.'
+    parses:
+      - signature: ROOT_wordedge+INF_wordedge|zàáwxwâ
+        rules:
+          - mrInfix_wordedge
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: zàáwxâ
+    note: '[cell wordedge] The infix splits gabs into g and abs. Over the whole root gabs / # _ # holds, so gabs parses with the infix. The reference tests each piece and gives no parse. status.yaml records the intended parse.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: åãäèã
+    note: '[cell nfa] The suffix a supplies the literal right context for the conditioned gabs allomorph.'
+    parses:
+      - signature: ROOT_nfa+SFX_nfa|åãäèã
+        rules:
+          - mrSuffix_nfa
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: åãäãè
+    note: '[cell nfa] At the end of the word the conditioned form is inapplicable, so gabas is used.'
+    parses:
+      - signature: ROOT_nfa|åãäãè
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: åæçãäãè
+    note: '[cell nfa] Infix in splits the elsewhere allomorph; no literal a follows its first piece.'
+    parses:
+      - signature: ROOT_nfa+INF_nfa|åæçãäãè
+        rules:
+          - mrInfix_nfa
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: åãäè
+    note: '[cell nfa] The conditioned allomorph lacks the required following a.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: åãäãèã
+    note: '[cell nfa] A following a licenses gabs and blocks the elsewhere form gabas.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'

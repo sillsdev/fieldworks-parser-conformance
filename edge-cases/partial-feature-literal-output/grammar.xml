@@ -10,6 +10,9 @@
       <PartOfSpeech id="posV_unused-feature">
         <Name>V_unused-feature</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posV_norewrite">
+        <Name>V_norewrite</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="unused_literal-output">
@@ -33,6 +36,20 @@
           <Symbol id="cell_unused-feature">cell unused-feature</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="unused_norewrite">
+        <Name>unused_norewrite</Name>
+        <Symbols>
+          <Symbol id="unusedPlus_norewrite">+</Symbol>
+          <Symbol id="unusedMinus_norewrite">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="outercell">
+        <Name>outercell</Name>
+        <Symbols>
+          <Symbol id="outercell_literal">outercell literal</Symbol>
+          <Symbol id="outercell_norewrite">outercell norewrite</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="tbl_literal-output">
       <Name>Main_literal-output</Name>
@@ -42,72 +59,120 @@
             <Representation>k</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_literal-output">
           <Representations>
             <Representation>t</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_literal-output">
           <Representations>
             <Representation>s</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cZ_literal-output">
           <Representations>
             <Representation>z</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_literal-output">
           <Representations>
             <Representation>a</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI_literal-output">
           <Representations>
             <Representation>i</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_literal-output"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cK_unused-feature">
           <Representations>
             <Representation>f</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_unused-feature">
           <Representations>
             <Representation>h</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_unused-feature">
           <Representations>
             <Representation>g</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cZ_unused-feature">
           <Representations>
             <Representation>j</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_unused-feature">
           <Representations>
             <Representation>b</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI_unused-feature">
           <Representations>
             <Representation>d</Representation>
           </Representations>
           <FeatureValue feature="cell" symbolValues="cell_unused-feature"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_literal"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_norewrite">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_norewrite">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_norewrite">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cZ_norewrite">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_norewrite">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_norewrite">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="outercell" symbolValues="outercell_norewrite"/>
         </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
@@ -244,6 +309,24 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>ITA_unused-feature</MorphemeId>
+            <Gloss>ita</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eAka_norewrite" partOfSpeech="posV_norewrite">
+            <Allomorphs>
+              <Allomorph id="aAka_norewrite">
+                <PhoneticShape>lnl</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AKA_norewrite</MorphemeId>
+            <Gloss>aka</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eIta_norewrite" partOfSpeech="posV_norewrite">
+            <Allomorphs>
+              <Allomorph id="aIta_norewrite">
+                <PhoneticShape>mpl</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ITA_norewrite</MorphemeId>
             <Gloss>ita</Gloss>
           </LexicalEntry>
         </LexicalEntries>

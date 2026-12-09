@@ -1,8 +1,8 @@
 # A right-to-left metathesis rule s p t -> t p s with a middle segment p, over the prefix sp+ and the root t: the prefix boundary lies between p and the later switch t.
-# The reference gives no parse to any swapped word, and since sillsdev/machine#620 fixed #619 that is no longer because analysis drops the middle context (see edge-cases/metathesis-middle-context-emptied-edges); the no-parse is #649 (right-to-left synthesis), so these rows say nothing about its synthesis.
+# The reference gives no parse to any swapped word, and since sillsdev/machine#620 fixed #619 that is no longer because analysis drops the middle context (see edge-cases/metathesis-swap-then-gap); the no-parse is #649 (right-to-left synthesis), so these rows say nothing about its synthesis.
 # Synthesis is the evidence for status.yaml (sillsdev/machine#649): hc.dll's Morpher.GenerateWords (d492d100) gives PRE+R0 the surface pts with the rule rightToLeftIterative and tps with the leftToRightIterative control; boundaries are not printed.
 # Why the boundary lies where it does: right to left, TraversalMethodBase.Advance (282-291) hands the skipped boundary between p and t to t's group, and SynthesisMetathesisRuleSpec.ApplyRhs (112-113, MoveNodesAfter) moves only segments, so only s moves: p+ts. The left-to-right control and both candidate Machine fixes give tp+s.
-# The intended answer in status.yaml is tp+s (hand-derived morph order, as in edge-cases/metathesis-boundary-right-to-left-prefix).
+# The intended answer in status.yaml is tp+s (hand-derived morph order, as in edge-cases/metathesis-boundary-null-prefix).
 language: MetathesisMiddleContextBoundaryRightToLeft
 inspired_by: ["synthetic metathesis rule with a middle segment (not modeling any real language)"]
 sources: ["sillsdev/machine#649", "sillsdev/machine#619 (fixed by #620)", "FieldWorks HCLoader.LoadMetathesisRule (switches and middle context, Direction), HCLoader.LoadAffixProcessRule (prefix sp+)"]
