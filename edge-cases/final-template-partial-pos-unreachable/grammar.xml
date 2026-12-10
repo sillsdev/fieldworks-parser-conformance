@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>FinalTemplatePartialPosUnreachable</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posVb"><Name>verb</Name></PartOfSpeech>
+      <PartOfSpeech id="posNm"><Name>nominal</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="tbl">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="sA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sE"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sI"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sO"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrOrd mrPart" isActive="yes">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrFin" requiredPartsOfSpeech="posVb" outputPartOfSpeech="posVb">
+            <Name>fin</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrFin">
+                <MorphologicalInput><PhoneticSequence id="stem_mrFin"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_mrFin" /><InsertSegments><PhoneticShape>ti</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>FIN</MorphemeId>
+            <Gloss>fin</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrOrd" requiredPartsOfSpeech="posVb" outputPartOfSpeech="posVb">
+            <Name>ord</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrOrd">
+                <MorphologicalInput><PhoneticSequence id="stem_mrOrd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_mrOrd" /><InsertSegments><PhoneticShape>o</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ORD</MorphemeId>
+            <Gloss>ord</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPart" partial="true" requiredPartsOfSpeech="posNm" outputPartOfSpeech="posNm">
+            <Name>prt</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrPart">
+                <MorphologicalInput><PhoneticSequence id="stem_mrPart"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_mrPart" /><InsertSegments><PhoneticShape>u</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRT</MorphemeId>
+            <Gloss>prt</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posVb" final="true">
+            <Name>tplFin</Name>
+            <Slot optional="true" morphologicalRules="mrFin"><Name>tplFinSlot</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="e_kata" partOfSpeech="posVb">
+            <Allomorphs><Allomorph id="a_kata"><PhoneticShape>kata</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KATA</MorphemeId>
+            <Gloss>kata</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e_poma" partOfSpeech="posNm">
+            <Allomorphs><Allomorph id="a_poma"><PhoneticShape>poma</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>POMA</MorphemeId>
+            <Gloss>poma</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

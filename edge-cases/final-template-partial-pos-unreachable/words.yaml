@@ -1,0 +1,57 @@
+# Expected parses are the C# oracle's own (hc.dll at the machine pin); see README.md.
+language: FinalTemplatePartialPosUnreachable
+inspired_by: ["synthetic final-template refusal probe: an unordered stratum with a partial rule (not modeling any real language)"]
+sources:
+  - "src/SIL.Machine.Morphology.HermitCrab/AnalysisAffixTemplateRule.cs"
+  - "src/SIL.Machine.Morphology.HermitCrab/MorphologicalRules/SynthesisAffixProcessRule.cs"
+requires: []
+words:
+  - word: pomau
+    note: 'Control: the partial rule alone.'
+    parses:
+      - signature: POMA+PRT|pomau
+        rules:
+          - mrPart
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: pomauo
+    note: 'o needs a verb and u leaves poma nominal.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: pomauti
+    note: 'ti needs a verb and u leaves poma nominal.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: katatio
+    note: 'No rule makes a verb nominal, so no word of kata can undergo the partial rule: o after the final template is refused.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: katati
+    note: 'Control: the final template alone.'
+    parses:
+      - signature: KATA+FIN|katati
+        rules:
+          - mrFin
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: katao
+    note: 'Control: the ordinary rule alone.'
+    parses:
+      - signature: KATA+ORD|katao
+        rules:
+          - mrOrd
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: kataotio
+    note: 'Control: o before the template has no parse.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
+  - word: katatiou
+    note: 'u needs a nominal; kata is a verb.'
+    expect_fail: true
+    exercises:
+      - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
