@@ -217,6 +217,12 @@ def language_position(language, tag):
     return max(later) + 1 if later else 0
 
 
+def boundary_shape(e):
+    """A boundary definition without its whitespace, so an indented survivor equals an unindented member."""
+    return (e.tag, tuple(sorted(e.attrib.items())), (e.text or "").strip(),
+            tuple(boundary_shape(x) for x in e if isinstance(x.tag, str)))
+
+
 def merge(a, b):
     for ch in list(b):
         if not isinstance(ch.tag, str):
@@ -268,7 +274,7 @@ def merge(a, b):
                 if x.tag == "BoundaryDefinition" and any(
                         y.get("id") == x.get("id") for y in tgt):
                     old = [y for y in tgt if y.get("id") == x.get("id")][0]
-                    if etree.tostring(old) != etree.tostring(x):
+                    if boundary_shape(old) != boundary_shape(x):
                         if not os.environ.get("UNIONB"):
                             raise SystemExit(
                                 f"cellmerge: boundary {x.get('id')} is defined differently in two cells (a boundary id is shared "

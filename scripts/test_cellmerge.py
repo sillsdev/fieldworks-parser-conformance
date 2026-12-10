@@ -474,6 +474,13 @@ class Containers(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
 
+    def test_an_indented_survivor_boundary_equals_the_same_unindented_member_boundary(self):
+        bound = Gaps.BOUND.format(bid="b")
+        surv = Gaps.TABLE.format(seg="cA", b=bound.replace("><", ">\n    <"))
+        absd = Gaps.TABLE.format(seg="cB", b=bound)
+        root = Gaps.merge_with(self, surv, absd)
+        self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["b"])
+
     def test_a_survivor_that_holds_cells_keeps_its_notes_and_cell_feature(self):
         from lxml import etree
         tmp = tempfile.mkdtemp()
