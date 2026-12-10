@@ -6,7 +6,13 @@
      continuancy. HCLoader.LoadRewriteRule writes a FieldWorks rule whose input and output are natural classes as
      a Simple context with a naturalClass. A related-forms checker that treated the rule as relating every voiceless
      segment to every voiced segment would accept far more surface forms than the grammar generates; the words
-     below pin the forms it does generate. Invented segments and roots. -->
+     below pin the forms it does generate. Two further rules, over the invented segments x, e, i, o, I, O,
+     pin an assimilation whose alpha variable is bound only by its right environment (prEnvAlpha, simultaneous)
+     feeding a rule over two neighbours that share the alpha value (prAgreeBlock, left to right iterative): the
+     first rule leaves the focus segment with no fixed identity value until the environment supplies one, and a
+     related-forms checker must still let the second rule rewrite the result (PanGloss#1040). Both rule pairs are
+     written by HCLoader.LoadRewriteRule (direction and mode, feature constraints as alpha variables, left and
+     right context). Invented segments and roots. -->
 <HermitCrabInput>
   <Language>
     <Name>ClassToClassVoicingPairRule</Name>
@@ -17,42 +23,79 @@
       <SymbolicFeature id="featCont"><Name>cont</Name><Symbols><Symbol id="contPlus">+</Symbol><Symbol id="contMinus">-</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="featNas"><Name>nas</Name><Symbols><Symbol id="nasPlus">+</Symbol><Symbol id="nasMinus">-</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="featVoc"><Name>voc</Name><Symbols><Symbol id="vocPlus">+</Symbol><Symbol id="vocMinus">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featClass"><Name>class</Name><Symbols><Symbol id="symA">a</Symbol><Symbol id="symB">b</Symbol><Symbol id="symC">c</Symbol><Symbol id="symNone">none</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featId"><Name>ident</Name><Symbols><Symbol id="idNone">none</Symbol><Symbol id="id0">id0</Symbol><Symbol id="id1">id1</Symbol><Symbol id="id2">id2</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="tbl">
       <Name>Main</Name>
       <SegmentDefinitions>
         <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voiceMinus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cg"><Representations><Representation>g</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cz"><Representations><Representation>z</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeCor" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasPlus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeLab" /><FeatureValue feature="featCont" symbolValues="contMinus" /><FeatureValue feature="featNas" symbolValues="nasPlus" /><FeatureValue feature="featVoc" symbolValues="vocMinus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
         </SegmentDefinition>
         <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations>
           <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        <FeatureValue feature="featClass" symbolValues="symNone" /><FeatureValue feature="featId" symbolValues="idNone" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cX"><Representations><Representation>x</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symC" /><FeatureValue feature="featId" symbolValues="idNone" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cLo0"><Representations><Representation>e</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symA" /><FeatureValue feature="featId" symbolValues="id0" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cLo1"><Representations><Representation>i</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symA" /><FeatureValue feature="featId" symbolValues="id1" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cLo2"><Representations><Representation>o</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symA" /><FeatureValue feature="featId" symbolValues="id2" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cUp1"><Representations><Representation>I</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symB" /><FeatureValue feature="featId" symbolValues="id1" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
+        </SegmentDefinition>
+        <SegmentDefinition id="cUp2"><Representations><Representation>O</Representation></Representations>
+          <FeatureValue feature="featClass" symbolValues="symB" /><FeatureValue feature="featId" symbolValues="id2" />
+        <FeatureValue feature="featVoice" symbolValues="voicePlus" /><FeatureValue feature="featPlace" symbolValues="placeDor" /><FeatureValue feature="featCont" symbolValues="contPlus" /><FeatureValue feature="featNas" symbolValues="nasMinus" /><FeatureValue feature="featVoc" symbolValues="vocPlus" />
         </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
@@ -60,6 +103,9 @@
       <FeatureNaturalClass id="ncVoiceless"><Name>Voiceless</Name><FeatureValue feature="featVoice" symbolValues="voiceMinus" /></FeatureNaturalClass>
       <FeatureNaturalClass id="ncVoiced"><Name>Voiced</Name><FeatureValue feature="featVoice" symbolValues="voicePlus" /></FeatureNaturalClass>
       <FeatureNaturalClass id="ncNasal"><Name>Nasal</Name><FeatureValue feature="featNas" symbolValues="nasPlus" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncA"><Name>A</Name><FeatureValue feature="featClass" symbolValues="symA" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncB"><Name>B</Name><FeatureValue feature="featClass" symbolValues="symB" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncC"><Name>C</Name><FeatureValue feature="featClass" symbolValues="symC" /></FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prVoicing">
@@ -74,14 +120,21 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prEnvAlpha" multipleApplicationOrder="simultaneous"><Name>prEnvAlpha</Name><VariableFeatures><VariableFeature id="varEnvAlpha" name="α" phonologicalFeature="featId" /></VariableFeatures><PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncC" /></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncA"><AlphaVariables><AlphaVariable variableFeature="varEnvAlpha" /></AlphaVariables></SimpleContext></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncA"><AlphaVariables><AlphaVariable variableFeature="varEnvAlpha" /></AlphaVariables></SimpleContext></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+      <PhonologicalRule id="prAgreeBlock" multipleApplicationOrder="leftToRightIterative"><Name>prAgreeBlock</Name><VariableFeatures><VariableFeature id="varAgree" name="α" phonologicalFeature="featId" /></VariableFeatures><PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncA"><AlphaVariables><AlphaVariable variableFeature="varAgree" /></AlphaVariables></SimpleContext><SimpleContext naturalClass="ncA"><AlphaVariables><AlphaVariable variableFeature="varAgree" /></AlphaVariables></SimpleContext></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncB"><AlphaVariables><AlphaVariable variableFeature="varAgree" /></AlphaVariables></SimpleContext><SimpleContext naturalClass="ncB"><AlphaVariables><AlphaVariable variableFeature="varAgree" /></AlphaVariables></SimpleContext></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="prVoicing">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" phonologicalRules="prVoicing prEnvAlpha prAgreeBlock">
         <Name>Main</Name>
         <LexicalEntries>
           <LexicalEntry id="eKANTA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKANTA"><PhoneticShape>kanta</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KANTA</MorphemeId><Gloss>kanta</Gloss></LexicalEntry>
           <LexicalEntry id="eKAPA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKAPA"><PhoneticShape>kapa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAPA</MorphemeId><Gloss>kapa</Gloss></LexicalEntry>
           <LexicalEntry id="eMANSA" partOfSpeech="posN"><Allomorphs><Allomorph id="aMANSA"><PhoneticShape>mansa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MANSA</MorphemeId><Gloss>mansa</Gloss></LexicalEntry>
+          <LexicalEntry id="eXI" partOfSpeech="posN"><Allomorphs><Allomorph id="aXI"><PhoneticShape>xi</PhoneticShape></Allomorph></Allomorphs><MorphemeId>XI</MorphemeId><Gloss>xi</Gloss></LexicalEntry>
+          <LexicalEntry id="eXO" partOfSpeech="posN"><Allomorphs><Allomorph id="aXO"><PhoneticShape>xo</PhoneticShape></Allomorph></Allomorphs><MorphemeId>XO</MorphemeId><Gloss>xo</Gloss></LexicalEntry>
+          <LexicalEntry id="eEI" partOfSpeech="posN"><Allomorphs><Allomorph id="aEI"><PhoneticShape>ei</PhoneticShape></Allomorph></Allomorphs><MorphemeId>EI</MorphemeId><Gloss>ei</Gloss></LexicalEntry>
+          <LexicalEntry id="eKAMPA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKAMPA"><PhoneticShape>kampa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KAMPA</MorphemeId><Gloss>kampa</Gloss></LexicalEntry>
+          <LexicalEntry id="eKANKA" partOfSpeech="posN"><Allomorphs><Allomorph id="aKANKA"><PhoneticShape>kanka</PhoneticShape></Allomorph></Allomorphs><MorphemeId>KANKA</MorphemeId><Gloss>kanka</Gloss></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>

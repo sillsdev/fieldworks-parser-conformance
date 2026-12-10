@@ -1,6 +1,6 @@
 language: ClassToClassVoicingPairRule
 inspired_by: ["a FieldWorks phonological rule whose input and output are natural classes (voiceless to voiced after a nasal)"]
-sources: ["sillsdev/PanGloss#957"]
+sources: ["sillsdev/PanGloss#957", "sillsdev/PanGloss#1040"]
 requires: [phonology]
 words:
   - word: kanda
@@ -37,5 +37,43 @@ words:
       Control. z is a voiced fricative but the rule keeps continuancy, so a stop never becomes z: kanza has no
       analysis. A relation that paired every voiceless segment with every voiced one would let t become z here.
     expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kamba
+    note: "The same rule on the labial stop, p becoming b after m, keeping place and continuancy."
+    parses:
+      - signature: "KAMPA|kamba"
+        rules: [prVoicing]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kanga
+    note: "The same rule on the dorsal stop, k becoming g after n."
+    parses:
+      - signature: "KANKA|kanga"
+        rules: [prVoicing]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: II
+    note: >-
+      The root xi becomes ii by the assimilation rule (the first segment takes the following segment's identity
+      value, bound only by the rule's right environment) and then II by the rule over two agreeing neighbours.
+      A screen that lost the first rule's environment-bound value would answer no here.
+    parses:
+      - signature: "XI|II"
+        rules: [prEnvAlpha, prAgreeBlock]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: OO
+    note: "The same chain from the root xo."
+    parses:
+      - signature: "XO|OO"
+        rules: [prEnvAlpha, prAgreeBlock]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: ei
+    note: "Control. The neighbours e and i carry different identity values, so the agreement rule does not apply and the root surfaces unchanged."
+    parses:
+      - signature: "EI|ei"
+        rules: []
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
