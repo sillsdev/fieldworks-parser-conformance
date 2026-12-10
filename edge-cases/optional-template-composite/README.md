@@ -4,7 +4,7 @@ Affix template slots, two cells in one grammar: optional and mandatory slots ove
 
 ## Cells
 
-This test case holds 2 cells in one grammar, folded in wave-2026-12-10-5 (fpc#177). The survivor keeps its id; the other 1 id is in `docs/renames.tsv`. Cell `composite` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has no feature system and no `cell` feature: the cells are kept apart by their parts of speech (`posAweti` for `composite`, `posN`/`posTv`/`posIv`/`posA` with the `_sharedsuffix` id for `sharedsuffix`) and by disjoint letters.
+This test case holds 2 cells in one grammar, folded under fpc#177. The survivor keeps its id; the other 1 id is in `docs/renames.tsv`. Cell `composite` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has no feature system and no `cell` feature: the cells are kept apart by their parts of speech (`posAweti` for `composite`, `posN`/`posTv`/`posIv`/`posA` with the `_sharedsuffix` id for `sharedsuffix`) and by disjoint letters.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|

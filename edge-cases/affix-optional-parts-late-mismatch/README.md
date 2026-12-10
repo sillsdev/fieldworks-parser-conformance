@@ -4,7 +4,7 @@ Affix patterns with optional parts, two cells in one grammar. [PanGloss#585](htt
 
 ## Cells
 
-This test case holds 2 cells in one grammar, folded in wave-2026-12-10-5 (fpc#177). The survivor keeps its id; the other 1 id is in `docs/renames.tsv`. Cell `latemismatch` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has a feature system, so a shared symbolic feature `cell` gives every segment and feature class its cell's value.
+This test case holds 2 cells in one grammar, folded under fpc#177. The survivor keeps its id; the other 1 id is in `docs/renames.tsv`. Cell `latemismatch` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has a feature system, so a shared symbolic feature `cell` gives every segment and feature class its cell's value.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
