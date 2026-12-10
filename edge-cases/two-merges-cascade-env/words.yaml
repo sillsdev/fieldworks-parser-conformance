@@ -1,59 +1,112 @@
-# Signatures transcribed verbatim from the C# founding oracle (hc-conformance self-check, --propose)
-# built from sillsdev/machine 18cf242f (the integrate-conformance-framework head).
-#
-# Regression guard for the syllabary-style merge cascade (two narrowing rules with alpha variables,
-# one of them with a morpheme boundary in the middle of its target, the shape a real Fidel-type
-# grammar has) fed by an earlier vowel-fronting rule whose environment is the fused character.
-# Analysing "teK" must (1) undo prMergeBdry on K, (2) undo prMerge on the node that (1) left (its
-# target class must still unify with that node), and (3) undo prFront on "e" with a right-hand
-# environment [+cons vel] that is satisfied by the node standing where K was. Every engine under
-# test must find both TAKA and TAK+SFX.
-
 language: TwoMergesCascadeEnv
-inspired_by: ["synthetic syllabary merge cascade (not modeling any real language)"]
+inspired_by:
+  - synthetic syllabary merge cascade (not modeling any real language)
 sources:
-  - "src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs"
-requires: [phonology]
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs
+  - Machine tests/SIL.Machine.Morphology.HermitCrab.Tests/PhonologicalRules/RewriteRuleTests.cs::ExpandRuleUnappliesAcrossInterposedOptionalSegment (aab4c598)
+  - HCLoader.cs:2362-2374 (literal contexts), 2745-2786 (natural classes), 2005-2011 and 2765-2773 (alpha variables); machine/conformance/fieldworks-producibility.tsv
+requires:
+  - phonology
 words:
   - word: teK
-    note: >-
-      TAKA (taka -> fronting -> teka -> merge -> teK) and TAK+SFX (tak+a -> fronting -> tek+a ->
-      boundary merge -> teK). Both merges and the fronting must all unapply on one analysis path.
+    note: '[cell tm] TAKA (taka -> fronting -> teka -> merge -> teK) and TAK+SFX (tak+a -> fronting -> tek+a -> boundary merge -> teK). Both merges and the fronting must all unapply on one analysis path.'
     parses:
-      - signature: "TAK+SFX|teK"
-        rules: [mrSfxA, prFront, prMerge, prMergeBdry]
-      - signature: "TAKA|teK"
-        rules: [prFront, prMerge, prMergeBdry]
+      - signature: TAK+SFX|teK
+        rules:
+          - mrSfxA
+          - prFront
+          - prMerge
+          - prMergeBdry
+      - signature: TAKA|teK
+        rules:
+          - prFront
+          - prMerge
+          - prMergeBdry
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: tek
-    note: TAK alone, fronting only (tak -> tek).
+    note: '[cell tm] TAK alone, fronting only (tak -> tek).'
     parses:
-      - signature: "TAK|tek"
-        rules: [prFront]
+      - signature: TAK|tek
+        rules:
+          - prFront
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: KT
-    note: KATA (kata -> merge twice -> KT); no fronting since no vowel precedes a velar.
+    note: '[cell tm] KATA (kata -> merge twice -> KT); no fronting since no vowel precedes a velar.'
     parses:
-      - signature: "KATA|KT"
-        rules: [prMerge]
+      - signature: KATA|KT
+        rules:
+          - prMerge
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: KTa
-    note: KATA+SFX (kata+a -> KT+a); the suffix vowel is not merged because T is already fused.
+    note: '[cell tm] KATA+SFX (kata+a -> KT+a); the suffix vowel is not merged because T is already fused.'
     parses:
-      - signature: "KATA+SFX|KT+?a"
-        rules: [mrSfxA, prMerge]
+      - signature: KATA+SFX|KT+?a
+        rules:
+          - mrSfxA
+          - prMerge
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: taK
-    note: Fronting before a velar is obligatory, so "ta" before K never surfaces.
+    note: '[cell tm] Fronting before a velar is obligatory, so "ta" before K never surfaces.'
     expect_fail: true
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: taka
-    note: Underlying shape of TAKA; both rules are obligatory.
+    note: '[cell tm] Underlying shape of TAKA; both rules are obligatory.'
     expect_fail: true
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: ff
+    note: '[cell eio] Forward derivation: ROOT/u -> prExpand/ii; prDelete is inert because no z occurs.'
+    parses:
+      - signature: ROOT_eio|ff
+        rules:
+          - prExpand_eio
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: g
+    note: '[cell eio] The underlying form is not a surface form because prExpand is obligatory.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: f
+    note: '[cell eio] A single i cannot match the expanded two-segment output.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: fh
+    note: '[cell eio] No lexical derivation produces a trailing z.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: 'no'
+    note: '[cell iom] Positive witness for interposed optional multi rhs: ''de'' must retain the declared analysis.'
+    parses:
+      - signature: ABC_iom|no
+        rules:
+          - merge_iom
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jlm
+    note: '[cell iom] Negative control for interposed optional multi rhs: ''abc'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: nop
+    note: '[cell iom] Negative control for interposed optional multi rhs: ''dex'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: npo
+    note: '[cell iom] Negative control for interposed optional multi rhs: ''dxe'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: nn
+    note: '[cell iom] Negative control for interposed optional multi rhs: ''dd'' must complete with no analysis.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
