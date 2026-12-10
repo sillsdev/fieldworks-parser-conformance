@@ -1,0 +1,89 @@
+# The inverted twin of fw-metathesis-switch-indices: same segments, lexicon and words, but the switch names are swapped,
+# so leftSwitch names the earlier context (t) and rightSwitch the later (k). FieldWorks data reaches this order: LibLCM stores
+# StrucChange as free text, and "0 1 -1 2 -1" (right switch index 1, left switch index 2) loads and projects to it.
+# The hc.dll that FieldWorks 9.3.10 ships (SIL.Machine 3.8.2) gives no analysis for akta and aktas and throws on atka and atkas for this order; the reference
+# (Machine 60a0925f, #471) does not, and parses it exactly as the normal order. Rows are the reference's own.
+# Synthetic; no real language. Phonemes carry an identity feature so each segment is distinct.
+language: FwMetathesisSwitchIndicesInverted
+inspired_by: ["a FieldWorks PhMetathesisRule whose StrucChange \"0 1 -1 2 -1\" names a left environment and two switches, the left switch after the right"]
+sources: ["HCLoader.cs:335-347 (PhMetathesisRule case)", "HCLoader.cs:2152-2220 (LoadMetathesisRule)", "LibLCM PhMetathesisRule.GetStrucChangeIndices"]
+requires: [phonology]
+words:
+  - word: akta
+    note: >-
+      Surface of R0 (underlying atka): the left environment a holds, so the switch t and k swap.
+    parses:
+      - signature: "R0|akta"
+        rules: [prule1]
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: atka
+    note: >-
+      Underlying form, never a surface: the obligatory rule rewrites atk to akt, so atka has no analysis.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: aktas
+    note: >-
+      As akta plus the suffix: the rule applies after the suffix is added (suffix first, then metathesis).
+    parses:
+      - signature: "R0+A|akta+?s"
+        rules: [mrule1, prule1]
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: atkas
+    note: >-
+      Suffixed underlying form: no analysis for the same reason.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: itka
+    note: >-
+      Control: the left environment is i, not a, so the rule does not apply to R1 and its own form is the surface.
+    parses:
+      - signature: "R1|itka"
+        rules: []
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: ikta
+    note: >-
+      Control: the swapped form of R1 has no analysis because the rule never applied to it.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: itkas
+    note: >-
+      Control: suffixed R1 surfaces unchanged.
+    parses:
+      - signature: "R1+A|itka+?s"
+        rules: [mrule1]
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: tika
+    note: >-
+      Control: R2 has no a before tk, so it surfaces unchanged.
+    parses:
+      - signature: "R2|tika"
+        rules: []
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: tikas
+    note: >-
+      Control: suffixed R2 surfaces unchanged.
+    parses:
+      - signature: "R2+A|tika+?s"
+        rules: [mrule1]
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: kita
+    note: >-
+      Control: the metathesized form of nothing; R2 never swaps t and k.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > switch indices"
+  - word: kitas
+    note: >-
+      Control: as kita, suffixed.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > switch indices"
