@@ -18,6 +18,8 @@ same result on those two measured builds.
 | `takt` | `TAKN+NSUF` | same | verb homograph skipped (earlier on #627, by syntactic feature) |
 | `taksa` | `TAKV+VSUF` | same | noun homograph skipped, mirror of `takt` |
 
+`bu` is a reference defect (status.yaml, sillsdev/machine#679): the grammar generates `bu` from `buii`, so the intended answer is `BU|bu`. The reference gives no parse only because analysis puts back at most one `i`; a build that unapplies the deletion as any number of copies (sillsdev/machine#670, sillsdev/PanGloss#882) reaches `buii` and finds it, and the #627 behaviour is unchanged because `buii` is then the matched allomorph.
+
 The #627 change does two things: (1) only the root allomorph that matched the input is proposed for synthesis, not every sibling allomorph
 of its entry (`bu` pins this; it changes output); (2) a root allomorph whose entry's syntactic features do not unify with the
 input's is skipped before synthesis (`takt`, `taksa` pin that output is unchanged; it only saves work).

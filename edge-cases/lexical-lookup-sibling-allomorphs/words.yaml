@@ -16,7 +16,7 @@ requires: [phonology]
 words:
   - word: bu
     note: >-
-      The sibling case. Analysis re-inserts at most one i after u (Deletion Reapplications 0), so it reaches bui and never buii. The matched allomorph bui requires a following consonant, and nothing follows it, so synthesis rejects it. Before #627 merged, master also tried the entry's other allomorph buii, which synthesises to "bu" because prHiatusI deletes both i's, and so parsed the word through a sibling that analysis never matched. The #627 change tries only bui; the current pinned oracle (e63b8863) therefore gives no parse, as expected.
+      The sibling case. Analysis re-inserts at most one i after u (Deletion Reapplications 0), so it reaches bui and never buii. The matched allomorph bui requires a following consonant, and nothing follows it, so synthesis rejects it. Before #627 merged, master also tried the entry's other allomorph buii, which synthesises to "bu" because prHiatusI deletes both i's, and so parsed the word through a sibling that analysis never matched. The #627 change tries only bui; the current pinned oracle (e63b8863) therefore gives no parse, as expected. The no parse is the reference's defect, not the intended answer: bu is generation-true through buii (status.yaml, sillsdev/machine#679), and a build that puts back any number of i's (sillsdev/machine#670) finds BU through the matched buii.
     expect_fail: true
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"

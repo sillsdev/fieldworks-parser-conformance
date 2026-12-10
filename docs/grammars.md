@@ -105,7 +105,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml; only test case citing pangloss#300 |
 | `edge-cases/interposed-optional-multi-rhs` | regression | only test case citing machine#540 |
 | `edge-cases/iterative-epenthesis-cascade` | extended |  |
-| `edge-cases/lexical-lookup-sibling-allomorphs` | regression | only test case citing ?#627, machine#627 |
+| `edge-cases/lexical-lookup-sibling-allomorphs` | regression | exception in status.yaml; only test case citing ?#627, machine#627, pangloss#882 |
 | `edge-cases/literal-hash-affix-context` | extended |  |
 | `edge-cases/loader-pattern-shapes` | core | carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
 | `edge-cases/merge-subrules-pos-template` | extended |  |

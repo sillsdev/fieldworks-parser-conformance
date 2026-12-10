@@ -1136,3 +1136,11 @@ exceptions:
     affects: engine
     reason: "The reference (#670 ac596464) misses generation-true readings: of 3 derivations, missing at DelReapps 0: 1, 1: 0, 2: 0, 3: 0 (`intended` counts routes, as ADR 0006 and PROTOCOL section 12 make an answer a multiset: a reading reached by two compounding rules is listed once per route, as the controls pin it; a word row without `variant` states the default run, and a `variant` key states another setting's run). Generation (tools/generation-truth, over every root and every template-legal or compound-legal combination) gives exactly the intended readings. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PA|pa; TPA|pa; TTPA|pa"
+  - case: edge-cases/lexical-lookup-sibling-allomorphs
+    word: "bu"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (ee4115cd) gives no parse: analysis puts back at most one i after u (Deletion Reapplications 0), so it reaches the allomorph bui, whose Require environment fails in synthesis, and never the allomorph buii that the grammar generates bu from (prHiatusI deletes both i). Intended answer: BU|bu through buii. Evidence: tools/generation-truth (machine ee4115cd) lists `bu` only as BU|bu, and `but` as BU+NSUF|but. This is the one-segment-deletion case sillsdev/machine#679 tracks, and a build that unapplies the deletion as any number of copies (sillsdev/machine#670; sillsdev/PanGloss#882) finds it; the #627 pin (only the matched allomorph is synthesised) is unchanged, because the matched allomorph is buii. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "BU|bu"
