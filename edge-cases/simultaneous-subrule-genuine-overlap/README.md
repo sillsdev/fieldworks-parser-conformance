@@ -110,7 +110,7 @@ Rust HermitCrab and the FST-plus-Rust outcomes. Unusually for this repo, upstrea
 
 ## Cells
 
-This test case holds 5 cells in one grammar, folded in wave-2026-12-10 (fpc#74). The survivor keeps its id; the other 4 ids are in `docs/renames.tsv`. Cell `overlap` (the survivor, `edge-cases/simultaneous-subrule-genuine-overlap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 6 cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 5 ids are in `docs/renames.tsv`. Cell `overlap` (the survivor, `edge-cases/simultaneous-subrule-genuine-overlap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -119,8 +119,9 @@ This test case holds 5 cells in one grammar, folded in wave-2026-12-10 (fpc#74).
 | `insert` | `edge-cases/simultaneous-insertion-subrules-at-one-gap` | two simultaneous insertion subrules whose environments both hold at one gap; the first wins. | `a`→`h`, `i`→`j`, `p`→`l` |
 | `features` | `edge-cases/simultaneous-subrules-changing-different-features` | two simultaneous subrules changing different features at one site; only the first applies. | `b`→`o`, `e`→`q`, `m`→`r`, `n`→`s`, `p`→`v` |
 | `expansion` | `edge-cases/simultaneous-expansion-terminates` | a simultaneous expansion that must be undone at two sites in one pass. | `b`→`w`, `i`→`x`, `u`→`z` |
+| `feeding` | `edge-cases/simultaneous-feeding` | a simultaneous feature-changing rule whose sites overlap, a second two-node simultaneous rule over fully specified segments, and its iterative control (this source holds two cells of its own, `feeding` and `iterative`, kept as the inner cell feature `innercell_feeding`). | `a`→`m`, `b`→`à`, `d`→`á`, `e`→`â`, `f`→`ã`, `g`→`ä`, `h`→`å`, `i`→`æ`, `k`→`ç`, `n`→`è`, `t`→`é`, `u`→`ê` |
 
-Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (9 + 5 + 4 + 4 + 2 = 24 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (9 + 5 + 4 + 4 + 2 + 16 = 40 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
 ## Folded from
 
@@ -156,3 +157,9 @@ It had no README; its words.yaml header and grammar comment are carried in this 
 ### Cell `expansion`: `edge-cases/simultaneous-expansion-terminates`
 
 It had no README; its words.yaml header and grammar comment are carried in this test case's `words.yaml`.
+
+### Cell `feeding`: `edge-cases/simultaneous-feeding`
+
+Its README before the fold. Ids and letters in it are the source ones; the cell table above translates them. Folded under fpc#177.
+
+Its first cell was the test case itself: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of `simultaneous-partial-segment-focus`). Its second cell `iterative` (`edge-cases/simultaneous-feeding-control-iterative`, folded in wave-2026-12-10) was the same feature-changing rule applied iteratively, as a control; it had no README, and its words.yaml header and grammar comment are carried in this test case's `words.yaml`.

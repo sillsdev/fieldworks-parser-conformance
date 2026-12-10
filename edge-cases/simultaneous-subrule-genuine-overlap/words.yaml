@@ -33,12 +33,19 @@
 # iterative, re-applying pattern-rule path (sillsdev/machine PR #539 head) never reaches a fixpoint
 # on this word: analysis does not terminate, so this fixture must be run with a timeout on such an
 # engine and the timeout counts as the failure.
+#
+# Cell feeding (folded from simultaneous-feeding, fpc#177): letters a→m, b→à, d→á, e→â, f→ã, g→ä, h→å, i→æ, k→ç, n→è, t→é, u→ê, ids suffixed _feeding (its own cell iterative, folded in fpc#74, is kept as the inner cell feature innercell_feeding). The text below is its own header, in its own letters' source spelling.
+# Grammar comment of the survivor: Synthetic feature-changing overlap probe, matching RewriteRuleTests.MultipleApplicationRules. Second part (sillsdev/PanGloss#1030): prFocus is a simultaneous rule with a two-node focus (ncFA ncFT -> ncFK ncFK) over segments e t k n, whose n carries every feature value (the admitted companion of edge-cases/simultaneous-partial-segment-focus, where n leaves features unset). Its letters and features f0-f3 are disjoint from the first part.
+#
+# Cell iterative (folded from simultaneous-feeding-control-iterative, fpc#74, wave-2026-12-10): letters a→b, g→d, i→f, u→h, ids suffixed _iterative. The text below is its own header, in its own letters' source spelling.
+# Grammar comment: Synthetic feature-changing overlap probe, matching RewriteRuleTests.MultipleApplicationRules.
 language: SimultaneousSubruleGenuineOverlap
 inspired_by:
   - synthetic simultaneous-subrule overlap probe (not modeling any real language)
   - a simultaneous feature-changing rule whose own output contradicts its left environment, so the analysis side un-applies it to a fixpoint
   - synthetic simultaneous-subrule probe (not modeling any real language)
   - synthetic simultaneous vowel-breaking probe (not modeling any real language)
+  - synthetic overlapping feature-changing rewrite probe (not modeling any real language)
 sources:
   - docs/adr/0001-honest-capability-boundary.md (simultaneous-subrule overlap, named as the unverified-oracle example)
   - openspec/changes/plan-construct-coverage-completion design.md row 6 (SimultaneousRewrite, NEEDS-ORACLE) and tasks.md 5.2
@@ -46,6 +53,7 @@ sources:
   - 'PanGloss #735 and #761: one-token simultaneous rules whose subrules overlap, built as one parallel replace'
   - sillsdev/machine#539 (narrowing-rule unapplication); PanGloss exp/narrow-union-v1 54497a01 T1
   - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+  - RewriteRuleTests.MultipleApplicationRules
 requires:
   - phonology
 words:
@@ -219,3 +227,110 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous
+  - word: ämäm
+    note: '[cell feeding] [cell feeding] Bare control root; it contains no high vowel and is unchanged by the rewrite.'
+    parses:
+      - signature: GABA_feeding|ämäm
+        gloss: gaga-control
+        rules: []
+    exercises:
+      - RewriteRule Simultaneous
+  - word: äæäæäæ
+    note: '[cell feeding] [cell feeding] Underlying control shape; the obligatory rewrite changes its two eligible positions, so the raw shape is rejected.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous
+  - word: äæäêäê
+    note: '[cell feeding] [cell feeding] Simultaneous discriminating positive: both overlapping matches see the pristine shape and rewrite.'
+    parses:
+      - signature: GIGI_feeding|äæäêäê
+        gloss: gigi-root
+        rules:
+          - prFeed_feeding
+        exercises:
+          - RewriteRule Simultaneous
+  - word: äæäêäæ
+    note: '[cell feeding] [cell feeding] Iterative-shaped negative: the second match would be bled by the first rewrite in iterative mode.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous
+  - word: çâèéç
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Control: root kentk surfaces as itself; the two-node rule prFocus does not fire at e-n or n-t.'
+    parses:
+      - signature: FKENTK_feeding|çâèéç
+        gloss: focus-kentk
+        rules: []
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: çâè
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Control: root ken surfaces as itself.'
+    parses:
+      - signature: FKEN_feeding|çâè
+        gloss: focus-ken
+        rules: []
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: çèé
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Control: root knt surfaces as itself.'
+    parses:
+      - signature: FKNT_feeding|çèé
+        gloss: focus-knt
+        rules: []
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: çâé
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] The pair e-t (f0+ f1- then f0- f1+) is rewritten, obligatorily, so the underlying shape ket is not a surface form.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: ççç
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Detecting word: prFocus fires on e-t of root ket, so kkk is root KET.'
+    parses:
+      - signature: FKET_feeding|ççç
+        gloss: focus-ket
+        rules:
+          - prFocus_feeding
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: çççèç
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] The request''s kkknk: no parse.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: ççèçç
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Sibling spelling of kkknk: no parse.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: ççççç
+    note: '[cell feeding] [cell feeding] [fully specified companion of simultaneous-partial-segment-focus, sillsdev/PanGloss#1030] Sibling spelling of kkknk (all k): no parse.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > partly specified segment in a multi-node focus
+  - word: áàáà
+    note: '[cell feeding] [cell iterative] Bare control root; it contains no high vowel and is unchanged by the rewrite.'
+    parses:
+      - signature: GABA_iterative_feeding|áàáà
+        gloss: gaga-control
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: áãáãáã
+    note: '[cell feeding] [cell iterative] Underlying control shape; the obligatory rewrite changes its two eligible positions, so the raw shape is rejected.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: áãáåáå
+    note: '[cell feeding] [cell iterative] Simultaneous-shaped negative: iterative application bleeds the second overlapping rewrite.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: áãáåáã
+    note: '[cell feeding] [cell iterative] Iterative discriminating positive: the first rewrite changes the environment seen by the second match.'
+    parses:
+      - signature: GIGI_iterative_feeding|áãáåáã
+        gloss: gigi-root
+        rules:
+          - prFeed_iterative_feeding
+        exercises:
+          - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)

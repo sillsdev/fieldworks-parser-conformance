@@ -56,6 +56,12 @@
       <PartOfSpeech id="posN_expansion">
         <Name>N_expansion</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posDemo_feeding">
+        <Name>demo_feeding</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posDemo_iterative_feeding">
+        <Name>demo_iterative_feeding</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -135,6 +141,98 @@
           <Symbol id="cell_insert">cell insert</Symbol>
           <Symbol id="cell_features">cell features</Symbol>
           <Symbol id="cell_expansion">cell expansion</Symbol>
+          <Symbol id="cell_feeding">cell feeding</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_feeding">
+        <Name>cons_feeding</Name>
+        <Symbols>
+          <Symbol id="consP_feeding">+</Symbol>
+          <Symbol id="consM_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featHigh_feeding">
+        <Name>high_feeding</Name>
+        <Symbols>
+          <Symbol id="highP_feeding">+</Symbol>
+          <Symbol id="highM_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featBack_feeding">
+        <Name>back_feeding</Name>
+        <Symbols>
+          <Symbol id="backP_feeding">+</Symbol>
+          <Symbol id="backM_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featRound_feeding">
+        <Name>round_feeding</Name>
+        <Symbols>
+          <Symbol id="roundP_feeding">+</Symbol>
+          <Symbol id="roundM_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f0_feeding">
+        <Name>f0_feeding</Name>
+        <Symbols>
+          <Symbol id="f0P_feeding">+</Symbol>
+          <Symbol id="f0M_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f1_feeding">
+        <Name>f1_feeding</Name>
+        <Symbols>
+          <Symbol id="f1P_feeding">+</Symbol>
+          <Symbol id="f1M_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f2_feeding">
+        <Name>f2_feeding</Name>
+        <Symbols>
+          <Symbol id="f2P_feeding">+</Symbol>
+          <Symbol id="f2M_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f3_feeding">
+        <Name>f3_feeding</Name>
+        <Symbols>
+          <Symbol id="f3P_feeding">+</Symbol>
+          <Symbol id="f3M_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_iterative_feeding">
+        <Name>cons_iterative_feeding</Name>
+        <Symbols>
+          <Symbol id="consP_iterative_feeding">+</Symbol>
+          <Symbol id="consM_iterative_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featHigh_iterative_feeding">
+        <Name>high_iterative_feeding</Name>
+        <Symbols>
+          <Symbol id="highP_iterative_feeding">+</Symbol>
+          <Symbol id="highM_iterative_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featBack_iterative_feeding">
+        <Name>back_iterative_feeding</Name>
+        <Symbols>
+          <Symbol id="backP_iterative_feeding">+</Symbol>
+          <Symbol id="backM_iterative_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featRound_iterative_feeding">
+        <Name>round_iterative_feeding</Name>
+        <Symbols>
+          <Symbol id="roundP_iterative_feeding">+</Symbol>
+          <Symbol id="roundM_iterative_feeding">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="innercell_feeding">
+        <Name>cell_feeding</Name>
+        <Symbols>
+          <Symbol id="cell_feeding_feeding">cell feeding</Symbol>
+          <Symbol id="cell_iterative_feeding">cell iterative</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -293,6 +391,154 @@
           <FeatureValue feature="featSeg_expansion" symbolValues="symU_expansion"/>
           <FeatureValue feature="cell" symbolValues="cell_expansion"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cG_feeding">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_feeding" symbolValues="consP_feeding"/>
+          <FeatureValue feature="featHigh_feeding" symbolValues="highM_feeding"/>
+          <FeatureValue feature="featBack_feeding" symbolValues="backM_feeding"/>
+          <FeatureValue feature="featRound_feeding" symbolValues="roundM_feeding"/>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_feeding">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_feeding" symbolValues="consM_feeding"/>
+          <FeatureValue feature="featHigh_feeding" symbolValues="highP_feeding"/>
+          <FeatureValue feature="featBack_feeding" symbolValues="backM_feeding"/>
+          <FeatureValue feature="featRound_feeding" symbolValues="roundM_feeding"/>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_feeding">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_feeding" symbolValues="consM_feeding"/>
+          <FeatureValue feature="featHigh_feeding" symbolValues="highP_feeding"/>
+          <FeatureValue feature="featBack_feeding" symbolValues="backP_feeding"/>
+          <FeatureValue feature="featRound_feeding" symbolValues="roundP_feeding"/>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_feeding">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_feeding" symbolValues="consM_feeding"/>
+          <FeatureValue feature="featHigh_feeding" symbolValues="highM_feeding"/>
+          <FeatureValue feature="featBack_feeding" symbolValues="backP_feeding"/>
+          <FeatureValue feature="featRound_feeding" symbolValues="roundM_feeding"/>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cFA_feeding">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+          <FeatureValue feature="f0_feeding" symbolValues="f0P_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cFT_feeding">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1P_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cFK_feeding">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2P_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3M_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cFN_feeding">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+          <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+          <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+          <FeatureValue feature="f2_feeding" symbolValues="f2M_feeding"/>
+          <FeatureValue feature="f3_feeding" symbolValues="f3P_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_iterative_feeding">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_iterative_feeding" symbolValues="consP_iterative_feeding"/>
+          <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highM_iterative_feeding"/>
+          <FeatureValue feature="featBack_iterative_feeding" symbolValues="backM_iterative_feeding"/>
+          <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundM_iterative_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_iterative_feeding">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_iterative_feeding" symbolValues="consM_iterative_feeding"/>
+          <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highP_iterative_feeding"/>
+          <FeatureValue feature="featBack_iterative_feeding" symbolValues="backM_iterative_feeding"/>
+          <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundM_iterative_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_iterative_feeding">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_iterative_feeding" symbolValues="consM_iterative_feeding"/>
+          <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highP_iterative_feeding"/>
+          <FeatureValue feature="featBack_iterative_feeding" symbolValues="backP_iterative_feeding"/>
+          <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundP_iterative_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_iterative_feeding">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_iterative_feeding" symbolValues="consM_iterative_feeding"/>
+          <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highM_iterative_feeding"/>
+          <FeatureValue feature="featBack_iterative_feeding" symbolValues="backP_iterative_feeding"/>
+          <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundM_iterative_feeding"/>
+          <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+          <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -368,6 +614,92 @@
         <Name>ncNas_features</Name>
         <FeatureValue feature="nas_features" symbolValues="nplus_features"/>
         <FeatureValue feature="cell" symbolValues="cell_features"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncHighVowel_feeding">
+        <Name>HighVowel_feeding</Name>
+        <FeatureValue feature="featCons_feeding" symbolValues="consM_feeding"/>
+        <FeatureValue feature="featHigh_feeding" symbolValues="highP_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFrontHigh_feeding">
+        <Name>FrontHigh_feeding</Name>
+        <FeatureValue feature="featCons_feeding" symbolValues="consM_feeding"/>
+        <FeatureValue feature="featHigh_feeding" symbolValues="highP_feeding"/>
+        <FeatureValue feature="featBack_feeding" symbolValues="backM_feeding"/>
+        <FeatureValue feature="featRound_feeding" symbolValues="roundM_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncBackRound_feeding">
+        <Name>BackRound_feeding</Name>
+        <FeatureValue feature="featBack_feeding" symbolValues="backP_feeding"/>
+        <FeatureValue feature="featRound_feeding" symbolValues="roundP_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncCons_feeding">
+        <Name>Cons_feeding</Name>
+        <FeatureValue feature="featCons_feeding" symbolValues="consP_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_feeding">
+        <Name>Any_feeding</Name>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFA_feeding">
+        <Name>FA_feeding</Name>
+        <FeatureValue feature="f0_feeding" symbolValues="f0P_feeding"/>
+        <FeatureValue feature="f1_feeding" symbolValues="f1M_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFT_feeding">
+        <Name>FT_feeding</Name>
+        <FeatureValue feature="f0_feeding" symbolValues="f0M_feeding"/>
+        <FeatureValue feature="f1_feeding" symbolValues="f1P_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_feeding_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncFK_feeding">
+        <Name>FK_feeding</Name>
+        <Segment segment="cFK_feeding"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncHighVowel_iterative_feeding">
+        <Name>HighVowel_iterative_feeding</Name>
+        <FeatureValue feature="featCons_iterative_feeding" symbolValues="consM_iterative_feeding"/>
+        <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highP_iterative_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFrontHigh_iterative_feeding">
+        <Name>FrontHigh_iterative_feeding</Name>
+        <FeatureValue feature="featCons_iterative_feeding" symbolValues="consM_iterative_feeding"/>
+        <FeatureValue feature="featHigh_iterative_feeding" symbolValues="highP_iterative_feeding"/>
+        <FeatureValue feature="featBack_iterative_feeding" symbolValues="backM_iterative_feeding"/>
+        <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundM_iterative_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncBackRound_iterative_feeding">
+        <Name>BackRound_iterative_feeding</Name>
+        <FeatureValue feature="featBack_iterative_feeding" symbolValues="backP_iterative_feeding"/>
+        <FeatureValue feature="featRound_iterative_feeding" symbolValues="roundP_iterative_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncCons_iterative_feeding">
+        <Name>Cons_iterative_feeding</Name>
+        <FeatureValue feature="featCons_iterative_feeding" symbolValues="consP_iterative_feeding"/>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_iterative_feeding">
+        <Name>Any_iterative_feeding</Name>
+        <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
+        <FeatureValue feature="cell" symbolValues="cell_feeding"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -540,9 +872,82 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prFeed_feeding" multipleApplicationOrder="simultaneous">
+        <Name>feeding_feeding</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncHighVowel_feeding"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule requiredPartsOfSpeech="posDemo_feeding">
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncBackRound_feeding"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncFrontHigh_feeding"/>
+                    <SimpleContext naturalClass="ncCons_feeding"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prFocus_feeding" multipleApplicationOrder="simultaneous">
+        <Name>twoNodeFocus_feeding</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncFA_feeding"/>
+            <SimpleContext naturalClass="ncFT_feeding"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncFK_feeding"/>
+                <SimpleContext naturalClass="ncFK_feeding"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prFeed_iterative_feeding">
+        <Name>feeding_iterative_feeding</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncHighVowel_iterative_feeding"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule requiredPartsOfSpeech="posDemo_iterative_feeding">
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncBackRound_iterative_feeding"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncFrontHigh_iterative_feeding"/>
+                    <SimpleContext naturalClass="ncCons_iterative_feeding"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding">
         <Name>S</Name>
         <LexicalEntries>
           <LexicalEntry id="entryPU" partOfSpeech="posV">
@@ -617,6 +1022,78 @@
             </Allomorphs>
             <MorphemeId>ROOT_expansion</MorphemeId>
             <Gloss>root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGigi_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aGigi_feeding">
+                <PhoneticShape>äæäæäæ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>GIGI_feeding</MorphemeId>
+            <Gloss>gigi-root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGaba_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aGaba_feeding">
+                <PhoneticShape>ämäm</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>GABA_feeding</MorphemeId>
+            <Gloss>gaga-control</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFkentk_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aFkentk_feeding">
+                <PhoneticShape>çâèéç</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>FKENTK_feeding</MorphemeId>
+            <Gloss>focus-kentk</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFket_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aFket_feeding">
+                <PhoneticShape>çâé</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>FKET_feeding</MorphemeId>
+            <Gloss>focus-ket</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFken_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aFken_feeding">
+                <PhoneticShape>çâè</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>FKEN_feeding</MorphemeId>
+            <Gloss>focus-ken</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFknt_feeding" partOfSpeech="posDemo_feeding">
+            <Allomorphs>
+              <Allomorph id="aFknt_feeding">
+                <PhoneticShape>çèé</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>FKNT_feeding</MorphemeId>
+            <Gloss>focus-knt</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGigi_iterative_feeding" partOfSpeech="posDemo_iterative_feeding">
+            <Allomorphs>
+              <Allomorph id="aGigi_iterative_feeding">
+                <PhoneticShape>áãáãáã</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>GIGI_iterative_feeding</MorphemeId>
+            <Gloss>gigi-root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGaba_iterative_feeding" partOfSpeech="posDemo_iterative_feeding">
+            <Allomorphs>
+              <Allomorph id="aGaba_iterative_feeding">
+                <PhoneticShape>áàáà</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>GABA_iterative_feeding</MorphemeId>
+            <Gloss>gaga-control</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
