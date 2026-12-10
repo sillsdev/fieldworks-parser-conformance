@@ -16,6 +16,18 @@
       <PartOfSpeech id="posV_nfa">
         <Name>verb_nfa</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posRoot_circumfix">
+        <Name>root_circumfix</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posSuf_circumfix">
+        <Name>suffixed_circumfix</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posFin_circumfix">
+        <Name>prefixed_circumfix</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_selfcompound">
+        <Name>n_selfcompound</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featId">
@@ -74,6 +86,39 @@
           <Symbol id="cell_nfa">cell nfa</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featId_circumfix">
+        <Name>id_circumfix</Name>
+        <Symbols>
+          <Symbol id="sA_circumfix">a</Symbol>
+          <Symbol id="sB_circumfix">b</Symbol>
+          <Symbol id="sD_circumfix">d</Symbol>
+          <Symbol id="sE_circumfix">e</Symbol>
+          <Symbol id="sI_circumfix">i</Symbol>
+          <Symbol id="sK_circumfix">k</Symbol>
+          <Symbol id="sL_circumfix">l</Symbol>
+          <Symbol id="sM_circumfix">m</Symbol>
+          <Symbol id="sN_circumfix">n</Symbol>
+          <Symbol id="sO_circumfix">o</Symbol>
+          <Symbol id="sT_circumfix">t</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featId_selfcompound">
+        <Name>id_selfcompound</Name>
+        <Symbols>
+          <Symbol id="sA_selfcompound">a</Symbol>
+          <Symbol id="sD_selfcompound">d</Symbol>
+          <Symbol id="sP_selfcompound">p</Symbol>
+          <Symbol id="sT_selfcompound">t</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="outercell">
+        <Name>outercell</Name>
+        <Symbols>
+          <Symbol id="outercell_infix">outercell infix</Symbol>
+          <Symbol id="outercell_circumfix">outercell circumfix</Symbol>
+          <Symbol id="outercell_selfcompound">outercell selfcompound</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
@@ -84,6 +129,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sG"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA">
           <Representations>
@@ -91,6 +137,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sA"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cB">
           <Representations>
@@ -98,6 +145,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sB"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS">
           <Representations>
@@ -105,6 +153,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sS"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI">
           <Representations>
@@ -112,6 +161,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sI"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cN">
           <Representations>
@@ -119,6 +169,7 @@
           </Representations>
           <FeatureValue feature="featId" symbolValues="sN"/>
           <FeatureValue feature="cell" symbolValues="cell_infix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_compound">
           <Representations>
@@ -126,6 +177,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sG_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_compound">
           <Representations>
@@ -133,6 +185,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sA_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cB_compound">
           <Representations>
@@ -140,6 +193,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sB_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_compound">
           <Representations>
@@ -147,6 +201,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sS_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI_compound">
           <Representations>
@@ -154,6 +209,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sI_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cN_compound">
           <Representations>
@@ -161,6 +217,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sN_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cD_compound">
           <Representations>
@@ -168,6 +225,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sD_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cO_compound">
           <Representations>
@@ -175,6 +233,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sO_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cM_compound">
           <Representations>
@@ -182,6 +241,7 @@
           </Representations>
           <FeatureValue feature="featId_compound" symbolValues="sM_compound"/>
           <FeatureValue feature="cell" symbolValues="cell_compound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_wordedge">
           <Representations>
@@ -189,6 +249,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sG_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_wordedge">
           <Representations>
@@ -196,6 +257,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sA_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cB_wordedge">
           <Representations>
@@ -203,6 +265,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sB_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_wordedge">
           <Representations>
@@ -210,6 +273,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sS_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI_wordedge">
           <Representations>
@@ -217,6 +281,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sI_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cN_wordedge">
           <Representations>
@@ -224,6 +289,7 @@
           </Representations>
           <FeatureValue feature="featId_wordedge" symbolValues="sN_wordedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_nfa">
           <Representations>
@@ -231,6 +297,7 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sG_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_nfa">
           <Representations>
@@ -238,6 +305,7 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sA_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cB_nfa">
           <Representations>
@@ -245,6 +313,7 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sB_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_nfa">
           <Representations>
@@ -252,6 +321,7 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sS_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cI_nfa">
           <Representations>
@@ -259,6 +329,7 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sI_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
         </SegmentDefinition>
         <SegmentDefinition id="cN_nfa">
           <Representations>
@@ -266,6 +337,112 @@
           </Representations>
           <FeatureValue feature="featId_nfa" symbolValues="sN_nfa"/>
           <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_circumfix">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sA_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_circumfix">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sB_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_circumfix">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sD_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_circumfix">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sE_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_circumfix">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sI_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_circumfix">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sK_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cL_circumfix">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sL_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_circumfix">
+          <Representations>
+            <Representation>ð</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sM_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_circumfix">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sN_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_circumfix">
+          <Representations>
+            <Representation>ò</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sO_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_circumfix">
+          <Representations>
+            <Representation>ó</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sT_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_selfcompound">
+          <Representations>
+            <Representation>ô</Representation>
+          </Representations>
+          <FeatureValue feature="featId_selfcompound" symbolValues="sA_selfcompound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_selfcompound">
+          <Representations>
+            <Representation>õ</Representation>
+          </Representations>
+          <FeatureValue feature="featId_selfcompound" symbolValues="sD_selfcompound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_selfcompound">
+          <Representations>
+            <Representation>ö</Representation>
+          </Representations>
+          <FeatureValue feature="featId_selfcompound" symbolValues="sP_selfcompound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_selfcompound">
+          <Representations>
+            <Representation>ø</Representation>
+          </Representations>
+          <FeatureValue feature="featId_selfcompound" symbolValues="sT_selfcompound"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
         </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
@@ -273,6 +450,7 @@
       <FeatureNaturalClass id="ncAny">
         <Name>Any</Name>
         <FeatureValue feature="cell" symbolValues="cell_infix"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
       </FeatureNaturalClass>
       <SegmentNaturalClass id="ncV">
         <Name>V</Name>
@@ -282,6 +460,7 @@
       <FeatureNaturalClass id="ncAny_compound">
         <Name>Any_compound</Name>
         <FeatureValue feature="cell" symbolValues="cell_compound"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
       </FeatureNaturalClass>
       <SegmentNaturalClass id="ncV_compound">
         <Name>V_compound</Name>
@@ -291,14 +470,41 @@
       <FeatureNaturalClass id="ncAny_wordedge">
         <Name>Any_wordedge</Name>
         <FeatureValue feature="cell" symbolValues="cell_wordedge"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="ncAny_nfa">
         <Name>Any_nfa</Name>
         <FeatureValue feature="cell" symbolValues="cell_nfa"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_infix"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_circumfix">
+        <Name>Any_circumfix</Name>
+        <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncV_circumfix">
+        <Name>Vowel_circumfix</Name>
+        <Segment segment="cA_circumfix"/>
+        <Segment segment="cE_circumfix"/>
+        <Segment segment="cI_circumfix"/>
+        <Segment segment="cO_circumfix"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncC_circumfix">
+        <Name>Consonant_circumfix</Name>
+        <Segment segment="cB_circumfix"/>
+        <Segment segment="cD_circumfix"/>
+        <Segment segment="cK_circumfix"/>
+        <Segment segment="cL_circumfix"/>
+        <Segment segment="cM_circumfix"/>
+        <Segment segment="cN_circumfix"/>
+        <Segment segment="cT_circumfix"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_selfcompound">
+        <Name>Any_selfcompound</Name>
+        <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix mrInfix_compound mrSuffix_compound crV_compound mrInfix_wordedge mrInfix_nfa mrSuffix_nfa">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix mrInfix_compound mrSuffix_compound crV_compound mrInfix_wordedge mrInfix_nfa mrSuffix_nfa mrCirc_circumfix mrPre_circumfix mrSuf_circumfix crJoin_selfcompound">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrInfix" requiredPartsOfSpeech="posV" outputPartOfSpeech="posV">
@@ -489,6 +695,145 @@
             </MorphologicalSubrules>
             <MorphemeId>SFX_nfa</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mrCirc_circumfix" requiredPartsOfSpeech="posRoot_circumfix" outputPartOfSpeech="posRoot_circumfix">
+            <Name>circ_circumfix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subCirc_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subCircStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>óé</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="subCircStem_circumfix"/>
+                  <InsertSegments>
+                    <PhoneticShape>òë</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncV_circumfix"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncC_circumfix"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>CIRC_circumfix</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPre_circumfix" requiredPartsOfSpeech="posSuf_circumfix" outputPartOfSpeech="posFin_circumfix">
+            <Name>outerPrefix_circumfix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPreV_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subPreVStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ðí</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="subPreVStem_circumfix"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subPreC_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subPreCStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ñî</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="subPreCStem_circumfix"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_circumfix</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSuf_circumfix" requiredPartsOfSpeech="posRoot_circumfix" outputPartOfSpeech="posSuf_circumfix">
+            <Name>outerSuffix_circumfix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSufC_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subSufCStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subSufCStem_circumfix"/>
+                  <InsertSegments>
+                    <PhoneticShape>îì</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subSufV_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subSufVStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="subSufVStem_circumfix"/>
+                  <InsertSegments>
+                    <PhoneticShape>ìî</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_circumfix</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="crJoin_selfcompound" headPartsOfSpeech="posN_selfcompound" nonHeadPartsOfSpeech="posN_selfcompound" outputPartOfSpeech="posN_selfcompound">
+            <Name>join_selfcompound</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="hd_selfcompound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_selfcompound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="nh_selfcompound">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_selfcompound"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="hd_selfcompound"/>
+                  <CopyFromInput index="nh_selfcompound"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eRoot" partOfSpeech="posV">
@@ -601,6 +946,44 @@
             </Allomorphs>
             <MorphemeId>ROOT_nfa</MorphemeId>
             <Gloss>root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eRoot_circumfix" partOfSpeech="posRoot_circumfix">
+            <Allomorphs>
+              <Allomorph id="aRoot_circumfix">
+                <PhoneticShape>éïòê</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_circumfix</MorphemeId>
+            <Gloss>root</Gloss>
+          </LexicalEntry>
+          <!-- pat / _ # : the conditioned root, word-final only. -->
+          <LexicalEntry id="ePat_selfcompound" partOfSpeech="posN_selfcompound">
+            <Allomorphs>
+              <Allomorph id="aPat_selfcompound">
+                <PhoneticShape>öôø</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate finalBoundaryCondition="true">
+                        <PhoneticSequence/>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_selfcompound</MorphemeId>
+            <Gloss>pat</Gloss>
+          </LexicalEntry>
+          <!-- dat: a free root, the control for the mixed compounds. -->
+          <LexicalEntry id="eDat_selfcompound" partOfSpeech="posN_selfcompound">
+            <Allomorphs>
+              <Allomorph id="aDat_selfcompound">
+                <PhoneticShape>õôø</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>DAT_selfcompound</MorphemeId>
+            <Gloss>dat</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

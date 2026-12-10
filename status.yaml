@@ -298,6 +298,14 @@ exceptions:
     affects: engine
     reason: "Cell wordedge (letters a→w, b→x, g→z, i→à, n→á, s→â here, so the signatures and rows below spell them so). The reference gives no parse: gabs / # _ # holds at no single piece of the split root (sillsdev/machine#630, open). Over the whole root span both neighbours are word edges, so gabs applies; the build of the closed fix sillsdev/machine#631 (787d7600 merged onto d492d100) gives ROOT+INF|ginabs. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
     intended: "ROOT_wordedge+INF_wordedge|zàáwxâ"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "ðíóééïòêòëîì"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "Cell circumfix (letters a→é, b→ê, d→ë, e→ì, i→í, k→î, l→ï, m→ð, n→ñ, o→ò, t→ó here, so the signatures and rows below spell them so). The reference gives no parse: it tests the circumfix's single Require environment (a vowel before ta-, a consonant after -od, merged by HCLoader.LoadCircumfixAffixProcessAllomorph) at each piece of the circumfix, where the stem edges are a vowel and a consonant the wrong way round (sillsdev/machine#630, open). The closed fix sillsdev/machine#631 (787d7600, merged onto ee4115cd and run) tests the whole circumfix, where both neighbours satisfy it, and gives PRE_circumfix+CIRC_circumfix+ROOT_circumfix+SUF_circumfix|ðíóééïòêòëîì. Whole-span semantics is the owner's ruling. generation-truth cannot confirm it: the reference's own synthesis applies the same per-piece test and generates no circumfix word. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "PRE_circumfix+CIRC_circumfix+ROOT_circumfix+SUF_circumfix|ðíóééïòêòëîì"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "bgf"
     kind: reference-defect

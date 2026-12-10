@@ -20,15 +20,27 @@
 #
 # Cell nfa (folded from nfa-literal-allomorph-environment, fpc#74, wave-2026-12-10): letters a→ã, b→ä, g→å, i→æ, n→ç, s→è, ids suffixed _nfa. The text below is its own header, in its own letters' source spelling.
 # Grammar comment: Synthetic root allomorph conditioned by a literal right context, plus suffix and infix controls. The Segments node is an unnamed Group in the C# XML loader, as the corresponding literal environment is in FieldWorks HCLoader.LoadEnvironmentPattern.
+#
+# Cell circumfix (graduated from the unlanded branch allomorph-environment-compound-circumfix): a circumfix ta-...-od carrying ONE Require environment
+# `/ V _ ... _ C`, built the way HCLoader.LoadCircumfixAffixProcessAllomorph merges the prefix half and the suffix half (HCLoader.cs:1335-1371).
+# The environment describes the neighbours of the whole circumfix. The reference tests it at each piece (sillsdev/machine#630, open; the fix in #631
+# was closed unmerged), so it rejects the one word where it holds, and status.yaml records the intended parse.
+# Cell selfcompound (graduated from the same branch): a root whose only allomorph has the Require environment `/ _ #` (HCLoader.LoadRootAllomorph, HCLoader.cs:855-880) and a compounding rule
+# that joins two roots. Both copies of a root compounded with itself carry one MorphemeId, and each copy is tested around itself. The reference and #631 agree on every word.
 language: InfixSplitRootAllomorphEnvironment
 inspired_by:
   - synthetic allomorph environment and infixation probe (not modeling any real language)
   - synthetic allomorph environment, infixation and compounding probe (not modeling any real language)
   - synthetic literal root-allomorph environment and infixation probe
+  - synthetic circumfix allomorph environment probe (not modeling any real language)
+  - synthetic allomorph environment and compounding probe (not modeling any real language)
 sources:
   - 'sillsdev/machine issue 630: Allomorph.IsWordValid tested environments once per root piece'
   - FieldWorks HCLoader.LoadRootAllomorph and LoadEnvironmentPattern
   - sillsdev/PanGloss issue 300
+  - 'sillsdev/machine issue 630: Allomorph.IsWordValid tested a circumfix environment at each piece'
+  - FieldWorks HCLoader.LoadCircumfixAffixProcessAllomorph, HCLoader.cs:1335-1371
+  - 'sillsdev/machine issue 630: Allomorph.IsWordValid groups the pieces of a word by morpheme'
 requires: []
 words:
   - word: gabsa
@@ -181,3 +193,87 @@ words:
     expect_fail: true
     exercises:
       - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: éïòê
+    note: '[cell circumfix] Bare root, a control.'
+    parses:
+      - signature: ROOT_circumfix|éïòê
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ðíéïòêîì
+    note: '[cell circumfix] Outer suffix -ke then outer prefix mi- without the circumfix, a control: neither affix has an environment.'
+    parses:
+      - signature: PRE_circumfix+ROOT_circumfix+SUF_circumfix|ðíéïòêîì
+        rules:
+          - mrSuf_circumfix
+          - mrPre_circumfix
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: óééïòêòë
+    note: '[cell circumfix] The circumfix alone: nothing precedes ta-, so the Require environment''s vowel on the left has no segment to match and the word is rejected.'
+    expect_fail: true
+    blocked_by:
+      - mrCirc_circumfix
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ðíóééïòêòëîì
+    note: '[cell circumfix] Both halves of the environment hold around the whole circumfix: a vowel (the i of mi-) before ta- and a consonant (the k of -ke) after -od. Inside the circumfix the stem edges are a vowel after ta- and a consonant before -od, so a test of the environment at each piece rejects this word, and the reference does (sillsdev/machine#630). status.yaml records the intended parse.'
+    expect_fail: true
+    blocked_by:
+      - mrCirc_circumfix
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ñîóééïòêòëîì
+    note: '[cell circumfix] The left half fails: the segment before ta- is k, not a vowel. The right half holds, so the left context alone rejects the word.'
+    expect_fail: true
+    blocked_by:
+      - mrCirc_circumfix
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ðíóééïòêòëìî
+    note: '[cell circumfix] The right half fails: the segment after -od is e, not a consonant. The left half holds, so the right context alone rejects the word.'
+    expect_fail: true
+    blocked_by:
+      - mrCirc_circumfix
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: öôø
+    note: '[cell selfcompound] Bare conditioned root: the environment / _ # holds because the root is word-final.'
+    parses:
+      - signature: PAT_selfcompound|öôø
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: öôøöôø
+    note: '[cell selfcompound] Self-compound rejected: the first copy of pat is followed by p, not the word boundary, so its own environment fails. A check that merges both copies (same morpheme) and tests only the last copy''s right edge would accept it.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: õôøöôø
+    note: '[cell selfcompound] Mixed compound with the conditioned root last: pat is word-final, so its environment holds.'
+    parses:
+      - signature: DAT_selfcompound+PAT_selfcompound|õôøöôø
+        rules:
+          - crJoin_selfcompound
+    exercises:
+      - CompoundingRule
+  - word: öôøõôø
+    note: '[cell selfcompound] Mixed compound with the conditioned root first: pat is followed by d, so its environment fails.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule
+  - word: õôø
+    note: '[cell selfcompound] Bare free root, a control.'
+    parses:
+      - signature: DAT_selfcompound|õôø
+        rules: []
+    exercises:
+      - CompoundingRule
+  - word: õôøõôø
+    note: '[cell selfcompound] Free root compounded with itself, a control: with no environment the self-compound parses. The signature lists the morpheme once, because both copies are DAT.'
+    parses:
+      - signature: DAT_selfcompound|õôøõôø
+        rules:
+          - crJoin_selfcompound
+    exercises:
+      - CompoundingRule
