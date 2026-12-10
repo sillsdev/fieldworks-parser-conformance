@@ -2,7 +2,7 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>TruncateRulesProbe</Name>
+    <Name>x</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="posV_copy-u">
         <Name>v_copy-u</Name>
@@ -12,6 +12,9 @@
       </PartOfSpeech>
       <PartOfSpeech id="posV_identity">
         <Name>v_identity</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_tm">
+        <Name>v_tm</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -120,6 +123,43 @@
           <Symbol id="cell_copy-u">cell copy-u</Symbol>
           <Symbol id="cell_subsumption">cell subsumption</Symbol>
           <Symbol id="cell_identity">cell identity</Symbol>
+          <Symbol id="cell_tm">cell tm</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_tm">
+        <Name>cons_tm</Name>
+        <Symbols>
+          <Symbol id="symConsPlus_tm">+</Symbol>
+          <Symbol id="symConsMinus_tm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCont_tm">
+        <Name>cont_tm</Name>
+        <Symbols>
+          <Symbol id="symContPlus_tm">+</Symbol>
+          <Symbol id="symContMinus_tm">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPlace_tm">
+        <Name>place_tm</Name>
+        <Symbols>
+          <Symbol id="symAlveolar_tm">alveolar</Symbol>
+          <Symbol id="symVelar_tm">velar</Symbol>
+          <Symbol id="symBilabial_tm">bilabial</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featHeight_tm">
+        <Name>height_tm</Name>
+        <Symbols>
+          <Symbol id="symLow_tm">low</Symbol>
+          <Symbol id="symHigh_tm">high</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featBack_tm">
+        <Name>back_tm</Name>
+        <Symbols>
+          <Symbol id="symBackPlus_tm">+</Symbol>
+          <Symbol id="symBackMinus_tm">-</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -259,6 +299,59 @@
           <FeatureValue feature="featHeight_identity" symbolValues="symLow_identity"/>
           <FeatureValue feature="cell" symbolValues="cell_identity"/>
         </SegmentDefinition>
+        <SegmentDefinition id="charS_tm">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsPlus_tm"/>
+          <FeatureValue feature="featCont_tm" symbolValues="symContPlus_tm"/>
+          <FeatureValue feature="featPlace_tm" symbolValues="symAlveolar_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charG_tm">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsPlus_tm"/>
+          <FeatureValue feature="featCont_tm" symbolValues="symContMinus_tm"/>
+          <FeatureValue feature="featPlace_tm" symbolValues="symVelar_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charB_tm">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsPlus_tm"/>
+          <FeatureValue feature="featCont_tm" symbolValues="symContMinus_tm"/>
+          <FeatureValue feature="featPlace_tm" symbolValues="symBilabial_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charA_tm">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsMinus_tm"/>
+          <FeatureValue feature="featHeight_tm" symbolValues="symLow_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charU_tm">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsMinus_tm"/>
+          <FeatureValue feature="featHeight_tm" symbolValues="symHigh_tm"/>
+          <FeatureValue feature="featBack_tm" symbolValues="symBackPlus_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charI_tm">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_tm" symbolValues="symConsMinus_tm"/>
+          <FeatureValue feature="featHeight_tm" symbolValues="symHigh_tm"/>
+          <FeatureValue feature="featBack_tm" symbolValues="symBackMinus_tm"/>
+          <FeatureValue feature="cell" symbolValues="cell_tm"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -292,9 +385,19 @@
         <FeatureValue feature="featCont_identity" symbolValues="symContPlus_identity"/>
         <FeatureValue feature="cell" symbolValues="cell_identity"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_tm">
+        <Name>Any_tm</Name>
+        <FeatureValue feature="cell" symbolValues="cell_tm"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFricative_tm">
+        <Name>Fricative_tm</Name>
+        <FeatureValue feature="featCons_tm" symbolValues="symConsPlus_tm"/>
+        <FeatureValue feature="featCont_tm" symbolValues="symContPlus_tm"/>
+        <FeatureValue feature="cell" symbolValues="cell_tm"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1_copy-u" morphologicalRuleOrder="unordered" morphologicalRules="mruleTruncTrail_copy-u mruleTruncLead_copy-u mruleTruncOptIns_copy-u mrU_copy-u mruleTruncLead_subsumption mruleTruncOptIns_subsumption mrulePrefixX_subsumption mruleTruncTrail_identity mruleTruncLead_identity mruleTruncOptIns_identity">
+      <Stratum characterDefinitionTable="table1_copy-u" morphologicalRuleOrder="unordered" morphologicalRules="mruleTruncTrail_copy-u mruleTruncLead_copy-u mruleTruncOptIns_copy-u mrU_copy-u mruleTruncLead_subsumption mruleTruncOptIns_subsumption mrulePrefixX_subsumption mruleTruncTrail_identity mruleTruncLead_identity mruleTruncOptIns_identity mruleTruncTrail_tm mruleTruncLead_tm mruleTruncOptIns_tm">
         <Name>Main_copy-u</Name>
         <MorphologicalRuleDefinitions>
           <!-- case A: truncate a trailing segment matched by LITERAL identity (Segment, not SimpleContext) -->
@@ -544,6 +647,78 @@
             <MorphemeId>C_identity</MorphemeId>
             <Gloss>3SGC</Gloss>
           </MorphologicalRule>
+          <!-- case A: truncate a trailing segment matched by LITERAL identity (Segment, not SimpleContext) -->
+          <MorphologicalRule id="mruleTruncTrail_tm" requiredPartsOfSpeech="posV_tm">
+            <Name>truncate_trail_literal_tm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="msubTruncTrail_tm">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ptt1_tm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_tm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="ptt2_tm">
+                    <Segment segment="charG_tm"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ptt1_tm"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <Gloss>3SGA</Gloss>
+          </MorphologicalRule>
+          <!-- case B: truncate a leading segment matched by a NATURAL CLASS (fricative) -->
+          <MorphologicalRule id="mruleTruncLead_tm" requiredPartsOfSpeech="posV_tm">
+            <Name>truncate_lead_class_tm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="msubTruncLead_tm">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ptl1_tm">
+                    <SimpleContext naturalClass="ncFricative_tm"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="ptl2_tm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_tm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ptl2_tm"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <Gloss>3SGB</Gloss>
+          </MorphologicalRule>
+          <!-- case C: OPTIONAL leading truncation combined with an insertion (deletion-only Rhs is not
+               the only shape possible; this exercises Optional on the truncated part). -->
+          <MorphologicalRule id="mruleTruncOptIns_tm" requiredPartsOfSpeech="posV_tm">
+            <Name>truncate_optional_insert_tm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="msubTruncOptIns_tm">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pto1_tm">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="charS_tm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pto2_tm">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_tm"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>v</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="pto2_tm"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <Gloss>3SGC</Gloss>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="root32_copy-u" partOfSpeech="posV_copy-u">
@@ -581,6 +756,30 @@
             </Allomorphs>
             <MorphemeId>ROOT33_identity</MorphemeId>
             <Gloss>33</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="root32_tm" partOfSpeech="posV_tm">
+            <Allomorphs>
+              <Allomorph id="root32_1_tm">
+                <PhoneticShape>xpv</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>32</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="root33_tm" partOfSpeech="posV_tm">
+            <Allomorphs>
+              <Allomorph id="root33_1_tm">
+                <PhoneticShape>xpx</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>33</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="root42_tm" partOfSpeech="posV_tm">
+            <Allomorphs>
+              <Allomorph id="root42_1_tm">
+                <PhoneticShape>rzrwrw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <Gloss>42</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
