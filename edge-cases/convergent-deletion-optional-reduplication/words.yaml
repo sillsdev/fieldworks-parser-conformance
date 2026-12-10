@@ -1,10 +1,3 @@
-# Cell sites (from the fpc branch fix-626-deletion-prune, letters X->H, a->d, b->f, i->g, k->j, n->l, p->m, t->o, ids suffixed _sites). The reference loses root kaniia for the word kana (sillsdev/machine#679, status.yaml); the cell was folded in here as the other deletion test case whose analysis restores optional segments. Its own header, in its own letters' source spelling:
-# Pins sillsdev/PanGloss#874 (PR #875): analysis of a deletion rule must not lose a reading when it skips a site that only
-# holds by stepping over an optional node that synthesis must see. The trigger rule prTrig (X -> 0, last in
-# synthesis) makes analysis insert optional X nodes at every position before prDelB (b -> 0 / C _ C) and
-# prSimP (simultaneous, p -> 0 / V _ and / C _) are un-applied. prDelI (i -> 0 / n _ V) deletes two i's in a
-# row, which analysis restores only through the gaps on each side of an optional X, so a prune that drops one of
-# the two gaps loses root kaniia for kana.
 language: ConvergentDeletionOptionalReduplication
 inspired_by:
   - synthetic h-deletion before a consonant feeding CV reduplication and homophonous suffixes (not modeling any real language)
@@ -1019,3 +1012,57 @@ words:
           - prAssim_alpha
     exercises:
       - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: äã
+    note: '[cell tworule] Detecting. Two separate rules delA1 and delA2 each delete a before k (left to right, iterative), so the roots paak and pak both surface as pk: paak loses one a to each rule.'
+    parses:
+      - signature: PAAK_tworule|äã
+        rules:
+          - delA1_tworule
+          - delA2_tworule
+      - signature: PAK_tworule|äã
+        rules:
+          - delA1_tworule
+          - delA2_tworule
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: änã
+    note: '[cell tworule] Control. The root paaak surfaces as pak after both rules delete one a, and nothing else surfaces as pak.'
+    parses:
+      - signature: PAAAK_tworule|änã
+        rules:
+          - delA1_tworule
+          - delA2_tworule
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: êé
+    note: '[cell xsub] Detecting. One simultaneous rule with two subrules, a deleted after p before a and a deleted after a before k. The root paak loses both a at once and surfaces as pk, but each a needs the other as context, so no single restored a recovers it; analysis finds no reading.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous
+  - word: êæé
+    note: '[cell xsub] Control. The root paaak loses its first and last a (not the middle one) and the root pak loses none, so pak has both readings.'
+    parses:
+      - signature: PAAAK_xsub|êæé
+        rules:
+          - delX_xsub
+      - signature: PAK_xsub|êæé
+        rules:
+          - delX_xsub
+    exercises:
+      - RewriteRule Simultaneous
+  - word: ðï
+    note: '[cell xsub-open] Detecting. One simultaneous rule with two subrules, a deleted after p before a and a deleted before k. The roots paak (both a deleted at once, the first needing the second as context) and pak (the a before k) surface as pk.'
+    parses:
+      - signature: PAK_xsub-open|ðï
+        rules:
+          - delX_xsub-open
+    exercises:
+      - RewriteRule Simultaneous
+  - word: ðìï
+    note: '[cell xsub-open] Control. The root paaak loses its first and last a, so pak has this one reading.'
+    parses:
+      - signature: PAAAK_xsub-open|ðìï
+        rules:
+          - delX_xsub-open
+    exercises:
+      - RewriteRule Simultaneous
