@@ -31,4 +31,4 @@ the target has already widened to include both input and output spellings.
 
 Upstream PR: [sillsdev/machine#538](https://github.com/sillsdev/machine/pull/538).
 
-FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#538 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, "xpuma" get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.
+FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#538 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, "xpuma" gets 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.
