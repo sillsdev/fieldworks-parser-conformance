@@ -73,9 +73,10 @@ visible to another:
 `python3 scripts/cellmerge.py SUITE OUTDIR LANGNAME survivor:cell member:cell ...` writes the merged `grammar.xml`,
 `words.yaml` and a `cellmap.json` into OUTDIR (it changes nothing else). It maps letters per cell, keeps the
 survivor's ids and suffixes the absorbed cells' ids as above, joins the MPR groups of one name into one group (it stops
-when the groups of one name differ in `matchType`, `outputType` or `isActive`), merges boundaries (it stops when a shared
-boundary differs between cells, and says so; `SEPB=1` gives each cell its own boundary ids and `UNIONB=1` unions the
-representations, each only when that is right for the members) and strata, gives each cell its own `HeadFeatures` and
+when the groups of one name differ in `matchType`, `outputType` or `isActive`), merges boundaries by representation (a table keeps one definition per representation: an absorbed cell's boundary that spells the
+host's is mapped to the host boundary and every reference rewritten; one with a new representation stays its own boundary; it stops when
+a boundary shares only part of its representations with a host boundary, and when the merged table spells one representation twice; there is no
+switch to keep a repeat, see `check_boundaries.py`) and strata, gives each cell its own `HeadFeatures` and
 `FootFeatures` (ids and names suffixed, one container in the merged grammar), creates `PhonologicalRuleDefinitions`,
 `NaturalClasses` and `StemNames` in the survivor when only an absorbed cell has them, renames only the attributes the DTD
 declares as `ID`, `IDREF` or `IDREFS` (so `matchType="any"` survives a cell with an element whose id is `any`), carries `blocked_by`, `neutralizes`

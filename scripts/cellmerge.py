@@ -13,6 +13,8 @@ import yaml
 
 import unicodedata
 
+import check_boundaries
+
 
 def _cased(codes):
     """The letters among `codes` that are one code point, lower-case, and round-trip through upper and lower case
@@ -110,23 +112,24 @@ def rename(old, suffix, taken):
     return new
 
 
-def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, taken_mids=None, host_holds_cells=False):
+def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, taken_mids=None, host_holds_cells=False, host_boundaries=None):
     root = copy.deepcopy(root)
     taken_ids = set() if taken_ids is None else taken_ids
     taken_mids = set() if taken_mids is None else taken_mids
     ids = {e.get("id") for e in root.iter() if e.get("id")}
-    shared = set() if os.environ.get("SEPB") else {e.get("id") for e in root.iter("BoundaryDefinition")}
-    ids -= shared
+    bids = {e.get("id") for e in root.iter("BoundaryDefinition")}
     mids = set()
     for e in root.iter("MorphemeId"):
         mids.add(e.text)
     if survivor:
-        taken_ids |= ids | shared
+        taken_ids |= ids
         taken_mids |= mids
         idmap = {i: i for i in sorted(ids)}
         midmap = {m: m for m in sorted(mids)}
     else:
-        idmap = {i: rename(i, suffix, taken_ids) for i in sorted(ids)}
+        # A boundary keeps its id unless another element of the grammar holds it; the other ids take the cell suffix.
+        idmap = {i: (i if i in bids and i not in taken_ids else rename(i, suffix, taken_ids)) for i in sorted(ids)}
+        taken_ids |= {i for i in bids if idmap[i] == i}
         midmap = {m: rename(m, suffix, taken_mids) for m in sorted(mids)}
         if host_holds_cells:
             # A cell feature the member holds from an earlier merge must not take the id `cell_<suffix>` the host gives the
@@ -138,7 +141,7 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
             if (e.tag, k) not in REFERENCE_ATTRIBUTES:
                 continue
             toks = v.split()
-            if toks and any(t in ids for t in toks) and not all(t in ids or t in shared for t in toks):
+            if toks and any(t in ids for t in toks) and not all(t in ids for t in toks):
                 raise SystemExit(f"mixed id/non-id attribute {k}={v}")
             if toks and all(t in ids for t in toks):
                 e.set(k, " ".join(idmap[t] for t in toks))
@@ -152,7 +155,51 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
                 e.text = e.text + "_" + suffix
     for e in root.iter(*TEXT_TAGS):
         e.text = "".join(charmap.get(c, c) for c in (e.text or ""))
+    if not survivor:
+        fold_boundaries(root, idmap, host_boundaries or {})
     return root, idmap, midmap
+
+
+def boundary_representations(boundary):
+    """The NFD-normalised representations of one BoundaryDefinition, as the loader compares them."""
+    return frozenset(unicodedata.normalize("NFD", r.text or "") for r in boundary.iter("Representation"))
+
+
+def fold_boundaries(root, idmap, host_boundaries):
+    """Map each boundary of an absorbed cell to the host boundary that spells the same representations, and drop its
+    definition: a character table keeps one definition per representation (the loader skips a repeat and drops every rule
+    node that names it). `host_boundaries` is {boundary id: its representations} of the grammar the cell joins. A boundary
+    with a representation the host lacks stays, under its own id (renamed with the cell suffix when another element holds that id). A
+    boundary that shares only some of its representations with one host boundary cannot be mapped soundly and is refused.
+    The caller has already renamed the ids and references of the cell, so this maps those renamed ids on to the host's."""
+    by_rep = {}
+    for hid, reps in host_boundaries.items():
+        for rep in reps:
+            by_rep.setdefault(rep, hid)
+    folded = {}
+    for boundary in list(root.iter("BoundaryDefinition")):
+        reps = boundary_representations(boundary)
+        hosts = {by_rep[r] for r in reps if r in by_rep}
+        if not hosts:
+            continue
+        if len(hosts) > 1 or reps != host_boundaries[next(iter(hosts))]:
+            raise SystemExit(
+                f"cellmerge: boundary {boundary.get('id')} spells {sorted(reps)} and the host boundary "
+                f"{', '.join(sorted(hosts))} spells {sorted(set().union(*(host_boundaries[h] for h in hosts)))}: they share "
+                f"{sorted(r for r in reps if r in by_rep)} only partly, and a table keeps one definition per representation, so the "
+                f"boundary cannot be mapped to the host's; give the members the same boundary spellings, or merge them separately")
+        folded[boundary.get("id")] = next(iter(hosts))
+        parent = boundary.getparent()
+        parent.remove(boundary)
+        if not len(parent):
+            parent.getparent().remove(parent)
+    for key, target in idmap.items():
+        if target in folded:
+            idmap[key] = folded[target]
+    for e in root.iter():
+        for k, v in list(e.attrib.items()):
+            if (e.tag, k) in REFERENCE_ATTRIBUTES and any(t in folded for t in v.split()):
+                e.set(k, " ".join(folded.get(t, t) for t in v.split()))
 
 
 def cell_features(root):
@@ -249,12 +296,6 @@ def language_position(language, tag):
     return max(later) + 1 if later else 0
 
 
-def boundary_shape(e):
-    """A boundary definition without its whitespace, so an indented survivor equals an unindented member."""
-    return (e.tag, tuple(sorted(e.attrib.items())), (e.text or "").strip(),
-            tuple(boundary_shape(x) for x in e if isinstance(x.tag, str)))
-
-
 def merge(a, b):
     for ch in list(b):
         if not isinstance(ch.tag, str):
@@ -303,22 +344,6 @@ def merge(a, b):
             if tgt is None:
                 raise SystemExit(f"structure differs at {ch.tag}")
             for x in list(ch):
-                if x.tag == "BoundaryDefinition" and any(
-                        y.get("id") == x.get("id") for y in tgt):
-                    old = [y for y in tgt if y.get("id") == x.get("id")][0]
-                    if boundary_shape(old) != boundary_shape(x):
-                        if not os.environ.get("UNIONB"):
-                            raise SystemExit(
-                                f"cellmerge: boundary {x.get('id')} is defined differently in two cells (a boundary id is shared "
-                                f"by every cell, so one definition cannot stand for both); merge them only if separate boundaries "
-                                f"per cell are right (SEPB=1) or the representations may be unioned (UNIONB=1), else the members "
-                                f"cannot be merged")
-                        have = {r.text for r in old.iter("Representation")}
-                        reps = old.find("Representations")
-                        for r in x.iter("Representation"):
-                            if r.text not in have:
-                                reps.append(r)
-                    continue
                 tgt.append(x)
         elif ch.tag == "Strata":
             tgt = a.find("Strata")
@@ -452,7 +477,8 @@ def main(argv=None):
                 for c in (e.text or ""):
                     if c in MAPP and c not in cm:
                         cm[c] = take(pool_p, "punctuation")
-        cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids, held is not None)
+        host_boundaries = {} if merged is None else {b.get("id"): boundary_representations(b) for b in merged.iter("BoundaryDefinition")}
+        cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids, held is not None, host_boundaries)
         if i > 0 or held is None:
             for el in cell.iter("SegmentDefinition", "FeatureNaturalClass"):
                 seg_cell[el.get("id")] = suffix
@@ -549,9 +575,12 @@ def main(argv=None):
         seen.add(i)
     if dup:
         raise SystemExit(
-            f"cellmerge: the merged grammar holds the id(s) {', '.join(dup)} more than once; a boundary id is shared by "
-            f"every cell unless SEPB=1, so a boundary of one cell that is named like another element clashes (run with SEPB=1), "
-            f"and a cell suffix can make a renamed id equal the id of a cell symbol added to the shared cell feature (use another suffix)")
+            f"cellmerge: the merged grammar holds the id(s) {', '.join(dup)} more than once; a cell suffix can make a renamed id equal the id of a cell symbol added to the shared cell feature (use another suffix)")
+    repeats = check_boundaries.duplicates(merged)
+    if repeats:
+        raise SystemExit("cellmerge: the merged grammar spells one boundary representation twice (" + "; ".join(
+            f"{text!r} by {', '.join(ids)}" for _, text, ids in repeats) + "); a table keeps one definition per representation, "
+            "so a member that already holds the repeat cannot be merged until it is deduplicated")
     mpr = merged.find("Language/MorphologicalPhonologicalRuleFeatures")
     if mpr is not None:
         kids = list(mpr)

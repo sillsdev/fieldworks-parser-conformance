@@ -313,23 +313,72 @@ class Gaps(unittest.TestCase):
     PFS = ('<PhonologicalFeatureSystem><SymbolicFeature id="fid"><Name>id</Name><Symbols><Symbol id="sZ">z</Symbol></Symbols>'
            '</SymbolicFeature></PhonologicalFeatureSystem>')
 
-    def test_boundary_id_equal_to_a_survivor_id_is_refused_naming_it_and_suggesting_sepb(self):
-        surv = self.TABLE.format(seg="cA", b="")
-        absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="cA"))
-        with self.assertRaises(SystemExit) as cm:
-            self.merge_with(surv, absd)
-        self.assertIn("cA", str(cm.exception))
-        self.assertIn("SEPB=1", str(cm.exception))
+    MARK = ('<PhonologicalRuleDefinitions><PhonologicalRule id="p1"><Name>p</Name><BoundaryMarker boundary="{bid}"/>'
+            '</PhonologicalRule></PhonologicalRuleDefinitions>')
 
-    def test_sepb_renames_a_boundary_in_a_created_boundary_container(self):
+    def boundary_ids(self, root):
+        return [b.get("id") for b in root.iter("BoundaryDefinition")]
+
+    def test_member_boundary_with_the_hosts_representation_maps_to_the_host_boundary(self):
+        # the investigation's probe shape: same spelling, different ids; a rule of the member names its own id
+        surv = self.TABLE.format(seg="cA", b=self.BOUND.format(bid="b"))
+        absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="cBnd")) + self.MARK.format(bid="cBnd")
+        root = self.merge_with(surv, absd)
+        self.assertEqual(self.boundary_ids(root), ["b"])
+        self.assertEqual([m.get("boundary") for m in root.iter("BoundaryMarker")], ["b"])
+
+    def test_survivor_references_to_its_boundary_are_unchanged(self):
+        surv = self.TABLE.format(seg="cA", b=self.BOUND.format(bid="b")) + self.MARK.format(bid="b")
+        absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="b")) + self.MARK.format(bid="b")
+        root = self.merge_with(surv, absd)
+        self.assertEqual(self.boundary_ids(root), ["b"])
+        self.assertEqual([m.get("boundary") for m in root.iter("BoundaryMarker")], ["b", "b"])
+
+    def test_member_boundary_with_a_new_representation_stays_its_own_boundary(self):
+        surv = self.TABLE.format(seg="cA", b=self.BOUND.format(bid="b"))
+        other = self.BOUND.format(bid="bNew").replace("<Representation>+<", "<Representation>~<")
+        absd = self.TABLE.format(seg="cB", b=other) + self.MARK.format(bid="bNew")
+        root = self.merge_with(surv, absd)
+        self.assertEqual(self.boundary_ids(root), ["b", "bNew"])
+        self.assertEqual([m.get("boundary") for m in root.iter("BoundaryMarker")], ["bNew"])
+
+    def test_same_id_with_a_different_representation_is_renamed_not_merged(self):
+        surv = self.TABLE.format(seg="cA", b=self.BOUND.format(bid="b"))
+        other = self.BOUND.format(bid="b").replace("<Representation>+<", "<Representation>~<")
+        absd = self.TABLE.format(seg="cB", b=other) + self.MARK.format(bid="b")
+        root = self.merge_with(surv, absd)
+        self.assertEqual(self.boundary_ids(root), ["b", "b_two"])
+        self.assertEqual([m.get("boundary") for m in root.iter("BoundaryMarker")], ["b_two"])
+
+    def test_boundary_id_equal_to_a_survivor_id_is_renamed(self):
         surv = self.TABLE.format(seg="cA", b="")
         absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="cA"))
-        os.environ["SEPB"] = "1"
-        self.addCleanup(os.environ.pop, "SEPB", None)
         root = self.merge_with(surv, absd)
-        self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["cA_two"])
+        self.assertEqual(self.boundary_ids(root), ["cA_two"])
         ids = [e.get("id") for e in root.iter() if e.get("id")]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_boundary_overlapping_a_host_boundary_in_part_is_refused(self):
+        two = self.BOUND.format(bid="b").replace("</Representations>", "<Representation>-</Representation></Representations>")
+        surv = self.TABLE.format(seg="cA", b=self.BOUND.format(bid="b"))
+        absd = self.TABLE.format(seg="cB", b=two)
+        with self.assertRaises(SystemExit) as caught:
+            self.merge_with(surv, absd)
+        self.assertIn("partly", str(caught.exception))
+        self.assertIn("'+'", str(caught.exception))
+
+    def test_merged_grammar_with_two_boundaries_of_one_representation_is_refused(self):
+        # a member that already holds the repeat (it was merged before the fix) cannot be merged on
+        twin = self.BOUND.format(bid="b").replace("</BoundaryDefinition>", "</BoundaryDefinition>"
+               "<BoundaryDefinition id=\"b2\"><Representations><Representation>+</Representation></Representations></BoundaryDefinition>")
+        surv = self.TABLE.format(seg="cA", b=twin)
+        absd = self.TABLE.format(seg="cB", b="")
+        with self.assertRaises(SystemExit) as caught:
+            self.merge_with(surv, absd)
+        self.assertIn("b, b2", str(caught.exception))
+
+    def test_sepb_is_gone(self):
+        self.assertNotIn("SEPB", open(c.__file__, encoding="utf-8").read())
 
     def test_survivor_segments_and_classes_get_the_cell_feature_when_the_feature_system_was_created(self):
         nc = '<NaturalClasses><FeatureNaturalClass id="ncA"><Name>A</Name></FeatureNaturalClass></NaturalClasses>'
@@ -365,25 +414,6 @@ class Gaps(unittest.TestCase):
             self.merge_with(self.MPR.format(match="any"), self.MPR.format(match="all"))
         self.assertIn("exceptionFeatures", str(caught.exception))
         self.assertIn("matchType", str(caught.exception))
-
-    def test_differing_boundary_is_refused_with_the_reason(self):
-        def bd(rep):
-            return f'<BoundaryDefinitions><BoundaryDefinition id="b"><Name>b</Name><Representations><Representation>{rep}</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>'
-        tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp)
-        suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
-        for name, rep in (("surv", "+"), ("abs", "-")):
-            write_member(suite, name, "a", "m1", "s1", [word("a", "s1+m1|a")])
-            path = os.path.join(suite, "edge-cases", name, "grammar.xml")
-            with open(path, encoding="utf-8") as f:
-                text = f.read()
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(text.replace("</Language>", "<CharacterDefinitionTable id=\"t\"><Name>T</Name>" + bd(rep) + "</CharacterDefinitionTable></Language>"))
-        with self.assertRaises(SystemExit) as caught:
-            c.main([suite, out, "L", "surv:one", "abs:two"])
-        message = str(caught.exception)
-        self.assertIn("boundary b is defined differently", message)
-        self.assertIn("SEPB=1", message)
 
     def test_differing_morpher_settings_are_refused_with_the_reason(self):
         tmp = tempfile.mkdtemp()

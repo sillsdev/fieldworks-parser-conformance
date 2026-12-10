@@ -186,6 +186,7 @@ CHECKS = (
     ("words.yaml matches the schema", "check_words_schema"),
     ("derived files generate and their invariants hold", "check_derived"),
     ("grammar.xml matches the DTD", "check_dtd"),
+    ("No two boundaries of a table share a representation", "check_boundaries"),
     ("No unfinished `suite.py new` scaffold", "check_scaffold"),
     ("Every grammar element is reached by a word or listed in unused-allowed.tsv", "check_unused"),
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
