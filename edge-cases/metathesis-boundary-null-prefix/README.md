@@ -4,7 +4,7 @@ a metathesis across a prefix and a null prefix `^0+`, whose boundaries stay whil
 
 ## Cells
 
-This test case holds 8 groups of cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 7 ids are in `docs/renames.tsv`. Cell `nullprefix` (the survivor, `edge-cases/metathesis-boundary-null-prefix`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 8 groups of cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 7 ids are in `docs/renames.tsv`. Cell `nullprefix` (the survivor, `edge-cases/metathesis-boundary-null-prefix`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one; this grammar holds `cell` in the inner groups, `outercell` in the middle level, and `outeroutercell` as the outermost level that separates the groups `nullprefix`, `rtlmiddle`, `allomenv` and `union` from each other, so a class of one group matches no segment of another) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -18,6 +18,8 @@ This test case holds 8 groups of cells in one grammar, folded in wave-2026-12-10
 | `union` | `edge-cases/metathesis-segment-class-union` | 2 cells in one grammar (`class-union`: a segment-class switch matches the union of its members' features; `two-suffixes`: a swap across two suffixes' boundary; 43 words, their own `[cell ...]` tags stay in each note) | `a`→`e`, `b`→`i`, `d`→`u`, `f`→`y`, `g`→`α`, `p`→`β`, `s`→`γ`, `t`→`δ` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (20 + 28 + 9 + 19 + 47 + 10 + 9 + 43 = 185 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+
+Further folds: cellmerge refuses any further fold into this host, because it already has three cell feature levels (`cell`, `outercell`, `outeroutercell`). A new member needs a different host or a change to cellmerge first.
 
 ## Folded from
 
@@ -104,6 +106,8 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-4). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
 ### Cell `rtlmiddle`: `edge-cases/metathesis-middle-context-boundary-right-to-left`
+
+Provenance of the cell, from the source words.yaml header (the source's top-level fields, which the host's words.yaml does not carry): inspired by a synthetic metathesis rule with a middle segment (not modeling any real language); sources sillsdev/machine#649, sillsdev/machine#619 (fixed by #620), FieldWorks HCLoader.LoadMetathesisRule (switches and middle context, Direction), HCLoader.LoadAffixProcessRule (prefix sp+).
 
 It had no README; its words.yaml header is kept in the host's words.yaml under the cell's comment. Ids and letters in its words are the source ones; the cell table above translates them.
 
