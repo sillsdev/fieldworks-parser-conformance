@@ -25,10 +25,10 @@ scripts/             the checks CI runs, and the manifest generator
 PROTOCOL.md          the adapter contract: CLI shape, TSV format, signature algorithm
 ```
 
-Per the derived conformance manifest, today that is **138 test cases — 6 under
-`languages/`, 132 under `edge-cases/` — holding 20575 words in total**, computed by summing the
+Per the derived conformance manifest, today that is **139 test cases — 6 under
+`languages/`, 133 under `edge-cases/` — holding 20593 words in total**, computed by summing the
 manifest's own `caseCount` field per test case rather than counted by hand. A `- word:` line count of the
-YAML is different (5777) because variant blocks repeat words and generated no-parse words have no line; variant rows are not counted. Generate the manifest
+YAML is different (5795) because variant blocks repeat words and generated no-parse words have no line; variant rows are not counted. Generate the manifest
 with `python3 scripts/suite.py generate`; it is never committed.
 
 ## The test case contract: exactly two authored files

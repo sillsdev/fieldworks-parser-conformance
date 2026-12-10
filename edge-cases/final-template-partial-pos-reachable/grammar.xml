@@ -4,59 +4,182 @@
   <Language>
     <Name>FinalTemplatePartialPosReachable</Name>
     <PartsOfSpeech>
-      <PartOfSpeech id="posVb"><Name>verb</Name></PartOfSpeech>
-      <PartOfSpeech id="posNm"><Name>nominal</Name></PartOfSpeech>
+      <PartOfSpeech id="posVb">
+        <Name>verb</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posNm">
+        <Name>nominal</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posVb_colliding">
+        <Name>verb_colliding</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posNm_colliding">
+        <Name>nominal_colliding</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="tbl">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="sA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sE"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sI"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sO"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="sU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="sA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sM">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sO">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sU">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sA_colliding">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sI_colliding">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sK_colliding">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sM_colliding">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sO_colliding">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sP_colliding">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sT_colliding">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="sU_colliding">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_colliding">
+        <Name>Any_colliding</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrOrd mrPart mrConv" isActive="yes">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrOrd mrPart mrConv mrOrd_colliding mrPart_colliding" isActive="yes">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
-          <MorphologicalRule id="mrFin" requiredPartsOfSpeech="posVb" outputPartOfSpeech="posVb">
+          <MorphologicalRule id="mrFin" requiredPartsOfSpeech="posVb">
             <Name>fin</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sub_mrFin">
-                <MorphologicalInput><PhoneticSequence id="stem_mrFin"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stem_mrFin" /><InsertSegments><PhoneticShape>ti</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrFin">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrFin"/>
+                  <InsertSegments>
+                    <PhoneticShape>ti</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>FIN</MorphemeId>
             <Gloss>fin</Gloss>
           </MorphologicalRule>
-          <MorphologicalRule id="mrOrd" requiredPartsOfSpeech="posVb" outputPartOfSpeech="posVb">
+          <MorphologicalRule id="mrOrd" requiredPartsOfSpeech="posVb">
             <Name>ord</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sub_mrOrd">
-                <MorphologicalInput><PhoneticSequence id="stem_mrOrd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stem_mrOrd" /><InsertSegments><PhoneticShape>o</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrOrd">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrOrd"/>
+                  <InsertSegments>
+                    <PhoneticShape>o</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>ORD</MorphemeId>
             <Gloss>ord</Gloss>
           </MorphologicalRule>
-          <MorphologicalRule id="mrPart" partial="true" requiredPartsOfSpeech="posNm" outputPartOfSpeech="posNm">
+          <MorphologicalRule id="mrPart" partial="true" requiredPartsOfSpeech="posNm">
             <Name>prt</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sub_mrPart">
-                <MorphologicalInput><PhoneticSequence id="stem_mrPart"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stem_mrPart" /><InsertSegments><PhoneticShape>u</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrPart">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrPart"/>
+                  <InsertSegments>
+                    <PhoneticShape>u</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PRT</MorphemeId>
@@ -66,29 +189,146 @@
             <Name>conv</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sub_mrConv">
-                <MorphologicalInput><PhoneticSequence id="stem_mrConv"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stem_mrConv" /><InsertSegments><PhoneticShape>e</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrConv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrConv"/>
+                  <InsertSegments>
+                    <PhoneticShape>e</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>CONV</MorphemeId>
             <Gloss>conv</Gloss>
           </MorphologicalRule>
+          <MorphologicalRule id="mrFin_colliding" requiredPartsOfSpeech="posVb_colliding">
+            <Name>fin_colliding</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrFin_colliding">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrFin_colliding">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_colliding"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrFin_colliding"/>
+                  <InsertSegments>
+                    <PhoneticShape>ld</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>FIN_colliding</MorphemeId>
+            <Gloss>fin</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrOrd_colliding" requiredPartsOfSpeech="posVb_colliding">
+            <Name>ord_colliding</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrOrd_colliding">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrOrd_colliding">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_colliding"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrOrd_colliding"/>
+                  <InsertSegments>
+                    <PhoneticShape>h</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ORD_colliding</MorphemeId>
+            <Gloss>ord</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPart_colliding" partial="true" requiredPartsOfSpeech="posNm_colliding">
+            <Name>prt_colliding</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrPart_colliding">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrPart_colliding">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_colliding"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrPart_colliding"/>
+                  <InsertSegments>
+                    <PhoneticShape>n</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRT_colliding</MorphemeId>
+            <Gloss>prt</Gloss>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posVb" final="true">
             <Name>tplFin</Name>
-            <Slot optional="true" morphologicalRules="mrFin"><Name>tplFinSlot</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrFin">
+              <Name>tplFinSlot</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posVb_colliding" final="true">
+            <Name>tplFin_colliding</Name>
+            <Slot optional="true" morphologicalRules="mrFin_colliding">
+              <Name>tplFinSlot_colliding</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posVb_colliding" final="false">
+            <Name>tplNon_colliding</Name>
+            <Slot optional="true" morphologicalRules="mrFin_colliding">
+              <Name>tplNonSlot_colliding</Name>
+            </Slot>
           </AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="e_kata" partOfSpeech="posVb">
-            <Allomorphs><Allomorph id="a_kata"><PhoneticShape>kata</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a_kata">
+                <PhoneticShape>kata</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>KATA</MorphemeId>
             <Gloss>kata</Gloss>
           </LexicalEntry>
           <LexicalEntry id="e_poma" partOfSpeech="posNm">
-            <Allomorphs><Allomorph id="a_poma"><PhoneticShape>poma</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="a_poma">
+                <PhoneticShape>poma</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>POMA</MorphemeId>
+            <Gloss>poma</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e_kata_colliding" partOfSpeech="posVb_colliding">
+            <Allomorphs>
+              <Allomorph id="a_kata_colliding">
+                <PhoneticShape>fblb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KATA_colliding</MorphemeId>
+            <Gloss>kata</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e_poma_colliding" partOfSpeech="posNm_colliding">
+            <Allomorphs>
+              <Allomorph id="a_poma_colliding">
+                <PhoneticShape>jhgb</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>POMA_colliding</MorphemeId>
             <Gloss>poma</Gloss>
           </LexicalEntry>
         </LexicalEntries>
