@@ -481,6 +481,23 @@ class Containers(unittest.TestCase):
         root = Gaps.merge_with(self, surv, absd)
         self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["b"])
 
+    def test_a_featureless_cell_with_several_segments_is_refused_when_the_merge_has_a_feature_system(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        self.member(suite, "first", ["z"], [word("z", "s1+m1|z")], "s1")
+        write_member(suite, "second", "a", "m1", "s2", [word("a", "s2+m1|a")])
+        path = os.path.join(suite, "edge-cases", "second", "grammar.xml")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        segs = self.SEGS.format(segs="".join(self.SEG.format(id=f"q{i}", ch=ch) for i, ch in enumerate("ab")))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text.replace("<Strata>", segs + "<Strata>", 1))
+        with self.assertRaises(SystemExit) as cm:
+            c.main([suite, os.path.join(tmp, "out"), "L", "first:one", "second:two"])
+        self.assertIn("second (cell two)", str(cm.exception))
+        self.assertIn("no PhonologicalFeatureSystem", str(cm.exception))
+
     def test_a_survivor_with_two_cell_features_is_refused_naming_them(self):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)

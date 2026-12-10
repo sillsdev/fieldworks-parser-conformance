@@ -394,6 +394,10 @@ def main(argv=None):
     seg_cell = {}
     taken_ids, taken_mids = set(), set()
     cell_variants = []
+    featureless = []  # cells with 2 or more segments and no feature system of their own
+    for (m, suffix), (r, _) in zip(specs, roots):
+        if r.find("Language/PhonologicalFeatureSystem") is None and len(list(r.iter("SegmentDefinition"))) > 1:
+            featureless.append(f"{m} (cell {suffix})")
     held = cell_feature(roots[0][0])  # the survivor's cell feature, when it is already a container
     for i, ((m, suffix), (r, w)) in enumerate(zip(specs, roots)):
         chars = sorted(used_chars(r))
@@ -511,6 +515,11 @@ def main(argv=None):
         front["variants"] = variants
     fs = merged.find("Language/PhonologicalFeatureSystem")
     if fs is not None and not os.environ.get("NOCELL"):
+        if featureless:
+            raise SystemExit(
+                f"cellmerge: {', '.join(featureless)} has no PhonologicalFeatureSystem and more than one segment, while the merged "
+                f"grammar has one; the shared cell feature would give all its segments the same feature bundle, so its letters "
+                f"could not be told apart and roots would leak across cells. Merge feature-less cells only with each other")
         # Unspecified features match anything, so a class of one cell would accept another cell's segments.
         # One shared feature gives every segment its cell's own value, and no class or segment crosses cells.
         # A survivor that already holds a cell feature (an earlier merge) keeps it, with its segments, classes and notes;
