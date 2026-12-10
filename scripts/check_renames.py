@@ -2,7 +2,7 @@
 """docs/renames.tsv is the contract consumers remap removed test case ids from (ADR 0005).
 
 Fails when: the header's first columns are not old_id, new_id, covered_by, wave; a live test case id appears
-in old_id unless its last entry maps it to itself; covered_by names a test case that is not live; wave is empty or
+in old_id unless its last entry maps it to itself; covered_by names an id that does not resolve, following last entries, to a live test case; wave is empty or
 not `wave-YYYY-MM-DD` or `wave-YYYY-MM-DD-N`; a row is malformed; or an existing row changed or was removed against
 the merge base with origin/main (rows are only appended). A restore appends `X<TAB>X<TAB><TAB>wave`: each id's last
 entry rules, and a live id needs no entry or a self-mapping last entry.
@@ -62,6 +62,7 @@ def problems_for(lines, live, base_lines=None):
         problems.append(f"{PATH}: the header must start with {'\t'.join(HEADER)}")
     last = {}
     rows = []
+    covers = []
     for number, line in enumerate(lines[1:], start=2):
         cells = line.split("\t")
         if len(cells) < len(HEADER):
@@ -72,12 +73,15 @@ def problems_for(lines, live, base_lines=None):
         if new_id not in ("retired", old_id) and last.get(new_id, new_id) != new_id:
             problems.append(f"{where}: new_id {new_id!r} was already retired or remapped by an earlier row, so it was not live when this row was written")
         rows.append((where, old_id, new_id))
+        covers.append((where, covered_by))
         last[old_id] = new_id
-        for target in filter(None, covered_by.split(",")):
-            if target not in live:
-                problems.append(f"{where}: covered_by {target!r} is not a live test case")
         if not WAVE.match(wave):
             problems.append(f"{where}: wave {wave!r} must be wave-YYYY-MM-DD, or wave-YYYY-MM-DD-N (N from 2) for a later wave on the same date")
+    for where, covered_by in covers:
+        for target in filter(None, covered_by.split(",")):
+            end = resolve(target, last, live)
+            if end not in live:
+                problems.append(f"{where}: covered_by {target!r} does not resolve through the renames chain to a live test case (it ends at {end!r})")
     for where, old_id, new_id in rows:
         if old_id in live and last[old_id] != old_id:
             problems.append(f"{where}: old_id is a live test case whose last entry does not restore it (X, X); a retired id is never reused")

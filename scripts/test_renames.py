@@ -91,6 +91,20 @@ class Renames(unittest.TestCase):
         self.assertTrue(run("edge-cases/y\tretired\t\twave-2026-11-28", base=[H, row]))
         self.assertTrue(run(row.replace("retired", "edge-cases/a"), base=[H, row]))
 
+    def test_covered_by_resolves_through_chain_to_live(self):
+        rows = ("edge-cases/m\tedge-cases/a\t\twave-2026-11-27", "edge-cases/x\tretired\tedge-cases/m\twave-2026-11-28")
+        self.assertEqual(run(*rows), [])
+
+    def test_covered_by_chain_ending_retired_fails(self):
+        rows = ("edge-cases/m\tretired\t\twave-2026-11-27", "edge-cases/x\tretired\tedge-cases/m\twave-2026-11-28")
+        problems = run(*rows)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("covered_by", problems[0])
+
+    def test_covered_by_cycle_fails(self):
+        rows = ("edge-cases/m\tedge-cases/n\t\twave-2026-11-27", "edge-cases/n\tedge-cases/m\tedge-cases/m\twave-2026-11-28")
+        self.assertTrue([p for p in run(*rows) if "covered_by" in p])
+
 
 if __name__ == "__main__":
     unittest.main()
