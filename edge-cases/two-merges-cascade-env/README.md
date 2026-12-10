@@ -126,6 +126,16 @@ matcher; adding one would probe boundary matching rather than this Optional-skip
 Upstream report: [Machine PR #540](https://github.com/sillsdev/machine/pull/540).
 
 
-FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#540 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the words of cells `eio` ("ff") and `iom` ("no") get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.
+FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#540 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the words of cells `eio` ("ff") and `iom` ("no") get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build. These were the last 9.3.10 zero-parse words.
 
 Class `ncAny` is featureless, unlike the other feature-defined classes (fpc#164). Its only use is the stem run of suffix rule `mrSfxA` (subrule `subSfxA`), and FieldWorks has no field for a stem-pattern class: HCLoader builds every affix stem from its own featureless Any (FieldWorks HCLoader.cs (Src/LexText/ParserCore):213, :2348-2360, :1600-1655), and synthesis matches by subsumption (Machine Matching/MatcherSettings.cs default MatchingMethod; FiniteState/Input.cs:51-58; FeatureModel/FeatureStruct.cs SubsumesImpl around :1022), so a featured class is never provably equal to Any. The PanGloss xample-projector therefore refused the featured form; with a featureless `ncAny` this case is authorable as a FieldWorks witness (still only from a 9.3.13+ build, see above). Cell isolation does not need the feature here: `mrSfxA` requires `posN`, only cell `tm` roots (`eTaka`, `eTak`, `eKata`) have `posN` (cell `eio` roots use `posN_eio`, cell `iom` roots `posN_iom`), and no phonological rule uses `ncAny`, so the suffix never meets another cell's stems or segments.
+
+## FieldWorks witness
+
+`fieldworks/` holds the witness, authored with PanGloss xample-projector PR #1150 at head `3f36f41a1` (FieldWorks 9.3.13+, Machine 3.9.6, pin set 9.3.13, which carries machine#540). All 15 words are verified (`teK` 2, `tek` 1, `KT` 1, `KTa` 1, `ff` 1, `no` 1, the rest 0), 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Under FieldWorks 9.3.10 (Machine 3.8.2) `ff` and `no` get 0 analyses, so the witness is not certified there. Command, with `PANGLOSS_FIELDWORKS_DIR` set to a 9.3.13 build and `PANGLOSS_FIELDWORKS_PINS=9.3.13`:
+
+```sh
+XampleProjector author --grammar grammar.xml --out-dir author --name TwoMergesCascadeEnv
+```
+
+No author flags. The `.ldml` files are the suite's minimal ones.

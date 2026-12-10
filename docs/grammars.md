@@ -16,7 +16,7 @@ The list has 139 test cases: 6 languages and 133 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-107 core, 13 regression, 19 extended.
+108 core, 12 regression, 19 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | core | FieldWorks witness |
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
-| `edge-cases/two-merges-cascade-env` | regression | only test case citing machine#540 |
+| `edge-cases/two-merges-cascade-env` | core | FieldWorks witness |
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | FieldWorks witness; carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Clitics stratum: clitic designation by stratum name alone, Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix, Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
