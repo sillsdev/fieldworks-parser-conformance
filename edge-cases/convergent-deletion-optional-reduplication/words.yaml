@@ -1,3 +1,11 @@
+# Cell sites (from the fpc branch fix-626-deletion-prune, letters X->H, a->d, b->f, i->g, k->j, n->l, p->m, t->o, ids suffixed _sites). The reference loses root kaniia for the word kana (sillsdev/machine#679, status.yaml); the cell was folded in here as the other deletion test case whose analysis restores optional segments. Its own header, in its own letters' source spelling:
+# Pins sillsdev/PanGloss#874 (PR #875): analysis of a deletion rule must not lose a reading when it skips a site that only
+# holds by stepping over an optional node that synthesis must see. The trigger rule prTrig (X -> 0, last in
+# synthesis) makes analysis insert optional X nodes at every position before prDelB (b -> 0 / C _ C) and
+# prSimP (simultaneous, p -> 0 / V _ and / C _) are un-applied. prDelI (i -> 0 / n _ V) deletes two i's in a
+# row, which analysis restores only through the gaps on each side of an optional X, so a prune that drops one of
+# the two gaps loses root kaniia for kana.
+# Cells tworule, xsub and xsub-open (from the PanGloss#1036 probes fixtures-1036/tworule, xsub/grammar.xml and xsub/grammar2.xml, never on main; letters a->n k->ã p->ä, a->æ k->é p->ê and a->ì k->ï p->ð, ids suffixed _tworule, _xsub and _xsub-open): the deletion star over one segment deleted at one place by two rules (tworule) or by one simultaneous rule with two subrules (xsub, xsub-open). tworule is a control the reference gets right; xsub and xsub-open carry reference-defect rows in status.yaml (sillsdev/machine#679). The README has the cell and letter maps.
 language: ConvergentDeletionOptionalReduplication
 inspired_by:
   - synthetic h-deletion before a consonant feeding CV reduplication and homophonous suffixes (not modeling any real language)
