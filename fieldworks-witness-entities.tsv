@@ -1,0 +1,8 @@
+# Entities a FieldWorks witness must hold because its README names xample-projector author flags (--variant-of,
+# --msa-copies, --env-copies, --enclitic-of). A plain `author` run drops the entities those flags create and still
+# passes the round trip (c597f5b5, 176e4e4; fixed in 9b033fa). Tab-separated: fixture id, then class=minimum count
+# pairs (counted as <rt class="..."> in project.fwdata). scripts/check_fwdata.py fails when a count falls short.
+# Add a row when a README gains author flags; the counts are what the flagged author run produced.
+edge-cases/adhoc-prohibition-variant-msa-copies	LexEntryRef=4	MoStemMsa=14	MoInflAffMsa=3	MoAlloAdhocProhib=3
+edge-cases/adhoc-prohibition-variant-enclitic-first	LexEntryRef=2	MoStemMsa=10
+edge-cases/adhoc-prohibition-affix-environment-copies	MoStemMsa=9	MoInflAffMsa=5	MoAlloAdhocProhib=8	PhEnvironment=2

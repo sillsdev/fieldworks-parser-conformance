@@ -17,11 +17,13 @@ import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id, sha256_text
 
 STALE_FILE = ROOT / "fieldworks-stale-witnesses.tsv"
 HASH_FILE = ROOT / "fieldworks-witness-grammars.tsv"
+ENTITY_FILE = ROOT / "fieldworks-witness-entities.tsv"
 LDML_ELEMENTS = {"identity", "layout", "characters", "delimiters", "collations", "special"}
 LDML_MAX_BYTES = 65536
 
@@ -38,8 +40,33 @@ def read_table(path):
     return rows
 
 
+def entity_minimums(path=ENTITY_FILE):
+    """{fixture id: {class: minimum count}} from the entities table."""
+    rows = {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
+        if line.strip() and not line.startswith("#"):
+            fixture, *pairs = line.split("\t")
+            rows[fixture.strip()] = {k.strip(): int(v) for k, _, v in (pair.partition("=") for pair in pairs if pair.strip())}
+    return rows
+
+
+def entity_problems(fixture, project, minimums):
+    """Problems when project.fwdata holds fewer entities of a class than the case's author flags create."""
+    text = Path(project).read_text(encoding="utf-8")
+    problems = []
+    for cls, expected in minimums.items():
+        found = len(re.findall(r'<rt class="%s"' % re.escape(cls), text))
+        if found < expected:
+            problems.append(f"{fixture}: project.fwdata has {found} {cls}, expected at least {expected}; the witness lost "
+                            "the entities its author flags create, re-author with the README flags "
+                            "(--variant-of, --msa-copies, --env-copies, --enclitic-of)")
+    return problems
+
+
 def main() -> int:
     problems, checked = [], 0
+    minimums = entity_minimums()
+    entity_seen = set()
     stale = set(read_table(STALE_FILE))
     hashes = read_table(HASH_FILE)
     seen = set()
@@ -85,6 +112,9 @@ def main() -> int:
             problems.append(f"{name}: base_sha256 {declared.group(1)[:12]}... != project.fwdata {actual[:12]}...")
         fixture = fixture_id(directory)
         seen.add(fixture)
+        if fixture in minimums:
+            entity_seen.add(fixture)
+            problems.extend(entity_problems(fixture, project, minimums[fixture]))
         recorded = hashes.get(fixture)
         if recorded:
             current = sha256_text(directory / "grammar.xml")
@@ -98,6 +128,8 @@ def main() -> int:
     for table, rows in ((STALE_FILE, stale), (HASH_FILE, set(hashes))):
         for fixture in sorted(rows - seen):
             problems.append(f"{table.name}: {fixture} has no witness; delete the row")
+    for fixture in sorted(set(minimums) - entity_seen):
+        problems.append(f"{ENTITY_FILE.name}: {fixture} has no witness; delete the row")
     for problem in problems:
         print(problem)
     print(f"fwdata: {checked} witness directories, {len(problems)} problems")

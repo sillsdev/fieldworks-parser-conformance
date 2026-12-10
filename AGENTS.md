@@ -151,6 +151,10 @@ it never opens one. The PanGloss `xample-projector` tool produces and reads them
   other witnesses use, so identical writing systems stay byte-identical.
 - `phonology-mutations.yaml` carries `version: 1` and a `base_sha256` equal to the SHA-256 of
   `project.fwdata`. Recompute it whenever the project changes. `scripts/check_fwdata.py` checks it.
+- `fieldworks-witness-entities.tsv` records, for each witness whose README names `xample-projector author` flags
+  (`--variant-of`, `--msa-copies`, `--env-copies`, `--enclitic-of`), the minimum count of LexEntryRef, MoStemMsa,
+  MoInflAffMsa, PhEnvironment and MoAlloAdhocProhib in `project.fwdata`; `check_fwdata.py` fails when a plain `author`
+  run lost them. Add a row when a README gains author flags.
 - `fieldworks-witness-grammars.tsv` records the SHA-256 of the `grammar.xml` each witness was authored against
   (line endings normalised, as the manifest hashes it). Add a row only when the witness was authored or regenerated
   against that grammar; never update a hash to make the check pass after editing `grammar.xml`. A grammar edit that
