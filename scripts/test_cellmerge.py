@@ -282,6 +282,26 @@ class Gaps(unittest.TestCase):
         self.assertEqual(tags.index("PhonologicalRuleDefinitions") + 1, tags.index("Strata"))
         self.assertEqual([r.get("id") for r in root.iter("PhonologicalRule")], ["p1_two"])
 
+    def test_survivor_without_a_feature_system_gets_the_container_after_parts_of_speech(self):
+        pfs = ('<PhonologicalFeatureSystem><SymbolicFeature id="fid"><Name>id</Name><Symbols><Symbol id="sZ">z</Symbol></Symbols>'
+               '</SymbolicFeature></PhonologicalFeatureSystem>')
+        root = self.merge_with("", pfs)
+        tags = [x.tag for x in root.find("Language")]
+        self.assertEqual(tags.index("PhonologicalFeatureSystem"), tags.index("PartsOfSpeech") + 1)
+        self.assertEqual(len(root.findall("Language/PhonologicalFeatureSystem")), 1)
+        self.assertEqual([f.get("id") for f in root.iter("SymbolicFeature")], ["fid_two", "cell"])
+
+    def test_survivor_without_boundary_definitions_gets_the_container_after_segments(self):
+        table = ('<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>'
+                 '<SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>'
+                 '</SegmentDefinitions>{b}</CharacterDefinitionTable>')
+        bd = ('<BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation>'
+              '</Representations></BoundaryDefinition></BoundaryDefinitions>')
+        root = self.merge_with(table.format(b=""), table.format(b=bd))
+        t = root.find("Language/CharacterDefinitionTable")
+        self.assertEqual([x.tag for x in t], ["Name", "SegmentDefinitions", "BoundaryDefinitions"])
+        self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["bPlus"])
+
     def test_phonological_rules_in_both_cells_join_one_container(self):
         prd = '<PhonologicalRuleDefinitions><PhonologicalRule id="p1"><Name>p</Name></PhonologicalRule></PhonologicalRuleDefinitions>'
         root = self.merge_with(prd, prd)

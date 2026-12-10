@@ -210,10 +210,14 @@ def merge(a, b):
                     if pos is None:
                         pos = a.find("Strata")
                     a.insert(list(a).index(pos) + 1, tgt)
-            if tgt is None and a.tag == "Language" and ch.tag in ("NaturalClasses", "StemNames", "PhonologicalRuleDefinitions"):
+            if tgt is None and a.tag == "Language" and ch.tag in ("PhonologicalFeatureSystem", "NaturalClasses", "StemNames", "PhonologicalRuleDefinitions"):
                 # The survivor has none of this container, a member does: the container is created in schema order.
                 tgt = etree.Element(ch.tag)
                 a.insert(language_position(a, ch.tag), tgt)
+            if tgt is None and a.tag == "CharacterDefinitionTable" and ch.tag == "BoundaryDefinitions":
+                # DTD: CharacterDefinitionTable (Name, SegmentDefinitions, BoundaryDefinitions?)
+                tgt = etree.Element(ch.tag)
+                a.append(tgt)
             if tgt is None and a.tag == "Stratum" and ch.tag in ("MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries"):
                 order = ["Name", "MorphologicalRuleDefinitions", "AffixTemplates", "LexicalEntries"]
                 idx = max([i for i, x in enumerate(a) if order.index(x.tag) < order.index(ch.tag)] + [-1]) + 1
