@@ -272,7 +272,7 @@ FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule 
 
 ### `spelling-coverage-compound-depth-mpr-output` (cell `mpr-output`)
 
-A compound subrule adds an MPR feature, so the next application may see a different head MPR set (MaxRoots 3). This test case holds it as a cell; its id is in `docs/renames.tsv` (wave-2026-12-10-6), and the retired `spelling-coverage-compound-depth-mpr-restricted` now reaches it through that chain.
+A compound subrule adds an MPR feature, so the next application may see a different head MPR set (MaxRoots 3). This test case holds it as a cell; its id is in `docs/renames.tsv` (wave-2026-12-10-5), and the retired `spelling-coverage-compound-depth-mpr-restricted` now reaches it through that chain.
 
 Replay: every former word, mapped by the cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `f710360185038b7d09dca21507cbfe2fbbfbe5ee`).
 
