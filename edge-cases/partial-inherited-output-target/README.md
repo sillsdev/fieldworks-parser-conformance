@@ -68,10 +68,14 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 Synthetic nasal-place assimilation. The rule prNas turns the archiphoneme N into m before a stem whose first segment is `[nasal:-]`. The vowel a carries no value for `nasal` (the cell's own `cell` value does not touch that feature), so the environment does not match it and `Nata` keeps N, while `mata` has no parse. The positive control `mpa` shows the rule still fires before p. The premise is that `nasal` stays unspecified on a; the host's shared cell feature is a different feature.
 
+Rows: hc.dll at reference f7103601, identical to closed fpc PR #35's rows from Machine 4d9b454d.
+
 FieldWorks producibility: `LoadFeatureStruct` and `LoadNaturalClass` write a segment with an omitted feature; `LoadRewriteRule` writes the rule and its environment `[nasal:-]`. No fieldworks/ witness is claimed.
 
 ### Cell `minus-target`: from PR #35 (fpc#181), grammar `unspecified-feature-minus-target`
 
 Synthetic obligatory consonant deletion. The rule prDel deletes a `[nasal:-]` segment with no environment. The vowel a carries no value for `nasal`, so it is not a target: `ata` surfaces as `aa` and `pa` as `a`, and the undeleted `ata` and `pa` have no parse.
+
+Rows: hc.dll at reference f7103601, identical to closed fpc PR #35's rows from Machine 4d9b454d.
 
 FieldWorks producibility: as for `minus-env` (`LoadFeatureStruct`, `LoadNaturalClass`, `LoadRewriteRule` with an empty environment).
