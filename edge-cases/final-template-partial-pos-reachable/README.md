@@ -1,6 +1,6 @@
 # final-template-partial-pos-reachable
 
-A final template with an ordinary suffix after it, and a partial suffix reachable only through a part-of-speech change. One grammar of two cells (fpc#177): each cell has its own segments, rules and words, and the `colliding` cell's ids end in `_colliding`.
+A final template with an ordinary suffix after it, and a partial suffix reachable only through a part-of-speech change. One grammar of two cells (fpc#177): each cell has its own segments, rules and words, kept apart by separate part-of-speech ids, natural classes, letters and ids (the `colliding` cell's ids end in `_colliding`).
 
 ## Cells
 
@@ -11,7 +11,7 @@ A final template with an ordinary suffix after it, and a partial suffix reachabl
 
 ## What the reference does
 
-With any partial rule in the language, HermitCrab does not refuse a final template followed by an ordinary suffix during analysis; it refuses during synthesis instead, where only a partial word may take an ordinary suffix after a final template. A word is partial once a partial rule has applied to it or when its root is partial, and a partial root takes no template at all. A final reading is the analysis result intersected with the synthesis result, so the refusal is visible only through which readings survive.
+With any partial rule in the language, HermitCrab does not refuse a final template followed by an ordinary suffix during analysis by default; it refuses during synthesis instead, where only a partial word may take an ordinary suffix after a final template. A partial rule in either cell turns that analysis check off for the whole grammar, so neither cell tests the other's absence. The reference keeps the check on despite partial rules only when `AlwaysEnforceFinalTemplates` is set, which is off by default. A word is partial once a partial rule has applied to it or when its root is partial, and a partial root takes no template at all. A final reading is the analysis result intersected with the synthesis result, so the refusal is visible only through which readings survive.
 
 These rows therefore catch an analysis prune that is too aggressive: one that treats the part of speech as unable to reach a partial rule, or that lets a refused final-template path hide its non-final sibling, loses `pomauetio` or the `colliding` cell's `o`-after-suffix word. They do not show whether the reference's own analysis-side check is on or off, because every row would pass either way.
 
