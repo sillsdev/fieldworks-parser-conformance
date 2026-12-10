@@ -2,7 +2,7 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>ConvergentDeletionOptionalReduplication</Name>
+    <Name>lang</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="n">
         <Name>noun</Name>
@@ -12,6 +12,12 @@
       </PartOfSpeech>
       <PartOfSpeech id="n_sites">
         <Name>n_sites</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="n_alpha">
+        <Name>noun_alpha</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_alpha">
+        <Name>verb_alpha</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -84,6 +90,38 @@
         <Symbols>
           <Symbol id="cell_redup">cell redup</Symbol>
           <Symbol id="cell_sites">cell sites</Symbol>
+          <Symbol id="cell_alpha">cell alpha</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCons_alpha">
+        <Name>cons_alpha</Name>
+        <Symbols>
+          <Symbol id="fConsPlus_alpha">+</Symbol>
+          <Symbol id="fConsMinus_alpha">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fNas_alpha">
+        <Name>nas_alpha</Name>
+        <Symbols>
+          <Symbol id="fNasPlus_alpha">+</Symbol>
+          <Symbol id="fNasMinus_alpha">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCont_alpha">
+        <Name>cont_alpha</Name>
+        <Symbols>
+          <Symbol id="fContPlus_alpha">+</Symbol>
+          <Symbol id="fContMinus_alpha">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fPlace_alpha">
+        <Name>place_alpha</Name>
+        <Symbols>
+          <Symbol id="plLab_alpha">lab</Symbol>
+          <Symbol id="plCor_alpha">cor</Symbol>
+          <Symbol id="plDor_alpha">dor</Symbol>
+          <Symbol id="plLow_alpha">low</Symbol>
+          <Symbol id="plPal_alpha">pal</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -250,6 +288,86 @@
           <FeatureValue feature="fNas_sites" symbolValues="nasM_sites"/>
           <FeatureValue feature="cell" symbolValues="cell_sites"/>
         </SegmentDefinition>
+        <SegmentDefinition id="s0_alpha">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plLab_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s1_alpha">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plCor_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s2_alpha">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plDor_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s3_alpha">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasPlus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plLab_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s4_alpha">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasPlus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plCor_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s5_alpha">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasPlus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plDor_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s8_alpha">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsMinus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContPlus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plLow_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s9_alpha">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="fCons_alpha" symbolValues="fConsMinus_alpha"/>
+          <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+          <FeatureValue feature="fCont_alpha" symbolValues="fContPlus_alpha"/>
+          <FeatureValue feature="fPlace_alpha" symbolValues="plPal_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -257,7 +375,7 @@
             <Representation>+</Representation>
           </Representations>
         </BoundaryDefinition>
-        </BoundaryDefinitions>
+      </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny">
@@ -293,6 +411,23 @@
         <FeatureValue feature="fCons_sites" symbolValues="consM_sites"/>
         <FeatureValue feature="fTrig_sites" symbolValues="trigM_sites"/>
         <FeatureValue feature="cell" symbolValues="cell_sites"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_alpha">
+        <Name>Any_alpha</Name>
+        <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNasal_alpha">
+        <Name>Nasal_alpha</Name>
+        <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+        <FeatureValue feature="fNas_alpha" symbolValues="fNasPlus_alpha"/>
+        <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStop_alpha">
+        <Name>Stop_alpha</Name>
+        <FeatureValue feature="fCons_alpha" symbolValues="fConsPlus_alpha"/>
+        <FeatureValue feature="fNas_alpha" symbolValues="fNasMinus_alpha"/>
+        <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
+        <FeatureValue feature="cell" symbolValues="cell_alpha"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -423,9 +558,46 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prAssim_alpha">
+        <Name>nasal-place-assimilation_alpha</Name>
+        <VariableFeatures>
+          <VariableFeature id="varPlace_alpha" name="α" phonologicalFeature="fPlace_alpha"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncNasal_alpha"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncNasal_alpha">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varPlace_alpha" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncStop_alpha">
+                      <AlphaVariables>
+                        <AlphaVariable variableFeature="varPlace_alpha" polarity="plus"/>
+                      </AlphaVariables>
+                    </SimpleContext>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -585,6 +757,111 @@
             </MorphologicalSubrules>
             <MorphemeId>SUFB_sites</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="neg_alpha" requiredPartsOfSpeech="n_alpha v_alpha">
+            <Name>negative-an_alpha</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="negSub_alpha">
+                <MorphologicalInput>
+                  <PhoneticSequence id="negStem_alpha">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alpha"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>bw+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="negStem_alpha"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NEG_alpha</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="iNN_alpha" requiredPartsOfSpeech="n_alpha" outputPartOfSpeech="n_alpha">
+            <Name>i-noun-to-noun_alpha</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="iNNSub_alpha">
+                <MorphologicalInput>
+                  <PhoneticSequence id="iNNStem_alpha">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alpha"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="iNNStem_alpha"/>
+                  <InsertSegments>
+                    <PhoneticShape>+q</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INN_alpha</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="iNV_alpha" requiredPartsOfSpeech="n_alpha" outputPartOfSpeech="v_alpha">
+            <Name>i-noun-to-verb_alpha</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="iNVSub_alpha">
+                <MorphologicalInput>
+                  <PhoneticSequence id="iNVStem_alpha">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alpha"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="iNVStem_alpha"/>
+                  <InsertSegments>
+                    <PhoneticShape>+q</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INV_alpha</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="iVN_alpha" requiredPartsOfSpeech="v_alpha" outputPartOfSpeech="n_alpha">
+            <Name>i-verb-to-noun_alpha</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="iVNSub_alpha">
+                <MorphologicalInput>
+                  <PhoneticSequence id="iVNStem_alpha">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alpha"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="iVNStem_alpha"/>
+                  <InsertSegments>
+                    <PhoneticShape>+q</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IVN_alpha</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="iVV_alpha" requiredPartsOfSpeech="v_alpha" outputPartOfSpeech="v_alpha">
+            <Name>i-verb-to-verb_alpha</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="iVVSub_alpha">
+                <MorphologicalInput>
+                  <PhoneticSequence id="iVVStem_alpha">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alpha"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="iVVStem_alpha"/>
+                  <InsertSegments>
+                    <PhoneticShape>+q</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IVV_alpha</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKahta" partOfSpeech="n">
@@ -660,6 +937,33 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>R5_sites</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="ePat_alpha" partOfSpeech="n_alpha">
+            <Allomorphs>
+              <Allomorph id="ePatA_alpha">
+                <PhoneticShape>xbz</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_alpha</MorphemeId>
+            <Gloss>pat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTak_alpha" partOfSpeech="v_alpha">
+            <Allomorphs>
+              <Allomorph id="eTakA_alpha">
+                <PhoneticShape>zbr</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAK_alpha</MorphemeId>
+            <Gloss>tak</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKam_alpha" partOfSpeech="n_alpha">
+            <Allomorphs>
+              <Allomorph id="eKamA_alpha">
+                <PhoneticShape>rbv</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAM_alpha</MorphemeId>
+            <Gloss>kam</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
