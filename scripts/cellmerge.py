@@ -74,6 +74,33 @@ def used_chars(root):
     return s
 
 
+def composing_groups(letters):
+    """{base: [precomposed letters]} for the letters whose canonical decomposition is a base letter plus combining marks,
+    when the base is among `letters` too (so a word may write the pair decomposed)."""
+    groups = {}
+    for ch in sorted(letters):
+        d = unicodedata.normalize("NFD", ch)
+        if len(d) > 1 and d[0] != ch and d[0] in letters and d[0].isalpha() and not any(m.isalpha() for m in d[1:]):
+            groups.setdefault(d[0], []).append(ch)
+    return groups
+
+
+def composing_target(pool, taken, precomposed):
+    """The first letter t of `pool` such that, for every letter in `precomposed`, t plus that letter's combining marks
+    composes under NFC to one code point nobody uses. Returns (t, {precomposed letter: composed}) or None."""
+    for t in pool:
+        got = {}
+        for p in precomposed:
+            marks = unicodedata.normalize("NFD", p)[1:]
+            composed = unicodedata.normalize("NFC", t + marks)
+            if len(composed) != 1 or composed in taken or composed in got.values() or composed == t:
+                break
+            got[p] = composed
+        else:
+            return t, got
+    return None
+
+
 def rename(old, suffix, taken):
     """old + _suffix, with underscores added until the result is not in taken; taken gains the result."""
     new = old + "_" + suffix
@@ -352,9 +379,30 @@ def main(argv=None):
                     )
                 return pool.pop(0)
 
+            # A base letter written with combining marks (a + U+0301) must map to a letter that composes with the same marks
+            # to the mapped precomposed letter (the cell's mapped alias), or the mapped word no longer matches it.
+            for base, composed in composing_groups(set(chars) | set(word_only[i])).items():
+                pool = pool_u if base.isupper() else pool_l
+                found = composing_target(pool, all_used | set(cm.values()), composed)
+                if found is None:
+                    raise SystemExit(f"cellmerge: no letter composes with the marks of {' '.join(composed)} like {base} does in cell "
+                                     f"{i + 1} of {len(specs)} ({m}); merge fewer cells into one grammar")
+                t, got = found
+                pool.remove(t)
+                cm[base] = t
+                for p, ch in got.items():
+                    cm[p] = ch
+                    for pl in (pool_l, pool_u):
+                        if ch in pl:
+                            pl.remove(ch)
+                    all_used.add(ch)
             for c in chars:
+                if c in cm:
+                    continue
                 cm[c] = take(pool_u, "upper-case") if c.isupper() else take(pool_l, "lower-case")
             for c in word_only[i]:
+                if c in cm:
+                    continue
                 cm[c] = take(pool_u, "upper-case") if c.isupper() else take(pool_l, "lower-case")
             for e in r.iter(*TEXT_TAGS):
                 for c in (e.text or ""):
