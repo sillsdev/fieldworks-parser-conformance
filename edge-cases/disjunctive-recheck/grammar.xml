@@ -22,6 +22,9 @@
       <PartOfSpeech id="posA_af">
         <Name>a_af</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posRoot_dup">
+        <Name>root_dup</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <!-- Every segment gets a UNIQUE symbol of one phonological feature: without features, a
          SegmentNaturalClass constraint degrades to "any segment" in the Rust port (the documented
@@ -63,6 +66,7 @@
           <Symbol id="cell_ev">cell ev</Symbol>
           <Symbol id="cell_ff">cell ff</Symbol>
           <Symbol id="cell_af">cell af</Symbol>
+          <Symbol id="cell_dup">cell dup</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featPh_ff">
@@ -91,6 +95,18 @@
           <Symbol id="symR_af">r</Symbol>
           <Symbol id="symS_af">s</Symbol>
           <Symbol id="symT_af">t</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPh_dup">
+        <Name>ph_dup</Name>
+        <Symbols>
+          <Symbol id="symP_dup">p</Symbol>
+          <Symbol id="symO_dup">o</Symbol>
+          <Symbol id="symL_dup">l</Symbol>
+          <Symbol id="symK_dup">k</Symbol>
+          <Symbol id="symI_dup">i</Symbol>
+          <Symbol id="symT_dup">t</Symbol>
+          <Symbol id="symS_dup">s</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -364,6 +380,55 @@
           <FeatureValue feature="featPh_af" symbolValues="symT_af"/>
           <FeatureValue feature="cell" symbolValues="cell_af"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cp_dup">
+          <Representations>
+            <Representation>ô</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symP_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_dup">
+          <Representations>
+            <Representation>ó</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symO_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_dup">
+          <Representations>
+            <Representation>ò</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symL_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_dup">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symK_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_dup">
+          <Representations>
+            <Representation>ð</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symI_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_dup">
+          <Representations>
+            <Representation>ö</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symT_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_dup">
+          <Representations>
+            <Representation>õ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_dup" symbolValues="symS_dup"/>
+          <FeatureValue feature="cell" symbolValues="cell_dup"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -408,9 +473,21 @@
         <Name>Any_af</Name>
         <FeatureValue feature="cell" symbolValues="cell_af"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_dup">
+        <Name>Any_dup</Name>
+        <FeatureValue feature="cell" symbolValues="cell_dup"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncS_dup">
+        <Name>Sclass_dup</Name>
+        <Segment segment="cs_dup"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncT_dup">
+        <Name>Tclass_dup</Name>
+        <Segment segment="ct_dup"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE ruleS_ff">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE ruleS_ff ruleS_dup">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <!-- ruleT: plain unconstrained suffix "-ta" (feeds the ROOT disjunctivity probe: it puts
@@ -722,6 +799,29 @@
             </MorphologicalSubrules>
             <MorphemeId>rGap_af</MorphemeId>
           </MorphologicalRule>
+          <!-- Unconstrained suffix "-s", used only to give eOrd's allomorph 0 a following "s" to be
+               disjunctively gated against. -->
+          <MorphologicalRule id="ruleS_dup" requiredPartsOfSpeech="posRoot_dup" outputPartOfSpeech="posRoot_dup">
+            <Name>sSuffix_dup</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subS_dup">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sStem_dup">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_dup"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sStem_dup"/>
+                  <InsertSegments>
+                    <PhoneticShape>õ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SSFX_dup</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate final="true" requiredPartsOfSpeech="posV_ev">
@@ -907,6 +1007,94 @@
             </Allomorphs>
             <MorphemeId>aA_af</MorphemeId>
             <Gloss>aA</Gloss>
+          </LexicalEntry>
+          <!-- eDup: allomorph 0 lists the same environment twice (two environments, same structure), allomorph 1 lists it once. As SETS they are equal, so the two free-fluctuate. -->
+          <LexicalEntry id="eDup_dup" partOfSpeech="posRoot_dup">
+            <Allomorphs>
+              <Allomorph id="eDup0_dup">
+                <PhoneticShape>ñðö</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="eDup1_dup">
+                <PhoneticShape>ñóö</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>DUP_dup</MorphemeId>
+            <Gloss>dup</Gloss>
+          </LexicalEntry>
+          <!-- eDif: negative control; the second environment differs, so the sets differ and allomorph 1 is blocked. -->
+          <LexicalEntry id="eDif_dup" partOfSpeech="posRoot_dup">
+            <Allomorphs>
+              <Allomorph id="eDif0_dup">
+                <PhoneticShape>ôðò</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncT_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="eDif1_dup">
+                <PhoneticShape>ôóò</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_dup"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>DIF_dup</MorphemeId>
+            <Gloss>dif</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

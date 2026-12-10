@@ -1,6 +1,6 @@
 # disjunctive-recheck
 
-Test cases of one family folded into one grammar of 4 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
+Test cases of one family folded into one grammar of 5 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -14,8 +14,9 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `ev` | `edge-cases/same-form-allomorphs-by-environment` | the same shape split by environment, `ra` after a vowel and `ra` after a nasal; `satara` and `tamra` parse, a liquid-final stem has no parse (sillsdev/motif#943). | `a`→`b`, `l`→`f`, `m`→`h`, `r`→`j`, `s`→`n`, `t`→`q` |
 | `ff` | `edge-cases/free-fluctuating-allomorph-pair` | two unconstrained allomorphs of one root that free-fluctuate, so both parse and neither is rejected as a passed-over alternative. | `e`→`v`, `i`→`x`, `k`→`à`, `l`→`á`, `o`→`â`, `p`→`ã`, `s`→`ä`, `t`→`å` |
 | `af` | `edge-cases/affix-free-fluctuation-class-tags` | affix allomorphs `a` and `ra` with identical class tags both parse; a differing or non-adjacent allomorph between them blocks the first. | `a`→`æ`, `i`→`ç`, `k`→`è`, `l`→`é`, `m`→`ê`, `o`→`ë`, `p`→`ì`, `r`→`í`, `s`→`î`, `t`→`ï` |
+| `dup` | `edge-cases/duplicate-environments-free-fluctuate` (never on main; ported from fpc#123) | an allomorph that lists the same environment twice compares as a set equal to a sibling that lists it once, so the two free-fluctuate (`ñóöõ` parses); a different second environment blocks (`ôóòõ`, no parse). | `i`→`ð`, `k`→`ñ`, `l`→`ò`, `o`→`ó`, `p`→`ô`, `s`→`õ`, `t`→`ö` |
 
-Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-99).
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-99); cell `dup` has none, because its test case never landed on main.
 
 ## Folded from
 
@@ -28,6 +29,12 @@ No README. the same shape split by environment, `ra` after a vowel and `ra` afte
 ### `free-fluctuating-allomorph-pair` (cell `ff`) and `affix-free-fluctuation-class-tags` (cell `af`)
 
 No README. Folded under fpc#177 in wave-2026-12-10-99; the table above gives each cell's former test case and letters.
+
+### `duplicate-environments-free-fluctuate` (cell `dup`)
+
+HermitCrab keeps an allomorph's environments in a `HashSet` and compares two allomorphs with `SetEquals` (machine `Allomorph.cs`), so an environment listed twice under two identities (two FieldWorks `PhEnvironment` objects with the same structure) counts once. Two allomorphs whose lists are equal as sets free-fluctuate and neither blocks the other (`ñóöõ`, former `kots`, parses). A list that differs by one environment does not (`ôóòõ`, former `pols`, blocked). Raised by PanGloss #848; ported from fpc#123.
+
+FieldWorks producibility (read from the loader, no witness; ADR 0004): `HCLoader.LoadRootAllomorph` (`Src/LexText/ParserCore/HCLoader.cs`, FieldWorks `936ae91fe7`, lines 864-870) loops over `allo.PhoneEnvRC` and calls `hcAllo.Environments.Add(new AllomorphEnvironment(...) { Name = env.StringRepresentation.Text })` once per `IPhEnvironment`. The name is not part of `AllomorphEnvironment` equality, so two distinct `PhEnvironment` objects of the same shape reach the allomorph's `HashSet` as equal members. Affix allomorphs add one environment per `IPhEnvironment` the same way (lines 1626 and 1653).
 
 ### Former producibility notes
 
