@@ -321,3 +321,124 @@ words:
     blocked_by: [prGeminate]
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: kab
+    note: >-
+      KAB bare root (posSlotMod). Control for kib: the slot rule is optional.
+    parses:
+      - signature: "KAB|kab"
+        gloss: bear
+        rules: []
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kib
+    note: >-
+      KAB + mrSlotMod, a slot rule whose form is an affix process (ModifyFromInput, HCLoader.LoadInflAffixProcessRule lines 1025-1055 with the output actions of LoadAffixProcessAllomorphs): the one low vowel of the root becomes i.
+    parses:
+      - signature: "KAB+SLOTMOD|kib"
+        gloss: bear-SLOTMOD
+        rules: [mrSlotMod]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kub
+    note: >-
+      The rule modifies the low vowel to i, never to u. Control for kib.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kbt
+    note: >-
+      KBT bare root (posSlotIns). Control for kabt: the slot rule is optional.
+    parses:
+      - signature: "KBT|kbt"
+        gloss: tie
+        rules: []
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kabt
+    note: >-
+      KBT + mrSlotIns, a slot rule whose form is an affix process (InsertSimpleContext, same loader lines): a low vowel is inserted after the first segment.
+    parses:
+      - signature: "KBT+SLOTINS|kabt"
+        gloss: tie-SLOTINS
+        rules: [mrSlotIns]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kbat
+    note: >-
+      The vowel goes after the first segment only, not after the second. Control for kabt.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: tabu
+    note: >-
+      TAB + mrPartEnd: the slot rule alone completes the word. Control for tibu, where the rule in no slot comes first.
+    parses:
+      - signature: "TAB+PARTEND|tabu"
+        gloss: return-PARTEND
+        rules: [mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: tibu
+    note: >-
+      TAB + mrPartMod, a rule in no slot (IsPartial, HCLoader line 1031) whose form is an affix process (ModifyFromInput), then the slot rule mrPartEnd. The reference gives two analyses with the one signature, as the unordered clitics of clitic-enclitic-and-proclitic do: the partial rule applies inside and outside the template.
+    parses:
+      - signature: "TAB+PARTMOD+PARTEND|tibu"
+        gloss: return-PARTMOD-PARTEND
+        rules: [mrPartMod, mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+      - signature: "TAB+PARTMOD+PARTEND|tibu"
+        gloss: return-PARTMOD-PARTEND
+        rules: [mrPartMod, mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+  - word: tib
+    note: >-
+      mrPartMod alone ends a word: the engine does not require a slot rule after a rule that is in no slot. Control for tibu.
+    parses:
+      - signature: "TAB+PARTMOD|tib"
+        gloss: return-PARTMOD
+        rules: [mrPartMod]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+  - word: gdlu
+    note: >-
+      GDL + mrPartEnd: the slot rule alone completes the word. Control for gadlu.
+    parses:
+      - signature: "GDL+PARTEND|gdlu"
+        gloss: braid-PARTEND
+        rules: [mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: gadlu
+    note: >-
+      GDL + mrPartIns, a rule in no slot whose form is an affix process (InsertSimpleContext), then mrPartEnd. Two analyses with the one signature, as on tibu.
+    parses:
+      - signature: "GDL+PARTINS+PARTEND|gadlu"
+        gloss: braid-PARTINS-PARTEND
+        rules: [mrPartIns, mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+      - signature: "GDL+PARTINS+PARTEND|gadlu"
+        gloss: braid-PARTINS-PARTEND
+        rules: [mrPartIns, mrPartEnd]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+  - word: gadl
+    note: >-
+      mrPartIns alone ends a word, as mrPartMod does on tib. Control for gadlu.
+    parses:
+      - signature: "GDL+PARTINS|gadl"
+        gloss: braid-PARTINS
+        rules: [mrPartIns]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"

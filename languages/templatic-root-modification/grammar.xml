@@ -22,6 +22,11 @@
       <PartOfSpeech id="posIterDemo"><Name>vIterDemo</Name></PartOfSpeech>
       <PartOfSpeech id="posProthesis"><Name>vProthesis</Name></PartOfSpeech>
       <PartOfSpeech id="posGeminate"><Name>vGeminate</Name></PartOfSpeech>
+      <!-- Inflectional vowel processes (posSlotMod, posSlotIns: a rule in a slot; posPartMod, posPartIns: a rule in no slot). -->
+      <PartOfSpeech id="posSlotMod"><Name>vSlotMod</Name></PartOfSpeech>
+      <PartOfSpeech id="posSlotIns"><Name>vSlotIns</Name></PartOfSpeech>
+      <PartOfSpeech id="posPartMod"><Name>vPartMod</Name></PartOfSpeech>
+      <PartOfSpeech id="posPartIns"><Name>vPartIns</Name></PartOfSpeech>
     </PartsOfSpeech>
     <!-- A fully-specified PhonologicalFeatureSystem, EVERY segment given an explicit value for EVERY
          feature (the G2a finding, restated in suffixing-vowel-harmony/words.yaml's (since removed) header and
@@ -317,7 +322,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrPerf1sg mrPerf3sg mrFormII mrPassive mrAspImpf mrAspPerf mrAspJuss"
+        morphologicalRules="mrPerf1sg mrPerf3sg mrFormII mrPassive mrAspImpf mrAspPerf mrAspJuss mrSlotMod mrSlotIns mrPartMod mrPartIns mrPartEnd"
         phonologicalRules="prEpenthesis prProthesis prSimulFeeding prIterFeedingControl prGeminate"
       >
         <Name>Main</Name>
@@ -414,7 +419,108 @@
             <OutputHeadFeatures><FeatureValue feature="featAspect" symbolValues="symJuss" /></OutputHeadFeatures>
             <MorphemeId>JUSS</MorphemeId>
           </MorphologicalRule>
+          <!-- ===================== Inflectional vowel processes (slot rules and rules in no slot) =====================
+               mrFormII and mrPassive above are derivational: a derivational affix process. An inflectional affix builds its
+               output the same way (an IMoInflAffMsa with an MoAffixProcess form: LoadInflAffixProcessRule, HCLoader.cs 1025-1055,
+               and the output actions of LoadAffixProcessAllomorphs, 1383-1654). A rule in a slot is a slot rule; a rule in no slot
+               is IsPartial (line 1031) and forms no word alone, so mrPartEnd, a slot rule, completes it. Root-and-pattern
+               languages inflect by vowel change (Arabic imperfect ablaut, an inserted theme vowel), which is why the processes
+               live here. -->
+          <MorphologicalRule id="mrSlotMod" requiredPartsOfSpeech="posSlotMod">
+            <Name>slotMod</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotMod">
+                <MorphologicalInput>
+                  <PhoneticSequence id="slotModPre"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="slotModA"><SimpleContext naturalClass="ncVowelA" /></PhoneticSequence>
+                  <PhoneticSequence id="slotModPost"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="slotModPre" />
+                  <ModifyFromInput index="slotModA"><SimpleContext naturalClass="ncVowelI" /></ModifyFromInput>
+                  <CopyFromInput index="slotModPost" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOTMOD</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSlotIns" requiredPartsOfSpeech="posSlotIns">
+            <Name>slotIns</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotIns">
+                <MorphologicalInput>
+                  <PhoneticSequence id="slotInsFirst"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
+                  <PhoneticSequence id="slotInsRest"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="slotInsFirst" />
+                  <InsertSimpleContext><SimpleContext naturalClass="ncVowelA" /></InsertSimpleContext>
+                  <CopyFromInput index="slotInsRest" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOTINS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartMod" partial="true" requiredPartsOfSpeech="posPartMod">
+            <Name>partMod</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartMod">
+                <MorphologicalInput>
+                  <PhoneticSequence id="partModPre"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="partModA"><SimpleContext naturalClass="ncVowelA" /></PhoneticSequence>
+                  <PhoneticSequence id="partModPost"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="partModPre" />
+                  <ModifyFromInput index="partModA"><SimpleContext naturalClass="ncVowelI" /></ModifyFromInput>
+                  <CopyFromInput index="partModPost" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTMOD</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartIns" partial="true" requiredPartsOfSpeech="posPartIns">
+            <Name>partIns</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartIns">
+                <MorphologicalInput>
+                  <PhoneticSequence id="partInsFirst"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
+                  <PhoneticSequence id="partInsRest"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="partInsFirst" />
+                  <InsertSimpleContext><SimpleContext naturalClass="ncVowelA" /></InsertSimpleContext>
+                  <CopyFromInput index="partInsRest" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTINS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartEnd" requiredPartsOfSpeech="posPartMod posPartIns">
+            <Name>partEnd</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartEnd">
+                <MorphologicalInput><PhoneticSequence id="stemPartEnd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemPartEnd" /><InsertSegments><PhoneticShape>u</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTEND</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posSlotMod">
+            <Name>slotModTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrSlotMod"><Name>slotMod</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posSlotIns">
+            <Name>slotInsTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrSlotIns"><Name>slotIns</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posPartMod posPartIns">
+            <Name>partEndTemplate</Name>
+            <Slot morphologicalRules="mrPartEnd"><Name>partEnd</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
         <LexicalEntries>
           <!-- KTB "write" paradigm (posV). -->
           <LexicalEntry id="eKatab" partOfSpeech="posV">
@@ -474,6 +580,27 @@
             <Allomorphs><Allomorph id="aRad"><PhoneticShape>rada</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>RAD</MorphemeId>
             <Gloss>kindle</Gloss>
+          </LexicalEntry>
+          <!-- Roots for the inflectional vowel processes above. -->
+          <LexicalEntry id="eKab" partOfSpeech="posSlotMod">
+            <Allomorphs><Allomorph id="aKab"><PhoneticShape>kab</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KAB</MorphemeId>
+            <Gloss>bear</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKbt" partOfSpeech="posSlotIns">
+            <Allomorphs><Allomorph id="aKbt"><PhoneticShape>kbt</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>KBT</MorphemeId>
+            <Gloss>tie</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTab" partOfSpeech="posPartMod">
+            <Allomorphs><Allomorph id="aTab"><PhoneticShape>tab</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TAB</MorphemeId>
+            <Gloss>return</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGdl" partOfSpeech="posPartIns">
+            <Allomorphs><Allomorph id="aGdl"><PhoneticShape>gdl</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>GDL</MorphemeId>
+            <Gloss>braid</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
