@@ -16,8 +16,8 @@ out, why FieldWorks cannot write each one, and the 23 test cases removed for usi
 project built in FieldWorks (LibLCM), put through `HCLoader.cs`, yields the test case's `grammar.xml`. That the
 loader source could write a construct is weaker evidence. Until a test case has a FieldWorks witness (a
 `fieldworks/` directory, [PROTOCOL.md](../PROTOCOL.md) section 10), its producibility is a claim
-read from the loader. Only the 11 test cases that carry a witness are certified today (all under `edge-cases/`);
-the other 220 of the 231 test cases rest on the loader reading alone.
+read from the loader. Only the 10 test cases that carry a witness are certified today (one of them, `bantu-extension-chain`, under
+`stress/`); every other test case rests on the loader reading alone.
 
 ## What the XML can say but FieldWorks cannot, so we do not test it
 
