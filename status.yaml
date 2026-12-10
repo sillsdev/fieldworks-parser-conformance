@@ -138,30 +138,30 @@ exceptions:
     affects: engine
     reason: "Cell rtl (the rule is rightToLeftIterative; its letters a, p, s, t are b, d, f, g here, so the signatures and rows below spell them so). The reference gives no parse (hc.dll d492d100, observed): with a rightToLeftIterative rule its analysis misses the pairing that hands the optional segment pd's analysis restored to a switch (sillsdev/machine#649, open). Intended answer: the word's only derivation, PRE+R2. Evidence: the left-to-right control (same grammar, only multipleApplicationOrder changed) parses +astt as PRE+R2|+?astt, and hc.dll's GenerateWords gives astt from R2+PRE (the only derivation with a boundary)."
     intended: "PRE_rtl+R2_rtl|+?bfgg"
-  - case: edge-cases/pos-scoped-deletion-blocks-metathesis
-    word: "nui"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "wzr"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse (hc.dll d492d100, observed): the analysis of a part-of-speech-gated deletion in a later stratum restores an optional h between the vowels, and the metathesis analysis pairs it with a switch, so the swap is never undone (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, NIU. Evidence: with prHDel removed from the stratum hc.dll parses nui as NIU|nui, and its GenerateWords produces nui only from NIU."
-    intended: "NIU|nui"
-  - case: edge-cases/pos-scoped-deletion-blocks-metathesis
-    word: "mu+i"
+    reason: "Cell pos (letters a→o, h→q, i→r, m→v, n→w, p→x, u→z here, so the signatures and rows below spell them so). The reference gives no parse (hc.dll d492d100, observed): the analysis of a part-of-speech-gated deletion in a later stratum restores an optional h between the vowels, and the metathesis analysis pairs it with a switch, so the swap is never undone (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, NIU. Evidence: with prHDel removed from the stratum hc.dll parses nui as NIU|nui, and its GenerateWords produces nui only from NIU."
+    intended: "NIU_pos|wzr"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "vz+r"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse (hc.dll d492d100, observed): the analysis of a part-of-speech-gated deletion in a later stratum restores an optional h between the vowels, and the metathesis analysis pairs it with a switch, so the swap across the boundary is never undone (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mu+i as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
-    intended: "MI+3SGU|mu+?i"
-  - case: edge-cases/pos-scoped-deletion-blocks-metathesis
-    word: "mui"
+    reason: "Cell pos (letters a→o, h→q, i→r, m→v, n→w, p→x, u→z here, so the signatures and rows below spell them so). The reference gives no parse (hc.dll d492d100, observed): the analysis of a part-of-speech-gated deletion in a later stratum restores an optional h between the vowels, and the metathesis analysis pairs it with a switch, so the swap across the boundary is never undone (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mu+i as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
+    intended: "MI_pos+3SGU_pos|vz+?r"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "vzr"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse (hc.dll d492d100, observed): the same failure as mu+i without the written boundary (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mui as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
-    intended: "MI+3SGU|mu+?i"
+    reason: "Cell pos (letters a→o, h→q, i→r, m→v, n→w, p→x, u→z here, so the signatures and rows below spell them so). The reference gives no parse (hc.dll d492d100, observed): the same failure as mu+i without the written boundary (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mui as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
+    intended: "MI_pos+3SGU_pos|vz+?r"
   - case: edge-cases/metathesis-context-and-middle-restored-optional
     word: "asa"
     kind: reference-defect

@@ -22,15 +22,16 @@ filled from PanGloss output.
 
 ## Cells
 
-This test case holds 3 cells in one grammar, folded in wave-2026-12-10 (fpc#74). The survivor keeps its id; the other 2 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
 | `gap` | `edge-cases/metathesis-swap-then-gap` | a metathesis swap followed by a deletion whose analysis restores an optional segment between the switches; the reference cannot parse six words it generates (sillsdev/machine#649, PanGloss#411). | unchanged |
 | `restored` | `edge-cases/metathesis-middle-context-restored-optional` | a three-node metathesis (`s t a -> a t s`) whose middle segment t a deletion restores as an optional node; the reference joins the optional p that pd restores to a switch and cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; the #619 fix alone does not change it). | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
 | `emptied` | `edge-cases/metathesis-middle-context-emptied-edges` | a metathesis with a middle segment between the switches, which the reference's analysis keeps since sillsdev/machine#620, so it parses the four words it generates (they had no parse while analysis dropped the middle context, #619; PanGloss#388). | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
+| `pos` | `edge-cases/pos-scoped-deletion-blocks-metathesis` | a part-of-speech-gated deletion in a later stratum (3 strata in all) whose analysis restores an optional `h`, so the metathesis rules of the earlier strata cannot undo their swaps in `wzr`, `vz+r` and `vzr` (sillsdev/machine#649; sillsdev/machine#520, PanGloss#28); 7 words. | `a`→`o`, `h`→`q`, `i`→`r`, `m`→`v`, `n`→`w`, `p`→`x`, `u`→`z` |
 
-Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 4 + 6 = 18 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 4 + 6 + 7 = 25 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
 ## Folded from
 
@@ -92,3 +93,19 @@ only supplies the control's `R2` and `PR0+R2` rows.
 `leftSwitch` (`leftSwitch="pr0n2" rightSwitch="pr0n0"`), the form `LoadMetathesisRule` (2152) writes, so no
 conversion was needed and all 4 staged rows replayed unchanged; control `p+t` was added so the prefix `PR1` is exercised by a parse, and `pr0` is reached by the four swapped words. All lexemes are synthetic. Rows come from the C#
 self-check (`hc-conformance --propose`) at the reference commit; no row was filled from PanGloss output.
+
+### Cell `pos`: `edge-cases/pos-scoped-deletion-blocks-metathesis`
+
+Its README before the fold. Ids and letters in it are the source ones; the cell table above translates them.
+
+Three strata: `ComplexMeta` (root MI, suffix 3SGU `+u`, boundary metathesis `mrComplexMeta`), `SimpleMeta` (root NIU,
+`mrSimpleMeta`) and `Morphology` (roots AHI and PAN, deletion `prHDel`: `h -> 0 / V _ V`, gated to part of speech
+`posDel`). Forward, `niu` surfaces as `nui` and `mi+u` as `mu+i`. Analysing them, `prHDel` is unapplied first and restores an
+optional `h` between every pair of vowels, since it cannot know the part of speech; the metathesis analysis then pairs that
+optional node with a switch and the swap is never undone (sillsdev/machine#649; sillsdev/machine#520 is the original report of this grammar, PanGloss fixed it in PanGloss#28). The reference gives no
+parse to `nui`, `mu+i` or `mui`; `status.yaml` gives the intended analyses. `ai` and `pan` are controls the reference agrees on,
+`ahi` and `niu` are raw shapes that cannot surface.
+
+**FieldWorks-producible.** Metathesis rules, a rewrite rule with a part-of-speech-gated subrule, a suffix process and
+roots in three strata (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`, `LoadMorphologicalRule` and `LoadFormAffixProcessAllomorph`). All lexemes are synthetic.
+Rows come from the reference run (`hc-conformance --propose`); no row was taken from PanGloss output.
