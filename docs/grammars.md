@@ -178,7 +178,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
-| `languages/metathesis-phase-isolation` | core | language profile; carries MetathesisRule |
+| `languages/metathesis-phase-isolation` | core | language profile; carries MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile |
 | `languages/suffixing-extension-slot-ordering` | core | language profile |
