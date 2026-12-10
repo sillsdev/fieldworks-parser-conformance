@@ -16,6 +16,15 @@
       <PartOfSpeech id="v_emptied">
         <Name>V_emptied</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posComplexMeta_pos">
+        <Name>nComplexMeta_pos</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posSimpleMeta_pos">
+        <Name>nSimpleMeta_pos</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posDel_pos">
+        <Name>vDel_pos</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -66,6 +75,45 @@
           <Symbol id="cell_gap">cell gap</Symbol>
           <Symbol id="cell_restored">cell restored</Symbol>
           <Symbol id="cell_emptied">cell emptied</Symbol>
+          <Symbol id="cell_pos">cell pos</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fcons_pos">
+        <Name>cons_pos</Name>
+        <Symbols>
+          <Symbol id="fconsPlus_pos">+</Symbol>
+          <Symbol id="fconsMinus_pos">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fhigh_pos">
+        <Name>high_pos</Name>
+        <Symbols>
+          <Symbol id="fhighPlus_pos">+</Symbol>
+          <Symbol id="fhighMinus_pos">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fback_pos">
+        <Name>back_pos</Name>
+        <Symbols>
+          <Symbol id="fbackPlus_pos">+</Symbol>
+          <Symbol id="fbackMinus_pos">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fround_pos">
+        <Name>round_pos</Name>
+        <Symbols>
+          <Symbol id="froundPlus_pos">+</Symbol>
+          <Symbol id="froundMinus_pos">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fplace_pos">
+        <Name>place_pos</Name>
+        <Symbols>
+          <Symbol id="place_vocalic_pos">vocalic</Symbol>
+          <Symbol id="place_glottal_pos">glottal</Symbol>
+          <Symbol id="place_alveolar_pos">alveolar</Symbol>
+          <Symbol id="place_labial_pos">labial</Symbol>
+          <Symbol id="place_stop_pos">stop</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -168,6 +216,83 @@
           <FeatureValue feature="g_emptied" symbolValues="gM_emptied"/>
           <FeatureValue feature="cell" symbolValues="cell_emptied"/>
         </SegmentDefinition>
+        <SegmentDefinition id="s_a_pos">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsMinus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighMinus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackPlus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_vocalic_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_i_pos">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsMinus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighPlus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackMinus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_vocalic_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_u_pos">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsMinus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighPlus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackPlus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundPlus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_vocalic_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_h_pos">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsPlus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighMinus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackMinus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_glottal_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_n_pos">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsPlus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighMinus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackMinus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_alveolar_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_m_pos">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsPlus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighMinus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackMinus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_labial_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="s_p_pos">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="fcons_pos" symbolValues="fconsPlus_pos"/>
+          <FeatureValue feature="fhigh_pos" symbolValues="fhighMinus_pos"/>
+          <FeatureValue feature="fback_pos" symbolValues="fbackMinus_pos"/>
+          <FeatureValue feature="fround_pos" symbolValues="froundMinus_pos"/>
+          <FeatureValue feature="fplace_pos" symbolValues="place_stop_pos"/>
+          <FeatureValue feature="cell" symbolValues="cell_pos"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -190,6 +315,27 @@
         <Name>Any_emptied</Name>
         <FeatureValue feature="cell" symbolValues="cell_emptied"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_pos">
+        <Name>Any_pos</Name>
+        <FeatureValue feature="cell" symbolValues="cell_pos"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVowel_pos">
+        <Name>Vowel_pos</Name>
+        <FeatureValue feature="fcons_pos" symbolValues="fconsMinus_pos"/>
+        <FeatureValue feature="cell" symbolValues="cell_pos"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncI_pos">
+        <Name>I_pos</Name>
+        <Segment segment="s_i_pos"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncU_pos">
+        <Name>U_pos</Name>
+        <Segment segment="s_u_pos"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncH_pos">
+        <Name>H_pos</Name>
+        <Segment segment="s_h_pos"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <MetathesisRule id="pm0" leftSwitch="pm0n1" rightSwitch="pm0n0">
@@ -287,9 +433,114 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prHDel_pos">
+        <Name>hDeletion_pos</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncH_pos"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule requiredPartsOfSpeech="posDel_pos">
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncVowel_pos"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncVowel_pos"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <MetathesisRule id="mrSimpleMeta_pos" leftSwitch="segU_pos" rightSwitch="segI_pos">
+        <Name>metathesisSimple_pos</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <SimpleContext id="segI_pos" naturalClass="ncI_pos"/>
+              <SimpleContext id="segU_pos" naturalClass="ncU_pos"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="mrComplexMeta_pos" leftSwitch="segU2_pos" rightSwitch="segI2_pos">
+        <Name>metathesisComplex_pos</Name>
+        <StructuralDescription>
+          <PhoneticTemplate finalBoundaryCondition="true">
+            <PhoneticSequence>
+              <SimpleContext id="segI2_pos" naturalClass="ncI_pos"/>
+              <BoundaryMarker boundary="b"/>
+              <SimpleContext id="segU2_pos" naturalClass="ncU_pos"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="mrUSuffix_pos" phonologicalRules="mrComplexMeta_pos">
+        <Name>ComplexMeta_pos</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrUSuffix_pos" requiredPartsOfSpeech="posComplexMeta_pos" outputPartOfSpeech="posComplexMeta_pos">
+            <Name>USuffix_pos</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subUSuffix_pos">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pUSuffix_pos">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_pos"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pUSuffix_pos"/>
+                  <InsertSegments>
+                    <PhoneticShape>+z</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>3SGU_pos</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eMi_pos" partOfSpeech="posComplexMeta_pos">
+            <Allomorphs>
+              <Allomorph id="aMi_pos">
+                <PhoneticShape>vr</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>MI_pos</MorphemeId>
+            <Gloss>come</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" phonologicalRules="mrSimpleMeta_pos">
+        <Name>SimpleMeta_pos</Name>
+        <LexicalEntries>
+          <LexicalEntry id="eNiu_pos" partOfSpeech="posSimpleMeta_pos">
+            <Allomorphs>
+              <Allomorph id="aNiu_pos">
+                <PhoneticShape>wrz</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NIU_pos</MorphemeId>
+            <Gloss>coconut</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
@@ -486,6 +737,24 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>R2_emptied</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eAhi_pos" partOfSpeech="posDel_pos">
+            <Allomorphs>
+              <Allomorph id="aAhi_pos">
+                <PhoneticShape>oqr</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AHI_pos</MorphemeId>
+            <Gloss>carry</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePan_pos" partOfSpeech="posDel_pos">
+            <Allomorphs>
+              <Allomorph id="aPan_pos">
+                <PhoneticShape>xow</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAN_pos</MorphemeId>
+            <Gloss>bread</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

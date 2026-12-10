@@ -20,6 +20,7 @@ inspired_by:
   - synthetic metathesis rule followed by a deletion that restores an optional node between the switches (not modeling any real language)
   - synthetic metathesis probe (not modeling any real language)
   - synthetic metathesis rule with a middle segment and a deletion (not modeling any real language)
+  - synthetic probe (not modeling any real language)
 sources:
   - sillsdev/PanGloss#411
   - sillsdev/machine#649
@@ -28,6 +29,9 @@ sources:
   - sillsdev/PanGloss#763
   - sillsdev/PanGloss#388
   - FieldWorks HCLoader.LoadMetathesisRule (switches and middle context), HCLoader.LoadRewriteRule (a -> 0), HCLoader.LoadAffixProcessRule (prefixes s+, p+)
+  - sillsdev/machine#520
+  - sillsdev/PanGloss#28
+  - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (a PhonologicalSubrule with requiredPartsOfSpeech), HCLoader.LoadMorphologicalRule and LoadFormAffixProcessAllomorph (suffix +u)
 requires:
   - phonology
 words:
@@ -260,3 +264,43 @@ words:
           - pd0_emptied
         exercises:
           - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: wzr
+    note: '[cell pos] Simple metathesis word, blocked by the posDel-scoped h deletion of a later stratum. The reference gives no parse (observed); the intended analysis NIU is derived.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+  - word: vz+r
+    note: '[cell pos] Boundary metathesis word, blocked by the same deletion. The reference gives no parse (observed); the intended analysis MI+3SGU is derived.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+  - word: vzr
+    note: '[cell pos] The same word written without the boundary, the form GenerateWords prints and a FieldWorks user types. The reference gives no parse (observed); the intended analysis MI+3SGU is derived and matches the prHDel-removed control.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+  - word: or
+    note: '[cell pos] Control, the deletion rule''s own word, h deleted between vowels.'
+    parses:
+      - signature: AHI_pos|or
+        rules:
+          - prHDel_pos
+        exercises:
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: xow
+    note: '[cell pos] Control, no rule applies.'
+    parses:
+      - signature: PAN_pos|xow
+        rules: []
+        exercises:
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: oqr
+    note: '[cell pos] Control, the raw underlying shape of AHI cannot surface because prHDel is obligatory.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: wrz
+    note: '[cell pos] Control, the raw underlying shape of NIU cannot surface because mrSimpleMeta is obligatory.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
