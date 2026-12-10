@@ -127,3 +127,5 @@ Upstream report: [Machine PR #540](https://github.com/sillsdev/machine/pull/540)
 
 
 FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#540 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the words of cells `eio` ("ff") and `iom` ("no") get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.
+
+No FieldWorks witness yet: the PanGloss xample-projector refused to author one on a FieldWorks 9.3.13 build (PanGloss a58842ced), with the reason "MorphologicalRule mrSfxA subrule subSfxA: stem pattern references FeatureNaturalClass ncAny which declares features (unsupported -- only a featureless FeatureNaturalClass used as the stem pattern is supported)", a projector refusal on a feature-declaring ncAny in a stem pattern (fpc#164).

@@ -16,7 +16,7 @@ The list has 140 test cases: 6 languages and 134 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-106 core, 14 regression, 20 extended.
+108 core, 13 regression, 19 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/expansion-overlapping-targets` | core | FieldWorks witness |
 | `edge-cases/feature-gating-breadth` | extended |  |
 | `edge-cases/feature-rule-before-merge` | core | FieldWorks witness |
-| `edge-cases/featureless-target` | extended |  |
+| `edge-cases/featureless-target` | core | FieldWorks witness |
 | `edge-cases/fieldworks-compound-rules` | core | carries CompoundingRule > loader default compounding rules |
 | `edge-cases/fieldworks-default-compounding` | core | carries CompoundingRule > loader default compounding rules |
 | `edge-cases/final-template-merge-key` | core | carries Affix template slots (obligatory/disjunctive/ordering) |
@@ -145,7 +145,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/standalone-combining-mark` | core | FieldWorks witness; carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
-| `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing pangloss-divergence-071 |
+| `edge-cases/strrep-rewrite-unapplication` | core | FieldWorks witness |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | core | FieldWorks witness |

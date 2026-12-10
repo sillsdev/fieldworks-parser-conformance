@@ -34,9 +34,7 @@ Each former test case is one **cell**: its own segments, natural classes, rule, 
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv`.
 
-Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70`) returned on a fresh `hc-conformance --propose` run over each member grammar and word list; none is copied from PanGloss's staged copy. No C# defect or Machine issue is claimed. FieldWorks producibility is a loader shape claim inherited from featureless-segment-class-rewrite, without a round-trip fwdata witness.
-
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70`) returned on a fresh `hc-conformance --propose` run over each member grammar and word list; none is copied from PanGloss's staged copy. No C# defect or Machine issue is claimed. FieldWorks producibility is a loader shape claim inherited from featureless-segment-class-rewrite and now backed by this case's own round-trip fwdata witness (see below).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
@@ -61,10 +59,10 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70`) returned on a fresh `hc-conformance --propose` run over each member grammar and word list; none is copied from PanGloss's staged copy.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`, and a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.13, Machine 3.9.6, verified with PanGloss xample-projector: 12 verified).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings (aliases included).
 - `LoadRootAllomorph` writes each root's allomorph.
 - `LoadRewriteRule` writes the phonological rule.
 
-FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#538 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the cell `target` word "asa" (and 7 more words of the case, verify-parity stops at the first) get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.
+FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#538 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the cell `target` word "asa" (and 7 more words of the case, verify-parity stops at the first) get 0 analyses, so this witness needs a FieldWorks 9.3.13+ build (Machine 3.9.6).
