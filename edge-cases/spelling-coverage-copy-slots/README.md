@@ -15,7 +15,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 ## Cells
 
-This test case holds 2 cells in one grammar, folded in wave-2026-12-10-4 (fpc#177). The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor, `edge-cases/spelling-coverage-copy-slots`) keeps its letters, ids and rule ids; cell `aliasdeleted` spells its segments with letters no other cell uses and carries `_aliasdeleted` on its grammar, morpheme and rule ids. Each word's `note` of the absorbed cell starts with `[cell aliasdeleted]`.
+This test case holds 2 cells in one grammar, folded under fpc#177. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor, `edge-cases/spelling-coverage-copy-slots`) keeps its letters, ids and rule ids; cell `aliasdeleted` spells its segments with letters no other cell uses and carries `_aliasdeleted` on its grammar, morpheme and rule ids. Each word's `note` of the absorbed cell starts with `[cell aliasdeleted]`.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
