@@ -1,4 +1,4 @@
-# Rows daxep to wimwz were added on 2026-11-27 from the C# self-check at sillsdev/machine ba6dfa10 (hc-conformance --propose); the earlier rows are from the oracle named below.
+# Rows demns to dimplns (the posV9 slot and partial rules) were added on 2026-12-09 from the C# self-check at sillsdev/machine #615 + fpc#11 (hc-conformance --propose). Rows daxep to wimwz were added on 2026-11-27 from the C# self-check at sillsdev/machine ba6dfa10 (hc-conformance --propose); the earlier rows are from the oracle named below.
 # HAND DERIVATION (authored BEFORE running the oracle -- see grammar.xml for the rule definitions
 # these derivations reason from).
 #
@@ -853,3 +853,155 @@ words:
         rules: [mrRuleAgree]
         exercises:
           - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: demns
+    note: >-
+      DEM (num=pl) + mrSlotRuleAgree, a slot rule whose rule-level requirement is num=pl (the inflectional MSA's InflFeats, HCLoader.LoadInflAffixProcessRule lines 1037-1038).
+    parses:
+      - signature: "DEM+SLOTRULEAGREE|demns"
+        gloss: dem-SLOTRULEAGREE
+        rules: [mrSlotRuleAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: damns
+    note: >-
+      DAM is num=sg, which conflicts with mrSlotRuleAgree's num=pl. Control for demns.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dimns
+    note: >-
+      DIM has no num; the slot rule's rule-level requirement unifies with the empty structure, so mrSlotRuleAgree applies, as mrRuleAgree does on wimwz.
+    parses:
+      - signature: "DIM+SLOTRULEAGREE|dimns"
+        gloss: dim-SLOTRULEAGREE
+        rules: [mrSlotRuleAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: damsa
+    note: >-
+      DAM (num=sg) + mrSlotFormAgree, a slot rule with two forms that each carry their own required head features (the subrule's RequiredHeadFeatures; HCLoader.LoadAffixProcessAllomorphs lines 1174-1175): -sa for num=sg applies.
+    parses:
+      - signature: "DAM+SLOTFORMAGREE|damsa"
+        gloss: dam-SLOTFORMAGREE
+        rules: [mrSlotFormAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: damsi
+    note: >-
+      DAM is num=sg, so the -si form, which requires num=pl, is refused. Control for damsa.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: demsi
+    note: >-
+      DEM (num=pl) + mrSlotFormAgree: the -si form applies.
+    parses:
+      - signature: "DEM+SLOTFORMAGREE|demsi"
+        gloss: dem-SLOTFORMAGREE
+        rules: [mrSlotFormAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: demsa
+    note: >-
+      DEM is num=pl, so the -sa form, which requires num=sg, is refused.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dimsa
+    note: >-
+      DIM carries no num. A form's own required head features are stricter than a rule's: a word lacking the feature is refused, as on wimwa.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dempnsi
+    note: >-
+      DEM (num=pl) + mrPartRuleAgree, a rule in no slot (IsPartial, HCLoader line 1031) whose rule-level requirement is num=pl, then the slot rule mrSlotFormAgree. The partial rule cannot end a word, so the slot rule completes it.
+    parses:
+      - signature: "DEM+PARTRULEAGREE+SLOTFORMAGREE|dempnsi"
+        gloss: dem-PARTRULEAGREE-SLOTFORMAGREE
+        rules: [mrPartRuleAgree, mrSlotFormAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dampnsa
+    note: >-
+      DAM is num=sg, which conflicts with mrPartRuleAgree's num=pl. Control for dempnsi: mrSlotFormAgree accepts DAM (damsa parses), so only the partial rule's requirement refuses it.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dampasa
+    note: >-
+      DAM (num=sg) + mrPartFormAgree, a rule in no slot whose two forms each carry required head features: -pa for num=sg applies, then mrSlotFormAgree's -sa.
+    parses:
+      - signature: "DAM+PARTFORMAGREE+SLOTFORMAGREE|dampasa"
+        gloss: dam-PARTFORMAGREE-SLOTFORMAGREE
+        rules: [mrPartFormAgree, mrSlotFormAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dampisa
+    note: >-
+      DAM is num=sg, so the -pi form of mrPartFormAgree, which requires num=pl, is refused. Control for dampasa.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dempisi
+    note: >-
+      DEM (num=pl) + mrPartFormAgree's -pi form, then mrSlotFormAgree's -si.
+    parses:
+      - signature: "DEM+PARTFORMAGREE+SLOTFORMAGREE|dempisi"
+        gloss: dem-PARTFORMAGREE-SLOTFORMAGREE
+        rules: [mrPartFormAgree, mrSlotFormAgree]
+        exercises:
+          - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dempasi
+    note: >-
+      DEM is num=pl, so the -pa form, which requires num=sg, is refused.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: dimpasa
+    note: >-
+      DIM carries no num, so a form requirement on the partial rule refuses it, as dimsa does for the slot rule.
+    expect_fail: true
+    exercises:
+      - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
+
+  - word: danplns
+    note: >-
+      DAN carries the inflection class mprConcC. mrPartClass is a rule in no slot (IsPartial) whose form requires
+      that class (RequiredMprFeatures, HCLoader.LoadAffixProcessAllomorphs lines 1163-1173), then the slot rule
+      mrSlotRuleAgree completes the word; DAN has no num, so the slot rule's rule-level requirement unifies.
+    parses:
+      - signature: "DAN+PARTCLASS+SLOTRULEAGREE|danplns"
+        gloss: dan-PARTCLASS-SLOTRULEAGREE
+        rules: [mrPartClass, mrSlotRuleAgree]
+        exercises:
+          - "MPR features/groups"
+
+  - word: denplns
+    note: >-
+      DEN carries mprConcD, not mprConcC, so mrPartClass is refused. Control for danplns.
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+
+  - word: dimplns
+    note: >-
+      DIM carries no inflection class, so mrPartClass is refused.
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
