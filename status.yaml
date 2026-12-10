@@ -818,6 +818,22 @@ exceptions:
     affects: engine
     reason: "Cell sites (letters X→H, a→d, b→f, i→g, k→j, n→l, p→m, t→o here, so the signatures below spell them so; in the source spelling the word is kana for roots kaniia and kania). The reference (C#, #655 included) misses the reading of root kaniia: prDelI (i -> 0 / n _ V, iterative) deletes the first i of kaniia and then the second, which now follows n, so the grammar generates kana from R6 (kaniia) and from R7 (kania). Generation (tools/generation-truth, built against reference 33ff58e8) gives exactly the intended readings and its round trip at DelReapps 0 reports MISSING for R6, while at DelReapps 1 both are found. The row has no variant, so it states the default run (DelReapps 0). The round trip at DelReapps 2 and 3 did not finish in 9 minutes (generation lists both readings; the analysis half never returned), so the row claims nothing for those settings. With machine PR 655 (40b18a60) reverted the default run finds both. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "R6_sites|jdld; R7_sites|jdld"
+  - case: edge-cases/nullable-copy-partition-ltr
+    word: "kkb"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f7103601) gives no parse, but its own synthesis produces the word: tools/generation-truth built against f7103601 (`--words kkb --roundtrip --del-reapps 0`) lists `kkb ROOT_reject+SUFFIX_reject|kkb` and reports MISSING at DelReapps 0 (root mk, first part m, second part k gives mkmkb, and the nasal deletion gives kkb). Analysis restores the nasal at the word start but the suffix rule's stem is built from the captured range only (AnalysisMorphologicalTransform.cs:214 copies the capture range, so a skipped word-initial optional node never reaches the stem and root lookup never sees mk). Control: the same grammar with the root spelled km (nasal last) parses kkb. The row states the default run (DelReapps 0); DelReapps 1 to 3 did not finish in 5 minutes, so the row claims nothing for them. `intended` is observed from the synthesis, not from a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "ROOT_reject+SUFFIX_reject|kkb"
+  - case: edge-cases/nullable-copy-partition-rtl
+    word: "kkb"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f7103601) gives no parse, but its own synthesis produces the word: tools/generation-truth built against f7103601 (`--words kkb --roundtrip --del-reapps 0`) lists `kkb ROOT_reject+SUFFIX_reject|kkb` and reports MISSING at DelReapps 0 (root mk, first part m, second part k gives mkmkb, and the nasal deletion gives kkb). Analysis restores the nasal at the word start but the suffix rule's stem is built from the captured range only (AnalysisMorphologicalTransform.cs:214 copies the capture range, so a skipped word-initial optional node never reaches the stem and root lookup never sees mk). Control: the same grammar with the root spelled km (nasal last) parses kkb. The row states the default run (DelReapps 0); DelReapps 1 to 3 did not finish in 5 minutes, so the row claims nothing for them. `intended` is observed from the synthesis, not from a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "ROOT_reject+SUFFIX_reject|kkb"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream
     ref: "sillsdev/machine#670"

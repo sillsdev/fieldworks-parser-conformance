@@ -23,7 +23,7 @@ words:
     expect_fail: true
     exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
   - word: kkb
-    note: "[cell reject] detecting word: the root has its nasal first and each nullable part holds at most one segment, so the reference has no partition that copies the stop twice."
+    note: "[cell reject] detecting word: the root has its nasal first and each nullable part holds at most one segment, so the grammar generates kkb from the root and the suffix, but the reference's analysis loses the word-initial restored nasal and gives no parse (sillsdev/machine#679; status.yaml intended: ROOT_reject+SUFFIX_reject|kkb)."
     expect_fail: true
     blocked_by: [suffix_reject]
     exercises: ["MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part"]
