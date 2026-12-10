@@ -16,7 +16,7 @@ The list has 164 test cases: 6 languages and 158 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-109 core, 19 regression, 38 extended.
+108 core, 18 regression, 38 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/convergent-alpha-assimilation-homophonous` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/convergent-clitic-stratum-homophonous` | extended |  |
 | `edge-cases/convergent-deletion-optional-reduplication` | regression | exception in status.yaml; only test case citing ?#875, pangloss#874 |
-| `edge-cases/convergent-stemname-mpr-homophones` | regression | only test case citing pangloss#481 |
+| `edge-cases/convergent-stemname-mpr-homophones` | core | carries Stem names |
 | `edge-cases/copy-agreement-featureless-redup` | extended |  |
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
