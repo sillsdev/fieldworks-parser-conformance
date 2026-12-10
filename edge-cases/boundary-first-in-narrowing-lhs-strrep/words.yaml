@@ -118,3 +118,51 @@ words:
         rules: []
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqwvx
+    note: '[cell mid] KAN+BO (kan+bo -> kanmo, boundary absorbed) and KAN+MO (kan+mo, no rule). KAN+BO is the witness.'
+    parses:
+      - signature: KAN_mid+BO_mid|sqwvx
+        rules:
+          - mrSfxBo_mid
+          - prPostNasal_mid
+      - signature: KAN_mid+MO_mid|sqw+?vx
+        rules:
+          - mrSfxMo_mid
+          - prPostNasal_mid
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqwrx
+    note: '[cell mid] The rule is obligatory, so kan+bo never surfaces unchanged.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqzrx
+    note: '[cell mid] No nasal before the boundary, so the rule does not apply.'
+    parses:
+      - signature: KAT_mid+BO_mid|sqz+?rx
+        rules:
+          - mrSfxBo_mid
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqzvx
+    note: '[cell mid] Underlying suffix m after a non-nasal; the rule output "n m" does not match "t m".'
+    parses:
+      - signature: KAT_mid+MO_mid|sqz+?vx
+        rules:
+          - mrSfxMo_mid
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqw
+    note: '[cell mid] Bare root.'
+    parses:
+      - signature: KAN_mid|sqw
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sqz
+    note: '[cell mid] Bare root.'
+    parses:
+      - signature: KAT_mid|sqz
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side

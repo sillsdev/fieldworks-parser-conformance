@@ -1,26 +1,153 @@
-# C# hc.dll replay; see STAGING.md.
 language: BoundaryNarrowingProbe
-inspired_by: ["synthetic boundary-initial narrowing probe"]
-sources: ["PanGloss issue 14"]
-requires: [phonology]
+inspired_by:
+  - synthetic boundary-initial narrowing probe
+  - synthetic boundary-in-target post-nasal probe (not modeling any real language)
+  - synthetic probe for PanGloss#33 (not modeling any real language)
+sources:
+  - PanGloss issue 14
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs
+requires:
+  - phonology
 words:
   - word: nmo
-    note: "The suffix-initial b becomes m after the nasal."
+    note: '[cell probe] The suffix-initial b becomes m after the nasal.'
     parses:
-      - signature: "KAN+BO|nmo"
-        rules: [mrSfxBo, prPostNasal]
+      - signature: KAN+BO|nmo
+        rules:
+          - mrSfxBo
+          - prPostNasal
     exercises:
-      - "Boundary markers (CharacterDefinitionTable)"
+      - Boundary markers (CharacterDefinitionTable)
   - word: nbo
-    note: "Obligatory narrowing blocks this spelling."
+    note: '[cell probe] Obligatory narrowing blocks this spelling.'
     expect_fail: true
     exercises:
-      - "Boundary markers (CharacterDefinitionTable)"
+      - Boundary markers (CharacterDefinitionTable)
   - word: n
-    note: "Bare-root control."
+    note: '[cell probe] Bare-root control.'
     parses:
-      - signature: "KAN|n"
+      - signature: KAN|n
         rules: []
         exercises: []
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdljq
+    note: '[cell first] KAN+BO (kan+bo -> kanmo, boundary absorbed, so no boundary survives in the shape) and KAN+MO (kan+mo, no rule, the boundary survives as an optional marker in the rendered shape).'
+    parses:
+      - signature: KAN_first+BO_first|hdljq
+        rules:
+          - mrSfxBo_first
+          - prPostNasal_first
+      - signature: KAN_first+MO_first|hdl+?jq
+        rules:
+          - mrSfxMo_first
+          - prPostNasal_first
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdlgq
+    note: '[cell first] The rule is obligatory after a nasal, so kan+bo never surfaces unchanged.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdrgq
+    note: '[cell first] No nasal before the boundary, so the rule does not apply.'
+    parses:
+      - signature: KAT_first+BO_first|hdr+?gq
+        rules:
+          - mrSfxBo_first
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdrjq
+    note: '[cell first] Underlying suffix m after a non-nasal.'
+    parses:
+      - signature: KAT_first+MO_first|hdr+?jq
+        rules:
+          - mrSfxMo_first
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdl
+    note: '[cell first] Bare root.'
+    parses:
+      - signature: KAN_first|hdl
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: hdr
+    note: '[cell first] Bare root.'
+    parses:
+      - signature: KAT_first|hdr
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ssxs
+    note: '[cell alphafirst] AA+FA (underlying f, boundary survives as an optional marker) and AA+PA (p spirantized after the boundary, alpha-voice kept).'
+    parses:
+      - signature: AA_alphafirst+FA_alphafirst|ss+?xs
+        rules:
+          - mrFA_alphafirst
+          - prSpirant_alphafirst
+      - signature: AA_alphafirst+PA_alphafirst|ssxs
+        rules:
+          - mrPA_alphafirst
+          - prSpirant_alphafirst
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ssàs
+    note: '[cell alphafirst] AA+VA and AA+BA (voiced stop spirantizes to the voiced fricative, so the alpha variable carries voicing).'
+    parses:
+      - signature: AA_alphafirst+VA_alphafirst|ss+?às
+        rules:
+          - mrVA_alphafirst
+          - prSpirant_alphafirst
+      - signature: AA_alphafirst+BA_alphafirst|ssàs
+        rules:
+          - mrBA_alphafirst
+          - prSpirant_alphafirst
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: sszs
+    note: '[cell alphafirst] The rule is obligatory after the boundary, so p never surfaces there.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ssws
+    note: '[cell alphafirst] Same for b.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ááãá
+    note: '[cell alphaorder] AA+FA (underlying f, boundary survives as an optional marker) and AA+PA (p spirantized after the boundary, alpha-voice kept).'
+    parses:
+      - signature: AA_alphaorder+FA_alphaorder|áá+?ãá
+        rules:
+          - mrFA_alphaorder
+          - prSpirant_alphaorder
+      - signature: AA_alphaorder+PA_alphaorder|ááãá
+        rules:
+          - mrPA_alphaorder
+          - prSpirant_alphaorder
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ááåá
+    note: '[cell alphaorder] AA+VA and AA+BA (voiced stop spirantizes to the voiced fricative, so the alpha variable carries voicing).'
+    parses:
+      - signature: AA_alphaorder+VA_alphaorder|áá+?åá
+        rules:
+          - mrVA_alphaorder
+          - prSpirant_alphaorder
+      - signature: AA_alphaorder+BA_alphaorder|ááåá
+        rules:
+          - mrBA_alphaorder
+          - prSpirant_alphaorder
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ááäá
+    note: '[cell alphaorder] The rule is obligatory after the boundary, so p never surfaces there.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: ááâá
+    note: '[cell alphaorder] Same for b.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side

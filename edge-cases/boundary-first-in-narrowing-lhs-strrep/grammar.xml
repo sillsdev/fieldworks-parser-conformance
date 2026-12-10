@@ -10,6 +10,9 @@
       <PartOfSpeech id="posN_leftover-strrep">
         <Name>n_leftover-strrep</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_mid">
+        <Name>n_mid</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="tbl_first-strrep">
       <Name>Main_first-strrep</Name>
@@ -84,6 +87,41 @@
             <Representation>l</Representation>
           </Representations>
         </SegmentDefinition>
+        <SegmentDefinition id="cK_mid">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_mid">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_mid">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_mid">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_mid">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_mid">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_mid">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -118,6 +156,16 @@
         <Segment segment="cM_leftover-strrep"/>
         <Segment segment="cA_leftover-strrep"/>
         <Segment segment="cO_leftover-strrep"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncAny_mid">
+        <Name>Any_mid</Name>
+        <Segment segment="cK_mid"/>
+        <Segment segment="cT_mid"/>
+        <Segment segment="cB_mid"/>
+        <Segment segment="cN_mid"/>
+        <Segment segment="cM_mid"/>
+        <Segment segment="cA_mid"/>
+        <Segment segment="cO_mid"/>
       </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -167,9 +215,29 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prPostNasal_mid">
+        <Name>postNasalSuffixB_mid</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cN_mid"/>
+            <BoundaryMarker boundary="bPlus"/>
+            <Segment segment="cB_mid"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cN_mid"/>
+                <Segment segment="cM_mid"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl_first-strrep" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo_first-strrep mrSfxMo_first-strrep mrSfxBo_leftover-strrep mrSfxMo_leftover-strrep" phonologicalRules="prPostNasal_first-strrep prPostNasal_leftover-strrep">
+      <Stratum characterDefinitionTable="tbl_first-strrep" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo_first-strrep mrSfxMo_first-strrep mrSfxBo_leftover-strrep mrSfxMo_leftover-strrep mrSfxBo_mid mrSfxMo_mid" phonologicalRules="prPostNasal_first-strrep prPostNasal_leftover-strrep prPostNasal_mid">
         <Name>Main_first-strrep</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSfxBo_first-strrep" requiredPartsOfSpeech="posN_first-strrep" outputPartOfSpeech="posN_first-strrep">
@@ -260,6 +328,50 @@
             <MorphemeId>MO_leftover-strrep</MorphemeId>
             <Gloss>mo</Gloss>
           </MorphologicalRule>
+          <MorphologicalRule id="mrSfxBo_mid" requiredPartsOfSpeech="posN_mid" outputPartOfSpeech="posN_mid">
+            <Name>sfxBo_mid</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSfxBo_mid">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemBo_mid">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_mid"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemBo_mid"/>
+                  <InsertSegments>
+                    <PhoneticShape>+rx</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>BO_mid</MorphemeId>
+            <Gloss>bo</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxMo_mid" requiredPartsOfSpeech="posN_mid" outputPartOfSpeech="posN_mid">
+            <Name>sfxMo_mid</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSfxMo_mid">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemMo_mid">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_mid"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemMo_mid"/>
+                  <InsertSegments>
+                    <PhoneticShape>+vx</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>MO_mid</MorphemeId>
+            <Gloss>mo</Gloss>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKan_first-strrep" partOfSpeech="posN_first-strrep">
@@ -306,6 +418,24 @@
             </Allomorphs>
             <MorphemeId>KA_leftover-strrep</MorphemeId>
             <Gloss>ka</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKan_mid" partOfSpeech="posN_mid">
+            <Allomorphs>
+              <Allomorph id="aKan_mid">
+                <PhoneticShape>sqw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAN_mid</MorphemeId>
+            <Gloss>kan</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKat_mid" partOfSpeech="posN_mid">
+            <Allomorphs>
+              <Allomorph id="aKat_mid">
+                <PhoneticShape>sqz</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAT_mid</MorphemeId>
+            <Gloss>kat</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

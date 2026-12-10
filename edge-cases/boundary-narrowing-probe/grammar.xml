@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
@@ -6,6 +6,15 @@
     <PartsOfSpeech>
       <PartOfSpeech id="posN">
         <Name>n</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_first">
+        <Name>n_first</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_alphafirst">
+        <Name>n_alphafirst</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_alphaorder">
+        <Name>n_alphaorder</Name>
       </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -38,6 +47,87 @@
           <Symbol id="rdMinus">-rd</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featCons_first">
+        <Name>cons_first</Name>
+        <Symbols>
+          <Symbol id="consPlus_first">+cons</Symbol>
+          <Symbol id="consMinus_first">-cons</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNas_first">
+        <Name>nasal_first</Name>
+        <Symbols>
+          <Symbol id="nasPlus_first">+nas</Symbol>
+          <Symbol id="nasMinus_first">-nas</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPlace_first">
+        <Name>place_first</Name>
+        <Symbols>
+          <Symbol id="plLab_first">lab</Symbol>
+          <Symbol id="plCor_first">cor</Symbol>
+          <Symbol id="plVel_first">vel</Symbol>
+          <Symbol id="plNone_first">none</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featRound_first">
+        <Name>round_first</Name>
+        <Symbols>
+          <Symbol id="rdPlus_first">+rd</Symbol>
+          <Symbol id="rdMinus_first">-rd</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fVoice_alphafirst">
+        <Name>voice_alphafirst</Name>
+        <Symbols>
+          <Symbol id="voicePlus_alphafirst">+voice</Symbol>
+          <Symbol id="voiceMinus_alphafirst">-voice</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCont_alphafirst">
+        <Name>cont_alphafirst</Name>
+        <Symbols>
+          <Symbol id="contPlus_alphafirst">+cont</Symbol>
+          <Symbol id="contMinus_alphafirst">-cont</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCons_alphafirst">
+        <Name>cons_alphafirst</Name>
+        <Symbols>
+          <Symbol id="consPlus_alphafirst">+cons</Symbol>
+          <Symbol id="consMinus_alphafirst">-cons</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fVoice_alphaorder">
+        <Name>voice_alphaorder</Name>
+        <Symbols>
+          <Symbol id="voicePlus_alphaorder">+voice</Symbol>
+          <Symbol id="voiceMinus_alphaorder">-voice</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCont_alphaorder">
+        <Name>cont_alphaorder</Name>
+        <Symbols>
+          <Symbol id="contPlus_alphaorder">+cont</Symbol>
+          <Symbol id="contMinus_alphaorder">-cont</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fCons_alphaorder">
+        <Name>cons_alphaorder</Name>
+        <Symbols>
+          <Symbol id="consPlus_alphaorder">+cons</Symbol>
+          <Symbol id="consMinus_alphaorder">-cons</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_probe">cell probe</Symbol>
+          <Symbol id="cell_first">cell first</Symbol>
+          <Symbol id="cell_alphafirst">cell alphafirst</Symbol>
+          <Symbol id="cell_alphaorder">cell alphaorder</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="tbl">
       <Name>Main</Name>
@@ -46,37 +136,201 @@
           <Representations>
             <Representation>b</Representation>
           </Representations>
-          <FeatureValue feature="featCons" symbolValues="consPlus" />
-          <FeatureValue feature="featNas" symbolValues="nasMinus" />
-          <FeatureValue feature="featPlace" symbolValues="plLab" />
-          <FeatureValue feature="featRound" symbolValues="rdMinus" />
+          <FeatureValue feature="featCons" symbolValues="consPlus"/>
+          <FeatureValue feature="featNas" symbolValues="nasMinus"/>
+          <FeatureValue feature="featPlace" symbolValues="plLab"/>
+          <FeatureValue feature="featRound" symbolValues="rdMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_probe"/>
         </SegmentDefinition>
         <SegmentDefinition id="cN">
           <Representations>
             <Representation>n</Representation>
           </Representations>
-          <FeatureValue feature="featCons" symbolValues="consPlus" />
-          <FeatureValue feature="featNas" symbolValues="nasPlus" />
-          <FeatureValue feature="featPlace" symbolValues="plCor" />
-          <FeatureValue feature="featRound" symbolValues="rdMinus" />
+          <FeatureValue feature="featCons" symbolValues="consPlus"/>
+          <FeatureValue feature="featNas" symbolValues="nasPlus"/>
+          <FeatureValue feature="featPlace" symbolValues="plCor"/>
+          <FeatureValue feature="featRound" symbolValues="rdMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_probe"/>
         </SegmentDefinition>
         <SegmentDefinition id="cM">
           <Representations>
             <Representation>m</Representation>
           </Representations>
-          <FeatureValue feature="featCons" symbolValues="consPlus" />
-          <FeatureValue feature="featNas" symbolValues="nasPlus" />
-          <FeatureValue feature="featPlace" symbolValues="plLab" />
-          <FeatureValue feature="featRound" symbolValues="rdMinus" />
+          <FeatureValue feature="featCons" symbolValues="consPlus"/>
+          <FeatureValue feature="featNas" symbolValues="nasPlus"/>
+          <FeatureValue feature="featPlace" symbolValues="plLab"/>
+          <FeatureValue feature="featRound" symbolValues="rdMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_probe"/>
         </SegmentDefinition>
         <SegmentDefinition id="cO">
           <Representations>
             <Representation>o</Representation>
           </Representations>
-          <FeatureValue feature="featCons" symbolValues="consMinus" />
-          <FeatureValue feature="featNas" symbolValues="nasMinus" />
-          <FeatureValue feature="featPlace" symbolValues="plNone" />
-          <FeatureValue feature="featRound" symbolValues="rdPlus" />
+          <FeatureValue feature="featCons" symbolValues="consMinus"/>
+          <FeatureValue feature="featNas" symbolValues="nasMinus"/>
+          <FeatureValue feature="featPlace" symbolValues="plNone"/>
+          <FeatureValue feature="featRound" symbolValues="rdPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_probe"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_first">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consPlus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasMinus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plVel_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_first">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consPlus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasMinus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plCor_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_first">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consPlus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasMinus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plLab_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_first">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consPlus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasPlus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plCor_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_first">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consPlus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasPlus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plLab_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_first">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consMinus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasMinus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plNone_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdMinus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_first">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_first" symbolValues="consMinus_first"/>
+          <FeatureValue feature="featNas_first" symbolValues="nasMinus_first"/>
+          <FeatureValue feature="featPlace_first" symbolValues="plNone_first"/>
+          <FeatureValue feature="featRound_first" symbolValues="rdPlus_first"/>
+          <FeatureValue feature="cell" symbolValues="cell_first"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_p_alphafirst">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphafirst" symbolValues="voiceMinus_alphafirst"/>
+          <FeatureValue feature="fCont_alphafirst" symbolValues="contMinus_alphafirst"/>
+          <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_b_alphafirst">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphafirst" symbolValues="voicePlus_alphafirst"/>
+          <FeatureValue feature="fCont_alphafirst" symbolValues="contMinus_alphafirst"/>
+          <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_f_alphafirst">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphafirst" symbolValues="voiceMinus_alphafirst"/>
+          <FeatureValue feature="fCont_alphafirst" symbolValues="contPlus_alphafirst"/>
+          <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_v_alphafirst">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphafirst" symbolValues="voicePlus_alphafirst"/>
+          <FeatureValue feature="fCont_alphafirst" symbolValues="contPlus_alphafirst"/>
+          <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_a_alphafirst">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphafirst" symbolValues="voicePlus_alphafirst"/>
+          <FeatureValue feature="fCont_alphafirst" symbolValues="contPlus_alphafirst"/>
+          <FeatureValue feature="fCons_alphafirst" symbolValues="consMinus_alphafirst"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_p_alphaorder">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphaorder" symbolValues="voiceMinus_alphaorder"/>
+          <FeatureValue feature="fCont_alphaorder" symbolValues="contMinus_alphaorder"/>
+          <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_b_alphaorder">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphaorder" symbolValues="voicePlus_alphaorder"/>
+          <FeatureValue feature="fCont_alphaorder" symbolValues="contMinus_alphaorder"/>
+          <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_f_alphaorder">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphaorder" symbolValues="voiceMinus_alphaorder"/>
+          <FeatureValue feature="fCont_alphaorder" symbolValues="contPlus_alphaorder"/>
+          <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_v_alphaorder">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphaorder" symbolValues="voicePlus_alphaorder"/>
+          <FeatureValue feature="fCont_alphaorder" symbolValues="contPlus_alphaorder"/>
+          <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="c_a_alphaorder">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+          <FeatureValue feature="fVoice_alphaorder" symbolValues="voicePlus_alphaorder"/>
+          <FeatureValue feature="fCont_alphaorder" symbolValues="contPlus_alphaorder"/>
+          <FeatureValue feature="fCons_alphaorder" symbolValues="consMinus_alphaorder"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -90,10 +344,54 @@
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny">
         <Name>Any</Name>
-      </FeatureNaturalClass>
+        </FeatureNaturalClass>
       <FeatureNaturalClass id="ncNas">
         <Name>nasal</Name>
-        <FeatureValue feature="featNas" symbolValues="nasPlus" />
+        <FeatureValue feature="featNas" symbolValues="nasPlus"/>
+        <FeatureValue feature="cell" symbolValues="cell_probe"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_first">
+        <Name>Any_first</Name>
+        </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNas_first">
+        <Name>nasal_first</Name>
+        <FeatureValue feature="featNas_first" symbolValues="nasPlus_first"/>
+        <FeatureValue feature="cell" symbolValues="cell_first"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_alphafirst">
+        <Name>Any_alphafirst</Name>
+        </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStop_alphafirst">
+        <Name>stop_alphafirst</Name>
+        <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+        <FeatureValue feature="fCont_alphafirst" symbolValues="contMinus_alphafirst"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFric_alphafirst">
+        <Name>fricative_alphafirst</Name>
+        <FeatureValue feature="fCons_alphafirst" symbolValues="consPlus_alphafirst"/>
+        <FeatureValue feature="fCont_alphafirst" symbolValues="contPlus_alphafirst"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphafirst"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_alphaorder">
+        <Name>Any_alphaorder</Name>
+        </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVowel_alphaorder">
+        <Name>vowel_alphaorder</Name>
+        <FeatureValue feature="fCons_alphaorder" symbolValues="consMinus_alphaorder"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStop_alphaorder">
+        <Name>stop_alphaorder</Name>
+        <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+        <FeatureValue feature="fCont_alphaorder" symbolValues="contMinus_alphaorder"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncFric_alphaorder">
+        <Name>fricative_alphaorder</Name>
+        <FeatureValue feature="fCons_alphaorder" symbolValues="consPlus_alphaorder"/>
+        <FeatureValue feature="fCont_alphaorder" symbolValues="contPlus_alphaorder"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphaorder"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -101,22 +399,22 @@
         <Name>postNasalSuffixB</Name>
         <PhoneticInput>
           <PhoneticSequence>
-            <BoundaryMarker boundary="bPlus" />
-            <Segment segment="cB" />
+            <BoundaryMarker boundary="bPlus"/>
+            <Segment segment="cB"/>
           </PhoneticSequence>
         </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
             <PhoneticOutput>
               <PhoneticSequence>
-                <Segment segment="cM" />
+                <Segment segment="cM"/>
               </PhoneticSequence>
             </PhoneticOutput>
             <Environment>
               <LeftEnvironment>
                 <PhoneticTemplate>
                   <PhoneticSequence>
-                    <SimpleContext naturalClass="ncNas" />
+                    <SimpleContext naturalClass="ncNas"/>
                   </PhoneticSequence>
                 </PhoneticTemplate>
               </LeftEnvironment>
@@ -124,9 +422,96 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prPostNasal_first">
+        <Name>postNasalSuffixB_first</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <BoundaryMarker boundary="bPlus"/>
+            <Segment segment="cB_first"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cM_first"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncNas_first"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prSpirant_alphafirst">
+        <Name>spirantizeAfterBoundary_alphafirst</Name>
+        <VariableFeatures>
+          <VariableFeature id="varVoice_alphafirst" name="α" phonologicalFeature="fVoice_alphafirst"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <BoundaryMarker boundary="bPlus"/>
+            <SimpleContext naturalClass="ncStop_alphafirst">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoice_alphafirst" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncFric_alphafirst">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoice_alphafirst" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prSpirant_alphaorder">
+        <Name>spirantizeAfterBoundary_alphaorder</Name>
+        <VariableFeatures>
+          <VariableFeature id="varVoice_alphaorder" name="α" phonologicalFeature="fVoice_alphaorder"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncVowel_alphaorder"/>
+            <BoundaryMarker boundary="bPlus"/>
+            <SimpleContext naturalClass="ncStop_alphaorder">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoice_alphaorder" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncVowel_alphaorder"/>
+                <SimpleContext naturalClass="ncFric_alphaorder">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoice_alphaorder" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo" phonologicalRules="prPostNasal">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo mrSfxBo_first mrSfxMo_first mrPA_alphafirst mrBA_alphafirst mrFA_alphafirst mrVA_alphafirst mrPA_alphaorder mrBA_alphaorder mrFA_alphaorder mrVA_alphaorder" phonologicalRules="prPostNasal prPostNasal_first prSpirant_alphafirst prSpirant_alphaorder">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSfxBo" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
@@ -136,12 +521,12 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="stemBo">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny" />
+                      <SimpleContext naturalClass="ncAny"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="stemBo" />
+                  <CopyFromInput index="stemBo"/>
                   <InsertSegments>
                     <PhoneticShape>+bo</PhoneticShape>
                   </InsertSegments>
@@ -150,6 +535,226 @@
             </MorphologicalSubrules>
             <MorphemeId>BO</MorphemeId>
             <Gloss>bo</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxBo_first" requiredPartsOfSpeech="posN_first" outputPartOfSpeech="posN_first">
+            <Name>sfxBo_first</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSfxBo_first">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemBo_first">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_first"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemBo_first"/>
+                  <InsertSegments>
+                    <PhoneticShape>+gq</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>BO_first</MorphemeId>
+            <Gloss>bo</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxMo_first" requiredPartsOfSpeech="posN_first" outputPartOfSpeech="posN_first">
+            <Name>sfxMo_first</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSfxMo_first">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemMo_first">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_first"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemMo_first"/>
+                  <InsertSegments>
+                    <PhoneticShape>+jq</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>MO_first</MorphemeId>
+            <Gloss>mo</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPA_alphafirst" requiredPartsOfSpeech="posN_alphafirst" outputPartOfSpeech="posN_alphafirst">
+            <Name>sfxPA_alphafirst</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPA_alphafirst">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPA_alphafirst">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphafirst"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemPA_alphafirst"/>
+                  <InsertSegments>
+                    <PhoneticShape>+zs</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PA_alphafirst</MorphemeId>
+            <Gloss>pa</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrBA_alphafirst" requiredPartsOfSpeech="posN_alphafirst" outputPartOfSpeech="posN_alphafirst">
+            <Name>sfxBA_alphafirst</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subBA_alphafirst">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemBA_alphafirst">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphafirst"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemBA_alphafirst"/>
+                  <InsertSegments>
+                    <PhoneticShape>+ws</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>BA_alphafirst</MorphemeId>
+            <Gloss>ba</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrFA_alphafirst" requiredPartsOfSpeech="posN_alphafirst" outputPartOfSpeech="posN_alphafirst">
+            <Name>sfxFA_alphafirst</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subFA_alphafirst">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemFA_alphafirst">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphafirst"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemFA_alphafirst"/>
+                  <InsertSegments>
+                    <PhoneticShape>+xs</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>FA_alphafirst</MorphemeId>
+            <Gloss>fa</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrVA_alphafirst" requiredPartsOfSpeech="posN_alphafirst" outputPartOfSpeech="posN_alphafirst">
+            <Name>sfxVA_alphafirst</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subVA_alphafirst">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemVA_alphafirst">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphafirst"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemVA_alphafirst"/>
+                  <InsertSegments>
+                    <PhoneticShape>+às</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>VA_alphafirst</MorphemeId>
+            <Gloss>va</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPA_alphaorder" requiredPartsOfSpeech="posN_alphaorder" outputPartOfSpeech="posN_alphaorder">
+            <Name>sfxPA_alphaorder</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPA_alphaorder">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPA_alphaorder">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphaorder"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemPA_alphaorder"/>
+                  <InsertSegments>
+                    <PhoneticShape>+äá</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PA_alphaorder</MorphemeId>
+            <Gloss>pa</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrBA_alphaorder" requiredPartsOfSpeech="posN_alphaorder" outputPartOfSpeech="posN_alphaorder">
+            <Name>sfxBA_alphaorder</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subBA_alphaorder">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemBA_alphaorder">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphaorder"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemBA_alphaorder"/>
+                  <InsertSegments>
+                    <PhoneticShape>+âá</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>BA_alphaorder</MorphemeId>
+            <Gloss>ba</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrFA_alphaorder" requiredPartsOfSpeech="posN_alphaorder" outputPartOfSpeech="posN_alphaorder">
+            <Name>sfxFA_alphaorder</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subFA_alphaorder">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemFA_alphaorder">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphaorder"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemFA_alphaorder"/>
+                  <InsertSegments>
+                    <PhoneticShape>+ãá</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>FA_alphaorder</MorphemeId>
+            <Gloss>fa</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrVA_alphaorder" requiredPartsOfSpeech="posN_alphaorder" outputPartOfSpeech="posN_alphaorder">
+            <Name>sfxVA_alphaorder</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subVA_alphaorder">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemVA_alphaorder">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_alphaorder"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemVA_alphaorder"/>
+                  <InsertSegments>
+                    <PhoneticShape>+åá</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>VA_alphaorder</MorphemeId>
+            <Gloss>va</Gloss>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
@@ -161,6 +766,42 @@
             </Allomorphs>
             <MorphemeId>KAN</MorphemeId>
             <Gloss>kan</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKan_first" partOfSpeech="posN_first">
+            <Allomorphs>
+              <Allomorph id="aKan_first">
+                <PhoneticShape>hdl</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAN_first</MorphemeId>
+            <Gloss>kan</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKat_first" partOfSpeech="posN_first">
+            <Allomorphs>
+              <Allomorph id="aKat_first">
+                <PhoneticShape>hdr</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAT_first</MorphemeId>
+            <Gloss>kat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eAa_alphafirst" partOfSpeech="posN_alphafirst">
+            <Allomorphs>
+              <Allomorph id="aAa_alphafirst">
+                <PhoneticShape>ss</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AA_alphafirst</MorphemeId>
+            <Gloss>aa</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eAa_alphaorder" partOfSpeech="posN_alphaorder">
+            <Allomorphs>
+              <Allomorph id="aAa_alphaorder">
+                <PhoneticShape>áá</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AA_alphaorder</MorphemeId>
+            <Gloss>aa</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
