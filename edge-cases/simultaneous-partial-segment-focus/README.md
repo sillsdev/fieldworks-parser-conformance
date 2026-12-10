@@ -8,7 +8,7 @@ Features `f0`-`f3` (`+`/`-`). `a` = f0+ f1- f2- f3-; `t` = f0- f1+ f2- f3-; `k` 
 
 ## Rung and reason
 
-Ladder rung 4, family member, cannot-merge reason **grammar-wide**: the partly specified `n` is a different character definition table, and PanGloss's screen refuses a whole grammar for this shape, so the shape cannot share a grammar with other words. The fully specified companion (`n` = f0- f1- f2- f3+) is words, segments and a rule added to `edge-cases/simultaneous-feeding` (its existing segments gained f0-f3 all `-` so that its signatures replay unchanged; without that, unset features made the old signatures print as `[getkn]...`).
+Ladder rung 4, family member, cannot-merge reason **grammar-wide**: the partly specified `n` is a different character definition table, and PanGloss's screen refuses a whole grammar for this shape, so the shape cannot share a grammar with other words. The fully specified companion (`n` = f0- f1- f2- f3+) is words, segments and a rule added to `edge-cases/simultaneous-subrule-genuine-overlap` (cell `feeding`, formerly `simultaneous-feeding`) (its existing segments gained f0-f3 all `-` so that its signatures replay unchanged; without that, unset features made the old signatures print as `[getkn]...`).
 
 ## What the C# reference returns (sillsdev/machine e6b8651a, `reference.commit` when observed; 66bf49f4 adds only coverage reporting)
 
