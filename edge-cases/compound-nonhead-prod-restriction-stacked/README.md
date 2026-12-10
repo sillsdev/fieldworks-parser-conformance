@@ -7,3 +7,23 @@ The answers are the ones the rule gives however an engine finds them: BEL+SUM an
 It exists for sillsdev/PanGloss#890. Analysis meets the compound rule once for every partly stripped form of the word, and each of those offers the split `kot` + rest. An engine that reads the first member's exception feature only after it has walked the head spends more work on each added suffix (PanGloss measured 678 steps for kotsumtanelo against 310 once the walk reads the feature first), and the answers must not change.
 
 Provenance: expected rows replayed on C# HermitCrab at reference.commit 002bef18 (213 of 213 fixtures pass). The case pins answers only: it catches an engine that skips or mis-tests the non-head exception feature, not one that tests it late; PanGloss's own work-count test covers that.
+
+## Cells
+
+This test case holds 2 cells in one grammar. Cell `stacked` (the survivor, `edge-cases/compound-nonhead-prod-restriction-stacked`) keeps its letters, ids and rule ids. Cell `firstmember` was graduated from the unlanded branch `fix-437-split-skip` (`compound-first-member-prefix-search`, sillsdev/PanGloss#437, closed) and never had a test case id: it spells its segments with letters no other cell uses and carries `_firstmember` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word of `firstmember` has a note that starts with `[cell firstmember]`. The grammar has no feature system, so letters alone keep the cells apart.
+
+| Cell | Source | What it pins | Letters (source to cell) |
+|---|---|---|---|
+| `stacked` | `edge-cases/compound-nonhead-prod-restriction-stacked` | a head-last N+V compound rule whose non-head needs an exception feature, with three suffixes stacked on the head. | unchanged |
+| `firstmember` | graduated from `fix-437-split-skip` | a head-last N+N compound rule whose non-head needs an exception feature, over first-member candidates that share long prefixes with each other and with verb roots; a split whose first member is a verb root, or a noun without the feature, has no parse however many prefixes match. | `a`→`d`, `i`→`f`, `k`→`g`, `l`→`h`, `m`→`j`, `p`→`q`, `s`→`r`, `t`→`v`, `u`→`w` |
+
+The `firstmember` words are a subset of the branch's 17: the six that pin the prefix-sharing split search (tamusipa, tamukasipalu, tamukasimu, kasimutamu, sipalumitamu, tamukalusipa). Its hiatus-deletion rule, adjective compound and the other words are not carried (the report names where each went). It exists for sillsdev/PanGloss#437: an engine that skips a split by looking at the first member's leading letters alone must keep every row, including the two that fail.
+
+### Mutation evidence for cell `firstmember`
+
+Run on reference.commit with `hc-conformance --propose`, changing one thing in the grammar and reading which words move.
+
+- Give the noun `kasimu` the first-member feature: `kasimutamu` flips from no parse to a parse; the other words do not move.
+- Make the verbs `sipalumi` and `tamukalu` nouns with the first-member feature: `sipalumitamu` and `tamukalusipa` flip from no parse to a parse; the other words do not move.
+
+The controls (`tamusipa`, `tamukasipalu`, `tamukasimu`) parse in the reference and stay parsed under both mutations. The branch's claim that an engine which skips a split by its first member's leading letters must keep every row is carried by these two no-parse pins; no PanGloss build with #437's optimisation was run here.

@@ -8,43 +8,165 @@
          non-head MSA's exception features. Noun BEL carries mprC and may be a first member; KOT carries no exception feature and may not. Three verbal
          suffixes (TA, NE, LO) stack on the head in any order, so analysis meets the compound rule once per partly stripped word. -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
-      <PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>v</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_firstmember">
+        <Name>n_firstmember</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_firstmember">
+        <Name>v_firstmember</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="mprC">C</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC"><Name>exceptionFeatures</Name></MorphologicalPhonologicalRuleFeatureGroup>
+      <MorphologicalPhonologicalRuleFeature id="mprFirst_firstmember">first_firstmember</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC mprFirst_firstmember">
+        <Name>exceptionFeatures</Name>
+      </MorphologicalPhonologicalRuleFeatureGroup>
     </MorphologicalPhonologicalRuleFeatures>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cl"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cn"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="ca">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cb">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_firstmember">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_firstmember">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_firstmember">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_firstmember">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cL_firstmember">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_firstmember">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_firstmember">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_firstmember">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_firstmember">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_firstmember">
+        <Name>Any_firstmember</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo crNoun_firstmember">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crNV" headPartsOfSpeech="posV" nonHeadPartsOfSpeech="posN" nonHeadProdRestrictionsMprFeatures="mprC">
             <Name>NV</Name>
             <CompoundingSubrules>
               <CompoundingSubrule>
-                <HeadMorphologicalInput><PhoneticSequence id="crNVh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
-                <NonHeadMorphologicalInput><PhoneticSequence id="crNVn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="crNVn" /><CopyFromInput index="crNVh" /></MorphologicalOutput>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crNVh">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crNVn">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crNVn"/>
+                  <CopyFromInput index="crNVh"/>
+                </MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
@@ -52,8 +174,19 @@
             <Name>Ta</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sufTa0">
-                <MorphologicalInput><PhoneticSequence id="sufTas"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="sufTas" /><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufTas">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufTas"/>
+                  <InsertSegments>
+                    <PhoneticShape>ta</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>TA</MorphemeId>
@@ -63,8 +196,19 @@
             <Name>Ne</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sufNe0">
-                <MorphologicalInput><PhoneticSequence id="sufNes"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="sufNes" /><InsertSegments><PhoneticShape>ne</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufNes">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufNes"/>
+                  <InsertSegments>
+                    <PhoneticShape>ne</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>NE</MorphemeId>
@@ -74,34 +218,149 @@
             <Name>Lo</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="sufLo0">
-                <MorphologicalInput><PhoneticSequence id="sufLos"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="sufLos" /><InsertSegments><PhoneticShape>lo</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufLos">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufLos"/>
+                  <InsertSegments>
+                    <PhoneticShape>lo</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>LO</MorphemeId>
             <Gloss>lo</Gloss>
           </MorphologicalRule>
+          <CompoundingRule id="crNoun_firstmember" headPartsOfSpeech="posN_firstmember" nonHeadPartsOfSpeech="posN_firstmember" outputPartOfSpeech="posN_firstmember" nonHeadProdRestrictionsMprFeatures="mprFirst_firstmember">
+            <Name>nounNoun_firstmember</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="hdcrNoun_firstmember">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_firstmember"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="nhcrNoun_firstmember">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_firstmember"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="nhcrNoun_firstmember"/>
+                  <CopyFromInput index="hdcrNoun_firstmember"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eBEL" partOfSpeech="posN" ruleFeatures="mprC">
-            <Allomorphs><Allomorph id="aBEL"><PhoneticShape>bel</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aBEL">
+                <PhoneticShape>bel</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>BEL</MorphemeId>
             <Gloss>bel</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eKOT" partOfSpeech="posN">
-            <Allomorphs><Allomorph id="aKOT"><PhoneticShape>kot</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aKOT">
+                <PhoneticShape>kot</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>KOT</MorphemeId>
             <Gloss>kot</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eSUM" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="aSUM"><PhoneticShape>sum</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aSUM">
+                <PhoneticShape>sum</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>SUM</MorphemeId>
             <Gloss>sum</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eTOS" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="aTOS"><PhoneticShape>tos</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aTOS">
+                <PhoneticShape>tos</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>TOS</MorphemeId>
             <Gloss>tos</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="etamu_firstmember" partOfSpeech="posN_firstmember" ruleFeatures="mprFirst_firstmember">
+            <Allomorphs>
+              <Allomorph id="atamu_firstmember">
+                <PhoneticShape>vdjw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAMU_firstmember</MorphemeId>
+            <Gloss>tamu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="etamuka_firstmember" partOfSpeech="posN_firstmember" ruleFeatures="mprFirst_firstmember">
+            <Allomorphs>
+              <Allomorph id="atamuka_firstmember">
+                <PhoneticShape>vdjwgd</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAMUKA_firstmember</MorphemeId>
+            <Gloss>tamuka</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="esipa_firstmember" partOfSpeech="posN_firstmember" ruleFeatures="mprFirst_firstmember">
+            <Allomorphs>
+              <Allomorph id="asipa_firstmember">
+                <PhoneticShape>rfqd</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SIPA_firstmember</MorphemeId>
+            <Gloss>sipa</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="esipalu_firstmember" partOfSpeech="posN_firstmember" ruleFeatures="mprFirst_firstmember">
+            <Allomorphs>
+              <Allomorph id="asipalu_firstmember">
+                <PhoneticShape>rfqdhw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SIPALU_firstmember</MorphemeId>
+            <Gloss>sipalu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ekasimu_firstmember" partOfSpeech="posN_firstmember">
+            <Allomorphs>
+              <Allomorph id="akasimu_firstmember">
+                <PhoneticShape>gdrfjw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KASIMU_firstmember</MorphemeId>
+            <Gloss>kasimu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="etamukalu_firstmember" partOfSpeech="posV_firstmember">
+            <Allomorphs>
+              <Allomorph id="atamukalu_firstmember">
+                <PhoneticShape>vdjwgdhw</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAMUKALU_firstmember</MorphemeId>
+            <Gloss>tamukalu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="esipalumi_firstmember" partOfSpeech="posV_firstmember">
+            <Allomorphs>
+              <Allomorph id="asipalumi_firstmember">
+                <PhoneticShape>rfqdhwjf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SIPALUMI_firstmember</MorphemeId>
+            <Gloss>sipalumi</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
