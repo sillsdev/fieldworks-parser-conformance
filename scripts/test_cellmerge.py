@@ -455,5 +455,73 @@ class CurrentMembers(unittest.TestCase):
             self.assertIn(g.get("outputType"), ("overwrite", "append"))
 
 
+class Containers(unittest.TestCase):
+    """A survivor that already holds cells (an earlier merge) and letters that compose with combining marks."""
+
+    SEGS = ('<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>{segs}</SegmentDefinitions>'
+            '</CharacterDefinitionTable>')
+    SEG = '<SegmentDefinition id="{id}"><Representations><Representation>{ch}</Representation></Representations></SegmentDefinition>'
+    PFS = ('<PhonologicalFeatureSystem><SymbolicFeature id="fid"><Name>id</Name><Symbols><Symbol id="sZ">z</Symbol></Symbols>'
+           '</SymbolicFeature></PhonologicalFeatureSystem>')
+
+    def member(self, suite, name, letters, words, ent):
+        write_member(suite, name, "a", "m1", ent, words)
+        path = os.path.join(suite, "edge-cases", name, "grammar.xml")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        segs = self.SEGS.format(segs="".join(self.SEG.format(id=f"seg{i}", ch=ch) for i, ch in enumerate(letters)))
+        text = text.replace("</PartsOfSpeech>", "</PartsOfSpeech>" + self.PFS, 1).replace("<Strata>", segs + "<Strata>", 1)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def test_a_survivor_that_holds_cells_keeps_its_notes_and_cell_feature(self):
+        from lxml import etree
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        for name, letter, ent in (("first", "z", "s1"), ("second", "y", "s2"), ("third", "x", "s3")):
+            self.member(suite, name, [letter], [word(letter, f"{ent}+m1|{letter}")], ent)
+        inner = os.path.join(tmp, "inner")
+        c.main([suite, inner, "L", "first:one", "second:two"])
+        shutil.copytree(inner, os.path.join(suite, "edge-cases", "merged"))
+        out = os.path.join(tmp, "out")
+        c.main([suite, out, "L", "merged:outer", "third:three"])
+        with open(os.path.join(inner, "words.yaml"), encoding="utf-8") as f:
+            before = yaml.safe_load(f)["words"]
+        with open(os.path.join(out, "words.yaml"), encoding="utf-8") as f:
+            after = yaml.safe_load(f)["words"]
+        self.assertEqual([w["note"] for w in after[:2]], [w["note"] for w in before])
+        self.assertEqual(after[2]["note"].count("[cell "), 1)
+        self.assertTrue(after[2]["note"].startswith("[cell three]"))
+        root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
+        feats = [f.get("id") for f in root.findall("Language/PhonologicalFeatureSystem/SymbolicFeature")]
+        self.assertEqual([f for f in feats if f.endswith("cell")], ["cell"])
+        symbols = [s.get("id") for s in root.findall(".//SymbolicFeature[@id='cell']/Symbols/Symbol")]
+        self.assertEqual(symbols, ["cell_one", "cell_two", "cell_three"])
+        values = {sd.get("id"): sd.find("FeatureValue").get("symbolValues") for sd in root.iter("SegmentDefinition")}
+        self.assertEqual(sorted(values.values()), ["cell_one", "cell_three", "cell_two"])
+
+    def test_decomposed_letter_composes_to_the_mapped_precomposed_letter(self):
+        import json
+        import unicodedata
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        self.member(suite, "first", ["z"], [word("z", "s1+m1|z")], "s1")
+        self.member(suite, "second", ["a", "\u00e1", "\u00e0"],
+                    [word("a\u0301", "s2+m1|a"), word("a\u0300", "s2+m1|a"), word("\u00e1", "s2+m1|a")], "s2")
+        out = os.path.join(tmp, "out")
+        c.main([suite, out, "L", "first:one", "second:two"])
+        with open(os.path.join(out, "cellmap.json"), encoding="utf-8") as f:
+            cm = json.load(f)[1]["chars"]
+        with open(os.path.join(out, "words.yaml"), encoding="utf-8") as f:
+            words = [w["word"] for w in yaml.safe_load(f)["words"]]
+        for mark, composed in (("\u0301", "\u00e1"), ("\u0300", "\u00e0")):
+            self.assertEqual(unicodedata.normalize("NFC", cm["a"] + mark), cm[composed])
+            self.assertEqual(len(cm[composed]), 1)
+        self.assertEqual(words[1:], [cm["a"] + "\u0301", cm["a"] + "\u0300", cm["\u00e1"]])
+        self.assertEqual(len({cm[k] for k in cm}), len(cm))
+
+
 if __name__ == "__main__":
     unittest.main()

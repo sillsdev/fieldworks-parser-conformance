@@ -123,7 +123,19 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
     return root, idmap, midmap
 
 
-def map_word(w, idmap, midmap, suffix, charmap, survivor=False):
+def cell_feature(root):
+    """The cell feature a grammar already holds from an earlier merge: a symbolic feature `cell`, `outercell`, ... whose
+    symbols are all `<id>_<name>`. None when the grammar holds no cells."""
+    for f in root.iter("SymbolicFeature"):
+        fid = f.get("id") or ""
+        if re.fullmatch(r"(outer)*cell", fid):
+            symbols = [x.get("id") or "" for x in f.iterfind("Symbols/Symbol")]
+            if symbols and all(x.startswith(fid + "_") for x in symbols):
+                return f
+    return None
+
+
+def map_word(w, idmap, midmap, suffix, charmap, survivor=False, holds_cells=False):
     w = copy.deepcopy(w)
 
     def nid(x):
@@ -152,8 +164,8 @@ def map_word(w, idmap, midmap, suffix, charmap, survivor=False):
     for k in w:
         if k not in ("word", "note", "parses", "exercises", "expect_fail", "provenance", "blocked_by", "neutralizes", "expect_skip"):
             raise SystemExit(f"unhandled word key {k}")
-    note = w.get("note", "")
-    w["note"] = f"[cell {suffix}] " + str(note)
+    if not (survivor and holds_cells):  # a survivor that holds cells already names each word's cell
+        w["note"] = f"[cell {suffix}] " + str(w.get("note", ""))
     return w
 
 
@@ -322,6 +334,7 @@ def main(argv=None):
     seg_cell = {}
     taken_ids, taken_mids = set(), set()
     cell_variants = []
+    held = cell_feature(roots[0][0])  # the survivor's cell feature, when it is already a container
     for i, ((m, suffix), (r, w)) in enumerate(zip(specs, roots)):
         chars = sorted(used_chars(r))
         if i == 0:
@@ -348,13 +361,14 @@ def main(argv=None):
                     if c in MAPP and c not in cm:
                         cm[c] = take(pool_p, "punctuation")
         cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids)
-        for el in cell.iter("SegmentDefinition", "FeatureNaturalClass"):
-            seg_cell[el.get("id")] = suffix
+        if i > 0 or held is None:
+            for el in cell.iter("SegmentDefinition", "FeatureNaturalClass"):
+                seg_cell[el.get("id")] = suffix
         # Fixed point: pool letters used by earlier cells are now consumed (pool_l pops) but the same
         # letter must not be reused by a later cell: pop already removes it.
-        mapped = [map_word(x, idmap, midmap, suffix, cm, i == 0) for x in w["words"]]
+        mapped = [map_word(x, idmap, midmap, suffix, cm, i == 0, held is not None) for x in w["words"]]
         words_out += mapped
-        cell_variants.append([(v, [map_word(x, idmap, midmap, suffix, cm, i == 0) for x in v["words"]])
+        cell_variants.append([(v, [map_word(x, idmap, midmap, suffix, cm, i == 0, held is not None) for x in v["words"]])
                               for v in w.get("variants") or []])
         cellmap.append({"member": m, "suffix": suffix, "chars": cm, "ids": sorted(idmap), "morphemeIds": sorted(midmap), "idMap": idmap, "morphemeIdMap": midmap})
         if merged is None:
@@ -416,20 +430,31 @@ def main(argv=None):
     if fs is not None and not os.environ.get("NOCELL"):
         # Unspecified features match anything, so a class of one cell would accept another cell's segments.
         # One shared feature gives every segment its cell's own value, and no class or segment crosses cells.
-        # A survivor that already holds a cell feature (an earlier merge) keeps it; this merge's feature is outercell.
-        fid = "cell"
-        allids = {x.get("id") for x in merged.iter() if x.get("id")}
-        while any(i == fid or i.startswith(fid + "_") for i in allids):
-            fid = "outer" + fid
-        f = etree.SubElement(fs, "SymbolicFeature", id=fid)
-        etree.SubElement(f, "Name").text = fid
-        syms = etree.SubElement(f, "Symbols")
-        for _, suffix in specs:
-            etree.SubElement(syms, "Symbol", id=fid + "_" + suffix).text = fid + " " + suffix
+        # A survivor that already holds a cell feature (an earlier merge) keeps it, with its segments, classes and notes;
+        # each absorbed cell becomes one more value of that feature.
+        if held is not None:
+            fid = held.get("id")
+            symbols = cell_feature(merged).find("Symbols")
+            have = {x.get("id") for x in symbols}
+            for _, suffix in specs[1:]:
+                if fid + "_" + suffix not in have:
+                    etree.SubElement(symbols, "Symbol", id=fid + "_" + suffix).text = fid + " " + suffix
+        else:
+            fid = "cell"
+            allids = {x.get("id") for x in merged.iter() if x.get("id")}
+            while any(i == fid or i.startswith(fid + "_") for i in allids):
+                fid = "outer" + fid
+            f = etree.SubElement(fs, "SymbolicFeature", id=fid)
+            etree.SubElement(f, "Name").text = fid
+            syms = etree.SubElement(f, "Symbols")
+            for _, suffix in specs:
+                etree.SubElement(syms, "Symbol", id=fid + "_" + suffix).text = fid + " " + suffix
         for nc in merged.iter("FeatureNaturalClass"):
-            etree.SubElement(nc, "FeatureValue", feature=fid, symbolValues=fid + "_" + seg_cell[nc.get("id")])
+            if nc.get("id") in seg_cell:
+                etree.SubElement(nc, "FeatureValue", feature=fid, symbolValues=fid + "_" + seg_cell[nc.get("id")])
         for sd in merged.iter("SegmentDefinition"):
-            etree.SubElement(sd, "FeatureValue", feature=fid, symbolValues=fid + "_" + seg_cell[sd.get("id")])
+            if sd.get("id") in seg_cell:
+                etree.SubElement(sd, "FeatureValue", feature=fid, symbolValues=fid + "_" + seg_cell[sd.get("id")])
     mpr = merged.find("Language/MorphologicalPhonologicalRuleFeatures")
     if mpr is not None:
         kids = list(mpr)
