@@ -1,7 +1,13 @@
 language: PartialInheritedOutputTarget
 requires:
   - phonology
-fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed.
+fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed. | The minus-env cell writes a segment with no nasal value (LoadFeatureStruct, LoadNaturalClass) and a rewrite rule over a [nasal:-] environment (LoadRewriteRule); no fwdata witness is claimed.
+inspired_by:
+  - synthetic nasal-place archiphoneme assimilation (not modeling any real language)
+  - synthetic obligatory consonant deletion (not modeling any real language)
+sources:
+  - src/SIL.Machine/FeatureModel/FeatureStruct.cs
+  - src/SIL.Machine/FiniteState/Input.cs
 words:
   - word: asa
     note: '[cell target] [cell literal] First output spelling is a positive control.'
@@ -92,3 +98,44 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > inherited output feature
+  - word: Hdvd
+    note: '[cell minus-env] N+ata. The stem starts with a, which has no nasal value, so [nasal:-] is not satisfied, the rule does not apply and N surfaces unchanged. Negative control for mata.'
+    parses:
+      - signature: NPFX_minus-env+ATA_minus-env|H+?d[rv]d
+        rules:
+          - mrN_minus-env
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: ndvd
+    note: '[cell minus-env] The unspecified-feature witness. Only a rule firing on the unspecified a could turn N into m here. hc.dll does not parse it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: nrd
+    note: '[cell minus-env] N+pa. p is nasal:-, so the rule applies and N becomes m (positive control: the rule still fires).'
+    parses:
+      - signature: NPFX_minus-env+PA_minus-env|n+?[rv]d
+        rules:
+          - mrN_minus-env
+          - prNas_minus-env
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: Hrd
+    note: '[cell minus-env] Negative control: before p the rule is obligatory, so N never survives.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: dvd
+    note: '[cell minus-env] Bare root; no prefix, no environment.'
+    parses:
+      - signature: ATA_minus-env|d[rv]d
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: rd
+    note: '[cell minus-env] Bare root; no prefix, no environment.'
+    parses:
+      - signature: PA_minus-env|[rv]d
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification

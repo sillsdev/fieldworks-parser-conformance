@@ -13,6 +13,9 @@
       <PartOfSpeech id="posV_feature">
         <Name>V_feature</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_minus-env">
+        <Name>N_minus-env</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f0_literal_target">
@@ -78,6 +81,28 @@
         <Symbols>
           <Symbol id="outercell_target">outercell target</Symbol>
           <Symbol id="outercell_feature">outercell feature</Symbol>
+          <Symbol id="outercell_minus-env">outercell minus-env</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNas_minus-env">
+        <Name>nasal_minus-env</Name>
+        <Symbols>
+          <Symbol id="nasPlus_minus-env">+</Symbol>
+          <Symbol id="nasMinus_minus-env">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featArch_minus-env">
+        <Name>arch_minus-env</Name>
+        <Symbols>
+          <Symbol id="archPlus_minus-env">+</Symbol>
+          <Symbol id="archMinus_minus-env">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featSyl_minus-env">
+        <Name>syl_minus-env</Name>
+        <Symbols>
+          <Symbol id="sylPlus_minus-env">+</Symbol>
+          <Symbol id="sylMinus_minus-env">-</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -238,7 +263,58 @@
           <FeatureValue feature="voice_feature" symbolValues="voiceminus_feature"/>
           <FeatureValue feature="outercell" symbolValues="outercell_feature"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cM_minus-env">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="featNas_minus-env" symbolValues="nasPlus_minus-env"/>
+          <FeatureValue feature="featArch_minus-env" symbolValues="archMinus_minus-env"/>
+          <FeatureValue feature="featSyl_minus-env" symbolValues="sylMinus_minus-env"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_minus-env">
+          <Representations>
+            <Representation>H</Representation>
+          </Representations>
+          <FeatureValue feature="featNas_minus-env" symbolValues="nasPlus_minus-env"/>
+          <FeatureValue feature="featArch_minus-env" symbolValues="archPlus_minus-env"/>
+          <FeatureValue feature="featSyl_minus-env" symbolValues="sylMinus_minus-env"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_minus-env">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featNas_minus-env" symbolValues="nasMinus_minus-env"/>
+          <FeatureValue feature="featArch_minus-env" symbolValues="archMinus_minus-env"/>
+          <FeatureValue feature="featSyl_minus-env" symbolValues="sylMinus_minus-env"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_minus-env">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="featNas_minus-env" symbolValues="nasMinus_minus-env"/>
+          <FeatureValue feature="featArch_minus-env" symbolValues="archMinus_minus-env"/>
+          <FeatureValue feature="featSyl_minus-env" symbolValues="sylMinus_minus-env"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_minus-env">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featArch_minus-env" symbolValues="archMinus_minus-env"/>
+          <FeatureValue feature="featSyl_minus-env" symbolValues="sylPlus_minus-env"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions>
+        <BoundaryDefinition id="bPlus">
+          <Representations>
+            <Representation>+</Representation>
+          </Representations>
+        </BoundaryDefinition>
+      </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <SegmentNaturalClass id="ncV_literal_target">
@@ -284,6 +360,26 @@
         <Name>S_feature</Name>
         <FeatureValue feature="f0_feature" symbolValues="f0S_feature"/>
         <FeatureValue feature="outercell" symbolValues="outercell_feature"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_minus-env">
+        <Name>Any_minus-env</Name>
+        <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncArchPlus_minus-env">
+        <Name>archPlus_minus-env</Name>
+        <FeatureValue feature="featArch_minus-env" symbolValues="archPlus_minus-env"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNasalMinus_minus-env">
+        <Name>nasalMinus_minus-env</Name>
+        <FeatureValue feature="featNas_minus-env" symbolValues="nasMinus_minus-env"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNasalPlusArchMinus_minus-env">
+        <Name>nasalPlusArchMinus_minus-env</Name>
+        <FeatureValue feature="featNas_minus-env" symbolValues="nasPlus_minus-env"/>
+        <FeatureValue feature="featArch_minus-env" symbolValues="archMinus_minus-env"/>
+        <FeatureValue feature="outercell" symbolValues="outercell_minus-env"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -452,10 +548,60 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prNas_minus-env">
+        <Name>nasalAssimilation_minus-env</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncArchPlus_minus-env"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncNasalPlusArchMinus_minus-env"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <BoundaryMarker boundary="bPlus"/>
+                    <SimpleContext naturalClass="ncNasalMinus_minus-env"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl_literal_target" morphologicalRuleOrder="unordered" phonologicalRules="prLen_literal_target prSibVoiceless_literal_target prSibVoiced_literal_target prLen_singleton_target prLen_feature">
+      <Stratum characterDefinitionTable="tbl_literal_target" morphologicalRuleOrder="unordered" phonologicalRules="prLen_literal_target prSibVoiceless_literal_target prSibVoiced_literal_target prLen_singleton_target prLen_feature prNas_minus-env" morphologicalRules="mrN_minus-env">
         <Name>Main_literal_target</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrN_minus-env" requiredPartsOfSpeech="posN_minus-env" outputPartOfSpeech="posN_minus-env">
+            <Name>N-prefix_minus-env</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="msubN_minus-env">
+                <MorphologicalInput>
+                  <PhoneticSequence id="msubN_stem_minus-env">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_minus-env"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>H+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="msubN_stem_minus-env"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NPFX_minus-env</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eAka_literal_target" partOfSpeech="posV_literal_target">
             <Allomorphs>
@@ -501,6 +647,24 @@
             </Allomorphs>
             <MorphemeId>AKA_feature</MorphemeId>
             <Gloss>aka</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePa_minus-env" partOfSpeech="posN_minus-env">
+            <Allomorphs>
+              <Allomorph id="aPa_minus-env">
+                <PhoneticShape>rd</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA_minus-env</MorphemeId>
+            <Gloss>pa</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eAta_minus-env" partOfSpeech="posN_minus-env">
+            <Allomorphs>
+              <Allomorph id="aAta_minus-env">
+                <PhoneticShape>dvd</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ATA_minus-env</MorphemeId>
+            <Gloss>ata</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
