@@ -583,6 +583,19 @@ class Containers(unittest.TestCase):
         for v in both:
             self.assertEqual(v["cell"], "cell_feeding")
 
+    def test_a_cell_suffix_equal_to_a_renamed_member_symbol_is_refused(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        for name, letter, ent in (("h1", "z", "s1"), ("h2", "y", "s2"), ("m1", "x", "s3"), ("m2", "w", "s4"), ("p", "v", "s5")):
+            self.member(suite, name, [letter], [word(letter, f"{ent}+m1|{letter}")], ent)
+        for out, pair in (("host", ("h1:one", "h2:two")), ("member", ("m1:one", "m2:two"))):
+            c.main([suite, os.path.join(tmp, out), "L", *pair])
+            shutil.copytree(os.path.join(tmp, out), os.path.join(suite, "edge-cases", out))
+        with self.assertRaises(SystemExit) as cm:
+            c.main([suite, os.path.join(tmp, "out"), "L", "host:outer", "member:feeding", "p:one_feeding"])
+        self.assertIn("cell_one_feeding", str(cm.exception))
+
     def test_decomposed_letter_composes_to_the_mapped_precomposed_letter(self):
         import json
         import unicodedata

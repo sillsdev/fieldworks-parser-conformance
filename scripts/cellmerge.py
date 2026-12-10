@@ -123,8 +123,8 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
     if survivor:
         taken_ids |= ids | shared
         taken_mids |= mids
-        idmap = {i: i for i in ids}
-        midmap = {m: m for m in mids}
+        idmap = {i: i for i in sorted(ids)}
+        midmap = {m: m for m in sorted(mids)}
     else:
         idmap = {i: rename(i, suffix, taken_ids) for i in sorted(ids)}
         midmap = {m: rename(m, suffix, taken_mids) for m in sorted(mids)}
@@ -504,17 +504,6 @@ def main(argv=None):
                         f"a grammar runs with one set of morpher settings, so the cells cannot be merged")
                 front["morpher"] = w["morpher"]
             merge(merged, cell)
-    seen, dup = set(), []
-    for x in merged.iter():
-        i = x.get("id")
-        if i and i in seen and i not in dup:
-            dup.append(i)
-        seen.add(i)
-    if dup:
-        raise SystemExit(
-            f"cellmerge: the merged grammar holds the id(s) {', '.join(dup)} more than once; a boundary id is shared by "
-            f"every cell unless SEPB=1, so a boundary of one cell that is named like another element clashes. "
-            f"Run with SEPB=1 so each cell keeps its own boundaries")
     variants = merge_variants(specs, cell_variants)
     if variants:
         front["variants"] = variants
@@ -552,6 +541,17 @@ def main(argv=None):
         for sd in merged.iter("SegmentDefinition"):
             if sd.get("id") in seg_cell:
                 etree.SubElement(sd, "FeatureValue", feature=fid, symbolValues=fid + "_" + seg_cell[sd.get("id")])
+    seen, dup = set(), []
+    for x in merged.iter():
+        i = x.get("id")
+        if i and i in seen and i not in dup:
+            dup.append(i)
+        seen.add(i)
+    if dup:
+        raise SystemExit(
+            f"cellmerge: the merged grammar holds the id(s) {', '.join(dup)} more than once; a boundary id is shared by "
+            f"every cell unless SEPB=1, so a boundary of one cell that is named like another element clashes (run with SEPB=1), "
+            f"and a cell suffix can make a renamed id equal the id of a cell symbol added to the shared cell feature (use another suffix)")
     mpr = merged.find("Language/MorphologicalPhonologicalRuleFeatures")
     if mpr is not None:
         kids = list(mpr)
