@@ -165,7 +165,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-copy-slots-one` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots-reversed` | extended |  |
 | `edge-cases/standalone-combining-mark` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
-| `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names > elsewhere allomorph, Stem names > multi-feature region |
+| `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
 | `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
 | `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
@@ -183,7 +183,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile |
 | `languages/suffixing-extension-slot-ordering` | core | language profile |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
-| `languages/templatic-root-modification` | core | language profile; carries MorphologicalOutputAction: CopyFromInput/InsertSegments, MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext, Stem names |
+| `languages/templatic-root-modification` | core | language profile; carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 <!-- tiers:end -->
 
 ## Which engines run which grammars
