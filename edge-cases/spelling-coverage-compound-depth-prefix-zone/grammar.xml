@@ -31,6 +31,9 @@
       <PartOfSpeech id="v_boundary-mark_jm">
         <Name>V_boundary-mark_jm</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_mpr-output">
+        <Name>V_mpr-output</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f_prefix-zone_prefix-zone_prefix-zone">
@@ -209,13 +212,39 @@
           <Symbol id="outerouteroutercell_jm">outerouteroutercell jm</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_mpr-output">
+        <Name>f_mpr-output</Name>
+        <Symbols>
+          <Symbol id="fP_mpr-output">+</Symbol>
+          <Symbol id="fM_mpr-output">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_mpr-output">
+        <Name>g_mpr-output</Name>
+        <Symbols>
+          <Symbol id="gP_mpr-output">+</Symbol>
+          <Symbol id="gM_mpr-output">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="outerouterouteroutercell">
+        <Name>outerouterouteroutercell</Name>
+        <Symbols>
+          <Symbol id="outerouterouteroutercell_prefix-zone">outerouterouteroutercell prefix-zone</Symbol>
+          <Symbol id="outerouterouteroutercell_mpr-output">outerouterouteroutercell mpr-output</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="m1_asymmetric">m1_asymmetric</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="m2_asymmetric">m2_asymmetric</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="m3_asymmetric">m3_asymmetric</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="m1_asymmetric m2_asymmetric m3_asymmetric">
+      <MorphologicalPhonologicalRuleFeature id="m1_mpr-output">m1_mpr-output</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="m2_mpr-output">m2_mpr-output</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="m1_asymmetric m2_asymmetric m3_asymmetric m2_mpr-output">
         <Name>exceptionFeatures</Name>
+      </MorphologicalPhonologicalRuleFeatureGroup>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="m1_mpr-output">
+        <Name>inflClasses</Name>
       </MorphologicalPhonologicalRuleFeatureGroup>
     </MorphologicalPhonologicalRuleFeatures>
     <CharacterDefinitionTable id="t_prefix-zone_prefix-zone_prefix-zone">
@@ -232,6 +261,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -243,6 +273,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -254,6 +285,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_prefix-zone_prefix-zone_prefix-zone">
           <Representations>
@@ -265,6 +297,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -277,6 +310,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -288,6 +322,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -299,6 +334,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_reordered-prefix_prefix-zone_prefix-zone">
           <Representations>
@@ -310,6 +346,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_depth3_depth3_prefix-zone">
           <Representations>
@@ -322,6 +359,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_depth3_depth3_prefix-zone">
           <Representations>
@@ -333,6 +371,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_depth3_depth3_prefix-zone">
           <Representations>
@@ -344,6 +383,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_depth3_depth3_prefix-zone">
           <Representations>
@@ -355,6 +395,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_singleton_depth3_prefix-zone">
           <Representations>
@@ -366,6 +407,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_singleton_depth3_prefix-zone">
           <Representations>
@@ -377,6 +419,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_singleton_depth3_prefix-zone">
           <Representations>
@@ -388,6 +431,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_singleton_depth3_prefix-zone">
           <Representations>
@@ -399,6 +443,7 @@
           <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_asymmetric">
           <Representations>
@@ -409,6 +454,7 @@
           <FeatureValue feature="g_asymmetric" symbolValues="gP_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_asymmetric">
           <Representations>
@@ -418,6 +464,7 @@
           <FeatureValue feature="g_asymmetric" symbolValues="gM_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_asymmetric">
           <Representations>
@@ -427,6 +474,7 @@
           <FeatureValue feature="g_asymmetric" symbolValues="gP_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_asymmetric">
           <Representations>
@@ -436,6 +484,7 @@
           <FeatureValue feature="g_asymmetric" symbolValues="gM_asymmetric"/>
           <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_depth-medial-suffix_ms">
           <Representations>
@@ -446,6 +495,7 @@
           <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gP_depth-medial-suffix_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_depth-medial-suffix_ms">
           <Representations>
@@ -455,6 +505,7 @@
           <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gM_depth-medial-suffix_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_depth-medial-suffix_ms">
           <Representations>
@@ -464,6 +515,7 @@
           <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gP_depth-medial-suffix_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_depth-medial-suffix_ms">
           <Representations>
@@ -473,6 +525,7 @@
           <FeatureValue feature="g_depth-medial-suffix_ms" symbolValues="gM_depth-medial-suffix_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_singleton_ms">
           <Representations>
@@ -482,6 +535,7 @@
           <FeatureValue feature="g_singleton_ms" symbolValues="gP_singleton_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_singleton_ms">
           <Representations>
@@ -491,6 +545,7 @@
           <FeatureValue feature="g_singleton_ms" symbolValues="gM_singleton_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_singleton_ms">
           <Representations>
@@ -500,6 +555,7 @@
           <FeatureValue feature="g_singleton_ms" symbolValues="gP_singleton_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_singleton_ms">
           <Representations>
@@ -509,6 +565,7 @@
           <FeatureValue feature="g_singleton_ms" symbolValues="gM_singleton_ms"/>
           <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_mark_jm">
           <Representations>
@@ -519,6 +576,7 @@
           <FeatureValue feature="g_mark_jm" symbolValues="gP_mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_mark_jm">
           <Representations>
@@ -528,6 +586,7 @@
           <FeatureValue feature="g_mark_jm" symbolValues="gM_mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_mark_jm">
           <Representations>
@@ -538,6 +597,7 @@
           <FeatureValue feature="g_mark_jm" symbolValues="gP_mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_mark_jm">
           <Representations>
@@ -547,6 +607,7 @@
           <FeatureValue feature="g_mark_jm" symbolValues="gM_mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_boundary-mark_jm">
           <Representations>
@@ -557,6 +618,7 @@
           <FeatureValue feature="g_boundary-mark_jm" symbolValues="gP_boundary-mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_boundary-mark_jm">
           <Representations>
@@ -566,6 +628,7 @@
           <FeatureValue feature="g_boundary-mark_jm" symbolValues="gM_boundary-mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_boundary-mark_jm">
           <Representations>
@@ -575,6 +638,7 @@
           <FeatureValue feature="g_boundary-mark_jm" symbolValues="gP_boundary-mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_boundary-mark_jm">
           <Representations>
@@ -584,6 +648,40 @@
           <FeatureValue feature="g_boundary-mark_jm" symbolValues="gM_boundary-mark_jm"/>
           <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
           <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_mpr-output">
+          <Representations>
+            <Representation>é</Representation>
+            <Representation>ü</Representation>
+          </Representations>
+          <FeatureValue feature="f_mpr-output" symbolValues="fP_mpr-output"/>
+          <FeatureValue feature="g_mpr-output" symbolValues="gP_mpr-output"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_mpr-output"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_mpr-output">
+          <Representations>
+            <Representation>ù</Representation>
+          </Representations>
+          <FeatureValue feature="f_mpr-output" symbolValues="fM_mpr-output"/>
+          <FeatureValue feature="g_mpr-output" symbolValues="gM_mpr-output"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_mpr-output"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_mpr-output">
+          <Representations>
+            <Representation>û</Representation>
+          </Representations>
+          <FeatureValue feature="f_mpr-output" symbolValues="fM_mpr-output"/>
+          <FeatureValue feature="g_mpr-output" symbolValues="gP_mpr-output"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_mpr-output"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_mpr-output">
+          <Representations>
+            <Representation>ú</Representation>
+          </Representations>
+          <FeatureValue feature="f_mpr-output" symbolValues="fP_mpr-output"/>
+          <FeatureValue feature="g_mpr-output" symbolValues="gM_mpr-output"/>
+          <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_mpr-output"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -609,6 +707,13 @@
             <Representation>ø</Representation>
           </Representations>
         </BoundaryDefinition>
+        <BoundaryDefinition id="b_mpr-output">
+          <Representations>
+            <Representation>+</Representation>
+            <Representation>-</Representation>
+            <Representation>=</Representation>
+          </Representations>
+        </BoundaryDefinition>
       </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -618,6 +723,7 @@
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_reordered-prefix_prefix-zone_prefix-zone">
         <Name>Any_reordered-prefix_prefix-zone_prefix-zone</Name>
@@ -625,6 +731,7 @@
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_prefix-zone_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_depth3_depth3_prefix-zone">
         <Name>Any_depth3_depth3_prefix-zone</Name>
@@ -632,6 +739,7 @@
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_singleton_depth3_prefix-zone">
         <Name>Any_singleton_depth3_prefix-zone</Name>
@@ -639,35 +747,45 @@
         <FeatureValue feature="outercell_prefix-zone" symbolValues="outercell_depth3_prefix-zone"/>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_prefix-zone"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_asymmetric">
         <Name>Any_asymmetric</Name>
         <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_asymmetric"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_pz"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_depth-medial-suffix_ms">
         <Name>Any_depth-medial-suffix_ms</Name>
         <FeatureValue feature="cell_ms" symbolValues="cell_depth-medial-suffix_ms"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_singleton_ms">
         <Name>Any_singleton_ms</Name>
         <FeatureValue feature="cell_ms" symbolValues="cell_singleton_ms"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_ms"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_mark_jm">
         <Name>Any_mark_jm</Name>
         <FeatureValue feature="cell_jm" symbolValues="cell_mark_jm"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_boundary-mark_jm">
         <Name>Any_boundary-mark_jm</Name>
         <FeatureValue feature="cell_jm" symbolValues="cell_boundary-mark_jm"/>
         <FeatureValue feature="outerouteroutercell" symbolValues="outerouteroutercell_jm"/>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_prefix-zone"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_mpr-output">
+        <Name>Any_mpr-output</Name>
+        <FeatureValue feature="outerouterouteroutercell" symbolValues="outerouterouteroutercell_mpr-output"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t_prefix-zone_prefix-zone_prefix-zone" morphologicalRuleOrder="unordered" morphologicalRules="cr1_prefix-zone_prefix-zone_prefix-zone cr2_prefix-zone_prefix-zone_prefix-zone PRE_prefix-zone_prefix-zone_prefix-zone cr1_reordered-prefix_prefix-zone_prefix-zone cr2_reordered-prefix_prefix-zone_prefix-zone PRE_reordered-prefix_prefix-zone_prefix-zone cr1_depth3_depth3_prefix-zone cr2_depth3_depth3_prefix-zone PRE_depth3_depth3_prefix-zone cr1_singleton_depth3_prefix-zone cr2_singleton_depth3_prefix-zone PRE_singleton_depth3_prefix-zone cr1_asymmetric cr2_asymmetric cr1_depth-medial-suffix_ms cr2_depth-medial-suffix_ms SUF_depth-medial-suffix_ms cr1_singleton_ms cr2_singleton_ms SUF_singleton_ms cr1_mark_jm cr2_mark_jm PRE_mark_jm cr1_boundary-mark_jm cr2_boundary-mark_jm PRE_boundary-mark_jm">
+      <Stratum characterDefinitionTable="t_prefix-zone_prefix-zone_prefix-zone" morphologicalRuleOrder="unordered" morphologicalRules="cr1_prefix-zone_prefix-zone_prefix-zone cr2_prefix-zone_prefix-zone_prefix-zone PRE_prefix-zone_prefix-zone_prefix-zone cr1_reordered-prefix_prefix-zone_prefix-zone cr2_reordered-prefix_prefix-zone_prefix-zone PRE_reordered-prefix_prefix-zone_prefix-zone cr1_depth3_depth3_prefix-zone cr2_depth3_depth3_prefix-zone PRE_depth3_depth3_prefix-zone cr1_singleton_depth3_prefix-zone cr2_singleton_depth3_prefix-zone PRE_singleton_depth3_prefix-zone cr1_asymmetric cr2_asymmetric cr1_depth-medial-suffix_ms cr2_depth-medial-suffix_ms SUF_depth-medial-suffix_ms cr1_singleton_ms cr2_singleton_ms SUF_singleton_ms cr1_mark_jm cr2_mark_jm PRE_mark_jm cr1_boundary-mark_jm cr2_boundary-mark_jm PRE_boundary-mark_jm cr1_mpr-output cr2_mpr-output">
         <Name>Main_prefix-zone_prefix-zone_prefix-zone</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="cr1_prefix-zone_prefix-zone_prefix-zone">
@@ -1347,6 +1465,62 @@
             </MorphologicalSubrules>
             <MorphemeId>PRE_boundary-mark_jm</MorphemeId>
           </MorphologicalRule>
+          <CompoundingRule id="cr1_mpr-output">
+            <Name>cr1_mpr-output</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1h0_mpr-output">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mpr-output"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1n0_mpr-output">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mpr-output"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput MPRFeatures="m1_mpr-output">
+                  <CopyFromInput index="cr1h0_mpr-output"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr1n0_mpr-output"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_mpr-output">
+            <Name>cr2_mpr-output</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2h0_mpr-output">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mpr-output"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2n0_mpr-output">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_mpr-output"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2n0_mpr-output"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr2h0_mpr-output"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="x_prefix-zone_prefix-zone_prefix-zone" partOfSpeech="v_prefix-zone_prefix-zone_prefix-zone">
@@ -1564,6 +1738,30 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>Z_boundary-mark_jm</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_mpr-output" partOfSpeech="v_mpr-output">
+            <Allomorphs>
+              <Allomorph id="x0_mpr-output">
+                <PhoneticShape>é</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_mpr-output</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_mpr-output" partOfSpeech="v_mpr-output">
+            <Allomorphs>
+              <Allomorph id="y0_mpr-output">
+                <PhoneticShape>ù</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_mpr-output</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_mpr-output" partOfSpeech="v_mpr-output">
+            <Allomorphs>
+              <Allomorph id="z0_mpr-output">
+                <PhoneticShape>û</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_mpr-output</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

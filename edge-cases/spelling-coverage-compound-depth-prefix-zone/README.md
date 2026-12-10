@@ -1,6 +1,6 @@
 # spelling-coverage-compound-depth-prefix-zone
 
-Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds its own 2 cells and the cells of `spelling-coverage-compound-depth-medial-suffix` and `spelling-coverage-compound-junction-mark`, folded in (see "Folded from"). `spelling-coverage-compound-depth-mpr-output` stays a test case of its own: `docs/renames.tsv` names it in the `covered_by` of the retired `spelling-coverage-compound-depth-mpr-restricted` (wave-2026-11-27-5), and that append-only row would dangle. The former ids are in `docs/renames.tsv`.
+Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds its own 2 cells and the cells of `spelling-coverage-compound-depth-medial-suffix`, `spelling-coverage-compound-junction-mark` and `spelling-coverage-compound-depth-mpr-output`, folded in (see "Folded from"). The former ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -12,6 +12,7 @@ Each former test case is one **cell**: its own segments, natural classes, rules,
 | `asymmetric` | `edge-cases/spelling-coverage-compound-depth-asymmetric` | The head-first rule licenses different entries on each side. | `a`→`w`, `p`→`x`, `s`→`z`, `t`→`à`, `á`→`â` |
 | `ms` | `edge-cases/spelling-coverage-compound-depth-medial-suffix` | 2 cells in one grammar, each with its own rules and words. `depth-medial-suffix`: A compound grows on both sides of a suffixed stem, so a suffix can sit between two stems; `singleton`: two single-segment stems compound; a third stem makes a suffix between stems possible. | `a`→`ã`, `b`→`ä`, `d`→`å`, `f`→`æ`, `g`→`ç`, `p`→`è`, `s`→`ê`, `t`→`ë`, `á`→`ì` |
 | `jm` | `edge-cases/spelling-coverage-compound-junction-mark` | 2 cells in one grammar, each with its own rules and words. `mark`: A phoneme spelling that begins with a combining mark follows a root at the compound junction; `boundary-mark`: the compound boundary is written as the code `é`, a letter that decomposes to a base plus a combining mark. | `a`→`í`, `b`→`î`, `d`→`ï`, `f`→`ð`, `g`→`ñ`, `h`→`ò`, `p`→`ó`, `s`→`ô`, `t`→`õ`, `á`→`ö`, `é`→`ø` |
+| `mpr-output` | `edge-cases/spelling-coverage-compound-depth-mpr-output` | A compound subrule adds an MPR feature, so the next application may see a different head MPR set. | `a`→`é`, `p`→`ù`, `s`→`ú`, `t`→`û`, `á`→`ü` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-10). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
@@ -268,3 +269,22 @@ FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule 
 - `LoadRootAllomorph` writes each root's allomorph.
 - `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each with the `+` boundary between the stems, the output the loader writes (1952-1961).
 - `LoadInflAffixProcessRule`, `LoadDerivAffixProcessRule` and `LoadFormAffixProcessAllomorph` write the affix rules and their allomorphs.
+
+### `spelling-coverage-compound-depth-mpr-output` (cell `mpr-output`)
+
+A compound subrule adds an MPR feature, so the next application may see a different head MPR set (MaxRoots 3). This test case holds it as a cell; its id is in `docs/renames.tsv` (wave-2026-12-10-6), and the retired `spelling-coverage-compound-depth-mpr-restricted` now reaches it through that chain.
+
+Replay: every former word, mapped by the cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `f710360185038b7d09dca21507cbfe2fbbfbe5ee`).
+
+#### Former README
+
+A compound subrule adds an MPR feature, so the next application may see a different head MPR set.
+
+Synthetic roots and compounding rules; MaxRoots is set in `words.yaml` where the row needs it. Source: sillsdev/PanGloss pull request 367. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
+
+FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule here is an endocompound (names are unique, so `CheckExocompoundCaps` finds no mirrored pair); no `fieldworks/` witness is claimed.
+
+- `LoadCharacterDefinitionTable` writes the segments and their spellings (aliases included).
+- `LoadRootAllomorph` writes each root's allomorph.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each with the `+` boundary between the stems, the output the loader writes (1952-1961).
+- `LoadLanguage` (181-205) builds the MPR feature groups, with `LoadInflClassMprFeature` writing the inflection classes; here `inflClasses` holds m1, `exceptionFeatures` holds m2; compounding production restrictions come from `exceptionFeatures` and a compound's output MPR feature from `inflClasses`.
