@@ -1,4 +1,21 @@
-# infix-interdigitation: provenance and regression rationale
+# infix-interdigitation
+
+Test cases of one family (an infix rule over a root, in a grammar with no phonology), folded into one grammar. This test case holds both as cells, so it keeps the id of its first member; the other member's id is in `docs/renames.tsv`.
+
+## Cells
+
+Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; the later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in the later cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label.
+
+Neither former grammar has a feature system, so the merged grammar has none either and no `cell` feature: the letters alone keep the cells apart (no word of one cell is tokenised by the other's segments).
+
+| Cell | Former test case | What differs | Letters (former to cell) |
+|---|---|---|---|
+| `interdigitation` | `edge-cases/infix-interdigitation` | two infixes inserted around a copied root in a templatic Semitic shape, and one segment spelled two ways (ጸ and ፀ) that must tokenise to the same segment. | unchanged |
+| `site` | `edge-cases/infix-ambiguous-site` | an infix whose environment matches at more than one place in the stem (root `mime`), so the reference applies it at one place only and two words have no parse. | `e`→`d`, `g`→`h`, `i`→`j`, `m`→`l`, `u`→`q` |
+
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in the other (`hc-conformance --propose` prints no patch). The former id is in `docs/renames.tsv` (folded under fpc#177). The words in `words.yaml` use the cell letters; the former README below uses the former ones.
+
+### Cell `interdigitation`: `edge-cases/infix-interdigitation`
 
 Graduated from PanGloss staging into this suite.
 The ordered words, statuses and complete analysis-signature multiplicities are preserved.
@@ -12,9 +29,9 @@ revision, not current verification. PanGloss-specific assertions remain in PanGl
 
 ---
 
-# STAGING: infix-interdigitation
+## STAGING: infix-interdigitation
 
-## Why this test case exists
+### Why this test case exists
 
 Mimics two of the **templatic-Semitic** pathologies named in `docs/conformance-staging-plan.md`'s
 pathology catalog:
@@ -33,7 +50,7 @@ pathology catalog:
    about single-representation `StrRep` **identity** as a matching dimension on a feature-less
    grammar, not a many-representations-to-one-segment merge.
 
-## What it pins
+### What it pins
 
 - `kpfotab` / `kcvotab`: the two independent infixes each produce their own distinct signature —
   the interdigitation mechanism working correctly, and not conflating the two markers.
@@ -50,7 +67,7 @@ and no other segment in this small grammar shares that bundle. That bracket rend
 holding (both spellings collapse to "matches either representation of this one segment"), not an
 artifact to fix.
 
-## Reference discipline
+### Reference discipline
 
 **Reference: `pangloss` (this repo's own Rust engine), NOT the C# reference.** Authored fresh for
 this task; `words.yaml` signatures captured by driving `pg_parse::Morpher::parse_word` directly (a
@@ -60,7 +77,7 @@ against the C# reference before graduation — the Unicode-representation-merge 
 particular is worth an explicit C#-side re-check, since it touches character-table tokenization, an
 area where engine-specific implementation choices could plausibly diverge.
 
-## Verification
+### Verification
 
 Signatures were captured via a throwaway test driving `pg_parse::Morpher::parse_word` directly over
 every word in `words.yaml` (equivalent to `pangloss batch grammar.xml words.txt out.tsv`'s signature
@@ -71,9 +88,9 @@ above. Cross-checked in-repo by `rust/crates/pg-parse/tests/conformance_fixtures
 `all_discovered_fixtures_match_oracle` test (dual-root discovery, default `cargo test --workspace`
 suite) — that test is what actually gates CI; the throwaway dump test was deleted after transcription.
 
-## Graduation
+### Graduation
 
-## Reference provenance (reconciled 2026-08-31)
+### Reference provenance (reconciled 2026-08-31)
 
 
 ust/tools/oracle-conformance.ps1 ran hc-conformance.exe self-check (C# reference,
@@ -83,3 +100,36 @@ ules: list matched. The
 test case's words.yaml now carries # oracle-provenance: reference. Any "Reference discipline"
 section below describes how this test case was originally authored, not its current verification
 status.
+
+
+### Cell `site`: `edge-cases/infix-ambiguous-site`
+
+Source letters (`m`, `i`, `e`, `u`, `g`) are the former grammar's; the cell table above translates them to the cell letters.
+
+An infix whose environment matches at more than one place in the stem. The root `mime` has two vowels, so
+`mrAfter` (insert `gu` after a vowel) and `mrBefore` (insert `gu` before a vowel) can each go in two places.
+All lexemes are invented.
+
+| Word | Reading | C# reference (4d9b454d) |
+|---|---|---|
+| `migume` | `mrAfter` at the first vowel | parses |
+| `mimegu` | `mrAfter` at the last vowel, empty right part | no parse |
+| `mimgue` | `mrBefore` at the last vowel | parses |
+| `mguime` | `mrBefore` at the first vowel | no parse |
+
+The reference applies an affix-process allomorph at one place only (`SynthesisAffixProcessRule` takes
+`SingleOrDefault` of the anchored match), and a parse is kept only if re-synthesis reproduces the word
+(`Morpher.IsWordValid`). So the reference's parse set is its synthesis output, not every legal reading. Its
+determinized matcher prefers the greedy `any*` branch (High-priority quantifier arcs, determinized in arc order).
+The two `expect_fail` rows record that the other site is never synthesized; they are not a claim that the other
+reading is wrong.
+
+Both grammars use the two-part shape HCLoader writes for a form-allomorph infix
+(`HCLoader.LoadFormAffixProcessAllomorph`, infix branch): left = `any*` + left context, right = right context +
+`any*`. The `+` boundary segments FieldWorks adds around the form are omitted, as in most test cases here.
+
+Bug source: the Rust port. PanGloss up to 0.19.5 failed `mimgue` and `mguime` because its matcher NFA and subset
+construction differed from C# (arc priority types, arc insertion order, epsilon-closure keying), so it took the
+first site. Reported as sillsdev/PanGloss#297 and fixed by PanGloss#299; PanGloss 0.19.6 passes every word. C#
+itself is not at fault. Related: sillsdev/machine#630 and #638 (same comparator family), and conformance #39
+(`infix-split-root-allomorph-environment`, a different problem).

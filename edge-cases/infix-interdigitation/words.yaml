@@ -8,75 +8,101 @@
 # pangloss (`pg_parse::Morpher`, driven directly -- see STAGING.md's "Verification" section), NOT the
 # C# founding oracle -- authored and verified against this repo's own Rust engine only. Signatures
 # below are transcribed verbatim from that run, not hand-derived.
-
+# Cell site: every row is what the C# engine does, not what a reader might expect: at an ambiguous infix site it applies the
+# rule at ONE place (see README.md). Do not "fix" the expect_fail rows.
 language: Gezmara
-inspired_by: ["synthetic templatic-Semitic infix + merged-letter-series probe (not modeling any real language)"]
+inspired_by:
+  - synthetic templatic-Semitic infix + merged-letter-series probe (not modeling any real language)
+  - synthetic infix at an ambiguous site (not modeling any real language)
 sources:
-  - "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row)"
+  - docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row)
+  - 'FieldWorks HCLoader.LoadFormAffixProcessAllomorph (infix and infixing-interfix branch): left = any* + left context, right = right context + any*'
 requires: []
 words:
   - word: kotab
-    note: KTB bare root, no infix -- a plain control.
+    note: '[cell interdigitation] KTB bare root, no infix -- a plain control.'
     parses:
-      - signature: "KTB|kotab"
+      - signature: KTB|kotab
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kpfotab
-    note: >-
-      KTB + mrPfv: the perfective infix "pf" inserted after the root's first consonant ("k"),
-      InsertSegments around a root Copy -- exactly austronesian-phase's mrInfixUm shape, mimicking
-      templatic interdigitation.
-    provenance: "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): infix interdigitation"
+    note: '[cell interdigitation] KTB + mrPfv: the perfective infix "pf" inserted after the root''s first consonant ("k"), InsertSegments around a root Copy -- exactly austronesian-phase''s mrInfixUm shape, mimicking templatic interdigitation.'
+    provenance: 'docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): infix interdigitation'
     parses:
-      - signature: "KTB+PFV|kpfotab"
-        rules: [mrPfv]
+      - signature: KTB+PFV|kpfotab
+        rules:
+          - mrPfv
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: kcvotab
-    note: KTB + mrConv, the independent converb infix "cv" -- the same interdigitation mechanism, a different marker.
-    provenance: "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): infix interdigitation"
+    note: '[cell interdigitation] KTB + mrConv, the independent converb infix "cv" -- the same interdigitation mechanism, a different marker.'
+    provenance: 'docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): infix interdigitation'
     parses:
-      - signature: "KTB+CONV|kcvotab"
-        rules: [mrConv]
+      - signature: KTB+CONV|kcvotab
+        rules:
+          - mrConv
         exercises:
-          - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ጸa
-    note: >-
-      TSU root, spelled with its ORIGINAL representation (ጸ). Bare-root control for the
-      merged-letter-series pair below. The rendered signature shows the bracketed alternates class
-      "[ጸፀ]" rather than a literal "ጸ" -- `cSTz`'s two representations are feature-identical (no
-      other segment in this grammar shares its feature bundle), so the engine's shape-rendering
-      correctly reports "this position matches either spelling of the merged segment", which is
-      exactly the point being pinned.
-    provenance: "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series"
+    note: '[cell interdigitation] TSU root, spelled with its ORIGINAL representation (ጸ). Bare-root control for the merged-letter-series pair below. The rendered signature shows the bracketed alternates class "[ጸፀ]" rather than a literal "ጸ" -- `cSTz`''s two representations are feature-identical (no other segment in this grammar shares its feature bundle), so the engine''s shape-rendering correctly reports "this position matches either spelling of the merged segment", which is exactly the point being pinned.'
+    provenance: 'docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series'
     parses:
-      - signature: "TSU|[ጸፀ]a"
+      - signature: TSU|[ጸፀ]a
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ፀa
-    note: >-
-      THE distinguishing row: the SAME underlying segment sequence as "ጸa" above, spelled with the
-      OTHER representation (ፀ) of the merged cSTz segment -- parses to the IDENTICAL signature as
-      "ጸa" (confirmed: both are "TSU|[ጸፀ]a"), proving the two orthographic representations are
-      treated as one phoneme, not two distinct segments.
-    provenance: "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series (U+1338/U+1268 render-variant trap)"
+    note: '[cell interdigitation] THE distinguishing row: the SAME underlying segment sequence as "ጸa" above, spelled with the OTHER representation (ፀ) of the merged cSTz segment -- parses to the IDENTICAL signature as "ጸa" (confirmed: both are "TSU|[ጸፀ]a"), proving the two orthographic representations are treated as one phoneme, not two distinct segments.'
+    provenance: 'docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series (U+1338/U+1268 render-variant trap)'
     parses:
-      - signature: "TSU|[ጸፀ]a"
+      - signature: TSU|[ጸፀ]a
         rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
-
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ጸan
-    note: TSU + mrGlyphSuf ("-n"), exercising the merged segment inside real morphology, not just a bare-root tokenization check.
-    provenance: "docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series"
+    note: '[cell interdigitation] TSU + mrGlyphSuf ("-n"), exercising the merged segment inside real morphology, not just a bare-root tokenization check.'
+    provenance: 'docs/conformance-staging-plan.md pathology catalog (templatic-Semitic row): merged letter-series'
     parses:
-      - signature: "TSU+GLYPHSUF|[ጸፀ]an"
-        rules: [mrGlyphSuf]
+      - signature: TSU+GLYPHSUF|[ጸፀ]an
+        rules:
+          - mrGlyphSuf
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ljld
+    note: '[cell site] Bare root, no infix; the control.'
+    parses:
+      - signature: MIME_site|ljld
+        rules: []
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ljhqld
+    note: '[cell site] mrAfter at the FIRST vowel (left = "m" + "i", right = "me"). The engine''s synthesis of mime + AFTER gives exactly this word, so it parses.'
+    parses:
+      - signature: MIME_site+AFTER_site|ljhqld
+        rules:
+          - mrAfter_site
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ljldhq
+    note: '[cell site] mrAfter at the LAST vowel, with an empty right part (left = "mim" + "e", right = ""). A legal reading of the rule, but the engine''s synthesis never produces it, and a parse is accepted only if synthesis reproduces the word, so it has no analysis.'
+    expect_fail: true
+    blocked_by:
+      - mrAfter_site
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ljlhqd
+    note: '[cell site] mrBefore at the LAST vowel (left = "mim", right = "e"). The engine''s synthesis of mime + BEFORE gives exactly this word, so it parses. The mirror image of migume: for a right-context infix the engine picks the last site, for a left-context infix the first.'
+    parses:
+      - signature: MIME_site+BEFORE_site|ljlhqd
+        rules:
+          - mrBefore_site
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: lhqjld
+    note: '[cell site] mrBefore at the FIRST vowel (left = "m", right = "ime"). A legal reading of the rule that the engine''s synthesis never produces, so it has no analysis.'
+    expect_fail: true
+    blocked_by:
+      - mrBefore_site
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'

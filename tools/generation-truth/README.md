@@ -52,4 +52,4 @@ a message naming the members that are gone; there is no fallback.
 ## Test
 
 `MACHINE_DIR=... python3 tools/generation-truth/test.py` builds the tool, runs `--check-members`, and checks the tool
-against the committed rows of `infix-ambiguous-site` and `compound-allomorph-identity` (engine rows that are complete).
+against the committed rows of `infix-split-root-allomorph-environment` and `compound-allomorph-identity` (engine rows that are complete).

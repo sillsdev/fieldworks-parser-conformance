@@ -14,7 +14,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-FIXTURES = ["infix-ambiguous-site", "compound-allomorph-identity"]
+FIXTURES = ["infix-split-root-allomorph-environment", "compound-allomorph-identity"]
 
 
 def main():

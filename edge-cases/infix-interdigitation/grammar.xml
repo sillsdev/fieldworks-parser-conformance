@@ -18,35 +18,127 @@
          (which is about single-representation StrRep IDENTITY as a matching dimension, a related
          but distinct concept). Invented lexemes only (KTB/TSU), no real corpus content. -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posInfix"><Name>vInfix</Name></PartOfSpeech>
-      <PartOfSpeech id="posGlyph"><Name>vGlyph</Name></PartOfSpeech>
+      <PartOfSpeech id="posInfix">
+        <Name>vInfix</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posGlyph">
+        <Name>vGlyph</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_site">
+        <Name>v_site</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <!-- No PhonologicalFeatureSystem/PhonologicalRuleDefinitions - pure morphotactics + a
          character-table-only construct, so requires: [] (mechanically derived). -->
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cO"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cF"><Representations><Representation>f</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cC"><Representations><Representation>c</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cV"><Representations><Representation>v</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cF">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cC">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cV">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+        </SegmentDefinition>
         <!-- The merged letter-series: ONE segment, TWO orthographic representations. Either
              spelling below must tokenize to this same segment id. -->
-        <SegmentDefinition id="cSTz"><Representations><Representation>ጸ</Representation><Representation>ፀ</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cN"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cSTz">
+          <Representations>
+            <Representation>ጸ</Representation>
+            <Representation>ፀ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_site">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_site">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_site">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_site">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_site">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncAny_site">
+        <Name>Any_site</Name>
+        <Segment segment="cM_site"/>
+        <Segment segment="cG_site"/>
+        <Segment segment="cI_site"/>
+        <Segment segment="cE_site"/>
+        <Segment segment="cU_site"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncV_site">
+        <Name>V_site</Name>
+        <Segment segment="cI_site"/>
+        <Segment segment="cE_site"/>
+        <Segment segment="cU_site"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered"
-        morphologicalRules="mrPfv mrConv mrGlyphSuf">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrPfv mrConv mrGlyphSuf">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <!-- Infix interdigitation #1: perfective marker "pf" inserted after the root's first
@@ -57,13 +149,21 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPfv">
                 <MorphologicalInput>
-                  <PhoneticSequence id="pfvC1"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
-                  <PhoneticSequence id="pfvRest"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pfvC1">
+                    <SimpleContext naturalClass="ncAny"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pfvRest">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="pfvC1" />
-                  <InsertSegments><PhoneticShape>pf</PhoneticShape></InsertSegments>
-                  <CopyFromInput index="pfvRest" />
+                  <CopyFromInput index="pfvC1"/>
+                  <InsertSegments>
+                    <PhoneticShape>pf</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="pfvRest"/>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
@@ -79,13 +179,21 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subConv">
                 <MorphologicalInput>
-                  <PhoneticSequence id="convC1"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
-                  <PhoneticSequence id="convRest"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="convC1">
+                    <SimpleContext naturalClass="ncAny"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="convRest">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="convC1" />
-                  <InsertSegments><PhoneticShape>cv</PhoneticShape></InsertSegments>
-                  <CopyFromInput index="convRest" />
+                  <CopyFromInput index="convC1"/>
+                  <InsertSegments>
+                    <PhoneticShape>cv</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="convRest"/>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
@@ -98,25 +206,119 @@
             <Name>glyphSuf</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subGlyphSuf">
-                <MorphologicalInput><PhoneticSequence id="stemGlyph"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemGlyph" /><InsertSegments><PhoneticShape>n</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemGlyph">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemGlyph"/>
+                  <InsertSegments>
+                    <PhoneticShape>n</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>GLYPHSUF</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mrAfter_site" requiredPartsOfSpeech="posV_site">
+            <Name>after_site</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subAfter_site">
+                <MorphologicalInput>
+                  <PhoneticSequence id="afterLeft_site">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_site"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncV_site"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="afterRight_site">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_site"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="afterLeft_site"/>
+                  <InsertSegments>
+                    <PhoneticShape>hq</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="afterRight_site"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFTER_site</MorphemeId>
+            <Gloss>infix gu after a vowel</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrBefore_site" requiredPartsOfSpeech="posV_site">
+            <Name>before_site</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subBefore_site">
+                <MorphologicalInput>
+                  <PhoneticSequence id="beforeLeft_site">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_site"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="beforeRight_site">
+                    <SimpleContext naturalClass="ncV_site"/>
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_site"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="beforeLeft_site"/>
+                  <InsertSegments>
+                    <PhoneticShape>hq</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="beforeRight_site"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>BEFORE_site</MorphemeId>
+            <Gloss>infix gu before a vowel</Gloss>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posV_site">
+            <Name>tmpl_site</Name>
+            <Slot optional="true" morphologicalRules="mrAfter_site mrBefore_site">
+              <Name>infix_site</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="eKotab" partOfSpeech="posInfix">
-            <Allomorphs><Allomorph id="aKotab"><PhoneticShape>kotab</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aKotab">
+                <PhoneticShape>kotab</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>KTB</MorphemeId>
             <Gloss>write</Gloss>
           </LexicalEntry>
           <!-- Written with ONE of the two representations (ጸ); words.yaml tests parsing the SAME
                underlying segment sequence spelled with the OTHER representation (ፀ) as well. -->
           <LexicalEntry id="eTsu" partOfSpeech="posGlyph">
-            <Allomorphs><Allomorph id="aTsu"><PhoneticShape>ጸa</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aTsu">
+                <PhoneticShape>ጸa</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>TSU</MorphemeId>
             <Gloss>cut</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eMime_site" partOfSpeech="posV_site">
+            <Allomorphs>
+              <Allomorph id="aMime_site">
+                <PhoneticShape>ljld</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>MIME_site</MorphemeId>
+            <Gloss>mime</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
