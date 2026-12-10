@@ -1,0 +1,21 @@
+version: 1
+base_sha256: bc1f4e4bbb762471637a597f171aa927e9b55335eec98c1c939f42bd71114995
+cases:
+  - id: empty-phoneme-inventory
+    operations:
+      - remove_all_phonemes:
+          require_unreferenced: true
+    expect:
+      xample_projection: same_as_base
+      hc_analyses: same_as_base
+      inferred_segments: [a, i, k, n, t]
+  - id: remove-k-only
+    operations:
+      - remove_phoneme:
+          guid: 1a19ba4c-65e5-4c42-9fa3-bc2c678fdc7a
+          assert_representations: [k]
+          require_unreferenced: true
+    expect:
+      xample_projection: same_as_base
+      hc_analyses: same_as_base
+      inferred_segments: [k]
