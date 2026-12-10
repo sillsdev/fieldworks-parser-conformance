@@ -154,9 +154,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-compound-singleton-junction-deletion` | core | carries CompoundingRule > junction phonology |
 | `edge-cases/spelling-coverage-compound-singleton-quote-segment` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots` | extended |  |
-| `edge-cases/spelling-coverage-copy-slots-completed` | extended |  |
-| `edge-cases/spelling-coverage-copy-slots-one` | extended |  |
-| `edge-cases/spelling-coverage-copy-slots-reversed` | extended |  |
 | `edge-cases/standalone-combining-mark` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
@@ -462,9 +459,6 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/partial-feature-literal-output`: 3 cells in one grammar, each with its own rules and words. `literal-output`: a rewrite with a literal output in a grammar whose declared feature has no segment values; `unused-feature`: the featureless class rewrite plus one declared symbolic feature that no segment carries: the same two outputs still parse; `norewrite`: the unused-feature grammar without any phonological rule: one surface still has two root identities.
 - `edge-cases/partial-inherited-output-target`: 2 cells in one grammar, each with its own rules and words. `target`: intervocalic lenition in a grammar whose symbolic feature covers only some segments, in two cells (the target a two-member segment class plus two rules whose output is the class {s,z}, or a one-member segment class): both output spellings parse and the unchanged root does not; `feature`: intervocalic lenition in a grammar whose symbolic feature covers only some segments, with the target class written as a feature class: both output spellings parse and the unchanged root does not.
 - `edge-cases/spelling-coverage-copy-slots`: Root aliases, compatible distinct definitions, prefix and suffix insertion, an optional final slot and copied underlying nodes with independently chosen spellings; this variant has the base grammar.
-- `edge-cases/spelling-coverage-copy-slots-completed`: Root aliases, compatible distinct definitions, prefix and suffix insertion, an optional final slot and copied underlying nodes with independently chosen spellings; this variant has the root definition's omitted second feature filled with minus.
-- `edge-cases/spelling-coverage-copy-slots-one`: Root aliases, compatible distinct definitions, prefix and suffix insertion, an optional final slot and copied underlying nodes with independently chosen spellings; this variant has one feature in the character table.
-- `edge-cases/spelling-coverage-copy-slots-reversed`: Root aliases, compatible distinct definitions, prefix and suffix insertion, an optional final slot and copied underlying nodes with independently chosen spellings; this variant has the root definition's spellings declared in reverse order.
 
 ## Alpha variables in environments
 
