@@ -393,8 +393,11 @@ word-list equality, default-only coverage metadata, unique names, and exact capa
   harness cannot apply must never fall back silently to the default it was meant to override.
   `MaxAlternatives` remains unsupported because its limit changes search completion into an error,
   while `MergeMSAs` requires FieldWorks loader support; both are hard errors. `NotOnClitics`,
-  `NoDefaultCompounding`, `AcceptUnspecifiedGraphemes` and `Strata` shape how FieldWorks builds a
-  `Language`, which `grammar.xml` already states directly.
+  `AcceptUnspecifiedGraphemes` and `Strata` shape how FieldWorks builds a
+  `Language`, which `grammar.xml` already states directly. `NoDefaultCompounding` is the exception: with it off,
+  FieldWorks adds default compounding rules to a project that has none, and `grammar.xml` cannot show their
+  absence, so a test case with no `CompoundingRule` is producible only from a project that sets it
+  (measured, `docs/fieldworks-cannot-say.md`).
 - **A settings block is a capability requirement.** A test case with a default or variant `morpher`
   block must list `morpher-settings` in `requires`, and the harness re-derives that from `words.yaml`
   the same way it derives `phonology` from `grammar.xml` (section 5): an engine that does not declare
