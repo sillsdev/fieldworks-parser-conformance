@@ -5,10 +5,11 @@
 # prSimP (simultaneous, p -> 0 / V _ and / C _) are un-applied. prDelI (i -> 0 / n _ V) deletes two i's in a
 # row, which analysis restores only through the gaps on each side of an optional X, so a prune that drops one of
 # the two gaps loses root kaniia for kana.
-language: ConvergentDeletionOptionalReduplication
+language: lang
 inspired_by:
   - synthetic h-deletion before a consonant feeding CV reduplication and homophonous suffixes (not modeling any real language)
   - synthetic probe (not modeling any real language)
+  - synthetic nasal place assimilation written with a feature variable, a nasal-final prefix and homophonous suffixes (not modeling any real language)
 sources:
   - sillsdev/machine#653
   - PanGloss issue 477
@@ -18,7 +19,8 @@ sources:
   - FieldWorks HCLoader.LoadRewriteRule (deletion and simultaneous rules), HCLoader.LoadAffixProcessRule (suffix)
 requires:
   - phonology
-fieldworks_producible_notes: Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The phonological rule is an ordinary deletion (empty output) with a right environment. Undoing it puts an optional h before every consonant, so the reduplication bracket pattern [C^1][V^1] is matched on shapes that carry optional segments inside and between the two copies.
+fieldworks_producible_notes: Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The phonological rule is an ordinary deletion (empty output) with a right environment. Undoing it puts an optional h before every consonant, so the reduplication bracket pattern [C^1][V^1] is matched on shapes that carry optional segments inside and between the two copies. | Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The phonological rule gives a nasal the place of a following stop through one feature variable, which FieldWorks allows in phonological rules (HCLoader.cs LoadFeatureConstraints). Undoing it leaves the nasal's place open, so the prefix an- is matched
+  on a shape whose nasal is underspecified.
 words:
   - word: kata
     note: '[cell redup] Root kahta surfaces without its h.'
@@ -458,3 +460,562 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: xbz
+    note: '[cell alpha] Bare noun root control.'
+    parses:
+      - signature: PAT_alpha|xbz
+        rules: []
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: zbr
+    note: '[cell alpha] Bare verb root control.'
+    parses:
+      - signature: TAK_alpha|zbr
+        rules: []
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: rbv
+    note: '[cell alpha] Bare noun root control.'
+    parses:
+      - signature: KAM_alpha|rbv
+        rules: []
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvxbz
+    note: '[cell alpha] The prefix nasal takes the labial place of p.'
+    parses:
+      - signature: NEG_alpha+PAT_alpha|bv+?xbz
+        rules:
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwzbr
+    note: '[cell alpha] The prefix nasal already has the place of t.'
+    parses:
+      - signature: NEG_alpha+TAK_alpha|bw+?zbr
+        rules:
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bàrbv
+    note: '[cell alpha] The prefix nasal takes the dorsal place of k.'
+    parses:
+      - signature: NEG_alpha+KAM_alpha|bà+?rbv
+        rules:
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvxbzq
+    note: '[cell alpha] Homophonous -i above the prefix: the prefix is tried on the same underspecified shape per -i.'
+    parses:
+      - signature: NEG_alpha+PAT_alpha+INN_alpha|bv+?xbz+?q
+        rules:
+          - iNN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha|bv+?xbz+?q
+        rules:
+          - iNN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha|bv+?xbz+?q
+        rules:
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha|bv+?xbz+?q
+        rules:
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwzbrq
+    note: '[cell alpha] The same on the verb root.'
+    parses:
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha|bw+?zbr+?q
+        rules:
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha|bw+?zbr+?q
+        rules:
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha|bw+?zbr+?q
+        rules:
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha|bw+?zbr+?q
+        rules:
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bàrbvq
+    note: '[cell alpha] The same with dorsal assimilation.'
+    parses:
+      - signature: NEG_alpha+KAM_alpha+INN_alpha|bà+?rbv+?q
+        rules:
+          - iNN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INN_alpha|bà+?rbv+?q
+        rules:
+          - iNN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha|bà+?rbv+?q
+        rules:
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha|bà+?rbv+?q
+        rules:
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvxbzqq
+    note: '[cell alpha] Two stacked -i.'
+    parses:
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwzbrqq
+    note: '[cell alpha] Two stacked -i on the verb root.'
+    parses:
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha|bw+?zbr+?q+?q
+        rules:
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bàrbvqq
+    note: '[cell alpha] Two stacked -i with dorsal assimilation.'
+    parses:
+      - signature: NEG_alpha+KAM_alpha+INN_alpha+INV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INN_alpha+INV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INN_alpha+INV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVN_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVN_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVN_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+KAM_alpha+INV_alpha+IVV_alpha|bà+?rbv+?q+?q
+        rules:
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwxbz
+    note: '[cell alpha] An unassimilated nasal before p cannot surface.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvzbr
+    note: '[cell alpha] A labial nasal before t cannot surface.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwrbv
+    note: '[cell alpha] A coronal nasal before k cannot surface.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvbvxbz
+    note: '[cell alpha] The prefix applies once.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwbvxbz
+    note: '[cell alpha] The prefix applies once.'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bvxbzqqq
+    note: '[cell alpha] Three homophonous -i suffixes after the assimilating prefix: the same morphemes in different orders are separate analyses, so the multiset keeps duplicates.'
+    parses:
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INN_alpha+INV_alpha+IVV_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha+INN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha+INN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha+INN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVN_alpha+INN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+PAT_alpha+INV_alpha+IVV_alpha+IVN_alpha|bv+?xbz+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: bwzbrqqq
+    note: '[cell alpha] As ampatiii with the tak root: the same morphemes in different orders are separate analyses.'
+    parses:
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iNV_alpha
+          - iVN_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha+IVV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha+IVV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha+IVV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVN_alpha+INV_alpha+IVV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INN_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNN_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+      - signature: NEG_alpha+TAK_alpha+IVV_alpha+IVN_alpha+INV_alpha|bw+?zbr+?q+?q+?q
+        rules:
+          - iNV_alpha
+          - iVN_alpha
+          - iVV_alpha
+          - neg_alpha
+          - prAssim_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
