@@ -100,7 +100,7 @@ observable, as described above.
 
 ## FieldWorks witness
 
-`fieldworks/` holds the witness, authored with PanGloss xample-projector at `1f5de36f2` (origin/main, which includes #1150 `ea871508e`), FieldWorks 9.3.10, Machine 3.8.2.0, default pin set. All 6 words are verified, 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Command:
+`fieldworks/` holds the witness, authored with PanGloss xample-projector from PanGloss 1f5de36f2 (main, after #1150; #1150 is `ea871508e`), FieldWorks 9.3.10, Machine 3.8.2.0, default pin set. All 6 words are verified, 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Command:
 
 ```sh
 XampleProjector author --grammar grammar.xml --out-dir author --name PatternRootRequiredEnvironment

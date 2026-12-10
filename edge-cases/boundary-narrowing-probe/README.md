@@ -110,7 +110,7 @@ Source: PanGloss#33 (staging `conformance-staging/edge-cases/narrowing-boundary-
 
 ## FieldWorks witness
 
-`fieldworks/` holds the witness, authored with PanGloss xample-projector at `1f5de36f2` (origin/main, which includes #1150 `ea871508e`), FieldWorks 9.3.10, Machine 3.8.2.0, default pin set. All 17 words are verified, 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. The boundary-in-left-hand-side readings above still rest on `HCLoader.cs`: the witness shows the project the tool authored reproduces every row, not that a person can enter a boundary there in the rule editor. Command:
+`fieldworks/` holds the witness, authored with PanGloss xample-projector from PanGloss 1f5de36f2 (main, after #1150; #1150 is `ea871508e`), FieldWorks 9.3.10, Machine 3.8.2.0, default pin set. All 17 words are verified, 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. The boundary-in-left-hand-side readings above still rest on `HCLoader.cs`: the witness shows the project the tool authored reproduces every row, not that a person can enter a boundary there in the rule editor. Command:
 
 ```sh
 XampleProjector author --grammar grammar.xml --out-dir author --name BoundaryNarrowingProbe
