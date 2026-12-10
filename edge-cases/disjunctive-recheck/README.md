@@ -16,7 +16,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `af` | `edge-cases/affix-free-fluctuation-class-tags` | affix allomorphs `a` and `ra` with identical class tags both parse; a differing or non-adjacent allomorph between them blocks the first. | `a`→`æ`, `i`→`ç`, `k`→`è`, `l`→`é`, `m`→`ê`, `o`→`ë`, `p`→`ì`, `r`→`í`, `s`→`î`, `t`→`ï` |
 | `dup` | `edge-cases/duplicate-environments-free-fluctuate` (never on main; ported from fpc#123) | an allomorph that lists the same environment twice compares as a set equal to a sibling that lists it once, so the two free-fluctuate (`ñóöõ` parses); a different second environment blocks (`ôóòõ`, no parse). | `i`→`ð`, `k`→`ñ`, `l`→`ò`, `o`→`ó`, `p`→`ô`, `s`→`õ`, `t`→`ö` |
 
-Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-99); cell `dup` has none, because its test case never landed on main.
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-11); cell `dup` has none, because its test case never landed on main.
 
 ## Folded from
 
@@ -28,7 +28,7 @@ No README. the same shape split by environment, `ra` after a vowel and `ra` afte
 
 ### `free-fluctuating-allomorph-pair` (cell `ff`) and `affix-free-fluctuation-class-tags` (cell `af`)
 
-No README. Folded under fpc#177 in wave-2026-12-10-99; the table above gives each cell's former test case and letters.
+No README. Folded under fpc#177 in wave-2026-12-10-11; the table above gives each cell's former test case and letters.
 
 ### `duplicate-environments-free-fluctuate` (cell `dup`)
 
