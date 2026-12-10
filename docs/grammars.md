@@ -16,7 +16,7 @@ The list has 148 test cases: 6 languages and 142 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-97 core, 17 regression, 34 extended.
+107 core, 14 regression, 27 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
