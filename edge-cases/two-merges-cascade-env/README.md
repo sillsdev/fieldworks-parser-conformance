@@ -132,7 +132,7 @@ Class `ncAny` is featureless, unlike the other feature-defined classes (fpc#164)
 
 ## FieldWorks witness
 
-`fieldworks/` holds the witness, authored with PanGloss xample-projector PR #1150 at head `3f36f41a1` (FieldWorks 9.3.13+, Machine 3.9.6, pin set 9.3.13, which carries machine#540). All 15 words are verified (`teK` 2, `tek` 1, `KT` 1, `KTa` 1, `ff` 1, `no` 1, the rest 0), 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Under FieldWorks 9.3.10 (Machine 3.8.2) `ff` and `no` get 0 analyses, so the witness is not certified there. Command, with `PANGLOSS_FIELDWORKS_DIR` set to a 9.3.13 build and `PANGLOSS_FIELDWORKS_PINS=9.3.13`:
+`fieldworks/` holds the witness, authored with PanGloss xample-projector PR #1150, merged as `ea871508e` (FieldWorks 9.3.13+, Machine 3.9.6, pin set 9.3.13, which carries machine#540). All 15 words are verified (`teK` 2, `tek` 1, `KT` 1, `KTa` 1, `ff` 1, `no` 1, the rest 0), 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Under FieldWorks 9.3.10 (Machine 3.8.2) `ff` and `no` get 0 analyses, so the witness is not certified there. Command, with `PANGLOSS_FIELDWORKS_DIR` set to a 9.3.13 build and `PANGLOSS_FIELDWORKS_PINS=9.3.13`:
 
 ```sh
 XampleProjector author --grammar grammar.xml --out-dir author --name TwoMergesCascadeEnv
