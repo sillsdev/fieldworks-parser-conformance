@@ -125,3 +125,5 @@ matcher; adding one would probe boundary matching rather than this Optional-skip
 
 Upstream report: [Machine PR #540](https://github.com/sillsdev/machine/pull/540).
 
+
+Cells eio and iom are among the words FieldWorks 9.3.10 parses with 0 analyses where the reference gives 1 (conformance witness test of PanGloss #1126), so this case has no full FieldWorks witness while that holds.
