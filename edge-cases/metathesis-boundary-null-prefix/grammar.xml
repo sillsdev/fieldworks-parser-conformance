@@ -37,6 +37,18 @@
       <PartOfSpeech id="v_segments_rtlcontext">
         <Name>V_segments_rtlcontext</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_rtlmiddle">
+        <Name>V_rtlmiddle</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_allomenv">
+        <Name>V_allomenv</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_class-union_union">
+        <Name>V_class-union_union</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_two-suffixes_union">
+        <Name>V_two-suffixes_union</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -233,6 +245,78 @@
           <Symbol id="outercell_rtlcontext">outercell rtlcontext</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_rtlmiddle">
+        <Name>f_rtlmiddle</Name>
+        <Symbols>
+          <Symbol id="fP_rtlmiddle">+</Symbol>
+          <Symbol id="fM_rtlmiddle">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_rtlmiddle">
+        <Name>g_rtlmiddle</Name>
+        <Symbols>
+          <Symbol id="gP_rtlmiddle">+</Symbol>
+          <Symbol id="gM_rtlmiddle">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_allomenv">
+        <Name>f_allomenv</Name>
+        <Symbols>
+          <Symbol id="fP_allomenv">+</Symbol>
+          <Symbol id="fM_allomenv">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_allomenv">
+        <Name>g_allomenv</Name>
+        <Symbols>
+          <Symbol id="gP_allomenv">+</Symbol>
+          <Symbol id="gM_allomenv">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_class-union_union">
+        <Name>f_class-union_union</Name>
+        <Symbols>
+          <Symbol id="fP_class-union_union">+</Symbol>
+          <Symbol id="fM_class-union_union">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_class-union_union">
+        <Name>g_class-union_union</Name>
+        <Symbols>
+          <Symbol id="gP_class-union_union">+</Symbol>
+          <Symbol id="gM_class-union_union">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_two-suffixes_union">
+        <Name>f_two-suffixes_union</Name>
+        <Symbols>
+          <Symbol id="fP_two-suffixes_union">+</Symbol>
+          <Symbol id="fM_two-suffixes_union">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_two-suffixes_union">
+        <Name>g_two-suffixes_union</Name>
+        <Symbols>
+          <Symbol id="gP_two-suffixes_union">+</Symbol>
+          <Symbol id="gM_two-suffixes_union">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell_union">
+        <Name>cell_union</Name>
+        <Symbols>
+          <Symbol id="cell_class-union_union">cell class-union</Symbol>
+          <Symbol id="cell_two-suffixes_union">cell two-suffixes</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="outeroutercell">
+        <Name>outeroutercell</Name>
+        <Symbols>
+          <Symbol id="outeroutercell_x">outeroutercell x</Symbol>
+          <Symbol id="outeroutercell_rtlmiddle">outeroutercell rtlmiddle</Symbol>
+          <Symbol id="outeroutercell_allomenv">outeroutercell allomenv</Symbol>
+          <Symbol id="outeroutercell_union">outeroutercell union</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t">
       <Name>Main</Name>
@@ -244,6 +328,7 @@
           <FeatureValue feature="f" symbolValues="fP"/>
           <FeatureValue feature="g" symbolValues="gP"/>
           <FeatureValue feature="outercell" symbolValues="outercell_nullprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP">
           <Representations>
@@ -252,6 +337,7 @@
           <FeatureValue feature="f" symbolValues="fM"/>
           <FeatureValue feature="g" symbolValues="gM"/>
           <FeatureValue feature="outercell" symbolValues="outercell_nullprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT">
           <Representations>
@@ -260,6 +346,7 @@
           <FeatureValue feature="f" symbolValues="fM"/>
           <FeatureValue feature="g" symbolValues="gP"/>
           <FeatureValue feature="outercell" symbolValues="outercell_nullprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS">
           <Representations>
@@ -268,6 +355,7 @@
           <FeatureValue feature="f" symbolValues="fP"/>
           <FeatureValue feature="g" symbolValues="gM"/>
           <FeatureValue feature="outercell" symbolValues="outercell_nullprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_compound_swapcompound">
           <Representations>
@@ -277,6 +365,7 @@
           <FeatureValue feature="g_compound_swapcompound" symbolValues="gP_compound_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_compound_swapcompound">
           <Representations>
@@ -286,6 +375,7 @@
           <FeatureValue feature="g_compound_swapcompound" symbolValues="gM_compound_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_compound_swapcompound">
           <Representations>
@@ -295,6 +385,7 @@
           <FeatureValue feature="g_compound_swapcompound" symbolValues="gP_compound_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_compound_swapcompound">
           <Representations>
@@ -304,6 +395,7 @@
           <FeatureValue feature="g_compound_swapcompound" symbolValues="gM_compound_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_marker_swapcompound">
           <Representations>
@@ -313,6 +405,7 @@
           <FeatureValue feature="g_marker_swapcompound" symbolValues="gM_marker_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_marker_swapcompound">
           <Representations>
@@ -322,6 +415,7 @@
           <FeatureValue feature="g_marker_swapcompound" symbolValues="gP_marker_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_marker_swapcompound">
           <Representations>
@@ -331,6 +425,7 @@
           <FeatureValue feature="g_marker_swapcompound" symbolValues="gM_marker_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_prefix_swapcompound">
           <Representations>
@@ -340,6 +435,7 @@
           <FeatureValue feature="g_prefix_swapcompound" symbolValues="gM_prefix_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_prefix_swapcompound">
           <Representations>
@@ -349,6 +445,7 @@
           <FeatureValue feature="g_prefix_swapcompound" symbolValues="gP_prefix_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_prefix_swapcompound">
           <Representations>
@@ -358,6 +455,7 @@
           <FeatureValue feature="g_prefix_swapcompound" symbolValues="gM_prefix_swapcompound"/>
           <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_compound_ordercompound">
           <Representations>
@@ -367,6 +465,7 @@
           <FeatureValue feature="g_compound_ordercompound" symbolValues="gP_compound_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_compound_ordercompound">
           <Representations>
@@ -376,6 +475,7 @@
           <FeatureValue feature="g_compound_ordercompound" symbolValues="gM_compound_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_compound_ordercompound">
           <Representations>
@@ -385,6 +485,7 @@
           <FeatureValue feature="g_compound_ordercompound" symbolValues="gP_compound_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_compound_ordercompound">
           <Representations>
@@ -394,6 +495,7 @@
           <FeatureValue feature="g_compound_ordercompound" symbolValues="gM_compound_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_prefix-root_ordercompound">
           <Representations>
@@ -403,6 +505,7 @@
           <FeatureValue feature="g_prefix-root_ordercompound" symbolValues="gM_prefix-root_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_prefix-root_ordercompound">
           <Representations>
@@ -412,6 +515,7 @@
           <FeatureValue feature="g_prefix-root_ordercompound" symbolValues="gP_prefix-root_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_prefix-root_ordercompound">
           <Representations>
@@ -421,6 +525,7 @@
           <FeatureValue feature="g_prefix-root_ordercompound" symbolValues="gM_prefix-root_ordercompound"/>
           <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
           <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_prefix_rtlprefix">
           <Representations>
@@ -430,6 +535,7 @@
           <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gP_prefix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_prefix_rtlprefix">
           <Representations>
@@ -439,6 +545,7 @@
           <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gM_prefix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_prefix_rtlprefix">
           <Representations>
@@ -448,6 +555,7 @@
           <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gP_prefix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_prefix_rtlprefix">
           <Representations>
@@ -457,6 +565,7 @@
           <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gM_prefix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_suffix_rtlprefix">
           <Representations>
@@ -466,6 +575,7 @@
           <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gP_suffix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_suffix_rtlprefix">
           <Representations>
@@ -475,6 +585,7 @@
           <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gM_suffix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_suffix_rtlprefix">
           <Representations>
@@ -484,6 +595,7 @@
           <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gP_suffix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_suffix_rtlprefix">
           <Representations>
@@ -493,6 +605,7 @@
           <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gM_suffix_rtlprefix"/>
           <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_left-right-to-left_rtlcontext">
           <Representations>
@@ -502,6 +615,7 @@
           <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gP_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_left-right-to-left_rtlcontext">
           <Representations>
@@ -511,6 +625,7 @@
           <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gM_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_left-right-to-left_rtlcontext">
           <Representations>
@@ -520,6 +635,7 @@
           <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gP_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_left-right-to-left_rtlcontext">
           <Representations>
@@ -529,6 +645,7 @@
           <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gM_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_right_rtlcontext">
           <Representations>
@@ -538,6 +655,7 @@
           <FeatureValue feature="g_right_rtlcontext" symbolValues="gP_right_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_right_rtlcontext">
           <Representations>
@@ -547,6 +665,7 @@
           <FeatureValue feature="g_right_rtlcontext" symbolValues="gM_right_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_right_rtlcontext">
           <Representations>
@@ -556,6 +675,7 @@
           <FeatureValue feature="g_right_rtlcontext" symbolValues="gP_right_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_right_rtlcontext">
           <Representations>
@@ -565,6 +685,7 @@
           <FeatureValue feature="g_right_rtlcontext" symbolValues="gM_right_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cA_segments_rtlcontext">
           <Representations>
@@ -574,6 +695,7 @@
           <FeatureValue feature="g_segments_rtlcontext" symbolValues="gP_segments_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_segments_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cP_segments_rtlcontext">
           <Representations>
@@ -583,6 +705,7 @@
           <FeatureValue feature="g_segments_rtlcontext" symbolValues="gM_segments_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_segments_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cT_segments_rtlcontext">
           <Representations>
@@ -592,6 +715,7 @@
           <FeatureValue feature="g_segments_rtlcontext" symbolValues="gP_segments_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_segments_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
         </SegmentDefinition>
         <SegmentDefinition id="cS_segments_rtlcontext">
           <Representations>
@@ -601,6 +725,143 @@
           <FeatureValue feature="g_segments_rtlcontext" symbolValues="gM_segments_rtlcontext"/>
           <FeatureValue feature="cell_rtlcontext" symbolValues="cell_segments_rtlcontext"/>
           <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_rtlmiddle">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtlmiddle" symbolValues="fP_rtlmiddle"/>
+          <FeatureValue feature="g_rtlmiddle" symbolValues="gP_rtlmiddle"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_rtlmiddle"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_rtlmiddle">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtlmiddle" symbolValues="fM_rtlmiddle"/>
+          <FeatureValue feature="g_rtlmiddle" symbolValues="gM_rtlmiddle"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_rtlmiddle"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_rtlmiddle">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtlmiddle" symbolValues="fM_rtlmiddle"/>
+          <FeatureValue feature="g_rtlmiddle" symbolValues="gP_rtlmiddle"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_rtlmiddle"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_rtlmiddle">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="f_rtlmiddle" symbolValues="fP_rtlmiddle"/>
+          <FeatureValue feature="g_rtlmiddle" symbolValues="gM_rtlmiddle"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_rtlmiddle"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_allomenv">
+          <Representations>
+            <Representation>ý</Representation>
+          </Representations>
+          <FeatureValue feature="f_allomenv" symbolValues="fP_allomenv"/>
+          <FeatureValue feature="g_allomenv" symbolValues="gP_allomenv"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_allomenv">
+          <Representations>
+            <Representation>þ</Representation>
+          </Representations>
+          <FeatureValue feature="f_allomenv" symbolValues="fM_allomenv"/>
+          <FeatureValue feature="g_allomenv" symbolValues="gM_allomenv"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_allomenv">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+          <FeatureValue feature="f_allomenv" symbolValues="fM_allomenv"/>
+          <FeatureValue feature="g_allomenv" symbolValues="gP_allomenv"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_allomenv">
+          <Representations>
+            <Representation>ÿ</Representation>
+          </Representations>
+          <FeatureValue feature="f_allomenv" symbolValues="fP_allomenv"/>
+          <FeatureValue feature="g_allomenv" symbolValues="gM_allomenv"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_class-union_union">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="f_class-union_union" symbolValues="fP_class-union_union"/>
+          <FeatureValue feature="g_class-union_union" symbolValues="gP_class-union_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_class-union_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_class-union_union">
+          <Representations>
+            <Representation>β</Representation>
+          </Representations>
+          <FeatureValue feature="f_class-union_union" symbolValues="fM_class-union_union"/>
+          <FeatureValue feature="g_class-union_union" symbolValues="gM_class-union_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_class-union_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_class-union_union">
+          <Representations>
+            <Representation>δ</Representation>
+          </Representations>
+          <FeatureValue feature="f_class-union_union" symbolValues="fM_class-union_union"/>
+          <FeatureValue feature="g_class-union_union" symbolValues="gP_class-union_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_class-union_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_class-union_union">
+          <Representations>
+            <Representation>γ</Representation>
+          </Representations>
+          <FeatureValue feature="f_class-union_union" symbolValues="fP_class-union_union"/>
+          <FeatureValue feature="g_class-union_union" symbolValues="gM_class-union_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_class-union_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_two-suffixes_union">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="f_two-suffixes_union" symbolValues="fP_two-suffixes_union"/>
+          <FeatureValue feature="g_two-suffixes_union" symbolValues="gP_two-suffixes_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_two-suffixes_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_two-suffixes_union">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="f_two-suffixes_union" symbolValues="fM_two-suffixes_union"/>
+          <FeatureValue feature="g_two-suffixes_union" symbolValues="gM_two-suffixes_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_two-suffixes_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_two-suffixes_union">
+          <Representations>
+            <Representation>α</Representation>
+          </Representations>
+          <FeatureValue feature="f_two-suffixes_union" symbolValues="fM_two-suffixes_union"/>
+          <FeatureValue feature="g_two-suffixes_union" symbolValues="gP_two-suffixes_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_two-suffixes_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_two-suffixes_union">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="f_two-suffixes_union" symbolValues="fP_two-suffixes_union"/>
+          <FeatureValue feature="g_two-suffixes_union" symbolValues="gM_two-suffixes_union"/>
+          <FeatureValue feature="cell_union" symbolValues="cell_two-suffixes_union"/>
+          <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
         </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
@@ -637,17 +898,34 @@
             <Representation>+</Representation>
           </Representations>
         </BoundaryDefinition>
+        <BoundaryDefinition id="b_rtlmiddle">
+          <Representations>
+            <Representation>+</Representation>
+          </Representations>
+        </BoundaryDefinition>
+        <BoundaryDefinition id="b_allomenv">
+          <Representations>
+            <Representation>+</Representation>
+          </Representations>
+        </BoundaryDefinition>
+        <BoundaryDefinition id="b_union">
+          <Representations>
+            <Representation>+</Representation>
+          </Representations>
+        </BoundaryDefinition>
       </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="any">
         <Name>Any</Name>
         <FeatureValue feature="outercell" symbolValues="outercell_nullprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_compound_swapcompound">
         <Name>Any_compound_swapcompound</Name>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_compound_swapcompound">
         <Name>T_compound_swapcompound</Name>
@@ -655,6 +933,7 @@
         <FeatureValue feature="g_compound_swapcompound" symbolValues="gP_compound_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="P_compound_swapcompound">
         <Name>P_compound_swapcompound</Name>
@@ -662,11 +941,13 @@
         <FeatureValue feature="g_compound_swapcompound" symbolValues="gM_compound_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_compound_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_marker_swapcompound">
         <Name>Any_marker_swapcompound</Name>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_marker_swapcompound">
         <Name>T_marker_swapcompound</Name>
@@ -674,6 +955,7 @@
         <FeatureValue feature="g_marker_swapcompound" symbolValues="gP_marker_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_marker_swapcompound">
         <Name>Sx_marker_swapcompound</Name>
@@ -681,11 +963,13 @@
         <FeatureValue feature="g_marker_swapcompound" symbolValues="gM_marker_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_marker_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_prefix_swapcompound">
         <Name>Any_prefix_swapcompound</Name>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_prefix_swapcompound">
         <Name>T_prefix_swapcompound</Name>
@@ -693,6 +977,7 @@
         <FeatureValue feature="g_prefix_swapcompound" symbolValues="gP_prefix_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_prefix_swapcompound">
         <Name>Sx_prefix_swapcompound</Name>
@@ -700,11 +985,13 @@
         <FeatureValue feature="g_prefix_swapcompound" symbolValues="gM_prefix_swapcompound"/>
         <FeatureValue feature="cell_swapcompound" symbolValues="cell_prefix_swapcompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_swapcompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_compound_ordercompound">
         <Name>Any_compound_ordercompound</Name>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_compound_ordercompound">
         <Name>T_compound_ordercompound</Name>
@@ -712,6 +999,7 @@
         <FeatureValue feature="g_compound_ordercompound" symbolValues="gP_compound_ordercompound"/>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="P_compound_ordercompound">
         <Name>P_compound_ordercompound</Name>
@@ -719,11 +1007,13 @@
         <FeatureValue feature="g_compound_ordercompound" symbolValues="gM_compound_ordercompound"/>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_compound_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_prefix-root_ordercompound">
         <Name>Any_prefix-root_ordercompound</Name>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_prefix-root_ordercompound">
         <Name>T_prefix-root_ordercompound</Name>
@@ -731,6 +1021,7 @@
         <FeatureValue feature="g_prefix-root_ordercompound" symbolValues="gP_prefix-root_ordercompound"/>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_prefix-root_ordercompound">
         <Name>Sx_prefix-root_ordercompound</Name>
@@ -738,11 +1029,13 @@
         <FeatureValue feature="g_prefix-root_ordercompound" symbolValues="gM_prefix-root_ordercompound"/>
         <FeatureValue feature="cell_ordercompound" symbolValues="cell_prefix-root_ordercompound"/>
         <FeatureValue feature="outercell" symbolValues="outercell_ordercompound"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_prefix_rtlprefix">
         <Name>Any_prefix_rtlprefix</Name>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_prefix_rtlprefix">
         <Name>T_prefix_rtlprefix</Name>
@@ -750,6 +1043,7 @@
         <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gP_prefix_rtlprefix"/>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_prefix_rtlprefix">
         <Name>Sx_prefix_rtlprefix</Name>
@@ -757,11 +1051,13 @@
         <FeatureValue feature="g_prefix_rtlprefix" symbolValues="gM_prefix_rtlprefix"/>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_prefix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_suffix_rtlprefix">
         <Name>Any_suffix_rtlprefix</Name>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_suffix_rtlprefix">
         <Name>T_suffix_rtlprefix</Name>
@@ -769,6 +1065,7 @@
         <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gP_suffix_rtlprefix"/>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_suffix_rtlprefix">
         <Name>Sx_suffix_rtlprefix</Name>
@@ -776,11 +1073,13 @@
         <FeatureValue feature="g_suffix_rtlprefix" symbolValues="gM_suffix_rtlprefix"/>
         <FeatureValue feature="cell_rtlprefix" symbolValues="cell_suffix_rtlprefix"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlprefix"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_left-right-to-left_rtlcontext">
         <Name>Any_left-right-to-left_rtlcontext</Name>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_left-right-to-left_rtlcontext">
         <Name>T_left-right-to-left_rtlcontext</Name>
@@ -788,6 +1087,7 @@
         <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gP_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_left-right-to-left_rtlcontext">
         <Name>Sx_left-right-to-left_rtlcontext</Name>
@@ -795,6 +1095,7 @@
         <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gM_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="A_left-right-to-left_rtlcontext">
         <Name>A_left-right-to-left_rtlcontext</Name>
@@ -802,11 +1103,13 @@
         <FeatureValue feature="g_left-right-to-left_rtlcontext" symbolValues="gP_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_left-right-to-left_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_right_rtlcontext">
         <Name>Any_right_rtlcontext</Name>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="T_right_rtlcontext">
         <Name>T_right_rtlcontext</Name>
@@ -814,6 +1117,7 @@
         <FeatureValue feature="g_right_rtlcontext" symbolValues="gP_right_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="Sx_right_rtlcontext">
         <Name>Sx_right_rtlcontext</Name>
@@ -821,6 +1125,7 @@
         <FeatureValue feature="g_right_rtlcontext" symbolValues="gM_right_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="A_right_rtlcontext">
         <Name>A_right_rtlcontext</Name>
@@ -828,11 +1133,13 @@
         <FeatureValue feature="g_right_rtlcontext" symbolValues="gP_right_rtlcontext"/>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_right_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="any_segments_rtlcontext">
         <Name>Any_segments_rtlcontext</Name>
         <FeatureValue feature="cell_rtlcontext" symbolValues="cell_segments_rtlcontext"/>
         <FeatureValue feature="outercell" symbolValues="outercell_rtlcontext"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_x"/>
       </FeatureNaturalClass>
       <SegmentNaturalClass id="scS_segments_rtlcontext">
         <Name>scS_segments_rtlcontext</Name>
@@ -850,6 +1157,41 @@
         <Name>scPx_segments_rtlcontext</Name>
         <Segment segment="cP_segments_rtlcontext"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_rtlmiddle">
+        <Name>Any_rtlmiddle</Name>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_rtlmiddle"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_allomenv">
+        <Name>Any_allomenv</Name>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="T_allomenv">
+        <Name>T_allomenv</Name>
+        <FeatureValue feature="f_allomenv" symbolValues="fM_allomenv"/>
+        <FeatureValue feature="g_allomenv" symbolValues="gP_allomenv"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="Sx_allomenv">
+        <Name>Sx_allomenv</Name>
+        <FeatureValue feature="f_allomenv" symbolValues="fP_allomenv"/>
+        <FeatureValue feature="g_allomenv" symbolValues="gM_allomenv"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_allomenv"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_class-union_union">
+        <Name>Any_class-union_union</Name>
+        <FeatureValue feature="cell_union" symbolValues="cell_class-union_union"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="scST_class-union_union">
+        <Name>scST_class-union_union</Name>
+        <Segment segment="cS_class-union_union"/>
+        <Segment segment="cT_class-union_union"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_two-suffixes_union">
+        <Name>Any_two-suffixes_union</Name>
+        <FeatureValue feature="cell_union" symbolValues="cell_two-suffixes_union"/>
+        <FeatureValue feature="outeroutercell" symbolValues="outeroutercell_union"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <MetathesisRule id="pr1" leftSwitch="pr1n1" rightSwitch="pr1n0">
@@ -978,9 +1320,54 @@
           </PhoneticTemplate>
         </StructuralDescription>
       </MetathesisRule>
+      <MetathesisRule id="pr1_rtlmiddle" leftSwitch="pr1n2_rtlmiddle" rightSwitch="pr1n0_rtlmiddle" multipleApplicationOrder="rightToLeftIterative">
+        <Name>pr1_rtlmiddle</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr1n0_rtlmiddle" segment="cS_rtlmiddle"/>
+              <Segment id="pr1n1_rtlmiddle" segment="cP_rtlmiddle"/>
+              <Segment id="pr1n2_rtlmiddle" segment="cT_rtlmiddle"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="pr1_allomenv" leftSwitch="swB_allomenv" rightSwitch="swA_allomenv">
+        <Name>m_allomenv</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <SimpleContext id="swA_allomenv" naturalClass="Sx_allomenv"/>
+              <SimpleContext id="swB_allomenv" naturalClass="T_allomenv"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="pr0_class-union_union" leftSwitch="pr0n1_class-union_union" rightSwitch="pr0n0_class-union_union">
+        <Name>pr0_class-union_union</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <SimpleContext id="pr0n0_class-union_union" naturalClass="scST_class-union_union"/>
+              <Segment id="pr0n1_class-union_union" segment="cA_class-union_union"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <MetathesisRule id="pr0_two-suffixes_union" leftSwitch="pr0n1_two-suffixes_union" rightSwitch="pr0n0_two-suffixes_union">
+        <Name>pr0_two-suffixes_union</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <Segment id="pr0n0_two-suffixes_union" segment="cS_two-suffixes_union"/>
+              <Segment id="pr0n1_two-suffixes_union" segment="cT_two-suffixes_union"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE NUL cr1_compound_swapcompound PRE_marker_swapcompound PRE_prefix_swapcompound cr1_compound_ordercompound PRE_prefix-root_ordercompound PRE_prefix_rtlprefix PRE_suffix_rtlprefix PRE_left-right-to-left_rtlcontext SUF_right_rtlcontext SUF0_segments_rtlcontext SUF1_segments_rtlcontext SUF2_segments_rtlcontext" phonologicalRules="pr1 pr1_compound_swapcompound pr1_marker_swapcompound pr1_prefix_swapcompound pr1_compound_ordercompound pr1_prefix-root_ordercompound pr1_prefix_rtlprefix pr1_suffix_rtlprefix pr1_left-right-to-left_rtlcontext pr1_right_rtlcontext pr1_segments_rtlcontext">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE NUL cr1_compound_swapcompound PRE_marker_swapcompound PRE_prefix_swapcompound cr1_compound_ordercompound PRE_prefix-root_ordercompound PRE_prefix_rtlprefix PRE_suffix_rtlprefix PRE_left-right-to-left_rtlcontext SUF_right_rtlcontext SUF0_segments_rtlcontext SUF1_segments_rtlcontext SUF2_segments_rtlcontext PRE_rtlmiddle PRE_allomenv SUF_class-union_union SA_two-suffixes_union ST_two-suffixes_union" phonologicalRules="pr1 pr1_compound_swapcompound pr1_marker_swapcompound pr1_prefix_swapcompound pr1_compound_ordercompound pr1_prefix-root_ordercompound pr1_prefix_rtlprefix pr1_suffix_rtlprefix pr1_left-right-to-left_rtlcontext pr1_right_rtlcontext pr1_segments_rtlcontext pr1_rtlmiddle pr1_allomenv pr0_class-union_union pr0_two-suffixes_union">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="PRE" requiredPartsOfSpeech="v">
@@ -1288,6 +1675,111 @@
             </MorphologicalSubrules>
             <MorphemeId>SUF2_segments_rtlcontext</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="PRE_rtlmiddle" requiredPartsOfSpeech="v_rtlmiddle">
+            <Name>PRE_rtlmiddle</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_rtlmiddle">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_rtlmiddle">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_rtlmiddle"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>kj+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_rtlmiddle"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_rtlmiddle</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PRE_allomenv" requiredPartsOfSpeech="v_allomenv">
+            <Name>PRE_allomenv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PRE0_allomenv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PRES_allomenv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_allomenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ÿ+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PRES_allomenv"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_allomenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SUF_class-union_union" requiredPartsOfSpeech="v_class-union_union">
+            <Name>SUF_class-union_union</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SUF0_class-union_union">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SUFS_class-union_union">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_class-union_union"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SUFS_class-union_union"/>
+                  <InsertSegments>
+                    <PhoneticShape>+eβ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_class-union_union</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SA_two-suffixes_union" requiredPartsOfSpeech="v_two-suffixes_union">
+            <Name>SA_two-suffixes_union</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SA0_two-suffixes_union">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SAS_two-suffixes_union">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_two-suffixes_union"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SAS_two-suffixes_union"/>
+                  <InsertSegments>
+                    <PhoneticShape>+iy</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SA_two-suffixes_union</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="ST_two-suffixes_union" requiredPartsOfSpeech="v_two-suffixes_union">
+            <Name>ST_two-suffixes_union</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="ST0_two-suffixes_union">
+                <MorphologicalInput>
+                  <PhoneticSequence id="STS_two-suffixes_union">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_two-suffixes_union"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="STS_two-suffixes_union"/>
+                  <InsertSegments>
+                    <PhoneticShape>+αi</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ST_two-suffixes_union</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="r0" partOfSpeech="v">
@@ -1505,6 +1997,122 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>R1_segments_rtlcontext</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_rtlmiddle" partOfSpeech="v_rtlmiddle">
+            <Allomorphs>
+              <Allomorph id="r0a_rtlmiddle">
+                <PhoneticShape>l</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_rtlmiddle</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_rtlmiddle" partOfSpeech="v_rtlmiddle">
+            <Allomorphs>
+              <Allomorph id="r1a_rtlmiddle">
+                <PhoneticShape>h</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_rtlmiddle</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="x_allomenv" partOfSpeech="v_allomenv">
+            <Allomorphs>
+              <Allomorph id="x0_allomenv">
+                <PhoneticShape>ý</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>X_allomenv</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="y_allomenv" partOfSpeech="v_allomenv">
+            <Allomorphs>
+              <Allomorph id="y0_allomenv">
+                <PhoneticShape>þ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Y_allomenv</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="z_allomenv" partOfSpeech="v_allomenv">
+            <Allomorphs>
+              <Allomorph id="z0_allomenv">
+                <PhoneticShape>cý</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate finalBoundaryCondition="true">
+                        <PhoneticSequence/>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>Z_allomenv</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="w_allomenv" partOfSpeech="v_allomenv">
+            <Allomorphs>
+              <Allomorph id="w0_allomenv">
+                <PhoneticShape>cýý</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="any_allomenv"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>W_allomenv</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_class-union_union" partOfSpeech="v_class-union_union">
+            <Allomorphs>
+              <Allomorph id="r0a_class-union_union">
+                <PhoneticShape>e</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_class-union_union</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_class-union_union" partOfSpeech="v_class-union_union">
+            <Allomorphs>
+              <Allomorph id="r1a_class-union_union">
+                <PhoneticShape>β</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_class-union_union</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_class-union_union" partOfSpeech="v_class-union_union">
+            <Allomorphs>
+              <Allomorph id="r2a_class-union_union">
+                <PhoneticShape>βe</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_class-union_union</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_two-suffixes_union" partOfSpeech="v_two-suffixes_union">
+            <Allomorphs>
+              <Allomorph id="r0a_two-suffixes_union">
+                <PhoneticShape>u</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_two-suffixes_union</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_two-suffixes_union" partOfSpeech="v_two-suffixes_union">
+            <Allomorphs>
+              <Allomorph id="r1a_two-suffixes_union">
+                <PhoneticShape>ui</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_two-suffixes_union</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_two-suffixes_union" partOfSpeech="v_two-suffixes_union">
+            <Allomorphs>
+              <Allomorph id="r2a_two-suffixes_union">
+                <PhoneticShape>αu</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_two-suffixes_union</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

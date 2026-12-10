@@ -250,22 +250,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
     intended: "NU0+R0+SU1|+?spaa; NU0+R0+SU1|+?spaa"
-  - case: edge-cases/metathesis-middle-context-boundary-right-to-left
-    word: "tps"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "ljk"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: its analysis has kept the middle context since sillsdev/machine#620 fixed #619, and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "R0+PRE|tp+?s"
-  - case: edge-cases/metathesis-middle-context-boundary-right-to-left
-    word: "tp+s"
+    reason: "Cell rtlmiddle (letters a→h, p→j, s→k, t→l here, so the signatures and rows below spell them so). The reference gives no parse: its analysis has kept the middle context since sillsdev/machine#620 fixed #619, and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "R0_rtlmiddle+PRE_rtlmiddle|lj+?k"
+  - case: edge-cases/metathesis-boundary-null-prefix
+    word: "lj+k"
     kind: reference-defect
     ref: "sillsdev/machine#649"
     ref_type: issue
     affects: engine
-    reason: "The reference gives no parse: its analysis has kept the middle context since sillsdev/machine#620 fixed #619, and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
-    intended: "R0+PRE|tp+?s"
+    reason: "Cell rtlmiddle (letters a→h, p→j, s→k, t→l here, so the signatures and rows below spell them so). The reference gives no parse: its analysis has kept the middle context since sillsdev/machine#620 fixed #619, and its right-to-left synthesis hands the skipped boundary between the middle segment p and the later switch t to t's group, so only s moves (pts, p+ts); its leftToRightIterative control synthesises tps, as both candidate Machine fixes do (sillsdev/machine#649, open). The intended signature R0+PRE|tp+?s is derived (morph order and boundary position from the C# source), not observed: no engine run prints it, and the leftToRightIterative control cannot parse tps. Intended answer as stated by the row's author, not rerun against a fixed build."
+    intended: "R0_rtlmiddle+PRE_rtlmiddle|lj+?k"
   - case: edge-cases/discontinuous-morph-environment
     word: "zuexbu"
     kind: reference-defect

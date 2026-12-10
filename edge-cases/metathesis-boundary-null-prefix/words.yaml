@@ -7,9 +7,26 @@
 # Control: the same grammar with both rules leftToRightIterative (hc-conformance self-check, d492d100) parses ts, t+s as t+?s, gf, g+f as g+?f, and gives +ts, +gf no parse; that is the answer status.yaml records as intended for the right-to-left rows (sillsdev/machine#649).
 #
 # Cell rtlcontext (folded from metathesis-boundary-context-left-right-to-left, fpc#74, wave-2026-12-10): letters a→ð, b→ñ, d→ò, f→ó, g→ô, h→õ, j→ö, k→ø, l→ù, p→ú, s→û, t→ü, ids suffixed _rtlcontext. The text below is its own header, in its own letters' source spelling.
+#
+# Cell rtlmiddle (folded from metathesis-middle-context-boundary-right-to-left, fpc#177): letters a→h, p→j, s→k, t→l, ids suffixed _rtlmiddle. The text below is its own header, in its own letters' source spelling.
+# A right-to-left metathesis rule s p t -> t p s with a middle segment p, over the prefix sp+ and the root t: the prefix boundary lies between p and the later switch t.
+# The reference gives no parse to any swapped word, and since sillsdev/machine#620 fixed #619 that is no longer because analysis drops the middle context (see edge-cases/metathesis-swap-then-gap); the no-parse is #649 (right-to-left synthesis), so these rows say nothing about its synthesis.
+# Synthesis is the evidence for status.yaml (sillsdev/machine#649): hc.dll's Morpher.GenerateWords (d492d100) gives PRE+R0 the surface pts with the rule rightToLeftIterative and tps with the leftToRightIterative control; boundaries are not printed.
+# Why the boundary lies where it does: right to left, TraversalMethodBase.Advance (282-291) hands the skipped boundary between p and t to t's group, and SynthesisMetathesisRuleSpec.ApplyRhs (112-113, MoveNodesAfter) moves only segments, so only s moves: p+ts. The left-to-right control and both candidate Machine fixes give tp+s.
+# The intended answer in status.yaml is tp+s (hand-derived morph order, as in edge-cases/metathesis-boundary-null-prefix).
+#
+# Cell allomenv (folded from metathesis-allomorph-env-after-swap, fpc#177): letters a→ý, p→þ, s→ÿ, t→c, ids suffixed _allomenv. The text below is its own header, in its own letters' source spelling.
+#
+# Cell union (folded from metathesis-segment-class-union, fpc#177): letters a→e, b→i, d→u, f→y, g→α, p→β, s→γ, t→δ, ids suffixed _union. The text below is its own header, in its own letters' source spelling.
 language: MetathesisBoundaryNullPrefix
 requires:
   - phonology
+inspired_by:
+  - synthetic metathesis rule with a middle segment (not modeling any real language)
+sources:
+  - sillsdev/machine#649
+  - 'sillsdev/machine#619 (fixed by #620)'
+  - FieldWorks HCLoader.LoadMetathesisRule (switches and middle context, Direction), HCLoader.LoadAffixProcessRule (prefix sp+)
 words:
   - word: t
     note: '[cell nullprefix] Root t, with or without the null prefix ^0+, which has no segment.'
@@ -1030,3 +1047,451 @@ words:
     expect_fail: true
     exercises:
       - MetathesisRule > boundary in the switch context
+  - word: l
+    note: '[cell rtlmiddle] Root t alone: no prefix, so there is no s p t to swap.'
+    parses:
+      - signature: R0_rtlmiddle|l
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: h
+    note: '[cell rtlmiddle] Root a alone.'
+    parses:
+      - signature: R1_rtlmiddle|h
+        rules: []
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: kjh
+    note: '[cell rtlmiddle] Prefix sp+ on root a: the rule needs a t after p, so nothing swaps.'
+    parses:
+      - signature: PRE_rtlmiddle+R1_rtlmiddle|kj+?h
+        rules:
+          - PRE_rtlmiddle
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: kj+h
+    note: '[cell rtlmiddle] The same with the boundary written.'
+    parses:
+      - signature: PRE_rtlmiddle+R1_rtlmiddle|kj+?h
+        rules:
+          - PRE_rtlmiddle
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: jlk
+    note: '[cell rtlmiddle] The surface the reference synthesises for PRE+R0 (hc.dll GenerateWords gives pts right to left): only s moves. The reference gives no parse (machine#649; analysis has kept the middle context since #620); a fixed Machine swaps both switches and gives tps, so pts has no parse there either.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: j+lk
+    note: '[cell rtlmiddle] The swapped surface with the boundary moved ahead of s, where the reference''s synthesis leaves it (p+ts; derived from the C# source, since hc.dll prints no boundaries and only pts was observed). The reference gives no parse (machine#649; #619 was fixed by #620); a fixed Machine gives none (machine#649).'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: ljk
+    note: '[cell rtlmiddle] The swap with the boundary left out. The reference gives no parse (machine#649; #619 was fixed by #620); status.yaml records the intended answer (machine#649): a fixed Machine gives PRE+R0 with the surface t p + s.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: lj+k
+    note: '[cell rtlmiddle] The swap with the boundary between p and s, as the left-to-right control and both candidate Machine fixes give. The reference gives no parse (machine#649; #619 was fixed by #620); status.yaml records the intended answer (machine#649).'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: +jlk
+    note: '[cell rtlmiddle] A leading boundary: no parse.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: +ljk
+    note: '[cell rtlmiddle] A leading boundary: no parse.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > right-to-left application
+  - word: cý
+    note: '[cell allomenv] Root ta alone: no prefix, so no swap, and the word-final right environment holds.'
+    parses:
+      - signature: Z_allomenv|cý
+        rules: []
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: cÿý
+    note: '[cell allomenv] Prefix s then root ta: the rule swaps s and t, so the root''s range runs t..a and wraps the prefix. C# reads Range.End.Next from the end of that range, finds the word end, and the required word-final environment holds.'
+    parses:
+      - signature: Z_allomenv+PRE_allomenv|c+?ÿý
+        rules:
+          - PRE_allomenv
+          - pr1_allomenv
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: c+ÿý
+    note: '[cell allomenv] The same surface with the boundary written; the boundary stays between the swapped segments.'
+    parses:
+      - signature: Z_allomenv+PRE_allomenv|c+?ÿý
+        rules:
+          - PRE_allomenv
+          - pr1_allomenv
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: ÿcý
+    note: '[cell allomenv] Never a surface: the obligatory rule rewrites st to ts, and C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: cýý
+    note: '[cell allomenv] Root taa alone: its required right environment needs a segment after the root, and nothing follows, so C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: cÿýý
+    note: '[cell allomenv] Prefix s then root taa after the swap: the required right environment needs a segment after the root''s range, and the range runs to the word end (past the wrapped prefix), so C# rejects it. An engine that ends the root at t sees the prefix there and wrongly accepts.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: cÿýþ
+    note: '[cell allomenv] Root ta followed by p: the required word-final environment fails, so C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: ÿþ
+    note: '[cell allomenv] Prefix s then root p: p is not a switch target, so nothing swaps (PRE+Y).'
+    parses:
+      - signature: PRE_allomenv+Y_allomenv|ÿ+?þ
+        rules:
+          - PRE_allomenv
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: þ
+    note: '[cell allomenv] Root p alone.'
+    parses:
+      - signature: Y_allomenv|þ
+        rules: []
+    exercises:
+      - MetathesisRule > allomorph environment after the swap
+  - word: e
+    note: '[cell union] [cell class-union] R0 is underlying a; nothing swaps: C# gives R0|a.'
+    parses:
+      - signature: R0_class-union_union|e
+        rules: []
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: β
+    note: '[cell union] [cell class-union] R1 is underlying p; nothing swaps: C# gives R1|p.'
+    parses:
+      - signature: R1_class-union_union|β
+        rules: []
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eβ
+    note: '[cell union] [cell class-union] R2 is underlying pa; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives R2|ap.'
+    parses:
+      - signature: R2_class-union_union|eβ
+        rules:
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eeβ
+    note: '[cell union] [cell class-union] R0+SUF is underlying a+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives SUF+R0|a+?ap.'
+    parses:
+      - signature: SUF_class-union_union+R0_class-union_union|e+?eβ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eββ
+    note: '[cell union] [cell class-union] R1+SUF is underlying p+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives SUF+R1|a+?pp.'
+    parses:
+      - signature: SUF_class-union_union+R1_class-union_union|e+?ββ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eβeβ
+    note: '[cell union] [cell class-union] R2+SUF is underlying pa+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives R2+SUF|ap+?ap.'
+    parses:
+      - signature: R2_class-union_union+SUF_class-union_union|eβ+?eβ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: e+eβ
+    note: '[cell union] [cell class-union] R0+SUF is underlying a+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives SUF+R0|a+?ap.'
+    parses:
+      - signature: SUF_class-union_union+R0_class-union_union|e+?eβ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: e+ββ
+    note: '[cell union] [cell class-union] R1+SUF is underlying p+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives SUF+R1|a+?pp.'
+    parses:
+      - signature: SUF_class-union_union+R1_class-union_union|e+?ββ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eβ+eβ
+    note: '[cell union] [cell class-union] R2+SUF is underlying pa+ap; the class {s,t} matches the union of its members'' features, f and g with either value, so every segment matches it and the rule swaps it with a following a: C# gives R2+SUF|ap+?ap.'
+    parses:
+      - signature: R2_class-union_union+SUF_class-union_union|eβ+?eβ
+        rules:
+          - SUF_class-union_union
+          - pr0_class-union_union
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: ee+β
+    note: '[cell union] [cell class-union] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: eβe
+    note: '[cell union] [cell class-union] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: ee
+    note: '[cell union] [cell class-union] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: βe
+    note: '[cell union] [cell class-union] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: βeeβ
+    note: '[cell union] [cell class-union] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > segment-class union in the switch
+  - word: u
+    note: '[cell union] [cell two-suffixes] R0 is underlying p; nothing swaps: C# gives R0|p.'
+    parses:
+      - signature: R0_two-suffixes_union|u
+        rules: []
+    exercises:
+      - MetathesisRule
+  - word: ui
+    note: '[cell union] [cell two-suffixes] R1 is underlying pa; nothing swaps: C# gives R1|pa.'
+    parses:
+      - signature: R1_two-suffixes_union|ui
+        rules: []
+    exercises:
+      - MetathesisRule
+  - word: αu
+    note: '[cell union] [cell two-suffixes] R2 is underlying tp; nothing swaps: C# gives R2|tp.'
+    parses:
+      - signature: R2_two-suffixes_union|αu
+        rules: []
+    exercises:
+      - MetathesisRule
+  - word: uiy
+    note: '[cell union] [cell two-suffixes] R0+SA is underlying p+as; nothing swaps: C# gives R0+SA|p+?as.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union|u+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: uαi
+    note: '[cell union] [cell two-suffixes] R0+ST is underlying p+ta; nothing swaps: C# gives R0+ST|p+?ta.'
+    parses:
+      - signature: R0_two-suffixes_union+ST_two-suffixes_union|u+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: uiiy
+    note: '[cell union] [cell two-suffixes] R1+SA is underlying pa+as; nothing swaps: C# gives R1+SA|pa+?as.'
+    parses:
+      - signature: R1_two-suffixes_union+SA_two-suffixes_union|ui+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: uiαi
+    note: '[cell union] [cell two-suffixes] R1+ST is underlying pa+ta; nothing swaps: C# gives R1+ST|pa+?ta.'
+    parses:
+      - signature: R1_two-suffixes_union+ST_two-suffixes_union|ui+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: αuiy
+    note: '[cell union] [cell two-suffixes] R2+SA is underlying tp+as; nothing swaps: C# gives R2+SA|tp+?as.'
+    parses:
+      - signature: R2_two-suffixes_union+SA_two-suffixes_union|αu+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: αuαi
+    note: '[cell union] [cell two-suffixes] R2+ST is underlying tp+ta; nothing swaps: C# gives R2+ST|tp+?ta.'
+    parses:
+      - signature: R2_two-suffixes_union+ST_two-suffixes_union|αu+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: u+iy
+    note: '[cell union] [cell two-suffixes] R0+SA is underlying p+as; nothing swaps: C# gives R0+SA|p+?as.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union|u+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: u+αi
+    note: '[cell union] [cell two-suffixes] R0+ST is underlying p+ta; nothing swaps: C# gives R0+ST|p+?ta.'
+    parses:
+      - signature: R0_two-suffixes_union+ST_two-suffixes_union|u+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: ui+iy
+    note: '[cell union] [cell two-suffixes] R1+SA is underlying pa+as; nothing swaps: C# gives R1+SA|pa+?as.'
+    parses:
+      - signature: R1_two-suffixes_union+SA_two-suffixes_union|ui+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: ui+αi
+    note: '[cell union] [cell two-suffixes] R1+ST is underlying pa+ta; nothing swaps: C# gives R1+ST|pa+?ta.'
+    parses:
+      - signature: R1_two-suffixes_union+ST_two-suffixes_union|ui+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: αu+iy
+    note: '[cell union] [cell two-suffixes] R2+SA is underlying tp+as; nothing swaps: C# gives R2+SA|tp+?as.'
+    parses:
+      - signature: R2_two-suffixes_union+SA_two-suffixes_union|αu+?iy
+        rules:
+          - SA_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: αu+αi
+    note: '[cell union] [cell two-suffixes] R2+ST is underlying tp+ta; nothing swaps: C# gives R2+ST|tp+?ta.'
+    parses:
+      - signature: R2_two-suffixes_union+ST_two-suffixes_union|αu+?αi
+        rules:
+          - ST_two-suffixes_union
+    exercises:
+      - MetathesisRule
+  - word: uiαyi
+    note: '[cell union] [cell two-suffixes] R0+SA+ST is underlying p+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R0+SA+ST|p+?at+?sa.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|u+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: u+iα+yi
+    note: '[cell union] [cell two-suffixes] R0+SA+ST is underlying p+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R0+SA+ST|p+?at+?sa.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|u+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: u+iαyi
+    note: '[cell union] [cell two-suffixes] R0+SA+ST is underlying p+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R0+SA+ST|p+?at+?sa.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|u+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: uiα+yi
+    note: '[cell union] [cell two-suffixes] R0+SA+ST is underlying p+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R0+SA+ST|p+?at+?sa.'
+    parses:
+      - signature: R0_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|u+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: uiiαyi
+    note: '[cell union] [cell two-suffixes] R1+SA+ST is underlying pa+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R1+SA+ST|pa+?at+?sa.'
+    parses:
+      - signature: R1_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|ui+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: ui+iα+yi
+    note: '[cell union] [cell two-suffixes] R1+SA+ST is underlying pa+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R1+SA+ST|pa+?at+?sa.'
+    parses:
+      - signature: R1_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|ui+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: αu+iα+yi
+    note: '[cell union] [cell two-suffixes] R2+SA+ST is underlying tp+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R2+SA+ST|tp+?at+?sa.'
+    parses:
+      - signature: R2_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|αu+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: αu+iαyi
+    note: '[cell union] [cell two-suffixes] R2+SA+ST is underlying tp+as+ta; the rule swaps the s of +as with the t of +ta across their boundary, so the root and both suffixes stay in order: C# gives R2+SA+ST|tp+?at+?sa.'
+    parses:
+      - signature: R2_two-suffixes_union+SA_two-suffixes_union+ST_two-suffixes_union|αu+?iα+?yi
+        rules:
+          - SA_two-suffixes_union
+          - ST_two-suffixes_union
+          - pr0_two-suffixes_union
+        exercises:
+          - MetathesisRule
+  - word: uiyαi
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: u+iy+αi
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: uiy+αi
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: uiαy+i
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: uαiy
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
+  - word: αuiαy
+    note: '[cell union] [cell two-suffixes] C# rejects it.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule
