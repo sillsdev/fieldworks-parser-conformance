@@ -152,7 +152,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-compound-singleton-junction-deletion` | core | carries CompoundingRule > junction phonology |
 | `edge-cases/spelling-coverage-compound-singleton-quote-segment` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots` | extended |  |
-| `edge-cases/standalone-combining-mark` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
+| `edge-cases/standalone-combining-mark` | core | FieldWorks witness; carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
 | `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
