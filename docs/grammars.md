@@ -74,7 +74,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/deletion-elsewhere-pair-root-recovery` | regression | only test case citing machine#655 |
 | `edge-cases/deletion-reduplication-exception-composite` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/deletion-reinserted-feature-unapply` | extended |  |
-| `edge-cases/diacritic-segments` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments |
+| `edge-cases/diacritic-segments` | core | FieldWorks witness; carries MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `edge-cases/discontinuous-morph-environment` | regression | exception in status.yaml |
 | `edge-cases/disjunctive-recheck` | core | carries Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by environment |
 | `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
@@ -108,7 +108,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/iterative-epenthesis-cascade` | extended |  |
 | `edge-cases/lexical-lookup-sibling-allomorphs` | regression | exception in status.yaml; only test case citing ?#627, machine#627, pangloss#882 |
 | `edge-cases/literal-hash-affix-context` | extended |  |
-| `edge-cases/loader-pattern-shapes` | core | carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
+| `edge-cases/loader-pattern-shapes` | core | FieldWorks witness; carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
 | `edge-cases/merge-then-metathesis` | core | carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > allomorph environment after the swap, MetathesisRule > boundary between the switched segments, MetathesisRule > boundary in the switch context, MetathesisRule > morph order across the switch, MetathesisRule > null prefix, MetathesisRule > segment-class union in the switch |
 | `edge-cases/metathesis-context-and-middle-restored-optional` | core | carries MetathesisRule > interaction with a rewrite rule |
@@ -167,7 +167,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/zero-width-morpheme-identity` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix, Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile; carries MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
-| `languages/suffixing-evidential-adjacency-chain` | core | language profile |
+| `languages/suffixing-evidential-adjacency-chain` | core | language profile; FieldWorks witness |
 | `languages/suffixing-extension-slot-ordering` | core | language profile |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
 | `languages/templatic-root-modification` | core | language profile; carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
