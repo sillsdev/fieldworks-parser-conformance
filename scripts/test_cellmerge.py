@@ -246,7 +246,10 @@ class Gaps(unittest.TestCase):
             path = os.path.join(suite, "edge-cases", name, "grammar.xml")
             with open(path, encoding="utf-8") as f:
                 text = f.read()
-            text = text.replace("</PartsOfSpeech>", "</PartsOfSpeech>" + extra, 1)
+            if extra.startswith("<CharacterDefinitionTable"):  # DTD position: after the features, before Strata
+                text = text.replace("<Strata>", extra + "<Strata>", 1)
+            else:
+                text = text.replace("</PartsOfSpeech>", "</PartsOfSpeech>" + extra, 1)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
         c.main([suite, out, "L", "surv:one", "abs:two"])
@@ -301,6 +304,41 @@ class Gaps(unittest.TestCase):
         t = root.find("Language/CharacterDefinitionTable")
         self.assertEqual([x.tag for x in t], ["Name", "SegmentDefinitions", "BoundaryDefinitions"])
         self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["bPlus"])
+
+    TABLE = ('<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>'
+             '<SegmentDefinition id="{seg}"><Representations><Representation>a</Representation></Representations>'
+             '</SegmentDefinition></SegmentDefinitions>{b}</CharacterDefinitionTable>')
+    BOUND = ('<BoundaryDefinitions><BoundaryDefinition id="{bid}"><Representations><Representation>+</Representation>'
+             '</Representations></BoundaryDefinition></BoundaryDefinitions>')
+    PFS = ('<PhonologicalFeatureSystem><SymbolicFeature id="fid"><Name>id</Name><Symbols><Symbol id="sZ">z</Symbol></Symbols>'
+           '</SymbolicFeature></PhonologicalFeatureSystem>')
+
+    def test_boundary_id_equal_to_a_survivor_id_is_refused_naming_it_and_suggesting_sepb(self):
+        surv = self.TABLE.format(seg="cA", b="")
+        absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="cA"))
+        with self.assertRaises(SystemExit) as cm:
+            self.merge_with(surv, absd)
+        self.assertIn("cA", str(cm.exception))
+        self.assertIn("SEPB=1", str(cm.exception))
+
+    def test_sepb_renames_a_boundary_in_a_created_boundary_container(self):
+        surv = self.TABLE.format(seg="cA", b="")
+        absd = self.TABLE.format(seg="cB", b=self.BOUND.format(bid="cA"))
+        os.environ["SEPB"] = "1"
+        self.addCleanup(os.environ.pop, "SEPB", None)
+        root = self.merge_with(surv, absd)
+        self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["cA_two"])
+        ids = [e.get("id") for e in root.iter() if e.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_survivor_segments_and_classes_get_the_cell_feature_when_the_feature_system_was_created(self):
+        nc = '<NaturalClasses><FeatureNaturalClass id="ncA"><Name>A</Name></FeatureNaturalClass></NaturalClasses>'
+        surv = self.TABLE.format(seg="cA", b="") + nc
+        root = self.merge_with(surv, self.PFS)
+        seg = root.find(".//SegmentDefinition[@id='cA']")
+        self.assertEqual([(v.get("feature"), v.get("symbolValues")) for v in seg.findall("FeatureValue")], [("cell", "cell_one")])
+        cls = root.find(".//FeatureNaturalClass[@id='ncA']")
+        self.assertEqual([(v.get("feature"), v.get("symbolValues")) for v in cls.findall("FeatureValue")], [("cell", "cell_one")])
 
     def test_phonological_rules_in_both_cells_join_one_container(self):
         prd = '<PhonologicalRuleDefinitions><PhonologicalRule id="p1"><Name>p</Name></PhonologicalRule></PhonologicalRuleDefinitions>'

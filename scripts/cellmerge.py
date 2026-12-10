@@ -398,6 +398,17 @@ def main(argv=None):
                         f"a grammar runs with one set of morpher settings, so the cells cannot be merged")
                 front["morpher"] = w["morpher"]
             merge(merged, cell)
+    seen, dup = set(), []
+    for x in merged.iter():
+        i = x.get("id")
+        if i and i in seen and i not in dup:
+            dup.append(i)
+        seen.add(i)
+    if dup:
+        raise SystemExit(
+            f"cellmerge: the merged grammar holds the id(s) {', '.join(dup)} more than once; a boundary id is shared by "
+            f"every cell unless SEPB=1, so a boundary of one cell that is named like another element clashes. "
+            f"Run with SEPB=1 so each cell keeps its own boundaries")
     variants = merge_variants(specs, cell_variants)
     if variants:
         front["variants"] = variants
