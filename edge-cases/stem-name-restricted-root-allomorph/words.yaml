@@ -1,128 +1,226 @@
-# Rows kapat to mopat were added on 2026-11-27 from the C# self-check at sillsdev/machine ba6dfa10 (hc-conformance --propose); the earlier rows are from the oracle named below.
-# The grammar gained a second region (num=pl) on snP1, a second stem name snP2 (pers=1), mrPlural, mrNeedsP (requiredStemName snP1) and the entry mop. HCLoader.cs loads every non-empty region of a stem name and writes requiredStemName on a derivational rule (LoadDerivAffixProcessRule). None of the earlier words changed.
-# Oracle: pangloss (`pg_parse::Morpher`, driven directly via a temporary probe test -- see
-# STAGING.md's "Verification" section), NOT the C# founding oracle. Signatures below are
-# transcribed verbatim from that run, not hand-derived.
-
 language: StemNameRestrictedRootAllomorph
-inspired_by: ["synthetic principal-parts / stem-alternation probe (not modeling any real language)"]
+inspired_by:
+  - synthetic principal-parts / stem-alternation probe (not modeling any real language)
+  - a FieldWorks stem with a stem-named allomorph, an unnamed allomorph and a second stem-named allomorph
+  - synthetic stem name whose region holds two features (not modeling any real language)
 sources:
-  - "rust/crates/pg-foma/src/capability.rs, CharacteristicKind::StemName's own doc"
+  - rust/crates/pg-foma/src/capability.rs, CharacteristicKind::StemName's own doc
+  - sillsdev/motif#1177
+  - FieldWorks HCLoader.cs LoadLanguage (stem names, 219-238), LoadRootAllomorph (stem name on an allomorph, 880-882)
 requires: []
+fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One stem entry (Src/LexText/ParserCore/HCLoader.cs LoadRootAllomorph) with three MoStemAllomorph forms: kap and tim each carry a StemNameRA of a stem name that has one non-empty region (pers=1, pers=2; HCLoader.cs loads a stem name only with a non-empty region), and tam carries none. LoadRootAllomorph writes each stem name onto its RootAllomorph. | Read from HCLoader.cs, not witnessed by a project. A stem name loads one region per non-empty feature structure of the stem name (HCLoader.cs 223-229), and a feature structure may hold several features, so the region is one structure with case and num. The root allomorph''s StemNameRA becomes Allomorph.StemName (880-882). The suffixes are derivational affix rules with an output head feature.'
 words:
   - word: tam
-    note: The unrestricted default allomorph, bare -- no featPers assigned at all, which is outside snP1's region, so the excluded-match check is satisfied trivially.
+    note: '[cell restricted] The unrestricted default allomorph, bare -- no featPers assigned at all, which is outside snP1''s region, so the excluded-match check is satisfied trivially.'
     parses:
-      - signature: "ROOT|tam"
+      - signature: ROOT|tam
         gloss: root
         rules: []
         exercises:
-          - "Stem names"
-
+          - Stem names
   - word: kap
-    note: >-
-      THE distinguishing row: the stemName="snP1" allomorph, bare -- its region requires
-      featPers=1 to be ASSIGNED, but a bare form has no person feature at all, so the
-      required-match fails. Zero parses. An engine that ignores RootAllomorphDef::stem_name
-      entirely (proposes every allomorph unconditionally, per capability.rs's own StemName doc)
-      would wrongly accept this.
+    note: '[cell restricted] THE distinguishing row: the stemName="snP1" allomorph, bare -- its region requires featPers=1 to be ASSIGNED, but a bare form has no person feature at all, so the required-match fails. Zero parses. An engine that ignores RootAllomorphDef::stem_name entirely (proposes every allomorph unconditionally, per capability.rs''s own StemName doc) would wrongly accept this.'
     expect_fail: true
     exercises:
-      - "Stem names"
-
+      - Stem names
   - word: kapom
-    note: The stemName="snP1" allomorph + mrPers1 (assigns featPers=1) -- the word's FS now falls inside snP1's region, so the required-match succeeds.
-    provenance: "capability.rs, CharacteristicKind::StemName's own doc (RootAllomorphDef::stem_name / StemName.IsRequiredMatch)"
+    note: '[cell restricted] The stemName="snP1" allomorph + mrPers1 (assigns featPers=1) -- the word''s FS now falls inside snP1''s region, so the required-match succeeds.'
+    provenance: capability.rs, CharacteristicKind::StemName's own doc (RootAllomorphDef::stem_name / StemName.IsRequiredMatch)
     parses:
-      - signature: "ROOT+PERS1|kapom"
+      - signature: ROOT+PERS1|kapom
         gloss: root-1
-        rules: [mrPers1]
+        rules:
+          - mrPers1
         exercises:
-          - "Stem names"
-
+          - Stem names
   - word: tamom
-    note: >-
-      THE mirror-image distinguishing row: the DEFAULT allomorph + mrPers1 -- featPers=1 now
-      puts the word's FS INSIDE snP1's region, so the default's excluded-match check FAILS (it is
-      valid only outside every declared StemName's region). Zero parses. The same
-      flat-proposal bug would wrongly accept this too, using the wrong allomorph for this
-      person.
+    note: '[cell restricted] THE mirror-image distinguishing row: the DEFAULT allomorph + mrPers1 -- featPers=1 now puts the word''s FS INSIDE snP1''s region, so the default''s excluded-match check FAILS (it is valid only outside every declared StemName''s region). Zero parses. The same flat-proposal bug would wrongly accept this too, using the wrong allomorph for this person.'
     expect_fail: true
     exercises:
-      - "Stem names"
-
+      - Stem names
   - word: tamur
-    note: The default allomorph + mrPers2 (assigns featPers=2) -- outside snP1's region, so the excluded-match check succeeds.
-    provenance: "capability.rs, CharacteristicKind::StemName's own doc (RootAllomorphDef::stem_name / StemName.IsExcludedMatch)"
+    note: '[cell restricted] The default allomorph + mrPers2 (assigns featPers=2) -- outside snP1''s region, so the excluded-match check succeeds.'
+    provenance: capability.rs, CharacteristicKind::StemName's own doc (RootAllomorphDef::stem_name / StemName.IsExcludedMatch)
     parses:
-      - signature: "ROOT+PERS2|tamur"
+      - signature: ROOT+PERS2|tamur
         gloss: root-2
-        rules: [mrPers2]
+        rules:
+          - mrPers2
         exercises:
-          - "Stem names"
-
+          - Stem names
   - word: kapur
-    note: The stemName="snP1" allomorph + mrPers2 -- featPers=2 is outside snP1's region, so the required-match fails (this allomorph is valid only inside its own region).
+    note: '[cell restricted] The stemName="snP1" allomorph + mrPers2 -- featPers=2 is outside snP1''s region, so the required-match fails (this allomorph is valid only inside its own region).'
     expect_fail: true
     exercises:
-      - "Stem names"
-
+      - Stem names
   - word: kapat
-    note: >-
-      The snP1 allomorph with mrPlural (num=pl). The word carries no person, so it is outside snP1's first region,
-      but num=pl is snP1's second region: the allomorph is valid. Only the second region admits it.
+    note: '[cell restricted] The snP1 allomorph with mrPlural (num=pl). The word carries no person, so it is outside snP1''s first region, but num=pl is snP1''s second region: the allomorph is valid. Only the second region admits it.'
     parses:
-      - signature: "ROOT+PLURAL|kapat"
+      - signature: ROOT+PLURAL|kapat
         gloss: root-PLURAL
-        rules: [mrPlural]
-        exercises: ["Stem names"]
-
+        rules:
+          - mrPlural
+        exercises:
+          - Stem names
   - word: tamat
-    note: >-
-      The default allomorph with num=pl: the word is inside snP1's second region, which excludes the default
-      allomorph.
+    note: '[cell restricted] The default allomorph with num=pl: the word is inside snP1''s second region, which excludes the default allomorph.'
     expect_fail: true
-    exercises: ["Stem names"]
-
+    exercises:
+      - Stem names
   - word: kapurat
-    note: >-
-      pers=2 then num=pl: pers=2 is outside the first region but the word is inside the second, so the snP1
-      allomorph is valid. Control: kapur, with pers=2 alone, is refused.
+    note: '[cell restricted] pers=2 then num=pl: pers=2 is outside the first region but the word is inside the second, so the snP1 allomorph is valid. Control: kapur, with pers=2 alone, is refused.'
     parses:
-      - signature: "ROOT+PERS2+PLURAL|kapurat"
+      - signature: ROOT+PERS2+PLURAL|kapurat
         gloss: root-2-PLURAL
-        rules: [mrPers2, mrPlural]
-        exercises: ["Stem names"]
-
+        rules:
+          - mrPers2
+          - mrPlural
+        exercises:
+          - Stem names
   - word: kapak
-    note: >-
-      The snP1 allomorph with mrNeedsP, which requires stem name snP1 and assigns pers=1 (inside the first
-      region).
+    note: '[cell restricted] The snP1 allomorph with mrNeedsP, which requires stem name snP1 and assigns pers=1 (inside the first region).'
     parses:
-      - signature: "ROOT+NEEDSP|kapak"
+      - signature: ROOT+NEEDSP|kapak
         gloss: root-NEEDSP
-        rules: [mrNeedsP]
-        exercises: ["Stem names"]
-
+        rules:
+          - mrNeedsP
+        exercises:
+          - Stem names
   - word: mopom
-    note: >-
-      mop carries snP2, whose one region is pers=1, and mrPers1 puts the word in it. Control for mopak.
+    note: '[cell restricted] mop carries snP2, whose one region is pers=1, and mrPers1 puts the word in it. Control for mopak.'
     parses:
-      - signature: "MOP+PERS1|mopom"
+      - signature: MOP+PERS1|mopom
         gloss: mop-1
-        rules: [mrPers1]
-        exercises: ["Stem names"]
-
+        rules:
+          - mrPers1
+        exercises:
+          - Stem names
   - word: mopak
-    note: >-
-      The word is inside snP2's region, so mop is valid by itself, but mrNeedsP requires stem name snP1 and mop
-      carries snP2: only requiredStemName refuses it.
+    note: '[cell restricted] The word is inside snP2''s region, so mop is valid by itself, but mrNeedsP requires stem name snP1 and mop carries snP2: only requiredStemName refuses it.'
     expect_fail: true
-    blocked_by: [mrNeedsP]
-    exercises: ["Stem names"]
-
+    blocked_by:
+      - mrNeedsP
+    exercises:
+      - Stem names
   - word: mopat
-    note: >-
-      num=pl is not in snP2's only region (pers=1), so mop is refused.
+    note: '[cell restricted] num=pl is not in snP2''s only region (pers=1), so mop is refused.'
     expect_fail: true
-    exercises: ["Stem names"]
+    exercises:
+      - Stem names
+  - word: sdh
+    note: '[cell elsewhere] Bare root: tam is outside both stem-name regions (no person assigned), so the elsewhere form is valid. kap and tim need their region.'
+    parses:
+      - signature: ROOT_elsewhere|sdh
+        gloss: root
+        rules: []
+        exercises:
+          - Stem names
+  - word: sfh
+    note: '[cell elsewhere] Bare root: tim requires person 2 and none is assigned, so tim is refused.'
+    expect_fail: true
+    exercises:
+      - Stem names
+  - word: gdljh
+    note: '[cell elsewhere] kap with mrPers1 (person 1): inside snP1, so kap is valid.'
+    parses:
+      - signature: ROOT_elsewhere+PERS1_elsewhere|gdljh
+        gloss: root-1
+        rules:
+          - mrPers1_elsewhere
+        exercises:
+          - Stem names
+  - word: sdhjh
+    note: '[cell elsewhere] tam with mrPers1: the word is inside snP1, which excludes the unnamed form.'
+    expect_fail: true
+    exercises:
+      - Stem names > elsewhere allomorph
+  - word: sfhvq
+    note: '[cell elsewhere] The point of the case: tim with mrPers2 (person 2) is inside snP2. The earlier unnamed tam is excluded there, so it does not block tim.'
+    parses:
+      - signature: ROOT_elsewhere+PERS2_elsewhere|sfhvq
+        gloss: root-2
+        rules:
+          - mrPers2_elsewhere
+        exercises:
+          - Stem names > elsewhere allomorph
+  - word: sdhvq
+    note: '[cell elsewhere] tam with mrPers2: the word is inside snP2, which excludes the unnamed form; tam+ur has no parse.'
+    expect_fail: true
+    exercises:
+      - Stem names > elsewhere allomorph
+  - word: gdlvq
+    note: '[cell elsewhere] kap with mrPers2: outside snP1, so kap is refused.'
+    expect_fail: true
+    exercises:
+      - Stem names
+  - word: sfhjh
+    note: '[cell elsewhere] tim with mrPers1: outside snP2, so tim is refused.'
+    expect_fail: true
+    exercises:
+      - Stem names
+  - word: zw
+    note: '[cell multifeature] Bare root, the default allomorph. The word has no case and no num, so it is outside the region and the default is valid.'
+    parses:
+      - signature: KA_multifeature|zw
+        rules: []
+    exercises:
+      - Stem names > multi-feature region
+  - word: zâx
+    note: '[cell multifeature] Bare root, the allomorph that names the stem name. The word has neither feature, so it is outside the region and the required match fails.'
+    expect_fail: true
+    exercises:
+      - Stem names > multi-feature region
+  - word: zwà
+    note: '[cell multifeature] Suffix assigns case=gen only. The word holds one of the region''s two features.'
+    parses:
+      - signature: KA_multifeature+GEN_multifeature|zwà
+        rules:
+          - mrGen_multifeature
+    exercises:
+      - Stem names > multi-feature region
+  - word: zâxà
+    note: '[cell multifeature] The stem-named allomorph with the case=gen suffix. The word holds one of the region''s two features, which is not inside the region, so the required match fails. Zero parses.'
+    expect_fail: true
+    exercises:
+      - Stem names > multi-feature region
+  - word: zwá
+    note: '[cell multifeature] Suffix assigns num=pl only. The word holds the other of the region''s two features.'
+    parses:
+      - signature: KA_multifeature+PL_multifeature|zwá
+        rules:
+          - mrPl_multifeature
+    exercises:
+      - Stem names > multi-feature region
+  - word: zâxá
+    note: '[cell multifeature] The stem-named allomorph with the num=pl suffix. The word holds the other of the region''s two features, which is not inside the region either, so the required match fails. Zero parses.'
+    expect_fail: true
+    exercises:
+      - Stem names > multi-feature region
+  - word: zwàá
+    note: '[cell multifeature] Both suffixes, case=gen then num=pl. The word holds both features of the region, so the default allomorph is excluded. Zero parses.'
+    expect_fail: true
+    exercises:
+      - Stem names > multi-feature region
+  - word: zâxàá
+    note: '[cell multifeature] The stem-named allomorph with both suffixes, case=gen then num=pl. The word holds both features of the region.'
+    parses:
+      - signature: KA_multifeature+GEN_multifeature+PL_multifeature|zâxàá
+        rules:
+          - mrGen_multifeature
+          - mrPl_multifeature
+    exercises:
+      - Stem names > multi-feature region
+  - word: zwáà
+    note: '[cell multifeature] Both suffixes in the other order, num=pl then case=gen. The word holds both features of the region, so the default allomorph is excluded. Zero parses.'
+    expect_fail: true
+    exercises:
+      - Stem names > multi-feature region
+  - word: zâxáà
+    note: '[cell multifeature] The stem-named allomorph with both suffixes in the other order.'
+    parses:
+      - signature: KA_multifeature+PL_multifeature+GEN_multifeature|zâxáà
+        rules:
+          - mrPl_multifeature
+          - mrGen_multifeature
+    exercises:
+      - Stem names > multi-feature region
