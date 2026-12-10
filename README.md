@@ -3,7 +3,7 @@
 **One suite of grammars, words and expected parses, so every FieldWorks parser engine can prove it gives the same answers.**
 A linguist's project should parse a word the same way whichever engine runs it. This suite checks that it does.
 
-**148 conformance grammars** (6 languages, 142 edge cases) · **18 stress grammars** · **34 FieldWorks witnesses**
+**147 conformance grammars** (6 languages, 141 edge cases) · **18 stress grammars** · **34 FieldWorks witnesses**
 
 > **Provenance note.** The HermitCrab build behind every expected result is the one commit in `reference.commit`, the tip of
 > unmerged machine PR #615 (`hermitcrab-conformance-runner`), stacked on #500 and #556. Once those PRs land, re-point that one file
