@@ -106,7 +106,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/lexical-lookup-sibling-allomorphs` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/literal-hash-affix-context` | extended |  |
 | `edge-cases/loader-pattern-shapes` | core | FieldWorks witness; carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
-| `edge-cases/merge-subrules-pos-template` | extended |  |
+| `edge-cases/merge-subrules-pos-template` | core | FieldWorks witness |
 | `edge-cases/merge-then-metathesis` | core | FieldWorks witness; carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > allomorph environment after the swap, MetathesisRule > boundary between the switched segments, MetathesisRule > boundary in the switch context, MetathesisRule > morph order across the switch, MetathesisRule > null prefix, MetathesisRule > segment-class union in the switch |
 | `edge-cases/metathesis-context-and-middle-restored-optional` | core | carries MetathesisRule > interaction with a rewrite rule |

@@ -30,7 +30,7 @@ not belong here, however expressible it is in the XML and however well an engine
   it, or never writes it), and against [PROTOCOL.md](PROTOCOL.md) section 9.
 - The standard is the round trip: a real FieldWorks project, put through the loader, yields the grammar. Reading
   the loader source is weaker evidence. A test case's producibility is a claim read from the loader until it has a
-  FieldWorks witness (section 3), and only the 33 test cases that carry one are certified today (four of them, `affix-edge-environments`, `bantu-extension-chain`,
+  FieldWorks witness (section 3), and only the 34 test cases that carry one are certified today (four of them, `affix-edge-environments`, `bantu-extension-chain`,
   `prefix-class-density` and `required-template-slot`, are stress test cases; the other 14 stress test cases have none). Say which of the two you are relying on in the pull request.
 - If the grammar needs a construct in that table, stop. Rewrite the grammar without it or do not add it.
   There is no flag to set: `fieldworks_producible` is not a `words.yaml` key, and the consuming engines' gates fail
