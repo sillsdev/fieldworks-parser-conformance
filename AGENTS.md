@@ -115,6 +115,7 @@ own copy; none of these files is read from a checkout of this repository.
 |---|---|
 | `dead-rules-allowed.tsv` | a test case declares a rule on purpose that no word exercises (add a row with the reason), or a word now exercises an allowed rule (delete the row). |
 | `unused-allowed.tsv` | a grammar element no word reaches stays on purpose (add a row with the reason; kinds and tests in `scripts/check_unused.py`), or a word now reaches it or it is gone (delete the row). A `LEFTOVER` row is a to-do, not a defence. |
+| `duplicate-boundaries-allowed.tsv` | a test case pins the loader's skip of a repeated boundary representation on purpose (add a row with the reason; `scripts/check_boundaries.py`), or it no longer holds one (delete the row). Otherwise a repeat fails the check: FieldWorks cannot load one (LT-22937). |
 | `constructs.txt`, `labels.tsv` | a word needs a behaviour no existing label names: add a child line to `labels.tsv` (with the labels you checked it against), or a construct to `constructs.txt` only when no parent fits. Every word must carry a label. |
 | `fieldworks-writable-shapes.tsv` | the loader census changes (section 1). |
 | `reference.commit` | the reference engine build changes (ADR 0003). |
