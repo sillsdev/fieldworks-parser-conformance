@@ -1,181 +1,460 @@
+# Cell sites (from the fpc branch fix-626-deletion-prune, letters X->H, a->d, b->f, i->g, k->j, n->l, p->m, t->o, ids suffixed _sites). The reference loses root kaniia for the word kana (sillsdev/machine#679, status.yaml); the cell was folded in here as the other deletion test case whose analysis restores optional segments. Its own header, in its own letters' source spelling:
+# Pins sillsdev/PanGloss#626: analysis of a deletion rule must not lose a reading when it skips a site that only
+# holds by stepping over an optional node that synthesis must see. The trigger rule prTrig (X -> 0, last in
+# synthesis) makes analysis insert optional X nodes at every position before prDelB (b -> 0 / C _ C) and
+# prSimP (simultaneous, p -> 0 / V _ and / C _) are un-applied. prDelI (i -> 0 / n _ V) deletes two i's in a
+# row, which analysis restores only through the gaps on each side of an optional X, so a prune that drops one of
+# the two gaps loses root kaniia for kana.
 language: ConvergentDeletionOptionalReduplication
-inspired_by: ["synthetic h-deletion before a consonant feeding CV reduplication and homophonous suffixes (not modeling any real language)"]
-sources: ["sillsdev/machine#653", "PanGloss issue 477", "PanGloss issue 481", "PanGloss PR 480"]
-requires: [phonology]
-fieldworks_producible_notes: >-
-  Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule).
-  The phonological rule is an ordinary deletion (empty output) with a right environment. Undoing it puts an
-  optional h before every consonant, so the reduplication bracket pattern [C^1][V^1] is matched on shapes
-  that carry optional segments inside and between the two copies.
+inspired_by:
+  - synthetic h-deletion before a consonant feeding CV reduplication and homophonous suffixes (not modeling any real language)
+  - synthetic probe (not modeling any real language)
+sources:
+  - sillsdev/machine#653
+  - PanGloss issue 477
+  - PanGloss issue 481
+  - PanGloss PR 480
+  - 'sillsdev/machine PR 655: prune redundant deletion matches in HermitCrab analysis'
+  - FieldWorks HCLoader.LoadRewriteRule (deletion and simultaneous rules), HCLoader.LoadAffixProcessRule (suffix)
+requires:
+  - phonology
+fieldworks_producible_notes: Four derivational suffixes share one form and differ only in category (noun to noun, noun to verb, verb to noun, verb to verb), as FieldWorks writes homophonous derivational affixes (HCLoader.cs LoadDerivAffixProcessRule). The phonological rule is an ordinary deletion (empty output) with a right environment. Undoing it puts an optional h before every consonant, so the reduplication bracket pattern [C^1][V^1] is matched on shapes that carry optional segments inside and between the two copies.
 words:
   - word: kata
-    note: "Root kahta surfaces without its h."
+    note: '[cell redup] Root kahta surfaces without its h.'
     parses:
-      - signature: "KAHTA|kata"
-        rules: [prHDel]
+      - signature: KAHTA|kata
+        rules:
+          - prHDel
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: kakata
-    note: "Reduplication of the root's first CV; the deleted h is restored only inside the stem."
+    note: '[cell redup] Reduplication of the root''s first CV; the deleted h is restored only inside the stem.'
     parses:
-      - signature: "RED+KAHTA|ka+?kata"
-        rules: [prHDel, red]
+      - signature: RED+KAHTA|ka+?kata
+        rules:
+          - prHDel
+          - red
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: kakatasi
-    note: "Homophonous -si over the reduplicated stem with optional h nodes in the shape."
+    note: '[cell redup] Homophonous -si over the reduplicated stem with optional h nodes in the shape.'
     parses:
-      - signature: "RED+KAHTA+SINN|ka+?kata+?si"
-        rules: [prHDel, red, siNN]
-      - signature: "RED+KAHTA+SINN|ka+?kata+?si"
-        rules: [prHDel, red, siNN]
-      - signature: "RED+KAHTA+SINV|ka+?kata+?si"
-        rules: [prHDel, red, siNV]
-      - signature: "RED+KAHTA+SINV|ka+?kata+?si"
-        rules: [prHDel, red, siNV]
+      - signature: RED+KAHTA+SINN|ka+?kata+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+      - signature: RED+KAHTA+SINN|ka+?kata+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+      - signature: RED+KAHTA+SINV|ka+?kata+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+      - signature: RED+KAHTA+SINV|ka+?kata+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: kakatasisi
-    note: "Two stacked -si: the copy rule meets the same optional-bearing shape from several paths."
+    note: '[cell redup] Two stacked -si: the copy rule meets the same optional-bearing shape from several paths.'
     parses:
-      - signature: "RED+KAHTA+SINN+SINV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNN, siNV]
-      - signature: "RED+KAHTA+SINN+SINV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNN, siNV]
-      - signature: "RED+KAHTA+SINN+SINV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNN, siNV]
-      - signature: "RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVV]
-      - signature: "RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVV]
-      - signature: "RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si"
-        rules: [prHDel, red, siNV, siVV]
+      - signature: RED+KAHTA+SINN+SINV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+      - signature: RED+KAHTA+SINN+SINV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+      - signature: RED+KAHTA+SINN+SINV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+      - signature: RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVN|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVV|ka+?kata+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVV
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: takatasi
-    note: "A copied CV that is not the stem's, with optional nodes present."
+    note: '[cell redup] A copied CV that is not the stem''s, with optional nodes present.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: kahta
-    note: "h cannot surface before a consonant."
+    note: '[cell redup] h cannot surface before a consonant.'
     expect_fail: true
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: pusi
-    note: "Verb root with no h, whose last two segments equal the suffix form."
+    note: '[cell redup] Verb root with no h, whose last two segments equal the suffix form.'
     parses:
-      - signature: "PUSI|pusi"
+      - signature: PUSI|pusi
         rules: []
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: pupusi
-    note: "Reduplication on the verb root."
+    note: '[cell redup] Reduplication on the verb root.'
     parses:
-      - signature: "RED+PUSI|pu+?pusi"
-        rules: [red]
+      - signature: RED+PUSI|pu+?pusi
+        rules:
+          - red
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: pupusisi
-    note: "Verb-taking -si over the reduplicated verb."
+    note: '[cell redup] Verb-taking -si over the reduplicated verb.'
     parses:
-      - signature: "RED+PUSI+SIVN|pu+?pusi+?si"
-        rules: [red, siVN]
-      - signature: "RED+PUSI+SIVN|pu+?pusi+?si"
-        rules: [red, siVN]
-      - signature: "RED+PUSI+SIVV|pu+?pusi+?si"
-        rules: [red, siVV]
-      - signature: "RED+PUSI+SIVV|pu+?pusi+?si"
-        rules: [red, siVV]
+      - signature: RED+PUSI+SIVN|pu+?pusi+?si
+        rules:
+          - red
+          - siVN
+      - signature: RED+PUSI+SIVN|pu+?pusi+?si
+        rules:
+          - red
+          - siVN
+      - signature: RED+PUSI+SIVV|pu+?pusi+?si
+        rules:
+          - red
+          - siVV
+      - signature: RED+PUSI+SIVV|pu+?pusi+?si
+        rules:
+          - red
+          - siVV
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: pupusisisi
-    note: "Two stacked -si on the verb root."
+    note: '[cell redup] Two stacked -si on the verb root.'
     parses:
-      - signature: "RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si"
-        rules: [red, siNN, siVN]
-      - signature: "RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si"
-        rules: [red, siNN, siVN]
-      - signature: "RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si"
-        rules: [red, siNN, siVN]
-      - signature: "RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si"
-        rules: [red, siNV, siVN]
-      - signature: "RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si"
-        rules: [red, siNV, siVN]
-      - signature: "RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si"
-        rules: [red, siNV, siVN]
-      - signature: "RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si"
-        rules: [red, siVN, siVV]
-      - signature: "RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si"
-        rules: [red, siVN, siVV]
-      - signature: "RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si"
-        rules: [red, siVN, siVV]
+      - signature: RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNN
+          - siVN
+      - signature: RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNN
+          - siVN
+      - signature: RED+PUSI+SIVN+SINN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNN
+          - siVN
+      - signature: RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNV
+          - siVN
+      - signature: RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNV
+          - siVN
+      - signature: RED+PUSI+SIVN+SINV|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siNV
+          - siVN
+      - signature: RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siVN
+          - siVV
+      - signature: RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siVN
+          - siVV
+      - signature: RED+PUSI+SIVV+SIVN|pu+?pusi+?si+?si
+        rules:
+          - red
+          - siVN
+          - siVV
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: kakahta
-    note: "h cannot surface before a consonant, reduplicated or not."
+    note: '[cell redup] h cannot surface before a consonant, reduplicated or not.'
     expect_fail: true
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: katasi
-    note: "The noun-taking -si suffixes without reduplication."
+    note: '[cell redup] The noun-taking -si suffixes without reduplication.'
     parses:
-      - signature: "KAHTA+SINN|kata+?si"
-        rules: [prHDel, siNN]
-      - signature: "KAHTA+SINV|kata+?si"
-        rules: [prHDel, siNV]
+      - signature: KAHTA+SINN|kata+?si
+        rules:
+          - prHDel
+          - siNN
+      - signature: KAHTA+SINV|kata+?si
+        rules:
+          - prHDel
+          - siNV
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: kapusi
-    note: "A copied CV that is not the stem's."
+    note: '[cell redup] A copied CV that is not the stem''s.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: pupupusisi
-    note: "The reduplication rule applies once."
+    note: '[cell redup] The reduplication rule applies once.'
     expect_fail: true
     exercises:
-      - "AffixProcessRule: reduplication (ReduplicationHint)"
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
   - word: kakatasisisi
-    note: "Reduplication, h-deletion and three homophonous si suffixes: the multiset repeats analyses that differ only by the order of same-form affixes."
+    note: '[cell redup] Reduplication, h-deletion and three homophonous si suffixes: the multiset repeats analyses that differ only by the order of same-form affixes.'
     parses:
-      - signature: "RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVV]
-      - signature: "RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVV]
-      - signature: "RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVV]
-      - signature: "RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVV]
-      - signature: "RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNN, siNV, siVN]
-      - signature: "RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNV, siVN, siVV]
-      - signature: "RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNV, siVN, siVV]
-      - signature: "RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNV, siVN, siVV]
-      - signature: "RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si"
-        rules: [prHDel, red, siNV, siVN, siVV]
+      - signature: RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINN+SINV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINN+SINV+SIVV|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVN+SINN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNN
+          - siNV
+          - siVN
+      - signature: RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+          - siVV
+      - signature: RED+KAHTA+SINV+SIVV+SIVN|ka+?kata+?si+?si+?si
+        rules:
+          - prHDel
+          - red
+          - siNV
+          - siVN
+          - siVV
     exercises:
-      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlod
+    note: '[cell sites] two roots, no suffix: kanta, and kanbta whose b deletes between n and t'
+    parses:
+      - signature: R1_sites|jdlod
+        rules:
+          - prDelB_sites
+      - signature: R2_sites|jdlod
+        rules:
+          - prDelB_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlodg
+    note: '[cell sites] trigger suffix -Xi: X is deleted last, after prDelB'
+    parses:
+      - signature: R1_sites+SUFX_sites|jdlodg
+        rules:
+          - prDelB_sites
+          - prTrig_sites
+          - sufX_sites
+      - signature: R2_sites+SUFX_sites|jdlodg
+        rules:
+          - prDelB_sites
+          - prTrig_sites
+          - sufX_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdld
+    note: '[cell sites] Detecting. Root kaniia: both i''s delete after n (the second only once the first is gone), so generation gives kana from both R6 (kaniia) and R7 (kania). The reference finds only R7 (observed, hc-conformance --propose at reference.commit): analysis does not restore the two i''s, so R6 is missing (sillsdev/machine#679, status.yaml records both readings as the intended answer).'
+    parses:
+      - signature: R7_sites|jdld
+        rules:
+          - prDelI_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: d
+    note: '[cell sites] root app: prSimP deletes both p''s, the second after a consonant that is the first p'
+    parses:
+      - signature: R4_sites|d
+        rules:
+          - prSimP_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: odd
+    note: '[cell sites] root tapa: prSimP deletes p after the vowel'
+    parses:
+      - signature: R5_sites|odd
+        rules:
+          - prSimP_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlogj
+    note: '[cell sites] root kan plus suffix btik: b deletes between n and t'
+    parses:
+      - signature: R3_sites+SUFB_sites|jdlogj
+        rules:
+          - prDelB_sites
+          - sufB_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlodgfogj
+    note: '[cell sites] long word: root, trigger suffix and b-initial suffix; the b after i stays'
+    parses:
+      - signature: R1_sites+SUFX_sites+SUFB_sites|jdlodgfogj
+        rules:
+          - prDelB_sites
+          - prTrig_sites
+          - sufB_sites
+          - sufX_sites
+      - signature: R2_sites+SUFX_sites+SUFB_sites|jdlodgfogj
+        rules:
+          - prDelB_sites
+          - prTrig_sites
+          - sufB_sites
+          - sufX_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlgfogj
+    note: '[cell sites] root kan with both suffixes: i after n is not deleted because X stands between'
+    parses:
+      - signature: R3_sites+SUFX_sites+SUFB_sites|jdlgfogj
+        rules:
+          - prTrig_sites
+          - sufB_sites
+          - sufX_sites
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlodgogj
+    note: '[cell sites] no parse: the b of -btik is after i and never deletes'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: jdlfod
+    note: '[cell sites] no parse: b between n and t always deletes'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)

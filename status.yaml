@@ -770,6 +770,14 @@ exceptions:
     affects: engine
     reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "no parse"
+  - case: edge-cases/convergent-deletion-optional-reduplication
+    word: "jdld"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "Cell sites (letters X→H, a→d, b→f, i→g, k→j, n→l, p→m, t→o here, so the signatures below spell them so; in the source spelling the word is kana for roots kaniia and kania). The reference (#655) misses the reading of root kaniia: both i's of kaniia delete after n under prDelI (the second once the first is gone), so the grammar generates kana from R6 and from R7, and analysis finds only R7 (sillsdev/machine#679, open; the same missing generation-true reading as the other deletion test cases). Intended answer is the forward derivation, as stated by the row's author, not rerun against a fixed build."
+    intended: "R6_sites|jdld; R7_sites|jdld"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream
     ref: "sillsdev/machine#670"
