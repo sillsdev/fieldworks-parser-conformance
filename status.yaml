@@ -786,6 +786,38 @@ exceptions:
     affects: engine
     reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
     intended: "no parse"
+  - case: edge-cases/compound-member-stated-plural
+    word: "νξηcνδηικβν"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677); one root fills both non-head slots under rules that state different forms (sillsdev/PanGloss#889). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "ETUM_sr+ETUM_sr+EPET_sr|νξηcνδηικβν"
+  - case: edge-cases/compound-member-stated-plural
+    word: "νδηινξηcκβν"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677); one root fills both non-head slots under rules that state different forms (sillsdev/PanGloss#889). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "ETUM_sr+ETUM_sr+EPET_sr|νδηινξηcκβν"
+  - case: edge-cases/compound-member-stated-plural
+    word: "νδηινδηικβν"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677); one root fills both non-head slots under rules that state different forms (sillsdev/PanGloss#889). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "ETUM_sr+EPET_sr|νδηινδηικβν"
+  - case: edge-cases/compound-member-stated-plural
+    word: "νξηcνξηικβν"
+    kind: reference-defect
+    ref: "sillsdev/machine#663"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives a parse: it checks a compound non-head's stem name against the head's whole word and ignores the features the compound rule states for the member (sillsdev/machine#663, #677); one root fills both non-head slots under rules that state different forms (sillsdev/PanGloss#889). Intended answer derived from the grammar under the owner's rule (the member's own features plus those the compound rule states; unstated is compatible), as PanGloss implements it in PanGloss#950 (sillsdev/machine#677, open); not a fixed hc.dll build. Owner ruling: https://github.com/sillsdev/machine/issues/663#issuecomment-7503396173"
+    intended: "no parse"
   - case: edge-cases/convergent-deletion-optional-reduplication
     word: "jdld"
     kind: reference-defect

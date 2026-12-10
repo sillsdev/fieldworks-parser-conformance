@@ -4,10 +4,12 @@ inspired_by:
   - a compound rule that states its non-head member as the singular form (synthetic, invented forms)
   - a North Sami-style first member stated as genitive singular, whose stem is the one its own paradigm uses for that cell (synthetic, invented forms)
   - a compound rule that states only the case of its first member, leaving number open (synthetic, invented forms)
+  - one root used as both non-head members of a three-stem compound, each under a rule that states a different form (synthetic, invented forms)
 sources:
   - SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints (RootAllomorph.cs:65, 76), StemName.IsRequiredMatch / IsExcludedMatch (StemName.cs:31-44)
   - 'sillsdev/PanGloss#939 and sillsdev/machine#663: a compound non-head''s stem name answers to the member''s own features'
   - 'LT-22942: HCLoader does not read the compound rule member''s inflection features'
+  - 'sillsdev/PanGloss#889: two members of one root each answer to their own stated form'
 requires: [morpher-settings]
 morpher:
   MaxRoots: 3
@@ -527,6 +529,44 @@ words:
           - CompoundingRule > member states inflection features
   - word: üþýÿúŝ
     note: '[cell ns] Control: MON carries neither Reg nor Cmp, so neither rule takes it as a first member: no parse in the reference and under the stated forms alike.'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: νξηcνξηcκβν
+    note: '[cell sr] Control: one root in both non-head slots, both under rA (singular), so both take the default tum. The reference gives the reused allomorph one identity (compound-allomorph-identity pins that), so the signature lists it once; it agrees with the intended answer.'
+    parses:
+      - signature: ETUM_sr+EPET_sr|νξηcνξηcκβν
+        rules:
+          - rA_sr
+          - rA_sr
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: νξηcνδηικβν
+    note: '[cell sr] Detecting word (PanGloss#889): one root in two slots, the member before a under rA (singular, default tum) and the member before o under rB (plural, tim). Each answers to its own stated form. The reference asks the head''s whole word for the stem name of tim, finds no plural, and gives no parse; the intended answer is a parse with two allomorphs of the one root (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: νδηινξηcκβν
+    note: '[cell sr] Detecting word (PanGloss#889): the same two slots in the other order, the member before o under rB (plural, tim) and the member before a under rA (singular, tum). A lookup keyed by the root alone gives the second member the first member''s form. The reference gives no parse; the intended answer is a parse (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: νδηινδηικβν
+    note: '[cell sr] Two members under rB (plural): both take tim. The reference gives no parse, the whole word not being plural; the intended answer is a parse, the reused allomorph listed once as in the control (status.yaml).'
+    expect_fail: true
+    exercises:
+      - CompoundingRule > member states inflection features
+  - word: νξηcνξηικβν
+    note: '[cell sr] The member before o is under rB (plural) and took the default tum, which the plural rules out. The reference ignores the stated plural and gives the one analysis of the control; the intended answer is no parse (status.yaml).'
+    parses:
+      - signature: ETUM_sr+EPET_sr|νξηcνξηικβν
+        rules:
+          - rA_sr
+          - rB_sr
+        exercises:
+          - CompoundingRule > member states inflection features
+  - word: νδηινδηcκβν
+    note: '[cell sr] The member before a is under rA (singular) and took the plural stem tim, which singular rules out. No parse in the reference as well (the whole word is not plural); no difference.'
     expect_fail: true
     exercises:
       - CompoundingRule > member states inflection features

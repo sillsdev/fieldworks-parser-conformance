@@ -25,6 +25,9 @@
       <PartOfSpeech id="posN_ns">
         <Name>n_ns</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_sr">
+        <Name>n_sr</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <HeadFeatures>
       <SymbolicFeature id="featCase">
@@ -126,11 +129,20 @@
           <Symbol id="symPl_ns">pl</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featNum_sr">
+        <Name>num_sr</Name>
+        <Symbols>
+          <Symbol id="symSg_sr">sg</Symbol>
+          <Symbol id="symPl_sr">pl</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </HeadFeatures>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="mprReg_ns">Reg_ns</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="mprCmp_ns">Cmp_ns</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprReg_ns mprCmp_ns"><Name>exceptionFeatures_ns</Name></MorphologicalPhonologicalRuleFeatureGroup>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprReg_ns mprCmp_ns">
+        <Name>exceptionFeatures_ns</Name>
+      </MorphologicalPhonologicalRuleFeatureGroup>
     </MorphologicalPhonologicalRuleFeatures>
     <StemNames>
       <StemName id="snPl" partsOfSpeech="posN">
@@ -309,6 +321,16 @@
           <Region>
             <AssignedHeadFeatures>
               <FeatureValue feature="featCase_ns" symbolValues="symIll_ns"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snPl_sr" partsOfSpeech="posN_sr">
+        <Name>snPl_sr</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_sr" symbolValues="symPl_sr"/>
             </AssignedHeadFeatures>
           </Region>
         </Regions>
@@ -662,6 +684,46 @@
             <Representation>ş</Representation>
           </Representations>
         </SegmentDefinition>
+        <SegmentDefinition id="ca_sr">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_sr">
+          <Representations>
+            <Representation>β</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_sr">
+          <Representations>
+            <Representation>δ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_sr">
+          <Representations>
+            <Representation>η</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_sr">
+          <Representations>
+            <Representation>ι</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_sr">
+          <Representations>
+            <Representation>κ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_sr">
+          <Representations>
+            <Representation>ν</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_sr">
+          <Representations>
+            <Representation>ξ</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -686,9 +748,12 @@
       <FeatureNaturalClass id="ncAny_ns">
         <Name>Any_ns</Name>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_sr">
+        <Name>Any_sr</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="r sufIll sufPl r_sg sufIll_sg sufPl_sg r_gs sufIll_gs sufPl_gs r_go sufIll_go sufPl_go r_po sufIll_po sufPl_po r_tm sufIll_tm sufPl_tm r_ns rCmp_ns sufIll_ns sufPl_ns">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="r sufIll sufPl r_sg sufIll_sg sufPl_sg r_gs sufIll_gs sufPl_gs r_go sufIll_go sufPl_go r_po sufIll_po sufPl_po r_tm sufIll_tm sufPl_tm r_ns rCmp_ns sufIll_ns sufPl_ns rA_sr rB_sr">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="r" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN" multipleApplication="1">
@@ -1269,6 +1334,68 @@
             <MorphemeId>SUFPL_ns</MorphemeId>
             <Gloss>sufPl</Gloss>
           </MorphologicalRule>
+          <CompoundingRule id="rA_sr" headPartsOfSpeech="posN_sr" nonHeadPartsOfSpeech="posN_sr" multipleApplication="2">
+            <Name>rA_sr</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rAh_sr">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sr"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rAn_sr">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sr"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rAn_sr"/>
+                  <InsertSegments>
+                    <PhoneticShape>c</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rAh_sr"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featNum_sr" symbolValues="symSg_sr"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
+          <CompoundingRule id="rB_sr" headPartsOfSpeech="posN_sr" nonHeadPartsOfSpeech="posN_sr" multipleApplication="2">
+            <Name>rB_sr</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="rBh_sr">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sr"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="rBn_sr">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_sr"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="rBn_sr"/>
+                  <InsertSegments>
+                    <PhoneticShape>ι</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="rBh_sr"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+            <NonHeadRequiredHeadFeatures>
+              <FeatureValue feature="featNum_sr" symbolValues="symPl_sr"/>
+            </NonHeadRequiredHeadFeatures>
+          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eTum" partOfSpeech="posN">
@@ -1576,6 +1703,27 @@
             </Allomorphs>
             <MorphemeId>ENO_ns</MorphemeId>
             <Gloss>eNo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eTum_sr" partOfSpeech="posN_sr">
+            <Allomorphs>
+              <Allomorph id="eTum0_sr">
+                <PhoneticShape>νξη</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1_sr" stemName="snPl_sr">
+                <PhoneticShape>νδη</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ETUM_sr</MorphemeId>
+            <Gloss>eTum</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePet_sr" partOfSpeech="posN_sr">
+            <Allomorphs>
+              <Allomorph id="ePet0_sr">
+                <PhoneticShape>κβν</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPET_sr</MorphemeId>
+            <Gloss>ePet</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
