@@ -56,3 +56,25 @@ words:
     expect_fail: true
     exercises:
       - "Clitics stratum: clitic designation by stratum name alone"
+
+  - word: sagdgs
+    note: >-
+      The enclitic -g (mrEncG) before the enclitic -s (mrEnc). mrEncG's plain suffix form carries a required right environment, the s that the next enclitic supplies (HCLoader.cs 1626): fpc#5, a required environment on a clitic form.
+    parses:
+      - signature: "SAG+PAST+ENCG+ENC|sagdgs"
+        rules: [mrPast, mrEncG, mrEnc]
+        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
+
+  - word: sagdg
+    note: >-
+      The enclitic -g alone: nothing follows it, so its required right environment (an s) is unmet. Control for sagdgs: mrEnc is a clitic too and sagds parses, so only the environment refuses it.
+    expect_fail: true
+    exercises:
+      - "Clitics stratum: clitic designation by stratum name alone"
+
+  - word: sagdsg
+    note: >-
+      The enclitic -g after -s: the order is reversed, so the s is on its left, not its right. Control for sagdgs.
+    expect_fail: true
+    exercises:
+      - "Clitics stratum: clitic designation by stratum name alone"

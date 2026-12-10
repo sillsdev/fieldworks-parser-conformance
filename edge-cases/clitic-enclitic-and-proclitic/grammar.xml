@@ -48,7 +48,7 @@
         </LexicalEntries>
       </Stratum>
       <!-- The two clitics are unordered, so a word carrying both is reachable in either application order. -->
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrProc mrEnc">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrProc mrEnc mrEncG">
         <Name>Clitics</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrProc">
@@ -70,6 +70,22 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>ENC</MorphemeId>
+          </MorphologicalRule>
+          <!-- An enclitic that stands before another enclitic: -g, whose required right environment is the s of mrEnc. A clitic is an
+               affix process in the Clitics stratum, so its plain suffix form carries the same right environment a suffix of any
+               other rule does (HCLoader.cs 1626). -->
+          <MorphologicalRule id="mrEncG">
+            <Name>Enclitic before enclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subEncG">
+                <MorphologicalInput><PhoneticSequence id="stemEncG"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemEncG" /><InsertSegments><PhoneticShape>g</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cS" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENCG</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
       </Stratum>
