@@ -3,6 +3,8 @@
 Pins the compound rules a FieldWorks project can write, for Motif's compose-author-compound-rule composer
 (sillsdev/motif #248). A project with NoDefaultCompounding=true has no compound rule unless it lists one, so a
 compound of two stems has no analysis until the rule exists.
+`edge-cases/fieldworks-default-compounding` is the other side of that switch: no authored rule, so the loader adds
+its default compounding rules (fpc#119).
 
 | Rule | Shape | Words |
 |---|---|---|
