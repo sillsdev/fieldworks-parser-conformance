@@ -1,0 +1,21 @@
+version: 1
+base_sha256: cfb5f1c5ad2ec9114c722598883297da87ffece487dd8126414a711c60d6a43d
+cases:
+  - id: empty-phoneme-inventory
+    operations:
+      - remove_all_phonemes:
+          require_unreferenced: true
+    expect:
+      xample_projection: same_as_base
+      hc_analyses: same_as_base
+      inferred_segments: [p, a, n, "́"]
+  - id: remove-cP-only
+    operations:
+      - remove_phoneme:
+          guid: 25a114ae-145a-4755-b57f-2756286571af
+          assert_representations: [p]
+          require_unreferenced: true
+    expect:
+      xample_projection: same_as_base
+      hc_analyses: same_as_base
+      inferred_segments: [p]
