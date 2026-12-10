@@ -26,3 +26,5 @@ The case was rebuilt as a fourth cell of `metathesis-swap-then-gap` with `script
 - the case takes 106 s to run, against 7.5 s without the cell.
 
 As a cell of `metathesis-skipped-optional-both-pairings` (a three-cell grammar with `ltr`, `rtl` and this one, letters a→h, p→j, s→k, t→l) it moves the `rtl` cell's rows instead: `bfb` and `bfgg` gain `PRE+R0` and `PRE+R2` parses and `+bfb` and `+bfgg` gain a parse. A rule or entry outside a cell changes another cell's answer, so the cells are not disjoint and the replay does not hold. The standalone grammar runs in about 1 s.
+
+As a second cell of `metathesis-middle-context` (the nearest sibling by shape: two words, no cells yet, the grammar without the context `t`) it moves that case's own rows. The host has no feature classes or boundary, so cellmerge needed a boundary added and gave every host segment the `cell` feature; replayed with `--propose` at `reference.commit`, `kita` then reads `[KITA|[aitk][aitk][aitk][aitk] | TIKA|[aitk][aitk][aitk][aitk]]` instead of `KITA|kita | TIKA|kita`, and `tika`, which has no parse on `main`, gets both readings. The two old rows move, so the host cannot take the cell.

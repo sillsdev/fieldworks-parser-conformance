@@ -22,7 +22,7 @@ This test case holds 2 cells in one grammar. Cell `redup` (the survivor) keeps i
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
 | `redup` | `edge-cases/convergent-deletion-optional-reduplication` | an h-deletion undone before CV reduplication: optional segments inside and between the copies (sillsdev/machine#653) | unchanged |
-| `sites` | fpc branch `fix-626-deletion-prune` | that pruning redundant deletion matches (sillsdev/machine PR 655) loses no reading when an optional trigger node sits beside the gap (PanGloss#626): root `kaniia` for `kana` needs the gaps on both sides of an optional X | `X`→`H`, `a`→`d`, `b`→`f`, `i`→`g`, `k`→`j`, `n`→`l`, `p`→`m`, `t`→`o` |
+| `sites` | fpc branch `fix-626-deletion-prune` | that pruning redundant deletion matches (sillsdev/machine PR 655) loses no reading when an optional trigger node sits beside the gap (sillsdev/PanGloss#874 (PR #875)): root `kaniia` for `kana` needs the gaps on both sides of an optional X | `X`→`H`, `a`→`d`, `b`→`f`, `i`→`g`, `k`→`j`, `n`→`l`, `p`→`m`, `t`→`o` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
