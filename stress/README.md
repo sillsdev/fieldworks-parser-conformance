@@ -13,10 +13,10 @@ The stress test cases follow the one rule of the suite: only what a real FieldWo
 "Producible" means a real FieldWorks project round-trips to the grammar: a project built in FieldWorks, put
 through `HCLoader.cs`, yields the test case's `grammar.xml`.
 
-All 18 test cases are claims read from the loader, except `bantu-extension-chain`, `prefix-class-density` and `required-template-slot`, which carry witnesses.
-**3 of 18 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
-[PROTOCOL.md](../PROTOCOL.md) section 10), so those three are certified (each witness was authored, projected back and checked by
-`xample-projector verify-parity`); the other 15 are not. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
+All 18 test cases are claims read from the loader, except `affix-edge-environments`, `bantu-extension-chain`, `prefix-class-density` and `required-template-slot`, which carry witnesses.
+**4 of 18 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
+[PROTOCOL.md](../PROTOCOL.md) section 10), so those four are certified (each witness was authored, projected back and checked by
+`xample-projector verify-parity`); the other 14 are not. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
 generating witnesses for the rest. `scripts/check_grammars_md.py` recounts the witnesses on disk and fails if
 this sentence disagrees; `scripts/check_fwdata.py` checks the shape of any stress witness that is added.
 
@@ -95,6 +95,8 @@ project can reach are suffix right environments (here, conditioned on the next s
 environments (conditioned on the preceding prefix's last segment or the word start). `affix-edge-environments` carries one such
 environment on each of its 40 allomorphs and nothing else separates them; deleting every environment makes its six no-parse words parse.
 Issue [#10](https://github.com/sillsdev/fieldworks-parser-conformance/issues/10) tracked it with the renames and with the inflection-class benchmark.
+
+Its FieldWorks witness records the eight-slot word `patokomusolibasedino` as `resource-limit`, not as a verified parse: FieldWorks 9.3.10 exhausts memory on it (killed at 12 to 16 GB), while the Machine reference gives 1 parse in 646 ms. `xample-projector verify-parity` checks the other 49 words against `words.yaml` and checks that this one hits its budget (`--word-timeout-seconds 120 --max-memory-mb 8000`, `patokomusolibasedino=resource-limit`); the word's expected parse in `words.yaml` is the Machine reference answer and is unchanged.
 
 `mpr-bantu-concord` and `mpr-inflection-classes` were removed: both used custom-named `MorphologicalPhonologicalRuleFeatureGroup`
 elements with `outputType="append"`, and HCLoader builds only three fixed groups (`inflClasses`, `exceptionFeatures`,
