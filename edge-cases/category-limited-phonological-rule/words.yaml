@@ -1,50 +1,222 @@
 language: CategoryLimitedPhonologicalRule
-inspired_by: ["a FieldWorks phonological rule whose right-hand side lists the category Verb (Black, Conceptual Introduction 6.1.2.2.1)"]
-sources: ["sillsdev/motif#468"]
-requires: [phonology]
+inspired_by:
+  - a FieldWorks phonological rule whose right-hand side lists the category Verb (Black, Conceptual Introduction 6.1.2.2.1)
+  - synthetic subrule-level phonological gating probe (not modeling any real language)
+  - synthetic part-of-speech-gated syllabary merge (not modeling any real language)
+sources:
+  - sillsdev/motif#468
+  - docs/conformance/representative-typology-basis.md S1.2.7 (Subrule-level phonological gating -- its own tagged phenomenon)
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+requires:
+  - phonology
 words:
   - word: kain
-    note: >-
-      The rule fires on the verb: the verb root kaun has u between a and n, and the rule's one right-hand
-      side requires Verb, so the surface form is kain. The noun root kaun has the same segments but is not a
-      verb, so the rule does not undo into it: kain has this one parse only.
+    note: '[cell category] The rule fires on the verb: the verb root kaun has u between a and n, and the rule''s one right-hand side requires Verb, so the surface form is kain. The noun root kaun has the same segments but is not a verb, so the rule does not undo into it: kain has this one parse only.'
     parses:
-      - signature: "KAUN_V|kain"
-        rules: [prVerbUI]
+      - signature: KAUN_V|kain
+        rules:
+          - prVerbUI
         exercises:
-          - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: kaun
-    note: >-
-      The rule does not fire on the noun: the noun root kaun meets the rule's context (u between a and n) but
-      is not a verb, so it surfaces unchanged. The trace lists the rule for the noun parse because the
-      rule is tried and does not apply (as in subrule-morphosyntactic-gating). The verb root kaun does not
-      surface as kaun (it surfaces as kain), so kaun has this one parse only.
+    note: '[cell category] The rule does not fire on the noun: the noun root kaun meets the rule''s context (u between a and n) but is not a verb, so it surfaces unchanged. The trace lists the rule for the noun parse because the rule is tried and does not apply (as in subrule-morphosyntactic-gating). The verb root kaun does not surface as kaun (it surfaces as kain), so kaun has this one parse only.'
     parses:
-      - signature: "KAUN_N|kaun"
-        rules: [prVerbUI]
+      - signature: KAUN_N|kaun
+        rules:
+          - prVerbUI
         exercises:
-          - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: kaut
-    note: "Control: a verb whose u is not before n is outside the rule's context and surfaces unchanged."
+    note: '[cell category] Control: a verb whose u is not before n is outside the rule''s context and surfaces unchanged.'
     parses:
-      - signature: "KAUT_V|kaut"
+      - signature: KAUT_V|kaut
         rules: []
     exercises:
-      - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: pun
-    note: "Control: a verb whose u is not after a is outside the rule's context and surfaces unchanged."
+    note: '[cell category] Control: a verb whose u is not after a is outside the rule''s context and surfaces unchanged.'
     parses:
-      - signature: "PUN_V|pun"
+      - signature: PUN_V|pun
         rules: []
     exercises:
-      - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: kiin
-    note: "The rule's output i is not an underlying vowel of any entry, so a surface form with no root of that shape has no parse."
+    note: '[cell category] The rule''s output i is not an underlying vowel of any entry, so a surface form with no root of that shape has no parse.'
     expect_fail: true
     exercises:
-      - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: kainn
-    note: "Control: extra material after the context has no parse."
+    note: '[cell category] Control: extra material after the context has no parse.'
     expect_fail: true
     exercises:
-      - "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level"
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: lhm
+    note: '[cell gating] ROOT1 bare, with NO mrDerive applied -- the word''s part of speech is never "posDerived", so prGate''s own subrule (requiredPartsOfSpeech="posDerived") is not licensed and the "p" before "a" environment is left untouched. The SAME phonological environment ("p" before "a") is present here as in "bat" below; only the morphosyntactic derivation state differs.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.7
+    parses:
+      - signature: ROOT1_gating|lhm
+        rules:
+          - prGate_gating
+        exercises:
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: jhm
+    note: '[cell gating] ROOT1 + mrDerive (a "zero-derivation" MorphologicalRule: CopyFromInput only, no segment change, but outputPartOfSpeech="posDerived") -- once the word''s own part of speech becomes "posDerived", prGate''s subrule IS licensed and rewrites "p" -> "b" in the identical "before a" environment "pat" already presented. This is the load-bearing positive witness: the same phonological trigger, reached via a different morphosyntactic derivation state, is now licensed to fire.'
+    provenance: docs/conformance/representative-typology-basis.md S1.2.7
+    parses:
+      - signature: ROOT1_gating+DERIVE_gating|jhm
+        rules:
+          - mrDerive_gating
+          - prGate_gating
+        exercises:
+          - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: M
+    note: '[cell merge] [cell ltr] The noun TA_N fused by the noun subrule.'
+    parses:
+      - signature: TA_N_ltr_merge|M
+        rules:
+          - prMerge_ltr_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: Nà
+    note: '[cell merge] [cell ltr] The verb TA_V with the mandatory template suffix, fused by the verb subrule.'
+    parses:
+      - signature: TA_V_ltr_merge+S_ltr_merge|Nà
+        rules:
+          - mrSfxS_ltr_merge
+          - prMerge_ltr_merge
+    exercises:
+      - 'RewriteRule direction (Dir): left-to-right'
+  - word: MM
+    note: '[cell merge] [cell ltr] TATA fused at both sites (left to right scan).'
+    parses:
+      - signature: TATA_ltr_merge|MM
+        rules:
+          - prMerge_ltr_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: N
+    note: '[cell merge] [cell ltr] A verb without its mandatory template suffix is not a word, and no noun fuses to G.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: Mà
+    note: '[cell merge] [cell ltr] The suffix is verb-only and reachable only through the verb template; no verb fuses to F.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: áq
+    note: '[cell merge] [cell ltr] The merge is obligatory for both parts of speech.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: áqà
+    note: '[cell merge] [cell ltr] Same, under the suffix.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: áqáq
+    note: '[cell merge] [cell ltr] Same, two sites.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: P
+    note: '[cell merge] [cell rtl] The noun TA_N fused by the noun subrule.'
+    parses:
+      - signature: TA_N_rtl_merge|P
+        rules:
+          - prMerge_rtl_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: Qz
+    note: '[cell merge] [cell rtl] The verb TA_V with the mandatory template suffix, fused by the verb subrule.'
+    parses:
+      - signature: TA_V_rtl_merge+S_rtl_merge|Qz
+        rules:
+          - mrSfxS_rtl_merge
+          - prMerge_rtl_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: PP
+    note: '[cell merge] [cell rtl] TATA fused at both sites (right-to-left scan).'
+    parses:
+      - signature: TATA_rtl_merge|PP
+        rules:
+          - prMerge_rtl_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: Q
+    note: '[cell merge] [cell rtl] A verb without its mandatory template suffix is not a word, and no noun fuses to G.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: Pz
+    note: '[cell merge] [cell rtl] The suffix is verb-only and reachable only through the verb template; no verb fuses to F.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: âv
+    note: '[cell merge] [cell rtl] The merge is obligatory for both parts of speech.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: âvz
+    note: '[cell merge] [cell rtl] Same, under the suffix.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: âvâv
+    note: '[cell merge] [cell rtl] Same, two sites.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: R
+    note: '[cell merge] [cell simultaneous] The noun TA_N fused by the noun subrule.'
+    parses:
+      - signature: TA_N_simultaneous_merge|R
+        rules:
+          - prMerge_simultaneous_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: Wr
+    note: '[cell merge] [cell simultaneous] The verb TA_V with the mandatory template suffix, fused by the verb subrule.'
+    parses:
+      - signature: TA_V_simultaneous_merge+S_simultaneous_merge|Wr
+        rules:
+          - mrSfxS_simultaneous_merge
+          - prMerge_simultaneous_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: RR
+    note: '[cell merge] [cell simultaneous] TATA fused at both sites (simultaneously scan).'
+    parses:
+      - signature: TATA_simultaneous_merge|RR
+        rules:
+          - prMerge_simultaneous_merge
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: W
+    note: '[cell merge] [cell simultaneous] A verb without its mandatory template suffix is not a word, and no noun fuses to G.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: Rr
+    note: '[cell merge] [cell simultaneous] The suffix is verb-only and reachable only through the verb template; no verb fuses to F.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: wx
+    note: '[cell merge] [cell simultaneous] The merge is obligatory for both parts of speech.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: wxr
+    note: '[cell merge] [cell simultaneous] Same, under the suffix.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
+  - word: wxwx
+    note: '[cell merge] [cell simultaneous] Same, two sites.'
+    expect_fail: true
+    exercises:
+      - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'

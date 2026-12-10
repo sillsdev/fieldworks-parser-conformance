@@ -109,7 +109,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/lexical-lookup-sibling-allomorphs` | regression | exception in status.yaml; only test case citing ?#627, machine#627, pangloss#882 |
 | `edge-cases/literal-hash-affix-context` | extended |  |
 | `edge-cases/loader-pattern-shapes` | core | carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
-| `edge-cases/merge-subrules-pos-template` | extended |  |
 | `edge-cases/merge-then-metathesis` | core | carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/metathesis-allomorph-env-after-swap` | core | carries MetathesisRule > allomorph environment after the swap |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > boundary between the switched segments, MetathesisRule > boundary in the switch context, MetathesisRule > morph order across the switch, MetathesisRule > null prefix |
@@ -137,7 +136,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/partial-rule-deleted-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: deleted material |
 | `edge-cases/partial-rule-truncated-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material, Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material, Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
 | `edge-cases/pattern-root-required-environment` | extended |  |
-| `edge-cases/pos-scoped-deletion-blocks-metathesis` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum |
+| `edge-cases/pos-scoped-deletion-blocks-metathesis` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum, RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/prefix-required-environment-after-epenthesis` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
@@ -165,7 +164,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
 | `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
-| `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | core | FieldWorks witness |
@@ -334,7 +332,6 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/morphotactic-attribute-breadth`: [XAmple] repetition caps, partial rules and entries, bound allomorphs, non-final templates, co-occurrence rules and MPR groups.
 - `edge-cases/optional-template-composite`: [XAmple] 2 cells in one grammar, each with its own rules and words. `composite`: optional and mandatory template slots that combine into several parses of one word (11 words); `sharedsuffix`: a template with a mandatory suffix shared by roots of different parts of speech (10 words).
 - `edge-cases/empty-required-template-slot`: [XAmple] a required FieldWorks prefix slot with no affix rules is omitted by HCLoader, so the bare stem and an optional suffix still parse (3 words).
-- `edge-cases/subrule-morphosyntactic-gating`: a phonological subrule that applies only after a rule has changed the part of speech.
 - `edge-cases/template-category-sharing`: [XAmple] one template used by several parts of speech.
 - `edge-cases/deep-optional-affix-nesting`: [XAmple] twelve optional prefix slots that insert the same letter, so one word has many slot subsets that explain it.
 
@@ -439,13 +436,12 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/simultaneous-partial-segment-focus`: a simultaneous two-node focus over a segment that leaves features unset (sillsdev/PanGloss#1030).
 - `edge-cases/simultaneous-subrule-genuine-overlap`: 5 cells in one grammar, each with its own rules and words. `overlap`: two subrules that both match one position, where the first subrule wins; `opaque`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint; `insert`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins; `features`: two simultaneous subrules changing different features at one site; only the first applies; `expansion`: a simultaneous expansion that must be undone at two sites in one pass.
 - `edge-cases/two-merges-cascade-env`: a vowel-fronting rule feeding two merges, with and without a morpheme boundary.
-- `edge-cases/merge-subrules-pos-template`: a merge with subrules gated by part of speech and a verb template, in three cells that differ only in the rule's application order (left to right, right to left, simultaneous).
 - `edge-cases/prefix-required-environment-after-epenthesis`: a prefix that requires a segment on its right, with an epenthesis between the prefix and the root; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405). Aspirational: needs FieldWorks Jira LT-22922.
 - `edge-cases/prefix-required-environment-after-epenthesis-later-compound`: the same required environment with a compounding rule in a later stratum that rebuilds the shape (sillsdev/PanGloss#405). Aspirational: needs FieldWorks Jira LT-22922.
 - `edge-cases/prefix-required-environment-after-epenthesis-later-suffix`: the same required environment with a suffix in a later stratum (sillsdev/PanGloss#405). Aspirational: needs FieldWorks Jira LT-22922.
 - `edge-cases/root-required-environment-after-epenthesis-before-suffix`: roots that require a segment on their right, with an epenthesis between a root and a suffix; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405).
 - `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix`: a deletion, then a metathesis whose two switches sit on both sides of the deleted node, which keeps its place between them, before a suffix (sillsdev/PanGloss#405).
-- `edge-cases/category-limited-phonological-rule`: a phonological rule whose right-hand side requires the category Verb (FieldWorks "Category", `PhSegRuleRHS.InputPOSes`): it fires on a verb root and not on a noun root with the same segments (sillsdev/motif#468).
+- `edge-cases/category-limited-phonological-rule`: a phonological rule whose right-hand side requires the category Verb (FieldWorks "Category", `PhSegRuleRHS.InputPOSes`): it fires on a verb root and not on a noun root with the same segments (sillsdev/motif#468). Three cells, folded under fpc#177: `category` (this rule), `gating` (a phonological subrule that applies only after a rule has changed the part of speech) and `merge` (a narrowing merge with subrules gated by part of speech and a verb template, in three order cells: left to right, right to left, simultaneous).
 - `edge-cases/class-to-class-voicing-pair-rule`: a rewrite rule whose input and output are feature classes (voiceless to voiced after a nasal) with several members each, so a relation pairing every input member with every output member differs from the per-segment one (sillsdev/PanGloss#957); also an assimilation whose alpha variable is bound only by its right environment feeding a rule over two agreeing neighbours, so a related-forms checker that loses the environment-bound value rejects forms the grammar generates (sillsdev/PanGloss#1040).
 - `edge-cases/convergent-deletion-optional-reduplication`: 2 cells in one grammar, each with its own rules and words. `redup`: an h-deletion rule undone before CV reduplication and homophonous suffixes, so the shapes carry optional segments and the copy alignment takes its optional-node path; guards an analysis-side match table (15 words); `sites`: four deletion rules over a trigger segment X that a last rule deletes, so analysis inserts optional X nodes at every gap, and the prune of redundant deletion matches must keep the gaps on both sides of an optional X (sillsdev/machine#655, sillsdev/PanGloss#874); the reference loses root kaniia for kana (sillsdev/machine#679) (10 words).
 - `edge-cases/convergent-alpha-assimilation-homophonous`: nasal place assimilation written with one feature variable, a nasal-final prefix and homophonous suffixes, so undoing the rule leaves an unresolved variable in the shape; guards an analysis-side match table (19 words).
