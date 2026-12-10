@@ -1,18 +1,354 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
-<HermitCrabInput><Language><Name>SpellingCoverage</Name>
-<PartsOfSpeech><PartOfSpeech id="v"><Name>V</Name></PartOfSpeech></PartsOfSpeech>
-<PhonologicalFeatureSystem><SymbolicFeature id="f"><Name>f</Name><Symbols><Symbol id="fP">+</Symbol><Symbol id="fM">-</Symbol></Symbols></SymbolicFeature><SymbolicFeature id="g"><Name>g</Name><Symbols><Symbol id="gP">+</Symbol><Symbol id="gM">-</Symbol></Symbols></SymbolicFeature></PhonologicalFeatureSystem>
-<CharacterDefinitionTable id="t"><Name>Main</Name><SegmentDefinitions>
-<SegmentDefinition id="cA"><Representations><Representation>a</Representation><Representation>á</Representation><Representation>xy</Representation></Representations><FeatureValue feature="f" symbolValues="fP"/></SegmentDefinition><SegmentDefinition id="cE"><Representations><Representation>e</Representation></Representations><FeatureValue feature="f" symbolValues="fP"/><FeatureValue feature="g" symbolValues="gM"/></SegmentDefinition><SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations><FeatureValue feature="f" symbolValues="fP"/><FeatureValue feature="g" symbolValues="gP"/></SegmentDefinition><SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations><FeatureValue feature="f" symbolValues="fM"/><FeatureValue feature="g" symbolValues="gM"/></SegmentDefinition><SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations><FeatureValue feature="f" symbolValues="fM"/><FeatureValue feature="g" symbolValues="gP"/></SegmentDefinition>
-</SegmentDefinitions><BoundaryDefinitions><BoundaryDefinition id="b"><Representations><Representation>^0</Representation></Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>
-<NaturalClasses><FeatureNaturalClass id="any"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>
-<Strata><Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE SUF DUP"><Name>Main</Name><MorphologicalRuleDefinitions>
-<MorphologicalRule id="PRE" requiredPartsOfSpeech="v" multipleApplication="1"><Name>PRE</Name><MorphologicalSubrules><MorphologicalSubrule id="PREA"><MorphologicalInput><PhoneticSequence id="PREStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><InsertSegments><PhoneticShape>p^0</PhoneticShape></InsertSegments><CopyFromInput index="PREStem"/></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>PRE</MorphemeId></MorphologicalRule>
-<MorphologicalRule id="SUF" requiredPartsOfSpeech="v" multipleApplication="1"><Name>SUF</Name><MorphologicalSubrules><MorphologicalSubrule id="SUFA"><MorphologicalInput><PhoneticSequence id="SUFStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="SUFStem"/><InsertSegments><PhoneticShape>s</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>SUF</MorphemeId></MorphologicalRule>
-<MorphologicalRule id="SLOT" requiredPartsOfSpeech="v" multipleApplication="1"><Name>SLOT</Name><MorphologicalSubrules><MorphologicalSubrule id="SLOTA"><MorphologicalInput><PhoneticSequence id="SLOTStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="SLOTStem"/><InsertSegments><PhoneticShape>e</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>SLOT</MorphemeId></MorphologicalRule>
-<MorphologicalRule id="DUP" requiredPartsOfSpeech="v" multipleApplication="1"><Name>DUP</Name><MorphologicalSubrules><MorphologicalSubrule id="DUPA"><MorphologicalInput><PhoneticSequence id="DUPStem"><SimpleContext naturalClass="any"/></PhoneticSequence></MorphologicalInput><MorphologicalOutput><CopyFromInput index="DUPStem"/><CopyFromInput index="DUPStem"/></MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules><MorphemeId>DUP</MorphemeId></MorphologicalRule>
-</MorphologicalRuleDefinitions>
-<AffixTemplates><AffixTemplate requiredPartsOfSpeech="v"><Name>One final slot</Name><Slot optional="true" morphologicalRules="SLOT"><Name>ending</Name></Slot></AffixTemplate></AffixTemplates>
-<LexicalEntries><LexicalEntry id="root" partOfSpeech="v"><Allomorphs><Allomorph id="rootA"><PhoneticShape>a</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT</MorphemeId></LexicalEntry></LexicalEntries>
-</Stratum></Strata></Language></HermitCrabInput>
+<HermitCrabInput>
+  <Language>
+    <Name>spelling-coverage-copy-slots</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="v">
+        <Name>V</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_aliasdeleted">
+        <Name>V_aliasdeleted</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="f">
+        <Name>f</Name>
+        <Symbols>
+          <Symbol id="fP">+</Symbol>
+          <Symbol id="fM">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g">
+        <Name>g</Name>
+        <Symbols>
+          <Symbol id="gP">+</Symbol>
+          <Symbol id="gM">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_aliasdeleted">
+        <Name>f_aliasdeleted</Name>
+        <Symbols>
+          <Symbol id="fP_aliasdeleted">+</Symbol>
+          <Symbol id="fM_aliasdeleted">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_aliasdeleted">
+        <Name>g_aliasdeleted</Name>
+        <Symbols>
+          <Symbol id="gP_aliasdeleted">+</Symbol>
+          <Symbol id="gM_aliasdeleted">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_base">cell base</Symbol>
+          <Symbol id="cell_aliasdeleted">cell aliasdeleted</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+            <Representation>á</Representation>
+            <Representation>xy</Representation>
+          </Representations>
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="f" symbolValues="fP"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gM"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="f" symbolValues="fM"/>
+          <FeatureValue feature="g" symbolValues="gP"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_aliasdeleted">
+          <Representations>
+            <Representation>b</Representation>
+            <Representation>jk</Representation>
+          </Representations>
+          <FeatureValue feature="f_aliasdeleted" symbolValues="fP_aliasdeleted"/>
+          <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_aliasdeleted">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="f_aliasdeleted" symbolValues="fP_aliasdeleted"/>
+          <FeatureValue feature="g_aliasdeleted" symbolValues="gM_aliasdeleted"/>
+          <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_aliasdeleted">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="f_aliasdeleted" symbolValues="fP_aliasdeleted"/>
+          <FeatureValue feature="g_aliasdeleted" symbolValues="gP_aliasdeleted"/>
+          <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_aliasdeleted">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="f_aliasdeleted" symbolValues="fM_aliasdeleted"/>
+          <FeatureValue feature="g_aliasdeleted" symbolValues="gM_aliasdeleted"/>
+          <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_aliasdeleted">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="f_aliasdeleted" symbolValues="fM_aliasdeleted"/>
+          <FeatureValue feature="g_aliasdeleted" symbolValues="gP_aliasdeleted"/>
+          <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+      <BoundaryDefinitions>
+        <BoundaryDefinition id="b">
+          <Representations>
+            <Representation>^0</Representation>
+          </Representations>
+        </BoundaryDefinition>
+      </BoundaryDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="any">
+        <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_base"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_aliasdeleted">
+        <Name>Any_aliasdeleted</Name>
+        <FeatureValue feature="cell" symbolValues="cell_aliasdeleted"/>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PRE SUF DUP PRE_aliasdeleted SUF_aliasdeleted DUP_aliasdeleted">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="PRE" requiredPartsOfSpeech="v" multipleApplication="1">
+            <Name>PRE</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PREA">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PREStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>p^0</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PREStem"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SUF" requiredPartsOfSpeech="v" multipleApplication="1">
+            <Name>SUF</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SUFA">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SUFStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SUFStem"/>
+                  <InsertSegments>
+                    <PhoneticShape>s</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SLOT" requiredPartsOfSpeech="v" multipleApplication="1">
+            <Name>SLOT</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SLOTA">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SLOTStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SLOTStem"/>
+                  <InsertSegments>
+                    <PhoneticShape>e</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOT</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="DUP" requiredPartsOfSpeech="v" multipleApplication="1">
+            <Name>DUP</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="DUPA">
+                <MorphologicalInput>
+                  <PhoneticSequence id="DUPStem">
+                    <SimpleContext naturalClass="any"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="DUPStem"/>
+                  <CopyFromInput index="DUPStem"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DUP</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="PRE_aliasdeleted" requiredPartsOfSpeech="v_aliasdeleted" multipleApplication="1">
+            <Name>PRE_aliasdeleted</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="PREA_aliasdeleted">
+                <MorphologicalInput>
+                  <PhoneticSequence id="PREStem_aliasdeleted">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_aliasdeleted"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>g^0</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="PREStem_aliasdeleted"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_aliasdeleted</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SUF_aliasdeleted" requiredPartsOfSpeech="v_aliasdeleted" multipleApplication="1">
+            <Name>SUF_aliasdeleted</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SUFA_aliasdeleted">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SUFStem_aliasdeleted">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_aliasdeleted"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SUFStem_aliasdeleted"/>
+                  <InsertSegments>
+                    <PhoneticShape>h</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_aliasdeleted</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="SLOT_aliasdeleted" requiredPartsOfSpeech="v_aliasdeleted" multipleApplication="1">
+            <Name>SLOT_aliasdeleted</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SLOTA_aliasdeleted">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SLOTStem_aliasdeleted">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_aliasdeleted"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SLOTStem_aliasdeleted"/>
+                  <InsertSegments>
+                    <PhoneticShape>d</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOT_aliasdeleted</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="DUP_aliasdeleted" requiredPartsOfSpeech="v_aliasdeleted" multipleApplication="1">
+            <Name>DUP_aliasdeleted</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="DUPA_aliasdeleted">
+                <MorphologicalInput>
+                  <PhoneticSequence id="DUPStem_aliasdeleted">
+                    <SimpleContext naturalClass="any_aliasdeleted"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="DUPStem_aliasdeleted"/>
+                  <CopyFromInput index="DUPStem_aliasdeleted"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DUP_aliasdeleted</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="v">
+            <Name>One final slot</Name>
+            <Slot optional="true" morphologicalRules="SLOT">
+              <Name>ending</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="v_aliasdeleted">
+            <Name>One final slot_aliasdeleted</Name>
+            <Slot optional="true" morphologicalRules="SLOT_aliasdeleted">
+              <Name>ending_aliasdeleted</Name>
+            </Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="root" partOfSpeech="v">
+            <Allomorphs>
+              <Allomorph id="rootA">
+                <PhoneticShape>a</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="root_aliasdeleted" partOfSpeech="v_aliasdeleted">
+            <Allomorphs>
+              <Allomorph id="rootA_aliasdeleted">
+                <PhoneticShape>b</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_aliasdeleted</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>
