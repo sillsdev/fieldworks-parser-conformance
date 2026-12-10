@@ -4,6 +4,12 @@ Synthetic. The twin of `fw-metathesis-switch-indices` with the switch names swap
 words, but `leftSwitch` names the earlier switch context (`t`) and `rightSwitch` the later (`k`). It pins the intended parse of
 that order.
 
+## Why a twin, not a cell
+
+The switch order is an attribute of the one metathesis rule (`leftSwitch`, `rightSwitch`), so the same rule cannot hold both
+orders, and a second rule in `fw-metathesis-switch-indices` would make that test case's `fieldworks/` witness stale. A separate
+grammar that differs only in the swapped names is the smallest way to pin the other order.
+
 ## Why it is producible
 
 LibLCM stores a `PhMetathesisRule`'s `StrucChange` as free text (`GetStrucChangeIndices`), so a project can hold left switch
