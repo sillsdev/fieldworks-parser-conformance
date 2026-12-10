@@ -10,9 +10,6 @@
       <PartOfSpeech id="v_suffix">
         <Name>V_suffix</Name>
       </PartOfSpeech>
-      <PartOfSpeech id="v_compound">
-        <Name>V_compound</Name>
-      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -43,26 +40,11 @@
           <Symbol id="gM_suffix">-</Symbol>
         </Symbols>
       </SymbolicFeature>
-      <SymbolicFeature id="f_compound">
-        <Name>f_compound</Name>
-        <Symbols>
-          <Symbol id="fP_compound">+</Symbol>
-          <Symbol id="fM_compound">-</Symbol>
-        </Symbols>
-      </SymbolicFeature>
-      <SymbolicFeature id="g_compound">
-        <Name>g_compound</Name>
-        <Symbols>
-          <Symbol id="gP_compound">+</Symbol>
-          <Symbol id="gM_compound">-</Symbol>
-        </Symbols>
-      </SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
           <Symbol id="cell_base">cell base</Symbol>
           <Symbol id="cell_suffix">cell suffix</Symbol>
-          <Symbol id="cell_compound">cell compound</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -133,38 +115,6 @@
           <FeatureValue feature="g_suffix" symbolValues="gM_suffix"/>
           <FeatureValue feature="cell" symbolValues="cell_suffix"/>
         </SegmentDefinition>
-        <SegmentDefinition id="cA_compound">
-          <Representations>
-            <Representation>h</Representation>
-          </Representations>
-          <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
-          <FeatureValue feature="g_compound" symbolValues="gP_compound"/>
-          <FeatureValue feature="cell" symbolValues="cell_compound"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="cP_compound">
-          <Representations>
-            <Representation>j</Representation>
-          </Representations>
-          <FeatureValue feature="f_compound" symbolValues="fM_compound"/>
-          <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
-          <FeatureValue feature="cell" symbolValues="cell_compound"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="cT_compound">
-          <Representations>
-            <Representation>l</Representation>
-          </Representations>
-          <FeatureValue feature="f_compound" symbolValues="fM_compound"/>
-          <FeatureValue feature="g_compound" symbolValues="gP_compound"/>
-          <FeatureValue feature="cell" symbolValues="cell_compound"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="cS_compound">
-          <Representations>
-            <Representation>k</Representation>
-          </Representations>
-          <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
-          <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
-          <FeatureValue feature="cell" symbolValues="cell_compound"/>
-        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -194,16 +144,6 @@
         <FeatureValue feature="f_suffix" symbolValues="fP_suffix"/>
         <FeatureValue feature="g_suffix" symbolValues="gM_suffix"/>
         <FeatureValue feature="cell" symbolValues="cell_suffix"/>
-      </FeatureNaturalClass>
-      <FeatureNaturalClass id="any_compound">
-        <Name>Any_compound</Name>
-        <FeatureValue feature="cell" symbolValues="cell_compound"/>
-      </FeatureNaturalClass>
-      <FeatureNaturalClass id="Sx_compound">
-        <Name>Sx_compound</Name>
-        <FeatureValue feature="f_compound" symbolValues="fP_compound"/>
-        <FeatureValue feature="g_compound" symbolValues="gM_compound"/>
-        <FeatureValue feature="cell" symbolValues="cell_compound"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -269,40 +209,9 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
-      <PhonologicalRule id="pe0_compound">
-        <Name>pe0_compound</Name>
-        <PhoneticInput>
-          <PhoneticSequence/>
-        </PhoneticInput>
-        <PhonologicalSubrules>
-          <PhonologicalSubrule>
-            <PhoneticOutput>
-              <PhoneticSequence>
-                <Segment id="pe0on0_compound" segment="cA_compound"/>
-              </PhoneticSequence>
-            </PhoneticOutput>
-            <Environment>
-              <LeftEnvironment>
-                <PhoneticTemplate>
-                  <PhoneticSequence>
-                    <Segment id="pe0ln0_compound" segment="cP_compound"/>
-                  </PhoneticSequence>
-                </PhoneticTemplate>
-              </LeftEnvironment>
-              <RightEnvironment>
-                <PhoneticTemplate>
-                  <PhoneticSequence>
-                    <Segment id="pe0rn0_compound" segment="cS_compound"/>
-                  </PhoneticSequence>
-                </PhoneticTemplate>
-              </RightEnvironment>
-            </Environment>
-          </PhonologicalSubrule>
-        </PhonologicalSubrules>
-      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0_suffix PR0_compound" phonologicalRules="pe0_suffix pe0_compound">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0_suffix" phonologicalRules="pe0_suffix">
         <Name>S0_suffix</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="PR0_suffix" requiredPartsOfSpeech="v_suffix">
@@ -337,38 +246,6 @@
             </MorphologicalSubrules>
             <MorphemeId>PR0_suffix</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="PR0_compound" requiredPartsOfSpeech="v_compound">
-            <Name>PR0_compound</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="PR00_compound">
-                <MorphologicalInput>
-                  <PhoneticSequence id="PR0S_compound">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="any_compound"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <InsertSegments>
-                    <PhoneticShape>j</PhoneticShape>
-                  </InsertSegments>
-                  <CopyFromInput index="PR0S_compound"/>
-                </MorphologicalOutput>
-                <RequiredEnvironments>
-                  <Environment>
-                    <RightEnvironment>
-                      <PhoneticTemplate>
-                        <PhoneticSequence>
-                          <SimpleContext naturalClass="Sx_compound"/>
-                        </PhoneticSequence>
-                      </PhoneticTemplate>
-                    </RightEnvironment>
-                  </Environment>
-                </RequiredEnvironments>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>PR0_compound</MorphemeId>
-          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="r0_suffix" partOfSpeech="v_suffix">
@@ -395,33 +272,9 @@
             </Allomorphs>
             <MorphemeId>R2_suffix</MorphemeId>
           </LexicalEntry>
-          <LexicalEntry id="r0_compound" partOfSpeech="v_compound">
-            <Allomorphs>
-              <Allomorph id="r0a_compound">
-                <PhoneticShape>kh</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>R0_compound</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="r1_compound" partOfSpeech="v_compound">
-            <Allomorphs>
-              <Allomorph id="r1a_compound">
-                <PhoneticShape>kl</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>R1_compound</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="r2_compound" partOfSpeech="v_compound">
-            <Allomorphs>
-              <Allomorph id="r2a_compound">
-                <PhoneticShape>lh</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>R2_compound</MorphemeId>
-          </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0 SU9 SU1_suffix CR1_compound" phonologicalRules="pe0">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0 SU9 SU1_suffix" phonologicalRules="pe0">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="PR0" requiredPartsOfSpeech="v">
@@ -498,31 +351,6 @@
             </MorphologicalSubrules>
             <MorphemeId>SU1_suffix</MorphemeId>
           </MorphologicalRule>
-          <CompoundingRule id="CR1_compound">
-            <Name>CR1_compound</Name>
-            <CompoundingSubrules>
-              <CompoundingSubrule>
-                <HeadMorphologicalInput>
-                  <PhoneticSequence id="CR1h_compound">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="any_compound"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </HeadMorphologicalInput>
-                <NonHeadMorphologicalInput>
-                  <PhoneticSequence id="CR1n_compound">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="any_compound"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </NonHeadMorphologicalInput>
-                <MorphologicalOutput>
-                  <CopyFromInput index="CR1h_compound"/>
-                  <CopyFromInput index="CR1n_compound"/>
-                </MorphologicalOutput>
-              </CompoundingSubrule>
-            </CompoundingSubrules>
-          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="r0" partOfSpeech="v">
@@ -548,14 +376,6 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>R2</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="r3_compound" partOfSpeech="v_compound">
-            <Allomorphs>
-              <Allomorph id="r3a_compound">
-                <PhoneticShape>l</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>R3_compound</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
