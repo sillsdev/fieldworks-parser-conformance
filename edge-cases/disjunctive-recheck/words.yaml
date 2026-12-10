@@ -5,6 +5,7 @@ inspired_by:
   - synthetic allomorph-disjunctivity/free-fluctuation probe (not modeling any real language); a dedicated, minimal analog of edge-cases/disjunctive-recheck's own eGray row
   - North Sami adjective case suffixes whose shape varies freely within one inflection class (a / ra); synthetic, not modeling the language
   - 'synthetic: two FieldWorks environments with the same structure on one allomorph'
+  - 'synthetic: two forms of one entry that each list two environments, after FieldWorks Merge Entry joined two entries; not modeling a language'
 sources:
   - W3.2, history row 51 (987be2fd) deferred disjunctive-allomorph re-check half
   - sillsdev/motif#943
@@ -13,9 +14,10 @@ sources:
   - SIL.Machine HermitCrab Allomorph.FreeFluctuatesWith, Allomorph.cs
   - Black 2025, A Conceptual Introduction to Morphological Parsing for FLEx, section 3.1.4.1 Free fluctuation
   - sillsdev/machine Allomorph.cs (_environments HashSet, SetEquals)
+  - sillsdev/motif#1277
 requires: []
 fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra, each with one environment: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and environment, and LoadFormAffixProcessAllomorph (suffix branch) turns the left side of a suffix environment into the input pattern (Any* then the context), so the two allomorphs share a form and differ only in the stem-final class they match. The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorph forms: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and per environment, and LoadAllInflClasses(affixAllo.InflectionClassesRC)
-  writes each form''s required class feature. The loader writes no free-fluctuation marker; HermitCrab infers it from equal conditioning of adjacent allomorphs.'
+  writes each form''s required class feature. The loader writes no free-fluctuation marker; HermitCrab infers it from equal conditioning of adjacent allomorphs. | Read from HCLoader.cs, not witnessed by a project. A root (IMoStemAllomorph) with several environments is ONE HermitCrab RootAllomorph carrying all of them (LoadRootAllomorph, HCLoader.cs 864-870); an affix form (IMoAffixAllomorph) with several environments is one AffixProcessAllomorph PER environment (LoadAffixProcessAllomorphs, 1166-1171 and LoadFormAffixProcessAllomorph (1491)), form after form in the order the forms are listed.'
 words:
   - word: wak
     note: '[cell rc] eWalk''s elsewhere allomorph "wak" bare (no suffix) -- allomorph 0 "wok"''s RightEnvironment (following ncT) fails at word end, so no disjunctive rejection applies.'
@@ -306,3 +308,68 @@ words:
       - ruleS_dup
     exercises:
       - Disjunctive allomorphs / free-fluctuation
+  - word: þøþc
+    note: '[cell me] eFree allomorph 0 before -s: its environments hold.'
+    parses:
+      - signature: eFree_me+ruleS_me|þøþc
+        rules:
+          - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: þøúc
+    note: '[cell me] THE construct, roots: eFree allomorph 1 would be blocked by allomorph 0 unless the two free-fluctuate; both list the same two environments (following s, following t), equal as sets, so it parses.'
+    parses:
+      - signature: eFree_me+ruleS_me|þøúc
+        rules:
+          - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: úøúα
+    note: '[cell me] Negative control, roots: eOver allomorph 0 lists {s,t}, allomorph 1 lists {t,u}. The sets overlap but differ; before -t allomorph 0 holds, so allomorph 1 is blocked.'
+    expect_fail: true
+    blocked_by:
+      - ruleT_me
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: úøúβ
+    note: '[cell me] eOver allomorph 1 before -u: allomorph 0 lists no following u, so nothing blocks it.'
+    parses:
+      - signature: eOver_me+ruleU_me|úøúβ
+        rules:
+          - ruleU_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ûøþüøc
+    note: '[cell me] FieldWorks order, affixes: rFw form A (ma) with the environments s and t, written one subrule per environment (A-s, A-t, B-s, B-t); A before -s applies.'
+    parses:
+      - signature: eStem_me+rFw_me+ruleS_me|ûøþüøc
+        rules:
+          - rFw_me
+          - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ûøþýøc
+    note: '[cell me] THE construct, affixes in FieldWorks order: form B (na) lists the same {s,t} as form A, but A''s second subrule (A-t) sits between A-s and B-s, so the adjacent pair differs and B-s is blocked by A-s.'
+    expect_fail: true
+    blocked_by:
+      - rFw_me
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ûøþýùc
+    note: '[cell me] Interleaved order, affixes (not what FieldWorks writes): A-s, B-s, A-t, B-t. B-s is adjacent to A-s with equal constraints, so it free-fluctuates and parses.'
+    parses:
+      - signature: eStem_me+rInt_me+ruleS_me|ûøþýùc
+        rules:
+          - rInt_me
+          - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ûøþýÿc
+    note: '[cell me] Other shape, affixes (not what FieldWorks writes): one subrule per form holding both environments. B''s set equals A''s, so the pair free-fluctuates.'
+    parses:
+      - signature: eStem_me+rOne_me+ruleS_me|ûøþýÿc
+        rules:
+          - rOne_me
+          - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation

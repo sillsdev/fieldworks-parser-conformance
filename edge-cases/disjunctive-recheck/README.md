@@ -1,6 +1,6 @@
 # disjunctive-recheck
 
-Test cases of one family folded into one grammar of 5 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
+Test cases of one family folded into one grammar of 6 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -15,8 +15,9 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `ff` | `edge-cases/free-fluctuating-allomorph-pair` | two unconstrained allomorphs of one root that free-fluctuate, so both parse and neither is rejected as a passed-over alternative. | `e`→`v`, `i`→`x`, `k`→`à`, `l`→`á`, `o`→`â`, `p`→`ã`, `s`→`ä`, `t`→`å` |
 | `af` | `edge-cases/affix-free-fluctuation-class-tags` | affix allomorphs `a` and `ra` with identical class tags both parse; a differing or non-adjacent allomorph between them blocks the first. | `a`→`æ`, `i`→`ç`, `k`→`è`, `l`→`é`, `m`→`ê`, `o`→`ë`, `p`→`ì`, `r`→`í`, `s`→`î`, `t`→`ï` |
 | `dup` | `edge-cases/duplicate-environments-free-fluctuate` (never on main; ported from fpc#123) | an allomorph that lists the same environment twice compares as a set equal to a sibling that lists it once, so the two free-fluctuate (`ñóöõ` parses); a different second environment blocks (`ôóòõ`, no parse). | `i`→`ð`, `k`→`ñ`, `l`→`ò`, `o`→`ó`, `p`→`ô`, `s`→`õ`, `t`→`ö` |
+| `me` | `edge-cases/multi-environment-free-fluctuation` (never on main; sillsdev/motif#1277) | two forms whose environment lists hold two or more environments each: equal sets free-fluctuate, overlapping but different sets block, and the order of a form's per-environment allomorphs decides whether affix forms free-fluctuate. | `a`→`ø`, `p`→`þ`, `k`→`ú`, `l`→`û`, `m`→`ü`, `n`→`ý`, `i`→`ù`, `r`→`ÿ`, `s`→`c`, `t`→`α`, `u`→`β` |
 
-Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-11); cell `dup` has none, because its test case never landed on main.
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-11); cells `dup` and `me` have none, because their test cases never landed on main.
 
 ## Folded from
 
@@ -35,6 +36,20 @@ No README. Folded under fpc#177 in wave-2026-12-10-11; the table above gives eac
 HermitCrab keeps an allomorph's environments in a `HashSet` and compares two allomorphs with `SetEquals` (machine `Allomorph.cs`), so an environment listed twice under two identities (two FieldWorks `PhEnvironment` objects with the same structure) counts once. Two allomorphs whose lists are equal as sets free-fluctuate and neither blocks the other (`ñóöõ`, former `kots`, parses). A list that differs by one environment does not (`ôóòõ`, former `pols`, blocked). Raised by PanGloss #848; ported from fpc#123.
 
 FieldWorks producibility (read from the loader, no witness; ADR 0004): `HCLoader.LoadRootAllomorph` (`Src/LexText/ParserCore/HCLoader.cs`, FieldWorks `936ae91fe7`, lines 864-870) loops over `allo.PhoneEnvRC` and calls `hcAllo.Environments.Add(new AllomorphEnvironment(...) { Name = env.StringRepresentation.Text })` once per `IPhEnvironment`. The name is not part of `AllomorphEnvironment` equality, so two distinct `PhEnvironment` objects of the same shape reach the allomorph's `HashSet` as equal members. Affix allomorphs add one environment per `IPhEnvironment` the same way (lines 1626 and 1653).
+
+### `multi-environment-free-fluctuation` (cell `me`)
+
+Asked for by motif-cli for sillsdev/motif#1277 (a Dry Run warning that an alternate form will be blocked). Two forms of one entry, each with the same constraints and two environments (following `s`, following `t`), against two forms whose sets overlap but differ (`{s,t}` and `{t,u}`). `Allomorph.FreeFluctuatesWith` (machine `Allomorph.cs:80`, used at `:132`) compares every adjacent pair between the two forms with `ConstraintsEqual`, which is `SetEquals` of the environment sets.
+
+| Sub-pair | Shape | FieldWorks writes it? | Words |
+|---|---|---|---|
+| `eFree` roots, forms `pap`/`pak`, each {s,t} | one root allomorph per form holding both environments | yes, for a stem form | `þøþc` and `þøúc` both parse |
+| `eOver` roots, `kap` {s,t}, `kak` {t,u} | same | yes, for a stem form | `úøúα` no parse (blocked by `kap`), `úøúβ` parses |
+| `rFw` suffix forms `ma`/`na`, each {s,t}, subrules A-s, A-t, B-s, B-t | one subrule per form and environment, form after form | **yes, for an affix form** | `ûøþüøc` parses, `ûøþýøc` no parse: A-t sits between A-s and B-s |
+| `rInt` forms `mi`/`ni`, subrules A-s, B-s, A-t, B-t | interleaved order | no, a contrast for the order only | `ûøþýùc` parses: each pair is adjacent |
+| `rOne` forms `mr`/`nr`, one subrule per form with {s,t} | one subrule with two environments | no, an affix form never writes this | `ûøþýÿc` parses |
+
+FieldWorks producibility (read from the loader, no witness; ADR 0004; FieldWorks `origin/main` 87fa0be9c0): a root form (`IMoStemAllomorph`) with several `PhoneEnvRC` environments is ONE `RootAllomorph` that carries all of them, `HCLoader.LoadRootAllomorph` (`Src/LexText/ParserCore/HCLoader.cs:858-870`, `hcAllo.Environments.Add` once per environment). An affix form (`IMoAffixAllomorph`) is written as one `AffixProcessAllomorph` PER environment: `LoadAffixProcessAllomorphs` loops `foreach (IPhEnvironment env in GetAffixAllomorphEnvironments(affixAllo, msa))` and calls `LoadFormAffixProcessAllomorph(affixAllo, env)` (`HCLoader.cs:1166-1171`; each carries one environment, `:1627` for a suffix, `:1654` for a prefix), and the forms are walked in the entry's order, so form A's allomorphs all come before form B's. That is the `rFw` shape. The `rInt` and `rOne` shapes are what the XML can say but FieldWorks does not write for an affix. The rows are hc.dll's answer at f7103601, replayed in full (`hc-conformance --include-pathological --propose`: 155 passed, 0 failed, 16 skipped).
 
 ### Former producibility notes
 
