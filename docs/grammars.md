@@ -26,8 +26,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-whynot` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/affix-free-fluctuation-class-tags` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
-| `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
-| `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
+| `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts, AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
 | `edge-cases/alias-output-with-features` | extended |  |
 | `edge-cases/allomorph-prohibition-merged-alternatives` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/alpha-variable-name-collision` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
@@ -147,7 +146,6 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/right-to-left-segments-environment` | core | carries RewriteRule direction (Dir): right-to-left |
 | `edge-cases/root-required-environment-after-epenthesis-before-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
-| `edge-cases/shared-template-unconstrained-suffix` | extended |  |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous, RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-partial-segment-focus` | core | carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
@@ -256,7 +254,6 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/pattern-root-required-environment`
 - `edge-cases/recursive-endocentric-compounding`
 - `edge-cases/same-form-allomorphs-by-class`
-- `edge-cases/shared-template-unconstrained-suffix`
 - `edge-cases/standalone-combining-mark`
 - `edge-cases/stem-name-restricted-root-allomorph`
 - `edge-cases/strrep-identity`
@@ -314,8 +311,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/infix-split-root-allomorph-environment`: 6 cells in one grammar, each with its own rules and words. `infix`: a root allomorph conditioned on a following vowel, with an infix inside the root; infix segments are not the root's neighbours; `compound`: a root allomorph conditioned on `# _ V`, an infix inside the root and a compounding rule; a split root is tested around its whole span and a root compounded with itself around each copy; `wordedge`: a root allomorph conditioned on `# _ #` (word alone), with an infix inside the root; over the whole root span both neighbours are word edges, so the allomorph applies and blocks the elsewhere form; `nfa`: required literal right context on a stem allomorph, with suffix and infix controls; `circumfix`: a circumfix whose one Require environment is tested around the whole circumfix, not at each piece; `selfcompound`: a root conditioned on `_ #` in a compound, tested around each copy.
 - `edge-cases/flex-null-affix-environments`: null prefixes whose environments look at the neighbouring prefix.
 - `edge-cases/affix-multiple-application`: [XAmple] derivational suffixes with `multipleApplication` 2 (CAUS, APPL) beside a default-count suffix (CTL): two applications parse, a third and a repeat of the default are refused (15 words).
-- `edge-cases/affix-optional-parts-late-mismatch`: a suffix with two free-fluctuating allomorphs whose input has three optional single-segment parts before the stem; words that parse and words that fail only at the last suffix segment (4 words).
-- `edge-cases/affix-optional-parts-skip-only`: a rule whose output begins with a run of three adjacent optional parts and then inserts `ka`; a word that matches only by skipping all of them, and ones that skip some (4 words).
+- `edge-cases/affix-optional-parts-late-mismatch`: 2 cells in one grammar, each with its own rules and words. `latemismatch`: a suffix with two free-fluctuating allomorphs whose input has three optional single-segment parts before the stem; words that parse and words that fail only at the last suffix segment (4 words); `skiponly`: a rule whose output begins with a run of three adjacent optional parts and then inserts `ka`; a word that matches only by skipping all of them, and ones that skip some (4 words).
 - `edge-cases/authored-null-affix-allomorph`: [XAmple] a user-authored null suffix allomorph ("∅") beside an overt one and a zero relative marker.
 - `edge-cases/infix-interdigitation`: [XAmple] infixes inserted around a copied root, in a templatic Semitic shape.
 - `edge-cases/partial-rule-truncated-material`: [XAmple] three cells of partial affix rules under a final template: `truncated`, a partial suffix whose last segment an ordinary truncation rule replaces; `infixed`, partial affix rules whose material an ordinary infix splits; `wrapped`, partial affix rules whose material ordinary affixes and a reduplication wrap or copy.
@@ -336,9 +332,8 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/final-template-partial-discriminators`: [XAmple] rules that may or may not follow a final template, depending on whether they are partial.
 - `edge-cases/final-template-partial-reachability`: [XAmple] 3 cells in one grammar, each with its own rules and words. `reachability`: four final templates, only one of which a partial word can reach, with a partial rule and a partial entry; `root`: a partial root with a final template, and ordinary rules blocked after the template; `trace`: one word that both final-template refusals reject, and that parses once the partial rule is made ordinary.
 - `edge-cases/morphotactic-attribute-breadth`: [XAmple] repetition caps, partial rules and entries, bound allomorphs, non-final templates, co-occurrence rules and MPR groups.
-- `edge-cases/optional-template-composite`: [XAmple] optional and mandatory template slots that combine into several parses of one word.
+- `edge-cases/optional-template-composite`: [XAmple] 2 cells in one grammar, each with its own rules and words. `composite`: optional and mandatory template slots that combine into several parses of one word (11 words); `sharedsuffix`: a template with a mandatory suffix shared by roots of different parts of speech (10 words).
 - `edge-cases/empty-required-template-slot`: [XAmple] a required FieldWorks prefix slot with no affix rules is omitted by HCLoader, so the bare stem and an optional suffix still parse (3 words).
-- `edge-cases/shared-template-unconstrained-suffix`: [XAmple] a template with a mandatory suffix shared by roots of different parts of speech.
 - `edge-cases/subrule-morphosyntactic-gating`: a phonological subrule that applies only after a rule has changed the part of speech.
 - `edge-cases/template-category-sharing`: [XAmple] one template used by several parts of speech.
 - `edge-cases/deep-optional-affix-nesting`: [XAmple] twelve optional prefix slots that insert the same letter, so one word has many slot subsets that explain it.

@@ -2,32 +2,155 @@
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
   <Language>
-    <Name>AffixLateMismatchAfterOptionals</Name>
+    <Name>X</Name>
     <PartsOfSpeech>
-      <PartOfSpeech id="posRoot"><Name>root</Name></PartOfSpeech>
+      <PartOfSpeech id="posRoot">
+        <Name>root</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posRoot_skiponly">
+        <Name>root_skiponly</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featPh">
         <Name>ph</Name>
-        <Symbols><Symbol id="symK">k</Symbol><Symbol id="symT">t</Symbol><Symbol id="symA">a</Symbol><Symbol id="symE">e</Symbol><Symbol id="symU">u</Symbol><Symbol id="symI">i</Symbol></Symbols>
+        <Symbols>
+          <Symbol id="symK">k</Symbol>
+          <Symbol id="symT">t</Symbol>
+          <Symbol id="symA">a</Symbol>
+          <Symbol id="symE">e</Symbol>
+          <Symbol id="symU">u</Symbol>
+          <Symbol id="symI">i</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPh_skiponly">
+        <Name>ph_skiponly</Name>
+        <Symbols>
+          <Symbol id="symK_skiponly">k</Symbol>
+          <Symbol id="symA_skiponly">a</Symbol>
+          <Symbol id="symP_skiponly">p</Symbol>
+          <Symbol id="symO_skiponly">o</Symbol>
+          <Symbol id="symS_skiponly">s</Symbol>
+          <Symbol id="symT_skiponly">t</Symbol>
+          <Symbol id="symU_skiponly">u</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_latemismatch">cell latemismatch</Symbol>
+          <Symbol id="cell_skiponly">cell skiponly</Symbol>
+        </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations><FeatureValue feature="featPh" symbolValues="symK" /></SegmentDefinition>
-        <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featPh" symbolValues="symT" /></SegmentDefinition>
-        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featPh" symbolValues="symA" /></SegmentDefinition>
-        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="featPh" symbolValues="symE" /></SegmentDefinition>
-        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featPh" symbolValues="symU" /></SegmentDefinition>
-        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featPh" symbolValues="symI" /></SegmentDefinition>
+        <SegmentDefinition id="ck">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symK"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symT"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symA"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symE"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symU"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featPh" symbolValues="symI"/>
+          <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_skiponly">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symK_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_skiponly">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symA_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_skiponly">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symP_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_skiponly">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symO_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_skiponly">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symS_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_skiponly">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symT_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cu_skiponly">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_skiponly" symbolValues="symU_skiponly"/>
+          <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_latemismatch"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_skiponly">
+        <Name>Any_skiponly</Name>
+        <FeatureValue feature="cell" symbolValues="cell_skiponly"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="ruleSfx">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="ruleSfx ruleKa_skiponly">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <!-- One suffix with two allomorphs (-ti, -te) and identical (empty) constraints, so they free-fluctuate.
@@ -37,41 +160,162 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subTi">
                 <MorphologicalInput>
-                  <PhoneticSequence id="pA"><OptionalSegmentSequence min="0" max="1"><Segment segment="ca" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pE"><OptionalSegmentSequence min="0" max="1"><Segment segment="ce" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pU"><OptionalSegmentSequence min="0" max="1"><Segment segment="cu" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pA">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="ca"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pE">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="ce"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pU">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="cu"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="pA" /><CopyFromInput index="pE" /><CopyFromInput index="pU" /><CopyFromInput index="pStem" /><InsertSegments><PhoneticShape>ti</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="pA"/>
+                  <CopyFromInput index="pE"/>
+                  <CopyFromInput index="pU"/>
+                  <CopyFromInput index="pStem"/>
+                  <InsertSegments>
+                    <PhoneticShape>ti</PhoneticShape>
+                  </InsertSegments>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
               <MorphologicalSubrule id="subTe">
                 <MorphologicalInput>
-                  <PhoneticSequence id="pA2"><OptionalSegmentSequence min="0" max="1"><Segment segment="ca" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pE2"><OptionalSegmentSequence min="0" max="1"><Segment segment="ce" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pU2"><OptionalSegmentSequence min="0" max="1"><Segment segment="cu" /></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="pStem2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pA2">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="ca"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pE2">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="ce"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pU2">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="cu"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pStem2">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="pA2" /><CopyFromInput index="pE2" /><CopyFromInput index="pU2" /><CopyFromInput index="pStem2" /><InsertSegments><PhoneticShape>te</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="pA2"/>
+                  <CopyFromInput index="pE2"/>
+                  <CopyFromInput index="pU2"/>
+                  <CopyFromInput index="pStem2"/>
+                  <InsertSegments>
+                    <PhoneticShape>te</PhoneticShape>
+                  </InsertSegments>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFX</MorphemeId>
             <Gloss>sfx</Gloss>
           </MorphologicalRule>
+          <!-- Output: a run of three adjacent optional single-segment parts (s, t, u), the inserted material ka, then the stem.
+               The rule's pattern begins at the word start, so every word must match by skipping the optional parts it lacks. -->
+          <MorphologicalRule id="ruleKa_skiponly" requiredPartsOfSpeech="posRoot_skiponly" outputPartOfSpeech="posRoot_skiponly">
+            <Name>ka_skiponly</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subKa_skiponly">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pS_skiponly">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="cs_skiponly"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pT_skiponly">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="ct_skiponly"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pU_skiponly">
+                    <OptionalSegmentSequence min="0" max="1">
+                      <Segment segment="cu_skiponly"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="pStem_skiponly">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_skiponly"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pS_skiponly"/>
+                  <CopyFromInput index="pT_skiponly"/>
+                  <CopyFromInput index="pU_skiponly"/>
+                  <InsertSegments>
+                    <PhoneticShape>db</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="pStem_skiponly"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>KA_skiponly</MorphemeId>
+            <Gloss>ka</Gloss>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="ekat" partOfSpeech="posRoot">
-            <Allomorphs><Allomorph id="akat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="akat">
+                <PhoneticShape>kat</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>KAT</MorphemeId>
             <Gloss>kat</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eaekat" partOfSpeech="posRoot">
-            <Allomorphs><Allomorph id="aaekat"><PhoneticShape>aekat</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aaekat">
+                <PhoneticShape>aekat</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>AEKAT</MorphemeId>
             <Gloss>aekat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="epo_skiponly" partOfSpeech="posRoot_skiponly">
+            <Allomorphs>
+              <Allomorph id="apo_skiponly">
+                <PhoneticShape>gf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PO_skiponly</MorphemeId>
+            <Gloss>po</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eupo_skiponly" partOfSpeech="posRoot_skiponly">
+            <Allomorphs>
+              <Allomorph id="aupo_skiponly">
+                <PhoneticShape>lgf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>UPO_skiponly</MorphemeId>
+            <Gloss>upo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="estpo_skiponly" partOfSpeech="posRoot_skiponly">
+            <Allomorphs>
+              <Allomorph id="astpo_skiponly">
+                <PhoneticShape>hjgf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>STPO_skiponly</MorphemeId>
+            <Gloss>stpo</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
