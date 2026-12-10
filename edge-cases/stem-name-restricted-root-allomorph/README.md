@@ -4,7 +4,7 @@ Stem names on root allomorphs, three cells in one grammar. [XAmple] A root allom
 
 ## Cells
 
-This test case holds 3 cells in one grammar, folded in wave-2026-12-10-3 (fpc#177). The survivor keeps its id; the other 2 ids are in `docs/renames.tsv`. Cell `restricted` (the survivor) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has a feature system, so a shared symbolic feature `cell` gives every segment and feature class its cell's value.
+This test case holds 3 cells in one grammar, folded under fpc#177. The survivor keeps its id; the other 2 ids are in `docs/renames.tsv`. Cell `restricted` (the survivor) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has no feature system: the cells are kept apart by their disjoint letters, parts of speech, head features, entries and rule POS requirements.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
