@@ -23,13 +23,13 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-affix-environment-copies` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-variant-enclitic-first` | core | FieldWorks witness |
 | `edge-cases/adhoc-prohibition-variant-msa-copies` | core | FieldWorks witness |
-| `edge-cases/adhoc-prohibition-whynot` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
+| `edge-cases/adhoc-prohibition-whynot` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/affix-free-fluctuation-class-tags` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts |
 | `edge-cases/affix-optional-parts-skip-only` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
 | `edge-cases/alias-output-with-features` | extended |  |
-| `edge-cases/allomorph-prohibition-merged-alternatives` | core | carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
+| `edge-cases/allomorph-prohibition-merged-alternatives` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/alpha-variable-name-collision` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/archiphoneme-environment-surface-input` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/authored-null-affix-allomorph` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
@@ -171,7 +171,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/subrule-morphosyntactic-gating` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | core | carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
-| `edge-cases/template-category-sharing` | extended |  |
+| `edge-cases/template-category-sharing` | core | FieldWorks witness |
 | `edge-cases/truncate-morphotactic` | core | carries AffixProcessRule: subtraction/truncation |
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
 | `edge-cases/two-merges-cascade-env` | extended |  |

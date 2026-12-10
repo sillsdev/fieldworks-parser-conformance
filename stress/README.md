@@ -13,10 +13,10 @@ The stress test cases follow the one rule of the suite: only what a real FieldWo
 "Producible" means a real FieldWorks project round-trips to the grammar: a project built in FieldWorks, put
 through `HCLoader.cs`, yields the test case's `grammar.xml`.
 
-All 18 test cases are claims read from the loader, not certificates.
-**0 of 18 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
-[PROTOCOL.md](../PROTOCOL.md) section 10), so none is certified; the 9 certified test cases in this repository are
-all conformance test cases. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
+All 18 test cases are claims read from the loader, except `bantu-extension-chain`, which carries a witness.
+**1 of 18 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
+[PROTOCOL.md](../PROTOCOL.md) section 10), so that one is certified (its witness was authored, projected back and checked by
+`xample-projector verify-parity`); the other 17 are not. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
 generating witnesses for the rest. `scripts/check_grammars_md.py` recounts the witnesses on disk and fails if
 this sentence disagrees; `scripts/check_fwdata.py` checks the shape of any stress witness that is added.
 

@@ -96,4 +96,4 @@ CONTRIBUTING.md      the growth policy and how to run the checks
 
 The 18 timing grammars in `stress/` are listed in that directory's README and in `docs/grammars.md`. The manifest above does not
 count them; the derived stress manifest does, in the same layout.
-None of the 16 has a FieldWorks witness yet; the rule and the expected-output meaning are in `stress/README.md`.
+Only `bantu-extension-chain` of the 18 has a FieldWorks witness so far; the rule and the expected-output meaning are in `stress/README.md`.
