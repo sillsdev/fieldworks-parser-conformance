@@ -97,3 +97,13 @@ Verification section below for the run result; `words.yaml`'s header carries
 The shared tags record only ordinary mrPast affix analyses. No word reaches the guess-only
 ePattern root or tests its required environment; its role is to make the surface-probe refusal
 observable, as described above.
+
+## FieldWorks witness
+
+`fieldworks/` holds the witness, authored with PanGloss xample-projector at `1f5de36f2` (origin/main, which includes #1150 `ea871508e`), FieldWorks 9.3.10, Machine 3.8.2.0, default pin set. All 6 words are verified, 0 skipped, 0 resource-limit, with `--word-timeout-seconds 120 --max-memory-mb 8000`. Command:
+
+```sh
+XampleProjector author --grammar grammar.xml --out-dir author --name PatternRootRequiredEnvironment
+```
+
+No author flags. The `.ldml` files are the suite's minimal ones.

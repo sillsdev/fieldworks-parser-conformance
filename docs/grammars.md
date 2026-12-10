@@ -16,7 +16,7 @@ The list has 138 test cases: 6 languages and 132 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-107 core, 12 regression, 19 extended.
+108 core, 12 regression, 18 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/authored-null-affix-allomorph` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
 | `edge-cases/bad-data-rule-node-skipped-segment` | core | carries Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none, Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped, Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped, Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped, MetathesisRule > switch naming a skipped segment drops the rule, NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/boundary-first-in-narrowing-lhs-strrep` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
-| `edge-cases/boundary-narrowing-probe` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
+| `edge-cases/boundary-narrowing-probe` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side |
 | `edge-cases/category-limited-phonological-rule` | core | carries RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |
 | `edge-cases/chained-output-feature-override-loss` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
@@ -122,7 +122,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/partial-inherited-output-target` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > inherited output feature, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification |
 | `edge-cases/partial-rule-deleted-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: deleted material |
 | `edge-cases/partial-rule-truncated-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material, Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material, Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
-| `edge-cases/pattern-root-required-environment` | extended |  |
+| `edge-cases/pattern-root-required-environment` | core | FieldWorks witness |
 | `edge-cases/prefix-required-environment-after-epenthesis` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
@@ -130,7 +130,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/right-to-left-segments-environment` | core | FieldWorks witness; carries MetathesisRule > right-to-left application, RewriteRule direction (Dir): right-to-left |
 | `edge-cases/root-required-environment-after-epenthesis-before-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation, Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
-| `edge-cases/simultaneous-epenthesis-cascade` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
+| `edge-cases/simultaneous-epenthesis-cascade` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-partial-segment-focus` | core | FieldWorks witness; carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap, RewriteRule Simultaneous > partly specified segment in a multi-node focus, RewriteRule Simultaneous > self-opaquing subrule, RewriteRule Simultaneous > subrules changing different features |
 | `edge-cases/spelling-coverage-compound-affix-feeds` | core | carries CompoundingRule > allomorph identity, CompoundingRule > constituent order, CompoundingRule > several rewrite rules |
