@@ -1,6 +1,6 @@
 # disjunctive-recheck
 
-Test cases of one family folded into one grammar of 2 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
+Test cases of one family folded into one grammar of 4 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -12,8 +12,10 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 |---|---|---|---|
 | `rc` | `edge-cases/disjunctive-recheck` | allomorphs chosen in order, where the first allomorph's right environment is re-checked against the rest of the word. | unchanged |
 | `ev` | `edge-cases/same-form-allomorphs-by-environment` | the same shape split by environment, `ra` after a vowel and `ra` after a nasal; `satara` and `tamra` parse, a liquid-final stem has no parse (sillsdev/motif#943). | `a`→`b`, `l`→`f`, `m`→`h`, `r`→`j`, `s`→`n`, `t`→`q` |
+| `ff` | `edge-cases/free-fluctuating-allomorph-pair` | two unconstrained allomorphs of one root that free-fluctuate, so both parse and neither is rejected as a passed-over alternative. | `e`→`v`, `i`→`x`, `k`→`à`, `l`→`á`, `o`→`â`, `p`→`ã`, `s`→`ä`, `t`→`å` |
+| `af` | `edge-cases/affix-free-fluctuation-class-tags` | affix allomorphs `a` and `ra` with identical class tags both parse; a differing or non-adjacent allomorph between them blocks the first. | `a`→`æ`, `i`→`ç`, `k`→`è`, `l`→`é`, `m`→`ê`, `o`→`ë`, `p`→`ì`, `r`→`í`, `s`→`î`, `t`→`ï` |
 
-Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2).
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-99).
 
 ## Folded from
 
@@ -23,11 +25,16 @@ Folded in wave-2026-12-10-2; each section is the former README of the absorbed t
 
 No README. the same shape split by environment, `ra` after a vowel and `ra` after a nasal; `satara` and `tamra` parse, a liquid-final stem has no parse (sillsdev/motif#943).
 
+### `free-fluctuating-allomorph-pair` (cell `ff`) and `affix-free-fluctuation-class-tags` (cell `af`)
+
+No README. Folded under fpc#177 in wave-2026-12-10-99; the table above gives each cell's former test case and letters.
+
 ### Former producibility notes
 
 The `fieldworks_producible_notes` of the absorbed test cases, which the merged `words.yaml` cannot carry (it keeps one string, the survivor's).
 
 - `same-form-allomorphs-by-environment`: Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra, each with one environment: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and environment, and LoadFormAffixProcessAllomorph (suffix branch) turns the left side of a suffix environment into the input pattern (Any* then the context), so the two allomorphs share a form and differ only in the stem-final class they match. The slot is required (IMoInflAffixSlot.Optional false).
+- `affix-free-fluctuation-class-tags`: Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry with two MoAffixAllomorph forms; the loader writes no free-fluctuation marker, HermitCrab infers it from equal conditioning of adjacent allomorphs.
 
 ### Former comments
 

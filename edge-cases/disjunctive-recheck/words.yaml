@@ -2,11 +2,18 @@ language: disjunctive-recheck
 inspired_by:
   - synthetic allomorph-disjunctivity probe (not modeling any real language)
   - 'a suffix entry after FieldWorks Merge Entry: lexeme form ra with environment / V _, alternate form ra with environment / N _; synthetic, not modeling a language'
+  - synthetic allomorph-disjunctivity/free-fluctuation probe (not modeling any real language); a dedicated, minimal analog of edge-cases/disjunctive-recheck's own eGray row
+  - North Sami adjective case suffixes whose shape varies freely within one inflection class (a / ra); synthetic, not modeling the language
 sources:
   - W3.2, history row 51 (987be2fd) deferred disjunctive-allomorph re-check half
   - sillsdev/motif#943
+  - rust/crates/pg-foma/src/capability.rs, CharacteristicKind::FreeFluctuation's own doc
+  - machine/conformance/edge-cases/disjunctive-recheck (the free-fluctuation escape half of that fixture, isolated here)
+  - SIL.Machine HermitCrab Allomorph.FreeFluctuatesWith, Allomorph.cs
+  - Black 2025, A Conceptual Introduction to Morphological Parsing for FLEx, section 3.1.4.1 Free fluctuation
 requires: []
-fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra, each with one environment: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and environment, and LoadFormAffixProcessAllomorph (suffix branch) turns the left side of a suffix environment into the input pattern (Any* then the context), so the two allomorphs share a form and differ only in the stem-final class they match. The slot is required (IMoInflAffixSlot.Optional false).'
+fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra, each with one environment: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and environment, and LoadFormAffixProcessAllomorph (suffix branch) turns the left side of a suffix environment into the input pattern (Any* then the context), so the two allomorphs share a form and differ only in the stem-final class they match. The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorph forms: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and per environment, and LoadAllInflClasses(affixAllo.InflectionClassesRC)
+  writes each form''s required class feature. The loader writes no free-fluctuation marker; HermitCrab infers it from equal conditioning of adjacent allomorphs.'
 words:
   - word: wak
     note: '[cell rc] eWalk''s elsewhere allomorph "wak" bare (no suffix) -- allomorph 0 "wok"''s RightEnvironment (following ncT) fails at word end, so no disjunctive rejection applies.'
@@ -166,3 +173,95 @@ words:
     expect_fail: true
     exercises:
       - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by environment
+  - word: ãâá
+    note: '[cell ff] eAlt''s first allomorph, unconstrained, bare -- establishes the free-fluctuation pair''s baseline before "pel" below.'
+    parses:
+      - signature: ALT_ff|ãâá
+        gloss: alt
+        rules: []
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ãvá
+    note: '[cell ff] THE construct-exhibiting row: eAlt''s second allomorph -- allomorph 0 "pol" "would also match" (both are totally unconstrained), but the two have IDENTICAL (empty) constraint sets, so pg_rules::validity::allomorphs_valid_impl recognizes them as free variants and short-circuits the disjunctive rejection. "pel" is NOT rejected.'
+    provenance: capability.rs, CharacteristicKind::FreeFluctuation's own doc (root_constraints_equal / free_fluctuates)
+    parses:
+      - signature: ALT_ff|ãvá
+        gloss: alt
+        rules: []
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: àxåä
+    note: '[cell ff] eOrd''s environment-constrained allomorph 0 ("kit", requires a following "s") + ruleS -- allomorph 0''s own environment is satisfied, so it fires directly.'
+    parses:
+      - signature: ORD_ff+SSFX_ff|àxåä
+        gloss: ord-SSFX
+        rules:
+          - ruleS_ff
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: àâåä
+    note: '[cell ff] THE contrastive negative control: eOrd''s elsewhere allomorph 1 ("kot") + ruleS -- allomorph 0''s environment (following "s") is ALSO satisfied at the same position, and the two allomorphs do NOT free-fluctuate (their constraint sets differ), so the disjunctive re-check REJECTS this synthesis. Zero parses. Sharpens exactly what "free" means in FreeFluctuation: an engine that treats every multi-allomorph entry as free-fluctuating (not just ones whose constraints truly compare equal) would wrongly accept this.'
+    expect_fail: true
+    blocked_by:
+      - ruleS_ff
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: àâå
+    note: '[cell ff] eOrd''s elsewhere allomorph, bare -- only derivable from allomorph 1 ("kit" has no following "s" here, so allomorph 0 cannot apply).'
+    parses:
+      - signature: ORD_ff|àâå
+        gloss: ord
+        rules: []
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: àxå
+    note: '[cell ff] eOrd''s environment-constrained allomorph, bare -- its own RightEnvironment (following "s") fails at word end, and allomorph 1 is spelled "kot", not "kit", so no derivation produces this surface form at all.'
+    expect_fail: true
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ïæèæ
+    note: '[cell af] First allomorph (a) of rSame on a clsA stem. Baseline.'
+    parses:
+      - signature: nA_af+rSame_af|ïæèæ
+        rules:
+          - rSame_af
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ïæèíæ
+    note: '[cell af] Detecting word: rSame''s second allomorph (ra) has the same required class (clsA) and no environment as the first (a), so the two free-fluctuate and the first does not block the second, as Black 3.1.4.1 says.'
+    parses:
+      - signature: nA_af+rSame_af|ïæèíæ
+        rules:
+          - rSame_af
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: êëéæ
+    note: '[cell af] First allomorph (a, no class) of rWide on a clsB stem. Baseline for the contrast.'
+    parses:
+      - signature: vB_af+rWide_af|êëéæ
+        rules:
+          - rWide_af
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: êëéíæ
+    note: '[cell af] Contrast: rWide''s allomorph a has no class requirement and ra requires clsB, so their conditioning differs, they do not free-fluctuate, and a (listed first and applicable to the clsB stem) blocks ra. Zero parses. This is what a fold of two classes into one allomorph (a on more classes than ra) does to the word.'
+    expect_fail: true
+    blocked_by:
+      - rWide_af
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ìçíæ
+    note: '[cell af] First allomorph (a) of rGap on a clsA stem. Baseline for the gap contrast.'
+    parses:
+      - signature: aA_af+rGap_af|ìçíæ
+        rules:
+          - rGap_af
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: ìçííæ
+    note: '[cell af] Contrast: rGap''s a and ra have the same required class, but an allomorph for another class sits between them, so they are not adjacent and do not free-fluctuate (Allomorph.FreeFluctuatesWith compares every adjacent pair between the two indices; the synthesis loop stops at a first allomorph that differs from its successor). a applies, so ra is never reached. Zero parses.'
+    expect_fail: true
+    blocked_by:
+      - rGap_af
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation

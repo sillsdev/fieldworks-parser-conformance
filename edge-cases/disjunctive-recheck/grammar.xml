@@ -10,6 +10,18 @@
       <PartOfSpeech id="posV_ev">
         <Name>v_ev</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posRoot_ff">
+        <Name>root_ff</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_af">
+        <Name>n_af</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_af">
+        <Name>v_af</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posA_af">
+        <Name>a_af</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <!-- Every segment gets a UNIQUE symbol of one phonological feature: without features, a
          SegmentNaturalClass constraint degrades to "any segment" in the Rust port (the documented
@@ -49,9 +61,47 @@
         <Symbols>
           <Symbol id="cell_rc">cell rc</Symbol>
           <Symbol id="cell_ev">cell ev</Symbol>
+          <Symbol id="cell_ff">cell ff</Symbol>
+          <Symbol id="cell_af">cell af</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPh_ff">
+        <Name>ph_ff</Name>
+        <Symbols>
+          <Symbol id="symP_ff">p</Symbol>
+          <Symbol id="symO_ff">o</Symbol>
+          <Symbol id="symL_ff">l</Symbol>
+          <Symbol id="symE_ff">e</Symbol>
+          <Symbol id="symK_ff">k</Symbol>
+          <Symbol id="symI_ff">i</Symbol>
+          <Symbol id="symT_ff">t</Symbol>
+          <Symbol id="symS_ff">s</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPh_af">
+        <Name>ph_af</Name>
+        <Symbols>
+          <Symbol id="symA_af">a</Symbol>
+          <Symbol id="symI_af">i</Symbol>
+          <Symbol id="symK_af">k</Symbol>
+          <Symbol id="symL_af">l</Symbol>
+          <Symbol id="symM_af">m</Symbol>
+          <Symbol id="symO_af">o</Symbol>
+          <Symbol id="symP_af">p</Symbol>
+          <Symbol id="symR_af">r</Symbol>
+          <Symbol id="symS_af">s</Symbol>
+          <Symbol id="symT_af">t</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
+    <MorphologicalPhonologicalRuleFeatures>
+      <MorphologicalPhonologicalRuleFeature id="clsA_af">clsA_af</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="clsB_af">clsB_af</MorphologicalPhonologicalRuleFeature>
+      <!-- HCLoader puts every MPR feature in one of three groups (LoadLanguage 181-205); these are inflection classes. A slot (inflectional) affix writes each allomorph's own class list (LoadAffixProcessAllomorphs / LoadAllInflClasses), where a derivational affix gives every allomorph one list (1015-1018), so the rules sit in template slots. -->
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA_af clsB_af">
+        <Name>inflClasses</Name>
+      </MorphologicalPhonologicalRuleFeatureGroup>
+    </MorphologicalPhonologicalRuleFeatures>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
@@ -188,6 +238,132 @@
           <FeatureValue feature="featKind_ev" symbolValues="kO_ev"/>
           <FeatureValue feature="cell" symbolValues="cell_ev"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cp_ff">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symP_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_ff">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symO_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_ff">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symL_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_ff">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symE_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_ff">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symK_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_ff">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symI_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_ff">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symT_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_ff">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_ff" symbolValues="symS_ff"/>
+          <FeatureValue feature="cell" symbolValues="cell_ff"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ca_af">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symA_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_af">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symI_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_af">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symK_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_af">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symL_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_af">
+          <Representations>
+            <Representation>ê</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symM_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_af">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symO_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_af">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symP_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cr_af">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symR_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_af">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symS_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_af">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_af" symbolValues="symT_af"/>
+          <FeatureValue feature="cell" symbolValues="cell_af"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -220,9 +396,21 @@
         <FeatureValue feature="featKind_ev" symbolValues="kN_ev"/>
         <FeatureValue feature="cell" symbolValues="cell_ev"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_ff">
+        <Name>Any_ff</Name>
+        <FeatureValue feature="cell" symbolValues="cell_ff"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncS_ff">
+        <Name>Sclass_ff</Name>
+        <Segment segment="cs_ff"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_af">
+        <Name>Any_af</Name>
+        <FeatureValue feature="cell" symbolValues="cell_af"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE ruleS_ff">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <!-- ruleT: plain unconstrained suffix "-ta" (feeds the ROOT disjunctivity probe: it puts
@@ -385,12 +573,179 @@
             </MorphologicalSubrules>
             <MorphemeId>RA_ev</MorphemeId>
           </MorphologicalRule>
+          <!-- Unconstrained suffix "-s", used only to give eOrd's allomorph 0 a following "s" to be
+               disjunctively gated against. -->
+          <MorphologicalRule id="ruleS_ff" requiredPartsOfSpeech="posRoot_ff" outputPartOfSpeech="posRoot_ff">
+            <Name>sSuffix_ff</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subS_ff">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sStem_ff">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_ff"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sStem_ff"/>
+                  <InsertSegments>
+                    <PhoneticShape>ä</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SSFX_ff</MorphemeId>
+          </MorphologicalRule>
+          <!-- rSame: one affix, two allomorphs 'a' then 'ra', IDENTICAL conditioning (both require clsA, no environment). Black 3.1.4.1: free fluctuation, both tried. -->
+          <MorphologicalRule id="rSame_af" requiredPartsOfSpeech="posN_af">
+            <Name>rSame_af</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sa1_af">
+                <MorphologicalInput requiredMPRFeatures="clsA_af">
+                  <PhoneticSequence id="ssa1_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssa1_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>æ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="sa2_af">
+                <MorphologicalInput requiredMPRFeatures="clsA_af">
+                  <PhoneticSequence id="ssa2_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssa2_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>íæ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rSame_af</MorphemeId>
+          </MorphologicalRule>
+          <!-- rWide: allomorph 'a' unconditioned, 'ra' requires clsB: conditioning differs, so ordinary disjunctive order (the shape of a class-union fold: 'a' on more classes than 'ra'). -->
+          <MorphologicalRule id="rWide_af" requiredPartsOfSpeech="posV_af">
+            <Name>rWide_af</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sw1_af">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ssw1_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssw1_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>æ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="sw2_af">
+                <MorphologicalInput requiredMPRFeatures="clsB_af">
+                  <PhoneticSequence id="ssw2_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssw2_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>íæ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rWide_af</MorphemeId>
+          </MorphologicalRule>
+          <!-- rGap: a and ra both require clsA, but an allomorph for clsB sits between them, so they are not adjacent: free fluctuation needs adjacent equal-conditioned allomorphs (Black: "order them one after the other"). -->
+          <MorphologicalRule id="rGap_af" requiredPartsOfSpeech="posA_af">
+            <Name>rGap_af</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sg1_af">
+                <MorphologicalInput requiredMPRFeatures="clsA_af">
+                  <PhoneticSequence id="ssg1_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssg1_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>æ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="sg2_af">
+                <MorphologicalInput requiredMPRFeatures="clsB_af">
+                  <PhoneticSequence id="ssg2_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssg2_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>î</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="sg3_af">
+                <MorphologicalInput requiredMPRFeatures="clsA_af">
+                  <PhoneticSequence id="ssg3_af">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_af"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ssg3_af"/>
+                  <InsertSegments>
+                    <PhoneticShape>íæ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rGap_af</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate final="true" requiredPartsOfSpeech="posV_ev">
             <Name>TV_ev</Name>
             <Slot optional="false" morphologicalRules="mrRa_ev">
               <Name>SRa_ev</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posN_af">
+            <Name>TN_af</Name>
+            <Slot optional="true" morphologicalRules="rSame_af">
+              <Name>SN_af</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posV_af">
+            <Name>TV_af</Name>
+            <Slot optional="true" morphologicalRules="rWide_af">
+              <Name>SV_af</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posA_af">
+            <Name>TA_af</Name>
+            <Slot optional="true" morphologicalRules="rGap_af">
+              <Name>SA_af</Name>
             </Slot>
           </AffixTemplate>
         </AffixTemplates>
@@ -479,6 +834,79 @@
             </Allomorphs>
             <MorphemeId>SAL_ev</MorphemeId>
             <Gloss>sal</Gloss>
+          </LexicalEntry>
+          <!-- eAlt: THE construct. Two allomorphs, BOTH totally unconstrained (no
+               RequiredEnvironments, isBound defaults false on each) - identical (empty) constraint
+               sets, so per pg_rules::validity::allomorphs_valid_impl (C# Allomorph.
+               FreeFluctuatesWith) the two free-fluctuate and EITHER is accepted, with no
+               first-listed-wins ordering applied between them. -->
+          <LexicalEntry id="eAlt_ff" partOfSpeech="posRoot_ff">
+            <Allomorphs>
+              <Allomorph id="aPol_ff">
+                <PhoneticShape>ãâá</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="aPel_ff">
+                <PhoneticShape>ãvá</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ALT_ff</MorphemeId>
+            <Gloss>alt</Gloss>
+          </LexicalEntry>
+          <!-- eOrd: the CONTRASTIVE negative control - structurally almost identical (also two root
+               allomorphs of one entry) but the two allomorphs' constraint sets DIFFER (allomorph 0 is
+               environment-restricted, allomorph 1 is not), so they do NOT free-fluctuate: this is
+               ordinary disjunctive gating, not the construct this fixture pins. Sharpens exactly what
+               "free" means in FreeFluctuation - accepting either only when the constraints truly
+               compare equal, never merely because an entry has more than one allomorph. -->
+          <LexicalEntry id="eOrd_ff" partOfSpeech="posRoot_ff">
+            <Allomorphs>
+              <Allomorph id="aKit0_ff">
+                <PhoneticShape>àxå</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncS_ff"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+              <Allomorph id="aKot1_ff">
+                <PhoneticShape>àâå</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ORD_ff</MorphemeId>
+            <Gloss>ord</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="nA_af" partOfSpeech="posN_af" ruleFeatures="clsA_af">
+            <Allomorphs>
+              <Allomorph id="anA_af">
+                <PhoneticShape>ïæè</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nA_af</MorphemeId>
+            <Gloss>nA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="vB_af" partOfSpeech="posV_af" ruleFeatures="clsB_af">
+            <Allomorphs>
+              <Allomorph id="avB_af">
+                <PhoneticShape>êëé</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>vB_af</MorphemeId>
+            <Gloss>vB</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="aA_af" partOfSpeech="posA_af" ruleFeatures="clsA_af">
+            <Allomorphs>
+              <Allomorph id="aaA_af">
+                <PhoneticShape>ìçí</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>aA_af</MorphemeId>
+            <Gloss>aA</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
