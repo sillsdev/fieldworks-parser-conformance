@@ -481,6 +481,35 @@ class Containers(unittest.TestCase):
         root = Gaps.merge_with(self, surv, absd)
         self.assertEqual([b.get("id") for b in root.iter("BoundaryDefinition")], ["b"])
 
+    def test_a_survivor_with_two_cell_features_is_refused_naming_them(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        self.member(suite, "first", ["z"], [word("z", "s1+m1|z")], "s1")
+        self.member(suite, "second", ["y"], [word("y", "s2+m1|y")], "s2")
+        path = os.path.join(suite, "edge-cases", "first", "grammar.xml")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        extra = "".join(f'<SymbolicFeature id="{i}"><Name>{i}</Name><Symbols><Symbol id="{i}_x">x</Symbol></Symbols></SymbolicFeature>'
+                        for i in ("cell", "outercell"))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text.replace("</PhonologicalFeatureSystem>", extra + "</PhonologicalFeatureSystem>", 1))
+        with self.assertRaises(SystemExit) as cm:
+            c.main([suite, os.path.join(tmp, "out"), "L", "first:one", "second:two"])
+        self.assertIn("cell, outercell", str(cm.exception))
+        self.assertIn("single", str(cm.exception).replace("one level", "single"))
+
+    def test_a_mark_without_its_precomposed_letter_in_the_cell_is_refused_naming_the_word(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        self.member(suite, "first", ["z"], [word("z", "s1+m1|z")], "s1")
+        self.member(suite, "second", ["a"], [word("a\u0302", "s2+m1|a")], "s2")
+        with self.assertRaises(SystemExit) as cm:
+            c.main([suite, os.path.join(tmp, "out"), "L", "first:one", "second:two"])
+        self.assertIn("a\u0302", str(cm.exception))
+        self.assertIn("\u00e2", str(cm.exception))
+
     def test_a_survivor_that_holds_cells_keeps_its_notes_and_cell_feature(self):
         from lxml import etree
         tmp = tempfile.mkdtemp()

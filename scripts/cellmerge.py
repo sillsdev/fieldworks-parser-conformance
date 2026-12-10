@@ -150,16 +150,43 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
     return root, idmap, midmap
 
 
-def cell_feature(root):
-    """The cell feature a grammar already holds from an earlier merge: a symbolic feature `cell`, `outercell`, ... whose
-    symbols are all `<id>_<name>`. None when the grammar holds no cells."""
+def cell_features(root):
+    """The cell features a grammar already holds from earlier merges: symbolic features `cell`, `outercell`, ... whose
+    symbols are all `<id>_<name>`."""
+    found = []
     for f in root.iter("SymbolicFeature"):
         fid = f.get("id") or ""
         if re.fullmatch(r"(outer)*cell", fid):
             symbols = [x.get("id") or "" for x in f.iterfind("Symbols/Symbol")]
             if symbols and all(x.startswith(fid + "_") for x in symbols):
-                return f
-    return None
+                found.append(f)
+    return found
+
+
+def cell_feature(root):
+    """The one cell feature a grammar holds (None when it holds none). Several are refused: a new cell would get only one
+    of them, so it could not be told apart from the survivor's cells by the others."""
+    found = cell_features(root)
+    if len(found) > 1:
+        raise SystemExit(
+            f"cellmerge: the survivor holds {len(found)} cell features ({', '.join(f.get('id') for f in found)}); a merge adds "
+            f"one value to a single cell feature and cannot extend several, so merge into a host that holds one level of cells")
+    return found[0] if found else None
+
+
+def check_marks(member, words, letters):
+    """Refuse a word that writes a base letter with a combining mark whose precomposed letter is not among the cell's
+    letters: the mapped base plus mark could then compose to a letter another cell uses."""
+    for w in words:
+        word = w["word"]
+        for k in range(1, len(word)):
+            if unicodedata.combining(word[k]) and word[k - 1].isalpha():
+                composed = unicodedata.normalize("NFC", word[k - 1] + word[k])
+                if len(composed) == 1 and composed not in letters:
+                    raise SystemExit(
+                        f"cellmerge: the word {word!r} of {member} writes {word[k - 1]!r} with a combining mark whose precomposed "
+                        f"letter {composed!r} is not a letter of the cell; the mapped letter plus the mark could compose to "
+                        f"a letter of another cell, so add the precomposed letter to the cell's grammar or drop the word")
 
 
 def map_word(w, idmap, midmap, suffix, charmap, survivor=False, holds_cells=False):
@@ -385,6 +412,8 @@ def main(argv=None):
                     )
                 return pool.pop(0)
 
+            check_marks(m, list(w["words"]) + [x for v in w.get("variants") or [] for x in v["words"]],
+                        set(chars) | set(word_only[i]))
             # A base letter written with combining marks (a + U+0301) must map to a letter that composes with the same marks
             # to the mapped precomposed letter (the cell's mapped alias), or the mapped word no longer matches it.
             for base, composed in composing_groups(set(chars) | set(word_only[i])).items():
