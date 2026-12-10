@@ -340,7 +340,7 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: ûøþüøc
-    note: '[cell me] FieldWorks order, affixes: rFw form A (ma) with the environments s and t, written one subrule per environment (A-s, A-t, B-s, B-t); A before -s applies.'
+    note: '[cell me] FieldWorks shape, affixes: rFw form A (ma) with the environments s and t, written one subrule per environment; forms in entry order, each form''s environments contiguous (A-s, A-t, B-s, B-t; the order inside a form is the unsorted PhoneEnvRC.Concat(PositionRS), HCLoader.cs:1217-1220); A before -s applies.'
     parses:
       - signature: eStem_me+rFw_me+ruleS_me|ûøþüøc
         rules:
@@ -349,7 +349,7 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: ûøþýøc
-    note: '[cell me] THE construct, affixes in FieldWorks order: form B (na) lists the same {s,t} as form A, but A''s second subrule (A-t) sits between A-s and B-s, so the adjacent pair differs and B-s is blocked by A-s.'
+    note: '[cell me] THE construct, affixes in the FieldWorks shape (forms in entry order, each form''s environments contiguous, here A-s A-t B-s B-t; environment order inside a form is unsorted): form B (na) lists the same {s,t} as form A, but A''s second subrule (A-t) sits between A-s and B-s, so the adjacent pair differs and B-s is blocked by A-s.'
     expect_fail: true
     blocked_by:
       - rFw_me
@@ -371,5 +371,35 @@ words:
         rules:
           - rOne_me
           - ruleS_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: θøγη
+    note: '[cell me] Left-context suffix forms, equal sets (the shape FieldWorks writes: the left context goes into the allomorph''s input pattern, one subrule per form and environment, A-g A-d B-g B-d). Form B lists the same {g,d} as form A but A-d sits between A-g and B-g, so the stem pattern differs between the adjacent pair and B-g is blocked by A-g.'
+    expect_fail: true
+    blocked_by:
+      - rLEq_me
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ιøδη
+    note: '[cell me] Left-context suffix forms, overlapping sets: form A {g,d}, form B {d,e}, order A-g A-d B-d B-e. After a d-final stem A-d and B-d are adjacent with the same input pattern, so B free-fluctuates with A and parses.'
+    parses:
+      - signature: eLOv_me+rLOv_me|ιøδη
+        rules:
+          - rLOv_me
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+  - word: κøδη
+    note: '[cell me] Environment order inside a form, left context: same sets as ιøδη (A {g,d}, B {d,e}) but form A lists d first (A-d A-g B-d B-e). A-g now sits between A-d and B-d, so B-d is blocked after a d-final stem.'
+    expect_fail: true
+    blocked_by:
+      - rLOr_me
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation
+  - word: μøδη
+    note: '[cell me] Environment order inside a form, equal sets, left context: A {g,d}, B {d,g} (A-g A-d B-d B-g). After a d-final stem A-d and B-d are adjacent, so B parses; the same sets with B in the order {g,d} are blocked after a d-final stem; see θøγη for B in the order {g,d}.'
+    parses:
+      - signature: eLRv_me+rLRv_me|μøδη
+        rules:
+          - rLRv_me
         exercises:
           - Disjunctive allomorphs / free-fluctuation

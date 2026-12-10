@@ -28,6 +28,18 @@
       <PartOfSpeech id="posRoot_me">
         <Name>root_me</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posLEq_me">
+        <Name>LEq_me</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posLOv_me">
+        <Name>LOv_me</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posLOr_me">
+        <Name>LOr_me</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posLRv_me">
+        <Name>LRv_me</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <!-- Every segment gets a UNIQUE symbol of one phonological feature: without features, a
          SegmentNaturalClass constraint degrades to "any segment" in the Rust port (the documented
@@ -127,6 +139,15 @@
           <Symbol id="symS_me">s</Symbol>
           <Symbol id="symT_me">t</Symbol>
           <Symbol id="symU_me">u</Symbol>
+          <Symbol id="symG_me">γ</Symbol>
+          <Symbol id="symD_me">δ</Symbol>
+          <Symbol id="symE_me">ε</Symbol>
+          <Symbol id="symZ_me">ζ</Symbol>
+          <Symbol id="symH_me">η</Symbol>
+          <Symbol id="symQ_me">θ</Symbol>
+          <Symbol id="symO_me">ι</Symbol>
+          <Symbol id="symX_me">κ</Symbol>
+          <Symbol id="symY_me">μ</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -526,6 +547,69 @@
           <FeatureValue feature="featPh_me" symbolValues="symU_me"/>
           <FeatureValue feature="cell" symbolValues="cell_me"/>
         </SegmentDefinition>
+        <SegmentDefinition id="charG_me">
+          <Representations>
+            <Representation>γ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symG_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charD_me">
+          <Representations>
+            <Representation>δ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symD_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charE_me">
+          <Representations>
+            <Representation>ε</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symE_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charZ_me">
+          <Representations>
+            <Representation>ζ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symZ_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charH_me">
+          <Representations>
+            <Representation>η</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symH_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charQ_me">
+          <Representations>
+            <Representation>θ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symQ_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charO_me">
+          <Representations>
+            <Representation>ι</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symO_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charX_me">
+          <Representations>
+            <Representation>κ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symX_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="charY_me">
+          <Representations>
+            <Representation>μ</Representation>
+          </Representations>
+          <FeatureValue feature="featPh_me" symbolValues="symY_me"/>
+          <FeatureValue feature="cell" symbolValues="cell_me"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -586,6 +670,9 @@
         <Name>Any_me</Name>
         <FeatureValue feature="cell" symbolValues="cell_me"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAnyRun_me">
+        <Name>AnyRun_me</Name>
+      </FeatureNaturalClass>
       <SegmentNaturalClass id="ncS_me">
         <Name>Sclass_me</Name>
         <Segment segment="charS_me"/>
@@ -598,9 +685,21 @@
         <Name>Uclass_me</Name>
         <Segment segment="charU_me"/>
       </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncG_me">
+        <Name>Gclass_me</Name>
+        <Segment segment="charG_me"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncD_me">
+        <Name>Dclass_me</Name>
+        <Segment segment="charD_me"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncE_me">
+        <Name>Eclass_me</Name>
+        <Segment segment="charE_me"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE ruleS_ff ruleS_dup ruleS_me ruleT_me ruleU_me rFw_me rInt_me rOne_me">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="ruleT ruleD ruleE ruleS_ff ruleS_dup ruleS_me ruleT_me ruleU_me rFw_me rInt_me rOne_me rLEq_me rLOv_me rLOr_me rLRv_me">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <!-- ruleT: plain unconstrained suffix "-ta" (feeds the ROOT disjunctivity probe: it puts
@@ -1006,7 +1105,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="fwAs_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1032,7 +1131,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="fwAt_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1058,7 +1157,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="fwBs_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1084,7 +1183,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="fwBt_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1116,7 +1215,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="intAs_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1142,7 +1241,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="intBs_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1168,7 +1267,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="intAt_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1194,7 +1293,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="intBt_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1226,7 +1325,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="oneA_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1261,7 +1360,7 @@
                 <MorphologicalInput>
                   <PhoneticSequence id="oneB_stem_me">
                     <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_me"/>
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
                     </OptionalSegmentSequence>
                   </PhoneticSequence>
                 </MorphologicalInput>
@@ -1294,6 +1393,286 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>rOne_me</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="rLEq_me" requiredPartsOfSpeech="posLEq_me" outputPartOfSpeech="posLEq_me">
+            <Name>leq-suffix_me</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="lqAg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lqAg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lqAg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lqAd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lqAd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lqAd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lqBg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lqBg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lqBg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lqBd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lqBd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lqBd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rLEq_me</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="rLOv_me" requiredPartsOfSpeech="posLOv_me" outputPartOfSpeech="posLOv_me">
+            <Name>lov-suffix_me</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="loAg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="loAg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="loAg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="loAd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="loAd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="loAd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="loBd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="loBd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="loBd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="loBe_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="loBe_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncE_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="loBe_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rLOv_me</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="rLOr_me" requiredPartsOfSpeech="posLOr_me" outputPartOfSpeech="posLOr_me">
+            <Name>lor-suffix_me</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="lrAd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lrAd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lrAd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lrAg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lrAg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lrAg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lrBd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lrBd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lrBd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lrBe_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lrBe_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncE_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lrBe_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rLOr_me</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="rLRv_me" requiredPartsOfSpeech="posLRv_me" outputPartOfSpeech="posLRv_me">
+            <Name>lrv-suffix_me</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="lvAg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lvAg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lvAg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lvAd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lvAd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lvAd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>ζ</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lvBd_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lvBd_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncD_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lvBd_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="lvBg_me">
+                <MorphologicalInput>
+                  <PhoneticSequence id="lvBg_stem_me">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAnyRun_me"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncG_me"/>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="lvBg_stem_me"/>
+                  <InsertSegments>
+                    <PhoneticShape>η</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rLRv_me</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
@@ -1683,6 +2062,42 @@
             </Allomorphs>
             <MorphemeId>eStem_me</MorphemeId>
             <Gloss>stem</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eLEq_me" partOfSpeech="posLEq_me">
+            <Allomorphs>
+              <Allomorph id="aeLEq_me">
+                <PhoneticShape>θøγ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>eLEq_me</MorphemeId>
+            <Gloss>leq</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eLOv_me" partOfSpeech="posLOv_me">
+            <Allomorphs>
+              <Allomorph id="aeLOv_me">
+                <PhoneticShape>ιøδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>eLOv_me</MorphemeId>
+            <Gloss>lov</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eLOr_me" partOfSpeech="posLOr_me">
+            <Allomorphs>
+              <Allomorph id="aeLOr_me">
+                <PhoneticShape>κøδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>eLOr_me</MorphemeId>
+            <Gloss>lor</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eLRv_me" partOfSpeech="posLRv_me">
+            <Allomorphs>
+              <Allomorph id="aeLRv_me">
+                <PhoneticShape>μøδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>eLRv_me</MorphemeId>
+            <Gloss>lrv</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
