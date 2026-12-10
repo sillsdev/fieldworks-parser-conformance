@@ -4,59 +4,205 @@
   <Language>
     <Name>CliticEncliticAndProclitic</Name>
     <PartsOfSpeech>
-      <PartOfSpeech id="posV"><Name>V</Name></PartOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>V</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posV_cl">
+        <Name>V_cl</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cG"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cD"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="cZ"><Representations><Representation>z</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cS">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cZ">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_cl">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_cl">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_cl">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cZ_cl">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_cl">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_cl">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_cl">
+        <Name>Any_cl</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrPast">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrPast mrPre_cl mrPlainPre_cl">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrPast">
             <Name>Past suffix</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPast">
-                <MorphologicalInput><PhoneticSequence id="stemPast"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemPast" /><InsertSegments><PhoneticShape>d</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPast">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemPast"/>
+                  <InsertSegments>
+                    <PhoneticShape>d</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PAST</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPre_cl">
+            <Name>Template prefix_cl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPre_cl">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPre_cl">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_cl"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>j</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemPre_cl"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE_cl</MorphemeId>
+          </MorphologicalRule>
+          <!-- No isCliticRule and not in Clitics: an ordinary rule, refused after the final template. -->
+          <MorphologicalRule id="mrPlainPre_cl">
+            <Name>Plain prefix_cl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPlainPre_cl">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPlainPre_cl">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_cl"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>h</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemPlainPre_cl"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PLAINPRE_cl</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV" final="true">
             <Name>verbTemplate</Name>
-            <Slot morphologicalRules="mrPast"><Name>pastSlot</Name></Slot>
+            <Slot morphologicalRules="mrPast">
+              <Name>pastSlot</Name>
+            </Slot>
+          </AffixTemplate>
+          <!-- The only slot is obligatory, so the template needs the prefix p. -->
+          <AffixTemplate requiredPartsOfSpeech="posV_cl" final="true">
+            <Name>verbTemplate_cl</Name>
+            <Slot morphologicalRules="mrPre_cl">
+              <Name>preSlot_cl</Name>
+            </Slot>
           </AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="eSag" partOfSpeech="posV">
-            <Allomorphs><Allomorph id="aSag"><PhoneticShape>sag</PhoneticShape></Allomorph></Allomorphs>
+            <Allomorphs>
+              <Allomorph id="aSag">
+                <PhoneticShape>sag</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
             <MorphemeId>SAG</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eSag_cl" partOfSpeech="posV_cl">
+            <Allomorphs>
+              <Allomorph id="aSag_cl">
+                <PhoneticShape>lbf</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SAG_cl</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
       <!-- The two clitics are unordered, so a word carrying both is reachable in either application order. -->
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrProc mrEnc mrEncG">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrProc mrEnc mrEncG mrProc_cl">
         <Name>Clitics</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrProc">
             <Name>Proclitic</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subProc">
-                <MorphologicalInput><PhoneticSequence id="stemProc"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><InsertSegments><PhoneticShape>z</PhoneticShape></InsertSegments><CopyFromInput index="stemProc" /></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemProc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>z</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemProc"/>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PROC</MorphemeId>
@@ -65,8 +211,19 @@
             <Name>Enclitic</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEnc">
-                <MorphologicalInput><PhoneticSequence id="stemEnc"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEnc" /><InsertSegments><PhoneticShape>s</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemEnc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemEnc"/>
+                  <InsertSegments>
+                    <PhoneticShape>s</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>ENC</MorphemeId>
@@ -78,14 +235,55 @@
             <Name>Enclitic before enclitic</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEncG">
-                <MorphologicalInput><PhoneticSequence id="stemEncG"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEncG" /><InsertSegments><PhoneticShape>g</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemEncG">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemEncG"/>
+                  <InsertSegments>
+                    <PhoneticShape>g</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
                 <RequiredEnvironments>
-                  <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cS" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <Segment segment="cS"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
                 </RequiredEnvironments>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>ENCG</MorphemeId>
+          </MorphologicalRule>
+          <!-- No isCliticRule: a clitic only because its stratum is named Clitics, as FieldWorks builds it. -->
+          <MorphologicalRule id="mrProc_cl">
+            <Name>Proclitic_cl</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subProc_cl">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemProc_cl">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_cl"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>m</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemProc_cl"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PROC_cl</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
       </Stratum>

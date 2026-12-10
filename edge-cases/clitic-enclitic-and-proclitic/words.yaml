@@ -1,80 +1,126 @@
-# Expected parses are derived from the HC clitic and final-template rules (Machine #529); the engine run only confirms them.
 language: CliticEncliticAndProclitic
-inspired_by: ["synthetic enclitic-plus-proclitic probe, not a model of a real language"]
+inspired_by:
+  - synthetic enclitic-plus-proclitic probe, not a model of a real language
+  - synthetic proclitic-outside-final-template probe, not a model of a real language
 sources:
-  - "https://github.com/sillsdev/machine/pull/529"
-  - "src/SIL.Machine.Morphology.HermitCrab/MorphologicalRules/SynthesisAffixProcessRule.cs"
-  - "src/SIL.Machine.Morphology.HermitCrab/Morpher.cs: IsBlockingStratum"
+  - https://github.com/sillsdev/machine/pull/529
+  - src/SIL.Machine.Morphology.HermitCrab/MorphologicalRules/SynthesisAffixProcessRule.cs
+  - 'src/SIL.Machine.Morphology.HermitCrab/Morpher.cs: IsBlockingStratum'
 requires: []
 words:
   - word: sagd
-    note: >-
-      The final verb template applied on its own.
+    note: 'The final verb template applied on its own.'
     parses:
-      - signature: "SAG+PAST|sagd"
-        rules: [mrPast]
-        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
-
+      - signature: SAG+PAST|sagd
+        rules:
+          - mrPast
+        exercises:
+          - Affix template slots (obligatory/disjunctive/ordering)
   - word: zsagd
-    note: >-
-      A proclitic alone attaches outside the final template.
+    note: 'A proclitic alone attaches outside the final template.'
     parses:
-      - signature: "PROC+SAG+PAST|zsagd"
-        rules: [mrPast, mrProc]
-        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
-
+      - signature: PROC+SAG+PAST|zsagd
+        rules:
+          - mrPast
+          - mrProc
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
   - word: sagds
-    note: >-
-      An enclitic alone attaches outside the final template.
+    note: 'An enclitic alone attaches outside the final template.'
     parses:
-      - signature: "SAG+PAST+ENC|sagds"
-        rules: [mrPast, mrEnc]
-        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
-
+      - signature: SAG+PAST+ENC|sagds
+        rules:
+          - mrPast
+          - mrEnc
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
   - word: zsagds
-    note: >-
-      Proclitic and enclitic on the same word, both outside the final template. The unordered
-      Clitics stratum yields one parse per application order, with the same signature.
+    note: 'Proclitic and enclitic on the same word, both outside the final template. The unordered Clitics stratum yields one parse per application order, with the same signature.'
     parses:
-      - signature: "PROC+SAG+PAST+ENC|zsagds"
-        rules: [mrPast, mrProc, mrEnc]
-        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
-      - signature: "PROC+SAG+PAST+ENC|zsagds"
-        rules: [mrPast, mrEnc, mrProc]
-        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
-
+      - signature: PROC+SAG+PAST+ENC|zsagds
+        rules:
+          - mrPast
+          - mrProc
+          - mrEnc
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
+      - signature: PROC+SAG+PAST+ENC|zsagds
+        rules:
+          - mrPast
+          - mrEnc
+          - mrProc
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
   - word: zsag
-    note: >-
-      Neither clitic can stand in for the template's obligatory slot.
+    note: 'Neither clitic can stand in for the template''s obligatory slot.'
     expect_fail: true
     exercises:
-      - "Clitics stratum: clitic designation by stratum name alone"
-
+      - 'Clitics stratum: clitic designation by stratum name alone'
   - word: sags
-    note: >-
-      The enclitic cannot stand in for the template's obligatory slot either.
+    note: 'The enclitic cannot stand in for the template''s obligatory slot either.'
     expect_fail: true
     exercises:
-      - "Clitics stratum: clitic designation by stratum name alone"
-
+      - 'Clitics stratum: clitic designation by stratum name alone'
   - word: sagdgs
-    note: >-
-      The enclitic -g (mrEncG) before the enclitic -s (mrEnc). mrEncG's plain suffix form carries a required right environment, the s that the next enclitic supplies (HCLoader.cs 1626): fpc#5, a required environment on a clitic form.
+    note: 'The enclitic -g (mrEncG) before the enclitic -s (mrEnc). mrEncG''s plain suffix form carries a required right environment, the s that the next enclitic supplies (HCLoader.cs 1626): fpc#5, a required environment on a clitic form.'
     parses:
-      - signature: "SAG+PAST+ENCG+ENC|sagdgs"
-        rules: [mrPast, mrEncG, mrEnc]
-        exercises: ["Clitics stratum: clitic designation by stratum name alone"]
-
+      - signature: SAG+PAST+ENCG+ENC|sagdgs
+        rules:
+          - mrPast
+          - mrEncG
+          - mrEnc
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
   - word: sagdg
-    note: >-
-      The enclitic -g alone: nothing follows it, so its required right environment (an s) is unmet. Control for sagdgs: mrEnc is a clitic too and sagds parses, so only the environment refuses it.
+    note: 'The enclitic -g alone: nothing follows it, so its required right environment (an s) is unmet. Control for sagdgs: mrEnc is a clitic too and sagds parses, so only the environment refuses it.'
     expect_fail: true
     exercises:
-      - "Clitics stratum: clitic designation by stratum name alone"
-
+      - 'Clitics stratum: clitic designation by stratum name alone'
   - word: sagdsg
-    note: >-
-      The enclitic -g after -s: the order is reversed, so the s is on its left, not its right. Control for sagdgs.
+    note: 'The enclitic -g after -s: the order is reversed, so the s is on its left, not its right. Control for sagdgs.'
     expect_fail: true
     exercises:
-      - "Clitics stratum: clitic designation by stratum name alone"
+      - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: lbf
+    note: '[cell cl] The final template''s only slot is obligatory, so the bare root is not a word.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
+  - word: jlbf
+    note: '[cell cl] The final verb template applied on its own.'
+    parses:
+      - signature: PRE_cl+SAG_cl|jlbf
+        rules:
+          - mrPre_cl
+        exercises:
+          - Affix template slots (obligatory/disjunctive/ordering)
+  - word: mjlbf
+    note: '[cell cl] The proclitic attaches outside the final template: the Clitics stratum is later and the clitic is exempt from the final-template gate.'
+    parses:
+      - signature: PROC_cl+PRE_cl+SAG_cl|mjlbf
+        rules:
+          - mrPre_cl
+          - mrProc_cl
+        exercises:
+          - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: hjlbf
+    note: '[cell cl] Control: mrPlainPre is not a clitic, so it may not follow the final template.'
+    expect_fail: true
+    blocked_by:
+      - mrPlainPre_cl
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone'
+  - word: jhlbf
+    note: '[cell cl] Control: the same ordinary prefix applies before the template, where no final template has applied yet.'
+    parses:
+      - signature: PRE_cl+PLAINPRE_cl+SAG_cl|jhlbf
+        rules:
+          - mrPlainPre_cl
+          - mrPre_cl
+        exercises:
+          - Affix template slots (obligatory/disjunctive/ordering)
+  - word: mlbf
+    note: '[cell cl] The proclitic cannot stand in for the template''s obligatory slot.'
+    expect_fail: true
+    exercises:
+      - Affix template slots (obligatory/disjunctive/ordering)
