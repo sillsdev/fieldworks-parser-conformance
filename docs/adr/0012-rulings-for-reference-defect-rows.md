@@ -12,7 +12,7 @@ ADR 0011 grades every consumer against a reference-defect row's `intended` answe
 - The row records the ruling in `reason` as the exact text `Owner ruling: <URL>`, where the URL has the form `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>`. No new `status.yaml` key is added.
 - `suite.py check` verifies that every `Owner ruling:` is followed by a URL of that form, that `<owner>/<repo>#<N>` equals the row's `ref`, and that it appears only on a `kind: reference-defect` row that has `intended`. It cannot tell whether a row picks between behaviours, so the LAND review enforces that a choice row carries a ruling.
 - If the upstream maintainers later disagree with a ruling, the row is dropped. Any remaining difference becomes a consumer divergence recorded in the consumer's repository (ADR 0007).
-- The six rows citing sillsdev/machine#630 carry the ruling at https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603.
+- Every row citing sillsdev/machine#630 carries the ruling at https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603. Six existed when it was posted; the circumfix word of `infix-split-root-allomorph-environment` falls under its circumfix paragraph.
 
 ## Consequences
 

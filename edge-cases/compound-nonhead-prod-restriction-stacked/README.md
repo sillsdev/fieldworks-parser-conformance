@@ -6,7 +6,7 @@ The answers are the ones the rule gives however an engine finds them: BEL+SUM an
 
 It exists for sillsdev/PanGloss#890. Analysis meets the compound rule once for every partly stripped form of the word, and each of those offers the split `kot` + rest. An engine that reads the first member's exception feature only after it has walked the head spends more work on each added suffix (PanGloss measured 678 steps for kotsumtanelo against 310 once the walk reads the feature first), and the answers must not change.
 
-Provenance: expected rows replayed on C# HermitCrab at reference.commit 002bef18 (213 of 213 fixtures pass). The case pins answers only: it catches an engine that skips or mis-tests the non-head exception feature, not one that tests it late; PanGloss's own work-count test covers that.
+Provenance: expected rows are C# HermitCrab's at `reference.commit`. The case pins answers only: it catches an engine that skips or mis-tests the non-head exception feature, not one that tests it late; PanGloss's own work-count test covers that.
 
 ## Cells
 
@@ -17,7 +17,7 @@ This test case holds 2 cells in one grammar. Cell `stacked` (the survivor, `edge
 | `stacked` | `edge-cases/compound-nonhead-prod-restriction-stacked` | a head-last N+V compound rule whose non-head needs an exception feature, with three suffixes stacked on the head. | unchanged |
 | `firstmember` | graduated from `fix-437-split-skip` | a head-last N+N compound rule whose non-head needs an exception feature, over first-member candidates that share long prefixes with each other and with verb roots; a split whose first member is a verb root, or a noun without the feature, has no parse however many prefixes match. | `a`→`d`, `i`→`f`, `k`→`g`, `l`→`h`, `m`→`j`, `p`→`q`, `s`→`r`, `t`→`v`, `u`→`w` |
 
-The `firstmember` words are a subset of the branch's 17: the six that pin the prefix-sharing split search (tamusipa, tamukasipalu, tamukasimu, kasimutamu, sipalumitamu, tamukalusipa). Its hiatus-deletion rule, adjective compound and the other words are not carried (the report names where each went). It exists for sillsdev/PanGloss#437: an engine that skips a split by looking at the first member's leading letters alone must keep every row, including the two that fail.
+The `firstmember` words are a subset of the branch's 17: the six that pin the prefix-sharing split search (tamusipa, tamukasipalu, tamukasimu, kasimutamu, sipalumitamu, tamukalusipa). Its hiatus-deletion rule and words (kumitamu, tamukumi), adjective compound (tamulasipa) and the remaining words are not carried: hiatus deletion inside one member is already pinned by `deletion-cells-affix` and the compound deletion cases. It exists for sillsdev/PanGloss#437: an engine that skips a split by looking at the first member's leading letters alone must keep every row, including the two that fail.
 
 ### Mutation evidence for cell `firstmember`
 
