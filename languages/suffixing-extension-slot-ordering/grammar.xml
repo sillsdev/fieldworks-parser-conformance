@@ -22,6 +22,13 @@
       <PartOfSpeech id="posV8"><Name>vNestedFeatures</Name></PartOfSpeech>
       <!-- Required head features on slot rules and on partial (unslotted) inflectional rules (posV9 below). -->
       <PartOfSpeech id="posV9"><Name>vSlotFeatures</Name></PartOfSpeech>
+      <!-- Reduplication in a slot rule (posV10 suffix, posV11 prefix) and in a partial rule (posV12 suffix, posV13 prefix), and a required
+           environment on a partial rule's suffix (posV14); see the posV10 section below. -->
+      <PartOfSpeech id="posV10"><Name>vSlotRedupSuffix</Name></PartOfSpeech>
+      <PartOfSpeech id="posV11"><Name>vSlotRedupPrefix</Name></PartOfSpeech>
+      <PartOfSpeech id="posV12"><Name>vPartRedupSuffix</Name></PartOfSpeech>
+      <PartOfSpeech id="posV13"><Name>vPartRedupPrefix</Name></PartOfSpeech>
+      <PartOfSpeech id="posV14"><Name>vPartEnvironment</Name></PartOfSpeech>
       <!-- Bucket-2 coverage: two MORE phonological subrules (prPhonoReq/prPhonoExcl) both target
            the SAME nasal+voiceless-bilabial environment prNasalMutation does, so each needs its OWN
            dedicated POS - otherwise a root built for one MPR-gated test would spuriously satisfy the
@@ -324,7 +331,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree mrSlotRuleAgree mrSlotFormAgree mrPartRuleAgree mrPartFormAgree mrPartClass"
+        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree mrSlotRuleAgree mrSlotFormAgree mrPartRuleAgree mrPartFormAgree mrPartClass mrSlotRedS mrSlotRedP mrPartRedS mrPartRedP mrPartEnv mrEndS mrEndK"
         phonologicalRules="prNasalMutation prPhonoReq prPhonoExcl"
       >
         <Name>Main</Name>
@@ -682,6 +689,87 @@
             </MorphologicalSubrules>
             <MorphemeId>PARTCLASS</MorphemeId>
           </MorphologicalRule>
+          <!-- ===================== reduplication in slot rules and partial rules, a required environment on a partial rule (posV10-posV14) =====================
+               posV5's mrRedup is derivational. An inflectional affix builds a reduplication from an MoAffixProcess form the same way
+               (the output actions and the ReduplicationHint of LoadAffixProcessAllomorphs, HCLoader.cs 1383-1654, 1472-1483, 1509-1522),
+               so a verbal reduplication that marks aspect sits in a slot (mrSlotRedS, mrSlotRedP, in the template of posV10 and posV11)
+               or, in no slot, as a partial rule (mrPartRedS, mrPartRedP; IsPartial, line 1031) that a slot rule must complete. The suffix
+               and prefix types differ only in morph order; each gets its own part of speech so a word has one signature.
+               mrPartEnv is a partial rule that writes a plain suffix with a required right environment (HCLoader.cs 1626, the
+               suffix site): the next morph must begin with s. mrEndS and mrEndK are the slot rules that follow. -->
+          <MorphologicalRule id="mrSlotRedS" requiredPartsOfSpeech="posV10">
+            <Name>slotRedS</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotRedS">
+                <MorphologicalInput><PhoneticSequence id="stemSlotRedS"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput redupMorphType="suffix"><CopyFromInput index="stemSlotRedS" /><CopyFromInput index="stemSlotRedS" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOTREDS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSlotRedP" requiredPartsOfSpeech="posV11">
+            <Name>slotRedP</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotRedP">
+                <MorphologicalInput><PhoneticSequence id="stemSlotRedP"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput redupMorphType="prefix"><CopyFromInput index="stemSlotRedP" /><CopyFromInput index="stemSlotRedP" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOTREDP</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartRedS" partial="true" requiredPartsOfSpeech="posV12">
+            <Name>partRedS</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartRedS">
+                <MorphologicalInput><PhoneticSequence id="stemPartRedS"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput redupMorphType="suffix"><CopyFromInput index="stemPartRedS" /><CopyFromInput index="stemPartRedS" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTREDS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartRedP" partial="true" requiredPartsOfSpeech="posV13">
+            <Name>partRedP</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartRedP">
+                <MorphologicalInput><PhoneticSequence id="stemPartRedP"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput redupMorphType="prefix"><CopyFromInput index="stemPartRedP" /><CopyFromInput index="stemPartRedP" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTREDP</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartEnv" partial="true" requiredPartsOfSpeech="posV14">
+            <Name>partEnv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartEnv">
+                <MorphologicalInput><PhoneticSequence id="stemPartEnv"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemPartEnv" /><InsertSegments><PhoneticShape>ma</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cS" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTENV</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrEndS" requiredPartsOfSpeech="posV12 posV13 posV14">
+            <Name>endS</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subEndS">
+                <MorphologicalInput><PhoneticSequence id="stemEndS"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemEndS" /><InsertSegments><PhoneticShape>sa</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENDS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrEndK" requiredPartsOfSpeech="posV14">
+            <Name>endK</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subEndK">
+                <MorphologicalInput><PhoneticSequence id="stemEndK"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemEndK" /><InsertSegments><PhoneticShape>ka</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENDK</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV4">
@@ -694,6 +782,18 @@
             <Name>agreementTemplate</Name>
             <Slot optional="true" morphologicalRules="mrSlotRuleAgree"><Name>slotRuleAgree</Name></Slot>
             <Slot optional="true" morphologicalRules="mrSlotFormAgree"><Name>slotFormAgree</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posV10">
+            <Name>slotRedSTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrSlotRedS"><Name>slotRedS</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posV11">
+            <Name>slotRedPTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrSlotRedP"><Name>slotRedP</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posV12 posV13 posV14">
+            <Name>partEndTemplate</Name>
+            <Slot morphologicalRules="mrEndS mrEndK"><Name>partEnd</Name></Slot>
           </AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
@@ -880,6 +980,32 @@
             <Allomorphs><Allomorph id="aDen"><PhoneticShape>den</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>DEN</MorphemeId>
             <Gloss>den</Gloss>
+          </LexicalEntry>
+          <!-- Roots for the posV10-posV14 section. -->
+          <LexicalEntry id="eBak" partOfSpeech="posV10">
+            <Allomorphs><Allomorph id="aBak"><PhoneticShape>bak</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BAK</MorphemeId>
+            <Gloss>spread</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eBek" partOfSpeech="posV11">
+            <Allomorphs><Allomorph id="aBek"><PhoneticShape>bek</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BEK</MorphemeId>
+            <Gloss>sit</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eHab" partOfSpeech="posV12">
+            <Allomorphs><Allomorph id="aHab"><PhoneticShape>hab</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>HAB</MorphemeId>
+            <Gloss>hit</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eHeb" partOfSpeech="posV13">
+            <Allomorphs><Allomorph id="aHeb"><PhoneticShape>heb</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>HEB</MorphemeId>
+            <Gloss>cut</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eHib" partOfSpeech="posV14">
+            <Allomorphs><Allomorph id="aHib"><PhoneticShape>hib</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>HIB</MorphemeId>
+            <Gloss>dig</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

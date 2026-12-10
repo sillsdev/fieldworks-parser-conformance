@@ -1005,3 +1005,161 @@ words:
     expect_fail: true
     exercises:
       - "MPR features/groups"
+
+  # ===== reduplication in slot rules and partial rules, and a required environment on a partial rule (posV10-posV14), fpc#5 =====
+
+  - word: bak
+    note: >-
+      BAK bare root (posV10); the slot rule mrSlotRedS is optional. Control for bakbak.
+    parses:
+      - signature: "BAK|bak"
+        gloss: spread
+        rules: []
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: bakbak
+    note: >-
+      BAK + mrSlotRedS, a slot rule whose form is a full reduplication of type suffix (HCLoader.LoadAffixProcessAllomorphs, ReduplicationHint, lines 1472-1483, 1509-1522): the root then the copy.
+    parses:
+      - signature: "BAK+SLOTREDS|bakbak"
+        gloss: spread-SLOTREDS
+        rules: [mrSlotRedS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: bakba
+    note: >-
+      The rule copies the whole stem, so a half copy has no analysis. Control for bakbak.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: bek
+    note: >-
+      BEK bare root (posV11); the slot rule mrSlotRedP is optional. Control for bekbek.
+    parses:
+      - signature: "BEK|bek"
+        gloss: sit
+        rules: []
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: bekbek
+    note: >-
+      BEK + mrSlotRedP, a slot rule whose form is a full reduplication of type prefix: the copy then the root.
+    parses:
+      - signature: "SLOTREDP+BEK|bekbek"
+        gloss: SLOTREDP-sit
+        rules: [mrSlotRedP]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: bekbe
+    note: >-
+      The rule copies the whole stem, so a half copy has no analysis. Control for bekbek.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: habsa
+    note: >-
+      HAB + mrEndS: the slot rule alone completes the word. Control for habhabsa.
+    parses:
+      - signature: "HAB+ENDS|habsa"
+        gloss: hit-ENDS
+        rules: [mrEndS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: habhabsa
+    note: >-
+      HAB + mrPartRedS, a rule in no slot (IsPartial, HCLoader line 1031) whose form is a full reduplication of type suffix, then the slot rule mrEndS that completes the word.
+    parses:
+      - signature: "HAB+PARTREDS+ENDS|habhabsa"
+        gloss: hit-PARTREDS-ENDS
+        rules: [mrPartRedS, mrEndS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: habhab
+    note: >-
+      mrPartRedS alone ends a word: the engine does not require a slot rule after a rule that is in no slot, so the reduplication applies without mrEndS. Control for habhabsa, which adds the slot rule.
+    parses:
+      - signature: "HAB+PARTREDS|habhab"
+        gloss: hit-PARTREDS
+        rules: [mrPartRedS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+  - word: hebsa
+    note: >-
+      HEB + mrEndS: the slot rule alone completes the word. Control for hebhebsa.
+    parses:
+      - signature: "HEB+ENDS|hebsa"
+        gloss: cut-ENDS
+        rules: [mrEndS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: hebhebsa
+    note: >-
+      HEB + mrPartRedP, a rule in no slot whose form is a full reduplication of type prefix, then mrEndS.
+    parses:
+      - signature: "PARTREDP+HEB+ENDS|hebhebsa"
+        gloss: PARTREDP-cut-ENDS
+        rules: [mrPartRedP, mrEndS]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: hebheb
+    note: >-
+      mrPartRedP alone ends a word, as mrPartRedS does on habhab. Control for hebhebsa.
+    parses:
+      - signature: "PARTREDP+HEB|hebheb"
+        gloss: PARTREDP-cut
+        rules: [mrPartRedP]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
+  - word: hibsa
+    note: >-
+      HIB + mrEndS: no partial rule, so no environment is checked. Control for hibmasa.
+    parses:
+      - signature: "HIB+ENDS|hibsa"
+        gloss: dig-ENDS
+        rules: [mrEndS]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: hibka
+    note: >-
+      HIB + mrEndK: the other slot rule alone completes the word. Control for hibmaka.
+    parses:
+      - signature: "HIB+ENDK|hibka"
+        gloss: dig-ENDK
+        rules: [mrEndK]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: hibmasa
+    note: >-
+      HIB + mrPartEnv, a rule in no slot whose form is a plain suffix with a required right environment (the next segment is s; HCLoader.cs 1626), then mrEndS, whose form begins with s.
+    parses:
+      - signature: "HIB+PARTENV+ENDS|hibmasa"
+        gloss: dig-PARTENV-ENDS
+        rules: [mrPartEnv, mrEndS]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: hibmaka
+    note: >-
+      mrEndK begins with k, not the s that mrPartEnv requires on its right. Control for hibmasa: mrEndK completes hibka, so only the environment refuses it.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: hibma
+    note: >-
+      mrPartEnv alone: nothing follows it, so its required right environment (an s) is unmet and the word is refused. Control for hibmasa, where mrEndS supplies the s.
+    expect_fail: true
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
