@@ -9,7 +9,7 @@
          roots x 47
          fusion-eligible rules across several mostly-optional AffixTemplates on an Unordered
          stratum - a combinatorial composite-generation/pruning-automaton stress case, NOT
-         reproduced at scale here (this fixture has 8 roots / 3 templates / 6 rules, deliberately
+         reproduced at scale here (the composite cell has 8 roots / 3 templates / 6 rules, deliberately
          miniature per the plan doc's own instruction: "the point is exercising the code paths...
          not reproducing the blow-up"). Three pathologies pinned at fixture-correctness (Morpher)
          level, all mechanically checkable without needing foma/emit scale:
@@ -167,7 +167,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <!-- Deliberately NO morphologicalRules= attribute: every rule below is referenced ONLY from
+      <!-- The composite cell has deliberately NO morphologicalRules= entries (the stratum lists only the sharedsuffix cell's mrIverb_sharedsuffix): every composite rule below is referenced ONLY from
            its own AffixTemplate's Slot, never listed as a free-standing stratum rule - confirmed
            load-bearing empirically (see template-category-sharing/grammar.xml's own comment on
            this same point for the full citation). Listing these rules at the stratum level too

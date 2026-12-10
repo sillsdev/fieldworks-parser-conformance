@@ -1,5 +1,7 @@
 # Shared template with an unconstrained suffix
 
+> **Where it lives now.** This grammar is cell `sharedsuffix` of `edge-cases/optional-template-composite` (10 of its 21 rows; the other 11 are cell `composite`). The text below uses the source words and ids. In the cell, letters map `m`→`h`, `i`→`f`, `v`→`q`, `d`→`b`, `t`→`j`, `k`→`g` (so `mi` is `hf`, `mivd` is `hfqb`, `tid` is `jfb`, `ki` is `gf`), and every id and morpheme id carries the suffix `_sharedsuffix` (for example `posN_sharedsuffix`, `mrPast_sharedsuffix`, `NROOT_sharedsuffix`). The cell is isolated from `composite` by its parts of speech and letters. The grammar's stratum now also lists `mrIverb_sharedsuffix`; a replay checks 21 rows in one test case, not ten.
+
 This grammar preserves a valid verbalized noun when two different templates share one suffix.
 It also rejects words missing required inflection or using a suffix with the wrong root category.
 
