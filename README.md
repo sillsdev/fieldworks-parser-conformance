@@ -26,8 +26,8 @@ A FieldWorks project switches between the two with one setting (`ActiveParser`).
 | Engine | Phonology it needs | Grammars |
 |---|---|---|
 | XAmple | None: letters only; it ignores features and rules | 58 conformance + 6 stress, the [XAmple subset](docs/grammars.md#the-xample-subset) |
-| Hermit Crab (machine) | Complete: every letter defined as a segment | all 151 + 18 |
-| PanGloss | None, incomplete or complete | all 151 + 18 |
+| Hermit Crab (machine) | Complete: every letter defined as a segment | all 150 + 18 |
+| PanGloss | None, incomplete or complete | all 150 + 18 |
 
 The suite has no grammar with incomplete phonology yet.
 
