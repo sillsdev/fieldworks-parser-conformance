@@ -15,7 +15,7 @@ through `HCLoader.cs`, yields the test case's `grammar.xml`.
 
 All 18 test cases are claims read from the loader, except `affix-edge-environments`, `bantu-extension-chain`, `prefix-class-density` and `required-template-slot`, which carry witnesses.
 **4 of 18 stress test cases carry a FieldWorks witness** (a `fieldworks/` directory,
-[PROTOCOL.md](../PROTOCOL.md) section 10), so those four are certified (each witness was authored, projected back and checked by
+[PROTOCOL.md](../PROTOCOL.md) section 10), so those four are certified, except that `affix-edge-environments` is 49 of 50 words verified with 1 resource-limit (each witness was authored, projected back and checked by
 `xample-projector verify-parity`); the other 14 are not. Issue [#1](https://github.com/sillsdev/fieldworks-parser-conformance/issues/1) tracks
 generating witnesses for the rest. `scripts/check_grammars_md.py` recounts the witnesses on disk and fails if
 this sentence disagrees; `scripts/check_fwdata.py` checks the shape of any stress witness that is added.
