@@ -38,7 +38,9 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended (extended with MSA-copies, environment-copies, circumfix and variant-entry options; the patch is not part of this repository) with `--msa-copies`, `--env-copies`, `--variant-of`, circumfix rules and `--half-prohib`. FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name AdhocEnv --msa-copies mrTa1,mrTa2 --env-copies subTa1a,subTa1b --env-copies subTa2a,subTa2b   (ParserParameters gets MergeMSAs=false)`
+`author --grammar grammar.xml --name AdhocEnv --msa-copies mrTa1_affix-environment,mrTa2_affix-environment --env-copies subTa1a_affix-environment,subTa1b_affix-environment --env-copies subTa2a_affix-environment,subTa2b_affix-environment --msa-copies mrTa1_affix-msa,mrTa2_affix-msa --half-prohib aGa_circumfix-pairings=mrCirc_circumfix-pairings:xn`
+
+This is the one command that produced the top-level `fieldworks/` (FieldWorks 9.3.10, default pin set): the union of the cells' `author` flags, with each id suffixed `_<cell>`, because the merged `grammar.xml` refuses the former per-case commands. The flags are required: a flagless `author` run drops the variants (`LexEntryRef`) and MSA copies, and the environment copies and half prohibitions, that the cells pin. The witness holds no `LexEntryRef`, 12 `LexEntry`, 9 `MoStemMsa`, 5 `MoInflAffMsa` (2 + 2 + 1 across the three cells), 8 `MoAlloAdhocProhib`, 2 `PhEnvironment`. The project passes `verify-parity` with 27 verified, 0 skipped.
 The authored project has one prefix allomorph with two PhoneEnvRC environments, two MoInflAffMsas, and two MoAlloAdhocProhibs (one per direction). Loaded back through HCLoader it emits the same four copies per MSA pair and eight AllomorphCoOccurrenceRules.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `remove-t-only` case ran through `mutate` (exit 0). (`g` is referenced by the environment's natural class, so the removal case names `t`.)
 
@@ -69,7 +71,7 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended with `--msa-copies` and `--variant-of` (extended with an MSA-copies and variant-entry option; the patch is not part of this repository). FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name AdhocAffix --msa-copies mrTa1,mrTa2   (ParserParameters gets MergeMSAs=false)`
+The `fieldworks/` project is the one top-level witness; its `author` command is the union given under cell `affix-environment`.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `remove-g-only` case ran through `mutate` (exit 0).
 
 #### Verification
@@ -98,7 +100,7 @@ hc.dll at Machine `aab4c598`, self-check PASS on signatures and traced rules. Pr
 #### FieldWorks witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended (extended with MSA-copies, environment-copies, circumfix and variant-entry options; the patch is not part of this repository) so that a rule whose subrules are the prefix x suffix cross product becomes one circumfix entry (created through `ILexEntryFactory.Create`, which makes the first prefix and suffix halves itself; the other halves are added) and `--half-prohib` adds the half-only prohibitions. FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name AdhocCirc --half-prohib aGa=mrCirc:ta`
+The `fieldworks/` project is the one top-level witness; its `author` command is the union given under cell `affix-environment`.
 The authored project has one circumfix entry (lexeme form `ta- -ka`, halves ta, to, ka, ki), two MoAlloAdhocProhibs naming the circumfix lexeme form (one per direction) and two naming the half `ta` on `ga`. Loaded back through HCLoader it emits four pairing subrules and eight AllomorphCoOccurrenceRules; the half-only prohibitions add none.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `remove-g-only` case ran through `mutate` (exit 0).
 

@@ -44,7 +44,9 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks source witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended with `--enclitic-of` (enclitic morph type entry per clitic rule; the PanGloss `xample-projector` carries the extension). FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name adhocprohibitionvariantencliticfirst --msa-copies eLaV,eLaN --variant-of eLiV=eLaV --variant-of eLiN=eLaN --enclitic-of ePa=mrPa --enclitic-of eRa=mrRa`
+`author --grammar grammar.xml --name adhocprohibitionvariantencliticfirst --msa-copies eLaV_enclitic-first,eLaN_enclitic-first --variant-of eLiV_enclitic-first=eLaV_enclitic-first --variant-of eLiN_enclitic-first=eLaN_enclitic-first --enclitic-of ePa_enclitic-first=mrPa_enclitic-first --enclitic-of eRa_enclitic-first=mrRa_enclitic-first --msa-copies eLaV_main-first-enclitic,eLaN_main-first-enclitic --variant-of eLiV_main-first-enclitic=eLaV_main-first-enclitic --variant-of eLiN_main-first-enclitic=eLaN_main-first-enclitic --enclitic-of ePa_main-first-enclitic=mrPa_main-first-enclitic --enclitic-of eRa_main-first-enclitic=mrRa_main-first-enclitic`
+
+This is the one command that produced the top-level `fieldworks/` (FieldWorks 9.3.10, default pin set): the union of the cells' `author` flags, with each id suffixed `_<cell>`, because the merged `grammar.xml` refuses the former per-case commands. The flags are required: a flagless `author` run drops the variants (`LexEntryRef`) and MSA copies, and the environment copies and half prohibitions, that the cells pin. The witness holds 2 `LexEntryRef` (one per cell), 10 `LexEntry` and 10 `MoStemMsa`. The project passes `verify-parity` with 16 verified, 0 skipped.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `empty-phoneme-inventory` and `remove-r-only` cases ran through `mutate` (exit 0).
 
 #### Verification
@@ -80,7 +82,7 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks source witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended with `--enclitic-of` (enclitic morph type entry per clitic rule; the PanGloss `xample-projector` carries the extension). FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name adhocprohibitionvariantmainfirstenclitic --msa-copies eLaV,eLaN --variant-of eLiV=eLaV --variant-of eLiN=eLaN --enclitic-of ePa=mrPa --enclitic-of eRa=mrRa`
+The `fieldworks/` project is the one top-level witness; its `author` command is the union given under cell `enclitic-first`.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `empty-phoneme-inventory` and `remove-r-only` cases ran through `mutate` (exit 0).
 
 #### Verification

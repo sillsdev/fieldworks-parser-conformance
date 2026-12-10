@@ -40,7 +40,9 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended with `--msa-copies` and `--variant-of` (extended with an MSA-copies and variant-entry option; the patch is not part of this repository). FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name AdhocVariant --msa-copies eDaV,eDaN --msa-copies eBaV,eBaN --msa-copies eGaV,eGaN --variant-of eDiV=eDaV --variant-of eDiN=eDaN --variant-of eBiV=eBaV --variant-of eBiN=eBaN --variant-of eGiV=eGaV --variant-of eGiN=eGaN`
+`author --grammar grammar.xml --name AdhocVariant --msa-copies eDaV_variant-msa,eDaN_variant-msa --msa-copies eBaV_variant-msa,eBaN_variant-msa --msa-copies eGaV_variant-msa,eGaN_variant-msa --variant-of eDiV_variant-msa=eDaV_variant-msa --variant-of eDiN_variant-msa=eDaN_variant-msa --variant-of eBiV_variant-msa=eBaV_variant-msa --variant-of eBiN_variant-msa=eBaN_variant-msa --variant-of eGiV_variant-msa=eGaV_variant-msa --variant-of eGiN_variant-msa=eGaN_variant-msa --msa-copies eDaV_stem-msa,eDaN_stem-msa --msa-copies eBaV_stem-msa,eBaN_stem-msa --msa-copies eGaV_stem-msa,eGaN_stem-msa --msa-copies eLaV_allomorph-control,eLaN_allomorph-control --variant-of eLiV_allomorph-control=eLaV_allomorph-control --variant-of eLiN_allomorph-control=eLaN_allomorph-control`
+
+This is the one command that produced the top-level `fieldworks/` (FieldWorks 9.3.10, default pin set): the union of the cells' `author` flags, with each id suffixed `_<cell>`, because the merged `grammar.xml` refuses the former per-case commands. The flags are required: a flagless `author` run drops the variants (`LexEntryRef`) and MSA copies, and the environment copies and half prohibitions, that the cells pin. The witness holds 4 `LexEntryRef` (three variants in cell `variant-msa`, one in `allomorph-control`), 14 `LexEntry`, 14 `MoStemMsa` (each V/N pair merged into one entry with two) and 3 `MoInflAffMsa`. The project passes `verify-parity` with 22 verified, 0 skipped.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `remove-g-only` case ran through `mutate` (exit 0).
 
 #### Verification
@@ -69,7 +71,7 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), extended with `--msa-copies` and `--variant-of` (extended with an MSA-copies and variant-entry option; the patch is not part of this repository). FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name AdhocStem --msa-copies eDaV,eDaN --msa-copies eBaV,eBaN --msa-copies eGaV,eGaN`
+The `fieldworks/` project is the one top-level witness; its `author` command is the union given under cell `variant-msa`.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `remove-g-only` case ran through `mutate` (exit 0).
 
 #### Verification
@@ -99,7 +101,7 @@ hc.dll at Machine `aab4c598`, self-check (`hc-conformance --fixtures`) PASS on s
 #### FieldWorks source witness
 
 `fieldworks/project.fwdata` is backed out of `grammar.xml` via LibLCM, not hand-edited: the `author` command of the PanGloss `xample-projector` tool (kept in the PanGloss repository, not here), with `--msa-copies` and `--variant-of`. FieldWorks 9.3.10.1452, LibLCM 11.0.0.55173.
-`author --grammar grammar.xml --name adhocprohibitionallomorphvariantcontrol --msa-copies eLaV,eLaN --variant-of eLiV=eLaV --variant-of eLiN=eLaN`
+The `fieldworks/` project is the one top-level witness; its `author` command is the union given under cell `variant-msa`.
 `phonology-mutations.yaml` `base_sha256` matches the project; the `empty-phoneme-inventory` and `remove-i-only` cases ran through `mutate` (exit 0).
 
 #### Verification
