@@ -1,0 +1,51 @@
+# Rule pr1 `t s t a -> t a t s` (context t, switches s and a, middle t; default leftToRightIterative), deletions pd `p -> 0` and td `t -> 0`
+# (phonologicalRules order pr1 pd td); prefix PRE `pp+` takes verbs only. Forward, hc.dll's own GenerateWords (reference.commit 002bef18)
+# gives asa from R0 (tstapa: pr1 tatspa, pd, td) and from PRE+R0 (pp+tstapa -> pp+tatspa -> +tatsa -> +asa); no other root or prefixed root surfaces as asa.
+# The reference finds R0 for asa and nothing for +asa (sillsdev/machine#649). status.yaml records the intended answers.
+language: MetathesisContextAndMiddleRestoredOptional
+inspired_by: ["synthetic metathesis probe (not modeling any real language)"]
+sources:
+  - "sillsdev/machine#649"
+  - "sillsdev/PanGloss#786"
+requires: [phonology]
+words:
+  - word: asa
+    note: >-
+      R0 (tstapa) surfaces as asa and so does PRE+R0 (observed: GenerateWords R0 and R0+PRE at 002bef18). The reference finds R0 only
+      (observed: hc-conformance --propose at reference.commit); it misses PRE+R0, which needs t, p and t restored in one gap before the
+      root, so the recorded result is R0 and status.yaml records R0 and PRE+R0 as the intended answer.
+    parses:
+      - signature: "R0|asa"
+        rules: [pd, pr1, td]
+        exercises: ["MetathesisRule > interaction with a rewrite rule"]
+  - word: "+asa"
+    note: >-
+      The prefixed word written with its boundary; only PRE+R0 has one. The reference gives no parse (observed); the intended
+      analysis PRE+R0 is the forward derivation undone.
+    expect_fail: true
+    exercises:
+      - "MetathesisRule > interaction with a rewrite rule"
+  - word: aa
+    note: >-
+      Control, no s, so pr1 does not apply: R1 (ata) loses its t to td. Parses in the reference.
+    parses:
+      - signature: "R1|aa"
+        rules: [td]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+  - word: sa
+    note: >-
+      Control for the prefix and both deletions with no a after the s, so pr1 does not apply: R2 (stpa), R3 (ptsa) and R5
+      (spta) lose their p and t, and PRE+R2 keeps the prefix boundary. Parses in the reference.
+    parses:
+      - signature: "PRE+R2|+?sa"
+        rules: [PRE, pd, td]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+      - signature: "R2|sa"
+        rules: [pd, td]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+      - signature: "R3|sa"
+        rules: [pd, td]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+      - signature: "R5|sa"
+        rules: [pd, td]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]

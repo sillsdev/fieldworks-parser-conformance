@@ -170,6 +170,22 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse (hc.dll d492d100, observed): the same failure as mu+i without the written boundary (sillsdev/machine#649, open; sillsdev/machine#520 is the original report of this grammar). Intended answer: the word's only derivation, MI+3SGU. Evidence: with prHDel removed from the stratum hc.dll parses mui as MI+3SGU|mu+?i, and its GenerateWords produces mui only from MI+3SGU."
     intended: "MI+3SGU|mu+?i"
+  - case: edge-cases/metathesis-context-and-middle-restored-optional
+    word: "asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference finds R0 for asa and misses PRE+R0, a word its own GenerateWords produces (R0 and R0+PRE give asa at 002bef18): the prefixed reading needs optional t and p nodes restored in one gap before the root and the one next to the right switch joins that switch's capture, so the swap is never undone (sillsdev/machine#649, open). Intended answer is the forward derivation undone, as in the sibling cases; not rerun against a fixed build."
+    intended: "PRE+R0|+?asa; R0|asa"
+  - case: edge-cases/metathesis-context-and-middle-restored-optional
+    word: "+asa"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "The reference gives no parse for a word its own GenerateWords produces (R0+PRE gives +asa at 002bef18): analysis restores optional t and p nodes at every gap and the one next to the right switch joins that switch's capture, so the swap is never undone (sillsdev/machine#649, open). Intended answer is the forward derivation undone, as in the sibling cases; not rerun against a fixed build."
+    intended: "PRE+R0|+?asa"
   - case: edge-cases/metathesis-swap-then-gap
     word: "bfb"
     kind: reference-defect
