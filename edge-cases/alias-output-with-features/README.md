@@ -17,7 +17,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70`) returned on a fresh `hc-conformance --propose` run over each member grammar and word list; none is copied from PanGloss's staged copy.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings (aliases included).
 - `LoadFeatureStruct` writes each segment's feature value.

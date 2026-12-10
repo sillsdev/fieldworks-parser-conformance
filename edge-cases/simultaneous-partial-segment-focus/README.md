@@ -20,4 +20,4 @@ PanGloss answers this fixture differently on purpose: its permanent divergence 1
 
 ## Producibility
 
-Phonemes with some features unset, feature-defined classes, segment classes and a simultaneous two-node rule are written by `HCLoader.cs` (phoneme feature structures hold only the features set; PhSegmentRule with PhSimpleContextNC/Seg). Relying on loader source, no FieldWorks witness.
+Phonemes with some features unset, feature-defined classes, segment classes and a simultaneous two-node rule are written by `HCLoader.cs` (phoneme feature structures hold only the features set; PhSegmentRule with PhSimpleContextNC/Seg). Relying on loader source; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).

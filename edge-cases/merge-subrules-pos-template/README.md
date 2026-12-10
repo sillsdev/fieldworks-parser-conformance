@@ -18,6 +18,6 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Signatures were taken from the C# reference (hc-conformance self-check, `--propose`), as the members' were from the integrate-conformance-framework head. PanGloss separately keeps strategy-specific complete-identity assertions for all three orders; individual FST strategies may intentionally refuse an order that another strategy covers. Synthetic part-of-speech-gated syllabary merge, not modeling any real language.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).
 
 Split back out of edge-cases/category-limited-phonological-rule on 2026-12-10: PanGloss admits per grammar and refuses this case, so folding it into an admitted host cost that host's coverage (fpc#177).

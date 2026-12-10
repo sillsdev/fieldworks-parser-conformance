@@ -32,7 +32,7 @@ The length neighbor is an independent negative control. Ordinary rewrite shapes 
 
 Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
@@ -52,7 +52,7 @@ The regression must refuse before construction. Positive and negative word contr
 
 Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
@@ -75,7 +75,7 @@ Expectations are the observed C# signatures, not hand-derived. This retains the 
 
 Source: sillsdev/PanGloss pull request 339. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
-FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is claimed.
+FieldWorks producibility is read from `HCLoader.cs`; a FieldWorks witness exists (fieldworks/, FieldWorks 9.3.10, verified with PanGloss xample-projector).
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
