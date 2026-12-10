@@ -26,9 +26,9 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/adhoc-prohibition-whynot` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
 | `edge-cases/affix-multiple-application` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/affix-optional-parts-late-mismatch` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > late mismatch after optional parts, AffixProcessRule: prefix/suffix/circumfix/infix > match only by skipping optional parts |
-| `edge-cases/alias-output-with-features` | extended |  |
+| `edge-cases/alias-output-with-features` | core | FieldWorks witness |
 | `edge-cases/allomorph-prohibition-merged-alternatives` | core | FieldWorks witness; carries MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |
-| `edge-cases/alpha-variable-name-collision` | core | carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
+| `edge-cases/alpha-variable-name-collision` | core | FieldWorks witness; carries Alpha-variable phonological environments (VariableFeature/AlphaVariables) |
 | `edge-cases/archiphoneme-environment-surface-input` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/authored-null-affix-allomorph` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
 | `edge-cases/bad-data-rule-node-skipped-segment` | core | carries Disjunctive allomorphs / free-fluctuation > affix allomorph with a broken environment applies with none, Disjunctive allomorphs / free-fluctuation > affix allomorph with an unsegmentable form is dropped, Disjunctive allomorphs / free-fluctuation > allomorph environment naming a skipped segment is dropped, Disjunctive allomorphs / free-fluctuation > allomorph form with an unsegmentable spelling is dropped, MetathesisRule > switch naming a skipped segment drops the rule, NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segment class with a skipped member is dropped whole, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
@@ -41,7 +41,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
-| `edge-cases/class-to-class-voicing-pair-rule` | regression | only test case citing pangloss#1040, pangloss#957 |
+| `edge-cases/class-to-class-voicing-pair-rule` | core | FieldWorks witness |
 | `edge-cases/clitic-enclitic-and-proclitic` | core | carries Clitics stratum: clitic designation by stratum name alone |
 | `edge-cases/clitic-flex-layout-blocking-morphology` | core | carries Clitic rules (Clitics stratum) after a final template |
 | `edge-cases/clitic-proclitic-after-final-template` | core | carries Clitics stratum: clitic designation by stratum name alone |
@@ -66,25 +66,25 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
 | `edge-cases/deletion-cells-affix` | regression | exception in status.yaml |
-| `edge-cases/deletion-cells-cascade` | regression | exception in status.yaml |
+| `edge-cases/deletion-cells-cascade` | core | FieldWorks witness |
 | `edge-cases/deletion-cells-compound-three-roots` | regression | exception in status.yaml |
 | `edge-cases/deletion-cells-infix-compound` | regression | exception in status.yaml |
-| `edge-cases/deletion-elsewhere-pair-root-recovery` | regression | only test case citing machine#655 |
+| `edge-cases/deletion-elsewhere-pair-root-recovery` | core | FieldWorks witness |
 | `edge-cases/deletion-reduplication-exception-composite` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
-| `edge-cases/deletion-reinserted-feature-unapply` | extended |  |
+| `edge-cases/deletion-reinserted-feature-unapply` | core | FieldWorks witness |
 | `edge-cases/diacritic-segments` | core | FieldWorks witness; carries MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `edge-cases/discontinuous-morph-environment` | regression | exception in status.yaml |
 | `edge-cases/disjunctive-recheck` | core | carries Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by environment |
 | `edge-cases/duplicate-representation-first-wins` | core | carries Boundary markers (CharacterDefinitionTable) > duplicate spelling skips its whole definition, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > node naming a skipped segment is dropped and the rule kept |
 | `edge-cases/duplicate-slot-name` | core | carries Affix template slots (obligatory/disjunctive/ordering) > two slots share a name |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
-| `edge-cases/epenthesis-fed-merge` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
+| `edge-cases/epenthesis-fed-merge` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | extended |  |
 | `edge-cases/excluded-classes-any-of` | regression | exception in status.yaml |
 | `edge-cases/expansion-interposed-optional` | extended |  |
-| `edge-cases/expansion-overlapping-targets` | extended |  |
+| `edge-cases/expansion-overlapping-targets` | core | FieldWorks witness |
 | `edge-cases/feature-gating-breadth` | extended |  |
-| `edge-cases/feature-rule-before-merge` | extended |  |
+| `edge-cases/feature-rule-before-merge` | core | FieldWorks witness |
 | `edge-cases/featureless-target` | extended |  |
 | `edge-cases/fieldworks-compound-rules` | core | carries CompoundingRule > loader default compounding rules |
 | `edge-cases/fieldworks-default-compounding` | core | carries CompoundingRule > loader default compounding rules |
@@ -94,7 +94,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/flex-null-affix-environments` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
 | `edge-cases/fw-metathesis-switch-indices` | core | FieldWorks witness; carries MetathesisRule > switch indices |
 | `edge-cases/fw-metathesis-switch-indices-inverted` | core | carries MetathesisRule > switch indices |
-| `edge-cases/geminate-under-merge` | extended |  |
+| `edge-cases/geminate-under-merge` | core | FieldWorks witness |
 | `edge-cases/guess-roots-settings` | core | carries Guesser/LexicalGuess |
 | `edge-cases/guesser-pattern-root-fallback` | core | carries Guesser/LexicalGuess |
 | `edge-cases/head-ambiguous-compounding` | core | carries CompoundingRule > head selection |
@@ -102,12 +102,12 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/infix-interdigitation` | extended |  |
 | `edge-cases/infix-split-root-allomorph-environment` | regression | exception in status.yaml; only test case citing pangloss#300 |
 | `edge-cases/interposed-optional-multi-rhs` | regression | only test case citing machine#540 |
-| `edge-cases/iterative-epenthesis-cascade` | extended |  |
+| `edge-cases/iterative-epenthesis-cascade` | core | FieldWorks witness |
 | `edge-cases/lexical-lookup-sibling-allomorphs` | core | carries Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/literal-hash-affix-context` | extended |  |
 | `edge-cases/loader-pattern-shapes` | core | FieldWorks witness; carries Boundary markers (CharacterDefinitionTable), CharacterDefinitionTable pattern shapes: optional group / Kleene star |
 | `edge-cases/merge-subrules-pos-template` | extended |  |
-| `edge-cases/merge-then-metathesis` | core | carries MetathesisRule > interaction with a rewrite rule |
+| `edge-cases/merge-then-metathesis` | core | FieldWorks witness; carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/metathesis-boundary-null-prefix` | core | carries MetathesisRule > allomorph environment after the swap, MetathesisRule > boundary between the switched segments, MetathesisRule > boundary in the switch context, MetathesisRule > morph order across the switch, MetathesisRule > null prefix, MetathesisRule > segment-class union in the switch |
 | `edge-cases/metathesis-context-and-middle-restored-optional` | core | carries MetathesisRule > interaction with a rewrite rule |
 | `edge-cases/metathesis-deletion-restores-segment-between-switches` | core | carries MetathesisRule > right-to-left application > deletion restores a segment between the switches |
@@ -126,7 +126,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/nullable-copy-partition-rtl` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): right-to-left |
 | `edge-cases/nullable-disagree-bounded-ltr-left` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
 | `edge-cases/optional-template-composite` | extended |  |
-| `edge-cases/partial-feature-literal-output` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification |
+| `edge-cases/partial-feature-literal-output` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification |
 | `edge-cases/partial-inherited-output-target` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > inherited output feature, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification |
 | `edge-cases/partial-rule-deleted-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: deleted material |
 | `edge-cases/partial-rule-truncated-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material, Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material, Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
@@ -136,12 +136,12 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 | `edge-cases/recursive-endocentric-compounding` | core | carries CompoundingRule > recursion |
-| `edge-cases/right-to-left-segments-environment` | core | carries MetathesisRule > right-to-left application, RewriteRule direction (Dir): right-to-left |
+| `edge-cases/right-to-left-segments-environment` | core | FieldWorks witness; carries MetathesisRule > right-to-left application, RewriteRule direction (Dir): right-to-left |
 | `edge-cases/root-required-environment-after-epenthesis-before-suffix` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation, Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-feeding` | core | carries RewriteRule Simultaneous, RewriteRule Simultaneous > partly specified segment in a multi-node focus |
-| `edge-cases/simultaneous-partial-segment-focus` | core | carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
+| `edge-cases/simultaneous-partial-segment-focus` | core | FieldWorks witness; carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap, RewriteRule Simultaneous > self-opaquing subrule, RewriteRule Simultaneous > subrules changing different features |
 | `edge-cases/spelling-coverage-compound-affix-feeds` | core | carries CompoundingRule > allomorph identity, CompoundingRule > constituent order, CompoundingRule > several rewrite rules |
 | `edge-cases/spelling-coverage-compound-depth-limit` | core | carries CompoundingRule > depth limit |
@@ -159,7 +159,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/template-category-sharing` | core | FieldWorks witness |
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
 | `edge-cases/two-merges-cascade-env` | extended |  |
-| `edge-cases/unbounded-iterative-quantifier-expansion` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
+| `edge-cases/unbounded-iterative-quantifier-expansion` | core | FieldWorks witness; carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix, Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile; carries AffixProcessRule: subtraction/truncation, MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |
