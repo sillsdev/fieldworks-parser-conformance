@@ -924,7 +924,7 @@ words:
 
   - word: dempnsi
     note: >-
-      DEM (num=pl) + mrPartRuleAgree, a rule in no slot (IsPartial, HCLoader line 1031) whose rule-level requirement is num=pl, then the slot rule mrSlotFormAgree. The partial rule cannot end a word, so the slot rule completes it.
+      DEM (num=pl) + mrPartRuleAgree, a rule in no slot (IsPartial, HCLoader line 1031) whose rule-level requirement is num=pl, then the slot rule mrSlotFormAgree. The partial rule is followed here by a slot rule, which the engine does not require (a partial rule may end a word).
     parses:
       - signature: "DEM+PARTRULEAGREE+SLOTFORMAGREE|dempnsi"
         gloss: dem-PARTRULEAGREE-SLOTFORMAGREE
@@ -984,7 +984,7 @@ words:
     note: >-
       DAN carries the inflection class mprConcC. mrPartClass is a rule in no slot (IsPartial) whose form requires
       that class (RequiredMprFeatures, HCLoader.LoadAffixProcessAllomorphs lines 1163-1173), then the slot rule
-      mrSlotRuleAgree completes the word; DAN has no num, so the slot rule's rule-level requirement unifies.
+      mrSlotRuleAgree follows it; DAN has no num, so the slot rule's rule-level requirement unifies.
     parses:
       - signature: "DAN+PARTCLASS+SLOTRULEAGREE|danplns"
         gloss: dan-PARTCLASS-SLOTRULEAGREE
@@ -1064,7 +1064,7 @@ words:
 
   - word: habsa
     note: >-
-      HAB + mrEndS: the slot rule alone completes the word. Control for habhabsa.
+      HAB + mrEndS: the slot rule alone. Control for habhabsa.
     parses:
       - signature: "HAB+ENDS|habsa"
         gloss: hit-ENDS
@@ -1074,7 +1074,7 @@ words:
 
   - word: habhabsa
     note: >-
-      HAB + mrPartRedS, a rule in no slot (IsPartial, HCLoader line 1031) whose form is a full reduplication of type suffix, then the slot rule mrEndS that completes the word.
+      HAB + mrPartRedS, a rule in no slot (IsPartial, HCLoader line 1031) whose form is a full reduplication of type suffix, then the slot rule mrEndS.
     parses:
       - signature: "HAB+PARTREDS+ENDS|habhabsa"
         gloss: hit-PARTREDS-ENDS
@@ -1084,7 +1084,7 @@ words:
 
   - word: habhab
     note: >-
-      mrPartRedS alone ends a word: the engine does not require a slot rule after a rule that is in no slot, so the reduplication applies without mrEndS. Control for habhabsa, which adds the slot rule.
+      Reference behaviour, not a control: a partial rule alone ends a word, because the engine does not require a slot rule after a rule that is in no slot, so mrPartRedS applies without mrEndS. Compare habhabsa, which adds the slot rule.
     parses:
       - signature: "HAB+PARTREDS|habhab"
         gloss: hit-PARTREDS
@@ -1093,7 +1093,7 @@ words:
           - "AffixProcessRule: reduplication (ReduplicationHint)"
   - word: hebsa
     note: >-
-      HEB + mrEndS: the slot rule alone completes the word. Control for hebhebsa.
+      HEB + mrEndS: the slot rule alone. Control for hebhebsa.
     parses:
       - signature: "HEB+ENDS|hebsa"
         gloss: cut-ENDS
@@ -1113,7 +1113,7 @@ words:
 
   - word: hebheb
     note: >-
-      mrPartRedP alone ends a word, as mrPartRedS does on habhab. Control for hebhebsa.
+      Reference behaviour, not a control: a partial rule alone ends a word, as on habhab. Compare hebhebsa.
     parses:
       - signature: "PARTREDP+HEB|hebheb"
         gloss: PARTREDP-cut
@@ -1132,7 +1132,7 @@ words:
 
   - word: hibka
     note: >-
-      HIB + mrEndK: the other slot rule alone completes the word. Control for hibmaka.
+      HIB + mrEndK: the other slot rule alone. Control for hibmaka.
     parses:
       - signature: "HIB+ENDK|hibka"
         gloss: dig-ENDK
@@ -1152,7 +1152,7 @@ words:
 
   - word: hibmaka
     note: >-
-      mrEndK begins with k, not the s that mrPartEnv requires on its right. Control for hibmasa: mrEndK completes hibka, so only the environment refuses it.
+      mrEndK begins with k, not the s that mrPartEnv requires on its right. Control for hibmasa: mrEndK gives hibka, so only the environment refuses it.
     expect_fail: true
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"

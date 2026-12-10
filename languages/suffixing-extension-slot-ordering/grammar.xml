@@ -623,7 +623,7 @@
                builds the same two from an IMoInflAffMsa: the rule's InflFeats (lines 1037-1038) and, per form, MsEnvFeatures. The
                posV9 rules are those inflectional ones. mrSlotRuleAgree and mrSlotFormAgree sit in slots of agreementTemplate
                (IsPartial false); mrPartRuleAgree and mrPartFormAgree belong to no slot, so IsPartial is true (line 1031) and they
-               form no word on their own. mrPartClass is a third such rule; it requires the inflection class mprConcC on the stem
+               are not required to be completed by a slot rule (the engine lets a partial rule end a word). mrPartClass is a third such rule; it requires the inflection class mprConcC on the stem
                (the MSA's inflection classes become the form's RequiredMprFeatures, lines 1168-1169 and 1157-1159). -->
           <MorphologicalRule id="mrSlotRuleAgree" requiredPartsOfSpeech="posV9">
             <Name>slotRuleAgree</Name>
@@ -693,7 +693,7 @@
                posV5's mrRedup is derivational. An inflectional affix builds a reduplication from an MoAffixProcess form the same way
                (the output actions and the ReduplicationHint of LoadAffixProcessAllomorphs, HCLoader.cs 1383-1654, 1472-1483, 1509-1522),
                so a verbal reduplication that marks aspect sits in a slot (mrSlotRedS, mrSlotRedP, in the template of posV10 and posV11)
-               or, in no slot, as a partial rule (mrPartRedS, mrPartRedP; IsPartial, line 1031) that a slot rule must complete. The suffix
+               or, in no slot, as a partial rule (mrPartRedS, mrPartRedP; IsPartial, line 1031) that a slot rule may follow (the engine lets a partial rule end a word on its own). The suffix
                and prefix types differ only in morph order; each gets its own part of speech so a word has one signature.
                mrPartEnv is a partial rule that writes a plain suffix with a required right environment (HCLoader.cs 1626, the
                suffix site): the next morph must begin with s. mrEndS and mrEndK are the slot rules that follow. -->
