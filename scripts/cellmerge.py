@@ -110,7 +110,7 @@ def rename(old, suffix, taken):
     return new
 
 
-def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, taken_mids=None):
+def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, taken_mids=None, host_holds_cells=False):
     root = copy.deepcopy(root)
     taken_ids = set() if taken_ids is None else taken_ids
     taken_mids = set() if taken_mids is None else taken_mids
@@ -128,6 +128,11 @@ def make_cell(root, words, suffix, charmap, survivor=False, taken_ids=None, take
     else:
         idmap = {i: rename(i, suffix, taken_ids) for i in sorted(ids)}
         midmap = {m: rename(m, suffix, taken_mids) for m in sorted(mids)}
+        if host_holds_cells:
+            # A cell feature the member holds from an earlier merge must not take the id `cell_<suffix>` the host gives the
+            # new value of its own cell feature: the feature and that symbol would share an id.
+            for f in cell_features(root):
+                idmap[f.get("id")] = rename("inner" + f.get("id"), suffix, taken_ids)
     for e in root.iter():
         for k, v in list(e.attrib.items()):
             if (e.tag, k) not in REFERENCE_ATTRIBUTES:
@@ -447,7 +452,7 @@ def main(argv=None):
                 for c in (e.text or ""):
                     if c in MAPP and c not in cm:
                         cm[c] = take(pool_p, "punctuation")
-        cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids)
+        cell, idmap, midmap = make_cell(r, w, suffix, cm, i == 0, taken_ids, taken_mids, held is not None)
         if i > 0 or held is None:
             for el in cell.iter("SegmentDefinition", "FeatureNaturalClass"):
                 seg_cell[el.get("id")] = suffix

@@ -554,6 +554,35 @@ class Containers(unittest.TestCase):
         values = {sd.get("id"): sd.find("FeatureValue").get("symbolValues") for sd in root.iter("SegmentDefinition")}
         self.assertEqual(sorted(values.values()), ["cell_one", "cell_three", "cell_two"])
 
+    def test_a_container_member_folds_into_a_container_host_with_distinct_feature_ids(self):
+        from lxml import etree
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        suite = os.path.join(tmp, "suite")
+        for name, letter, ent in (("h1", "z", "s1"), ("h2", "y", "s2"), ("m1", "x", "s3"), ("m2", "w", "s4")):
+            self.member(suite, name, [letter], [word(letter, f"{ent}+m1|{letter}")], ent)
+        for out, pair in (("host", ("h1:one", "h2:two")), ("member", ("m1:one", "m2:two"))):
+            c.main([suite, os.path.join(tmp, out), "L", *pair])
+            shutil.copytree(os.path.join(tmp, out), os.path.join(suite, "edge-cases", out))
+        out = os.path.join(tmp, "out")
+        c.main([suite, out, "L", "host:outer", "member:feeding"])  # no id collision, no refusal
+        root = etree.parse(os.path.join(out, "grammar.xml")).getroot()
+        ids = [e.get("id") for e in root.iter() if e.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+        feats = {f.get("id"): [s.get("id") for s in f.iterfind("Symbols/Symbol")]
+                 for f in root.iterfind("Language/PhonologicalFeatureSystem/SymbolicFeature")}
+        self.assertEqual(feats["cell"], ["cell_one", "cell_two", "cell_feeding"])
+        inner = [f for f in feats if f.startswith("innercell")]
+        self.assertEqual(len(inner), 1)  # the member's own cell feature, under an id no host symbol has
+        self.assertEqual(feats[inner[0]], ["cell_one_feeding", "cell_two_feeding"])
+        # every member segment carries both the host-level value and its inner value
+        carried = {sd.get("id"): {fv.get("feature"): fv.get("symbolValues") for fv in sd.iterfind("FeatureValue")}
+                   for sd in root.iter("SegmentDefinition")}
+        both = [v for v in carried.values() if inner[0] in v]
+        self.assertEqual(len(both), 2)
+        for v in both:
+            self.assertEqual(v["cell"], "cell_feeding")
+
     def test_decomposed_letter_composes_to_the_mapped_precomposed_letter(self):
         import json
         import unicodedata
