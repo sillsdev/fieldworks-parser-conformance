@@ -126,4 +126,4 @@ matcher; adding one would probe boundary matching rather than this Optional-skip
 Upstream report: [Machine PR #540](https://github.com/sillsdev/machine/pull/540).
 
 
-Cells eio and iom are among the words FieldWorks 9.3.10 parses with 0 analyses where the reference gives 1 (conformance witness test of PanGloss #1126), so this case has no full FieldWorks witness while that holds.
+FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#540 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the words of cells `eio` ("ff") and `iom` ("no") get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.

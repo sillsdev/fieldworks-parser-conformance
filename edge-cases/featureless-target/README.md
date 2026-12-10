@@ -66,3 +66,5 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 - `LoadCharacterDefinitionTable` writes the segments and their spellings (aliases included).
 - `LoadRootAllomorph` writes each root's allomorph.
 - `LoadRewriteRule` writes the phonological rule.
+
+FieldWorks 9.3.10 ships SIL.Machine 3.8.2, without machine#538 (first in Machine 3.9.6, FieldWorks 9.3.13). Under it, the cell `target` word "asa" (and 7 more words of the case, verify-parity stops at the first) get 0 analyses, so this case gets a FieldWorks witness only from a 9.3.13+ build.

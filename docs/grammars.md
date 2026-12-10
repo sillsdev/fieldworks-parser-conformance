@@ -150,12 +150,12 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/standalone-combining-mark` | core | FieldWorks witness; carries AffixProcessRule: prefix/suffix/circumfix/infix |
 | `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | extended |  |
-| `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing machine#538, pangloss-divergence-071 |
+| `edge-cases/strrep-rewrite-unapplication` | regression | only test case citing pangloss-divergence-071 |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
 | `edge-cases/syncope-redup-optional-vowel-lattice` | core | carries RewriteRule Simultaneous |
 | `edge-cases/template-category-sharing` | core | FieldWorks witness |
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
-| `edge-cases/two-merges-cascade-env` | regression | only test case citing machine#540, pangloss#1126 |
+| `edge-cases/two-merges-cascade-env` | regression | only test case citing machine#540 |
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | FieldWorks witness; carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix, Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
