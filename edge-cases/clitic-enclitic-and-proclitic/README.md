@@ -6,7 +6,7 @@ Two test cases of one family (a Clitics stratum after a final affix template), f
 
 Each former test case is one **cell**: its own segments, natural classes, rules, template, entry and words. Cell 1 keeps its letters; the later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in the later cell ends in `_cl`, so a signature or a rule trace names its cell. The later cell's words say `[cell cl]` in their `note`; every word keeps its own behaviour label.
 
-Neither former grammar has a feature system, so the merged grammar has none and no `cell` feature. The cells are kept apart by letters (no word of one cell is tokenised by the other's segments) and by part of speech: each cell has its own POS (`posV`, `posV_cl`) that gates its final template and its lexical entry. The any-segment classes `ncAny` and `ncAny_cl` are featureless.
+Neither former grammar has a feature system, so the merged grammar has none and no `cell` feature. The cells are kept apart by disjoint single-character alphabets: host `{s a g d z}`, cell `cl` `{l b f j h m}`. Each cell has its own POS (`posV`, `posV_cl`), but only its two templates and its two entries are POS-gated; the clitics and `mrPast` are not. A word that mixes both alphabets (e.g. `msagd`) can parse across cells, so such words are outside the case and must never be added. The any-segment classes `ncAny` and `ncAny_cl` are featureless.
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
