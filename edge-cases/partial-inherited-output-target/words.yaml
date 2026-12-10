@@ -1,7 +1,7 @@
 language: PartialInheritedOutputTarget
 requires:
   - phonology
-fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed. | The minus-env cell writes a segment with no nasal value (LoadFeatureStruct, LoadNaturalClass) and a rewrite rule over a [nasal:-] environment (LoadRewriteRule); no fwdata witness is claimed.
+fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed. | The minus-env and minus-target cells write a segment with no nasal value (LoadFeatureStruct, LoadNaturalClass) and a rewrite rule over a [nasal:-] environment or target (LoadRewriteRule); no fwdata witness is claimed.
 inspired_by:
   - synthetic nasal-place archiphoneme assimilation (not modeling any real language)
   - synthetic obligatory consonant deletion (not modeling any real language)
@@ -137,5 +137,31 @@ words:
     parses:
       - signature: PA_minus-env|[rv]d
         rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: ww
+    note: '[cell minus-target] ata with its t deleted; both a survive because they have no nasal value.'
+    parses:
+      - signature: ATA_minus-target|ww
+        rules:
+          - prDel_minus-target
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: w
+    note: '[cell minus-target] pa with its p deleted (positive control: a nasal:- target is deleted).'
+    parses:
+      - signature: PA_minus-target|w
+        rules:
+          - prDel_minus-target
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: wâw
+    note: '[cell minus-target] The rule is obligatory: t never survives.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: áw
+    note: '[cell minus-target] The rule is obligatory: p never survives.'
+    expect_fail: true
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification

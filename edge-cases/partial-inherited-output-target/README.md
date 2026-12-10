@@ -1,6 +1,6 @@
 # partial-inherited-output-target
 
-Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds all 3 as cells, so it keeps the id of its first member; the other members' ids are in `docs/renames.tsv`.
+Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds all 4 as cells, so it keeps the id of its first member; the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -13,6 +13,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `target` | `edge-cases/partial-inherited-output-target` | intervocalic lenition in a grammar whose symbolic feature covers only some segments, in two cells (the target a two-member segment class plus two rules whose output is the class {s,z}, or a one-member segment class): both output spellings parse and the unchanged root does not. | unchanged |
 | `feature` | `edge-cases/partial-inherited-output-feature` | intervocalic lenition in a grammar whose symbolic feature covers only some segments, with the target class written as a feature class: both output spellings parse and the unchanged root does not. | `a`→`h`, `i`→`j`, `k`→`l`, `s`→`m`, `t`→`n`, `z`→`q` |
 | `minus-env` | `edge-cases/unspecified-feature-minus-environment` (never on main; fpc#181, PR #35) | a segment with no value for `nasal` meets an environment `[nasal:-]`: the rule does not fire on it. | `N`→`H`, `a`→`d`, `m`→`n`, `p`→`r`, `t`→`v` |
+| `minus-target` | `edge-cases/unspecified-feature-minus-target` (never on main; fpc#181, PR #35) | a segment with no value for `nasal` meets a target `[nasal:-]`: the rule does not delete it. | `a`→`w`, `m`→`x`, `n`→`à`, `p`→`á`, `t`→`â` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-6). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
@@ -68,3 +69,9 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 Synthetic nasal-place assimilation. The rule prNas turns the archiphoneme N into m before a stem whose first segment is `[nasal:-]`. The vowel a carries no value for `nasal` (the cell's own `cell` value does not touch that feature), so the environment does not match it and `Nata` keeps N, while `mata` has no parse. The positive control `mpa` shows the rule still fires before p. The premise is that `nasal` stays unspecified on a; the host's shared cell feature is a different feature.
 
 FieldWorks producibility: `LoadFeatureStruct` and `LoadNaturalClass` write a segment with an omitted feature; `LoadRewriteRule` writes the rule and its environment `[nasal:-]`. No fieldworks/ witness is claimed.
+
+### Cell `minus-target`: from PR #35 (fpc#181), grammar `unspecified-feature-minus-target`
+
+Synthetic obligatory consonant deletion. The rule prDel deletes a `[nasal:-]` segment with no environment. The vowel a carries no value for `nasal`, so it is not a target: `ata` surfaces as `aa` and `pa` as `a`, and the undeleted `ata` and `pa` have no parse.
+
+FieldWorks producibility: as for `minus-env` (`LoadFeatureStruct`, `LoadNaturalClass`, `LoadRewriteRule` with an empty environment).
