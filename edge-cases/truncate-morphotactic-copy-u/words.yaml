@@ -1,13 +1,15 @@
 language: TruncateRulesProbe
 inspired_by:
-  - 'Machine truncate-morphotactic with the retained-host copy-U discriminator'
+  - Machine truncate-morphotactic with the retained-host copy-U discriminator
   - synthetic affix truncation and inserted-host attribution probe
-  - 'synthetic AffixProcessRule truncation probe (Machine truncate-morphotactic)'
+  - synthetic AffixProcessRule truncation probe (Machine truncate-morphotactic)
+  - synthetic AffixProcessRule truncation probe (not modeling any real language)
 sources:
-  - 'Machine truncate-morphotactic rules; A/B/C subtrees unchanged from the explicit-ID companion'
+  - Machine truncate-morphotactic rules; A/B/C subtrees unchanged from the explicit-ID companion
   - 'Combined C# oracle: Machine #556 d98d12a5 plus Machine #500 ApplyRhs relocation at 157c031e'
-  - 'Machine truncate-morphotactic at fa8d9b25; companion adds root ag, prefix X, and explicit MorphemeId values'
-  - 'Machine truncate-morphotactic at fa8d9b25; companion adds explicit MorphemeId values'
+  - Machine truncate-morphotactic at fa8d9b25; companion adds root ag, prefix X, and explicit MorphemeId values
+  - Machine truncate-morphotactic at fa8d9b25; companion adds explicit MorphemeId values
+  - W9.1 probe, AffixProcessRuleTests.TruncateRules
 requires: []
 words:
   - word: gau
@@ -245,6 +247,153 @@ words:
   - word: nmo
     note: '[cell identity] No lexical entry or rule chain can produce bag.'
     provenance: Impossible negative control for the explicit-ID grammar
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: subtraction/truncation'
+  - word: xpv
+    note: '[cell tm] root32 ("sag") bare, no rule applied -- a plain control proving the root itself is valid before any truncation rule touches it.'
+    parses:
+      - signature: '|xpv'
+        gloss: '32'
+        rules: []
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: xpx
+    note: '[cell tm] root33 ("sas") bare, no rule applied -- the other plain control root used by the leading-truncation/optional-insertion rows below.'
+    parses:
+      - signature: '|xpx'
+        gloss: '33'
+        rules: []
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: rzrwrw
+    note: '[cell tm] root42 ("bubibi") bare, no rule applied -- the plain control root used by the optional-insertion row (gbubibi) below.'
+    parses:
+      - signature: '|rzrwrw'
+        gloss: '42'
+        rules: []
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: xp
+    note: '[cell tm] root32 ("sag") + mruleTruncTrail: the trailing segment matched by LITERAL identity (<Segment segment="charG"/>, not a natural class) is truncated -- "sag" -> "sa".'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
+    parses:
+      - signature: +|xp
+        gloss: 32-3SGA
+        rules:
+          - mruleTruncTrail_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: pv
+    note: '[cell tm] root32 ("sag") + mruleTruncLead: the leading segment matched by the Fricative natural class (cons+,cont+, matching "s") is truncated -- "sag" -> "ag".'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
+    parses:
+      - signature: +|pv
+        gloss: 32-3SGB
+        rules:
+          - mruleTruncLead_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: px
+    note: '[cell tm] root33 ("sas") + mruleTruncLead, the same leading-fricative truncation as "ag" but on the other root -- "sas" -> "as".'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
+    parses:
+      - signature: +|px
+        gloss: 33-3SGB
+        rules:
+          - mruleTruncLead_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: vrzrwrw
+    note: '[cell tm] root42 ("bubibi") + mruleTruncOptIns: "bubibi" does not start with "s", so the rule''s optional leading segment matches EMPTY (0 occurrences) and the whole stem is copied, with "g" inserted in front -- "bubibi" -> "gbubibi".'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
+    parses:
+      - signature: +|vrzrwrw
+        gloss: 42-3SGC
+        rules:
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: vpx
+    note: '[cell tm] THE distinguishing row (unplanned second analysis via morphologicalRuleOrder="unordered"): root33 ("sas") admits TWO independent, equally valid derivations of "gas" -- (1) the DIRECT one-rule analysis: mruleTruncOptIns''s optional leading segment matches the stem-initial "s" itself (consumed, not copied) and inserts "g" in front of the remainder "as" -> "gas"; and (2) the CHAINED two-rule analysis: mruleTruncLead first strips the leading fricative "s" ("sas" -> "as"), then mruleTruncOptIns applies to THAT result with its optional part empty (since "as" doesn''t start with "s") and inserts "g" -> "gas". Both produce byte-identical surface text but are distinct MorphemeId-chain analyses (the chained one carries one more empty-morpheme "+" boundary marker than the direct one) -- a conforming engine must report BOTH.'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
+    parses:
+      - signature: ++|vpx
+        gloss: 33-3SGB-3SGC
+        rules:
+          - mruleTruncLead_tm
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: +|vpx
+        gloss: 33-3SGC
+        rules:
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: p
+    note: '[cell tm] Both complete derivations use root32_1 ("sag") and the two truncation rules. Removing the final "g" then the initial Fricative "s", or doing those steps in the other order, yields "a". Each result contains the root and both zero-width rule morphs. Keep both identical signatures; their different forward rule orders are detailed in README.md.'
+    provenance: Hand-derived forward synthesis; intentionally exposes the C# tie loss under investigation in sillsdev/machine issue 506.
+    parses:
+      - signature: ++|p
+        gloss: 32-3SGA-3SGB
+        rules:
+          - mruleTruncTrail_tm
+          - mruleTruncLead_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: ++|p
+        gloss: 32-3SGB-3SGA
+        rules:
+          - mruleTruncLead_tm
+          - mruleTruncTrail_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: vp
+    note: '[cell tm] All five complete derivations use root32_1 ("sag"): three orders apply all of the trailing truncation, leading truncation, and optional-truncation-plus-insertion rules, and two orders apply the trailing truncation and optional-truncation-plus-insertion rules. The identical surface signatures are intentionally repeated; README.md gives every forward chain and surface transition.'
+    provenance: Hand-derived forward synthesis; intentionally exposes the C# tie loss under investigation in sillsdev/machine issue 506.
+    parses:
+      - signature: +++|vp
+        gloss: 32-3SGA-3SGB-3SGC
+        rules:
+          - mruleTruncTrail_tm
+          - mruleTruncLead_tm
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: +++|vp
+        gloss: 32-3SGB-3SGA-3SGC
+        rules:
+          - mruleTruncLead_tm
+          - mruleTruncTrail_tm
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: +++|vp
+        gloss: 32-3SGB-3SGC-3SGA
+        rules:
+          - mruleTruncLead_tm
+          - mruleTruncOptIns_tm
+          - mruleTruncTrail_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: ++|vp
+        gloss: 32-3SGA-3SGC
+        rules:
+          - mruleTruncTrail_tm
+          - mruleTruncOptIns_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+      - signature: ++|vp
+        gloss: 32-3SGC-3SGA
+        rules:
+          - mruleTruncOptIns_tm
+          - mruleTruncTrail_tm
+        exercises:
+          - 'AffixProcessRule: subtraction/truncation'
+  - word: rpv
+    note: '[cell tm] No lexical entry or rule combination produces "bag" at all -- none of the three roots ("sag"/"sas"/"bubibi") begins with "ba", and no rule''s output shape matches it either. A plain, uncontrived zero-parse control (not itself a disjunctive/environment rejection).'
+    provenance: W9.1 probe, AffixProcessRuleTests.TruncateRules
     expect_fail: true
     exercises:
       - 'AffixProcessRule: subtraction/truncation'
