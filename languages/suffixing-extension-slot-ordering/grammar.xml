@@ -20,6 +20,8 @@
       <PartOfSpeech id="posV7"><Name>vSecondSweep</Name></PartOfSpeech>
       <!-- Nested head feature values and per-form required head features (posV8 below). -->
       <PartOfSpeech id="posV8"><Name>vNestedFeatures</Name></PartOfSpeech>
+      <!-- Required head features on slot rules and on partial (unslotted) inflectional rules (posV9 below). -->
+      <PartOfSpeech id="posV9"><Name>vSlotFeatures</Name></PartOfSpeech>
       <!-- Bucket-2 coverage: two MORE phonological subrules (prPhonoReq/prPhonoExcl) both target
            the SAME nasal+voiceless-bilabial environment prNasalMutation does, so each needs its OWN
            dedicated POS - otherwise a root built for one MPR-gated test would spuriously satisfy the
@@ -322,7 +324,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree"
+        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree mrSlotRuleAgree mrSlotFormAgree mrPartRuleAgree mrPartFormAgree mrPartClass"
         phonologicalRules="prNasalMutation prPhonoReq prPhonoExcl"
       >
         <Name>Main</Name>
@@ -608,6 +610,78 @@
             <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></RequiredHeadFeatures>
             <MorphemeId>RULEAGREE</MorphemeId>
           </MorphologicalRule>
+          <!-- ===================== required head features on slot rules and partial rules (posV9) =====================
+               The posV8 section above puts required head features on a derivational rule (mrRuleAgree, FromMsFeatures, lines 982-983)
+               and on a derivational rule's lone affix forms (mrFormAgree, MsEnvFeatures, lines 1174-1175). An inflectional affix
+               builds the same two from an IMoInflAffMsa: the rule's InflFeats (lines 1037-1038) and, per form, MsEnvFeatures. The
+               posV9 rules are those inflectional ones. mrSlotRuleAgree and mrSlotFormAgree sit in slots of agreementTemplate
+               (IsPartial false); mrPartRuleAgree and mrPartFormAgree belong to no slot, so IsPartial is true (line 1031) and they
+               form no word on their own. mrPartClass is a third such rule; it requires the inflection class mprConcC on the stem
+               (the MSA's inflection classes become the form's RequiredMprFeatures, lines 1168-1169 and 1157-1159). -->
+          <MorphologicalRule id="mrSlotRuleAgree" requiredPartsOfSpeech="posV9">
+            <Name>slotRuleAgree</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotRuleAgree">
+                <MorphologicalInput><PhoneticSequence id="stemsubSlotRuleAgree"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubSlotRuleAgree" /><InsertSegments><PhoneticShape>ns</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></RequiredHeadFeatures>
+            <MorphemeId>SLOTRULEAGREE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSlotFormAgree" requiredPartsOfSpeech="posV9">
+            <Name>slotFormAgree</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSlotFormAgree1">
+                <MorphologicalInput><PhoneticSequence id="stemsubSlotFormAgree1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubSlotFormAgree1" /><InsertSegments><PhoneticShape>sa</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></RequiredHeadFeatures>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subSlotFormAgree2">
+                <MorphologicalInput><PhoneticSequence id="stemsubSlotFormAgree2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubSlotFormAgree2" /><InsertSegments><PhoneticShape>si</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></RequiredHeadFeatures>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SLOTFORMAGREE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartRuleAgree" partial="true" requiredPartsOfSpeech="posV9">
+            <Name>partRuleAgree</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartRuleAgree">
+                <MorphologicalInput><PhoneticSequence id="stemsubPartRuleAgree"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubPartRuleAgree" /><InsertSegments><PhoneticShape>pn</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></RequiredHeadFeatures>
+            <MorphemeId>PARTRULEAGREE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartFormAgree" partial="true" requiredPartsOfSpeech="posV9">
+            <Name>partFormAgree</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartFormAgree1">
+                <MorphologicalInput><PhoneticSequence id="stemsubPartFormAgree1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubPartFormAgree1" /><InsertSegments><PhoneticShape>pa</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></RequiredHeadFeatures>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subPartFormAgree2">
+                <MorphologicalInput><PhoneticSequence id="stemsubPartFormAgree2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemsubPartFormAgree2" /><InsertSegments><PhoneticShape>pi</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <RequiredHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></RequiredHeadFeatures>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTFORMAGREE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPartClass" partial="true" requiredPartsOfSpeech="posV9">
+            <Name>partClass</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPartClass">
+                <MorphologicalInput requiredMPRFeatures="mprConcC"><PhoneticSequence id="stemPartClass"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemPartClass" /><InsertSegments><PhoneticShape>pl</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PARTCLASS</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV4">
@@ -615,6 +689,11 @@
             <Slot optional="true" morphologicalRules="mrCaus"><Name>causative</Name></Slot>
             <Slot optional="true" morphologicalRules="mrAppl"><Name>applicative</Name></Slot>
             <Slot morphologicalRules="mrFV"><Name>finalVowel</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posV9">
+            <Name>agreementTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrSlotRuleAgree"><Name>slotRuleAgree</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrSlotFormAgree"><Name>slotFormAgree</Name></Slot>
           </AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
@@ -774,6 +853,33 @@
             <Allomorphs><Allomorph id="aWim"><PhoneticShape>wim</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>WIM</MorphemeId>
             <Gloss>wim</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eDam" partOfSpeech="posV9">
+            <Allomorphs><Allomorph id="aDam"><PhoneticShape>dam</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></AssignedHeadFeatures>
+            <MorphemeId>DAM</MorphemeId>
+            <Gloss>dam</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eDem" partOfSpeech="posV9">
+            <Allomorphs><Allomorph id="aDem"><PhoneticShape>dem</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></AssignedHeadFeatures>
+            <MorphemeId>DEM</MorphemeId>
+            <Gloss>dem</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eDim" partOfSpeech="posV9">
+            <Allomorphs><Allomorph id="aDim"><PhoneticShape>dim</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>DIM</MorphemeId>
+            <Gloss>dim</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eDan" partOfSpeech="posV9" ruleFeatures="mprConcC">
+            <Allomorphs><Allomorph id="aDan"><PhoneticShape>dan</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>DAN</MorphemeId>
+            <Gloss>dan</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eDen" partOfSpeech="posV9" ruleFeatures="mprConcD">
+            <Allomorphs><Allomorph id="aDen"><PhoneticShape>den</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>DEN</MorphemeId>
+            <Gloss>den</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
