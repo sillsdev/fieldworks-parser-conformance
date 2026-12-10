@@ -18,6 +18,9 @@
       <PartOfSpeech id="posN_fe">
         <Name>n_fe</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_uc">
+        <Name>n_uc</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="clsA">A</MorphologicalPhonologicalRuleFeature>
@@ -25,9 +28,13 @@
       <MorphologicalPhonologicalRuleFeature id="clsC">C</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="icA_cc">classA_cc</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="icB_cc">classB_cc</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA clsB clsC icA_cc icB_cc">
+      <MorphologicalPhonologicalRuleFeature id="clsA_uc">clsA_uc</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="clsB_uc">clsB_uc</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="clsX_uc">clsX_uc</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="any" outputType="overwrite" features="clsA clsB clsC icA_cc icB_cc clsA_uc clsB_uc clsX_uc">
         <Name>inflClasses</Name>
       </MorphologicalPhonologicalRuleFeatureGroup>
+      <!-- clsA and clsB are the subclasses of one parent class P; clsX is the top-level class the affix must not take. HCLoader.LoadAllInflClasses expands a restriction to P into P's subclasses, so the allomorph below requires clsA and clsB (group matchType any). -->
     </MorphologicalPhonologicalRuleFeatures>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
@@ -132,6 +139,61 @@
             <Representation>z</Representation>
           </Representations>
         </SegmentDefinition>
+        <SegmentDefinition id="ca_uc">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_uc">
+          <Representations>
+            <Representation>à</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ck_uc">
+          <Representations>
+            <Representation>á</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cl_uc">
+          <Representations>
+            <Representation>â</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cm_uc">
+          <Representations>
+            <Representation>ã</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_uc">
+          <Representations>
+            <Representation>ä</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="co_uc">
+          <Representations>
+            <Representation>å</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cp_uc">
+          <Representations>
+            <Representation>æ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cr_uc">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_uc">
+          <Representations>
+            <Representation>è</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_uc">
+          <Representations>
+            <Representation>é</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -148,6 +210,9 @@
         <Name>nOnly_fe</Name>
         <Segment segment="cn_fe"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_uc">
+        <Name>Any_uc</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
       <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrDat_fe">
@@ -265,6 +330,27 @@
             </MorphologicalSubrules>
             <MorphemeId>DAT_fe</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="rNi_uc" requiredPartsOfSpeech="posN_uc">
+            <Name>rNi_uc</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s1_uc">
+                <MorphologicalInput requiredMPRFeatures="clsA_uc clsB_uc">
+                  <PhoneticSequence id="ss1_uc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_uc"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ss1_uc"/>
+                  <InsertSegments>
+                    <PhoneticShape>äà</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>rNi_uc</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate final="true" requiredPartsOfSpeech="posV">
@@ -277,6 +363,12 @@
             <Name>TN_cc</Name>
             <Slot optional="true" morphologicalRules="mrDat_cc">
               <Name>SN_cc</Name>
+            </Slot>
+          </AffixTemplate>
+          <AffixTemplate final="true" requiredPartsOfSpeech="posN_uc">
+            <Name>TN_uc</Name>
+            <Slot optional="true" morphologicalRules="rNi_uc">
+              <Name>SN_uc</Name>
             </Slot>
           </AffixTemplate>
         </AffixTemplates>
@@ -339,6 +431,51 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>BAS_fe</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="nA_uc" partOfSpeech="posN_uc" ruleFeatures="clsA_uc">
+            <Allomorphs>
+              <Allomorph id="anA_uc">
+                <PhoneticShape>ébá</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nA_uc</MorphemeId>
+            <Gloss>nA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="nB_uc" partOfSpeech="posN_uc" ruleFeatures="clsB_uc">
+            <Allomorphs>
+              <Allomorph id="anB_uc">
+                <PhoneticShape>ãåâ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nB_uc</MorphemeId>
+            <Gloss>nB</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="nX_uc" partOfSpeech="posN_uc" ruleFeatures="clsX_uc">
+            <Allomorphs>
+              <Allomorph id="anX_uc">
+                <PhoneticShape>æàç</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nX_uc</MorphemeId>
+            <Gloss>nX</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="nU_uc" partOfSpeech="posN_uc">
+            <Allomorphs>
+              <Allomorph id="anU_uc">
+                <PhoneticShape>áàè</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nU_uc</MorphemeId>
+            <Gloss>nU</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="nD_uc" partOfSpeech="posN_uc" ruleFeatures="clsA_uc">
+            <Allomorphs>
+              <Allomorph id="anD_uc">
+                <PhoneticShape>æbé</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>nD_uc</MorphemeId>
+            <Gloss>nD</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

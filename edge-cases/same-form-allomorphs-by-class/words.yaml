@@ -3,13 +3,17 @@ inspired_by:
   - 'a suffix entry after FieldWorks Merge Entry: lexeme form ra in inflection class A, alternate form ra in inflection class B; synthetic, not modeling a language'
   - a FieldWorks suffix with an alternate form conditioned on an inflection class ahead of an unconditioned form
   - a FieldWorks suffix with an alternate form in an environment / n _ ahead of the lexeme form
+  - 'Tamil dative and Swahili causative: an affix on every inflection class except one, with unclassed stems that must not be lost; synthetic, not modeling either language'
 sources:
   - sillsdev/motif#943
   - sillsdev/motif#1159
   - sillsdev/PanGloss#444
   - 'Motif #316'
+  - 'Black 2025, A Conceptual Introduction to Morphological Parsing for FLEx, section 2.1.2.6 and rule 29 (3b): a restriction to a class admits stems of its subclasses'
+  - FieldWorks HCLoader.cs LoadAllInflClasses, GetDefaultInflClass, LoadLexEntry
 requires: []
-fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes each form''s own required class, so the two allomorphs share a form and differ only in class. A stem entry carries its class through LoadLexEntry (hcEntry.MprFeatures). The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorphTags forms: LoadAffixProcessAllomorphs writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes the first form''s required class. The second form has no class.'
+fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes each form''s own required class, so the two allomorphs share a form and differ only in class. A stem entry carries its class through LoadLexEntry (hcEntry.MprFeatures). The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorphTags forms: LoadAffixProcessAllomorphs writes one AffixProcessAllomorph per form, and LoadAllInflClasses(affixAllo.InflectionClassesRC) writes the first form''s required class. The second form has no class.
+  | Read from HCLoader.cs, not witnessed by a project. The affix allomorph is restricted to a parent inflection class P; LoadAllInflClasses expands P into its subclasses, so the XML lists clsA and clsB. clsX is a separate top-level class. LoadLexEntry adds the stem''s inflection class feature through GetInflClass, which falls back to the part of speech''s default class (walking parent categories) and returns nothing when there is none: a stem with no class and no default carries no class feature (nU). With a default class A on the category, FieldWorks writes clsA onto the otherwise unclassed stem, which is the shape of nD.'
 words:
   - word: katra
     note: '[cell bc] Class A stem. The A allomorph of ra applies; the B allomorph does not.'
@@ -93,3 +97,37 @@ words:
         rules: []
     exercises:
       - Disjunctive allomorphs / free-fluctuation
+  - word: ébáäà
+    note: '[cell uc] A stem tagged with a subclass of P takes the affix restricted to P.'
+    parses:
+      - signature: nA_uc+rNi_uc|ébáäà
+        rules:
+          - rNi_uc
+        exercises:
+          - MPR features/groups
+  - word: ãåâäà
+    note: '[cell uc] A stem tagged with the other subclass of P takes it too.'
+    parses:
+      - signature: nB_uc+rNi_uc|ãåâäà
+        rules:
+          - rNi_uc
+        exercises:
+          - MPR features/groups
+  - word: æàçäà
+    note: '[cell uc] A stem of the top-level class X, outside P, does not take the affix.'
+    expect_fail: true
+    exercises:
+      - MPR features/groups
+  - word: áàèäà
+    note: '[cell uc] Detecting word: a stem with no class and no default has no class feature, so the class-restricted allomorph never matches it.'
+    expect_fail: true
+    exercises:
+      - MPR features/groups
+  - word: æbéäà
+    note: '[cell uc] The same stem as an unclassed one once its part of speech has a default class under P: FieldWorks writes clsA onto it, and the affix applies.'
+    parses:
+      - signature: nD_uc+rNi_uc|æbéäà
+        rules:
+          - rNi_uc
+        exercises:
+          - MPR features/groups
