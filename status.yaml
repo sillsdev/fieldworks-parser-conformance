@@ -1232,3 +1232,39 @@ exceptions:
     affects: engine
     reason: "The reference (ee4115cd) gives no parse: analysis puts back at most one i after u (Deletion Reapplications 0), so it reaches the allomorph bui, whose Require environment fails in synthesis, and never the allomorph buii that the grammar generates bu from (prHiatusI deletes both i). Intended answer: BU|bu through buii. Evidence: tools/generation-truth (machine ee4115cd) lists `bu` only as BU|bu, and `but` as BU+NSUF|but. This is the one-segment-deletion case sillsdev/machine#679 tracks, and a build that unapplies the deletion as any number of copies (sillsdev/machine#670; sillsdev/PanGloss#882) finds it; the #627 pin (only the matched allomorph is synthesised) is unchanged, because the matched allomorph is buii. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "BU|bu"
+  - case: edge-cases/underspecified-phoneme-cells-featureless
+    word: "non"
+    kind: reference-defect
+    ref: "sillsdev/machine#687"
+    ref_type: pr
+    head: 306cb81c2f2c2f8974d04492584962180a599160
+    affects: engine
+    reason: "The reference loader gives a featureless letter an empty feature structure, so two featureless letters (q, g) unify; HCLoader (:2725-2727) gives it fs = null and CharacterDefinitionTable.Add writes StrRep, so they stay distinct."
+    intended: "R2_featureless|[nzqg][qoeg][nzqg]; R3_featureless|[nzqg][qoeg][nzqoektiy]"
+  - case: edge-cases/underspecified-phoneme-cells-featureless
+    word: "noq"
+    kind: reference-defect
+    ref: "sillsdev/machine#687"
+    ref_type: pr
+    head: 306cb81c2f2c2f8974d04492584962180a599160
+    affects: engine
+    reason: "The reference loader gives a featureless letter an empty feature structure, so two featureless letters (q, g) unify; HCLoader (:2725-2727) gives it fs = null and CharacterDefinitionTable.Add writes StrRep, so they stay distinct."
+    intended: "R2_featureless|[nzqg][qoeg][nzqg]; R3_featureless|[nzqg][qoeg][nzqoektiy]"
+  - case: edge-cases/underspecified-phoneme-cells-featureless
+    word: "kity"
+    kind: reference-defect
+    ref: "sillsdev/machine#687"
+    ref_type: pr
+    head: 306cb81c2f2c2f8974d04492584962180a599160
+    affects: engine
+    reason: "The reference loader gives a featureless letter an empty feature structure, so two featureless letters (q, g) unify; HCLoader (:2725-2727) gives it fs = null and CharacterDefinitionTable.Add writes StrRep, so they stay distinct."
+    intended: "R1_rulemembership|[qkg][qgiy][qtg][qgiy]; R3_rulemembership|[nzoektgiy][qgiy][qtg][qgiy]"
+  - case: edge-cases/underspecified-phoneme-cells-featureless
+    word: "gkity"
+    kind: reference-defect
+    ref: "sillsdev/machine#687"
+    ref_type: pr
+    head: 306cb81c2f2c2f8974d04492584962180a599160
+    affects: engine
+    reason: "The reference loader gives a featureless letter an empty feature structure, so two featureless letters (q, g) unify; HCLoader (:2725-2727) gives it fs = null and CharacterDefinitionTable.Add writes StrRep, so they stay distinct."
+    intended: "R2_rulemembership|[nzoektgiy][qkg][qgiy][qtg][qgiy]"

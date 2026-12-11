@@ -22,4 +22,6 @@ Detection (ADR 0008), each by mutation, measured with `--propose` on a copy of t
 | `featureless` | `non`, `noq` | `none` | give `n`, `z`, `q` each its own value of one feature | `non` and `noq` go from 2 parses to 1 each |
 | `rulemembership` | `kity` | `gkity` | give `g` the features `voc -`, `nas -` | `kity` goes from 2 parses to 1 |
 
+The reference loader (`XmlLanguageLoader`) conflates the two featureless letters `q` and `g`, because it gives a featureless segment an empty feature structure, and FieldWorks keeps them distinct, because HCLoader gives it `fs = null` and `CharacterDefinitionTable.Add` writes its spelling (`StrRep`); the rows above are the reference's, and `status.yaml` holds the FieldWorks readings for `non`, `noq`, `kity` and `gkity` (sillsdev/machine#687).
+
 Words are invented. Producibility is a claim read from the loader (no witness): `LoadCharacterDefinitionTable` writes the phonemes and their feature values, `TryLoadNaturalClass` the feature classes, `LoadRewriteRule` the rule and its environment.
