@@ -1,7 +1,9 @@
 """Unit tests for scripts/vendor_fieldworks.py: python3 -m unittest discover -s scripts -p 'test_*.py'"""
 import shutil
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import vendor_fieldworks as vf
@@ -48,6 +50,53 @@ class VendorCheck(unittest.TestCase):
         commit, hashes, sources = vf.parse_provenance(text)
         self.assertEqual(text, vf.render_provenance(commit, hashes, "tip of origin/release/9.3.10 (the branch FieldWorks 9.3.10 was built from); the four ParserCore files are byte-identical to tag FieldWorks9.3.11"))
         self.assertEqual("Src/LexText/ParserCore/HCLoader.cs", sources["HCLoader.cs"])
+
+
+class RefreshAllOrNothing(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.repo = self.tmp / "fw"
+        self.vendor = self.tmp / "vendor"
+        self.vendor.mkdir()
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.email", "noreply")
+        self.git("config", "user.name", "t")
+        self.add_sources(skip=None)
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True)
+
+    def add_sources(self, skip):
+        for src, name in vf.FILES:
+            if name == skip:
+                continue
+            path = self.repo / src
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("content of " + name + "\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "x", "--allow-empty")
+
+    def patched(self):
+        return mock.patch.multiple(vf, VENDOR=self.vendor, PROVENANCE=self.vendor / "PROVENANCE")
+
+    def test_refresh_writes_every_file_and_provenance(self):
+        with self.patched():
+            self.assertEqual(0, vf.refresh(str(self.repo), "HEAD", ""))
+            self.assertEqual([], vf.problems(self.vendor))
+        self.assertEqual(len(vf.FILES) + 1, len(list(self.vendor.iterdir())))
+
+    def test_one_missing_source_writes_nothing(self):
+        shutil.rmtree(self.repo)
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.email", "noreply")
+        self.git("config", "user.name", "t")
+        self.add_sources(skip="IHCLoadErrorLogger.cs")
+        with self.patched(), self.assertRaises(subprocess.CalledProcessError):
+            vf.refresh(str(self.repo), "HEAD", "")
+        self.assertEqual([], list(self.vendor.iterdir()))
 
 
 if __name__ == "__main__":

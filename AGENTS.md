@@ -168,7 +168,7 @@ its checks never open one (the optional `tools/hc-project/` projects one; see
   v1 and sillsdev/machine's gate rejects other keys.)
 - `.gitattributes` marks `*.fwdata` binary: its exact bytes are hashed, so do not let an editor or a checkout
   change its line endings.
-- No file may carry a username, email address, or local path. `scripts/privacy_lint.py` fails on them.
+- No file may carry a username, email address, or local path. `scripts/privacy_lint.py` fails on them. It lints tracked files, so `git add` a new file before `suite.py check` will see it; it fails (not falls back) if `git ls-files` fails or scans 0 files.
 
 ## 4. Before you push
 

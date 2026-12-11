@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail on private material in any file of this public repository.
 
-Lints the files git tracks (the filesystem walk when not in a git checkout). Looks for: email addresses; home-directory and drive paths (Linux /home/<user>, macOS /Users/<user>,
+Lints the files git tracks (the filesystem walk only when there is no .git; a failing git is an error). Looks for: email addresses; home-directory and drive paths (Linux /home/<user>, macOS /Users/<user>,
 Windows C:\\Users\\<user>, WSL /mnt/<drive>/); and any extra literal strings listed in the environment
 variable PRIVACY_LINT_EXTRA (comma separated, case-insensitive), which is how a maintainer adds a
 login or a project name without writing it into this file. Findings print file and line only, never
@@ -40,13 +40,22 @@ def walk_files(root):
             yield os.path.relpath(os.path.join(directory, name), root).replace(os.sep, "/")
 
 
+class LintError(Exception):
+    """The lint could not decide what to scan; the message says how to fix it."""
+
+
 def lint_files(root):
     """Paths (relative, '/'-separated) to lint: the tracked files of a git checkout, so untracked build output
-    (tools/hc-project/obj holds absolute paths) is not linted; the plain filesystem walk outside one."""
+    (tools/hc-project/obj holds absolute paths) is not linted; the plain filesystem walk only when root has no .git.
+    Inside a checkout a failing `git ls-files` raises LintError: it never falls back to the walk."""
+    if not os.path.exists(os.path.join(root, ".git")):
+        return sorted(walk_files(root))
     try:
         out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return sorted(walk_files(root))
+    except (OSError, subprocess.CalledProcessError) as error:
+        detail = error.stderr.decode("utf-8", errors="replace").strip() if isinstance(error, subprocess.CalledProcessError) else str(error)
+        raise LintError(f"privacy lint: `git ls-files` failed in {root} ({detail}). Fix: install git and make sure "
+                        f"`git -C {root} ls-files` works (git status, safe.directory), then rerun.") from error
     names = [n for n in out.decode("utf-8", errors="replace").split("\0") if n]
     return sorted(n for n in names if os.path.isfile(os.path.join(root, n)))
 
@@ -54,7 +63,16 @@ def lint_files(root):
 def main() -> int:
     extras = extra_terms()
     findings, scanned = [], 0
-    for relative in lint_files(ROOT):
+    try:
+        files = lint_files(ROOT)
+    except LintError as error:
+        print(error)
+        return 2
+    if not files:
+        print(f"privacy lint: scanned 0 files in {ROOT}. Fix: run from the repository checkout; a new file must be "
+              "`git add`ed before the lint sees it.")
+        return 2
+    for relative in files:
         path = os.path.join(ROOT, relative)
         scanned += 1
         with open(path, "rb") as handle:
