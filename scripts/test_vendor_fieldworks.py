@@ -25,6 +25,12 @@ class VendorCheck(unittest.TestCase):
         self.assertIn("HCLoader.cs differs", found[0])
         self.assertIn("refresh", found[0])
 
+    def test_missing_vendor_folder_is_reported_not_raised(self):
+        shutil.rmtree(self.dir)
+        found = vf.problems(self.dir)
+        self.assertEqual(1, len(found))
+        self.assertIn("is missing", found[0])
+
     def test_missing_file_fails(self):
         (self.dir / "IHCLoadErrorLogger.cs").unlink()
         self.assertEqual(["IHCLoadErrorLogger.cs is missing from vendor/fieldworks/"], vf.problems(self.dir))

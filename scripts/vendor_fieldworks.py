@@ -61,6 +61,8 @@ def parse_provenance(text: str):
 def problems(vendor: Path = VENDOR) -> list:
     """Why vendor/fieldworks/ no longer matches PROVENANCE (empty when it does)."""
     provenance = vendor / "PROVENANCE"
+    if not vendor.is_dir():
+        return ["vendor/fieldworks/ is missing: restore it (git checkout vendor/fieldworks) or run scripts/vendor_fieldworks.py refresh"]
     if not provenance.is_file():
         return [f"{provenance.name} is missing: run scripts/vendor_fieldworks.py refresh"]
     commit, hashes, _ = parse_provenance(provenance.read_text(encoding="utf-8"))
@@ -97,12 +99,11 @@ def refresh(repo: str, commit: str, note: str) -> int:
         return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True).stdout
 
     full = git("rev-parse", "--verify", commit + "^{commit}").decode().strip()
+    blobs = {name: git("show", f"{full}:{src}") for src, name in FILES}  # fetch all first: a failure writes nothing
+    hashes = {name: digest(data) for name, data in blobs.items()}
     VENDOR.mkdir(parents=True, exist_ok=True)
-    hashes = {}
-    for src, name in FILES:
-        data = git("show", f"{full}:{src}")
+    for name, data in blobs.items():
         (VENDOR / name).write_bytes(data)
-        hashes[name] = digest(data)
     PROVENANCE.write_text(render_provenance(full, hashes, note), encoding="utf-8", newline="\n")
     print(f"vendored {len(FILES)} files from {full}")
     return 0
@@ -114,7 +115,7 @@ if __name__ == "__main__":
     r = sub.add_parser("refresh")
     r.add_argument("--repo", required=True, help="a FieldWorks git checkout")
     r.add_argument("--commit", required=True)
-    r.add_argument("--note", default="", help="one line saying why this commit")
+    r.add_argument("--note", default="", help="one line saying why this commit (refresh rewrites PROVENANCE, so repeat the old note if you want to keep it)")
     sub.add_parser("check")
     a = ap.parse_args()
     sys.exit(refresh(a.repo, a.commit, a.note) if a.cmd == "refresh" else main())
