@@ -126,6 +126,10 @@ own copy; none of these files is read from a checkout of this repository.
 for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it: it needs a machine
 checkout (`MACHINE_DIR=... python3 tools/generation-truth/test.py`). Delete its `obj` and `bin` before committing.
 
+`tools/hc-project/` projects a FieldWorks witness to HermitCrab XML on Linux with the vendored HCLoader (README there,
+[docs/projecting-witnesses-on-linux.md](docs/projecting-witnesses-on-linux.md)). The checks never build or run it; its
+`obj` and `bin` are ignored and the privacy lint reads tracked files only.
+
 ### 2c. Measuring what a test case detects
 
 Before a merge or retirement, `scripts/fixture_value.py` says which bugs a test case detects and which engine code only
@@ -140,7 +144,8 @@ commit them. They inform the decision and never make it: coverage only nominates
 
 A test case may carry a `fieldworks/` directory with a real FieldWorks project.
 [PROTOCOL.md](PROTOCOL.md) section 10 defines it. This repository stores witnesses and checks their shape;
-it never opens one. The PanGloss `xample-projector` tool produces and reads them; it stays in PanGloss.
+its checks never open one (the optional `tools/hc-project/` projects one; see
+[docs/projecting-witnesses-on-linux.md](docs/projecting-witnesses-on-linux.md)). The PanGloss `xample-projector` tool produces and reads them; it stays in PanGloss.
 
 - Add one only when a real project backs the claim. Do not hand-edit `project.fwdata`.
 - The directory holds exactly `project.fwdata`, `phonology-mutations.yaml` and `WritingSystemStore/`, and

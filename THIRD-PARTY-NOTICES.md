@@ -12,7 +12,7 @@ The CLDR-derived writing-system data is covered by the Unicode License v3, https
 
 ## FieldWorks HCLoader in `vendor/fieldworks/`
 
-`vendor/fieldworks/` holds byte-for-byte copies of four C# files and the licence file of FieldWorks
+`vendor/fieldworks/` holds unmodified copies of four C# files and the licence file of FieldWorks
 (https://github.com/sillsdev/FieldWorks): `HCLoader.cs`, `IHCLoadErrorLogger.cs`,
 `InvalidAffixProcessException.cs` and `InvalidReduplicationFormException.cs` from `Src/LexText/ParserCore/`, and
 `License.htm` (as `LICENSE.htm`). They are Copyright (c) SIL International and licensed under the GNU Lesser General

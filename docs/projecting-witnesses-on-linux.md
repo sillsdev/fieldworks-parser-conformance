@@ -7,11 +7,13 @@ projects to.
 
 What it is made of:
 
-- `vendor/fieldworks/`: `HCLoader.cs`, `IHCLoadErrorLogger.cs` and the two exception files, copied byte for byte from one
+- `vendor/fieldworks/`: `HCLoader.cs`, `IHCLoadErrorLogger.cs` and the two exception files, copied unmodified from one
   FieldWorks commit (named, with each file's SHA-256, in `vendor/fieldworks/PROVENANCE`), and FieldWorks' licence. They are
-  LGPL-2.1-or-later (see [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)). Never edit them.
+  LGPL-2.1-or-later (see [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)). Never edit them. (`obj/` and `bin/` under `tools/hc-project/` are untracked and ignored; the privacy lint reads tracked files only.)
   `python3 scripts/suite.py check` fails if one differs from PROVENANCE. To move the pin, run
-  `python3 scripts/vendor_fieldworks.py refresh --repo <FieldWorks checkout> --commit <sha>` and commit the result.
+  `python3 scripts/vendor_fieldworks.py refresh --repo <FieldWorks checkout> --commit <sha>` and commit the result. The refresh fetches all five files before it writes any, so a bad commit leaves the folder as it was.
+  `tools/hc-project/HCParserConsts.cs` is a hand copy of the constant block of `HCParser.cs` (lines 35-48 at the pinned commit);
+  compare it by eye when you move the pin, because a changed value, unlike a new name, does not break the build.
 - `tools/hc-project/`: a net8 console that compiles those files together with three small stubs of its own, against the
   NuGet packages LibLCM `SIL.LCModel` 11.0.0-beta0182 and Machine `SIL.Machine.Morphology.HermitCrab` 3.8.2 (the version
   FieldWorks 9.3.10 pins). It adds `SlotOrder.cs`, explained below.
@@ -27,7 +29,6 @@ fallback to a system ICU.
 ```
 dotnet build tools/hc-project -c Release -o /tmp/hcp
 dotnet /tmp/hcp/HcProject.dll project edge-cases/<case>/fieldworks/project.fwdata /tmp/<case>.xml
-rm -rf tools/hc-project/obj   # it holds absolute paths, which the privacy lint rejects
 ```
 
 Copy the `fieldworks/` directory first if you do not want LibLCM to touch the checkout. Exit status: 0 projected; 2 the
@@ -37,9 +38,10 @@ is the file name without extension (`project`).
 
 ## Reading the output
 
-Same project, same XML, byte for byte, apart from line endings (Windows writes CRLF, this tool LF) and the language
-`<Name>`. The XML was compared with the one FieldWorks 9.3.10 on Windows wrote for the same witness; the numbers are in the
-change that added the tool. LibLCM's hvo numbers appear as `ID` properties and are stable for one project file.
+The XML of each of the 10 witnesses that have a FieldWorks 9.3.10 Windows reference was compared with it, ignoring line
+endings (Windows writes CRLF, this tool LF) and the language `<Name>`: 8 are identical and 2 differ only in the order of the
+rules of an affix-template slot (and so in the `mrule` ids that number them; see below). All 48 witnesses project with no loader
+diagnostics. LibLCM's hvo numbers appear as `ID` properties and are stable for one project file.
 
 ### Order of rules in an affix-template slot
 
