@@ -63,11 +63,14 @@ Rationale documents for individual test case groups: [final-template-partial-dis
 | | |
 |---|---|
 | [fieldworks-cannot-say.md](fieldworks-cannot-say.md) | the rule, the round-trip standard, and the 27-row table of what FieldWorks cannot say |
+| [projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md) | projecting a FieldWorks witness to HermitCrab XML on Linux (`tools/hc-project/`, `vendor/fieldworks/`) |
 | [engine-only-fixture-retirement.md](engine-only-fixture-retirement.md) | the 23 test cases still removed for needing a construct FieldWorks cannot produce (four more were restored), and which construct |
 
 `.fwdata` witnesses and XAMPLE comparison are produced and run by
 [PanGloss](https://github.com/sillsdev/PanGloss)'s `xample-projector` tool, which stays in PanGloss; this
-repo stores the witnesses but never executes them.
+repo stores the witnesses and its checks never open them. An optional tool, `tools/hc-project/`, projects a witness
+to HermitCrab XML on Linux with a vendored copy of FieldWorks' `HCLoader`
+([projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md)).
 
 ## Directory map
 

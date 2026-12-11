@@ -106,6 +106,7 @@ namespace HcProject
                     new LcmSettings { DisableDataMigration = true }, null))
                 {
                     var language = HCLoader.Load(cache, ui);
+                    SlotOrder.Apply(language);
                     SIL.Machine.Morphology.HermitCrab.XmlLanguageWriter.Save(language, outXml);
                     Console.WriteLine($"OK strata={language.Strata.Count} diagnostics={ui.Count} bytes={new FileInfo(outXml).Length} {outXml}");
                 }

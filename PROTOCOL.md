@@ -548,7 +548,7 @@ claim is about:
 
 Every test case is eligible to carry a `fieldworks/` directory; one without a real project behind it carries none.
 
-This repository never opens, parses, or executes anything under `fieldworks/`: `.fwdata` is a
+This repository's checks never open, parse, or execute anything under `fieldworks/` (the optional `tools/hc-project/` console projects a witness with a vendored `HCLoader`; see `docs/projecting-witnesses-on-linux.md`): `.fwdata` is a
 FieldWorks/LibLCM format, and nothing in this suite's adapter protocol reads it. It exists for a consumer that already speaks that format (today, PanGloss's `xample-projector` tool, which stays in PanGloss) to read directly. What this repository DOES enforce is the
 directory's shape — see `scripts/check_fwdata.py` — and, since `project.fwdata` is opaque here,
 that enforcement is necessarily structural rather than semantic: file names, a schema version, and a
