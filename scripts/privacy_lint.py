@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail on private material in any file of this public repository.
 
-Looks for: email addresses; home-directory and drive paths (Linux /home/<user>, macOS /Users/<user>,
+Lints the files git tracks (the filesystem walk when not in a git checkout). Looks for: email addresses; home-directory and drive paths (Linux /home/<user>, macOS /Users/<user>,
 Windows C:\\Users\\<user>, WSL /mnt/<drive>/); and any extra literal strings listed in the environment
 variable PRIVACY_LINT_EXTRA (comma separated, case-insensitive), which is how a maintainer adds a
 login or a project name without writing it into this file. Findings print file and line only, never
@@ -9,6 +9,7 @@ the matched text. Standard library only.
 """
 import os
 import re
+import subprocess
 import sys
 
 from suite import ROOT
@@ -29,27 +30,43 @@ def extra_terms():
     return [t.strip().lower() for t in raw.split(",") if t.strip()]
 
 
-def main() -> int:
-    extras = extra_terms()
-    findings, scanned = [], 0
-    for directory, subdirs, files in os.walk(ROOT):
+def walk_files(root):
+    """Every file under root except .git and __pycache__ (the fallback outside a git checkout)."""
+    for directory, subdirs, files in os.walk(root):
         subdirs[:] = [d for d in subdirs if d not in SKIP_DIRS]
         for name in files:
             if name == ".git":  # a linked worktree's pointer file, not a tracked file
                 continue
-            path = os.path.join(directory, name)
-            relative = os.path.relpath(path, ROOT).replace(os.sep, "/")
-            scanned += 1
-            with open(path, "rb") as handle:
-                text = handle.read().decode("utf-8", errors="replace")
-            for number, line in enumerate(text.splitlines(), 1):
-                for label, pattern in PATTERNS.items():
-                    if pattern.search(line):
-                        findings.append(f"{relative}:{number}: {label}")
-                lowered = line.lower()
-                for term in extras:
-                    if term in lowered:
-                        findings.append(f"{relative}:{number}: configured term")
+            yield os.path.relpath(os.path.join(directory, name), root).replace(os.sep, "/")
+
+
+def lint_files(root):
+    """Paths (relative, '/'-separated) to lint: the tracked files of a git checkout, so untracked build output
+    (tools/hc-project/obj holds absolute paths) is not linted; the plain filesystem walk outside one."""
+    try:
+        out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return sorted(walk_files(root))
+    names = [n for n in out.decode("utf-8", errors="replace").split("\0") if n]
+    return sorted(n for n in names if os.path.isfile(os.path.join(root, n)))
+
+
+def main() -> int:
+    extras = extra_terms()
+    findings, scanned = [], 0
+    for relative in lint_files(ROOT):
+        path = os.path.join(ROOT, relative)
+        scanned += 1
+        with open(path, "rb") as handle:
+            text = handle.read().decode("utf-8", errors="replace")
+        for number, line in enumerate(text.splitlines(), 1):
+            for label, pattern in PATTERNS.items():
+                if pattern.search(line):
+                    findings.append(f"{relative}:{number}: {label}")
+            lowered = line.lower()
+            for term in extras:
+                if term in lowered:
+                    findings.append(f"{relative}:{number}: configured term")
     for finding in findings:
         print(finding)
     print(f"privacy lint: {scanned} files, {len(findings)} findings, {len(extras)} extra terms configured")
