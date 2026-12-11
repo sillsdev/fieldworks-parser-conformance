@@ -1,0 +1,56 @@
+# Underspecified phonology: a complete phonology whose segments share feature bundles, lack features or are multigraphs.
+# Cells have disjoint alphabets (README.md). Ids carry _<cell>; each word's note starts with [cell <name>] and names the
+# word of the source case it stands for, in the source's letters (PanGloss conformance-staging/underdefined).
+language: UnderspecifiedPhonemeCellsBundles
+inspired_by:
+  - a FieldWorks project whose phonemes share one feature bundle, or carry no feature values, or include a multigraph
+sources:
+  - FieldWorks HCLoader.LoadCharacterDefinitionTable
+requires: []
+words:
+  - word: muma
+    note: '[cell identical] source word muma'
+    parses:
+      - signature: "R1_identical|[msx][ua][msx][ua]"
+        rules: []
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segments with one feature bundle keep their own roots'
+  - word: mum
+    note: '[cell identical] source word mum'
+    parses:
+      - signature: "R2_identical|[msx][ua][msx]"
+        rules: []
+      - signature: "R3_identical|[msx][ua][msx]"
+        rules: []
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segments with one feature bundle keep their own roots'
+  - word: mux
+    note: '[cell identical] source word mux'
+    parses:
+      - signature: "R2_identical|[msx][ua][msx]"
+        rules: []
+      - signature: "R3_identical|[msx][ua][msx]"
+        rules: []
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segments with one feature bundle keep their own roots'
+  - word: hwdj
+    note: '[cell multigraph] source word huma'
+    parses:
+      - signature: "R2_multigraph|hwdj"
+        rules: []
+    exercises:
+      - 'Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest'
+  - word: chwdj
+    note: '[cell multigraph] source word chuma'
+    parses:
+      - signature: "R1_multigraph|(ch)wdj"
+        rules: []
+    exercises:
+      - 'Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest'
+  - word: cchwdj
+    note: '[cell multigraph] source word cchuma'
+    parses:
+      - signature: "PFX_multigraph+R1_multigraph|c(ch)wdj"
+        rules: [mrPfx_multigraph]
+    exercises:
+      - 'Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest'

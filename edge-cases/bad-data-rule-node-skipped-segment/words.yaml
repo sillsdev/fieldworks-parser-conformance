@@ -261,3 +261,29 @@ words:
         rules: []
         exercises:
           - MetathesisRule > switch naming a skipped segment drops the rule
+  - word: zzç
+    note: '[cell classmember] Root ae plus the suffix whose only required right environment names the dropped class: the environment is gone, so the suffix ends the word.'
+    parses:
+      - signature: "R1_classmember+SFXD_classmember|zzç"
+        rules: [mrSfxD_classmember, prAE_classmember]
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > allomorph environment naming a dropped class applies with none'
+  - word: záç
+    note: '[cell classmember] The same suffix after a root that ends in another segment.'
+    parses:
+      - signature: "R2_classmember+SFXD_classmember|záç"
+        rules: [mrSfxD_classmember, prAE_classmember]
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > allomorph environment naming a dropped class applies with none'
+  - word: záï
+    note: '[cell classmember] Control: the suffix whose right environment names an intact class has no parse at the end of a word, where nothing follows it.'
+    expect_fail: true
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > allomorph environment naming a dropped class applies with none'
+  - word: záïë
+    note: '[cell classmember] Control: the same suffix before the outer suffix ë, which is the intact class, applies.'
+    parses:
+      - signature: "R2_classmember+SFXC_classmember+SFXW_classmember|záïë"
+        rules: [mrSfxC_classmember, mrSfxW_classmember, prAE_classmember]
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > allomorph environment naming a dropped class applies with none'

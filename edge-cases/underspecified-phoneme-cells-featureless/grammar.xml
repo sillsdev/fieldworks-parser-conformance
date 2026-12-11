@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>UnderspecifiedPhonemeCellsFeatureless</Name>
+    <!--
+    A project whose phonology is complete but underspecified: phonemes that share one feature bundle, a phoneme
+    with no feature values at all (HCLoader.LoadCharacterDefinitionTable leaves its feature structure empty), a
+    rewrite rule whose context is a feature class, a multigraph phoneme. Cells have disjoint alphabets; every
+    segment of a cell carries that cell's value of the feature "cell", except a featureless phoneme, which
+    carries nothing. See README.md for the cells.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN_featureless">
+        <Name>N_featureless</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_rulemembership">
+        <Name>N_rulemembership</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="voc">
+        <Name>voc</Name>
+        <Symbols>
+          <Symbol id="vocPlus">+</Symbol>
+          <Symbol id="vocMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="nas">
+        <Name>nas</Name>
+        <Symbols>
+          <Symbol id="nasPlus">+</Symbol>
+          <Symbol id="nasMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_featureless">cell featureless</Symbol>
+          <Symbol id="cell_rulemembership">cell rulemembership</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cM_featureless">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_featureless"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_featureless">
+          <Representations>
+            <Representation>z</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_featureless"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cX_featureless">
+          <Representations>
+            <Representation>q</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_featureless">
+          <Representations>
+            <Representation>o</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_featureless"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_featureless">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_featureless"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_rulemembership">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="nas" symbolValues="nasPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulemembership"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_rulemembership">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="nas" symbolValues="nasMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulemembership"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cX_rulemembership">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_rulemembership">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulemembership"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_rulemembership">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_rulemembership"/>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="V_rulemembership">
+        <Name>V_rulemembership</Name>
+        <FeatureValue feature="voc" symbolValues="vocPlus"/>
+        <FeatureValue feature="cell" symbolValues="cell_rulemembership"/>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prKT_rulemembership">
+        <Name>k becomes t after a vowel_rulemembership</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cM_rulemembership"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cP_rulemembership"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="V_rulemembership"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prKT_rulemembership">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="e1_featureless" partOfSpeech="posN_featureless">
+            <Allomorphs>
+              <Allomorph id="a1_featureless">
+                <PhoneticShape>none</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_featureless</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_featureless" partOfSpeech="posN_featureless">
+            <Allomorphs>
+              <Allomorph id="a2_featureless">
+                <PhoneticShape>non</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_featureless</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_featureless" partOfSpeech="posN_featureless">
+            <Allomorphs>
+              <Allomorph id="a3_featureless">
+                <PhoneticShape>noq</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_featureless</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_rulemembership" partOfSpeech="posN_rulemembership">
+            <Allomorphs>
+              <Allomorph id="a1_rulemembership">
+                <PhoneticShape>kiky</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_rulemembership</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_rulemembership" partOfSpeech="posN_rulemembership">
+            <Allomorphs>
+              <Allomorph id="a2_rulemembership">
+                <PhoneticShape>gkiky</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_rulemembership</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_rulemembership" partOfSpeech="posN_rulemembership">
+            <Allomorphs>
+              <Allomorph id="a3_rulemembership">
+                <PhoneticShape>giky</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_rulemembership</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

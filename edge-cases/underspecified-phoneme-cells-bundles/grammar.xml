@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>UnderspecifiedPhonemeCellsBundles</Name>
+    <!--
+    A project whose phonology is complete but underspecified: phonemes that share one feature bundle, a phoneme
+    with no feature values at all (HCLoader.LoadCharacterDefinitionTable leaves its feature structure empty), a
+    rewrite rule whose context is a feature class, a multigraph phoneme. Cells have disjoint alphabets; every
+    segment of a cell carries that cell's value of the feature "cell", except a featureless phoneme, which
+    carries nothing. See README.md for the cells.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN_identical">
+        <Name>N_identical</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_multigraph">
+        <Name>N_multigraph</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="voc">
+        <Name>voc</Name>
+        <Symbols>
+          <Symbol id="vocPlus">+</Symbol>
+          <Symbol id="vocMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_multigraph">
+        <Name>id_multigraph</Name>
+        <Symbols>
+          <Symbol id="symC_multigraph">c</Symbol>
+          <Symbol id="symH_multigraph">h</Symbol>
+          <Symbol id="symCH_multigraph">ch</Symbol>
+          <Symbol id="symU_multigraph">w</Symbol>
+          <Symbol id="symM_multigraph">d</Symbol>
+          <Symbol id="symA_multigraph">j</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_identical">cell identical</Symbol>
+          <Symbol id="cell_multigraph">cell multigraph</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cM_identical">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_identical"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_identical">
+          <Representations>
+            <Representation>s</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_identical"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cX_identical">
+          <Representations>
+            <Representation>x</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_identical"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_identical">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_identical"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_identical">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="voc" symbolValues="vocPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_identical"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cC_multigraph">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symC_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cH_multigraph">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symH_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cCH_multigraph">
+          <Representations>
+            <Representation>ch</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symCH_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_multigraph">
+          <Representations>
+            <Representation>w</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symU_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_multigraph">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symM_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_multigraph">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="id_multigraph" symbolValues="symA_multigraph"/>
+          <FeatureValue feature="cell" symbolValues="cell_multigraph"/>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="anyRun">
+        <Name>AnyRun</Name>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrPfx_multigraph">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrPfx_multigraph" requiredPartsOfSpeech="posN_multigraph" outputPartOfSpeech="posN_multigraph">
+            <Name>cPrefix_multigraph</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPfx_multigraph">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemPfx_multigraph">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="anyRun"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>c</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemPfx_multigraph"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PFX_multigraph</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="e1_identical" partOfSpeech="posN_identical">
+            <Allomorphs>
+              <Allomorph id="a1_identical">
+                <PhoneticShape>muma</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_identical</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_identical" partOfSpeech="posN_identical">
+            <Allomorphs>
+              <Allomorph id="a2_identical">
+                <PhoneticShape>mum</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_identical</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e3_identical" partOfSpeech="posN_identical">
+            <Allomorphs>
+              <Allomorph id="a3_identical">
+                <PhoneticShape>mux</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_identical</MorphemeId>
+            <Gloss>r3</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e1_multigraph" partOfSpeech="posN_multigraph">
+            <Allomorphs>
+              <Allomorph id="a1_multigraph">
+                <PhoneticShape>chwdj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_multigraph</MorphemeId>
+            <Gloss>r1</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e2_multigraph" partOfSpeech="posN_multigraph">
+            <Allomorphs>
+              <Allomorph id="a2_multigraph">
+                <PhoneticShape>hwdj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_multigraph</MorphemeId>
+            <Gloss>r2</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

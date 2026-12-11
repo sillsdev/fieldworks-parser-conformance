@@ -22,10 +22,10 @@ This test case holds 5 cells in one grammar, folded in wave-2026-12-10 (fpc#74).
 | `rulenode` | `edge-cases/bad-data-rule-node-skipped-segment` | a rewrite rule node that names a skipped phoneme is dropped alone, in the environment, the input and the output, and the rule keeps its other nodes (8 words). | unchanged |
 | `affixenv` | `edge-cases/bad-data-affix-environment-and-unsegmentable-allomorph` | a suffix allomorph with one valid and one broken required environment applies after any stem, and lexicon forms that spell a skipped phoneme drop only that allomorph or, when it is the only one, the entry; a suffix allomorph that spells one is dropped alone (11 words). | `a`→`b`, `k`→`d`, `m`→`f`, `q`→`g`, `t`→`h`, `y`→`j` |
 | `allomorphenv` | `edge-cases/bad-data-allomorph-environment-skipped-segment` | a root allomorph whose only required environment names a skipped phoneme loses that environment and applies anywhere (2 words). | `a`→`l`, `k`→`n`, `m`→`p`, `q`→`r`, `y`→`w` |
-| `classmember` | `edge-cases/bad-data-class-skipped-member` | a segment class that lists a skipped phoneme is dropped whole, so the rule that names it loses that environment node (6 words). | `a`→`x`, `e`→`z`, `q`→`à`, `y`→`á` |
+| `classmember` | `edge-cases/bad-data-class-skipped-member` | a segment class that lists a skipped phoneme is dropped whole, so the rule that names it loses that environment node, and a suffix whose only required environment names it loses that environment and applies after any stem (10 words). | `a`→`x`, `e`→`z`, `q`→`à`, `y`→`á` |
 | `switch` | `edge-cases/bad-data-metathesis-skipped-switch` | a metathesis rule with a skipped phoneme as a switch is dropped, and another metathesis rule still applies (4 words). | `a`→`â`, `q`→`ã`, `t`→`ä`, `u`→`å`, `v`→`æ` |
 
-Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 11 + 2 + 6 + 4 = 31 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 11 + 2 + 6 + 4 = 31 words, plus the 4 words of the classmember suffixes added later, 35; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
 ## Folded from
 
@@ -104,3 +104,16 @@ load survives and the other rule still applies. [ADR 0010](../../docs/adr/0010-b
 the FieldWorks#1274 row in `status.yaml`.
 
 Mutation: none changes a row, because the dropped rule matches nothing either way. Without #665 the grammar throws at load.
+
+## Added after the fold: cell `classmember`, suffixes whose environment names the dropped class (fpc#24)
+
+Three suffixes join the cell. `SFXD_classmember` (`ç`) has one required right environment that names the dropped class `ncDup`. `SFXC_classmember` (`ï`) has one that names `ncW`, a segment class holding only the new segment `ë`; `SFXW_classmember` (`ë`) is the outer suffix that supplies it. HCLoader writes a lone suffix's environment on its right (`GetAffixAllomorphEnvironments`; `IsValidEnvironment` 1255-1275 calls an environment whose class holds an invalid phoneme `InvalidEnvironment`, and `GetValidEnvironments` 1227-1248 then adds the blank environment; FieldWorks origin/main adaaa51dc4), so `SFXD` loses its environment and applies with nothing after it. The reference reaches the same result through `LoadSimpleContext` (XmlLanguageLoader 1691-1706) and `LoadAllomorphEnvironment` (608-640). Producibility is a claim read from the loader (no witness); the shape census gate test (`FieldWorksProducibleShape`) accepts the grammar. The new letters (`ç`, `ï`, `ë`) appear in no other word, so no existing row moved.
+
+| Word | Result | Pins |
+|---|---|---|
+| `zzç` | one parse, `R1+SFXD`, with `prAE` | the suffix ends the word: its dropped-class environment is gone and nothing follows it |
+| `záç` | one parse, `R2+SFXD`, with `prAE` | the same after a root that ends in another segment |
+| `záï` | no parse | control: `SFXC` names an intact class and has nothing after it |
+| `záïë` | one parse, `R2+SFXC+SFXW`, with `prAE` | control: `SFXC` before the outer suffix `ë`, the one member of its class |
+
+Mutation: respell `dup` as `à` alone. The class keeps both members, so `SFXD` needs a following `à` or `z` and `zzç` and `záç` flip to no parse (measured with `--propose` on a copy; `záïë` also moves, because `prAE` names the same class).

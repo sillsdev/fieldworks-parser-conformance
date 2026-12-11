@@ -72,6 +72,9 @@
           <Symbol id="symE_classmember">e</Symbol>
           <Symbol id="symY_classmember">y</Symbol>
           <Symbol id="symDup_classmember">dup</Symbol>
+          <Symbol id="symS_classmember">s</Symbol>
+          <Symbol id="symT_classmember">t</Symbol>
+          <Symbol id="symW_classmember">w</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featId_switch">
@@ -270,6 +273,27 @@
           <FeatureValue feature="featId_classmember" symbolValues="symDup_classmember"/>
           <FeatureValue feature="cell" symbolValues="cell_classmember"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cS_classmember">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symS_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_classmember">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symT_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cW_classmember">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+          <FeatureValue feature="featId_classmember" symbolValues="symW_classmember"/>
+          <FeatureValue feature="cell" symbolValues="cell_classmember"/>
+        </SegmentDefinition>
         <SegmentDefinition id="cA_switch">
           <Representations>
             <Representation>â</Representation>
@@ -328,6 +352,10 @@
         <Name>DupAndE_classmember</Name>
         <Segment segment="cDup_classmember"/>
         <Segment segment="cE_classmember"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncW_classmember">
+        <Name>W_classmember</Name>
+        <Segment segment="cW_classmember"/>
       </SegmentNaturalClass>
       <FeatureNaturalClass id="any_switch">
         <Name>Any_switch</Name>
@@ -448,7 +476,7 @@
       </MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs prAE_classmember mrLost_switch mrKept_switch" morphologicalRules="mrSfxT_affixenv mrSfxK_affixenv mrSfxY_affixenv mrSfxQ_affixenv mrSfxC_affixenv">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prEnv prLhs prRhs prAE_classmember mrLost_switch mrKept_switch" morphologicalRules="mrSfxD_classmember mrSfxC_classmember mrSfxW_classmember mrSfxT_affixenv mrSfxK_affixenv mrSfxY_affixenv mrSfxQ_affixenv mrSfxC_affixenv">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSfxT_affixenv" requiredPartsOfSpeech="posN_affixenv" outputPartOfSpeech="posN_affixenv">
@@ -616,6 +644,91 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFXC_affixenv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxD_classmember" requiredPartsOfSpeech="posN_classmember" outputPartOfSpeech="posN_classmember">
+            <Name>dropClassSuffix_classmember</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSFXD_classmember">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemSFXD_classmember">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="anyRun_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemSFXD_classmember"/>
+                  <InsertSegments>
+                    <PhoneticShape>ç</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncDup_classmember"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXD_classmember</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxC_classmember" requiredPartsOfSpeech="posN_classmember" outputPartOfSpeech="posN_classmember">
+            <Name>intactClassSuffix_classmember</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSFXC_classmember">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemSFXC_classmember">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="anyRun_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemSFXC_classmember"/>
+                  <InsertSegments>
+                    <PhoneticShape>ï</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncW_classmember"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXC_classmember</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSfxW_classmember" requiredPartsOfSpeech="posN_classmember" outputPartOfSpeech="posN_classmember">
+            <Name>outerSuffix_classmember</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSFXW_classmember">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemSFXW_classmember">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="anyRun_affixenv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemSFXW_classmember"/>
+                  <InsertSegments>
+                    <PhoneticShape>ë</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFXW_classmember</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
