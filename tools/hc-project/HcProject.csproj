@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Projects a FieldWorks witness (project.fwdata) to HermitCrab XML with FieldWorks' own HCLoader, on Linux.
+       The loader files are the unmodified copies in ../../vendor/fieldworks (never edited); the stubs beside this file
+       replace the rest of FieldWorks' ParserCore. See README.md in this folder. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>HcProject</AssemblyName>
+    <RootNamespace>HcProject</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);NU1701;CS8981;NU1902;NU1903</NoWarn>
+    <!-- The pin set: LCModel and Machine as FieldWorks 9.3.10 ships them (SilVersions.props at release/9.3.10 pins Machine 3.8.2). -->
+    <LcmVersion Condition="'$(LcmVersion)' == ''">11.0.0-beta0182</LcmVersion>
+    <MachineVersion Condition="'$(MachineVersion)' == ''">3.8.2</MachineVersion>
+    <IcuStageDir Condition="'$(IcuStageDir)' == ''">$(SIL_ICU_DIR)</IcuStageDir>
+    <IcuStageDir Condition="'$(IcuStageDir)' == ''">$(HOME)/.local/share/motif/sil-icu/linux-x64</IcuStageDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;FileProjectId.cs;HCParserConsts.cs;SlotOrder.cs" />
+    <Compile Include="../../vendor/fieldworks/HCLoader.cs;../../vendor/fieldworks/IHCLoadErrorLogger.cs;../../vendor/fieldworks/InvalidAffixProcessException.cs;../../vendor/fieldworks/InvalidReduplicationFormException.cs" Link="vendor/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SIL.LCModel" Version="$(LcmVersion)" />
+    <PackageReference Include="SIL.LCModel.Core" Version="$(LcmVersion)" />
+    <PackageReference Include="SIL.LCModel.Utils" Version="$(LcmVersion)" />
+    <PackageReference Include="SIL.Machine.Morphology.HermitCrab" Version="$(MachineVersion)" />
+    <PackageReference Include="SIL.WritingSystems" Version="18.0.0-beta0043" />
+    <PackageReference Include="SIL.Core" Version="18.0.0-beta0043" />
+    <PackageReference Include="icu.net" Version="3.0.2" />
+  </ItemGroup>
+  <!-- SIL's ICU 70 build is not on nuget: stage it (Motif's tools/stage-sil-icu.sh) or point SIL_ICU_DIR at it. No fallback. -->
+  <Target Name="NeedSilIcu" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(IcuStageDir)/libicuuc.so.70')"
+           Text="SIL ICU 70 libraries not found in '$(IcuStageDir)'. Stage them (libicu{data,uc,i18n,io,tu}.so.70, from Motif's tools/stage-sil-icu.sh) or set SIL_ICU_DIR to a folder that holds them, then rebuild." />
+  </Target>
+  <ItemGroup>
+    <None Include="$(IcuStageDir)/libicu*.so.70" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <Content Include="$(NuGetPackageRoot)sil.lcmodel.core/$(LcmVersion)/contentFiles/IcuData/icudt70l/*" Link="IcuData/icudt70l/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NuGetPackageRoot)sil.lcmodel.core/$(LcmVersion)/contentFiles/IcuData/data/UnicodeDataOverrides.txt" Link="IcuData/data/UnicodeDataOverrides.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -192,6 +192,7 @@ CHECKS = (
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
     ("docs/grammars.md and stress/README.md list every test case", "check_grammars_md"),
     ("FieldWorks witnesses are well formed", "check_fwdata"),
+    ("vendor/fieldworks matches its PROVENANCE hashes", "vendor_fieldworks"),
     ("Calibration families are well formed", "check_calibration"),
     ("docs/renames.tsv is a sound, append-only contract", "check_renames"),
     ("Generated counts, tables and stubs are current (suite.py fix)", "fix"),
