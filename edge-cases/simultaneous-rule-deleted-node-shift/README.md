@@ -28,4 +28,4 @@ C# HermitCrab at the commit in `reference.commit`, `hc-conformance --propose`, t
 
 ## FieldWorks producibility
 
-Claimed from the loader, not witnessed: rewrite rules with a simultaneous order, natural-class contexts and an empty output are written by `LoadPhonologicalRule`-family code in `HCLoader.cs`, and a segment that sets only some features is a normal character definition. Machine's producible-shape guard is run before landing (see the report).
+Claimed from the loader, not witnessed: rewrite rules with a simultaneous order, natural-class contexts and an empty output, and a segment that sets only some features, are ordinary phonology that `HCLoader.cs` writes. Machine's producible-shape guard (FieldWorksProducibleShapeTests) passes on the grammar at the reference.
