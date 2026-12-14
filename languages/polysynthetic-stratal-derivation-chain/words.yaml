@@ -486,3 +486,25 @@ words:
       - signature: "SUSAS+SUSAS|sas+?sus"
         rules: [mrCompoundNH]
         exercises: ["CompoundingRule > bound root member"]
+
+  - word: sassas
+    note: >-
+      SUSAS compounded with itself through one allomorph twice (sas as non-head, sas as head) via mrCompoundNH. The
+      reference counts the word's allomorphs by identity, so two morphs of one allomorph read as a lone bound root and
+      the word gets no parse; sillsdev/machine#694.
+    expect_fail: true
+    exercises: ["CompoundingRule > bound root member"]
+
+  - word: sussus
+    note: >-
+      SUSAS compounded with itself through its other allomorph twice (sus as non-head, sus as head) via mrCompoundNH;
+      the same refusal as sassas for the sus allomorph; sillsdev/machine#694.
+    expect_fail: true
+    exercises: ["CompoundingRule > bound root member"]
+
+  - word: palapala
+    note: >-
+      PALA, a bound root with one allomorph, compounded with itself (pala as head, pala as non-head) via
+      mrCompoundHN; the same refusal as sassas for a root with a single bound allomorph; sillsdev/machine#694.
+    expect_fail: true
+    exercises: ["CompoundingRule > bound root member"]
