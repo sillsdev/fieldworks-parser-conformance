@@ -278,7 +278,7 @@ allomorphy/rewrite pins whose exact rule shape a naturalistic grammar wouldn't c
 Whole-language grammars with a realistic lexicon and several interacting processes.
 
 - `languages/metathesis-phase-isolation`: infixation, circumfixation, reduplication, metathesis and truncation, one demonstration per part of speech (26 words).
-- `languages/polysynthetic-stratal-derivation-chain`: derivation then inflection across strata, with compounding, boundary markers, root guessing and bound roots (38 words).
+- `languages/polysynthetic-stratal-derivation-chain`: derivation then inflection across strata, with compounding, boundary markers, root guessing and bound roots (41 words).
 - `languages/suffixing-evidential-adjacency-chain`: [XAmple] a chain of evidential suffixes in template slots, morpheme co-occurrence exclusions and homophonous roots (36 words).
 - `languages/suffixing-extension-slot-ordering`: verbal extension suffixes in template slots, MPR features in the loader's two groups, reduplication, post-nasal mutation and head-feature agreement, and rules and root allomorphs that name stem names (109 words).
 - `languages/suffixing-vowel-harmony`: backness and alpha-variable harmony, vowel merges, consonant gradation and epenthesis ordered in one stratum, a circumfix whose one environment is checked at each piece, and an infix (42 words).
