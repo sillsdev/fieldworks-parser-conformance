@@ -11,7 +11,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
 | `literal-hash` | `edge-cases/literal-hash-affix-context` | a literal `#` marker in an environment, which is not a word-edge anchor. | unchanged |
-| `word-boundary` | `edge-cases/word-boundary-affix-rewrite` | a word-edge anchor in a rule that rewrites the edges of prefixes and roots. | `a`→`b`, `k`→`d`, `r`→`f`, `t`→`g` |
+| `word-boundary` | `edge-cases/word-boundary-affix-rewrite` | a word-edge anchor in a rule that rewrites the edges of prefixes and roots. | `a`→`b`, `r`→`f`, `t`→`g` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-9). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
