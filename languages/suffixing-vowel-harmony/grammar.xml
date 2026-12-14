@@ -438,7 +438,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrPast mrPres mrPlural ruleCollective ruleInfixDemo mrAlphaSuf mrQVowelSuf mrQTSuf mrQSSuf"
+        morphologicalRules="mrPast mrPres mrPlural ruleCollective ruleInfixDemo mrAlphaSuf mrQVowelSuf mrQTSuf mrQSSuf mrQTTSuf"
         phonologicalRules="prBacknessHarmony prVowelMerge prVowelMultiMerge prGradation prDegemination prEpenthesis prAlphaHighHarmony"
       >
         <Name>Main</Name>
@@ -585,6 +585,18 @@
             </MorphologicalSubrules>
             <MorphemeId>QS</MorphemeId>
           </MorphologicalRule>
+          <!-- fpc#194b: "-tata", two copies of the group's text in one suffix, so the group can be offered twice
+               (a rule applies once per word, so "-ta" cannot be stacked on itself). -->
+          <MorphologicalRule id="mrQTTSuf" requiredPartsOfSpeech="posQ">
+            <Name>qTTSuf</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subQTTSuf">
+                <MorphologicalInput><PhoneticSequence id="stemQTT"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemQTT" /><InsertSegments><PhoneticShape>tata</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>QTT</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV">
@@ -713,6 +725,30 @@
             </Allomorphs>
             <MorphemeId>BU</MorphemeId>
             <Gloss>stay</Gloss>
+          </LexicalEntry>
+          <!-- fpc#194b: the same probe with a two-segment group, "/ _ (ta) [Vowel]", loaded as
+               Quantifier(0,1,Group(t a)) (HCLoader.LoadPatternNodes "("). Root eBi, posQ, so the suffixes above
+               apply and no older word gains an analysis. -->
+          <LexicalEntry id="eBi" partOfSpeech="posQ">
+            <Allomorphs>
+              <Allomorph id="aBi">
+                <PhoneticShape>bi</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <OptionalSegmentSequence min="0" max="1"><Segment segment="cT" /><Segment segment="cA" /></OptionalSegmentSequence>
+                          <SimpleContext naturalClass="ncVowelOnly" />
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BI</MorphemeId>
+            <Gloss>sit</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

@@ -23,3 +23,24 @@ Reference f7103601 (`hc-conformance` replay of a copy of the language with one e
 ## FieldWorks producibility
 
 Claimed from the loader, not witnessed: a root allomorph's required environment (`HCLoader.cs` 862-876) with an environment pattern that holds a zero-or-one group. Machine's producible-shape guard passes on the grammar.
+
+## Two-segment group and its upper limit (fpc#194b)
+
+Root `BI` (also part of speech `q`) carries `/ _ (ta) [Vowel]`, written as FieldWorks writes it: `HCLoader.LoadPatternNodes` `case '('` builds `Quantifier(0, 1, Group(t, a))`, which is `OptionalSegmentSequence min=0 max=1` around two segments. A fourth free suffix `-tata` (`mrQTTSuf`) exists only so the group can be offered twice, because a rule applies once per word and `-ta` cannot be stacked on itself. No older row moved.
+
+- `bian`: group absent (`-an`); parses.
+- `bitaan`: group present, both segments (`-ta` then `-an`); parses.
+- `bita`: near miss. `ta` then the word end; no vowel follows the group. No parse.
+- `bitataan`: upper limit. `tata` then `a`: the group takes one `ta`, the next segment is `t`, not a vowel. No parse.
+
+Mutations (reference f7103601, `hc-conformance` on scratch copies of the language with one edit each; only the listed words move):
+
+- Group reduced to `t` (drop the second segment): `bita` and `bitataan` gain parses.
+- Group reduced to `a` (drop the first segment): `bitaan` loses its parse.
+- Group maximum raised to 2: `bitataan` gains a parse (nothing else moves).
+- Group made required (`min=1`): `bian` loses its parse.
+- Group removed: `bitaan` loses its parse.
+
+Claimed from the loader, not witnessed, as for `bu`.
+
+`-tata` is a free posQ rule, so it also applies to `BU`: `butata` would parse (group `t`, then `a`). No row pins it; it is a by-product of the shared suffix, not a claim.

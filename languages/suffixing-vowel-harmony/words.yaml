@@ -517,3 +517,49 @@ words:
     provenance: "fpc#194"
     exercises:
       - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: bian
+    note: >-
+      Two-segment group absent. BI's required right environment is `(ta) [Vowel]`; with -an the vowel follows the
+      root at once, so the group matches nothing and the environment is met.
+    provenance: "fpc#194b"
+    parses:
+      - signature: "BI+QVOW|bian"
+        gloss: sit-QVOW
+        rules: [mrQVowelSuf]
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: bitaan
+    note: >-
+      Two-segment group present. BI + -ta + -an puts "ta" then "a" after the root: the group takes both segments of
+      "ta" and the vowel class takes "a". A group read as only its first segment ("t") would also accept it; bita
+      tells those apart, and a group read as only its last segment ("a") would reject it here.
+    provenance: "fpc#194b"
+    parses:
+      - signature: "BI+QT+QVOW|bitaan"
+        gloss: sit-QT-QVOW
+        rules: [mrQTSuf, mrQVowelSuf]
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: bita
+    note: >-
+      Near miss, partial group. BI + -ta puts "ta" and then the word end. The group would take "ta" but no vowel
+      follows, and a group that stopped after "t" would let "a" serve as the vowel. No parse; a group read as its
+      first segment alone would parse it.
+    expect_fail: true
+    blocked_by: [mrQTSuf]
+    provenance: "fpc#194b"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: bitataan
+    note: >-
+      Upper limit. BI + -tata + -an puts "ta" twice, then "a". The group occurs at most once, so after one "ta"
+      the next segment is "t", not a vowel; no parse. A group with a larger maximum would parse it.
+    expect_fail: true
+    blocked_by: [mrQTTSuf]
+    provenance: "fpc#194b"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
