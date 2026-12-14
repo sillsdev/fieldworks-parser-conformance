@@ -11,7 +11,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
 | `copy-u` | `edge-cases/truncate-morphotactic-copy-u` | the truncation grammar with explicit morpheme ids and a copying suffix rule, so one surface form has several parses with different rule histories. | unchanged |
-| `subsumption` | `edge-cases/truncate-morphotactic-subsumption` | a prefix rule, a leading truncation and an insertion rule over the root `ag`, so a rule can remove what an earlier rule added. | `a`→`d`, `b`→`f`, `g`→`h`, `i`→`j`, `s`→`k`, `u`→`l` |
+| `subsumption` | `edge-cases/truncate-morphotactic-subsumption` | a prefix rule, a leading truncation and an insertion rule over the root `ag`, so a rule can remove what an earlier rule added. | `a`→`d`, `b`→`f`, `g`→`h`, `s`→`k`,  |
 | `identity` | `edge-cases/truncate-morphotactic-identity` | the truncation grammar with explicit morpheme ids, so repeated signatures stay distinct rows. | `a`→`m`, `b`→`n`, `g`→`o`, `i`→`p`, `s`→`q`, `u`→`r` |
 | `tm` | `edge-cases/truncate-morphotactic` | rules that remove a final or initial segment of the stem, matched by literal segment, with optional insertion; no `MorphemeId` on the entries or rules, so signatures are the plain `++\|a` shape. | `a`→`p`, `b`→`r`, `g`→`v`, `i`→`w`, `s`→`x`, `u`→`z` |
 

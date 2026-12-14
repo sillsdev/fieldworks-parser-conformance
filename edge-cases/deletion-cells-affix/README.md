@@ -15,11 +15,11 @@ Rung 4 (a cell that cannot be a word of an existing grammar, merged with its sib
 | `r2` | r-prefix-medial | prefixes at-, att-, attt- whose t-run joins the root t-run at one site. | `a`→`j`, `i`→`l`, `p`→`m`, `t`→`n` |
 | `r4` | r-three-slots | three one-t suffixes in three template slots, so a run of t crosses morpheme boundaries in slot order. | `a`→`o`, `i`→`q`, `p`→`r`, `t`→`v` |
 | `r5` | r-class-choice | two same-form roots of different inflection classes, one taking the deleting suffix -ta and the other the non-deleting -a. | `a`→`w`, `i`→`x`, `p`→`z`, `t`→`à` |
-| `bou5` | bound-one-star | Synthetic. t deletes after a. The suffix -ss has no segment that can become t, so one star per place suffices. | `a`→`á`, `d`→`â`, `p`→`ã`, `s`→`ä`, `t`→`å` |
+| `bou5` | bound-one-star | Synthetic. t deletes after a. The suffix -ss has no segment that can become t, so one star per place suffices. | `a`→`á`, `p`→`ã`, `s`→`ä`, `t`→`å` |
 | `bou6` | bound-two-stars | Synthetic. t deletes after a and a devoicing rule makes every consonant voiceless first, so the suffixes -t, -tt and -dd can claim stars. | `a`→`æ`, `d`→`ç`, `p`→`è`, `s`→`é`, `t`→`ê` |
 | `hia7` | hiatus-root-and-affix | Synthetic hiatus resolution (sillsdev/machine#670, DelReapps 0 to 3). | `a`→`ë`, `e`→`ì`, `i`→`í`, `k`→`î` |
-| `nex8` | next-to-optional-node | Synthetic. r0 deletes a between t and a vowel. taai -> tai -> ti. | `a`→`ï`, `i`→`ð`, `p`→`ñ`, `t`→`ò` |
-| `pre9` | prefix-runs | Synthetic. Prefixes t-, tt-, ttt- whose t's delete before a or t (left to right, iterative); roots apa, tapa, kapa. | `a`→`ó`, `i`→`ô`, `k`→`õ`, `p`→`ö`, `t`→`ø` |
+| `nex8` | next-to-optional-node | Synthetic. r0 deletes a between t and a vowel. taai -> tai -> ti. | `a`→`ï`, `i`→`ð`, `t`→`ò` |
+| `pre9` | prefix-runs | Synthetic. Prefixes t-, tt-, ttt- whose t's delete before a or t (left to right, iterative); roots apa, tapa, kapa. | `a`→`ó`, `k`→`õ`, `p`→`ö`, `t`→`ø` |
 | `run10` | run-roots | Synthetic. delT deletes t after a or after another t (left to right, iterative), so a run of t's after a deletes completely: pa, pat, patt ... patttttt (0 to 6 t's) all surface as "pa". Roots KIT and nothing else keep their t: after i nothing deletes. | `a`→`ù`, `i`→`ú`, `k`→`û`, `p`→`ü`, `t`→`ý` |
 | `suf11` | suffix-runs | Synthetic. Suffixes -t, -tt and -ttt (one optional slot) whose t's all delete after a or t; roots pa, pat, patt, ki. | `a`→`þ`, `i`→`ÿ`, `k`→`c`, `p`→`y`, `t`→`α` |
 | `sta12` | star-feature-change-ltr | Synthetic. tt -> dd (two-target voicing, ltr) then d -> 0: pa, pad and patt all surface as "pa"; patd and pat surface as "pat". | `a`→`β`, `d`→`γ`, `p`→`δ`, `t`→`ε` |
