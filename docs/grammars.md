@@ -160,7 +160,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Clitics stratum: clitic designation by stratum name alone, Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile; carries AffixProcessRule: subtraction/truncation, MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |
-| `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
+| `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries CompoundingRule > bound root member, Disjunctive allomorphs / free-fluctuation > bound root allomorph, Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root, Stratum (Linear/Unordered rule order) |
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile; FieldWorks witness |
 | `languages/suffixing-extension-slot-ordering` | core | language profile; carries Stem names > parent part of speech reaches a sub-category root |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, Alpha-variable phonological environments (VariableFeature/AlphaVariables), CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
@@ -278,7 +278,7 @@ allomorphy/rewrite pins whose exact rule shape a naturalistic grammar wouldn't c
 Whole-language grammars with a realistic lexicon and several interacting processes.
 
 - `languages/metathesis-phase-isolation`: infixation, circumfixation, reduplication, metathesis and truncation, one demonstration per part of speech (26 words).
-- `languages/polysynthetic-stratal-derivation-chain`: derivation then inflection across strata, with compounding, boundary markers and root guessing (24 words).
+- `languages/polysynthetic-stratal-derivation-chain`: derivation then inflection across strata, with compounding, boundary markers, root guessing and bound roots (38 words).
 - `languages/suffixing-evidential-adjacency-chain`: [XAmple] a chain of evidential suffixes in template slots, morpheme co-occurrence exclusions and homophonous roots (32 words).
 - `languages/suffixing-extension-slot-ordering`: verbal extension suffixes in template slots, MPR features in the loader's two groups, reduplication, post-nasal mutation and head-feature agreement, and rules and root allomorphs that name stem names (52 words).
 - `languages/suffixing-vowel-harmony`: backness and alpha-variable harmony, vowel merges, consonant gradation and epenthesis ordered in one stratum, a circumfix whose one environment is checked at each piece, and an infix (27 words).

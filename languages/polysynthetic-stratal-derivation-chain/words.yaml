@@ -379,3 +379,110 @@ words:
     blocked_by: [prMDC2]
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  # bound root count (fpc#193): RootAllomorph.cs:58 rejects a bound root only when it is the word's one allomorph.
+
+  - word: pala
+    note: >-
+      PALA, a root whose only allomorph is isBound, alone: it is the word's one allomorph, so it is refused (BoundRoot).
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph"]
+
+  - word: palaaku
+    note: >-
+      PALA (bound posN1 head) + AKU (free non-head) via mrCompoundHN. The compound has two allomorphs, so the bound head is no longer the only one and the word parses, unlike pala alone.
+    parses:
+      - signature: "PALA+AKU|pala+?aku"
+        rules: [mrCompoundHN]
+        exercises: ["CompoundingRule > bound root member"]
+
+  - word: akupala
+    note: >-
+      AKU (free head) + PALA (bound non-head) via mrCompoundHN. The bound root as non-head parses once the compound holds two allomorphs.
+    parses:
+      - signature: "AKU+PALA|aku+?pala"
+        rules: [mrCompoundHN]
+        exercises: ["CompoundingRule > bound root member"]
+
+  - word: sus
+    note: >-
+      SUSAS has two allomorphs, both isBound. The first alone is refused.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph"]
+
+  - word: sas
+    note: >-
+      The second allomorph of SUSAS alone is refused too, so a second allomorph does not free the root.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph"]
+
+  - word: silasus
+    note: >-
+      SILA (free non-head) + SUSAS (bound head, allomorph sus) via mrCompoundNH.
+    parses:
+      - signature: "SILA+SUSAS|sila+?sus"
+        rules: [mrCompoundNH]
+        exercises: ["CompoundingRule > bound root member"]
+
+  - word: sussila
+    note: >-
+      SUSAS (bound non-head, allomorph sus) + SILA (free head) via mrCompoundNH.
+    parses:
+      - signature: "SUSAS+SILA|sus+?sila"
+        rules: [mrCompoundNH]
+        exercises: ["CompoundingRule > bound root member"]
+
+  - word: sussas
+    note: >-
+      SUSAS compounded with itself through two different allomorphs (sus as non-head, sas as head) via mrCompoundNH. The word holds two distinct allomorphs, so the bound root parses.
+    parses:
+      - signature: "SUSAS+SUSAS|sus+?sas"
+        rules: [mrCompoundNH]
+        exercises: ["CompoundingRule > bound root member"]
+
+  - word: kasa
+    note: >-
+      KASA's free allomorph alone: an entry may mix a free and a bound allomorph, and the free one is a word.
+    parses:
+      - signature: "KASA|kasa"
+        rules: []
+        exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph"]
+
+  - word: kas
+    note: >-
+      KASA's bound allomorph alone is refused although the same entry has a free allomorph.
+    expect_fail: true
+    exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph"]
+
+  - word: nupa
+    note: >-
+      NUPA, bound with one allomorph, plus the null suffix mrNullB: the null affix is a second allomorph, so the word parses with one reading, NUPA then NULLB.
+    parses:
+      - signature: "NUPA+NULLB|nupa+?[(^0)(*0)(&0)∅]?"
+        rules: [mrNullB]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root"]
+
+  - word: lusa
+    note: >-
+      LUSA (two bound allomorphs, lusa the first) plus the null suffix: the null affix lifts the bound-root refusal.
+    parses:
+      - signature: "LUSA+NULLB|lusa+?[(^0)(*0)(&0)∅]?"
+        rules: [mrNullB]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root"]
+
+  - word: lusu
+    note: >-
+      LUSA's second bound allomorph (lusu) plus the null suffix parses the same way. This word pins the second bound allomorph of the entry, as lusa pins the first.
+    parses:
+      - signature: "LUSA+NULLB|lusu+?[(^0)(*0)(&0)∅]?"
+        rules: [mrNullB]
+        exercises: ["Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root"]
+
+  - word: sassus
+    note: >-
+      SUSAS compounded with itself through its two allomorphs in the other order (sas as non-head, sus as head) via
+      mrCompoundNH. Two distinct allomorphs, so it parses; with sussas it shows the count is of allomorph identities.
+    parses:
+      - signature: "SUSAS+SUSAS|sas+?sus"
+        rules: [mrCompoundNH]
+        exercises: ["CompoundingRule > bound root member"]
