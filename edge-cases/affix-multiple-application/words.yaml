@@ -1,7 +1,8 @@
 # What this pins: HC's per-rule multipleApplication (XmlLanguageLoader.cs:868-870, default 1 at
 # AffixProcessRule.cs:28) on a derivational affix. A Swahili-shaped verb takes CAUS (-ish) and APPL (-el)
 # up to twice each, in either order (FieldWorks strata are unordered); CTL (-ox) keeps the default and applies once. The negative rows
-# pin the count as exactly 2, not unbounded.
+# pin the count as exactly 2, not unbounded. The same cap of 2 is pinned on a template slot rule (AGR, -mu, reached through the
+# non-final verbTemplate) and on a Clitics-stratum rule (ENC, -ti); see the README for why AGR twice needs a stratum rule between.
 language: AffixMultipleApplication
 inspired_by: ["synthetic Bantu-style verb extensions (causative and applicative may repeat), invented lexemes"]
 sources:
@@ -103,3 +104,67 @@ words:
         rules: [mrAppl, mrCaus]
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"
+  - word: katmu
+    note: "AGR slot rule once, through the non-final verbTemplate"
+    parses:
+      - signature: "KAT+AGR|katmu"
+        rules: [mrAgr]
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: katmumu
+    note: "AGR twice with nothing between: a slot is filled once per template walk; a second AGR needs an intervening stratum rule (katmuishmu); lead ruling 2026-12-14, motif#437 item 2 open"
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: katishmu
+    note: "CAUS then the slot rule AGR, one each"
+    parses:
+      - signature: "KAT+CAUS+AGR|katishmu"
+        rules: [mrCaus, mrAgr]
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: katmuishmu
+    note: "AGR, CAUS, AGR: the template is re-walked after the stratum rule CAUS, so the slot rule applies twice, the pinned count of 2"
+    parses:
+      - signature: "KAT+AGR+CAUS|katmuishmu"
+        rules: [mrAgr, mrCaus, mrAgr]
+    exercises:
+      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+  - word: katmuishmuishmu
+    note: "AGR a third time (CAUS between each) exceeds multipleApplication=2 on the slot rule; CAUS is at its own cap of 2"
+    expect_fail: true
+    exercises:
+      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+  - word: katti
+    note: "ENC clitic once, in the Clitics stratum"
+    parses:
+      - signature: "KAT+ENC|katti"
+        rules: [mrEnc]
+    exercises:
+      - "Clitics stratum: clitic designation by stratum name alone"
+  - word: kattiti
+    note: "ENC clitic twice: the Clitics-stratum rule's pinned count of 2"
+    parses:
+      - signature: "KAT+ENC|kattiti"
+        rules: [mrEnc, mrEnc]
+    exercises:
+      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+  - word: kattititi
+    note: "ENC a third time exceeds multipleApplication=2 on the clitic rule"
+    expect_fail: true
+    exercises:
+      - "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"
+  - word: katmutiti
+    note: "AGR once then ENC twice, across strata"
+    parses:
+      - signature: "KAT+AGR+ENC|katmutiti"
+        rules: [mrAgr, mrEnc, mrEnc]
+    exercises:
+      - "Clitics stratum: clitic designation by stratum name alone"
+  - word: katmuishmuti
+    note: "AGR twice (CAUS between) then ENC once, across strata"
+    parses:
+      - signature: "KAT+AGR+CAUS+ENC|katmuishmuti"
+        rules: [mrAgr, mrCaus, mrAgr, mrEnc]
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"

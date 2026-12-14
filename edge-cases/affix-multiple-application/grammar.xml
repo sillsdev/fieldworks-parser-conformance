@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
 <HermitCrabInput>
-  <!-- Synthetic verb: derivational suffixes CAUS (-ish) and APPL (-el) may each apply twice (multipleApplication=2); CTL (-ox) keeps the default of 1. -->
+  <!-- Synthetic verb: derivational suffixes CAUS (-ish) and APPL (-el) may each apply twice (multipleApplication=2); CTL (-ox) keeps the default of 1. A template slot rule AGR (-mu) and a Clitics-stratum rule ENC (-ti) also take multipleApplication=2. -->
   <Language>
     <Name>AffixMultipleApplication</Name>
     <PartsOfSpeech><PartOfSpeech id="posV"><Name>v</Name></PartOfSpeech></PartsOfSpeech>
@@ -15,8 +15,10 @@
         <SegmentDefinition id="ck"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cl"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cm"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cx"><Representations><Representation>x</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
@@ -55,13 +57,62 @@
             </MorphologicalSubrules>
             <MorphemeId>CTL</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mrAgr" requiredPartsOfSpeech="posV" multipleApplication="2">
+            <Name>AGR</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="submrAgr">
+                <MorphologicalInput><PhoneticSequence id="stemmrAgr"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemmrAgr" /><InsertSegments><PhoneticShape>mu</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AGR</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <!-- AGR is reached only through this slot (a slotted inflectional affix is kept off its stratum, HCLoader.cs): an unordered stratum re-walks the template after a stratum rule, so the slot rule can apply again. -->
+          <AffixTemplate requiredPartsOfSpeech="posV" final="false">
+            <Name>verbTemplate</Name>
+            <Slot optional="true" morphologicalRules="mrAgr"><Name>agrSlot</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="eKat" partOfSpeech="posV">
             <Allomorphs><Allomorph id="aKat"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>KAT</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrEnc">
+        <Name>Clitics</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrEnc" requiredPartsOfSpeech="posV" multipleApplication="2">
+            <Name>ENC</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="submrEnc">
+                <MorphologicalInput><PhoneticSequence id="stemmrEnc"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemmrEnc" /><InsertSegments><PhoneticShape>ti</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENC</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrDum" requiredPartsOfSpeech="posV">
+            <Name>DUM</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="submrDum">
+                <MorphologicalInput><PhoneticSequence id="stemmrDum"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemmrDum" /><InsertSegments><PhoneticShape>ka</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DUM</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <!-- Completes the non-final verbTemplate of the Main stratum. Its optional slot holds DUM, a placeholder slot rule no word reaches; the clitic rule ENC stays on the stratum only. -->
+          <AffixTemplate requiredPartsOfSpeech="posV">
+            <Name>verbClose</Name>
+            <Slot optional="true" morphologicalRules="mrDum"><Name>dumSlot</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
       </Stratum>
     </Strata>
   </Language>
