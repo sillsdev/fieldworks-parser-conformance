@@ -6,7 +6,12 @@ FieldWorks can write it: `HCLoader.LoadLanguage` line 108 reads `NotOnClitics` (
 
 ## Why a separate test case
 
-`edge-cases/clitic-enclitic-and-proclitic` was the planned home (building-grammars rung 3). Every existing word must replay unchanged there, and none does: adding a feature system, a `phonologicalRules` attribute on its Clitics stratum and a third cell made the reference answer 21 of its 24 words differently (the first `--propose` run, 24 of 24 mismatched), because that grammar's segments carry no feature values. A featureless segment unifies with any segment in analysis (label `NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class`), so every host and cell `cl` word also read as a root of the new cell. Giving the existing segments the same two feature values did not help: segments with one feature bundle are indistinguishable in analysis, so `sagd` still read as `REV+PAST`. The cell separation of that grammar relies on featureless segments, so the rung-4 reason is **grammar-wide** (feature system) and **interaction** (21 of 24 existing words move). The existing test case is unchanged.
+`edge-cases/clitic-enclitic-and-proclitic` was the planned home (building-grammars rung 3). Every existing word must replay unchanged there, and none could be kept. Two experiments, both against the reference:
+
+1. Extension with a feature system, a `phonologicalRules` attribute on its Clitics stratum and a third cell, leaving the existing segments featureless: the first `--propose` run mismatched 24 of 24 words. A featureless segment unifies with any segment in analysis (label `NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class`), so every host and cell `cl` word also read as a root of the new cell.
+2. The same extension after giving every existing segment the same two feature values: 21 of the 24 words still mismatched. Segments with one feature bundle are indistinguishable in analysis, so `sagd` read as `REV+PAST`.
+
+The cell separation of that grammar relies on featureless segments, so the rung-4 reason is **grammar-wide** (feature system) and **interaction** (the existing words move). The existing test case is unchanged.
 
 ## Words
 
@@ -18,7 +23,9 @@ FieldWorks can write it: `HCLoader.LoadLanguage` line 108 reads `NotOnClitics` (
 | `revp` | `REV+ENC` | control: after a consonant the rule's left context fails |
 | `evev` | `PROC+PEV` | proclitic before a `p`-initial root: the rule crosses the proclitic boundary |
 | `epev` | none | obligatory rule, proclitic side |
-| `evevp` | `PROC+PEV+ENC` (two parses) | both clitics; the unordered stratum gives one parse per clitic order; the enclitic `p` after the root-final `v` stays `p` |
+| `evevp` | `PROC+PEV+ENC` (two parses, see below) | both clitics; the unordered stratum gives one parse per clitic order; the enclitic `p` after the root-final `v` stays `p` |
+
+The two `evevp` parses carry one signature: the unordered Clitics stratum applies the two clitics in either order. They are derivation-order duplicates, pinned as the reference gives them (PROTOCOL.md section 4: a repeated signature is repeated; `compound-metathesis-root-drop` pins one too). FieldWorks gives no independent answer on the duplicate, so there is no defect row.
 
 ## Mutations (reference engine f710360185, scratch copies of this directory, `hc-conformance` run without the suite)
 

@@ -323,6 +323,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 - `edge-cases/clitic-enclitic-and-proclitic`: [XAmple] 2 cells in one grammar (folded under fpc#177), each with its own rules and words. `host`: two unordered clitics, one before and one after the final template; `cl`: a rule that is not a clitic and is refused after the final template.
 - `edge-cases/clitic-flex-layout-blocking-morphology`: a final template followed by an obligatory epenthesis in a stratum that holds a phonological rule.
+- `edge-cases/clitic-phonological-rule-across-boundary`: a rewrite rule listed on the Clitics stratum (NotOnClitics false) voices a p after a vowel, so it applies across an enclitic and a proclitic boundary (fpc#192); three roots and two clitics, with the obligatory-rule negatives `reip` and `epev` and a both-clitics word.
 - `edge-cases/clitic-rule-designation`: [XAmple] rules inside and outside the clitics stratum, checked against the final template.
 - `edge-cases/clitic-stem-entry`: [XAmple] a clitic stem entry that FieldWorks loads into the clitics stratum.
 - `edge-cases/non-clitic-after-final-template-layout`: [XAmple] a clitic stratum that holds only clitics, after a non-blocking stratum with a final template.
@@ -488,7 +489,6 @@ A FieldWorks project can hold data that HCLoader drops with a warning, such as a
 ## New test cases (move each bullet to its group and say what it pins)
 
 - `edge-cases/fw-metathesis-switch-indices-inverted`: The inverted twin of fw-metathesis-switch-indices: same segments, lexicon and words, but the switch names are swapped, so leftSwitch names the earlier context (t) and rightSwitch the later (k) (11 words).
-- `edge-cases/clitic-phonological-rule-across-boundary`: A rewrite rule on the Clitics stratum voices an enclitic or proclitic-adjacent p after a vowel, across the clitic boundary (fpc#192); seven roots and clitics, two controls with no parse.
 
 ## Stress grammars
 
