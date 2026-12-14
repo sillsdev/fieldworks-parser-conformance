@@ -29,6 +29,10 @@
       <PartOfSpeech id="posV12"><Name>vPartRedupSuffix</Name></PartOfSpeech>
       <PartOfSpeech id="posV13"><Name>vPartRedupPrefix</Name></PartOfSpeech>
       <PartOfSpeech id="posV14"><Name>vPartEnvironment</Name></PartOfSpeech>
+      <!-- A parent part of speech (posV15) and its sub-category (posV16), for the stem name snG7 below. The XML has no nesting: FieldWorks keeps
+           the sub-category under its parent, and HCLoader flattens the pair into the id list of every stem name on the parent. -->
+      <PartOfSpeech id="posV15"><Name>vStemParent</Name></PartOfSpeech>
+      <PartOfSpeech id="posV16"><Name>vStemSubCategory</Name></PartOfSpeech>
       <!-- Bucket-2 coverage: two MORE phonological subrules (prPhonoReq/prPhonoExcl) both target
            the SAME nasal+voiceless-bilabial environment prNasalMutation does, so each needs its OWN
            dedicated POS - otherwise a root built for one MPR-gated test would spuriously satisfy the
@@ -138,6 +142,16 @@
         <Name>G6Stem</Name>
         <Regions>
           <Region><AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></AssignedHeadFeatures></Region>
+        </Regions>
+      </StemName>
+      <!-- A stem name defined on the PARENT part of speech posV15. HCLoader (the stem-name loop, lines 218-231) builds each region with
+           LoadAllPartsOfSpeech(pos), which yields the part of speech and then every sub-category below it, recursively
+           (lines 2633-2641), so a stem name on a parent lists the parent's id and its sub-category's: partsOfSpeech="posV15 posV16".
+           A root of the sub-category posV16 that carries snG7 is therefore checked against a region that includes posV16. -->
+      <StemName id="snG7" partsOfSpeech="posV15 posV16">
+        <Name>G7Stem</Name>
+        <Regions>
+          <Region><AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></AssignedHeadFeatures></Region>
         </Regions>
       </StemName>
     </StemNames>
@@ -331,7 +345,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree mrSlotRuleAgree mrSlotFormAgree mrPartRuleAgree mrPartFormAgree mrPartClass mrSlotRedS mrSlotRedP mrPartRedS mrPartRedP mrPartEnv mrEndS mrEndK"
+        morphologicalRules="mrExtX mrExtY mrEndZ mrEndW mrEndH mrRedup mrCaus mrAppl mrFV mrNumPl mrAgr mrRecurSuf mrStemReq mrStemAlt mrPhonoDestroy mrPhXSource mrNumPl7 mrNumPl8 mrCxPlural mrCxNeed1Pl mrCxNeed2 mrFormAgree mrRuleAgree mrSlotRuleAgree mrSlotFormAgree mrPartRuleAgree mrPartFormAgree mrPartClass mrSlotRedS mrSlotRedP mrPartRedS mrPartRedP mrPartEnv mrEndS mrEndK"
         phonologicalRules="prNasalMutation prPhonoReq prPhonoExcl"
       >
         <Name>Main</Name>
@@ -551,6 +565,18 @@
             </MorphologicalSubrules>
             <OutputHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></OutputHeadFeatures>
             <MorphemeId>NUMPL7</MorphemeId>
+          </MorphologicalRule>
+          <!-- Plural rule for the parent posV15 and its sub-category posV16 (snG7 below posV16): puts a root outside snG7's num=sg region. -->
+          <MorphologicalRule id="mrNumPl8" requiredPartsOfSpeech="posV15 posV16">
+            <Name>numPl8</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subNumPl8">
+                <MorphologicalInput><PhoneticSequence id="stemNumPl8"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemNumPl8" /><InsertSegments><PhoneticShape>ep</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures><FeatureValue feature="featNum" symbolValues="symPl" /></OutputHeadFeatures>
+            <MorphemeId>NUMPL8</MorphemeId>
           </MorphologicalRule>
           <!-- ===================== nested head features and per-form required head features (posV8) =====================
                mrCxPlural assigns agr[num=pl]; mrCxNeed1Pl requires agr[pers=1, num=pl] and mrCxNeed2 requires agr[pers=2]; the roots carry agr[pers=...].
@@ -919,6 +945,20 @@
             <Allomorphs><Allomorph id="aDah"><PhoneticShape>dah</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>DAH</MorphemeId>
             <Gloss>climb</Gloss>
+          </LexicalEntry>
+          <!-- fpc#195: a root of the parent posV15 and a root of its sub-category posV16, both with an allomorph named snG7 (a stem name on the
+               parent, region num=sg) and both assigned num=sg. -->
+          <LexicalEntry id="eFal" partOfSpeech="posV15">
+            <Allomorphs><Allomorph id="aFal" stemName="snG7"><PhoneticShape>fal</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></AssignedHeadFeatures>
+            <MorphemeId>FAL</MorphemeId>
+            <Gloss>weave</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eFol" partOfSpeech="posV16">
+            <Allomorphs><Allomorph id="aFol" stemName="snG7"><PhoneticShape>fol</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featNum" symbolValues="symSg" /></AssignedHeadFeatures>
+            <MorphemeId>FOL</MorphemeId>
+            <Gloss>spin</Gloss>
           </LexicalEntry>
           <LexicalEntry id="eBam" partOfSpeech="posV8">
             <Allomorphs><Allomorph id="aBam"><PhoneticShape>bam</PhoneticShape></Allomorph></Allomorphs>

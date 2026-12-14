@@ -162,7 +162,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `languages/metathesis-phase-isolation` | core | language profile; carries AffixProcessRule: subtraction/truncation, MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |
 | `languages/polysynthetic-stratal-derivation-chain` | core | language profile; carries Stratum (Linear/Unordered rule order) |
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile; FieldWorks witness |
-| `languages/suffixing-extension-slot-ordering` | core | language profile |
+| `languages/suffixing-extension-slot-ordering` | core | language profile; carries Stem names > parent part of speech reaches a sub-category root |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, Alpha-variable phonological environments (VariableFeature/AlphaVariables), CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
 | `languages/templatic-root-modification` | core | language profile; carries RewriteRule Simultaneous |
 <!-- tiers:end -->
