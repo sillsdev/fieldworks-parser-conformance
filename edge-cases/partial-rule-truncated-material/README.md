@@ -11,8 +11,8 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
 | `truncated` | `edge-cases/partial-rule-truncated-material` | [XAmple] a partial suffix whose last segment an ordinary truncation rule replaces, under a final template. | unchanged |
-| `infixed` | `edge-cases/partial-rule-infixed-material` | [XAmple] partial affix rules whose material an ordinary infix splits, under a final template. | `a`→`f`, `b`→`h`, `d`→`j`, `e`→`v`, `g`→`à`, `i`→`á`, `k`→`â`, `l`→`ã`, `n`→`ä`, `o`→`å`, `p`→`æ`, `q`→`ç`, `r`→`è`, `s`→`é`, `t`→`ê`, `u`→`ë`, `w`→`ì`, `x`→`í`, `y`→`î`, `z`→`ï` |
-| `wrapped` | `edge-cases/partial-rule-wrapped-material` | [XAmple] partial affix rules whose material ordinary affixes and a reduplication wrap or copy, under a final template. | `a`→`ð`, `b`→`ñ`, `d`→`ò`, `e`→`ó`, `g`→`ô`, `i`→`õ`, `k`→`ö`, `l`→`ø`, `m`→`ù`, `n`→`ú`, `o`→`û`, `p`→`ü`, `q`→`ý`, `r`→`þ`, `s`→`ÿ`, `t`→`c`, `u`→`α`, `w`→`β`, `x`→`γ`, `y`→`δ`, `z`→`ε` |
+| `infixed` | `edge-cases/partial-rule-infixed-material` | [XAmple] partial affix rules whose material an ordinary infix splits, under a final template. | `a`→`f`, `k`→`â`, `l`→`ã`, `o`→`å`, `p`→`æ`, `r`→`è`, `t`→`ê`, `x`→`í` |
+| `wrapped` | `edge-cases/partial-rule-wrapped-material` | [XAmple] partial affix rules whose material ordinary affixes and a reduplication wrap or copy, under a final template. | `a`→`ð`, `i`→`õ`, `k`→`ö`, `l`→`ø`, `m`→`ù`, `n`→`ú`, `o`→`û`, `p`→`ü`, `r`→`þ`, `t`→`c` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2).
 
