@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- A phonological rule on the Clitics stratum. HCLoader.LoadLanguage 108 reads NotOnClitics (default true; false puts the rule on the clitic
+     stratum) and 325-345 load the PhRegularRule, so a FieldWorks project can list a rewrite rule on Clitics. The rule voices a
+     voiceless segment after a vowel; the only voiceless segment a word can hold is the p of the enclitic (or of the root pev), so the rule
+     changes a segment the clitic put beside a vowel. Invented segments and roots. -->
+<HermitCrabInput>
+  <Language>
+    <Name>CliticPhonologicalRuleAcrossBoundary</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posV">
+        <Name>V</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="featVoice">
+        <Name>voice</Name>
+        <Symbols>
+          <Symbol id="voicePlus">+</Symbol>
+          <Symbol id="voiceMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoc">
+        <Name>voc</Name>
+        <Symbols>
+          <Symbol id="vocPlus">+</Symbol>
+          <Symbol id="vocMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featPlace">
+        <Name>place</Name>
+        <Symbols>
+          <Symbol id="placeLab">lab</Symbol>
+          <Symbol id="placeCor">cor</Symbol>
+          <Symbol id="placeMid">mid</Symbol>
+          <Symbol id="placeHi">hi</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="table1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="voiceMinus"/>
+          <FeatureValue feature="featVoc" symbolValues="vocMinus"/>
+          <FeatureValue feature="featPlace" symbolValues="placeLab"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cV">
+          <Representations>
+            <Representation>v</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus"/>
+          <FeatureValue feature="featVoc" symbolValues="vocMinus"/>
+          <FeatureValue feature="featPlace" symbolValues="placeLab"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cR">
+          <Representations>
+            <Representation>r</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus"/>
+          <FeatureValue feature="featVoc" symbolValues="vocMinus"/>
+          <FeatureValue feature="featPlace" symbolValues="placeCor"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus"/>
+          <FeatureValue feature="featVoc" symbolValues="vocPlus"/>
+          <FeatureValue feature="featPlace" symbolValues="placeMid"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="featVoice" symbolValues="voicePlus"/>
+          <FeatureValue feature="featVoc" symbolValues="vocPlus"/>
+          <FeatureValue feature="featPlace" symbolValues="placeHi"/>
+        </SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVoiceless">
+        <Name>Voiceless</Name>
+        <FeatureValue feature="featVoice" symbolValues="voiceMinus"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVoiced">
+        <Name>Voiced</Name>
+        <FeatureValue feature="featVoice" symbolValues="voicePlus"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVowel">
+        <Name>Vowel</Name>
+        <FeatureValue feature="featVoc" symbolValues="vocPlus"/>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prVoice">
+        <Name>Voicing after a vowel</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncVoiceless"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncVoiced"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncVowel"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered">
+        <Name>Morphology</Name>
+        <LexicalEntries>
+          <LexicalEntry id="eREV" partOfSpeech="posV">
+            <Allomorphs>
+              <Allomorph id="aREV">
+                <PhoneticShape>rev</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>REV</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eREI" partOfSpeech="posV">
+            <Allomorphs>
+              <Allomorph id="aREI">
+                <PhoneticShape>rei</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>REI</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="ePEV" partOfSpeech="posV">
+            <Allomorphs>
+              <Allomorph id="aPEV">
+                <PhoneticShape>pev</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PEV</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrProc mrEnc" phonologicalRules="prVoice">
+        <Name>Clitics</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrEnc">
+            <Name>Enclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="submrEnc">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemmrEnc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemmrEnc"/>
+                  <InsertSegments>
+                    <PhoneticShape>p</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENC</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrProc">
+            <Name>Proclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="submrProc">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemmrProc">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>e</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stemmrProc"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PROC</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered">
+        <Name>Surface</Name>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

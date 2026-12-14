@@ -1,0 +1,69 @@
+language: CliticPhonologicalRuleAcrossBoundary
+inspired_by:
+  - synthetic clitic harmony probe (voicing after a vowel across a clitic boundary), not a model of a real language
+sources:
+  - src/SIL.Machine.Morphology.HermitCrab/Morpher.cs:971-981 (IsBlockingStratum)
+  - src/SIL.Machine.Morphology.HermitCrab/SynthesisStratumRule.cs:42-91
+requires: [phonology]
+words:
+  - word: rei
+    note: 'Control: the vowel-final root alone; no clitic, so the rule has nothing to change.'
+    parses:
+      - signature: REI|rei
+        rules: []
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: rev
+    note: 'Control: the consonant-final root alone.'
+    parses:
+      - signature: REV|rev
+        rules: []
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: reiv
+    note: 'The enclitic p attaches to a vowel-final stem, then the Clitics stratum rule voices it after the vowel, so the surface ends in v.'
+    parses:
+      - signature: REI+ENC|reiv
+        rules: [mrEnc, prVoice]
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: reip
+    note: 'The rule is obligatory: an enclitic p straight after a vowel never surfaces as p.'
+    expect_fail: true
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: revp
+    note: 'Control: after a consonant the rule has no left vowel, so the enclitic p surfaces unchanged.'
+    parses:
+      - signature: REV+ENC|revp
+        rules: [mrEnc]
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: evev
+    note: 'The proclitic e before the p-initial root pev: the rule voices that root p after the proclitic vowel, across the proclitic boundary.'
+    parses:
+      - signature: PROC+PEV|evev
+        rules: [mrProc, prVoice]
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: pev
+    note: 'Control: the p-initial root alone has no vowel on its left and keeps its p.'
+    parses:
+      - signature: PEV|pev
+        rules: []
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: epev
+    note: 'The rule is obligatory: the proclitic vowel cannot stand before an unvoiced root p.'
+    expect_fail: true
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
+  - word: evevp
+    note: 'Both clitics: the rule voices the root p after the proclitic and leaves the enclitic p after the root-final v.'
+    parses:
+      - signature: PROC+PEV+ENC|evevp
+        rules: [mrEnc, mrProc, prVoice]
+      - signature: PROC+PEV+ENC|evevp
+        rules: [mrProc, mrEnc, prVoice]
+    exercises:
+      - 'Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum'
