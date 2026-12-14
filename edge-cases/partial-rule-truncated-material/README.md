@@ -6,7 +6,7 @@ Test cases of one family folded into one grammar of 3 cells; this test case keep
 
 Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id of an absorbed cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]` (a cell absorbed from an already merged test case is `<cell>-<former cell>`), and each word keeps its own behaviour label.
 
-The grammar declares a shared symbolic feature `cell`, every segment carries its cell's value, and each feature-defined natural class is restricted to its cell's value. Without it a feature class or a segment context of one cell accepts the other cells' segments, because an unspecified feature matches anything.
+The cells stay apart because no word contains another cell's letters (the grammar declares no features).
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
