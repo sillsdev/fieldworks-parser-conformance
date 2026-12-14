@@ -1,6 +1,7 @@
 """`suite.py fix`: regenerate every derived number and table the docs repeat, so none can go stale.
 
 What it rewrites (each is a pure function of the tree, so running it twice changes nothing):
+  - the witness sentences of AGENTS.md, docs/README.md and stress/README.md (count and the names of the stress witnesses);
   - the counts of test cases, languages, edge cases, stress grammars, witnesses and XAmple-subset grammars that
     README.md, docs/README.md, docs/grammars.md and stress/README.md state (see COUNT_SITES);
   - the tier table of docs/grammars.md (scripts/tiers.py);
@@ -41,7 +42,24 @@ COUNT_SITES = (
     ("stress/README.md", r"^These (\d+) grammars are for timing", ("stress",)),
     ("stress/README.md", r"^All (\d+) test cases are claims", ("stress",)),
     ("stress/README.md", r"\*\*(\d+) of (\d+) stress test cases carry a FieldWorks witness\*\*", ("stress_witnesses", "stress")),
+    # The witness sentences below were hand-edited (issue #179): the counts and the name lists come from the tree.
+    ("AGENTS.md", r"(?s)only the (\d+) test cases that carry one are certified today \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
+     ("witnesses", "stress_witness_word", "stress_witness_names", "stress_without_witness")),
+    ("AGENTS.md", r"(?s)\bOnly\s+(.*?)\s+(has a|have a) witness \((\d+) of (\d+)\)", ("stress_witness_names", "stress_witness_verb", "stress_witnesses", "stress")),
+    ("docs/README.md", r"^Only (.*?) of the (\d+) have a FieldWorks witness so far", ("stress_witness_names", "stress")),
+    ("stress/README.md", r"^All \d+ test cases are claims read from the loader, except (.*?), which carry witnesses\.", ("stress_witness_names",)),
+    ("stress/README.md", r"so those (\w+) are certified, except that", ("stress_witness_word",)),
+    ("stress/README.md", r"; the other (\d+) are not\.", ("stress_without_witness",)),
 )
+
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
+
+
+def name_list(names: list) -> str:
+    """`a`, `b` and `c` (a lone name stays alone)."""
+    quoted = [f"`{n}`" for n in names]
+    return quoted[0] if len(quoted) == 1 else ", ".join(quoted[:-1]) + " and " + quoted[-1]
 
 XAMPLE_HEADING = "## Which engines run which grammars"
 SUBSET_LISTS = (("#### Conformance subset", False), ("#### Stress subset", True))
@@ -65,6 +83,10 @@ def values(root: Path = ROOT) -> dict:
         "stress": len(stress),
         "witnesses": sum(1 for d in conformance + stress if (d / "fieldworks").is_dir()),
         "stress_witnesses": sum(1 for d in stress if (d / "fieldworks").is_dir()),
+        "stress_without_witness": sum(1 for d in stress if not (d / "fieldworks").is_dir()),
+        "stress_witness_names": name_list(sorted(d.name for d in stress if (d / "fieldworks").is_dir())),
+        "stress_witness_verb": "has a" if sum(1 for d in stress if (d / "fieldworks").is_dir()) == 1 else "have a",
+        "stress_witness_word": (NUMBER_WORDS[n] if (n := sum(1 for d in stress if (d / "fieldworks").is_dir())) < len(NUMBER_WORDS) else str(n)),
         "xample_conformance": len(cg.xample_subset(conformance)),
         "xample_stress": len(cg.xample_subset(stress)),
     }
