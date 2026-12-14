@@ -471,3 +471,49 @@ words:
         rules: [mrPast, mrPlural, prEpenthesis, prGradation]
     exercises:
       - "Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot"
+
+  - word: buan
+    note: >-
+      Optional group absent. BU's required right environment is `(t) [Vowel]`; with the vowel suffix -an the root is
+      followed by "a" at once, so the group matches nothing and the environment is met. An engine that read the group
+      as one required "t" would reject it.
+    provenance: "fpc#194"
+    parses:
+      - signature: "BU+QVOW|buan"
+        gloss: stay-QVOW
+        rules: [mrQVowelSuf]
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: buta
+    note: >-
+      Optional group present. BU + -ta puts "t" then "a" after the root: the group takes the "t" and the vowel
+      class takes "a", so the environment is met. An engine that read the group as absent only would reject it,
+      because "t" is not a vowel.
+    provenance: "fpc#194"
+    parses:
+      - signature: "BU+QT|buta"
+        gloss: stay-QT
+        rules: [mrQTSuf]
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: busa
+    note: >-
+      Near miss. BU + -sa puts "s" then "a" after the root. "s" is not in the group and is not a vowel, so the
+      environment is not met whichever way the group is read. An engine that let the group stand for any consonant
+      would parse it.
+    expect_fail: true
+    blocked_by: [mrQSSuf]
+    provenance: "fpc#194"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"
+
+  - word: bu
+    note: >-
+      Edge. The bare root is followed only by the word end, which is neither the group's "t" nor a vowel, so the
+      environment is not met. The group is optional; the vowel class after it is not.
+    expect_fail: true
+    provenance: "fpc#194"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment"

@@ -10,6 +10,9 @@
            kept off posV/posN so it can never interact with the existing harmony/gradation/merge
            material above. -->
       <PartOfSpeech id="posVAlpha"><Name>vAlpha</Name></PartOfSpeech>
+      <!-- fpc#194: a part of speech for the allomorph-environment optional-group probe (root eBu and
+           its three suffix rules below); kept off posV/posN/posVAlpha so no existing word can gain an analysis. -->
+      <PartOfSpeech id="posQ"><Name>q</Name></PartOfSpeech>
     </PartsOfSpeech>
     <!-- A fully-specified phonological feature system, given to EVERY segment below (no segment is
          left unspecified on any feature): self-check's own analysis-direction reversal of a
@@ -435,7 +438,7 @@
       <Stratum
         characterDefinitionTable="table1"
         morphologicalRuleOrder="unordered"
-        morphologicalRules="mrPast mrPres mrPlural ruleCollective ruleInfixDemo mrAlphaSuf"
+        morphologicalRules="mrPast mrPres mrPlural ruleCollective ruleInfixDemo mrAlphaSuf mrQVowelSuf mrQTSuf mrQSSuf"
         phonologicalRules="prBacknessHarmony prVowelMerge prVowelMultiMerge prGradation prDegemination prEpenthesis prAlphaHighHarmony"
       >
         <Name>Main</Name>
@@ -545,6 +548,43 @@
             </MorphologicalSubrules>
             <MorphemeId>ALPHA</MorphemeId>
           </MorphologicalRule>
+          <!-- fpc#194, optional group in an allomorph environment. The root eBu (posQ) carries ONE required
+               environment, written as FieldWorks writes a root allomorph's environment text "/ _ (t) [Vowel]"
+               (HCLoader.LoadPatternNodes: "(" builds a zero-or-one group): right of the root, an optional "t",
+               then any vowel. Three free suffixes follow it: "-an" (vowel at once, group absent), "-ta" (group
+               present), "-sa" (an "s" the group does not admit: the near miss). Each suffix starts with a segment
+               that no phonological rule of this profile touches and none makes a consonant cluster with the root's
+               final vowel. Never referenced by a template (applies freely to posQ). -->
+          <MorphologicalRule id="mrQVowelSuf" requiredPartsOfSpeech="posQ">
+            <Name>qVowelSuf</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subQVowelSuf">
+                <MorphologicalInput><PhoneticSequence id="stemQV"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemQV" /><InsertSegments><PhoneticShape>an</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>QVOW</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrQTSuf" requiredPartsOfSpeech="posQ">
+            <Name>qTSuf</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subQTSuf">
+                <MorphologicalInput><PhoneticSequence id="stemQT"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemQT" /><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>QT</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrQSSuf" requiredPartsOfSpeech="posQ">
+            <Name>qSSuf</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subQSSuf">
+                <MorphologicalInput><PhoneticSequence id="stemQS"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stemQS" /><InsertSegments><PhoneticShape>sa</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>QS</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV">
@@ -651,6 +691,28 @@
             <Allomorphs><Allomorph id="aKel"><PhoneticShape>kel</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>KEL</MorphemeId>
             <Gloss>bend</Gloss>
+          </LexicalEntry>
+          <!-- fpc#194: the root with the optional-group environment (see mrQVowelSuf above). -->
+          <LexicalEntry id="eBu" partOfSpeech="posQ">
+            <Allomorphs>
+              <Allomorph id="aBu">
+                <PhoneticShape>bu</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <OptionalSegmentSequence min="0" max="1"><Segment segment="cT" /></OptionalSegmentSequence>
+                          <SimpleContext naturalClass="ncVowelOnly" />
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>BU</MorphemeId>
+            <Gloss>stay</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
