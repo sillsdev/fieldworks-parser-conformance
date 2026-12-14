@@ -3,7 +3,7 @@
 **One suite of grammars, words and expected parses, so every FieldWorks parser engine can prove it gives the same answers.**
 A linguist's project should parse a word the same way whichever engine runs it. This suite checks that it does.
 
-**141 conformance grammars** (6 languages, 135 edge cases) · **18 stress grammars** · **48 FieldWorks witnesses**
+**142 conformance grammars** (6 languages, 136 edge cases) · **18 stress grammars** · **48 FieldWorks witnesses**
 
 > **Provenance note.** The HermitCrab build behind every expected result is the one commit in `reference.commit`, the tip of
 > unmerged machine PR #615 (`hermitcrab-conformance-runner`), stacked on #500 and #556. Once those PRs land, re-point that one file
@@ -26,8 +26,8 @@ A FieldWorks project switches between the two with one setting (`ActiveParser`).
 | Engine | Phonology it needs | Grammars |
 |---|---|---|
 | XAmple | None: letters only; it ignores features and rules | 57 conformance + 6 stress, the [XAmple subset](docs/grammars.md#the-xample-subset) |
-| Hermit Crab (machine) | Every letter defined as a segment; undefined letters only as bad-data cases | all 141 + 18 |
-| PanGloss | None, incomplete or complete | all 141 + 18 |
+| Hermit Crab (machine) | Every letter defined as a segment; undefined letters only as bad-data cases | all 142 + 18 |
+| PanGloss | None, incomplete or complete | all 142 + 18 |
 
 The suite does not test provisional definitions for undefined letters: a bad-data case holds what the loader leaves after it drops the item ([ADR 0010](docs/adr/0010-bad-data-cases.md)), and a consumer that defines the letter instead keeps that as its own divergence. `edge-cases/underspecified-phoneme-cells-bundles` and `edge-cases/underspecified-phoneme-cells-featureless` cover a complete but underspecified phonology (shared or missing feature values, a multigraph).
 

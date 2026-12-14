@@ -1,0 +1,57 @@
+# What this pins: a feeding chain of two feature-change rules in one stratum (a to t, then t to k), where the second rule's
+# input class holds only what the first writes. Rows come from the reference engine (reference.commit).
+language: ClassToClassFeedingChain
+inspired_by: ["two FieldWorks phonological rules whose input and output are natural classes, the second fed by the first"]
+sources: ["sillsdev/PanGloss#1174", "sillsdev/PanGloss#1228"]
+requires: [phonology]
+words:
+  - word: kkk
+    note: >-
+      Detecting word. Every a of a root becomes t by prAT and every t becomes k by prTK, so ata, aaa, tat and kat all reach kkk: four readings from the four roots. A screen whose joint closure kept only prTK's own focus rows would lose the t that prAT writes.
+    parses:
+      - signature: "AAA|kkk"
+        rules: [prAT, prTK]
+      - signature: "ATA|kkk"
+        rules: [prAT, prTK]
+      - signature: "KAT|kkk"
+        rules: [prAT, prTK]
+      - signature: "TAT|kkk"
+        rules: [prAT, prTK]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kkkk
+    note: >-
+      Control. No root has four segments: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kkt
+    note: >-
+      Control. prTK is obligatory and rewrites every t, so no root surfaces ending in t: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: ata
+    note: >-
+      Control. The root ata never surfaces as itself, since prAT rewrites each a: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: aaa
+    note: >-
+      Control. The root aaa never surfaces as itself: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: tat
+    note: >-
+      Control. The root tat never surfaces as itself, since prTK rewrites each t: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kat
+    note: >-
+      Control. The root kat never surfaces as itself, since prAT and prTK rewrite its a and t: no analysis.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
