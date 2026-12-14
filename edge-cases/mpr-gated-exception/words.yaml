@@ -46,6 +46,7 @@ words:
         rules: []
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: menulik
     note: >-
@@ -75,6 +76,7 @@ words:
         rules: []
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: membalo
     note: >-
@@ -88,6 +90,7 @@ words:
         rules: [mrNPfx, prNasalAssimBilabial]
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: sanit
     note: SANIT bare root, no MPR feature -- a plain control for the MPR-exclusion pair below.
@@ -96,6 +99,7 @@ words:
         rules: []
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "MPR features/groups"
 
   - word: sanitan
     note: SANIT + mrSuf ("-an") -- no MPR feature on this root, so mrSuf's excludedMPRFeatures="mprException" gate is vacuously satisfied and the rule applies normally.
@@ -105,6 +109,7 @@ words:
         rules: [mrSuf]
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "MPR features/groups"
 
   - word: vokad
     note: VOKAD bare root (carries ruleFeatures="mprException") -- a plain control.
@@ -113,6 +118,7 @@ words:
         rules: []
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "MPR features/groups"
 
   - word: vokadan
     note: >-
@@ -147,6 +153,7 @@ words:
           attributable to the gate, not to mrSuf never applying at all.
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "MPR features/groups"
 
   - word: vokadi
     note: >-
@@ -159,6 +166,7 @@ words:
         rules: [mrSufAlt]
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+      - "MPR features/groups"
 
   - word: menanukam
     note: >-
@@ -225,3 +233,11 @@ words:
         rules: []
     exercises:
       - "RewriteRule direction (Dir): left-to-right"
+
+  - word: tuliktulik
+    note: Full reduplication of TULIK; exercises copy-sensitive morphology in the same grammar as junction deletion and a lexical MPR exception.
+    parses:
+      - signature: "RDPL+TULIK|tuliktulik"
+        rules: [mrRedupFull]
+        exercises:
+          - "AffixProcessRule: reduplication (ReduplicationHint)"
