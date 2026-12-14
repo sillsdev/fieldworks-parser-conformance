@@ -93,8 +93,8 @@ class WholeTree(unittest.TestCase):
 class WitnessSentences(unittest.TestCase):
     """The hand-written witness-count sentences are generated (issue #179): editing one makes fix report its file."""
     CASES = (("AGENTS.md", r"only the \d+ test cases that carry one", "only the 7 test cases that carry one"),
-             ("AGENTS.md", r"Only (.*?) has a witness \(\d+ of (\d+)\)", "Only `nothing` has a witness (0 of 18)"),
-             ("docs/README.md", r"of the \d+ have a FieldWorks witness so far", "of the 18 have a FieldWorks witness so far, and more"),
+             ("AGENTS.md", r"(have a witness) \(\d+ of (\d+)\)", "have a witness (0 of 18)"),
+             ("docs/README.md", r"of the \d+ have a FieldWorks witness so far", "of the 99 have a FieldWorks witness so far"),
              ("stress/README.md", r"so those \w+ are certified", "so those three are certified"),
              ("stress/README.md", r"the other \d+ are not", "the other 99 are not"))
 
