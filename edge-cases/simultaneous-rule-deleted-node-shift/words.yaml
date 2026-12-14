@@ -1,0 +1,41 @@
+# What this pins: a simultaneous three-node feature rule (prFeat) applied after a simultaneous deletion rule (prDel) whose deleted
+# node sits inside the feature rule's matched range (sillsdev/machine#691, fix PR #692; PanGloss#1245). The reference pairs the rule's
+# output with every node in the range, deleted ones included, so the output shifts: Rdel ppxp generates bmp and Rdel2 pxpp bnp, not bmn.
+# Analysis does not shift, so bmp and bnp have no parse and bmn parses only to Rplain. status.yaml records the intended answer.
+#
+# Expected rows are the reference's, taken from `hc-conformance --propose`.
+language: SimultaneousRuleDeletedNodeShift
+inspired_by: ["synthetic simultaneous feature rule over a deleted node (not modeling any real language)"]
+sources:
+  - "https://github.com/sillsdev/machine/issues/691"
+  - "https://github.com/sillsdev/machine/pull/692"
+  - "sillsdev/PanGloss#1245"
+requires: [phonology]
+words:
+  - word: bmn
+    note: >-
+      Detecting word. Rplain "ppp" generates bmn. Rdel "ppxp" and Rdel2 "pxpp" would generate it too if the rule did not shift past the deleted x,
+      but the reference shifts them to bmp and bnp, so only Rplain parses.
+    parses:
+      - signature: "Rplain|bmn"
+        rules: [prDel, prFeat]
+    exercises:
+      - "RewriteRule Simultaneous > deleted node inside a multi-node focus"
+  - word: bmp
+    note: >-
+      Rdel "ppxp" generates bmp in the reference (x gets n and is lost, the last p stays p). No analysis undoes the shifted output.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > deleted node inside a multi-node focus"
+  - word: bnp
+    note: >-
+      Rdel2 "pxpp" generates bnp in the reference (x gets m and is lost, then n, then p). No analysis undoes the shifted output.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > deleted node inside a multi-node focus"
+  - word: bnn
+    note: >-
+      Control: no root generates bnn.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Simultaneous > deleted node inside a multi-node focus"

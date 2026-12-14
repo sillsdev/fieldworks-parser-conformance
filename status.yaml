@@ -1277,3 +1277,12 @@ exceptions:
     affects: engine
     reason: "The reference (f7103601, which holds #500's commit 8241f5cd) gives an analysis with no root morph, Mmr16+Mmr10+Re2|as+?pa (RootMorphemeIndex -1: the zero-width Mmr10 takes the one node Re3 owns, then the compounding rule rebuilds morphs from node parents and drops Re3), and lists Mmr16+Re3+Re2+Mmr10|a+?spa twice (sillsdev/machine#500, open; PanGloss#1242). `intended` was observed on a build with the fix: #500 at b599b1c2 (branch fix/signature-drops-id-under-identity-rule) gives these signatures for aspa, the pair twice (five analyses before deduplication, counted per route as ADR 0006 and PROTOCOL section 12 make an answer a multiset), every analysis keeps Re3 (RootMorphemeIndex >= 0) and every analysis generates aspa; none lacks Mmr10 (so none synthesises to sapa)."
     intended: "Mmr16+Re3+Mmr10+Re2|as+?pa; Mmr16+Re3+Re2+Mmr10|a+?spa; Mmr16+Re3+Re2+Mmr10|a+?spa; Re3+Mmr10+Re2|as+?pa; Re3+Re2+Mmr10|a+?spa"
+  - case: edge-cases/simultaneous-rule-deleted-node-shift
+    word: "bmn"
+    kind: reference-defect
+    ref: "sillsdev/machine#692"
+    ref_type: pr
+    head: 679837de52b536c8598a8922ceb86be152e8d3c9
+    affects: engine
+    reason: "The reference (f7103601) pairs a simultaneous rule's output with the contiguous node range of the match, deleted nodes included (FeatureSynthesisRewriteSubruleSpec.cs:30-34), so after the deletion rule prDel marks x deleted, prFeat shifts its output past it: Rdel ppxp generates bmp and Rdel2 pxpp generates bnp (sillsdev/machine#691, open; PanGloss#1245). bmn then parses only to Rplain. `intended` was observed on a build of #692 at 679837de (branch fix-sim-rule-deleted-shift, which skips deleted nodes before the pairing): every root generates bmn (Rdel, Rplain and Rdel2), and bmn parses once per route, three analyses, one for each root. bmp and bnp stay no parse on both builds, so only bmn carries the row. The signatures follow the runner's form for a bare root; the fix build was driven through the library, not hc-conformance, which cannot load it on the pinned runner."
+    intended: "Rdel2|bmn; Rdel|bmn; Rplain|bmn"
