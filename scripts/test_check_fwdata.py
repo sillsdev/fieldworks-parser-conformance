@@ -76,6 +76,16 @@ class WitnessMeta(unittest.TestCase):
     def test_unrecorded_without_an_unrecoverable_note_fails(self):
         self.assertTrue(any("unrecoverable" in p for p in self.problems(tool_sha="unrecorded")))
 
+    def test_each_unrecorded_field_needs_its_own_note(self):
+        both = dict(tool_sha="unrecorded", expect="unrecorded", word_timeout_seconds="unrecorded", max_memory_mb="unrecorded")
+        problems = self.problems(**both, source="commit 1; unrecoverable: tool_sha (named nowhere)")
+        self.assertTrue(any("flags" in p and "unrecoverable" in p for p in problems), problems)
+        self.assertEqual([], self.problems(**both, source="commit 1; unrecoverable: tool_sha,flags (named nowhere)"))
+
+    def test_a_note_that_names_no_field_fails(self):
+        self.assertTrue(self.problems(tool_sha="unrecorded", source="commit 1; unrecoverable"))
+        self.assertTrue(self.problems(tool_sha="unrecorded", source="commit 1; unrecoverable: flags"))
+
     def test_malformed_sha_fails(self):
         self.assertTrue(any("tool_sha" in p for p in self.problems(tool_sha="main")))
         self.assertTrue(any("tool_sha" in p for p in self.problems(tool_sha="12345")))

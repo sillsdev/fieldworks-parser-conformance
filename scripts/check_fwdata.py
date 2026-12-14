@@ -145,8 +145,11 @@ def meta_problems(fixture, row, words):
     source = row["source"]
     if not source:
         problems.append(f"{where}: source is empty; say where the row comes from")
-    if unrecorded and "unrecoverable" not in source:
-        problems.append(f"{where}: {sorted(set(unrecorded))} are '{UNRECORDED}' but source has no 'unrecoverable: ...' note saying so")
+    named = re.search(r"unrecoverable:\s*([a-z_]+(?:,[a-z_]+)*)", source)
+    named = set(named.group(1).split(",")) if named else set()
+    missing = sorted(set(unrecorded) - named)
+    if missing:
+        problems.append(f"{where}: {missing} are '{UNRECORDED}' but source has no 'unrecoverable: <fields>' note naming them (fields: tool_sha, flags, outcomes)")
     return problems
 
 

@@ -585,7 +585,9 @@ The columns are:
 - `source`: where the row comes from.
 
 A value that cannot be recovered is written `unrecorded` (in `outcomes` too), never guessed, and the `source` then carries
-`unrecoverable: <fields>`. Regenerating a witness replaces its row with the values of the new run.
+`unrecoverable: <fields>`, where `<fields>` is a comma-separated list (no spaces) naming each unrecorded field: `tool_sha`, `flags`
+(for `expect`, `word_timeout_seconds` or `max_memory_mb`) and `outcomes`. `check_fwdata.py` fails a row with an unrecorded field its note does not
+name. Regenerating a witness replaces its row with the values of the new run.
 
 `phonology-mutations.yaml`'s v1 vocabulary is exactly:
 
