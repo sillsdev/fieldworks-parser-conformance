@@ -50,3 +50,62 @@ class EntityCounts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GOOD = {"tool_sha": "342006d1f", "expect": "every-row", "word_timeout_seconds": "120", "max_memory_mb": "8000",
+        "outcomes": "-", "source": "commit abc1234; yaml-comment"}
+WORDS = {"alpha", "beta"}
+
+
+def row(**changes):
+    return {**GOOD, **changes}
+
+
+class WitnessMeta(unittest.TestCase):
+    def problems(self, **changes):
+        return check_fwdata.meta_problems("edge-cases/x", row(**changes), WORDS)
+
+    def test_good_row_passes(self):
+        self.assertEqual([], self.problems())
+
+    def test_unrecorded_fields_pass_when_the_source_says_so(self):
+        self.assertEqual([], self.problems(tool_sha="unrecorded", expect="unrecorded", word_timeout_seconds="unrecorded",
+                                           max_memory_mb="unrecorded", outcomes="unrecorded",
+                                           source="commit 1; unrecoverable: tool_sha,flags,outcomes (named nowhere)"))
+
+    def test_unrecorded_without_an_unrecoverable_note_fails(self):
+        self.assertTrue(any("unrecoverable" in p for p in self.problems(tool_sha="unrecorded")))
+
+    def test_malformed_sha_fails(self):
+        self.assertTrue(any("tool_sha" in p for p in self.problems(tool_sha="main")))
+        self.assertTrue(any("tool_sha" in p for p in self.problems(tool_sha="12345")))
+
+    def test_bad_flags_fail(self):
+        self.assertTrue(any("word_timeout_seconds" in p for p in self.problems(word_timeout_seconds="0")))
+        self.assertTrue(any("max_memory_mb" in p for p in self.problems(max_memory_mb="8GB")))
+
+    def test_bad_outcome_fails(self):
+        self.assertTrue(any("outcome" in p for p in self.problems(outcomes="alpha=timeout")))
+
+    def test_outcome_word_must_be_in_words_yaml(self):
+        self.assertTrue(any("gamma" in p for p in self.problems(outcomes="gamma=skip")))
+
+    def test_expect_override_must_be_listed_in_outcomes(self):
+        self.assertTrue(any("alpha" in p for p in self.problems(expect="every-row;alpha=resource-limit", outcomes="-")))
+        self.assertEqual([], self.problems(expect="every-row;alpha=resource-limit", outcomes="alpha=resource-limit"))
+
+    def test_missing_source_fails(self):
+        self.assertTrue(any("source" in p for p in self.problems(source="")))
+
+    def test_read_meta_rejects_a_short_row(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "meta.tsv"
+            path.write_text("# c\nedge-cases/x\t342006d1f\tevery-row\n", encoding="utf-8")
+            rows, problems = check_fwdata.read_meta(path)
+        self.assertEqual({}, rows)
+        self.assertTrue(any("7 tab-separated columns" in p for p in problems))
+
+    def test_committed_table_is_valid_and_covers_every_witness(self):
+        rows, problems = check_fwdata.read_meta()
+        self.assertEqual([], problems)
+        self.assertEqual({p.rsplit('/fieldworks', 1)[0] for p in (str(x.relative_to(ROOT)) for x in ROOT.glob('**/fieldworks/project.fwdata') if 'vendor' not in x.parts)}, set(rows))

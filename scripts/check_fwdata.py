@@ -6,6 +6,11 @@ WritingSystemStore/*.ldml; phonology-mutations.yaml is
 version 1 and its base_sha256 equals the SHA-256 of the exact bytes of project.fwdata; and
 project.fwdata and every .ldml are well-formed XML.
 
+How each witness was made (issue #179): fieldworks-witness-meta.tsv holds, per witness, the PanGloss sha of the tool that
+made it, the verify-parity flags (--expect, --word-timeout-seconds, --max-memory-mb) and the per-word outcomes that were
+not a verified parse (skip, resource-limit, infinite-loop). Each field is validated; one that cannot be recovered says
+"unrecorded" and the row's source says why. (Also not in phonology-mutations.yaml, for the same reason as the hash.)
+
 Freshness (issue #2): fieldworks-witness-grammars.tsv records the SHA-256 of the grammar.xml each witness was
 authored against (text, line endings normalised, as the manifest hashes it), and it must still match. A witness
 not listed there must be listed in fieldworks-stale-witnesses.tsv; a witness in both files, or a row whose fixture
@@ -19,11 +24,15 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id, sha256_text
+from suite import ROOT, STRESS_GROUP, expand_words, fixture_dirs, fixture_id, load_words, sha256_text
 
 STALE_FILE = ROOT / "fieldworks-stale-witnesses.tsv"
 HASH_FILE = ROOT / "fieldworks-witness-grammars.tsv"
 ENTITY_FILE = ROOT / "fieldworks-witness-entities.tsv"
+META_FILE = ROOT / "fieldworks-witness-meta.tsv"
+META_COLUMNS = ("tool_sha", "expect", "word_timeout_seconds", "max_memory_mb", "outcomes", "source")
+UNRECORDED = "unrecorded"
+OUTCOMES = {"skip", "resource-limit", "infinite-loop"}
 LDML_ELEMENTS = {"identity", "layout", "characters", "delimiters", "collations", "special"}
 LDML_MAX_BYTES = 65536
 
@@ -63,12 +72,92 @@ def entity_problems(fixture, project, minimums):
     return problems
 
 
+def read_meta(path=META_FILE):
+    """({fixture: {column: value}}, problems) from the witness-meta table; a row with the wrong column count is a problem."""
+    rows, problems = {}, []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines() if path.is_file() else [], 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cells = line.split("\t")
+        if len(cells) != len(META_COLUMNS) + 1:
+            problems.append(f"{path.name}:{number}: expected {len(META_COLUMNS) + 1} tab-separated columns, found {len(cells)}")
+            continue
+        fixture = cells[0].strip()
+        if fixture in rows:
+            problems.append(f"{path.name}:{number}: {fixture} appears twice")
+        rows[fixture] = dict(zip(META_COLUMNS, (c.strip() for c in cells[1:])))
+    return rows, problems
+
+
+def word_outcomes(text):
+    """[(word, outcome)] from 'word=outcome;word=outcome'; a malformed item gives (item, None)."""
+    items = []
+    for item in text.split(";"):
+        word, sep, outcome = item.strip().partition("=")
+        items.append((word, outcome) if sep and word else (item.strip(), None))
+    return items
+
+
+def meta_problems(fixture, row, words):
+    """Problems in one witness-meta row; `words` is the set of words in the fixture's words.yaml."""
+    problems = []
+    where = f"{META_FILE.name}: {fixture}"
+    unrecorded = []
+    sha = row["tool_sha"]
+    if sha == UNRECORDED:
+        unrecorded.append("tool_sha")
+    elif not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+        problems.append(f"{where}: tool_sha {sha!r} is neither 7 to 40 lowercase hex digits nor '{UNRECORDED}'")
+    for key in ("word_timeout_seconds", "max_memory_mb"):
+        if row[key] == UNRECORDED:
+            unrecorded.append("flags")
+        elif not (row[key].isdigit() and int(row[key]) > 0):
+            problems.append(f"{where}: {key} {row[key]!r} is neither a positive integer nor '{UNRECORDED}'")
+    overrides = []
+    if row["expect"] == UNRECORDED:
+        unrecorded.append("flags")
+    else:
+        for item in row["expect"].split(";"):
+            if item.strip() == "every-row":
+                continue
+            ((word, outcome),) = word_outcomes(item)
+            if outcome not in OUTCOMES:
+                problems.append(f"{where}: expect item {item!r} must be 'every-row' or word=outcome with outcome one of {sorted(OUTCOMES)}")
+            else:
+                overrides.append((word, outcome))
+    if row["outcomes"] == UNRECORDED:
+        unrecorded.append("outcomes")
+        recorded = []
+    elif row["outcomes"] == "-":
+        recorded = []
+    else:
+        recorded = word_outcomes(row["outcomes"])
+        for word, outcome in recorded:
+            if outcome not in OUTCOMES:
+                problems.append(f"{where}: outcome {word + '=' + str(outcome) if outcome else word!r} must be word=outcome with outcome one of {sorted(OUTCOMES)}")
+            elif word not in words:
+                problems.append(f"{where}: outcome names word {word!r} that words.yaml does not have")
+    for word, outcome in overrides:
+        if word not in words:
+            problems.append(f"{where}: expect names word {word!r} that words.yaml does not have")
+        if row["outcomes"] != UNRECORDED and (word, outcome) not in recorded:
+            problems.append(f"{where}: expect has {word}={outcome} but outcomes does not record it")
+    source = row["source"]
+    if not source:
+        problems.append(f"{where}: source is empty; say where the row comes from")
+    if unrecorded and "unrecoverable" not in source:
+        problems.append(f"{where}: {sorted(set(unrecorded))} are '{UNRECORDED}' but source has no 'unrecoverable: ...' note saying so")
+    return problems
+
+
 def main() -> int:
     problems, checked = [], 0
     minimums = entity_minimums()
     entity_seen = set()
     stale = set(read_table(STALE_FILE))
     hashes = read_table(HASH_FILE)
+    meta, meta_read = read_meta()
+    problems.extend(meta_read)
     seen = set()
     for directory in fixture_dirs() + fixture_dirs(groups=(STRESS_GROUP,)):
         witness = directory / "fieldworks"
@@ -112,6 +201,11 @@ def main() -> int:
             problems.append(f"{name}: base_sha256 {declared.group(1)[:12]}... != project.fwdata {actual[:12]}...")
         fixture = fixture_id(directory)
         seen.add(fixture)
+        if fixture not in meta:
+            problems.append(f"{fixture}: no row in {META_FILE.name} (tool sha, verify-parity flags, per-word outcomes)")
+        else:
+            words = {w["word"] for w in expand_words(load_words(directory / "words.yaml"))}
+            problems.extend(meta_problems(fixture, meta[fixture], words))
         if fixture in minimums:
             entity_seen.add(fixture)
             problems.extend(entity_problems(fixture, project, minimums[fixture]))
@@ -125,7 +219,7 @@ def main() -> int:
                 problems.append(f"{fixture}: listed in both {STALE_FILE.name} and {HASH_FILE.name}; keep one row")
         elif fixture not in stale:
             problems.append(f"{fixture}: no row in {HASH_FILE.name} or {STALE_FILE.name}")
-    for table, rows in ((STALE_FILE, stale), (HASH_FILE, set(hashes))):
+    for table, rows in ((STALE_FILE, stale), (HASH_FILE, set(hashes)), (META_FILE, set(meta))):
         for fixture in sorted(rows - seen):
             problems.append(f"{table.name}: {fixture} has no witness; delete the row")
     for fixture in sorted(set(minimums) - entity_seen):
