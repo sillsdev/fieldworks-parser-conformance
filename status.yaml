@@ -1273,7 +1273,7 @@ exceptions:
     kind: reference-defect
     ref: "sillsdev/machine#500"
     ref_type: pr
-    head: f710360185038b7d09dca21507cbfe2fbbfbe5ee
+    head: b599b1c2af42f43d42a131e4adb475c28d51d9f4
     affects: engine
-    reason: "Stack f7103601 (the reference commit; it holds #500's commit 8241f5cd, not the PR's current head 66b2bec4). The reference gives an analysis with no root morph, Mmr16+Mmr10+Re2|as+?pa (RootMorphemeIndex -1: the zero-width Mmr10 takes the one node Re3 owns, then the compounding rule rebuilds morphs from node parents and drops Re3), and lists Mmr16+Re3+Re2+Mmr10|a+?spa twice (sillsdev/machine#500, open; PanGloss#1242). Intended answer is derived from #500's stated design (the wrapped morph keeps its id, the outer rule's sorts after it), not rerun against a fixed build: every analysis keeps Re3, none lacks Mmr10 (so none synthesises to sapa), and the repeated analysis is counted once."
-    intended: "Mmr16+Re3+Mmr10+Re2|as+?pa; Mmr16+Re3+Re2+Mmr10|a+?spa; Re3+Mmr10+Re2|as+?pa; Re3+Re2+Mmr10|a+?spa"
+    reason: "The reference (f7103601, which holds #500's commit 8241f5cd) gives an analysis with no root morph, Mmr16+Mmr10+Re2|as+?pa (RootMorphemeIndex -1: the zero-width Mmr10 takes the one node Re3 owns, then the compounding rule rebuilds morphs from node parents and drops Re3), and lists Mmr16+Re3+Re2+Mmr10|a+?spa twice (sillsdev/machine#500, open; PanGloss#1242). `intended` was observed on a build with the fix: #500 at b599b1c2 (branch fix/signature-drops-id-under-identity-rule) gives these signatures for aspa, the pair twice (five analyses before deduplication, counted per route as ADR 0006 and PROTOCOL section 12 make an answer a multiset), every analysis keeps Re3 (RootMorphemeIndex >= 0) and every analysis generates aspa; none lacks Mmr10 (so none synthesises to sapa)."
+    intended: "Mmr16+Re3+Mmr10+Re2|as+?pa; Mmr16+Re3+Re2+Mmr10|a+?spa; Mmr16+Re3+Re2+Mmr10|a+?spa; Re3+Mmr10+Re2|as+?pa; Re3+Re2+Mmr10|a+?spa"

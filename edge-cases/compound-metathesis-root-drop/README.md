@@ -25,8 +25,8 @@ Admission rung 4 (cannot merge: interaction). No test case has both a `Compoundi
 
 ## Reference
 
-C# HermitCrab at the commit in `reference.commit`, `hc-conformance --propose`, then a second run with no patch. The intended row is derived, not observed: no fixed build exists yet (a fix to #500 is in progress).
+C# HermitCrab at the commit in `reference.commit`, `hc-conformance --propose`, then a second run with no patch. The intended row was observed on sillsdev/machine#500 at b599b1c2, which gives the four signatures with the repeated pair counted twice.
 
 ## FieldWorks producibility
 
-Metathesis by reordered `CopyFromInput`, a `ModifyFromInput` output and a compounding rule are all constructs HCLoader writes (see the gate tests below for the shape check). `fieldworks_producible: true`.
+Claimed from the loader, not witnessed: metathesis as a reordered `CopyFromInput` output and a `ModifyFromInput` output are affix process rules (`HCLoader.cs` `LoadAffixProcessAllomorph`), and the compounding rule is written by `LoadEndoCompoundingRule`. Machine's producible-shape guard (FieldWorksProducibleShapeTests) passes on the grammar; it first rejected `blockable="false"` on the compounding rule, which was removed.
