@@ -94,19 +94,33 @@ class WordCounts(unittest.TestCase):
     def test_counts_are_rewritten_only_where_stated_and_idempotent(self):
         text = ("- `edge-cases/a`: pins x (1 words).\n- `edge-cases/b`: no count.\n"
                 "- `languages/c`: pins (an aside) (2 words).\n- `edge-cases/d`: (5 words).\n"
-                "- `edge-cases/e`: 2 cells in one grammar. `x`: one (1 words).\n- `edge-cases/f`: (1 words) and (2 words).\n")
+                "- `edge-cases/e`: 2 cells in one grammar. `x`: one (1 words).\n- `edge-cases/f`: (1 words). Then (2 words).\n")
         counts = {"edge-cases/a": 7, "edge-cases/b": 8, "languages/c": 9, "edge-cases/e": 4, "edge-cases/f": 4}
         out = fix.apply_word_counts(text, counts)
         self.assertEqual(out, text.replace("pins x (1 words)", "pins x (7 words)").replace("(2 words).\n- `edge-cases/d", "(9 words).\n- `edge-cases/d"))
         self.assertEqual(fix.apply_word_counts(out, counts), out)
 
-    def test_a_stale_count_in_the_committed_page_is_reported(self):
+    def test_a_stale_count_in_the_committed_page_is_repaired(self):
         page = (ROOT / "docs" / "grammars.md").read_text(encoding="utf-8")
-        case = "languages/suffixing-vowel-harmony"
         wrong = page.replace("(42 words)", "(27 words)", 1)
         self.assertNotEqual(wrong, page)
         self.assertEqual(fix.apply_word_counts(wrong, fix.word_counts()), page)
-        self.assertIn(case, fix.word_counts())
+        self.assertEqual(fix.word_counts()["languages/suffixing-vowel-harmony"], 42)
+
+    def test_a_count_mismatch_makes_stale_name_the_page(self):
+        page_path = ROOT / "docs" / "grammars.md"
+        wrong = page_path.read_text(encoding="utf-8").replace("(42 words)", "(27 words)", 1)
+        original = Path.read_text
+
+        def fake(self, *a, **k):
+            return wrong if self == page_path else original(self, *a, **k)
+
+        with mock.patch.object(Path, "read_text", fake):
+            self.assertTrue(any("docs/grammars.md" in p and "suite.py fix" in p for p in fix.stale()))
+
+    def test_prose_counts_mid_sentence_are_not_the_fixture_count(self):
+        text = "- `edge-cases/a`: pins (3 words) of prose, then ends (4 words).\n"
+        self.assertEqual(fix.apply_word_counts(text, {"edge-cases/a": 9}), "- `edge-cases/a`: pins (3 words) of prose, then ends (9 words).\n")
 
 
 class WitnessSentences(unittest.TestCase):

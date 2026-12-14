@@ -195,7 +195,7 @@ def apply_tags_and_stubs(rest: str, tagged: dict, dirs: dict, root: Path) -> str
 
 
 COUNTED_BULLET = re.compile(r"^- `((?:languages|edge-cases|stress/edge-cases)/[^`]+)`: .*$")
-WORDS_COUNT = re.compile(r"\((\d+) words\)")
+WORDS_COUNT = re.compile(r"\((\d+) words\)(?=\.(?:\s|$))")
 
 
 def apply_word_counts(text: str, counts: dict) -> str:
