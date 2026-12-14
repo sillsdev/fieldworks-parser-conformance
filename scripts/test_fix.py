@@ -90,6 +90,25 @@ class WholeTree(unittest.TestCase):
             self.assertTrue(any("README.md" in p and "suite.py fix" in p for p in fix.stale()))
 
 
+class WordCounts(unittest.TestCase):
+    def test_counts_are_rewritten_only_where_stated_and_idempotent(self):
+        text = ("- `edge-cases/a`: pins x (1 words).\n- `edge-cases/b`: no count.\n"
+                "- `languages/c`: pins (an aside) (2 words).\n- `edge-cases/d`: (5 words).\n"
+                "- `edge-cases/e`: 2 cells in one grammar. `x`: one (1 words).\n- `edge-cases/f`: (1 words) and (2 words).\n")
+        counts = {"edge-cases/a": 7, "edge-cases/b": 8, "languages/c": 9, "edge-cases/e": 4, "edge-cases/f": 4}
+        out = fix.apply_word_counts(text, counts)
+        self.assertEqual(out, text.replace("pins x (1 words)", "pins x (7 words)").replace("(2 words).\n- `edge-cases/d", "(9 words).\n- `edge-cases/d"))
+        self.assertEqual(fix.apply_word_counts(out, counts), out)
+
+    def test_a_stale_count_in_the_committed_page_is_reported(self):
+        page = (ROOT / "docs" / "grammars.md").read_text(encoding="utf-8")
+        case = "languages/suffixing-vowel-harmony"
+        wrong = page.replace("(42 words)", "(27 words)", 1)
+        self.assertNotEqual(wrong, page)
+        self.assertEqual(fix.apply_word_counts(wrong, fix.word_counts()), page)
+        self.assertIn(case, fix.word_counts())
+
+
 class WitnessSentences(unittest.TestCase):
     """The hand-written witness-count sentences are generated (issue #179): editing one makes fix report its file."""
     CASES = (("AGENTS.md", r"only the \d+ test cases that carry one", "only the 7 test cases that carry one"),
