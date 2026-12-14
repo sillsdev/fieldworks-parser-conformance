@@ -1164,42 +1164,42 @@ words:
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"
   # fpc#195: a stem name on a parent part of speech applies to a root of its sub-category.
-  - word: fol
+  - word: zil
     note: >-
-      FOL ("spin", posV16, a sub-category of posV15) with an allomorph named snG7, a stem name defined on the PARENT posV15 (region num=sg;
-      HCLoader.cs 218-231 lists the parent and its sub-categories through LoadAllPartsOfSpeech, 2633-2641, so partsOfSpeech="posV15 posV16"). FOL is
-      assigned num=sg, so the region matches and the root parses. Drop posV16 from snG7's partsOfSpeech and the sub-category root is outside the region and fol has no parse.
+      ZIL ("spin", posV16, a sub-category of posV15) with an allomorph named snG7, a stem name defined on the PARENT posV15 (region num=sg;
+      HCLoader.cs 218-231 lists the parent and its sub-categories through LoadAllPartsOfSpeech, 2633-2641, so partsOfSpeech="posV15 posV16"). ZIL is
+      assigned num=sg, so the region matches and the root parses. Drop posV16 from snG7's partsOfSpeech and the sub-category root is outside the region and zil has no parse.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     parses:
-      - signature: "FOL|fol"
+      - signature: "ZIL|zil"
         gloss: spin
         rules: []
         exercises:
           - "Stem names > parent part of speech reaches a sub-category root"
 
-  - word: fal
+  - word: zal
     note: >-
-      FAL ("weave", posV15, the parent itself) with an allomorph named snG7 and num=sg. The parent's own id is in snG7's list, so it parses. Control for fol: drop posV15 from the list and fal has no parse while fol still does.
+      ZAL ("weave", posV15, the parent itself) with an allomorph named snG7 and num=sg. The parent's own id is in snG7's list, so it parses. Control for zil: drop posV15 from the list and zal has no parse while zil still does.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     parses:
-      - signature: "FAL|fal"
+      - signature: "ZAL|zal"
         gloss: weave
         rules: []
         exercises:
           - "Stem names > parent part of speech reaches a sub-category root"
 
-  - word: folep
+  - word: zilep
     note: >-
-      FOL + mrNumPl8 (-ep), which assigns num=pl. The sub-category root is inside snG7's region by part of speech, but its num=sg region needs a singular word, so the root allomorph is refused. Near miss for fol: the part of speech matches, the feature does not. Remove stemName from FOL's allomorph and it parses.
+      ZIL + mrNumPl8 (-ep), which assigns num=pl. The sub-category root is inside snG7's region by part of speech, but its num=sg region needs a singular word, so the root allomorph is refused. Near miss for zil: the part of speech matches, the feature does not. Remove stemName from ZIL's allomorph and it parses.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     expect_fail: true
     blocked_by: [mrNumPl8]
     exercises:
       - "Stem names > parent part of speech reaches a sub-category root"
 
-  - word: falep
+  - word: zalep
     note: >-
-      FAL + mrNumPl8: the same refusal for the parent root, a plural word outside snG7's num=sg region.
+      ZAL + mrNumPl8: the same refusal for the parent root, a plural word outside snG7's num=sg region.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     expect_fail: true
     blocked_by: [mrNumPl8]
