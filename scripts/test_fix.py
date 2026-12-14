@@ -111,6 +111,25 @@ class WitnessSentences(unittest.TestCase):
             with mock.patch.object(Path, "read_text", fake):
                 self.assertTrue(any(p.startswith(path) and "suite.py fix" in p for p in fix.stale()), (path, pattern))
 
+    def test_a_reworded_sentence_fails_loudly(self):
+        """If someone rewords a generated sentence, check reports the lost anchor and fix refuses to write; neither skips it."""
+        for path, pattern, _ in self.CASES:
+            real = (ROOT / path).read_text(encoding="utf-8")
+            match = re.search(pattern, real, flags=re.S)
+            self.assertTrue(match, (path, pattern))
+            reworded = real[:match.start()] + "REWORDED" + real[match.end():]
+            original = Path.read_text
+
+            def fake(self, *a, _path=path, _text=reworded, **k):
+                return _text if self == ROOT / _path else original(self, *a, **k)
+
+            with mock.patch.object(Path, "read_text", fake):
+                self.assertTrue(any(p.startswith(path) and "no count site matches" in p for p in fix.stale()), (path, pattern))
+                with mock.patch("builtins.print"), mock.patch.object(Path, "write_text") as wrote:
+                    with self.assertRaises(SystemExit):
+                        fix.write()
+                    wrote.assert_not_called()
+
     def test_values_name_the_stress_witnesses(self):
         vals = fix.values()
         self.assertEqual(vals["stress_witnesses"], len(vals["stress_witness_names"].replace(" and ", ", ").split(", ")))
