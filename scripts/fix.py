@@ -6,6 +6,8 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
     README.md, docs/README.md, docs/grammars.md and stress/README.md state (see COUNT_SITES);
   - the tier table of docs/grammars.md (scripts/tiers.py);
   - the XAmple subset lists of docs/grammars.md and the `[XAmple]` tag on each fixture bullet;
+  - the "(N words)" count on each fixture bullet of docs/grammars.md that states exactly one (not the per-cell counts of a cell bullet): the case count of its words.yaml,
+    listed plus generated no-parse words (the `caseCount` rule of docs/what-it-is.md); bullets without a count stay so;
   - a stub bullet in docs/grammars.md for each test case with no bullet, taken from the header sentence of its
     words.yaml (move the bullet to its group and say what it pins);
   - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py).
@@ -192,6 +194,31 @@ def apply_tags_and_stubs(rest: str, tagged: dict, dirs: dict, root: Path) -> str
     return text
 
 
+COUNTED_BULLET = re.compile(r"^- `((?:languages|edge-cases|stress/edge-cases)/[^`]+)`: .*$")
+WORDS_COUNT = re.compile(r"\((\d+) words\)")
+
+
+def apply_word_counts(text: str, counts: dict) -> str:
+    """Rewrite the '(N words)' of each fixture bullet that states exactly one to `counts[id]`. A cell bullet ('N cells in one grammar') or
+    a bullet with several counts states per-cell counts, which this does not own; other bullets are untouched."""
+    out = []
+    for line in text.split("\n"):
+        match = COUNTED_BULLET.match(line)
+        if match and match.group(1) in counts:
+            found = list(WORDS_COUNT.finditer(line))
+            if len(found) == 1 and " cells in one grammar" not in line:
+                only = found[0]
+                line = line[:only.start(1)] + str(counts[match.group(1)]) + line[only.end(1):]
+        out.append(line)
+    return "\n".join(out)
+
+
+def word_counts(root: Path = ROOT) -> dict:
+    """fixture id -> words the fixture means (listed plus generated no-parse words)."""
+    dirs = fixture_dirs(root) + fixture_dirs(root, groups=(STRESS_GROUP,))
+    return {fixture_id(d, root): len(expand_words(load_words(d / "words.yaml"))) for d in dirs}
+
+
 def computed(root: Path = ROOT) -> dict:
     """{relative path: regenerated text} for every file fix owns, as it should read now."""
     import cell_readmes
@@ -219,7 +246,7 @@ def computed(root: Path = ROOT) -> dict:
     tagged = {i: (i in subsets) for i in (fixture_id(d, root) for d in conformance + fixture_dirs(root, groups=(STRESS_GROUP,)))}
     dirs = {fixture_id(d, root): d for d in conformance}
     grammars = apply_tags_and_stubs(head, tagged, {}, root) + section + apply_tags_and_stubs(rest, tagged, dirs, root)
-    texts["docs/grammars.md"] = grammars
+    texts["docs/grammars.md"] = apply_word_counts(grammars, word_counts(root))
     cell_texts, cell_problems = cell_readmes.computed(root)
     texts.update(cell_texts)
     problems += cell_problems
