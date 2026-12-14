@@ -90,5 +90,51 @@ class WholeTree(unittest.TestCase):
             self.assertTrue(any("README.md" in p and "suite.py fix" in p for p in fix.stale()))
 
 
+class WitnessSentences(unittest.TestCase):
+    """The hand-written witness-count sentences are generated (issue #179): editing one makes fix report its file."""
+    CASES = (("AGENTS.md", r"only the \d+ test cases that carry one", "only the 7 test cases that carry one"),
+             ("AGENTS.md", r"(have a witness) \(\d+ of (\d+)\)", "have a witness (0 of 18)"),
+             ("docs/README.md", r"of the \d+ have a FieldWorks witness so far", "of the 99 have a FieldWorks witness so far"),
+             ("stress/README.md", r"so those \w+ are certified", "so those three are certified"),
+             ("stress/README.md", r"the other \d+ are not", "the other 99 are not"))
+
+    def test_each_sentence_is_recomputed(self):
+        for path, pattern, wrong in self.CASES:
+            real = (ROOT / path).read_text(encoding="utf-8")
+            stale_text = re.sub(pattern, wrong, real, count=1, flags=re.S)
+            self.assertNotEqual(real, stale_text, (path, pattern))
+            original = Path.read_text
+
+            def fake(self, *a, _path=path, _text=stale_text, **k):
+                return _text if self == ROOT / _path else original(self, *a, **k)
+
+            with mock.patch.object(Path, "read_text", fake):
+                self.assertTrue(any(p.startswith(path) and "suite.py fix" in p for p in fix.stale()), (path, pattern))
+
+    def test_a_reworded_sentence_fails_loudly(self):
+        """If someone rewords a generated sentence, check reports the lost anchor and fix refuses to write; neither skips it."""
+        for path, pattern, _ in self.CASES:
+            real = (ROOT / path).read_text(encoding="utf-8")
+            match = re.search(pattern, real, flags=re.S)
+            self.assertTrue(match, (path, pattern))
+            reworded = real[:match.start()] + "REWORDED" + real[match.end():]
+            original = Path.read_text
+
+            def fake(self, *a, _path=path, _text=reworded, **k):
+                return _text if self == ROOT / _path else original(self, *a, **k)
+
+            with mock.patch.object(Path, "read_text", fake):
+                self.assertTrue(any(p.startswith(path) and "no count site matches" in p for p in fix.stale()), (path, pattern))
+                with mock.patch("builtins.print"), mock.patch.object(Path, "write_text") as wrote:
+                    with self.assertRaises(SystemExit):
+                        fix.write()
+                    wrote.assert_not_called()
+
+    def test_values_name_the_stress_witnesses(self):
+        vals = fix.values()
+        self.assertEqual(vals["stress_witnesses"], len(vals["stress_witness_names"].replace(" and ", ", ").split(", ")))
+        self.assertIn("`affix-edge-environments`", vals["stress_witness_names"])
+
+
 if __name__ == "__main__":
     unittest.main()

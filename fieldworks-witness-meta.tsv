@@ -1,0 +1,59 @@
+# How each FieldWorks witness was made: one row per witness, tab-separated, read by scripts/check_fwdata.py (PROTOCOL.md section 10).
+# fixture  tool_sha  expect  word_timeout_seconds  max_memory_mb  outcomes  source
+#   tool_sha: the PanGloss commit (7 to 40 hex digits) of the xample-projector build that authored the witness, or "unrecorded".
+#   expect: what `xample-projector verify-parity` was given as --expect, or "unrecorded": "every-row" (every words.yaml row) and/or
+#     `word=outcome` items, joined by ";". An outcome is skip, resource-limit or infinite-loop. A word named here is not a verified parse.
+#   word_timeout_seconds, max_memory_mb: verify-parity's --word-timeout-seconds and --max-memory-mb (positive integers), or "unrecorded".
+#   outcomes: the per-word results that were not a verified parse, as `word=outcome` items joined by ";" ("-" for none, "unrecorded" if the run's
+#     results were not kept). Every word must be in the fixture's words.yaml. Each non-"every-row" expect item must appear here.
+#   source: where the row comes from (commit shas, "yaml-comment", "commit-subject", "README verify-parity line") and, for each field
+#     recorded as unrecorded, "unrecoverable: <fields>". Never guess a value: write unrecorded and say why.
+# A witness needs a row here and a row here needs a witness. Regenerating a witness replaces its row; the yaml comment is not read.
+edge-cases/adhoc-prohibition-affix-environment-copies	unrecorded	unrecorded	unrecorded	unrecorded	-	commit 9b033fa; README verify-parity line; unrecoverable: tool_sha,flags (named in no commit message, yaml comment or README)
+edge-cases/adhoc-prohibition-variant-enclitic-first	unrecorded	unrecorded	unrecorded	unrecorded	-	commit 9b033fa; README verify-parity line; unrecoverable: tool_sha,flags (named in no commit message, yaml comment or README)
+edge-cases/adhoc-prohibition-variant-msa-copies	unrecorded	unrecorded	unrecorded	unrecorded	-	commit 9b033fa; README verify-parity line; unrecoverable: tool_sha,flags (named in no commit message, yaml comment or README)
+edge-cases/adhoc-prohibition-whynot	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit 59a2f3a; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/alias-output-with-features	342006d1f	every-row	120	8000	-	commit b44a9dc; yaml-comment
+edge-cases/allomorph-prohibition-merged-alternatives	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit 35afd55; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/alpha-variable-name-collision	342006d1f	every-row	120	8000	-	commit 8c28a6c; yaml-comment
+edge-cases/boundary-narrowing-probe	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+edge-cases/class-to-class-voicing-pair-rule	342006d1f	every-row	120	8000	-	commit 3c53d46; yaml-comment
+edge-cases/deep-optional-affix-nesting	99fbbaaa3	unrecorded	unrecorded	unrecorded	unrecorded	commit f9c4722; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/deletion-cells-cascade	342006d1f	every-row	120	8000	-	commit c33bde6; yaml-comment
+edge-cases/deletion-elsewhere-pair-root-recovery	342006d1f	every-row	120	8000	-	commit c013d90; yaml-comment
+edge-cases/deletion-reinserted-feature-unapply	342006d1f	every-row	120	8000	-	commit 5c8ca75; yaml-comment
+edge-cases/diacritic-segments	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit 623d4fc; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/empty-required-template-slot	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit 705cd69; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/epenthesis-fed-merge	342006d1f	every-row	120	8000	-	commit 10b5db6; yaml-comment
+edge-cases/expansion-overlapping-targets	342006d1f	every-row	120	8000	-	commit 9cffa7f; yaml-comment
+edge-cases/feature-rule-before-merge	342006d1f	every-row	120	8000	-	commit cd04e08; yaml-comment
+edge-cases/featureless-target	a58842ced	every-row	120	8000	-	commit 6ad83ee; yaml-comment
+edge-cases/fw-metathesis-switch-indices	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit 24f7aaa; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/geminate-under-merge	342006d1f	every-row	120	8000	-	commit d09f1ac; yaml-comment
+edge-cases/iterative-epenthesis-cascade	342006d1f	every-row	120	8000	-	commit 49f0b67; yaml-comment
+edge-cases/loader-pattern-shapes	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit d89720e; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/merge-subrules-pos-template	12674f064	every-row	120	8000	-	commit a05c9ac; yaml-comment
+edge-cases/merge-then-metathesis	342006d1f	every-row	120	8000	-	commit 58c3b08; yaml-comment
+edge-cases/partial-feature-literal-output	342006d1f	every-row	120	8000	-	commit b2bec47; yaml-comment
+edge-cases/pattern-root-required-environment	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+edge-cases/right-to-left-segments-environment	342006d1f	every-row	120	8000	-	commit 5d45317; yaml-comment
+edge-cases/simultaneous-epenthesis-cascade	1f5de36f2	bubu=infinite-loop	120	8000	bubu=infinite-loop	commit 677dc99; yaml-comment
+edge-cases/simultaneous-partial-segment-focus	342006d1f	every-row	120	8000	-	commit f2c7ade; yaml-comment
+edge-cases/standalone-combining-mark	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit 40cbd1d; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/strrep-rewrite-unapplication	a58842ced	every-row	120	8000	-	commit 6ad83ee; yaml-comment
+edge-cases/template-category-sharing	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit df39816; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+edge-cases/two-merges-cascade-env	3f36f41a1	every-row	120	8000	-	commit 2a39cc4; yaml-comment; PanGloss #1150 PR head 3f36f41a1 (the authored build; only on branch pgg-1100-deriv-rules, not on main), squash-merged as ea871508e with tools/xample-projector files identical; the yaml comment was later edited to cite ea871508e
+edge-cases/unbounded-iterative-quantifier-expansion	342006d1f	every-row	120	8000	-	commit 0714b78; yaml-comment
+languages/suffixing-evidential-adjacency-chain	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit 624fd5a; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+stress/edge-cases/affix-edge-environments	5f49121f3	every-row;patokomusolibasedino=resource-limit	120	8000	patokomusolibasedino=resource-limit	commit 1f27eb6; yaml-comment; commit-subject
+stress/edge-cases/athabaskan-prefix-complex	3f36f41a1	every-row	120	8000	-	commit 2a39cc4; yaml-comment; PanGloss #1150 PR head 3f36f41a1 (the authored build; only on branch pgg-1100-deriv-rules, not on main), squash-merged as ea871508e with tools/xample-projector files identical; the yaml comment was later edited to cite ea871508e
+stress/edge-cases/bantu-extension-chain	unrecorded	unrecorded	unrecorded	unrecorded	unrecorded	commit 1cc233e; unrecoverable: tool_sha,flags,outcomes (named in no commit message, yaml comment or README)
+stress/edge-cases/bantu-extension-required-slot	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+stress/edge-cases/derivation-chain-homophone-roots	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+stress/edge-cases/early-lexicon-agglutinative	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+stress/edge-cases/excluded-cooccurrence	3f36f41a1	every-row	120	8000	-	commit 2a39cc4; yaml-comment; PanGloss #1150 PR head 3f36f41a1 (the authored build; only on branch pgg-1100-deriv-rules, not on main), squash-merged as ea871508e with tools/xample-projector files identical; the yaml comment was later edited to cite ea871508e
+stress/edge-cases/prefix-class-density	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit 09cc7d7; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+stress/edge-cases/required-template-slot	eae9dc03b	unrecorded	unrecorded	unrecorded	unrecorded	commit 82c3cbe; commit-subject; unrecoverable: flags,outcomes (named in no commit message, yaml comment or README)
+stress/edge-cases/stem-edge-gating-austronesian-nasal-prefix	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+stress/edge-cases/stem-edge-gating-bantu-concord	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment
+stress/edge-cases/stem-edge-gating-zero-allomorphs	1f5de36f2	every-row	120	8000	-	commit 677dc99; yaml-comment

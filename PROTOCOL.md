@@ -569,6 +569,26 @@ grammar than the test case states. A witness with no row there is accepted only 
 the hash file. Each `WritingSystemStore/*.ldml` must be minimal: only the top-level elements `identity`, `layout`,
 `characters`, `delimiters`, `collations` and `special`, and at most 64 KiB.
 
+How a witness was made is recorded in `fieldworks-witness-meta.tsv`, one row per witness, for the same reason the hash is
+outside the manifest. `scripts/check_fwdata.py` fails on a witness with no row, a row with no witness, and a malformed field.
+The columns are:
+
+- `tool_sha`: the PanGloss commit (7 to 40 lowercase hex digits) of the `xample-projector` build that authored the witness.
+- `expect`: what `xample-projector verify-parity` was given as `--expect`: `every-row` (every `words.yaml` row) and/or
+  `word=outcome` items, joined by `;`.
+- `word_timeout_seconds` and `max_memory_mb`: the `--word-timeout-seconds` and `--max-memory-mb` the run used (positive integers).
+- `outcomes`: the per-word results that were not a verified parse, as `word=outcome` items joined by `;`, or `-` for none. An
+  outcome is `skip`, `resource-limit` (the word hit the time or memory budget, as FieldWorks 9.3.10 does on
+  `patokomusolibasedino` in `affix-edge-environments`) or `infinite-loop`. Each word must be in the test case's `words.yaml`, and
+  each `word=outcome` item of `expect` must be listed here. A `resource-limit` or `skip` word is a witness claim about
+  FieldWorks, not a verified parse.
+- `source`: where the row comes from.
+
+A value that cannot be recovered is written `unrecorded` (in `outcomes` too), never guessed, and the `source` then carries
+`unrecoverable: <fields>`, where `<fields>` is a comma-separated list (no spaces) naming each unrecorded field: `tool_sha`, `flags`
+(for `expect`, `word_timeout_seconds` or `max_memory_mb`) and `outcomes`. `check_fwdata.py` fails a row with an unrecorded field its note does not
+name. Regenerating a witness replaces its row with the values of the new run.
+
 `phonology-mutations.yaml`'s v1 vocabulary is exactly:
 
 - Two operations: `remove_phoneme` (`guid`, `assert_representations`, `require_unreferenced`) and

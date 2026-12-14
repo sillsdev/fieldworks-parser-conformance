@@ -30,8 +30,7 @@ not belong here, however expressible it is in the XML and however well an engine
   it, or never writes it), and against [PROTOCOL.md](PROTOCOL.md) section 9.
 - The standard is the round trip: a real FieldWorks project, put through the loader, yields the grammar. Reading
   the loader source is weaker evidence. A test case's producibility is a claim read from the loader until it has a
-  FieldWorks witness (section 3), and only the 48 test cases that carry one are certified today (twelve of them, `affix-edge-environments`, `athabaskan-prefix-complex`,
-  `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs`, are stress test cases; the other 6 stress test cases have none). Say which of the two you are relying on in the pull request.
+  FieldWorks witness (section 3), and only the 48 test cases that carry one are certified today (twelve of them, `affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs`, are stress test cases; the other 6 stress test cases have none). Say which of the two you are relying on in the pull request.
 - If the grammar needs a construct in that table, stop. Rewrite the grammar without it or do not add it.
   There is no flag to set: `fieldworks_producible` is not a `words.yaml` key, and the consuming engines' gates fail
   a grammar that uses a shape the loader never writes.
@@ -166,6 +165,11 @@ its checks never open one (the optional `tools/hc-project/` projects one; see
   makes a witness stale is a failure until the witness is regenerated. Witnesses that predate the file are listed in
   `fieldworks-stale-witnesses.tsv` until then. (The hash is not in `phonology-mutations.yaml`: its key vocabulary is
   v1 and sillsdev/machine's gate rejects other keys.)
+- `fieldworks-witness-meta.tsv` records, for each witness, the PanGloss sha of the tool that made it, the `verify-parity`
+  flags (`--expect`, `--word-timeout-seconds`, `--max-memory-mb`) and the per-word outcomes that were not a verified parse
+  (`skip`, `resource-limit`, `infinite-loop`); [PROTOCOL.md](PROTOCOL.md) section 10 gives the columns. Add or replace the row
+  whenever you author or regenerate a witness. A value you cannot recover is `unrecorded` with an `unrecoverable:` note in
+  `source`, never a guess. `check_fwdata.py` fails on a missing, extra or malformed row.
 - `.gitattributes` marks `*.fwdata` binary: its exact bytes are hashed, so do not let an editor or a checkout
   change its line endings.
 - No file may carry a username, email address, or local path. `scripts/privacy_lint.py` fails on them. It lints tracked files, so `git add` a new file before `suite.py check` will see it; it fails (not falls back) if `git ls-files` fails or scans 0 files.
@@ -225,7 +229,7 @@ conformance test cases, and this section says how they differ from sections 1 to
 
 **What stays the same.** The one rule applies: only what FieldWorks can produce, with the same evidence
 (section 1), and the same claim (read from the loader until a `fieldworks/` witness exists, section 3). Only
-`bantu-extension-chain` has a witness (1 of 18), and `stress/README.md` states the count.
+`affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs` have a witness (12 of 18), and `stress/README.md` states the count.
 
 **What differs.**
 
