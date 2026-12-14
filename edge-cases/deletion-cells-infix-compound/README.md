@@ -11,11 +11,11 @@ Rung 4: the infix and compound cells each own a deletion rule and cannot be word
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
 | `c1` | c-junction-run | a compound whose t-run on either side of the junction, or split across it, deletes before p or t. | unchanged |
-| `c3` | c-junction-both-orders | two compounding rules, head first and non-head first, so every signature appears under each rule. | `a`→`d`, `e`→`f`, `i`→`g`, `k`→`h`, `p`→`j`, `t`→`l`,  |
-| `c4` | c-junction-plus-suffix | a junction t-run plus a word-final suffix -t or -tt after the compound. | `a`→`n`, `e`→`o`, `i`→`q`, `k`→`r`, `p`→`s`, `t`→`v`,  |
-| `c5` | c-linker-deleted | a suffixing linker t on the head that deletes before the non-head. | `a`→`x`, `e`→`z`, `i`→`à`, `k`→`á`, `p`→`â`, `t`→`ã`,  |
+| `c3` | c-junction-both-orders | two compounding rules, head first and non-head first, so every signature appears under each rule. | `a`→`d`, `e`→`f`, `i`→`g`, `k`→`h`, `p`→`j`, `t`→`l` |
+| `c4` | c-junction-plus-suffix | a junction t-run plus a word-final suffix -t or -tt after the compound. | `a`→`n`, `e`→`o`, `i`→`q`, `k`→`r`, `p`→`s`, `t`→`v` |
+| `c5` | c-linker-deleted | a suffixing linker t on the head that deletes before the non-head. | `a`→`x`, `e`→`z`, `i`→`à`, `k`→`á`, `p`→`â`, `t`→`ã` |
 | `i1` | i-final-run-right-of-site | an infix u with the word-final t-run to its right. | `a`→`å`, `i`→`ç`, `k`→`è`, `p`→`é`, `t`→`ê`, `u`→`ë` |
-| `i2` | i-infix-deleted-run | infixes -t, -tt and -ttt (one optional slot) that are deleted runs sharing a site with the root t-run. | `a`→`ì`, `i`→`í`, `p`→`î`, `t`→`ï`,  |
+| `i2` | i-infix-deleted-run | infixes -t, -tt and -ttt (one optional slot) that are deleted runs sharing a site with the root t-run. | `a`→`ì`, `i`→`í`, `p`→`î`, `t`→`ï` |
 | `i3` | i-infix-supplies-env | an infix u after p supplies the environment of the t that deletes (roots pta, ptta, pttta). | `a`→`ñ`, `i`→`ò`, `p`→`ó`, `t`→`ô`, `u`→`õ` |
 | `i4` | i-deleted-env-segment | an infix u after t whose environment contains the segment that deletes (roots pata, patta, pattta). | `a`→`ö`, `i`→`ù`, `k`→`ú`, `p`→`û`, `t`→`ü`, `u`→`ý` |
 | `i5` | i-anchored-first-segment-deleted | an infix anchored after the first segment of tapa, and that segment (t) deletes before u. | `a`→`þ`, `i`→`ÿ`, `p`→`c`, `t`→`y`, `u`→`α` |
