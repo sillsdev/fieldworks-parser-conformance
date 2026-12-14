@@ -207,7 +207,7 @@
     </PhonologicalRuleDefinitions>
     <Strata>
       <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered"
-        morphologicalRules="mrNPfx mrDelExclSrc"
+        morphologicalRules="mrNPfx mrDelExclSrc mrRedupFull"
         phonologicalRules="prNasalAssimBilabial prNasalAssimAlveolar prObstruentDeletion">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
@@ -256,6 +256,16 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>DELEXCLSRC</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrRedupFull" requiredPartsOfSpeech="posNasal" outputPartOfSpeech="posNasal">
+            <Name>fullReduplication</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subRedupFull">
+                <MorphologicalInput><PhoneticSequence id="rfStem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput redupMorphType="prefix"><CopyFromInput index="rfStem" /><CopyFromInput index="rfStem" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RDPL</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <!-- CONVERSION HISTORY (fieldworks_producible: false -> true). mrSuf/mrSufAlt used to be
