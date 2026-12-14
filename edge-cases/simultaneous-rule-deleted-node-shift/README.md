@@ -12,7 +12,7 @@ Synthetic. Segments `p`, `b`, `m`, `n` differ in voice and nasal; `x` has only `
 
 Reference f7103601, driving the library on a copy of the grammar, generating each root and parsing `bmn`, `bmp`, `bnp`:
 
-- Remove `prDel` from the stratum's `phonologicalRules`: `Rdel` and `Rdel2` generate their roots unchanged (`ppxp`, `pxpp`); `bmn` parses to `Rplain` only. `bmn` does not move, which is why the shift is seen in generation as well as parsing.
+- Remove `prDel` from the stratum's `phonologicalRules`: `Rdel` and `Rdel2` generate their roots unchanged (`ppxp`, `pxpp`); `bmn` parses to `Rplain` only and does not move: the case detects the shift by the extra analyses a fixed build gives, not by this change.
 - Remove `prFeat`: every root generates `ppp`; `bmn` has no parse. `bmn` moves.
 - Make `prDel` or `prFeat` left-to-right iterative instead of simultaneous: no change (`Rdel` still `bmp`, `Rdel2` `bnp`). The shift comes from the three-node focus pairing with a range, not from the simultaneous order; the case sits with the simultaneous family because the report was filed against it.
 
