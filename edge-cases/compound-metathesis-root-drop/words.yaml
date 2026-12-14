@@ -1,0 +1,54 @@
+# What this pins: a reorder rule (Mmr10, swaps the first two segments), a Modify rule (Mmr16) and a compounding rule (cr23)
+# together. On "aspa" the reference lists one analysis with no root morph (sillsdev/machine#500, PanGloss#1242); status.yaml
+# records the intended answer. "as" has no compounding and "sa" needs no reorder: neither shows the defect.
+#
+# Expected rows are the reference's, taken from `hc-conformance --propose`. The root-less analysis is rendered by the runner as a
+# chain without the root (Mmr16+Mmr10+Re2): it has no separate marker for a missing root morph.
+language: CompoundMetathesisRootDrop
+inspired_by: ["synthetic metathesis, Modify and compounding probe (not modeling any real language)"]
+sources:
+  - "https://github.com/sillsdev/machine/pull/500"
+  - "https://github.com/sillsdev/machine/issues/506"
+requires: []
+words:
+  - word: sa
+    note: >-
+      Control. The bare root Re3, with and without the Modify rule Mmr16 (it rewrites a vowel after a consonant to the same
+      vowel, so it changes no segment). Needs neither the reorder nor the compounding rule.
+    parses:
+      - signature: "Re3+Mmr16|sa"
+        rules: [mr16]
+      - signature: "Re3|sa"
+        rules: []
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: as
+    note: >-
+      Control without compounding. Re3 under the reorder rule Mmr10, with and without Mmr16. Both analyses keep Re3.
+    parses:
+      - signature: "Mmr16+Re3+Mmr10|as"
+        rules: [mr16, mr10]
+      - signature: "Re3+Mmr10|as"
+        rules: [mr10]
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: aspa
+    note: >-
+      Detecting word. Re3 "sa" and Re2 "pa" compounded (cr23), Mmr10 swapping the first two segments of the compound, and the
+      optional Mmr16. The reference lists the first analysis, Mmr16+Mmr10+Re2, with no Re3 (its RootMorphemeIndex is -1), and
+      lists Mmr16+Re3+Re2+Mmr10 twice. Remove cr23 or Mmr16 and the root-less analysis goes (README).
+    parses:
+      - signature: "Mmr16+Mmr10+Re2|as+?pa"
+        rules: [mr16, mr10, cr23]
+      - signature: "Mmr16+Re3+Re2+Mmr10|a+?spa"
+        rules: [mr16, cr23, mr10]
+      - signature: "Mmr16+Re3+Re2+Mmr10|a+?spa"
+        rules: [mr16, cr23, mr10]
+      - signature: "Re3+Mmr10+Re2|as+?pa"
+        rules: [mr10, cr23]
+      - signature: "Re3+Re2+Mmr10|a+?spa"
+        rules: [cr23, mr10]
+    exercises:
+      - "CompoundingRule"
