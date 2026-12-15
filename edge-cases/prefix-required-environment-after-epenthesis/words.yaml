@@ -25,6 +25,15 @@ generated_no_parse:
     note: '[cell suffix] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - alphabet:
+      - h
+      - j
+      - l
+      - k
+    max_length: 4
+    note: '[cell root] C# e63b8863 returns no analysis: pins that this spelling is not a route.'
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 words:
   - word: ta
     note: '[cell base] C# e63b8863 returns this analysis.'
@@ -98,5 +107,36 @@ words:
       - signature: R1_suffix+SU1_suffix|fgg
         rules:
           - SU1_suffix
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: lh
+    note: '[cell root] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R2_root|lh
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: lj
+    note: '[cell root] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R1_root|lj
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: lhk
+    note: '[cell root] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R2_root+SU0_root|lhk
+        rules:
+          - SU0_root
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: ljhk
+    note: '[cell root] C# e63b8863 returns this analysis.'
+    parses:
+      - signature: R1_root+SU0_root|ljhk
+        rules:
+          - SU0_root
+          - pe0_root
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule

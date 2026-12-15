@@ -10,6 +10,9 @@
       <PartOfSpeech id="v_suffix">
         <Name>V_suffix</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_root">
+        <Name>V_root</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -45,6 +48,21 @@
         <Symbols>
           <Symbol id="cell_base">cell base</Symbol>
           <Symbol id="cell_suffix">cell suffix</Symbol>
+          <Symbol id="cell_root">cell root</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="f_root">
+        <Name>f_root</Name>
+        <Symbols>
+          <Symbol id="fP_root">+</Symbol>
+          <Symbol id="fM_root">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="g_root">
+        <Name>g_root</Name>
+        <Symbols>
+          <Symbol id="gP_root">+</Symbol>
+          <Symbol id="gM_root">-</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -115,6 +133,38 @@
           <FeatureValue feature="g_suffix" symbolValues="gM_suffix"/>
           <FeatureValue feature="cell" symbolValues="cell_suffix"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cA_root">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="f_root" symbolValues="fP_root"/>
+          <FeatureValue feature="g_root" symbolValues="gP_root"/>
+          <FeatureValue feature="cell" symbolValues="cell_root"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_root">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="f_root" symbolValues="fM_root"/>
+          <FeatureValue feature="g_root" symbolValues="gM_root"/>
+          <FeatureValue feature="cell" symbolValues="cell_root"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_root">
+          <Representations>
+            <Representation>l</Representation>
+          </Representations>
+          <FeatureValue feature="f_root" symbolValues="fM_root"/>
+          <FeatureValue feature="g_root" symbolValues="gP_root"/>
+          <FeatureValue feature="cell" symbolValues="cell_root"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_root">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="f_root" symbolValues="fP_root"/>
+          <FeatureValue feature="g_root" symbolValues="gM_root"/>
+          <FeatureValue feature="cell" symbolValues="cell_root"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -144,6 +194,16 @@
         <FeatureValue feature="f_suffix" symbolValues="fP_suffix"/>
         <FeatureValue feature="g_suffix" symbolValues="gM_suffix"/>
         <FeatureValue feature="cell" symbolValues="cell_suffix"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="any_root">
+        <Name>Any_root</Name>
+        <FeatureValue feature="cell" symbolValues="cell_root"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="Sx_root">
+        <Name>Sx_root</Name>
+        <FeatureValue feature="f_root" symbolValues="fP_root"/>
+        <FeatureValue feature="g_root" symbolValues="gM_root"/>
+        <FeatureValue feature="cell" symbolValues="cell_root"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -202,6 +262,37 @@
                 <PhoneticTemplate>
                   <PhoneticSequence>
                     <Segment id="pe0rn0_suffix" segment="cS_suffix"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pe0_root">
+        <Name>pe0_root</Name>
+        <PhoneticInput>
+          <PhoneticSequence/>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment id="pe0on0_root" segment="cA_root"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0ln0_root" segment="cP_root"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment id="pe0rn0_root" segment="cS_root"/>
                   </PhoneticSequence>
                 </PhoneticTemplate>
               </RightEnvironment>
@@ -274,7 +365,7 @@
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0 SU9 SU1_suffix" phonologicalRules="pe0">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="PR0 SU9 SU1_suffix SU0_root" phonologicalRules="pe0 pe0_root">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="PR0" requiredPartsOfSpeech="v">
@@ -351,6 +442,27 @@
             </MorphologicalSubrules>
             <MorphemeId>SU1_suffix</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="SU0_root" requiredPartsOfSpeech="v_root">
+            <Name>SU0_root</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="SU00_root">
+                <MorphologicalInput>
+                  <PhoneticSequence id="SU0S_root">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_root"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="SU0S_root"/>
+                  <InsertSegments>
+                    <PhoneticShape>k</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SU0_root</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="r0" partOfSpeech="v">
@@ -376,6 +488,41 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>R2</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r0_root" partOfSpeech="v_root">
+            <Allomorphs>
+              <Allomorph id="r0a_root">
+                <PhoneticShape>hj</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="Sx_root"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R0_root</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r1_root" partOfSpeech="v_root">
+            <Allomorphs>
+              <Allomorph id="r1a_root">
+                <PhoneticShape>lj</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_root</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="r2_root" partOfSpeech="v_root">
+            <Allomorphs>
+              <Allomorph id="r2a_root">
+                <PhoneticShape>lh</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_root</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
