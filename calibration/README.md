@@ -140,7 +140,7 @@ could have fired, which grows as C(20,a) times C(8,b).
   is a valid word (`x*2 milo y*1`) and still stops: it parses under a larger cap, so it pins the cap, not
   the grammar.
 - **Default cap (5,000,000,000 steps): measured on the two shipped cap words.** Each ran alone under
-  `ulimit -v 16000000` and `timeout 600`, on the 0.19.4 release binary, after `stile admit`:
+  `ulimit -v 16000000` and `timeout 600`, on the 0.19.4 release binary:
 
   | word | outcome | work steps | cost | analyses | wall | peak RSS |
   |---|---|---|---|---|---|---|
@@ -175,7 +175,7 @@ could have fired, which grows as C(20,a) times C(8,b).
 `cal-work-cap`'s cap words must always run with `--work-cap 200000`; the file name says so. Without the flag a cap word costs 1.6G to 9.8G.
 
 The budget is one callgrind run of every list. Measured with `valgrind --tool=callgrind` on the 0.19.4 release
-binary, `--threads 1`, after `stile admit`, under `nice -n 10 ionice -c 3`:
+binary, `--threads 1`, under `nice -n 10 ionice -c 3`:
 
 | family | cost | wall | instructions |
 |---|---|---|---|
