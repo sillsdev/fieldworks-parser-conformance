@@ -106,6 +106,21 @@ live `HCLoader` parses with the test case's expected parse counts. Counts below 
 | Variant-entry image | Not measured. `author` refuses both halves: `MorphologicalPhonologicalRuleFeatures: <MorphologicalPhonologicalRuleFeatureGroup> is present (unsupported in this slice)` and `MorphologicalRule "mrPfxA" subrule "subPfxA": excludedMPRFeatures is unsupported`. The named test case `mpr-gated-exception` (it absorbed `deletion-reduplication-exception-composite`) is also refused for `<PhonologicalFeatureSystem>`. | `author` exit 7 on a scratch grammar and on both test cases |
 | Pattern content | FieldWorks writes a stem pattern as optional boundary markers, the segment run, optional boundary markers (the test case writes only the run), and an environment's `Segment` as `Segments`/`PhoneticShape`. Same counts on the 10. Contexts inside phonological rules are not measured: refused. | structural diff of `PhoneticSequence` and `Environment` in the projected and source grammars |
 
+**The producibility census (issue #1).** `fieldworks-witness-refusals.tsv` has one row for every counted test case
+(`edge-cases/`, `languages/`, `stress/edge-cases/`) that has no FieldWorks witness: the case, the PanGloss sha of the
+projector (`e07629cb4`), the step that refused (`author`), and the first refusal cause. Every counted test case is
+therefore either witnessed (`fieldworks-witness-grammars.tsv`, 52) or listed here with a cause (109); the two make the 161
+counted. The census is measured when every case has a witness or a known cause, not when every case has a witness.
+`scripts/check_fwdata.py` (part of `suite.py check`) fails a case with neither, a row for a case that now has a
+witness, and a malformed row. A new test case therefore needs `author` run on it: a witness if it succeeds, else a row.
+
+The causes are gaps in the PanGloss `xample-projector`, tracked in sillsdev/PanGloss#1100. `author` stops at the first
+unsupported construct, so a cause is the first, not the only one. To regenerate: build the projector on Windows
+(`build.ps1 -Mode check` in PanGloss) and run it through `stile run --placement windows -- <command>`; run
+`author --grammar grammar.xml --out-dir <dir> --name <name>` on each case without a witness, then `project` and
+`verify-parity` on the ones it accepts. Exit 7 from `author` is a refusal; copy its message into a row. Re-run when
+PanGloss releases a projector that changes what `author` accepts, and replace the sha in the rows you re-ran.
+
 **XML-only controls.** A value the census marks `omitted` or `inert` is one a round trip cannot return, so
 a test case is rewritten without it (PROTOCOL.md section 9). The only values kept are those a word depends
 on, listed here with the reason. The loader drops the value, so the project loads to the same grammar as the

@@ -119,3 +119,31 @@ class WitnessMeta(unittest.TestCase):
         rows, problems = check_fwdata.read_meta()
         self.assertEqual([], problems)
         self.assertEqual({p.rsplit('/fieldworks', 1)[0] for p in (str(x.relative_to(ROOT)) for x in ROOT.glob('**/fieldworks/project.fwdata') if 'vendor' not in x.parts)}, set(rows))
+
+
+class Refusals(unittest.TestCase):
+    def table(self, text):
+        handle = tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8")
+        handle.write(text)
+        handle.close()
+        self.addCleanup(Path(handle.name).unlink)
+        return Path(handle.name)
+
+    def test_case_with_neither_witness_nor_row_fails_and_says_run_author(self):
+        problems = check_fwdata.refusal_problems(self.table(""), {"edge-cases/new"}, set())
+        self.assertEqual(1, len(problems))
+        self.assertIn("run `author`", problems[0])
+
+    def test_listed_case_passes(self):
+        row = "edge-cases/new\te07629cb4\tauthor\tcompounding is unsupported\n"
+        self.assertEqual([], check_fwdata.refusal_problems(self.table(row), {"edge-cases/new"}, set()))
+
+    def test_row_for_a_witnessed_or_unknown_case_fails(self):
+        row = "edge-cases/a\te07629cb4\tauthor\tx\nedge-cases/b\te07629cb4\tauthor\tx\n"
+        problems = check_fwdata.refusal_problems(self.table(row), set(), {"edge-cases/a"})
+        self.assertEqual(2, len(problems))
+
+    def test_short_row_and_bad_sha_fail(self):
+        row = "edge-cases/a\tauthor\tx\nedge-cases/b\tZZ\tauthor\tx\n"
+        problems = check_fwdata.refusal_problems(self.table(row), {"edge-cases/a", "edge-cases/b"}, set())
+        self.assertTrue(any("4 non-empty" in p for p in problems) and any("sha" in p for p in problems))

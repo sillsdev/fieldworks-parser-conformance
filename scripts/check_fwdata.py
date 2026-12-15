@@ -17,6 +17,10 @@ not listed there must be listed in fieldworks-stale-witnesses.tsv; a witness in 
 has no witness, is a stale row. (The hash is not in phonology-mutations.yaml: its key vocabulary is v1 and
 sillsdev/machine's gate rejects any other key.) Each .ldml must be minimal: only the six top-level elements that define a
 writing system and at most LDML_MAX_BYTES. Standard library only.
+
+Census (issue #1): every counted test case either has a witness or has a row in fieldworks-witness-refusals.tsv (case,
+projector sha, refusing step, first refusal cause). A case with neither fails; so does a row for a case that has a
+witness or does not exist, or a row with a missing column.
 """
 import hashlib
 import re
@@ -30,6 +34,8 @@ STALE_FILE = ROOT / "fieldworks-stale-witnesses.tsv"
 HASH_FILE = ROOT / "fieldworks-witness-grammars.tsv"
 ENTITY_FILE = ROOT / "fieldworks-witness-entities.tsv"
 META_FILE = ROOT / "fieldworks-witness-meta.tsv"
+REFUSAL_FILE = ROOT / "fieldworks-witness-refusals.tsv"
+REFUSAL_STEPS = {"author", "project", "verify-parity"}
 META_COLUMNS = ("tool_sha", "expect", "word_timeout_seconds", "max_memory_mb", "outcomes", "source")
 UNRECORDED = "unrecorded"
 OUTCOMES = {"skip", "resource-limit", "infinite-loop"}
@@ -153,6 +159,35 @@ def meta_problems(fixture, row, words):
     return problems
 
 
+def refusal_problems(path, unwitnessed, witnessed):
+    """Problems in the census of refusals: each case without a witness has exactly one well-formed row; no other row."""
+    name = path.name
+    problems, rows = [], {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines() if path.is_file() else [], 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cells = [c.strip() for c in line.split("\t")]
+        if len(cells) != 4 or not all(cells):
+            problems.append(f"{name}:{number}: expected 4 non-empty tab-separated columns (case, projector sha, step, cause)")
+            continue
+        case, sha, step, _cause = cells
+        if case in rows:
+            problems.append(f"{name}:{number}: {case} appears twice")
+        rows[case] = cells
+        if not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+            problems.append(f"{name}:{number}: projector sha {sha!r} is not 7 to 40 lowercase hex digits")
+        if step not in REFUSAL_STEPS:
+            problems.append(f"{name}:{number}: step {step!r} must be one of {sorted(REFUSAL_STEPS)}")
+        if case in witnessed:
+            problems.append(f"{name}:{number}: {case} has a witness; delete the row")
+        elif case not in unwitnessed:
+            problems.append(f"{name}:{number}: {case} is not a counted test case; delete the row")
+    for case in sorted(unwitnessed - set(rows)):
+        problems.append(f"{case}: no FieldWorks witness and no row in {name}; run `author` on it (docs/fieldworks-cannot-say.md, "
+                        f"'The producibility census'): a witness if it succeeds, else a row in {name} with the refusal")
+    return problems
+
+
 def main() -> int:
     problems, checked = [], 0
     minimums = entity_minimums()
@@ -162,9 +197,11 @@ def main() -> int:
     meta, meta_read = read_meta()
     problems.extend(meta_read)
     seen = set()
+    unwitnessed = set()
     for directory in fixture_dirs() + fixture_dirs(groups=(STRESS_GROUP,)):
         witness = directory / "fieldworks"
         if not witness.is_dir():
+            unwitnessed.add(fixture_id(directory))
             continue
         checked += 1
         name = witness.relative_to(ROOT).as_posix()
@@ -222,6 +259,7 @@ def main() -> int:
                 problems.append(f"{fixture}: listed in both {STALE_FILE.name} and {HASH_FILE.name}; keep one row")
         elif fixture not in stale:
             problems.append(f"{fixture}: no row in {HASH_FILE.name} or {STALE_FILE.name}")
+    problems.extend(refusal_problems(REFUSAL_FILE, unwitnessed, seen))
     for table, rows in ((STALE_FILE, stale), (HASH_FILE, set(hashes)), (META_FILE, set(meta))):
         for fixture in sorted(rows - seen):
             problems.append(f"{table.name}: {fixture} has no witness; delete the row")
@@ -229,7 +267,7 @@ def main() -> int:
         problems.append(f"{ENTITY_FILE.name}: {fixture} has no witness; delete the row")
     for problem in problems:
         print(problem)
-    print(f"fwdata: {checked} witness directories, {len(problems)} problems")
+    print(f"fwdata: {checked} witness directories, {len(unwitnessed)} refusals listed, {len(problems)} problems")
     return 1 if problems else 0
 
 

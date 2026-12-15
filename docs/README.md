@@ -87,6 +87,7 @@ double-listed-allowed.tsv         test cases that still list a rule on a stratum
 constructs.txt       the top level of the behaviour-label vocabulary, which `exercises:` values are drawn from
 labels.tsv          the child levels of that vocabulary, each with the labels it was checked against
 fieldworks-writable-shapes.tsv  the census of which DTD members HCLoader.cs writes (see below)
+fieldworks-witness-refusals.tsv  the test cases with no FieldWorks witness, each with the `author` refusal that explains it
 HermitCrabInput.dtd  the published grammar DTD (the authoritative copy)
 schema/              Draft 2020-12 contracts for the authoring and product formats
 generated/           untracked: the manifests, coverage.csv, rules.csv and core-tier.txt that `scripts/suite.py generate` writes
