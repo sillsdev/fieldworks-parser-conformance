@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ldml>
+  <identity>
+    <version number="" />
+    <generation date="2026-10-27T17:54:27Z" />
+    <language type="de" />
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:identity revid="1f9188eccdd20d6b71d82723bbd185f439d50196" source="cldr" script="Latn" defaultRegion="DE" />
+    </special>
+  </identity>
+  <layout>
+    <orientation>
+      <lineOrder>top-to-bottom</lineOrder>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <characters>
+    <ellipsis type="final">{0}…</ellipsis>
+    <ellipsis type="initial">…{0}</ellipsis>
+    <ellipsis type="medial">{0}…{1}</ellipsis>
+    <ellipsis type="word-final">{0} …</ellipsis>
+    <ellipsis type="word-initial">… {0}</ellipsis>
+    <ellipsis type="word-medial">{0} … {1}</ellipsis>
+    <moreInformation>?</moreInformation>
+    <parseLenients scope="general" level="lenient">
+      <parseLenient sample="$">[\$＄﹩]</parseLenient>
+      <parseLenient sample="%">[%％﹪ ٪]</parseLenient>
+      <parseLenient sample=".">[.．․﹒ 。｡︒]</parseLenient>
+      <parseLenient sample="£">[£￡ ₤]</parseLenient>
+      <parseLenient sample="¥">[¥￥]</parseLenient>
+      <parseLenient sample="’">['＇’ ՚ ᾽᾿ ʼ ߴ]</parseLenient>
+      <parseLenient sample="‰">[‰ ؉]</parseLenient>
+      <parseLenient sample="₩">[₩￦]</parseLenient>
+      <parseLenient sample="₹">[₹ {Rp} {Rs}₨]</parseLenient>
+    </parseLenients>
+    <parseLenients scope="number" level="lenient">
+      <parseLenient sample="+">[+＋﬩﹢⁺₊ ➕]</parseLenient>
+      <parseLenient sample=",">[,，﹐︐ ، ٫ 、﹑､︑]</parseLenient>
+      <parseLenient sample="-">[\-－﹣ ‑ ‒ −⁻₋ ➖]</parseLenient>
+    </parseLenients>
+    <parseLenients scope="number" level="stricter">
+      <parseLenient sample=",">[,，﹐︐ ٫]</parseLenient>
+      <parseLenient sample=".">[.．․﹒ ｡]</parseLenient>
+    </parseLenients>
+    <parseLenients scope="date" level="lenient">
+      <parseLenient sample="-">[\- ‑ . /]</parseLenient>
+      <parseLenient sample=":">[\: ∶]</parseLenient>
+    </parseLenients>
+  </characters>
+  <collations>
+    <defaultCollation>standard</defaultCollation>
+    <!-- "standard" is the same as in root -->
+  </collations>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Charis SIL" />
+    </sil:external-resources>
+  </special>
+</ldml>
