@@ -42,7 +42,7 @@ The answer the reference should give for a word where it has a reference defect;
 _Avoid_: expected result (that is the reference's actual output), fixed answer
 
 **Why-not row**:
-A row stating why the reference rejects a named analysis of a word that does not parse. It is pending, and counts as no coverage, until the reference's own answer has been checked against it.
+A row stating why the reference rejects a named analysis of a word that does not parse. It may name one failure, or a list of failures of which at least one must occur. Rows are opt-in: they belong to test cases about where and why a rule applies or is blocked, not to every word that fails to parse. It is pending, and counts as no coverage, until the reference's own answer has been read against the grammar by a person or a reviewer agent, with equal weight.
 _Avoid_: diagnosis, explanation
 
 **Ruling**:
