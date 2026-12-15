@@ -34,16 +34,12 @@
 #      that probe's finding was applied. redupMorphType does set this order: "suffix" (here) and
 #      "implicit" both give ROOT+RED (KIMB+RED|kimbiakimbia); "prefix" gives RED+ROOT
 #      (RED+KIMB|kimbiakimbia).
-#   2. Extension-slot ordering ("andikilisha", the intended wrong-order negative control): hand-
-#      derived as expect_fail on the assumption that the AffixTemplate's declared slot sequence
-#      (causative before applicative) forbids the reverse surface order -- the oracle instead
-#      ACCEPTS it (AND+APPL+CAUS+FV). Confirmed by an isolated 2-slot probe (see that word's own
-#      note for the full mechanism): the template's slot order is a hard SYNTHESIS constraint and
-#      constrains a single analysis-side unwind the same way, but with two OPTIONAL, generically-
-#      shaped slots, the overall stratum analysis retries the rule set (including the template) to a
-#      fixpoint, so the two affixes can be peeled off across separate template applications in
-#      either order. Corrected in place rather than discarded, since it is a genuine and useful
-#      engine finding for any future template-heavy grammar (prefixal-discontinuous-slot-dependency especially).
+#   2. Extension-slot ordering ("andikilisha", the wrong-order negative control): hand-derived as
+#      expect_fail, because the AffixTemplate's declared slot sequence (causative before
+#      applicative) forbids the reverse surface order. The causative and applicative rules are
+#      listed on their template slots only (not also on the stratum), so no free stratum copy can
+#      peel the affixes off in the other order: APPL before CAUS is not in the template, and the
+#      word has no analysis. andikishila (CAUS then APPL) still parses through the template.
 # Every other word in the file matched on the first run.
 
 language: SuffixingExtensionSlotOrdering
@@ -491,27 +487,12 @@ words:
   - word: andikilisha
     note: >-
       The textual mirror-image of andikishila (applicative-then-causative instead of causative-
-      then-applicative) -- hand-derived as expect_fail (assumed the template's declared slot
-      sequence would forbid this order structurally), but the ORACLE ACCEPTS it. Reconciliation
-      finding, confirmed by an isolated 2-slot probe before correcting this word: AffixTemplate's
-      own slot sequence governs SYNTHESIS strictly (generation always produces causative-then-
-      applicative) and constrains a SINGLE analysis-side unwind of the template the same way, but
-      Slot 1/2 are both optional and their MorphologicalInput stems are both unconstrained
-      ("any segment, 1+"), so the overall stratum analysis (which retries its rule set, including
-      this template, to a fixpoint) can peel the affixes off across TWO separate template
-      applications: first CAUS strips from the outside ("andikilish" -> "andikil", since
-      applicative's own "-il" pattern doesn't match at that point), then the template is retried on
-      the result and APPL strips from ITS outside ("andikil" -> "andik"). Neither slot's rule ever
-      violated its own pattern; the "wrong order" is simply a different, also-valid decomposition of
-      the same string once repeated application is accounted for. A grammar wanting true analysis-
-      side order enforcement would need an MPR-feature gate between the two slots (this grammar's
-      own mpr-groups section demonstrates that mechanism); this template alone does not provide it.
-    parses:
-      - signature: "AND+APPL+CAUS+FV|andikilisha"
-        gloss: write-APPL-CAUS-FV
-        rules: [mrAppl, mrCaus, mrFV]
-        exercises:
-          - "Affix template slots (obligatory/disjunctive/ordering)"
+      then-applicative), and the wrong-order negative control: the template's declared slot
+      sequence is causative then applicative, and mrCaus and mrAppl are listed on their slots only,
+      so APPL before CAUS is not in the template and the word has no analysis.
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
 
   - word: dabep
     note: >-

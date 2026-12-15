@@ -55,12 +55,8 @@ words:
     exercises:
       - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
   - word: kamut
-    note: '[cell reachability] Control: no partial rule is involved.'
-    parses:
-      - signature: KAMB_reachability+U_reachability+T_reachability|kamut
-        rules:
-          - u_reachability
-          - t_reachability
+    note: '[cell reachability] u (template T2) and t (template T1) are in different final templates, so one word cannot take both: no analysis.'
+    expect_fail: true
     exercises:
       - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
   - word: lopt
@@ -139,11 +135,8 @@ words:
     exercises:
       - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
   - word: pau
-    note: '[cell reachability] The partial entry pa has no part of speech and takes the template T2 slot rule u after it.'
-    parses:
-      - signature: PA_reachability+U_reachability|pau
-        rules:
-          - u_reachability
+    note: '[cell reachability] A partial entry takes no template slot rule (no part of speech; templates skip a partial root, SynthesisAffixTemplatesRule.cs:37): no analysis.'
+    expect_fail: true
     exercises:
       - 'Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability'
   - word: pad

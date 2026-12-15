@@ -187,6 +187,7 @@ CHECKS = (
     ("derived files generate and their invariants hold", "check_derived"),
     ("grammar.xml matches the DTD", "check_dtd"),
     ("No two boundaries of a table share a representation", "check_boundaries"),
+    ("No rule is listed both on a stratum and in a template slot", "check_double_listed"),
     ("No unfinished `suite.py new` scaffold", "check_scaffold"),
     ("Every grammar element is reached by a word or listed in unused-allowed.tsv", "check_unused"),
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
