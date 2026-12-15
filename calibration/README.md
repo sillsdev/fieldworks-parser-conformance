@@ -175,7 +175,7 @@ could have fired, which grows as C(20,a) times C(8,b).
 `cal-work-cap`'s cap words must always run with `--work-cap 200000`; the file name says so. Without the flag a cap word costs 1.6G to 9.8G.
 
 The budget is one callgrind run of every list. Measured with `valgrind --tool=callgrind` on the 0.19.4 release
-binary, `--threads 1`, after `stile admit --jobs 4`, under `nice -n 10 ionice -c 3`:
+binary, `--threads 1`, after `stile admit`, under `nice -n 10 ionice -c 3`:
 
 | family | cost | wall | instructions |
 |---|---|---|---|
