@@ -11,66 +11,343 @@
       and a feature natural class and a rule that rewrites a segment class are ordinary FieldWorks shapes.
     -->
     <PartsOfSpeech>
-      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_multisymbol">
+        <Name>n_multisymbol</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
-      <SymbolicFeature id="fNas"><Name>nasal</Name><Symbols><Symbol id="fNasPlus">+</Symbol><Symbol id="fNasMinus">-</Symbol></Symbols></SymbolicFeature>
-      <SymbolicFeature id="fPlace"><Name>place</Name><Symbols><Symbol id="plLab">lab</Symbol><Symbol id="plCor">cor</Symbol><Symbol id="plDor">dor</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="fNas">
+        <Name>nasal</Name>
+        <Symbols>
+          <Symbol id="fNasPlus">+</Symbol>
+          <Symbol id="fNasMinus">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fPlace">
+        <Name>place</Name>
+        <Symbols>
+          <Symbol id="plLab">lab</Symbol>
+          <Symbol id="plCor">cor</Symbol>
+          <Symbol id="plDor">dor</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fNas_multisymbol">
+        <Name>nasal_multisymbol</Name>
+        <Symbols>
+          <Symbol id="fNasPlus_multisymbol">+</Symbol>
+          <Symbol id="fNasMinus_multisymbol">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="fPlace_multisymbol">
+        <Name>place_multisymbol</Name>
+        <Symbols>
+          <Symbol id="plLab_multisymbol">lab</Symbol>
+          <Symbol id="plCor_multisymbol">cor</Symbol>
+          <Symbol id="plDor_multisymbol">dor</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="cell">
+        <Name>cell</Name>
+        <Symbols>
+          <Symbol id="cell_base">cell base</Symbol>
+          <Symbol id="cell_multisymbol">cell multisymbol</Symbol>
+        </Symbols>
+      </SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plDor" /></SegmentDefinition>
-        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /></SegmentDefinition>
-        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plLab" /></SegmentDefinition>
-        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasMinus" /><FeatureValue feature="fPlace" symbolValues="plCor" /></SegmentDefinition>
-        <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /><FeatureValue feature="fPlace" symbolValues="plLab" /></SegmentDefinition>
-        <SegmentDefinition id="cNn"><Representations><Representation>n</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /><FeatureValue feature="fPlace" symbolValues="plCor" /></SegmentDefinition>
-        <SegmentDefinition id="cN"><Representations><Representation>N</Representation></Representations><FeatureValue feature="fNas" symbolValues="fNasPlus" /></SegmentDefinition>
+        <SegmentDefinition id="cK">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasMinus"/>
+          <FeatureValue feature="fPlace" symbolValues="plDor"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA">
+          <Representations>
+            <Representation>a</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasMinus"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP">
+          <Representations>
+            <Representation>p</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasMinus"/>
+          <FeatureValue feature="fPlace" symbolValues="plLab"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT">
+          <Representations>
+            <Representation>t</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasMinus"/>
+          <FeatureValue feature="fPlace" symbolValues="plCor"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasPlus"/>
+          <FeatureValue feature="fPlace" symbolValues="plLab"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cNn">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasPlus"/>
+          <FeatureValue feature="fPlace" symbolValues="plCor"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN">
+          <Representations>
+            <Representation>N</Representation>
+          </Representations>
+          <FeatureValue feature="fNas" symbolValues="fNasPlus"/>
+          <FeatureValue feature="cell" symbolValues="cell_base"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_multisymbol">
+          <Representations>
+            <Representation>d</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasMinus_multisymbol"/>
+          <FeatureValue feature="fPlace_multisymbol" symbolValues="plDor_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_multisymbol">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasMinus_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_multisymbol">
+          <Representations>
+            <Representation>h</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasMinus_multisymbol"/>
+          <FeatureValue feature="fPlace_multisymbol" symbolValues="plLab_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_multisymbol">
+          <Representations>
+            <Representation>j</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasMinus_multisymbol"/>
+          <FeatureValue feature="fPlace_multisymbol" symbolValues="plCor_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_multisymbol">
+          <Representations>
+            <Representation>f</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasPlus_multisymbol"/>
+          <FeatureValue feature="fPlace_multisymbol" symbolValues="plLab_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cNn_multisymbol">
+          <Representations>
+            <Representation>g</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasPlus_multisymbol"/>
+          <FeatureValue feature="fPlace_multisymbol" symbolValues="plCor_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_multisymbol">
+          <Representations>
+            <Representation>H</Representation>
+          </Representations>
+          <FeatureValue feature="fNas_multisymbol" symbolValues="fNasPlus_multisymbol"/>
+          <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
-      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncLab"><Name>Lab</Name><FeatureValue feature="fPlace" symbolValues="plLab" /></FeatureNaturalClass>
-      <SegmentNaturalClass id="ncArch"><Name>Arch</Name><Segment segment="cN" /></SegmentNaturalClass>
-      <SegmentNaturalClass id="ncM"><Name>M</Name><Segment segment="cM" /></SegmentNaturalClass>
-      <SegmentNaturalClass id="ncNn"><Name>Nn</Name><Segment segment="cNn" /></SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+        <FeatureValue feature="cell" symbolValues="cell_base"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncLab">
+        <Name>Lab</Name>
+        <FeatureValue feature="fPlace" symbolValues="plLab"/>
+        <FeatureValue feature="cell" symbolValues="cell_base"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncArch">
+        <Name>Arch</Name>
+        <Segment segment="cN"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncM">
+        <Name>M</Name>
+        <Segment segment="cM"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncNn">
+        <Name>Nn</Name>
+        <Segment segment="cNn"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_multisymbol">
+        <Name>Any_multisymbol</Name>
+        <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncLab_multisymbol">
+        <Name>Lab_multisymbol</Name>
+        <FeatureValue feature="fPlace_multisymbol" symbolValues="plLab_multisymbol"/>
+        <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncArch_multisymbol">
+        <Name>Arch_multisymbol</Name>
+        <Segment segment="cN_multisymbol"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncMN_multisymbol">
+        <Name>MN_multisymbol</Name>
+        <Segment segment="cM_multisymbol"/>
+        <Segment segment="cNn_multisymbol"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prM">
         <Name>archToM</Name>
-        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncArch" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncArch"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncM" /></PhoneticSequence></PhoneticOutput>
-            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cP" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncM"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cP"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
       <PhonologicalRule id="prN">
         <Name>archToN</Name>
-        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncArch" /></PhoneticSequence></PhoneticInput>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncArch"/>
+          </PhoneticSequence>
+        </PhoneticInput>
         <PhonologicalSubrules>
           <PhonologicalSubrule>
-            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncNn" /></PhoneticSequence></PhoneticOutput>
-            <Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cT" /></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncNn"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cT"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prN_multisymbol">
+        <Name>archiphonemeToMN_multisymbol</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncArch_multisymbol"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncMN_multisymbol"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN prN_multisymbol">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrN" requiredPartsOfSpeech="posN">
             <Name>N</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subN">
-                <MorphologicalInput><PhoneticSequence id="stem_N"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><InsertSegments><PhoneticShape>N</PhoneticShape></InsertSegments><CopyFromInput index="stem_N" /></MorphologicalOutput>
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_N">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>N</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stem_N"/>
+                </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>N</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrN_multisymbol" requiredPartsOfSpeech="posN_multisymbol">
+            <Name>N_multisymbol</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subN_multisymbol">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_N_multisymbol">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_multisymbol"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>H</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stem_N_multisymbol"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>N_multisymbol</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrP_multisymbol" requiredPartsOfSpeech="posN_multisymbol">
+            <Name>P_multisymbol</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subP_multisymbol">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_P_multisymbol">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_multisymbol"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>h</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="stem_P_multisymbol"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>P_multisymbol</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
@@ -80,13 +357,29 @@
               <Name>prefixSlot</Name>
             </Slot>
           </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posN_multisymbol">
+            <Name>nounTemplate_multisymbol</Name>
+            <Slot optional="true" morphologicalRules="mrN_multisymbol mrP_multisymbol">
+              <Name>prefixSlot_multisymbol</Name>
+            </Slot>
+          </AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="ePA" partOfSpeech="posN">
             <Allomorphs>
               <Allomorph id="aPA">
                 <PhoneticShape>pa</PhoneticShape>
-                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncLab"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>PA</MorphemeId>
@@ -96,7 +389,17 @@
             <Allomorphs>
               <Allomorph id="aTA">
                 <PhoneticShape>ta</PhoneticShape>
-                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncLab"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>TA</MorphemeId>
@@ -106,10 +409,49 @@
             <Allomorphs>
               <Allomorph id="aKA">
                 <PhoneticShape>ka</PhoneticShape>
-                <RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncLab" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncLab"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>KA</MorphemeId>
+            <Gloss>ka</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eA_multisymbol" partOfSpeech="posN_multisymbol">
+            <Allomorphs>
+              <Allomorph id="aA_multisymbol">
+                <PhoneticShape>b</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>A_multisymbol</MorphemeId>
+            <Gloss>a</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKA_multisymbol" partOfSpeech="posN_multisymbol">
+            <Allomorphs>
+              <Allomorph id="aKA_multisymbol">
+                <PhoneticShape>db</PhoneticShape>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncLab_multisymbol"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KA_multisymbol</MorphemeId>
             <Gloss>ka</Gloss>
           </LexicalEntry>
         </LexicalEntries>
