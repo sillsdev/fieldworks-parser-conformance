@@ -679,7 +679,8 @@ failures, in place of `failure`:
   not asserted either. A test case author does not write them and a runner does not compare them.
 - **First failure only.** The reference's validity checks short-circuit, so an engine promises only the first
   failing check of a derivation. A row therefore pins one derivation: `expect` must name an allomorph for every
-  morph, and the test case must not make two derivations of those allomorphs possible.
+  morph, and the test case must not make two derivations of those allomorphs possible. `failure_any_of` does not
+  relax this: it lists the first failures the row accepts for that one derivation.
 
 ### How a runner reports it
 
