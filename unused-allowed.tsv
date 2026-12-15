@@ -3,7 +3,7 @@
 # reached now or gone fails too (delete it). Which kinds are checked, and how, is in the docstring of scripts/check_unused.py.
 # A reason that starts "LEFTOVER" is not a defence: it records an element nobody has yet shown to be deliberate, so the check could
 # be switched on without fixing any fixture. Resolve each by deleting the element from grammar.xml (then delete its row) or by
-# replacing the reason with why it stays. Deliberate rows say why. The LEFTOVER rows were cleared in waves under fpc#167 (the last in wave 3); the fpc#198 Allomorph rows that carry the word are removal candidates pending the #74 pruning pass.
+# replacing the reason with why it stays. Deliberate rows say why. The LEFTOVER rows were cleared in waves under fpc#167 (the last in wave 3); the fpc#198 Allomorph rows were resolved in the #74 final pass (18 + 8 removed, 11 kept because deleting one moves a row).
 edge-cases/alias-output-with-features	SegmentDefinition	cT_literal	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
 edge-cases/alias-output-with-features	SegmentDefinition	cT_singleton	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
 edge-cases/bad-data-rule-node-skipped-segment	FeatureNaturalClass	any	The empty Any class HCLoader writes into every language; the cell merge restricts it to its cell's value, so it is no longer the empty shape the unused check skips, and no rule, environment or shape names it.
