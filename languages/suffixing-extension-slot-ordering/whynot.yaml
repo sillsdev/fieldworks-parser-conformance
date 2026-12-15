@@ -1,0 +1,35 @@
+# Why-not sidecar (PROTOCOL.md section 11). Rows are produced by hc-whynot (Machine tag fpc-ref-bdf15c13,
+# `hc-whynot why-not <grammar.xml> <queries.jsonl> <out.jsonl>`) and read against grammar.xml.
+rows:
+  - word: wamwi
+    note: >-
+      WAM is num=sg and the -wi subrule of mrFormAgree requires num=pl, so the subrule's required head feature
+      clashes with the word.
+    status: asserted
+    expect:
+      - { morpheme: WAM, allomorph: aWam }
+      - { morpheme: FORMAGREE, allomorph: subFormAgree2 }
+    result: rejected
+    failure:
+      kind: feature_clash
+      hc_reason: RequiredSyntacticFeatureStruct
+      features:
+        - { path: head/featNum, required: pl, actual: sg }
+      morphs:
+        - { morpheme: FORMAGREE, allomorph: subFormAgree2 }
+  - word: wimwa
+    note: >-
+      WIM carries no num and the -wa subrule requires num=sg, so the requirement is unmet (the word's value is
+      unspecified).
+    status: asserted
+    expect:
+      - { morpheme: WIM, allomorph: aWim }
+      - { morpheme: FORMAGREE, allomorph: subFormAgree1 }
+    result: rejected
+    failure:
+      kind: feature_clash
+      hc_reason: RequiredSyntacticFeatureStruct
+      features:
+        - { path: head/featNum, required: sg, actual: "(unspecified)" }
+      morphs:
+        - { morpheme: FORMAGREE, allomorph: subFormAgree1 }

@@ -1,0 +1,17 @@
+# Why-not sidecar (PROTOCOL.md section 11). Rows are produced by hc-whynot (Machine tag fpc-ref-bdf15c13,
+# `hc-whynot why-not <grammar.xml> <queries.jsonl> <out.jsonl>`) and read against grammar.xml.
+rows:
+  - word: àxå
+    note: >-
+      ORD_ff asked for its environment-restricted allomorph aKit0_ff, bare. The allomorph requires a following s
+      and a bare word has none, so the first failure is its own environment.
+    status: asserted
+    expect:
+      - { morpheme: ORD_ff, allomorph: aKit0_ff }
+    result: rejected
+    failure:
+      kind: environment_unmet
+      hc_reason: Environments
+      environment: { allomorph_id: aKit0_ff }
+      morphs:
+        - { morpheme: ORD_ff, allomorph: aKit0_ff }
