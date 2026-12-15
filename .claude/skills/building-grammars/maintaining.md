@@ -42,8 +42,10 @@ them. Read the grammars, not a line count.
 5. **Detection.** For each bug a member detects, the survivor still fails on the bug build; each member's
    behaviour labels are carried over. A member that cannot be shown stays out.
 6. Carry over notes, citations and exceptions (re-keyed to the survivor).
-7. Remove the absorbed directories, append one `docs/renames.tsv` line per absorbed id, run the checks.
-8. The commit body carries the cell map, the replay and detection results, the test case and word counts before
+7. Run the consumer grep of Retire item 6 for each absorbed id; a consumer test that loads one blocks the fold until the
+   survivor carries its behaviours or the consumer agrees.
+8. Remove the absorbed directories, append one `docs/renames.tsv` line per absorbed id, run the checks.
+9. The commit body carries the cell map, the replay and detection results, the test case and word counts before
    and after, and the changed-result table. A merge with a `docs/grammars.md` bullet, the counts in README.md and
    `docs/grammars.md`, and the tier table (`python3 scripts/tiers.py --write`) updated passes `suite.py check`.
 
@@ -93,13 +95,14 @@ Retire (or merge) a test case only when each of these is checked and written in 
 3. It is not a language profile, unless the owner decided to retire it.
 4. If a C# code path is unique to it, the commit gives the reason the path is incidental.
 5. A named test case covers what it detected (this is `covered_by`).
-6. No consumer test loads it. Before retiring or merging a test case, grep the consumer repositories for its id: PanGloss
-   (`rust/**/tests`, fixtures and goldens) and Machine (`tests/`). A consumer test that loads the grammar blocks the
-   retirement unless the covering test case carries the same behaviours, shown by that test passing on it, or the consumer
-   lead agrees first. Example: `edge-cases/strrep-rewrite-unapplication` was retired in wave-2026-12-15 (covered_by
-   `edge-cases/featureless-target`) although three PanGloss gate tests in `pg-parse/tests/conformance_fixtures_gate.rs`
-   load it (provisional-literal membership change, named-class exclusion, vacuous unapplication refused); the covering case
-   did not carry those behaviours, and it was restored in wave-2026-12-15-2.
+6. No consumer test loads it. Before retiring or merging, check each retired or absorbed id against the consumers. In a
+   PanGloss checkout at its `origin/main`, run `git grep -n '<name>' origin/main -- 'rust/**/tests' 'rust/**/fixtures'`, and in a
+   Machine checkout `git grep -n '<name>' origin/main -- tests/`, where `<name>` is the bare directory name and then
+   `edge-cases/<name>` (or `languages/<name>`). A consumer test that loads the grammar blocks the retirement unless the
+   covering test case carries the same behaviours, shown by that test passing on it, or the consumer lead agrees first.
+   Example: `edge-cases/strrep-rewrite-unapplication` was retired in wave-2026-12-15 (covered_by `edge-cases/featureless-target`)
+   although three PanGloss gate tests in `pg-parse/tests/conformance_fixtures_gate.rs` load it; the covering case did not
+   carry those behaviours, and it was restored in wave-2026-12-15-2.
 
 Then remove the directory, append its `docs/renames.tsv` line, run the checks.
 
