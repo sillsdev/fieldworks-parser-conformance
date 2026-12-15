@@ -22,9 +22,15 @@ The reference commit may be an unmerged Machine commit, provided that:
 - A single pin means a bump is one-line and reviewable; no result header names a different build.
 - Risk: an unreachable commit invalidates every result at once, hence the tag requirement. A stale pin after merge
   is bounded to one wave by the re-point rule.
-- Today: `reference.commit` holds `ba6dfa106` and CI builds it. It is the only recorded build: `PROVENANCE.md` and the per-test-case
+- At writing: `reference.commit` held `ba6dfa106` and CI builds it. It is the only recorded build: `PROVENANCE.md` and the per-test-case
   `# oracle-provenance:` headers are gone. The tag in sillsdev/machine and the "one wave" re-point are owner discipline, not
   checked by a script.
+
+## Register of unmerged commits in the reference
+
+| Reference | Tag | Carries | Moves back to master when |
+|---|---|---|---|
+| `827990e3a832427e467dfcec44f22402c5094414` (2026-12-15) | `fpc-ref-827990e3` | `fpc-ref-bdf15c13` (f710360185 plus hc-whynot, sillsdev/machine#651), the hc-whynot follow-ups master already holds (`6ace09b5` to `602b9d28`, seven commits), and sillsdev/machine#696 (`hc-whynot allomorph-use`, head `dbe8821b`) | Machine merges #696 and a master commit holds the hc-whynot code; re-point within one wave (fpc#198) |
 
 ## Alternatives considered
 

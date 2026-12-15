@@ -43,8 +43,8 @@ allomorph dead, so this runs `hc-whynot allomorph-use` (sillsdev/machine#696, in
 test case's expanded words, with the test case's `morpher` MaxRoots and GuessRoots, and reports the allomorphs it lists as
 `unused` (no word parses through them, none is blocked by them, none is rejected by them). `rejected_only` is a weak signal
 and is not reported. A word that threw, or an allomorph with no grammar-file id (the tool's exit code 3), fails the run
-instead of reporting hits. Allow-list rows of kind Allomorph are checked only in this mode (fpc#198). Example, from a
-machine build at the reference: `HC_WHYNOT="dotnet <machine>/src/SIL.Machine.Morphology.HermitCrab.WhyNot/bin/Release/net10.0/hc-whynot.dll" python3 scripts/check_unused.py`.
+instead of reporting hits. Allow-list rows of kind Allomorph are checked only in this mode (fpc#198). Only the test cases whose allomorphs are in the allow-list are settled so far (fpc#198: disjunctive-recheck, compound-member-stated-plural); pass `--cases <id>,<id>` to check those. Example, from a
+machine build at the reference: `HC_WHYNOT="dotnet <machine>/src/SIL.Machine.Morphology.HermitCrab.WhyNot/bin/Release/net10.0/hc-whynot.dll" python3 scripts/check_unused.py --cases edge-cases/disjunctive-recheck,edge-cases/compound-member-stated-plural`.
 Without the command the allomorph step is skipped, so CI is unaffected.
 """
 import json
@@ -182,12 +182,12 @@ def problems_for(found: set, listed: dict) -> list:
     return problems
 
 
-def allomorph_hits(command: str, root: Path = ROOT) -> set:
+def allomorph_hits(command: str, root: Path = ROOT, only: tuple = ()) -> set:
     """{(fixture id, "Allomorph", id)} that `hc-whynot allomorph-use` lists as unused; exits on a run it cannot trust."""
     found = set()
     for directory in fixture_dirs(root):
         data = load_words(directory / "words.yaml")
-        if data.get("expect_crash"):
+        if data.get("expect_crash") or (only and fixture_id(directory, root) not in only):
             continue
         words = [w["word"] for w in expand_words(data)] + [w["word"] for v in data.get("variants") or [] for w in v["words"]]
         options = []
@@ -202,7 +202,7 @@ def allomorph_hits(command: str, root: Path = ROOT) -> set:
                                                          str(out)] + options, capture_output=True, text=True)
             if run.returncode != 0 or not out.exists():
                 raise SystemExit(f"{fixture_id(directory, root)}: allomorph-use exit {run.returncode}; unused cannot be trusted\n{run.stderr}")
-            found |= {(fixture_id(directory, root), ALLOMORPH, a) for a in json.loads(out.read_text(encoding="utf-8"))["unused"]}
+            found |= {(fixture_id(directory, root), ALLOMORPH, a) for a in (u["allomorph"] for u in json.loads(out.read_text(encoding="utf-8"))["unused"])}
     return found
 
 
@@ -210,10 +210,12 @@ def main(argv=()) -> int:
     command = os.environ.get("HC_WHYNOT", "")
     if "--allomorphs" in argv:
         command = argv[argv.index("--allomorphs") + 1]
+    only = tuple(argv[argv.index("--cases") + 1].split(",")) if "--cases" in argv else ()
     listed = allowed()
     found = hits()
     if command:
-        found |= allomorph_hits(command)
+        found |= allomorph_hits(command, ROOT, only)
+        listed = {k: v for k, v in listed.items() if k[1] != ALLOMORPH or not only or k[0] in only}
     else:
         listed = {k: v for k, v in listed.items() if k[1] != ALLOMORPH}
     problems = problems_for(found, listed)
