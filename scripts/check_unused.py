@@ -37,9 +37,23 @@ entry is never reported (the reference defect that makes the row is why no recor
 unused-allowed.tsv lists the hits left on purpose: fixture id, element kind, element id, reason (tab separated). A hit not
 listed fails; a listed row whose element is reached now, or gone, fails (delete the row). A reason starting "LEFTOVER" is
 a real leftover recorded for a later cleanup wave, not a deliberate decoy. Needs PyYAML.
+
+Allomorphs (optional, `--allomorphs <hc-whynot command>` or the HC_WHYNOT environment variable): a text scan cannot prove an
+allomorph dead, so this runs `hc-whynot allomorph-use` (sillsdev/machine#696, in the reference build that carries it) over each
+test case's expanded words, with the test case's `morpher` MaxRoots and GuessRoots, and reports the allomorphs it lists as
+`unused` (no word parses through them, none is blocked by them, none is rejected by them). `rejected_only` is a weak signal
+and is not reported. A word that threw, or an allomorph with no grammar-file id (the tool's exit code 3), fails the run
+instead of reporting hits. Allow-list rows of kind Allomorph are checked only in this mode (fpc#198). Example, from a
+machine build at the reference: `HC_WHYNOT="dotnet <machine>/src/SIL.Machine.Morphology.HermitCrab.WhyNot/bin/Release/net10.0/hc-whynot.dll" python3 scripts/check_unused.py`.
+Without the command the allomorph step is skipped, so CI is unaffected.
 """
+import json
+import os
 import re
+import shlex
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -50,6 +64,7 @@ ID_ONLY = ("PartOfSpeech", "SymbolicFeature", "ComplexFeature", "Symbol", "Morph
            "StemName", "FeatureNaturalClass", "SegmentNaturalClass", "Family", "SyntacticRule", "VariableFeature")
 TEXT_REACHED = ("SegmentDefinition", "BoundaryDefinition")
 KINDS = ID_ONLY + TEXT_REACHED + ("LexicalEntry",)
+ALLOMORPH = "Allomorph"
 
 
 def idref_attributes(root: Path = ROOT) -> dict:
@@ -148,7 +163,7 @@ def allowed(root: Path = ROOT) -> dict:
         columns = [c.strip() for c in line.split("\t")]
         if len(columns) != 4 or not all(columns):
             raise SystemExit(f"{ALLOWED}:{number}: expected fixture, kind, id and reason separated by tabs")
-        if columns[1] not in KINDS:
+        if columns[1] not in KINDS + (ALLOMORPH,):
             raise SystemExit(f"{ALLOWED}:{number}: kind {columns[1]!r} is not one of {', '.join(KINDS)}")
         found[tuple(columns[:3])] = columns[3]
     return found
@@ -167,9 +182,41 @@ def problems_for(found: set, listed: dict) -> list:
     return problems
 
 
-def main() -> int:
+def allomorph_hits(command: str, root: Path = ROOT) -> set:
+    """{(fixture id, "Allomorph", id)} that `hc-whynot allomorph-use` lists as unused; exits on a run it cannot trust."""
+    found = set()
+    for directory in fixture_dirs(root):
+        data = load_words(directory / "words.yaml")
+        if data.get("expect_crash"):
+            continue
+        words = [w["word"] for w in expand_words(data)] + [w["word"] for v in data.get("variants") or [] for w in v["words"]]
+        options = []
+        if data.get("morpher", {}).get("MaxRoots"):
+            options += ["--max-roots", str(data["morpher"]["MaxRoots"])]
+        if data.get("morpher", {}).get("GuessRoots"):
+            options.append("--guess-roots")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "words.txt").write_text("\n".join(words) + "\n", encoding="utf-8")
+            out = Path(tmp) / "use.json"
+            run = subprocess.run(shlex.split(command) + ["allomorph-use", str(directory / "grammar.xml"), str(Path(tmp) / "words.txt"),
+                                                         str(out)] + options, capture_output=True, text=True)
+            if run.returncode != 0 or not out.exists():
+                raise SystemExit(f"{fixture_id(directory, root)}: allomorph-use exit {run.returncode}; unused cannot be trusted\n{run.stderr}")
+            found |= {(fixture_id(directory, root), ALLOMORPH, a) for a in json.loads(out.read_text(encoding="utf-8"))["unused"]}
+    return found
+
+
+def main(argv=()) -> int:
+    command = os.environ.get("HC_WHYNOT", "")
+    if "--allomorphs" in argv:
+        command = argv[argv.index("--allomorphs") + 1]
+    listed = allowed()
     found = hits()
-    problems = problems_for(found, allowed())
+    if command:
+        found |= allomorph_hits(command)
+    else:
+        listed = {k: v for k, v in listed.items() if k[1] != ALLOMORPH}
+    problems = problems_for(found, listed)
     for problem in problems:
         print(problem)
     print(f"unused elements: {len(found)} hits, {len(problems)} problems")
@@ -177,4 +224,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
