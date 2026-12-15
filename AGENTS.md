@@ -16,6 +16,7 @@ proposing a change to either.
 - Adding or extending test cases goes straight to `main` after the checks in section 4 pass.
 - Merges, retirements, renames and changes to the file format or to PROTOCOL.md go through a pull request that has a
   sonnet-reviewer LAND verdict before it merges.
+- The conformance lead owns the Machine conformance tools (hc-conformance, hc-whynot): it files and updates their pull requests and never merges them; Machine maintainers merge.
 
 ## 1. The rule
 
