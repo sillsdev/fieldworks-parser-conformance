@@ -120,6 +120,7 @@ own copy; none of these files is read from a checkout of this repository.
 | `double-listed-allowed.tsv` | a test case still lists a rule on its stratum and in a template slot because slot-only would make its FieldWorks witness stale until the witness is regenerated (add a row with the reason and the issue; `scripts/check_double_listed.py`, fpc#205, fpc#207), or it no longer does (delete the row). FieldWorks writes slot-only for a slotted inflectional affix. |
 | `constructs.txt`, `labels.tsv` | a word needs a behaviour no existing label names: add a child line to `labels.tsv` (with the labels you checked it against), or a construct to `constructs.txt` only when no parent fits. Every word must carry a label. |
 | `fieldworks-writable-shapes.tsv` | the loader census changes (section 1). |
+| `fieldworks-witness-refusals.tsv` | a test case has no FieldWorks witness: add a row with the `author` refusal; a case gains a witness: delete its row (`scripts/check_fwdata.py`). |
 | `reference.commit` | the reference engine build changes (ADR 0003). |
 
 ### 2d. Tools outside the checks
