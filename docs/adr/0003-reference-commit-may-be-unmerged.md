@@ -32,6 +32,8 @@ The reference commit may be an unmerged Machine commit, provided that:
 |---|---|---|---|
 | `827990e3a832427e467dfcec44f22402c5094414` (2026-12-15) | `fpc-ref-827990e3` | `fpc-ref-bdf15c13` (f710360185 plus hc-whynot, sillsdev/machine#651), the hc-whynot follow-ups master already holds (`6ace09b5` to `602b9d28`, seven commits), and sillsdev/machine#696 (`hc-whynot allomorph-use`, head `dbe8821b`) | Machine merges #696 and a master commit holds the hc-whynot code; re-point within one wave (fpc#198) |
 
+The tag `fpc-ref-827990e3` carries rebased copies of the master commits `6ace09b5` to `602b9d28` (patch-identical, so their hashes in the tag differ) and of #696 (head `dbe8821b` as filed; `827990e3` in the tag, which differs from the PR's current head).
+
 ## Alternatives considered
 
 - **Pin to master only.** Rejected: master lacks the fixes the suite depends on, and results would be unstable under parallelism.
