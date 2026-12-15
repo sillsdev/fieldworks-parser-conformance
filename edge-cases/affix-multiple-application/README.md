@@ -35,7 +35,7 @@ rule in analysis (`AnalysisAffixTemplateRule.CanApply`, `NonPartialRuleProhibite
 nothing between) is a reference no-parse whatever the cap, and is pinned as `expect_fail` (lead ruling 2026-12-14; motif#437
 item 2 stays open). A slot rule therefore reaches count 2 only as AGR, stratum rule, AGR.
 
-**PanGloss.** PanGloss#476 pins a slot-rule count as a no-op, so PanGloss may diverge on `katmuishmuishmu` (and `katmuishmu`).
+**PanGloss.** PanGloss applies the count on a template slot rule and on a Clitics-stratum rule, as the reference does: at 884c92f all words agree with no engine change.
 
 **Mutations** (cap changed on the grammar, every other word unchanged; run with `--propose` on the reference):
 
