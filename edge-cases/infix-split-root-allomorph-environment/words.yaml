@@ -238,35 +238,28 @@ words:
     exercises:
       - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: ðíùééïòêûëîì
-    note: '[cell circumfix] Disjunctive pair: the circumfix ua-...-ud has the subrule / V _ ... _ C and an elsewhere subrule / V _ only. Both neighbours hold around the whole circumfix (i of mi- before, k of -ke after), so the first subrule applies and blocks the elsewhere one: one analysis. Tested at each piece, the first subrule fails and leaves the elsewhere subrule unblocked, giving the same signature twice.'
+    note: '[cell circumfix] Disjunctive circumfix (rule mrCircE, circumfix ua-...-ud, four subrules from prefix and suffix allomorphs with and without an environment, the first / V _ ... _ C, the last none). Both neighbours hold around the whole circumfix (the i of mi-, the k of -ke), so the first subrule applies and blocks the three after it: one analysis. The reference reads the environment of each candidate subrule at each piece rather than around the whole circumfix, and gives no parse (sillsdev/machine#630); the build with the whole-span fix (7e5d5a64, 787d7600) gives the one analysis. status.yaml records the intended parse.'
     expect_fail: true
     exercises:
-      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
-      - Disjunctive allomorphs / free-fluctuation
+      - Disjunctive allomorphs / free-fluctuation > circumfix candidate environment read over the whole span
   - word: ðíùééïòêûëìî
-    note: '[cell circumfix] The right neighbour of the whole circumfix is e, not a consonant: the first subrule fails and the elsewhere subrule applies, one analysis. A near-miss for a reading of the right environment that stops at the suffix half.'
+    note: '[cell circumfix] The segment after the whole circumfix is e, not a consonant: the first subrule fails and the second (V _ only) applies, one analysis. Near-miss for a reading of the right environment that holds at the suffix half alone. The reference blocks every subrule here as well (sillsdev/machine#630); status.yaml records the intended parse.'
     expect_fail: true
     exercises:
-      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
-      - Disjunctive allomorphs / free-fluctuation
-  - word: ðíùééïòêûë
-    note: '[cell circumfix] Nothing follows the circumfix: the right environment has no consonant to match, so the first subrule fails and the elsewhere subrule applies, one analysis.'
-    expect_fail: true
-    exercises:
-      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
-      - Disjunctive allomorphs / free-fluctuation
+      - Disjunctive allomorphs / free-fluctuation > circumfix candidate environment read over the whole span
   - word: ñîùééïòêûëîì
-    note: '[cell circumfix] The left neighbour is k, not a vowel: both subrules carry the left environment, so neither applies and the word has no parse.'
+    note: '[cell circumfix] The segment before the whole circumfix is k, not a vowel: the first two subrules fail, the third (_ C only) holds because a consonant follows the circumfix, one analysis. The reference gives no parse (sillsdev/machine#630); status.yaml records the intended parse.'
     expect_fail: true
     exercises:
-      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
-      - Disjunctive allomorphs / free-fluctuation
+      - Disjunctive allomorphs / free-fluctuation > circumfix candidate environment read over the whole span
   - word: ùééïòêûë
-    note: '[cell circumfix] The disjunctive circumfix alone: nothing precedes it, so the left environment of both subrules fails and the word has no parse.'
-    expect_fail: true
+    note: '[cell circumfix] The disjunctive circumfix alone, a control: nothing precedes or follows it, every environment fails and the last subrule (no environment) applies. The reference agrees with the whole-span reading here.'
+    parses:
+      - signature: CIRCE_circumfix+ROOT_circumfix|ùééïòêûë
+        rules:
+          - mrCircE_circumfix
     exercises:
-      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
-      - Disjunctive allomorphs / free-fluctuation
+      - Disjunctive allomorphs / free-fluctuation > circumfix candidate environment read over the whole span
   - word: öôø
     note: '[cell selfcompound] Bare conditioned root: the environment / _ # holds because the root is word-final.'
     parses:

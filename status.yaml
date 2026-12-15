@@ -317,6 +317,30 @@ exceptions:
     affects: engine
     reason: "Cell circumfix (letters a→é, b→ê, d→ë, e→ì, i→í, k→î, l→ï, m→ð, n→ñ, o→ò, t→ó here, so the signatures and rows below spell them so). The reference gives no parse: it tests the circumfix's single Require environment (a vowel before ta-, a consonant after -od, merged by HCLoader.LoadCircumfixAffixProcessAllomorph) at each piece of the circumfix, where the stem edges are a vowel and a consonant the wrong way round (sillsdev/machine#630, open). The closed fix sillsdev/machine#631 (787d7600, merged onto ee4115cd and run) tests the whole circumfix, where both neighbours satisfy it, and gives PRE_circumfix+CIRC_circumfix+ROOT_circumfix+SUF_circumfix|ðíóééïòêòëîì. Whole-span semantics is the owner's ruling. generation-truth cannot confirm it: the reference's own synthesis applies the same per-piece test and generates no circumfix word. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
     intended: "PRE_circumfix+CIRC_circumfix+ROOT_circumfix+SUF_circumfix|ðíóééïòêòëîì"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "ðíùééïòêûëîì"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "Cell circumfix, rule mrCircE (letters a→é, b→ê, d→ë, e→ì, i→í, k→î, l→ï, m→ð, n→ñ, o→ò, t→ù here for the prefix half and o→û for the suffix half, so the signatures and rows below spell them so). A disjunctive circumfix: one entry whose prefix and suffix allomorphs, with and without an environment, give four subrules in the loader's order (HCLoader.LoadAffixProcessAllomorphs); the first subrule (V ... C) holds around the whole circumfix, applies and blocks the other three. The reference gives no parse: it reads each candidate's environment at each piece of the circumfix, where the halves see the stem edges, not the neighbours of the whole circumfix (sillsdev/machine#630, open). The build of 7e5d5a64 and 787d7600 on the reference gives PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ðíùééïòêûëîì. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ðíùééïòêûëîì"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "ðíùééïòêûëìî"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "Cell circumfix, rule mrCircE (letters a→é, b→ê, d→ë, e→ì, i→í, k→î, l→ï, m→ð, n→ñ, o→ò, t→ù here for the prefix half and o→û for the suffix half, so the signatures and rows below spell them so). A disjunctive circumfix: one entry whose prefix and suffix allomorphs, with and without an environment, give four subrules in the loader's order (HCLoader.LoadAffixProcessAllomorphs); the first subrule fails on the right neighbour e and the second (V _ only) applies. The reference gives no parse: it reads each candidate's environment at each piece of the circumfix, where the halves see the stem edges, not the neighbours of the whole circumfix (sillsdev/machine#630, open). The build of 7e5d5a64 and 787d7600 on the reference gives PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ðíùééïòêûëìî. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ðíùééïòêûëìî"
+  - case: edge-cases/infix-split-root-allomorph-environment
+    word: "ñîùééïòêûëîì"
+    kind: reference-defect
+    ref: "sillsdev/machine#630"
+    ref_type: issue
+    affects: engine
+    reason: "Cell circumfix, rule mrCircE (letters a→é, b→ê, d→ë, e→ì, i→í, k→î, l→ï, m→ð, n→ñ, o→ò, t→ù here for the prefix half and o→û for the suffix half, so the signatures and rows below spell them so). A disjunctive circumfix: one entry whose prefix and suffix allomorphs, with and without an environment, give four subrules in the loader's order (HCLoader.LoadAffixProcessAllomorphs); the first two subrules fail on the left neighbour k and the third (_ C only) applies. The reference gives no parse: it reads each candidate's environment at each piece of the circumfix, where the halves see the stem edges, not the neighbours of the whole circumfix (sillsdev/machine#630, open). The build of 7e5d5a64 and 787d7600 on the reference gives PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ñîùééïòêûëîì. Whole-span semantics is the owner's ruling. Owner ruling: https://github.com/sillsdev/machine/issues/630#issuecomment-7413395603"
+    intended: "PRE_circumfix+CIRCE_circumfix+ROOT_circumfix+SUF_circumfix|ñîùééïòêûëîì"
   - case: edge-cases/metathesis-deletion-restores-segment-between-switches
     word: "bgf"
     kind: reference-defect
