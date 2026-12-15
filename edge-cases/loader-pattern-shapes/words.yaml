@@ -32,7 +32,8 @@ language: N3-PatternShapes
 inspired_by: ["synthetic loader-semantics probe (not modeling any real language)"]
 sources:
   - "rust/parity-out/audit/phase2/C-loader-parity.md (Phase-2 audit C finding N3)"
-requires: []
+requires:
+- morpher-settings
 words:
   - word: bat
     note: >-
@@ -75,15 +76,40 @@ words:
   - word: bt
     note: >-
       G5 (code-coverage-driven): the second lexical entry's pattern "b([Vowel])t" makes the middle
-      position OPTIONAL in the LOADER's shape (the one CharacterDefinitionTable.GetShapeNodes
-      pattern-language branch N3 didn't already cover -- the loader itself runs this branch and
-      builds the optional-annotated shape node regardless of what happens next, so the loader code
-      is exercised either way). Reconciliation finding: at RUNTIME, root-allomorph analysis
-      matching does not actually honor the shape node's Optional annotation the way a phonological
-      environment match does -- "bt" gets zero parses rather than matching with the vowel position
-      skipped. Pinned as the real, verified oracle behavior, not the hand-derivation's original
-      guess (a genuine engine finding, not a fixture bug).
+      position OPTIONAL in the LOADER's shape (CharacterDefinitionTable.GetShapeNodes pattern-language
+      branch N3 didn't already cover); the loader keeps the Optional flag. The 0 parses come from the
+      root lookup, not from matching ignoring Optional: RootAllomorph.IsPattern is true for a shape with an
+      optional or iterative node, and Morpher.cs (L60-66) puts such an allomorph in the lexical-pattern
+      list, not the root trie. Only root guessing reads that list, so with guessing off (this run's
+      default) "bt" gets zero parses; with guessing on it is a guessed root (see the guess-roots
+      variant). Verified oracle behavior (a genuine engine finding, not a fixture bug).
     provenance: "G5 coverage sweep, CharacterDefinitionTable.GetShapeNodes optional-group '(...)' branch"
     expect_fail: true
     exercises:
       - "CharacterDefinitionTable pattern shapes: optional group / Kleene star"
+
+# Named-run expectations from the reference build (reference.commit), DOP 1. The run starts from engine defaults and sets only its own morpher block.
+variants:
+- name: guess-roots
+  morpher:
+    GuessRoots: true
+  words:
+  - word: bat
+    parses:
+    - signature: "|b[ae]t"
+      rules: []
+    note: 'Reference observation with GuessRoots = true: the lexical entry''s pattern also matches normally.'
+  - word: bet
+    parses:
+    - signature: "|b[ae]t"
+      rules: []
+    note: 'Reference observation with GuessRoots = true: the lexical entry''s pattern also matches normally.'
+  - word: bit
+    expect_skip: true
+    note: 'Reference observation with GuessRoots = true.'
+  - word: bt
+    parses:
+    - signature: "bt|bt"
+      rules: []
+      guess: true
+    note: 'Reference observation with GuessRoots = true. Root guessing is the only reader of the lexical-pattern list, so the optional-vowel pattern b([Vowel])t matches here and the root is a guessed one (the literal surface substring, not the entry); this is the FieldWorks default (HCParser GuessRoots true).'
