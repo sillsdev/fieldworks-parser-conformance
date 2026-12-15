@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>TemplatePoolSeparators</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posA"><Name>A</Name></PartOfSpeech>
+      <PartOfSpeech id="posB"><Name>B</Name></PartOfSpeech>
+      <PartOfSpeech id="posC"><Name>C</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="table1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="s_c0"><Representations><Representation>-</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_c1"><Representations><Representation>=</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_p"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_t"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_a"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_i"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_k"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_l"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_r"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_b"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_d"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_u"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_e"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_g"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_h"><Representations><Representation>h</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_j"><Representations><Representation>j</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_m"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_n"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_o"><Representations><Representation>o</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_y"><Representations><Representation>y</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_f"><Representations><Representation>f</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_v"><Representations><Representation>v</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_w"><Representations><Representation>w</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_x"><Representations><Representation>x</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_q"><Representations><Representation>q</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_z"><Representations><Representation>z</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_c"><Representations><Representation>c</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_s"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_ng"><Representations><Representation>ŋ</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_ny"><Representations><Representation>ñ</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <SegmentNaturalClass id="ncCB"><Name>CB</Name><Segment segment="s_b" /><Segment segment="s_d" /></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncVB"><Name>VB</Name><Segment segment="s_u" /><Segment segment="s_e" /></SegmentNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crAhf crAhl rdB">
+        <Name>Morphology</Name>
+        <MorphologicalRuleDefinitions>
+          <CompoundingRule id="crAhf" headPartsOfSpeech="posA" nonHeadPartsOfSpeech="posA" outputPartOfSpeech="posA">
+            <Name>compoundHeadFirst</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="h_crAhf"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="n_crAhf"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="h_crAhf" /><InsertSegments><PhoneticShape>-</PhoneticShape></InsertSegments><CopyFromInput index="n_crAhf" /></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crAhl" headPartsOfSpeech="posA" nonHeadPartsOfSpeech="posA" outputPartOfSpeech="posA">
+            <Name>compoundHeadLast</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="h_crAhl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="n_crAhl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="n_crAhl" /><InsertSegments><PhoneticShape>=</PhoneticShape></InsertSegments><CopyFromInput index="h_crAhl" /></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="rdB" requiredPartsOfSpeech="posB">
+            <Name>redupB</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_rdB">
+                <MorphologicalInput>
+                  <PhoneticSequence id="rd_c"><SimpleContext naturalClass="ncCB" /></PhoneticSequence>
+                  <PhoneticSequence id="rd_v"><SimpleContext naturalClass="ncVB" /></PhoneticSequence>
+                  <PhoneticSequence id="rd_r"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput redupMorphType="suffix"><CopyFromInput index="rd_c" /><CopyFromInput index="rd_v" /><CopyFromInput index="rd_r" /><CopyFromInput index="rd_c" /><CopyFromInput index="rd_v" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>REDB</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sA1" requiredPartsOfSpeech="posA">
+            <Name>A slot 1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sA1">
+                <MorphologicalInput><PhoneticSequence id="st_sA1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sA1" /><InsertSegments><PhoneticShape>k</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>A1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sA2" requiredPartsOfSpeech="posA">
+            <Name>A slot 2</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sA2">
+                <MorphologicalInput><PhoneticSequence id="st_sA2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sA2" /><InsertSegments><PhoneticShape>l</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>A2</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sA3" requiredPartsOfSpeech="posA">
+            <Name>A slot 3</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sA3">
+                <MorphologicalInput><PhoneticSequence id="st_sA3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sA3" /><InsertSegments><PhoneticShape>r</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>A3</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eA1" requiredPartsOfSpeech="posA">
+            <Name>A early 1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eA1">
+                <MorphologicalInput><PhoneticSequence id="st_eA1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eA1" /><InsertSegments><PhoneticShape>q</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eA2" requiredPartsOfSpeech="posA">
+            <Name>A early 2</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eA2">
+                <MorphologicalInput><PhoneticSequence id="st_eA2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eA2" /><InsertSegments><PhoneticShape>z</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E2</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eA3" requiredPartsOfSpeech="posA">
+            <Name>A early 3</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eA3">
+                <MorphologicalInput><PhoneticSequence id="st_eA3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eA3" /><InsertSegments><PhoneticShape>c</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E3</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eB1" requiredPartsOfSpeech="posB">
+            <Name>B early 1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eB1">
+                <MorphologicalInput><PhoneticSequence id="st_eB1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eB1" /><InsertSegments><PhoneticShape>s</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E4</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eB2" requiredPartsOfSpeech="posB">
+            <Name>B early 2</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eB2">
+                <MorphologicalInput><PhoneticSequence id="st_eB2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eB2" /><InsertSegments><PhoneticShape>ŋ</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E5</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="eB3" requiredPartsOfSpeech="posB">
+            <Name>B early 3</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_eB3">
+                <MorphologicalInput><PhoneticSequence id="st_eB3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_eB3" /><InsertSegments><PhoneticShape>ñ</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>E6</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sB1" requiredPartsOfSpeech="posB">
+            <Name>B slot 1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sB1">
+                <MorphologicalInput><PhoneticSequence id="st_sB1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sB1" /><InsertSegments><PhoneticShape>g</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>B1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sB2" requiredPartsOfSpeech="posB">
+            <Name>B slot 2</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sB2">
+                <MorphologicalInput><PhoneticSequence id="st_sB2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sB2" /><InsertSegments><PhoneticShape>h</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>B2</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sB3" requiredPartsOfSpeech="posB">
+            <Name>B slot 3</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sB3">
+                <MorphologicalInput><PhoneticSequence id="st_sB3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sB3" /><InsertSegments><PhoneticShape>j</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>B3</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sC1" requiredPartsOfSpeech="posC">
+            <Name>C slot 1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sC1">
+                <MorphologicalInput><PhoneticSequence id="st_sC1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sC1" /><InsertSegments><PhoneticShape>f</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>C1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sC2" requiredPartsOfSpeech="posC">
+            <Name>C slot 2</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sC2">
+                <MorphologicalInput><PhoneticSequence id="st_sC2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sC2" /><InsertSegments><PhoneticShape>v</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>C2</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="sC3" requiredPartsOfSpeech="posC">
+            <Name>C slot 3</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_sC3">
+                <MorphologicalInput><PhoneticSequence id="st_sC3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_sC3" /><InsertSegments><PhoneticShape>w</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>C3</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posA" final="false"><Name>tmplA0</Name><Slot optional="true" morphologicalRules="eA1"><Name>EA1</Name></Slot><Slot optional="true" morphologicalRules="eA2"><Name>EA2</Name></Slot><Slot optional="true" morphologicalRules="eA3"><Name>EA3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posB" final="false"><Name>tmplB0</Name><Slot optional="true" morphologicalRules="eB1"><Name>EB1</Name></Slot><Slot optional="true" morphologicalRules="eB2"><Name>EB2</Name></Slot><Slot optional="true" morphologicalRules="eB3"><Name>EB3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posA" final="true"><Name>tmplA</Name><Slot optional="true" morphologicalRules="sA1"><Name>A1</Name></Slot><Slot optional="true" morphologicalRules="sA2"><Name>A2</Name></Slot><Slot optional="true" morphologicalRules="sA3"><Name>A3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posB" final="true"><Name>tmplB</Name><Slot optional="true" morphologicalRules="sB1"><Name>B1</Name></Slot><Slot optional="true" morphologicalRules="sB2"><Name>B2</Name></Slot><Slot optional="true" morphologicalRules="sB3"><Name>B3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posC" final="true"><Name>tmplC</Name><Slot optional="true" morphologicalRules="sC1"><Name>C1</Name></Slot><Slot optional="true" morphologicalRules="sC2"><Name>C2</Name></Slot><Slot optional="true" morphologicalRules="sC3"><Name>C3</Name></Slot></AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="e_pata" partOfSpeech="posA">
+            <Allomorphs><Allomorph id="a_pata"><PhoneticShape>pata</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PATA</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_tipa" partOfSpeech="posA">
+            <Allomorphs><Allomorph id="a_tipa"><PhoneticShape>tipa</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TIPA</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_bude" partOfSpeech="posB">
+            <Allomorphs><Allomorph id="a_bude"><PhoneticShape>bude</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BUDE</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_debu" partOfSpeech="posB">
+            <Allomorphs><Allomorph id="a_debu"><PhoneticShape>debu</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>DEBU</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_mono" partOfSpeech="posC">
+            <Allomorphs><Allomorph id="a_mono"><PhoneticShape>mono</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MONO</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_nomy" partOfSpeech="posC">
+            <Allomorphs><Allomorph id="a_nomy"><PhoneticShape>nomy</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>NOMY</MorphemeId>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrEncC">
+        <Name>Clitics</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrEncC" requiredPartsOfSpeech="posC">
+            <Name>Enclitic C</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mrEncC">
+                <MorphologicalInput><PhoneticSequence id="st_enc"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_enc" /><InsertSegments><PhoneticShape>x</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ENC</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered">
+        <Name>Surface</Name>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

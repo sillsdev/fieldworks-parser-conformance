@@ -1,0 +1,218 @@
+# The expected rows are from the reference (hc-conformance --propose); nothing here was written from memory.
+# Three shapes the PanGloss screen template stage must accept or refuse: a word needs a template of three or more slots
+# somewhere in the grammar for the stage to exist, and each cell keeps one separator rule outside the template: a compounding
+# rule on both non-head sides (cell A), a suffixing reduplication rule (cell B), and an enclitic after a final template (cell C).
+language: TemplatePoolSeparators
+requires: []
+words:
+  - word: pata-tipa
+    note: >-
+      [cell A] Control: a head-first compound (non-head on the right), no template affix. The compounding rule is in the stratum's rule list, not in a template slot.
+    parses:
+      - signature: "PATA+TIPA|pata-tipa"
+        rules: ["crAhf"]
+        exercises: ["CompoundingRule > constituent order"]
+  - word: tipa=pata
+    note: >-
+      [cell A] Control: a head-last compound (non-head on the left), no template affix.
+    parses:
+      - signature: "TIPA+PATA|tipa=pata"
+        rules: ["crAhl"]
+        exercises: ["CompoundingRule > constituent order"]
+  - word: pataq-tipa
+    note: >-
+      [cell A] Detecting word: a non-final template slot on the head, then the head-first compound (non-head on the right), the separator rule between two passes.
+    parses:
+      - signature: "PATA+E1+TIPA|pataq-tipa"
+        rules: ["eA1", "crAhf"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: tipa=pataq
+    note: >-
+      [cell A] Detecting word: a non-final template slot on the head, then the head-last compound (non-head on the left).
+    parses:
+      - signature: "TIPA+PATA+E1|tipa=pataq"
+        rules: ["eA1", "crAhl"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: pataqz-tipak
+    note: >-
+      [cell A] Detecting word: two non-final slots, the head-first compound, then a final slot: template, separator, template.
+    parses:
+      - signature: "PATA+E1+E2+TIPA+A1|pataqz-tipak"
+        rules: ["eA1", "eA2", "crAhf", "sA1"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: tipa=pataqk
+    note: >-
+      [cell A] Detecting word: a non-final slot, the head-last compound, then a final slot.
+    parses:
+      - signature: "TIPA+PATA+E1+A1|tipa=pataqk"
+        rules: ["eA1", "crAhl", "sA1"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: pata-tipakr
+    note: >-
+      [cell A] Detecting word: the head-first compound, then two final slots with slot 2 skipped.
+    parses:
+      - signature: "PATA+TIPA+A1+A3|pata-tipakr"
+        rules: ["crAhf", "sA1", "sA3"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: tipa=patakr
+    note: >-
+      [cell A] Detecting word: the head-last compound, then two final slots with slot 2 skipped.
+    parses:
+      - signature: "TIPA+PATA+A1+A3|tipa=patakr"
+        rules: ["crAhl", "sA1", "sA3"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: pata-tipaq
+    note: >-
+      [cell A] Near miss: the affix sits on the non-head on the right of a head-first compound; the reference keeps only a bare-root non-head (AnalysisCompoundingRule.cs:66-70), so there is no parse.
+    expect_fail: true
+    exercises: ["CompoundingRule > non-head carries an affix"]
+  - word: tipaq=pata
+    note: >-
+      [cell A] Near miss: the affix sits on the non-head on the left of a head-last compound, so there is no parse.
+    expect_fail: true
+    exercises: ["CompoundingRule > non-head carries an affix"]
+  - word: patak-tipa
+    note: >-
+      [cell A] Near miss: a final-template slot before the compound; a final template ends the stem's affixation, so the compound cannot follow.
+    expect_fail: true
+    exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: pata-tipalk
+    note: >-
+      [cell A] Near miss: the final slots in the wrong order (slot 2 before slot 1) after the compound.
+    expect_fail: true
+    exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: pata-tipal
+    note: >-
+      [cell A] Control: the head-first compound, then final slot 2 alone.
+    parses:
+      - signature: "PATA+TIPA+A2|pata-tipal"
+        rules: ["crAhf", "sA2"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: pataqzc-tipa
+    note: >-
+      [cell A] Control: all three non-final slots on the head, then the head-first compound.
+    parses:
+      - signature: "PATA+E1+E2+E3+TIPA|pataqzc-tipa"
+        rules: ["eA1", "eA2", "eA3", "crAhf"]
+        exercises: ["CompoundingRule > feeds affixation"]
+  - word: budeghj
+    note: >-
+      [cell B] Control: all three final slots, no reduplication.
+    parses:
+      - signature: "BUDE+B1+B2+B3|budeghj"
+        rules: ["sB1", "sB2", "sB3"]
+        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: budesŋñbu
+    note: >-
+      [cell B] Control: all three non-final slots, then the reduplication.
+    parses:
+      - signature: "BUDE+E4+E5+E6+REDB|budesŋñbu"
+        rules: ["eB1", "eB2", "eB3", "rdB"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: nomyvx
+    note: >-
+      [cell C] Control: a second stem takes final slot 2, then the enclitic.
+    parses:
+      - signature: "NOMY+C2+ENC|nomyvx"
+        rules: ["sC2", "mrEncC"]
+        exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: budeg
+    note: >-
+      [cell B] Control: a final slot on the stem, no reduplication.
+    parses:
+      - signature: "BUDE+B1|budeg"
+        rules: ["sB1"]
+        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: budebu
+    note: >-
+      [cell B] Control: the suffixing reduplication (copy the first consonant and vowel after the stem) with no template affix.
+    parses:
+      - signature: "BUDE+REDB|budebu"
+        rules: ["rdB"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: debude
+    note: >-
+      [cell B] Control: the reduplication on a second stem.
+    parses:
+      - signature: "DEBU+REDB|debude"
+        rules: ["rdB"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budesbu
+    note: >-
+      [cell B] Detecting word: a non-final slot, then the suffixing reduplication; the copy is of the stem's first syllable, so the early affix is inside the base.
+    parses:
+      - signature: "BUDE+E4+REDB|budesbu"
+        rules: ["eB1", "rdB"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budebug
+    note: >-
+      [cell B] Detecting word: the suffixing reduplication, then a final slot.
+    parses:
+      - signature: "BUDE+REDB+B1|budebug"
+        rules: ["rdB", "sB1"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budesbug
+    note: >-
+      [cell B] Detecting word: a non-final slot, the suffixing reduplication, then a final slot: template, separator, template.
+    parses:
+      - signature: "BUDE+E4+REDB+B1|budesbug"
+        rules: ["eB1", "rdB", "sB1"]
+        exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budegbu
+    note: >-
+      [cell B] Near miss: the reduplication after a final slot; the final template closes affixation, so there is no parse.
+    expect_fail: true
+    exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budebubu
+    note: >-
+      [cell B] Near miss: the reduplication twice; the rule applies once, so there is no parse.
+    expect_fail: true
+    exercises: ["AffixProcessRule: reduplication (ReduplicationHint)"]
+  - word: budegs
+    note: >-
+      [cell B] Near miss: a non-final slot after a final slot, so there is no parse.
+    expect_fail: true
+    exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: monox
+    note: >-
+      [cell C] Control: the enclitic on a stem with no template affix.
+    parses:
+      - signature: "MONO+ENC|monox"
+        rules: ["mrEncC"]
+        exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: monofx
+    note: >-
+      [cell C] Detecting word: a final-template slot, then the enclitic (a rule outside the template, in the Clitics stratum).
+    parses:
+      - signature: "MONO+C1+ENC|monofx"
+        rules: ["sC1", "mrEncC"]
+        exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: monofvwx
+    note: >-
+      [cell C] Detecting word: all three final slots, then the enclitic.
+    parses:
+      - signature: "MONO+C1+C2+C3+ENC|monofvwx"
+        rules: ["sC1", "sC2", "sC3", "mrEncC"]
+        exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: monofvw
+    note: >-
+      [cell C] Control: all three final slots, no enclitic.
+    parses:
+      - signature: "MONO+C1+C2+C3|monofvw"
+        rules: ["sC1", "sC2", "sC3"]
+        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: monoxf
+    note: >-
+      [cell C] Near miss: a final-template slot after the enclitic, so there is no parse.
+    expect_fail: true
+    exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: monovf
+    note: >-
+      [cell C] Near miss: the final slots in the wrong order (slot 2 before slot 1), so there is no parse.
+    expect_fail: true
+    exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: monoxx
+    note: >-
+      [cell C] Near miss: the enclitic twice, so there is no parse.
+    expect_fail: true
+    exercises: ["Clitic rules (Clitics stratum) after a final template"]
