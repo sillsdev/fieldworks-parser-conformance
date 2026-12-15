@@ -736,7 +736,7 @@ The suite defines the runner output and the sidecar, and nothing else.
 - Extra output fields are ignored.
 - A row becomes `asserted` only after the reference engine's own why-not output has been produced and read
   against the grammar by a person or a reviewer agent, with equal weight. Record the build in the
-  test case's `words.yaml` header.
+  `whynot.yaml` header, not in `words.yaml`, whose edit would change the manifest hash and move consumers' pins.
 
 ## 12. Exceptions: `status.yaml`
 
