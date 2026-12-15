@@ -45,13 +45,19 @@
         "status": { "enum": ["pending", "asserted"] },
         "expect": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/morphRef" } },
         "result": { "enum": ["accepted", "rejected"] },
-        "failure": { "$ref": "#/$defs/failure" }
+        "failure": { "$ref": "#/$defs/failure" },
+        "failure_any_of": {
+          "description": "The row must fail in at least one of these ways. Each entry has the shape of failure. An alternative to failure: a rejected row carries exactly one of the two.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/failure" }
+        }
       },
       "allOf": [
         {
           "if": { "properties": { "result": { "const": "rejected" } }, "required": ["result"] },
-          "then": { "required": ["failure"] },
-          "else": { "not": { "required": ["failure"] } }
+          "then": { "oneOf": [{ "required": ["failure"] }, { "required": ["failure_any_of"] }] },
+          "else": { "not": { "anyOf": [{ "required": ["failure"] }, { "required": ["failure_any_of"] }] } }
         }
       ]
     },

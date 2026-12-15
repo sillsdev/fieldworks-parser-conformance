@@ -614,6 +614,9 @@ produces; a why-not row says why one named derivation is not among the results. 
 it names only ids that appear in `grammar.xml` and the reference's `FailureReason` spellings, which any
 engine can map its own diagnostics onto.
 
+Why-not rows are opt-in. They belong to test cases about where and why a rule applies or is blocked:
+environments, blocking, disjunctive allomorphs and co-occurrence. A word that fails to parse does not need one.
+
 ### Where it lives: the `whynot.yaml` sidecar
 
 A test case may carry `whynot.yaml` next to `words.yaml`. It is a sidecar, not a `words.yaml` key, because a
@@ -629,10 +632,22 @@ rows:
       - { morpheme: TA, allomorph: subTa }
       - { morpheme: DA, allomorph: aDa }
     result: rejected                # accepted | rejected
-    failure:                        # present exactly when result is rejected
+    failure:                        # a rejected row has exactly one of failure and failure_any_of
       kind: adhoc_prohibition
       hc_reason: AllomorphCoOccurrenceRules
       morphs: [ { morpheme: TA, allomorph: subTa }, { morpheme: DA, allomorph: aDa } ]
+```
+
+A row may say that the word has to fail in one of several ways. It then carries `failure_any_of`, a list of
+failures, in place of `failure`:
+
+```yaml
+    result: rejected
+    failure_any_of:                 # instead of failure: at least one of these
+      - { kind: environment_unmet, hc_reason: Environments, environment: { allomorph_id: aDa } }
+      - kind: adhoc_prohibition
+        hc_reason: AllomorphCoOccurrenceRules
+        morphs: [ { morpheme: TA, allomorph: subTa }, { morpheme: DA, allomorph: aDa } ]
 ```
 
 - **Ids.** Each morph is `{morpheme, allomorph}`: the `MorphemeId` text and the allomorph (or morphological
@@ -640,6 +655,7 @@ rows:
   are optional FieldWorks identifiers for a caller that holds the FieldWorks model; they never appear in
   `grammar.xml`, are not checked against it and are not compared. In `failure.morphs` only, `allomorph` may be
   omitted on the partner of a `MorphemeCoOccurrenceRules` failure (see below); `expect` entries always carry it.
+  The checker resolves the ids of every `failure_any_of` entry too.
 - **Kinds.** A test case asserts only the four kinds every engine reports from the reference's own failure events
   (`hc_reported`): `environment_unmet`, `adhoc_prohibition`, `stem_name`, `feature_clash`. An engine may report
   other kinds (slot order, surface mismatch, engine-specific reasons); they have no test case and no comparison.
@@ -712,12 +728,13 @@ The suite defines the runner output and the sidecar, and nothing else.
   matches (a deep subset: `hc_reason` equal; `morphs` as an ordered list; `environment` and `stem_name` as values;
   `features` as a set of entries). A field the row omits is not compared, and neither is a sub-field it omits: an
   `environment` without `index` is compared on `allomorph_id` alone, and a `morphs` entry without `allomorph` is
-  compared on `morpheme` alone.
+  compared on `morpheme` alone. A row with `failure_any_of` passes when `result` is `rejected` and the output
+  failure matches at least one entry by that rule. Each entry keeps the kind limit above.
 - Output `unknown` fails any asserted row, but is reported distinctly, as an engine limitation and not as a
   wrong answer.
 - Extra output fields are ignored.
 - A row becomes `asserted` only after the reference engine's own why-not output has been produced and read
-  against the grammar by a person, as for parse rows (AGENTS.md section 2, step 3). Record the build in the
+  against the grammar by a person or a reviewer agent, with equal weight. Record the build in the
   test case's `words.yaml` header.
 
 ## 12. Exceptions: `status.yaml`

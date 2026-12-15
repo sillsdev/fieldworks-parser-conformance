@@ -17,6 +17,16 @@ except ImportError:
     sys.exit("jsonschema is required: pip install -r scripts/requirements.txt")
 
 
+def morph_problems(where, ref, ids, morphemes) -> list:
+    """Ids of one morph that grammar.xml does not hold."""
+    problems = []
+    if ref["morpheme"] not in morphemes:
+        problems.append(f"{where}: morpheme {ref['morpheme']!r} is not a MorphemeId in grammar.xml")
+    if ref["allomorph"] not in ids:
+        problems.append(f"{where}: allomorph {ref['allomorph']!r} is not an id in grammar.xml")
+    return problems
+
+
 def whynot_problems(directory, validator, words) -> list:
     """Validate an optional whynot.yaml: schema, ids that exist in grammar.xml, and words that exist."""
     path = directory / "whynot.yaml"
@@ -40,15 +50,15 @@ def whynot_problems(directory, validator, words) -> list:
             problems.append(f"{where}: not a word of words.yaml")
         elif listed[row["word"]].get("expect_skip"):
             problems.append(f"{where}: a skipped word cannot carry a why-not row")
-        failure = row.get("failure", {})
-        for ref in list(row["expect"]) + list(failure.get("morphs", [])):
-            if ref["morpheme"] not in morphemes:
-                problems.append(f"{where}: morpheme {ref['morpheme']!r} is not a MorphemeId in grammar.xml")
-            if ref["allomorph"] not in ids:
-                problems.append(f"{where}: allomorph {ref['allomorph']!r} is not an id in grammar.xml")
-        environment = failure.get("environment")
-        if environment and environment["allomorph_id"] not in ids:
-            problems.append(f"{where}: environment allomorph {environment['allomorph_id']!r} is not an id in grammar.xml")
+        failures = [row["failure"]] if "failure" in row else row.get("failure_any_of", [])
+        for ref in row["expect"]:
+            problems += morph_problems(where, ref, ids, morphemes)
+        for failure in failures:
+            for ref in failure.get("morphs", []):
+                problems += morph_problems(where, ref, ids, morphemes)
+            environment = failure.get("environment")
+            if environment and environment["allomorph_id"] not in ids:
+                problems.append(f"{where}: environment allomorph {environment['allomorph_id']!r} is not an id in grammar.xml")
     return problems
 
 
