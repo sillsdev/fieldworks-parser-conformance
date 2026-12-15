@@ -41,6 +41,10 @@ _Avoid_: divergence (unqualified)
 The answer the reference should give for a word where it has a reference defect; consumers are graded against it.
 _Avoid_: expected result (that is the reference's actual output), fixed answer
 
+**Why-not row**:
+A row stating the reason the reference gives for rejecting a named intended analysis of a word. Until a runner checks it against the reference, it is pending and counts as no coverage.
+_Avoid_: failure reason (that is the engine's term for one cause), diagnosis
+
 **Ruling**:
 The owner's statement, posted on the upstream issue, that picks the intended answer where more than one behaviour is defensible.
 _Avoid_: decision (unqualified), verdict
