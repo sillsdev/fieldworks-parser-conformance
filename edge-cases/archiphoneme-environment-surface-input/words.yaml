@@ -1,28 +1,60 @@
 language: ArchiphonemeEnvironmentSurfaceInput
-inspired_by: ["Indonesian meN- (an archiphoneme N filled by place assimilation); synthetic, not modeling the language"]
-sources: ["sillsdev/machine#648 review"]
-requires: [phonology]
+inspired_by:
+  - Indonesian meN- (an archiphoneme N filled by place assimilation); synthetic, not modeling the language
+  - archiphoneme-environment-surface-input; synthetic, not modeling a language
+sources:
+  - sillsdev/machine#648 review
+  - sillsdev/PanGloss#634
+requires:
+  - phonology
 words:
   - word: mpa
-    note: >-
-      Control. Rule prM fills the archiphoneme N of the prefix N- with m before p, and the root pa, which needs a
-      labial segment on its left, finds it.
+    note: '[cell base] Control. Rule prM fills the archiphoneme N of the prefix N- with m before p, and the root pa, which needs a labial segment on its left, finds it.'
     parses:
-      - signature: "N+PA|[mN][ap][kapt]"
+      - signature: N+PA|[mN][ap][kapt]
         gloss: N-pa
-        rules: [mrN, prM]
-        exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+        rules:
+          - mrN
+          - prM
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
   - word: nta
-    note: >-
-      Control. Rule prN fills N with n before t, which is not labial, so the root ta cannot follow.
+    note: '[cell base] Control. Rule prN fills N with n before t, which is not labial, so the root ta cannot follow.'
     expect_fail: true
-    blocked_by: [prN]
-    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+    blocked_by:
+      - prN
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
   - word: Nka
-    note: >-
-      Detector. No rule fills N before k, so N stays in the surface form. The root ka needs a labial segment on its
-      left, and N has no place, so the environment does not hold and the word has no analysis. An engine that
-      lets the underspecified N unify with a labial environment accepts it.
+    note: '[cell base] Detector. No rule fills N before k, so N stays in the surface form. The root ka needs a labial segment on its left, and N has no place, so the environment does not hold and the word has no analysis. An engine that lets the underspecified N unify with a labial environment accepts it.'
     expect_fail: true
-    blocked_by: [mrN]
-    exercises: ["NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision"]
+    blocked_by:
+      - mrN
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
+  - word: gb
+    note: '[cell multisymbol] Control. The prefix N- inserts N, rule prN rewrites it as the natural class {m n}, and the root a has no environment, so nothing checks the segment''s place and the word parses.'
+    parses:
+      - signature: N_multisymbol+A_multisymbol|[fgH][dbhj]
+        gloss: N-a
+        rules:
+          - mrN_multisymbol
+          - prN_multisymbol
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
+  - word: hdb
+    note: '[cell multisymbol] Control. The prefix P- inserts p, which is plainly labial, and the root ka, which needs a labial segment on its left, finds it.'
+    parses:
+      - signature: P_multisymbol+KA_multisymbol|[bh][db][dbhj]
+        gloss: P-ka
+        rules:
+          - mrP_multisymbol
+        exercises:
+          - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
+  - word: fdb
+    note: '[cell multisymbol] Detector. The prefix N- inserts the archiphoneme N, and rule prN rewrites it as the natural class {m n}, whose place is both labial and coronal. The root ka needs a labial segment on its left. A subsumption match requires the segment''s place values to be contained in the labial class, and they are not, so the environment fails and the word has no analysis. An engine that matches by overlap of the place values accepts it.'
+    expect_fail: true
+    blocked_by:
+      - prN_multisymbol
+    exercises:
+      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
