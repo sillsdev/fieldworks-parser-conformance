@@ -1,0 +1,32 @@
+# Why-not sidecar (PROTOCOL.md section 11). Rows are produced by hc-whynot (Machine tag fpc-ref-bdf15c13,
+# `hc-whynot why-not <grammar.xml> <queries.jsonl> <out.jsonl>`) and read against grammar.xml.
+rows:
+  - word: kap
+    note: >-
+      The snP1 allomorph aRestricted, bare. Its stem name requires featPers=1 and the bare word has no person, so
+      the required stem name is unmet.
+    status: asserted
+    expect:
+      - { morpheme: ROOT, allomorph: aRestricted }
+    result: rejected
+    failure:
+      kind: stem_name
+      hc_reason: RequiredStemName
+      stem_name: snP1
+      morphs:
+        - { morpheme: ROOT, allomorph: aRestricted }
+  - word: tamom
+    note: >-
+      The default allomorph aDefault plus mrPers1. featPers=1 puts the word inside snP1's region, which excludes
+      the unnamed default allomorph.
+    status: asserted
+    expect:
+      - { morpheme: ROOT, allomorph: aDefault }
+      - { morpheme: PERS1, allomorph: subPers1 }
+    result: rejected
+    failure:
+      kind: stem_name
+      hc_reason: ExcludedStemName
+      stem_name: snP1
+      morphs:
+        - { morpheme: ROOT, allomorph: aDefault }
