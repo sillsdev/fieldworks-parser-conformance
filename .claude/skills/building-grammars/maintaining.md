@@ -97,7 +97,8 @@ Retire (or merge) a test case only when each of these is checked and written in 
 5. A named test case covers what it detected (this is `covered_by`).
 6. No consumer test loads it. Before retiring or merging, check each retired or absorbed id against the consumers. In a
    PanGloss checkout at its `origin/main`, run `git grep -n '<name>' origin/main -- 'rust/**/tests' 'rust/**/fixtures'`, and in a
-   Machine checkout `git grep -n '<name>' origin/main -- tests/`, where `<name>` is the bare directory name and then
+   Machine checkout `git grep -n '<name>' origin/main -- tests/`, and in a Motif checkout
+   `git grep -n '<name>' origin/main -- evals/fpc-cases.lock.json`, where `<name>` is the bare directory name and then
    `edge-cases/<name>` (or `languages/<name>`). A consumer test that loads the grammar blocks the retirement unless the
    covering test case carries the same behaviours, shown by that test passing on it, or the consumer lead agrees first.
    Example: `edge-cases/strrep-rewrite-unapplication` was retired in wave-2026-12-15 (covered_by `edge-cases/featureless-target`)
