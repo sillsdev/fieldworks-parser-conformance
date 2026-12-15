@@ -108,6 +108,10 @@ Retire (or merge) a test case only when each of these is checked and written in 
 
 Then remove the directory, append its `docs/renames.tsv` line, run the checks.
 
+## Remove a grammar element
+
+Before removing an allomorph (or a stem name, segment or symbol it alone uses), grep `status.yaml` `intended` rows for the test case: an intended signature names the morpheme, not the allomorph, so `check_unused.py --allomorphs` still lists an allomorph that only an intended row reaches (fpc#74 final pass: `compound-member-stated-plural` `eKal1`, `eTum1_sr`). Keep it, with a reason that names the row.
+
 ## Remove a word
 
 Only for one of these, named in the commit body: **result was wrong** (cite the finding), **merge** (the cell

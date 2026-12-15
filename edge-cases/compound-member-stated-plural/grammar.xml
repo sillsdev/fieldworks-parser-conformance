@@ -33,13 +33,16 @@
       <SymbolicFeature id="featCase">
         <Name>case</Name>
         <Symbols>
+          <Symbol id="symGen">gen</Symbol>
           <Symbol id="symIll">ill</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featNum">
         <Name>num</Name>
         <Symbols>
+          <Symbol id="symSg">sg</Symbol>
           <Symbol id="symPl">pl</Symbol>
+          <Symbol id="symDu">du</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featCase_sg">
@@ -53,6 +56,7 @@
         <Symbols>
           <Symbol id="symSg_sg">sg</Symbol>
           <Symbol id="symPl_sg">pl</Symbol>
+          <Symbol id="symDu_sg">du</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featCase_gs">
@@ -79,6 +83,7 @@
       <SymbolicFeature id="featNum_go">
         <Name>num_go</Name>
         <Symbols>
+          <Symbol id="symSg_go">sg</Symbol>
           <Symbol id="symPl_go">pl</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -149,12 +154,48 @@
           </Region>
         </Regions>
       </StemName>
+      <StemName id="snDu" partsOfSpeech="posN">
+        <Name>snDu</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum" symbolValues="symDu"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snObl" partsOfSpeech="posN">
+        <Name>snObl</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase" symbolValues="symGen"/>
+              <FeatureValue feature="featNum" symbolValues="symSg"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase" symbolValues="symIll"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
       <StemName id="snPl_sg" partsOfSpeech="posN_sg">
         <Name>snPl_sg</Name>
         <Regions>
           <Region>
             <AssignedHeadFeatures>
               <FeatureValue feature="featNum_sg" symbolValues="symPl_sg"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snDu_sg" partsOfSpeech="posN_sg">
+        <Name>snDu_sg</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_sg" symbolValues="symDu_sg"/>
             </AssignedHeadFeatures>
           </Region>
         </Regions>
@@ -169,12 +210,44 @@
           </Region>
         </Regions>
       </StemName>
+      <StemName id="snObl_gs" partsOfSpeech="posN_gs">
+        <Name>snObl_gs</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symGen_gs"/>
+              <FeatureValue feature="featNum_gs" symbolValues="symSg_gs"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_gs" symbolValues="symIll_gs"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
       <StemName id="snPl_go" partsOfSpeech="posN_go">
         <Name>snPl_go</Name>
         <Regions>
           <Region>
             <AssignedHeadFeatures>
               <FeatureValue feature="featNum_go" symbolValues="symPl_go"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snObl_go" partsOfSpeech="posN_go">
+        <Name>snObl_go</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symGen_go"/>
+              <FeatureValue feature="featNum_go" symbolValues="symSg_go"/>
+            </AssignedHeadFeatures>
+          </Region>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featCase_go" symbolValues="symIll_go"/>
             </AssignedHeadFeatures>
           </Region>
         </Regions>
@@ -237,6 +310,16 @@
           <Region>
             <AssignedHeadFeatures>
               <FeatureValue feature="featCase_ns" symbolValues="symIll_ns"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <StemName id="snPl_sr" partsOfSpeech="posN_sr">
+        <Name>snPl_sr</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_sr" symbolValues="symPl_sr"/>
             </AssignedHeadFeatures>
           </Region>
         </Regions>
@@ -1321,6 +1404,9 @@
               <Allomorph id="eSop0">
                 <PhoneticShape>sop</PhoneticShape>
               </Allomorph>
+              <Allomorph id="eSop1" stemName="snObl">
+                <PhoneticShape>sup</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <MorphemeId>ESOP</MorphemeId>
             <Gloss>eSop</Gloss>
@@ -1329,6 +1415,12 @@
             <Allomorphs>
               <Allomorph id="eKal0">
                 <PhoneticShape>kal</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal1" stemName="snPl">
+                <PhoneticShape>kil</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal2" stemName="snDu">
+                <PhoneticShape>kul</PhoneticShape>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>EKAL</MorphemeId>
@@ -1369,6 +1461,12 @@
               <Allomorph id="eKal0_sg">
                 <PhoneticShape>gbh</PhoneticShape>
               </Allomorph>
+              <Allomorph id="eKal1_sg" stemName="snPl_sg">
+                <PhoneticShape>gfh</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eKal2_sg" stemName="snDu_sg">
+                <PhoneticShape>gxh</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <MorphemeId>EKAL_sg</MorphemeId>
             <Gloss>eKal</Gloss>
@@ -1408,6 +1506,9 @@
               <Allomorph id="eSop0_gs">
                 <PhoneticShape>åãä</PhoneticShape>
               </Allomorph>
+              <Allomorph id="eSop1_gs" stemName="snObl_gs">
+                <PhoneticShape>åçä</PhoneticShape>
+              </Allomorph>
             </Allomorphs>
             <MorphemeId>ESOP_gs</MorphemeId>
             <Gloss>eSop</Gloss>
@@ -1446,6 +1547,9 @@
             <Allomorphs>
               <Allomorph id="eSop0_go">
                 <PhoneticShape>íëì</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eSop1_go" stemName="snObl_go">
+                <PhoneticShape>íïì</PhoneticShape>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>ESOP_go</MorphemeId>
@@ -1590,6 +1694,9 @@
             <Allomorphs>
               <Allomorph id="eTum0_sr">
                 <PhoneticShape>νξη</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="eTum1_sr" stemName="snPl_sr">
+                <PhoneticShape>νδη</PhoneticShape>
               </Allomorph>
             </Allomorphs>
             <MorphemeId>ETUM_sr</MorphemeId>
