@@ -100,6 +100,8 @@
           <Symbol id="sN_circumfix">n</Symbol>
           <Symbol id="sO_circumfix">o</Symbol>
           <Symbol id="sT_circumfix">t</Symbol>
+          <Symbol id="sU_circumfix">u</Symbol>
+          <Symbol id="sW_circumfix">w</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featId_selfcompound">
@@ -416,6 +418,20 @@
           <FeatureValue feature="featId_circumfix" symbolValues="sT_circumfix"/>
           <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cU_circumfix">
+          <Representations>
+            <Representation>ù</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sU_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cW_circumfix">
+          <Representations>
+            <Representation>û</Representation>
+          </Representations>
+          <FeatureValue feature="featId_circumfix" symbolValues="sW_circumfix"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_circumfix"/>
+        </SegmentDefinition>
         <SegmentDefinition id="cA_selfcompound">
           <Representations>
             <Representation>ô</Representation>
@@ -504,7 +520,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix mrInfix_compound mrSuffix_compound crV_compound mrInfix_wordedge mrInfix_nfa mrSuffix_nfa mrCirc_circumfix mrPre_circumfix mrSuf_circumfix crJoin_selfcompound">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrInfix mrSuffix mrInfix_compound mrSuffix_compound crV_compound mrInfix_wordedge mrInfix_nfa mrSuffix_nfa mrCirc_circumfix mrCircE_circumfix mrPre_circumfix mrSuf_circumfix crJoin_selfcompound">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrInfix" requiredPartsOfSpeech="posV" outputPartOfSpeech="posV">
@@ -736,6 +752,78 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>CIRC_circumfix</MorphemeId>
+          </MorphologicalRule>
+          <!-- Cell circumfix, disjunctive pair: one circumfix entry with a prefix allomorph ùé- (Require / V _) and two suffix allomorphs, -ûë (Require / _ C) and -ûë (no environment). HCLoader.LoadAffixProcessAllomorphs writes one subrule per prefix x suffix pairing, in suffix-allomorph order, so the first subrule (V ... C) is the disjunctive candidate of the second (V only). -->
+          <MorphologicalRule id="mrCircE_circumfix" requiredPartsOfSpeech="posRoot_circumfix" outputPartOfSpeech="posRoot_circumfix">
+            <Name>circE_circumfix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subCircEnv_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subCircEnvStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ùé</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="subCircEnvStem_circumfix"/>
+                  <InsertSegments>
+                    <PhoneticShape>ûë</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncV_circumfix"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                    <RightEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncC_circumfix"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </RightEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subCircElse_circumfix">
+                <MorphologicalInput>
+                  <PhoneticSequence id="subCircElseStem_circumfix">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_circumfix"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ùé</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="subCircElseStem_circumfix"/>
+                  <InsertSegments>
+                    <PhoneticShape>ûë</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+                <RequiredEnvironments>
+                  <Environment>
+                    <LeftEnvironment>
+                      <PhoneticTemplate>
+                        <PhoneticSequence>
+                          <SimpleContext naturalClass="ncV_circumfix"/>
+                        </PhoneticSequence>
+                      </PhoneticTemplate>
+                    </LeftEnvironment>
+                  </Environment>
+                </RequiredEnvironments>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>CIRCE_circumfix</MorphemeId>
           </MorphologicalRule>
           <MorphologicalRule id="mrPre_circumfix" requiredPartsOfSpeech="posSuf_circumfix" outputPartOfSpeech="posFin_circumfix">
             <Name>outerPrefix_circumfix</Name>

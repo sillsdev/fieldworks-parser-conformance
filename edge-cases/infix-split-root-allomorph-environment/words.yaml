@@ -237,6 +237,36 @@ words:
       - mrCirc_circumfix
     exercises:
       - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+  - word: ðíùééïòêûëîì
+    note: '[cell circumfix] Disjunctive pair: the circumfix ua-...-ud has the subrule / V _ ... _ C and an elsewhere subrule / V _ only. Both neighbours hold around the whole circumfix (i of mi- before, k of -ke after), so the first subrule applies and blocks the elsewhere one: one analysis. Tested at each piece, the first subrule fails and leaves the elsewhere subrule unblocked, giving the same signature twice.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ðíùééïòêûëìî
+    note: '[cell circumfix] The right neighbour of the whole circumfix is e, not a consonant: the first subrule fails and the elsewhere subrule applies, one analysis. A near-miss for a reading of the right environment that stops at the suffix half.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ðíùééïòêûë
+    note: '[cell circumfix] Nothing follows the circumfix: the right environment has no consonant to match, so the first subrule fails and the elsewhere subrule applies, one analysis.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ñîùééïòêûëîì
+    note: '[cell circumfix] The left neighbour is k, not a vowel: both subrules carry the left environment, so neither applies and the word has no parse.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - Disjunctive allomorphs / free-fluctuation
+  - word: ùééïòêûë
+    note: '[cell circumfix] The disjunctive circumfix alone: nothing precedes it, so the left environment of both subrules fails and the word has no parse.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: prefix/suffix/circumfix/infix'
+      - Disjunctive allomorphs / free-fluctuation
   - word: öôø
     note: '[cell selfcompound] Bare conditioned root: the environment / _ # holds because the root is word-final.'
     parses:
