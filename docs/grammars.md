@@ -16,7 +16,7 @@ The list has 143 test cases: 6 languages and 137 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-115 core, 11 regression, 17 extended.
+116 core, 10 regression, 17 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
-| `edge-cases/class-to-class-feeding-chain` | regression | only test case citing pangloss#1174, pangloss#1228 |
+| `edge-cases/class-to-class-feeding-chain` | core | FieldWorks witness |
 | `edge-cases/class-to-class-voicing-pair-rule` | core | FieldWorks witness |
 | `edge-cases/clitic-enclitic-and-proclitic` | core | carries Clitics stratum: clitic designation by stratum name alone |
 | `edge-cases/clitic-flex-layout-blocking-morphology` | core | carries Clitic rules (Clitics stratum) after a final template |
@@ -133,7 +133,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation, Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-partial-segment-focus` | core | FieldWorks witness; carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
-| `edge-cases/simultaneous-rule-deleted-node-shift` | core | carries RewriteRule Simultaneous > deleted node inside a multi-node focus |
+| `edge-cases/simultaneous-rule-deleted-node-shift` | core | FieldWorks witness; carries RewriteRule Simultaneous > deleted node inside a multi-node focus |
 | `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap, RewriteRule Simultaneous > partly specified segment in a multi-node focus, RewriteRule Simultaneous > self-opaquing subrule, RewriteRule Simultaneous > subrules changing different features |
 | `edge-cases/spelling-coverage-compound-affix-feeds` | core | carries CompoundingRule > allomorph identity, CompoundingRule > constituent order, CompoundingRule > several rewrite rules |
 | `edge-cases/spelling-coverage-compound-depth-limit` | core | carries CompoundingRule > depth limit |
@@ -153,8 +153,8 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/truncate-morphotactic-copy-u` | core | carries AffixProcessRule: subtraction/truncation |
 | `edge-cases/two-merges-cascade-env` | core | FieldWorks witness |
 | `edge-cases/unbounded-iterative-quantifier-expansion` | core | FieldWorks witness; carries CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat |
-| `edge-cases/underspecified-phoneme-cells-bundles` | core | carries Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest, NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segments with one feature bundle keep their own roots |
-| `edge-cases/underspecified-phoneme-cells-featureless` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class |
+| `edge-cases/underspecified-phoneme-cells-bundles` | core | FieldWorks witness; carries Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest, NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > segments with one feature bundle keep their own roots |
+| `edge-cases/underspecified-phoneme-cells-featureless` | core | FieldWorks witness; carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class |
 | `edge-cases/variant-complex-form-ref-senseless-entry` | core | carries Clitics stratum: clitic designation by stratum name alone, Variant entries (sense-less entry loaded under its component entry's MSA) |
 | `edge-cases/zero-width-morpheme-identity` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `languages/metathesis-phase-isolation` | core | language profile; carries AffixProcessRule: subtraction/truncation, MetathesisRule, MorphologicalOutputAction: CopyFromInput/InsertSegments |

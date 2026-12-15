@@ -1,0 +1,13 @@
+version: 1
+base_sha256: f704a0057bacff79dc942358088e199fc602da9bdfec81aa95c794518326c445
+cases:
+  - id: remove-n-only
+    operations:
+      - remove_phoneme:
+          guid: 7a238790-8623-4453-9dc2-a721f8d7860f
+          assert_representations: [n]
+          require_unreferenced: true
+    expect:
+      xample_projection: same_as_base
+      hc_analyses: same_as_base
+      inferred_segments: [n]
