@@ -155,7 +155,7 @@ def unused(directory: Path, refs: dict, intended: frozenset = frozenset()) -> li
     return found
 
 
-def allowed(root: Path = ROOT) -> dict:
+def allowed(root: Path = ROOT, allomorphs: bool = False) -> dict:
     found = {}
     for number, line in enumerate(read_text(root / ALLOWED).split("\n"), 1):
         if not line.strip() or line.startswith("#"):
@@ -165,7 +165,8 @@ def allowed(root: Path = ROOT) -> dict:
             raise SystemExit(f"{ALLOWED}:{number}: expected fixture, kind, id and reason separated by tabs")
         if columns[1] not in KINDS + (ALLOMORPH,):
             raise SystemExit(f"{ALLOWED}:{number}: kind {columns[1]!r} is not one of {', '.join(KINDS)}")
-        found[tuple(columns[:3])] = columns[3]
+        if allomorphs or columns[1] != ALLOMORPH:
+            found[tuple(columns[:3])] = columns[3]
     return found
 
 
@@ -211,13 +212,11 @@ def main(argv=()) -> int:
     if "--allomorphs" in argv:
         command = argv[argv.index("--allomorphs") + 1]
     only = tuple(argv[argv.index("--cases") + 1].split(",")) if "--cases" in argv else ()
-    listed = allowed()
+    listed = allowed(ROOT, bool(command))
     found = hits()
     if command:
         found |= allomorph_hits(command, ROOT, only)
         listed = {k: v for k, v in listed.items() if k[1] != ALLOMORPH or not only or k[0] in only}
-    else:
-        listed = {k: v for k, v in listed.items() if k[1] != ALLOMORPH}
     problems = problems_for(found, listed)
     for problem in problems:
         print(problem)
