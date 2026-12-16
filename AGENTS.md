@@ -15,8 +15,8 @@ in [docs/adr/](docs/adr/).
 
 ## Extend first
 
-You should be extending even when you are asked to add. A request for a test case, however it is worded ("add a test
-case", "add a grammar", "pin this bug"), is a need that the admission ladder judges. Run the ladder in
+You should be extending even when you are asked to add. If a request asks to add a test case, whatever its wording
+("add a test case", "add a grammar", "pin this bug"), the admission ladder decides where it goes. Run the ladder in
 [building-grammars section 2](.claude/skills/building-grammars/SKILL.md#2-admission-decide-where-it-goes) and take the first
 rung that fits:
 
