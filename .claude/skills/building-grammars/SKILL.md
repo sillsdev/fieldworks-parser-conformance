@@ -60,7 +60,7 @@ Then classify the change with land-a-conformance-change section 1.
 
 ## 2. Admission: decide where it goes
 
-A request to add a test case is a need, not a decision: the ladder decides, whatever the request says.
+If a request asks to add a test case, the ladder below decides where it goes, whatever the request says.
 
 Take the first rung that fits. Paste the evidence into the commit body.
 
