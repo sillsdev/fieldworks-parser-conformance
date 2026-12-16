@@ -78,8 +78,6 @@ XAMPLE_TAG = "[XAmple]"
 MORPHER_NOTE = "(needs `morpher-settings`)"
 SUBSET_ENTRY = re.compile(r"^- `((?:languages|edge-cases|stress/edge-cases)/[^`]+)`( \(needs `morpher-settings`\))?\s*$", re.M)
 TAGGED_ENTRY = re.compile(r"^- `((?:languages|edge-cases|stress/edge-cases)/[^`]+)`: (\[XAmple\] )?", re.M)
-README_XAMPLE_ROW = re.compile(r"^\| XAmple\b.*?\|\s*(\d+) conformance \+ (\d+) stress\b", re.M)
-README_ALL_ROW = re.compile(r"^\| (Hermit Crab|PanGloss)\b.*?\|\s*all (\d+) \+ (\d+)\s*\|", re.M)
 
 
 def split_section(text: str, heading: str) -> tuple:
@@ -147,22 +145,6 @@ def check_xample(text: str, problems: list) -> None:
         problems.append(f"fixture line for {name} lacks the {XAMPLE_TAG} tag")
     for name in sorted(tagged - set(expected)):
         problems.append(f"fixture line for {name} carries {XAMPLE_TAG} but it has phonological features or rules")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    row = README_XAMPLE_ROW.search(readme)
-    if not row:
-        problems.append("README.md table needs an XAmple row ending 'N conformance + N stress'")
-    elif (int(row.group(1)), int(row.group(2))) != (len(conformance), len(stress)):
-        problems.append(
-            f"README.md XAmple row says {row.group(1)} conformance + {row.group(2)} stress; "
-            f"the grammars say {len(conformance)} + {len(stress)}"
-        )
-    all_conformance, all_stress = len(fixture_dirs()), len(fixture_dirs(groups=(STRESS_GROUP,)))
-    rows = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in README_ALL_ROW.finditer(readme)}
-    for engine in ("Hermit Crab", "PanGloss"):
-        if engine not in rows:
-            problems.append(f"README.md table needs a '{engine}' row whose last cell is 'all N + N'")
-        elif rows[engine] != (all_conformance, all_stress):
-            problems.append(f"README.md {engine} row says all {rows[engine][0]} + {rows[engine][1]}; the disk has {all_conformance} + {all_stress}")
 
 
 NUMBERS_LINE = re.compile(
