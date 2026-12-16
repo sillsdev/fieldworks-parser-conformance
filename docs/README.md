@@ -43,12 +43,14 @@ against them.
 
 ### Contributing
 
-Read [AGENTS.md](../AGENTS.md). The one rule is the first thing in it: add only what FieldWorks can produce.
+Read [AGENTS.md](../AGENTS.md). It starts with the one rule (expected results come only from the reference) and "extend before adding".
 
 | | |
 |---|---|
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | the growth policy and how to run the checks |
-| [AGENTS.md](../AGENTS.md) | how to add, change or delete a test case, and what to run before you push |
+| [AGENTS.md](../AGENTS.md) | extend first, the landing routes, what to run before you push, and where each topic lives |
+| [files-and-tools.md](files-and-tools.md) | derived files, hand-edited allowlists, tools outside the checks |
+| [witnesses.md](witnesses.md) | the `fieldworks/` witness rules |
 | [truncation-companions.md](truncation-companions.md) | the three truncation edge cases derived from one grammar |
 
 Rationale documents for individual test case groups: [final-template-partial-discriminators.md](final-template-partial-discriminators.md),

@@ -1,7 +1,6 @@
 # Contributing
 
-[AGENTS.md](AGENTS.md) holds the mechanics: how to add, change or delete a test case, which files are generated,
-and what to run before you push. This page holds the policy and the commands.
+[AGENTS.md](AGENTS.md) holds the operating rules: extend before adding, the landing routes, and what to run before you push. This page holds the policy and the commands.
 
 ## Growth policy: every bug fix lands with a conformance addition
 

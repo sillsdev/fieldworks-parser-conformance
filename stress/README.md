@@ -109,3 +109,55 @@ Three expected parses of `bantu-tam-fusion` use a fusion allomorph: `kosaiarewab
 filtered by the allomorphs used) trace an extra phonological rule for it that master does not, so no single expectation passes on both.
 `deep-derivation-trace` is not included: it measures trace memory and
 its words have up to 864 parses each.
+
+## Adding or changing a stress test case
+
+How stress test cases differ from conformance test cases.
+
+**What stays the same.** The one rule applies: only what FieldWorks can produce, with the same evidence
+([docs/fieldworks-cannot-say.md](../docs/fieldworks-cannot-say.md)), and the same claim (read from the loader until a `fieldworks/` witness exists, [docs/witnesses.md](../docs/witnesses.md)). The witness count is stated at the top of this file.
+
+**What differs.**
+
+| | Conformance test case | Stress test case |
+|---|---|---|
+| Directory | `languages/<name>/` or `edge-cases/<name>/` | `stress/edge-cases/<name>/` |
+| Expected output means | what the reference engine does, read against the rules; each word pins one behaviour | parity: an optimization must return the same parses; the words are a workload, and a changed row is the failure |
+| Measure | pass or fail | work steps, never wall time; `budget_ms` only guards against a hang |
+| `words.yaml` starts with | front matter | `# kind: stress (...)`, then `budget_ms` |
+| `exercises`, derived coverage, `dead-rules-allowed.tsv` | yes | none; no ledger counts them |
+| Test case `README.md` | optional | none; `stress/README.md` describes every test case in one table |
+| Listed in | `docs/grammars.md` bullets, the derived conformance manifest | the `docs/grammars.md` "Stress grammars" bullets, the `stress/README.md` table and the derived stress manifest |
+| Run by | the consumer's default runner | only on request, through the consumer's opt-in stress category |
+
+**Adding or changing a stress test case.**
+
+1. Check producibility as for any test case and name the `HCLoader.cs` function that writes each construct. Say in
+   the pull request whether a witness exists (it will not).
+2. Write `stress/edge-cases/<name>/grammar.xml` and `words.yaml`. Start `words.yaml` with
+   `# kind: stress (timing and optimization parity fixture, not conformance; see stress/README.md)`, then
+   `budget_ms`. In the header comment say what the grammar models and what it
+   really exercises; do not name a script or a switch that is not in a repository.
+3. Take the expected rows from an engine run, never from memory: three identical runs of the reference engine
+   (sillsdev/machine `master` for the existing test cases). The build is `reference.commit`. Read each row against the
+   grammar. A row you cannot explain is a finding to file, not a pin. A word an engine in the field renders
+   differently from `master` is left out and named in `stress/README.md` (see `polundanasak`).
+4. Change an existing row only when the correct behaviour of the reference engine changed, and say which change
+   (for example FLEx-style null-affix boundaries) in the pull request. An optimization that moves a row has failed;
+   it is not a reason to edit the row.
+5. Add a row to the [table above](#the-test-cases): what the test case really exercises (checked
+   against the words and the grammar, not copied from the commit that added it), the word count, the no-parse
+   count, and the sillsdev/machine issue or pull request by number. Never cite a local file for a machine
+   record; cite the issue. Update the witness sentence if a witness was added.
+6. Add a bullet to the "Stress grammars" section of [docs/grammars.md](../docs/grammars.md) and keep its count sentence
+   true. Update the counts in [docs/README.md](../docs/README.md) (`stress/ ... 16 timing` and "The 16 timing grammars") and the numbers line of the root README.
+7. Run `python3 scripts/suite.py check`.
+8. Delete a test case by removing its directory, its README row and its bullet. Rename one only
+   with the consumers in step 9: sillsdev/machine discovers the test cases under `stress/` by directory, so a rename reaches it at its next pin bump.
+9. Tell the consumers: each pins a commit in `conformance.commit`, and the order of the pull requests is in the [land-a-conformance-change](../.claude/skills/land-a-conformance-change/SKILL.md) skill. sillsdev/machine's stress test and runner discover the directory
+   sillsdev/machine's stress test and runner discover the directory
+   themselves; a rename or a changed row there is a bump of its pin.
+
+This repository cannot run an engine, so CI proves only that the files are
+well formed, listed, and hashed.
+

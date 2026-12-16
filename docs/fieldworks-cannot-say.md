@@ -19,6 +19,25 @@ loader source could write a construct is weaker evidence. Until a test case has 
 read from the loader. Only the 10 test cases that carry a witness are certified today (one of them, `bantu-extension-chain`, under
 `stress/`); every other test case rests on the loader reading alone.
 
+## Before you author, change or keep a test case
+
+- Check each construct it uses against the table below, against the census `fieldworks-writable-shapes.tsv` (every DTD
+  member, with the `HCLoader.cs` line that writes it, only labels it, or never writes it), and against
+  [PROTOCOL.md](../PROTOCOL.md) section 9. Name the `HCLoader.cs` function that writes each construct you rely on.
+- If the grammar needs a construct in that table, stop. Rewrite the grammar without it or do not add it. There is no flag:
+  `fieldworks_producible` is not a `words.yaml` key, and the consuming engines' gates fail a grammar that uses a shape the
+  loader never writes.
+- A new construct goes into `fieldworks-writable-shapes.tsv`, with its loader line, before a test case may use it.
+- Exception: a construct FieldWorks cannot write today may be used once an issue or PR exists upstream to make it writable,
+  and the test case cites it ([ADR 0001](adr/0001-aspirational-upstream-fixtures.md)).
+- Exception: a bad-data test case states the project data before HCLoader drops an item it cannot load (a repeated spelling,
+  a class or environment naming it), when HCLoader drops that item with a warning ([ADR 0010](adr/0010-bad-data-cases.md)).
+- Consumers: an engine other than the reference is graded on a `reference-defect` word row against its `intended`, never
+  against the reference's defect ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)). Write `intended` as
+  `no parse` or sorted signatures joined by `; `, and say in `reason` where the value comes from. A row that chooses between
+  defensible behaviours cites the owner's ruling in `reason` as `Owner ruling: <URL>`
+  ([ADR 0012](adr/0012-rulings-for-reference-defect-rows.md)).
+
 ## What the XML can say but FieldWorks cannot, so we do not test it
 
 The suite keeps only grammars a real FieldWorks project can produce (see the rule at the top). The
