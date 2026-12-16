@@ -154,9 +154,7 @@ How stress test cases differ from conformance test cases.
 7. Run `python3 scripts/suite.py check`.
 8. Delete a test case by removing its directory, its README row and its bullet. Rename one only
    with the consumers in step 9: sillsdev/machine discovers the test cases under `stress/` by directory, so a rename reaches it at its next pin bump.
-9. Tell the consumers: each pins a commit in `conformance.commit`, and the order of the pull requests is in the [land-a-conformance-change](../.claude/skills/land-a-conformance-change/SKILL.md) skill. sillsdev/machine's stress test and runner discover the directory
-   sillsdev/machine's stress test and runner discover the directory
-   themselves; a rename or a changed row there is a bump of its pin.
+9. Tell the consumers: each pins a commit in `conformance.commit`, and the order of the pull requests is in the [land-a-conformance-change](../.claude/skills/land-a-conformance-change/SKILL.md) skill. sillsdev/machine's stress test and runner discover the directory themselves; a rename or a changed row there is a bump of its pin.
 
 This repository cannot run an engine, so CI proves only that the files are
 well formed, listed, and hashed.
