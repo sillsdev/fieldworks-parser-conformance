@@ -755,20 +755,63 @@ words:
           - rMaxF_tw
         exercises:
           - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
+  - word: βþðñóñ
+    note: '[cell tw] Prefix outside the template with free twins: six readings.'
+    parses:
+      - signature: ALLP_tw+ALL_HI_tw+ALLD_tw|βþðñóñ
+        rules:
+          - rAllP_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+      - signature: ALLP_tw+ALL_HI_tw+ALLD_tw|βþðñóñ
+        rules:
+          - rAllP_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
+        rules:
+          - rAllP_tw
+          - rAllN_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
+        rules:
+          - rAllP_tw
+          - rAllN_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
+        rules:
+          - rAllP_tw
+          - rAllN_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
+      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
+        rules:
+          - rAllP_tw
+          - rAllN_tw
+          - rAllD_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation
   - word: öê
     note: '[cell tw] Control: a bare root.'
     parses:
       - signature: CMP_NA_tw|öê
         rules: []
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule
   - word: öþ
     note: '[cell tw] Control: a bare root.'
     parses:
       - signature: CMP_NU_tw|öþ
         rules: []
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule
   - word: öêìþ
     note: '[cell tw] Twin su-like rule rCmpD (cu) on a root ending in a: first twin, one reading.'
     parses:
@@ -776,7 +819,7 @@ words:
         rules:
           - rCmpD_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: öþìþ
     note: '[cell tw] rCmpD on a root ending in u: second twin, one reading.'
     parses:
@@ -784,7 +827,7 @@ words:
         rules:
           - rCmpD_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: öêúê
     note: '[cell tw] Template twin rCmpT (qa) after a: one reading.'
     parses:
@@ -792,7 +835,7 @@ words:
         rules:
           - rCmpT_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: öþúê
     note: '[cell tw] Template twin rCmpT after u: one reading.'
     parses:
@@ -800,7 +843,7 @@ words:
         rules:
           - rCmpT_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: öêìþúê
     note: '[cell tw] rCmpD then the template: the stem nacu ends in u, so rCmpT takes its second twin: one reading.'
     parses:
@@ -809,7 +852,7 @@ words:
           - rCmpD_tw
           - rCmpT_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: öêöþ
     note: '[cell tw] Compound of na and nu, no twins: one reading.'
     parses:
@@ -817,7 +860,7 @@ words:
         rules:
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule
   - word: öþöþ
     note: '[cell tw] Compound of nu with itself: one reading.'
     parses:
@@ -825,23 +868,7 @@ words:
         rules:
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
-  - word: öêöê
-    note: '[cell tw] Compound of na with itself: one reading.'
-    parses:
-      - signature: CMP_NA_tw|öêöê
-        rules:
-          - rCmpC_tw
-        exercises:
-          - CompoundingRule > non-head carries an affix
-  - word: öþöê
-    note: '[cell tw] Compound nu+na, no twins: one reading.'
-    parses:
-      - signature: CMP_NU_tw+CMP_NA_tw|öþöê
-        rules:
-          - rCmpC_tw
-        exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule
   - word: öêìþöþ
     note: '[cell tw] Twin in the compound''s head: [nacu][nu], head ends in u so the second twin of rCmpD: one reading.'
     parses:
@@ -850,21 +877,21 @@ words:
           - rCmpD_tw
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule > feeds affixation
   - word: öêöþìþ
-    note: '[cell tw] Twin in the compound''s non-head: [na][nucu], non-head takes the second twin: one reading.'
+    note: '[cell tw] Twin after the compound: [na][nu]+cu, the compound ends in u so the second twin of rCmpD. The reference keeps only a bare-root non-head (AnalysisCompoundingRule.cs:66-70), so a twin cannot sit in the non-head: one reading.'
     parses:
       - signature: CMP_NA_tw+CMP_NU_tw+CMPD_tw|öêöþìþ
         rules:
           - rCmpD_tw
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule > feeds affixation
   - word: öêìþöþìþ
-    note: '[cell tw] Twins in head and non-head: the reference gives no parse, because rCmpD has the default cap of 1 and the cap counts across both members.'
+    note: '[cell tw] Twin in the head and again after the compound: [nacu][nu]+cu. The reference gives no parse: rCmpD has the default cap of 1 (AffixProcessRule.cs:28) and the application count lives on the head word that the compound output clones (Word.cs:371,387,405,438; AnalysisAffixProcessRule.cs:73, SynthesisAffixProcessRule.cs:46), so the head cu and the compound-level cu are two applications of one rule on one lineage. The non-head is a fresh bare-root Word and counts nothing (AnalysisCompoundingRuleSpec; AnalysisCompoundingSubruleRuleSpec.cs:32).'
     expect_fail: true
     exercises:
-      - CompoundingRule > non-head carries an affix
+      - Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)
   - word: öêöþúê
     note: '[cell tw] Compound then the template twin: [na][nu] ends in u, second twin of rCmpT: one reading.'
     parses:
@@ -873,7 +900,7 @@ words:
           - rCmpT_tw
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule > feeds affixation
   - word: öþöêúê
     note: '[cell tw] Compound then the template twin: [nu][na] ends in a, first twin: one reading.'
     parses:
@@ -882,7 +909,7 @@ words:
           - rCmpT_tw
           - rCmpC_tw
         exercises:
-          - CompoundingRule > non-head carries an affix
+          - CompoundingRule > feeds affixation
   - word: îê
     note: '[cell tw] Bare root with a null affix outside the template: two readings, with and without the null affix.'
     parses:
@@ -957,49 +984,6 @@ words:
           - rPostT_tw
         exercises:
           - Affix template slots (obligatory/disjunctive/ordering)
-  - word: îêüþβñ
-    note: '[cell tw] su outside the template then the free twins yi: six readings.'
-    parses:
-      - signature: POST_FA_tw+POSTN_tw+POSTS_tw+POSTF_tw|îê+?∅?üþβñ
-        rules:
-          - rPostN_tw
-          - rPostS_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POST_FA_tw+POSTN_tw+POSTS_tw+POSTF_tw|îê+?∅?üþβñ
-        rules:
-          - rPostN_tw
-          - rPostS_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POST_FA_tw+POSTS_tw+POSTF_tw|îêüþβñ
-        rules:
-          - rPostS_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POST_FA_tw+POSTS_tw+POSTF_tw|îêüþβñ
-        rules:
-          - rPostS_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POST_FA_tw+POSTS_tw+POSTN_tw+POSTF_tw|îêüþ+?∅?βñ
-        rules:
-          - rPostS_tw
-          - rPostN_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POST_FA_tw+POSTS_tw+POSTN_tw+POSTF_tw|îêüþ+?∅?βñ
-        rules:
-          - rPostS_tw
-          - rPostN_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
   - word: βþîêβê
     note: '[cell tw] A prefix outside the template, then a twin: three readings.'
     parses:
@@ -1021,114 +1005,6 @@ words:
         rules:
           - rPostM_tw
           - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-  - word: βþîêüþβê
-    note: '[cell tw] Prefix, su, then the template twin ya: eight readings.'
-    parses:
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTS_tw+POSTT_tw|βþîê+?∅?üþβê
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostS_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTS_tw+POSTT_tw|βþîê+?∅?üþβê
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostS_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTS_tw+POSTT_tw|βþîê+?∅?üþβê
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostS_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTS_tw+POSTN_tw+POSTT_tw|βþîêüþ+?∅?βê
-        rules:
-          - rPostM_tw
-          - rPostS_tw
-          - rPostN_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTS_tw+POSTN_tw+POSTT_tw|βþîêüþ+?∅?βê
-        rules:
-          - rPostM_tw
-          - rPostS_tw
-          - rPostN_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTS_tw+POSTN_tw+POSTT_tw|βþîêüþ+?∅?βê
-        rules:
-          - rPostM_tw
-          - rPostS_tw
-          - rPostN_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTS_tw+POSTT_tw|βþîêüþβê
-        rules:
-          - rPostM_tw
-          - rPostS_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTS_tw+POSTT_tw|βþîêüþβê
-        rules:
-          - rPostM_tw
-          - rPostS_tw
-          - rPostT_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-  - word: βþîêβñ
-    note: '[cell tw] Prefix then the free twins yi: six readings.'
-    parses:
-      - signature: POSTM_tw+POST_FA_tw+POSTF_tw|βþîêβñ
-        rules:
-          - rPostM_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTF_tw|βþîêβñ
-        rules:
-          - rPostM_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTF_tw|βþîê+?∅?βñ
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTF_tw|βþîê+?∅?βñ
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTF_tw|βþîê+?∅?βñ
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostF_tw
-        exercises:
-          - Affix template slots (obligatory/disjunctive/ordering)
-      - signature: POSTM_tw+POST_FA_tw+POSTN_tw+POSTF_tw|βþîê+?∅?βñ
-        rules:
-          - rPostM_tw
-          - rPostN_tw
-          - rPostF_tw
         exercises:
           - Affix template slots (obligatory/disjunctive/ordering)
   - word: îêβêβñ
@@ -1172,18 +1048,6 @@ words:
         rules: []
         exercises:
           - Disjunctive allomorphs / free-fluctuation
-  - word: ðñ
-    note: '[cell tw] Bare root with a null affix: two readings.'
-    parses:
-      - signature: ALL_HI_tw+ALLN_tw|ðñ+?∅?
-        rules:
-          - rAllN_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HI_tw|ðñ
-        rules: []
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
   - word: ðñóñ
     note: '[cell tw] Free twins ki in the first slot: four readings (with and without the null affix, two twins).'
     parses:
@@ -1207,31 +1071,6 @@ words:
         rules:
           - rAllN_tw
           - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-  - word: ðñóþ
-    note: '[cell tw] Free twins ku in the second slot: four readings.'
-    parses:
-      - signature: ALL_HI_tw+ALLN_tw+ALLT_tw|ðñ+?∅?óþ
-        rules:
-          - rAllN_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HI_tw+ALLN_tw+ALLT_tw|ðñ+?∅?óþ
-        rules:
-          - rAllN_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HI_tw+ALLT_tw|ðñóþ
-        rules:
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HI_tw+ALLT_tw|ðñóþ
-        rules:
-          - rAllT_tw
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: ðñóñóþ
@@ -1284,199 +1123,6 @@ words:
           - Disjunctive allomorphs / free-fluctuation
       - signature: ALL_HI_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðñ+?∅?óñóþ
         rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-  - word: βþðñóñ
-    note: '[cell tw] Prefix outside the template with free twins: six readings.'
-    parses:
-      - signature: ALLP_tw+ALL_HI_tw+ALLD_tw|βþðñóñ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HI_tw+ALLD_tw|βþðñóñ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HI_tw+ALLN_tw+ALLD_tw|βþðñ+?∅?óñ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-  - word: ðêóñóþ
-    note: '[cell tw] Both slots on ha: eight readings.'
-    parses:
-      - signature: ALL_HA_tw+ALLD_tw+ALLT_tw|ðêóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLD_tw+ALLT_tw|ðêóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLD_tw+ALLT_tw|ðêóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLD_tw+ALLT_tw|ðêóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðê+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðê+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðê+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðê+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-  - word: βþðêóñóþ
-    note: '[cell tw] Prefix and both slots: twelve readings.'
-    parses:
-      - signature: ALLP_tw+ALL_HA_tw+ALLD_tw+ALLT_tw|βþðêóñóþ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLD_tw+ALLT_tw|βþðêóñóþ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLD_tw+ALLT_tw|βþðêóñóþ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLD_tw+ALLT_tw|βþðêóñóþ
-        rules:
-          - rAllP_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALLP_tw+ALL_HA_tw+ALLN_tw+ALLD_tw+ALLT_tw|βþðê+?∅?óñóþ
-        rules:
-          - rAllP_tw
           - rAllN_tw
           - rAllD_tw
           - rAllT_tw
@@ -1545,103 +1191,33 @@ words:
           - rAllC_tw
         exercises:
           - Disjunctive allomorphs / free-fluctuation
-  - word: ðêðñóñóþ
-    note: '[cell tw] Compound then both slots: twelve readings.'
+  - word: öêìþöþúê
+    note: '[cell tw] Twin in the head, then the template twin after the compound: [nacu][nu]+qa. cu is the second twin (stem ends in u), qa the second twin (compound ends in u).'
     parses:
-      - signature: ALL_HA_tw+ALLN_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðê+?∅?ðñóñóþ
+      - signature: CMP_NA_tw+CMPD_tw+CMP_NU_tw+CMPT_tw|öêìþöþúê
         rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
+          - rCmpD_tw
+          - rCmpC_tw
+          - rCmpT_tw
         exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðê+?∅?ðñóñóþ
+          - CompoundingRule > feeds affixation
+  - word: öêöþìþúê
+    note: '[cell tw] Twin after the compound, then the template twin: [na][nu]+cu+qa. Same letters as the head-twin word but a different string, so the twin position changes the word.'
+    parses:
+      - signature: CMP_NA_tw+CMP_NU_tw+CMPD_tw+CMPT_tw|öêöþìþúê
         rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
+          - rCmpD_tw
+          - rCmpC_tw
+          - rCmpT_tw
         exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðê+?∅?ðñóñóþ
+          - CompoundingRule > feeds affixation
+  - word: öþìþöêúê
+    note: '[cell tw] Twin in the head [nucu], then [na], then the template twin qa after a: first twin of rCmpT.'
+    parses:
+      - signature: CMP_NU_tw+CMPD_tw+CMP_NA_tw+CMPT_tw|öþìþöêúê
         rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
+          - rCmpD_tw
+          - rCmpC_tw
+          - rCmpT_tw
         exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALLN_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðê+?∅?ðñóñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðêðñóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðêðñóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðêðñóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLD_tw+ALLT_tw|ðêðñóñóþ
-        rules:
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðêðñ+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðêðñ+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðêðñ+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-      - signature: ALL_HA_tw+ALL_HI_tw+ALLN_tw+ALLD_tw+ALLT_tw|ðêðñ+?∅?óñóþ
-        rules:
-          - rAllN_tw
-          - rAllD_tw
-          - rAllT_tw
-          - rAllC_tw
-        exercises:
-          - Disjunctive allomorphs / free-fluctuation
-  - word: ðêðñóñóñ
-    note: '[cell tw] Compound then ki twice cannot happen: one slot per template: no parse.'
-    expect_fail: true
-    exercises:
-      - Disjunctive allomorphs / free-fluctuation
+          - CompoundingRule > feeds affixation

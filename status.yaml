@@ -14,6 +14,15 @@ exceptions:
     shapes:
       - slot-rule/@multipleApplication=2
       - clitic-rule/@multipleApplication=2
+  - case: edge-cases/same-form-allomorphs-by-class
+    kind: pending-upstream
+    ref: "sillsdev/FieldWorks#1263"
+    ref_type: pr
+    head: 0ead571c65df55e88525fe19a1a20e1d1ffe0054
+    affects: loader
+    reason: "cell tw's max sub-case needs per-affix maxApps (multipleApplication=2) on unslotted rules, which HCLoader writes only with #1263"
+    shapes:
+      - unslotted-rule/@multipleApplication=2
   - case: edge-cases/convergent-affix-multiple-application
     kind: pending-upstream
     ref: "sillsdev/FieldWorks#1263"
