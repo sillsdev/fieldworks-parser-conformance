@@ -5,7 +5,7 @@ The standard of evidence is in [fieldworks-cannot-say.md](fieldworks-cannot-say.
 a claim read from the loader until it has a witness. Say in the pull request which of the two you rely on. The same
 applies to stress test cases ([stress/README.md](../stress/README.md)).
 
-Today only the 52 test cases that carry one are certified today (twelve of them, `affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs`, are stress test cases; the other 6 stress test cases have none).
+At present only the 52 test cases that carry one are certified (twelve of them, `affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs`, are stress test cases; the other 6 stress test cases have none).
 
 [PROTOCOL.md](../PROTOCOL.md) section 10 defines it. This repository stores witnesses and checks their shape;
 its checks never open one (the optional `tools/hc-project/` projects one; see

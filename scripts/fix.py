@@ -43,7 +43,7 @@ COUNT_SITES = (
     ("stress/README.md", r"^All (\d+) test cases are claims", ("stress",)),
     ("stress/README.md", r"\*\*(\d+) of (\d+) stress test cases carry a FieldWorks witness\*\*", ("stress_witnesses", "stress")),
     # The witness sentences below were hand-edited (issue #179): the counts and the name lists come from the tree.
-    ("docs/witnesses.md", r"(?s)only the (\d+) test cases that carry one are certified today \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
+    ("docs/witnesses.md", r"(?s)only the (\d+) test cases that carry one are certified \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
      ("witnesses", "stress_witness_word", "stress_witness_names", "stress_without_witness")),
     ("docs/README.md", r"^Only (.*?) of the (\d+) have a FieldWorks witness so far", ("stress_witness_names", "stress")),
     ("stress/README.md", r"^All \d+ test cases are claims read from the loader, except (.*?), which carry witnesses\.", ("stress_witness_names",)),
