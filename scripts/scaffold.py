@@ -21,7 +21,7 @@ NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 GRAMMAR = """<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
-<!-- %(todo)s. Replace this skeleton with the grammar; AGENTS.md section 2 says how. -->
+<!-- %(todo)s. Replace this skeleton with the grammar; AGENTS.md, "Adding a test case", says how. -->
 <HermitCrabInput>
   <Language>
     <Name>%(language)s</Name>
@@ -43,7 +43,7 @@ GRAMMAR = """<?xml version="1.0" encoding="utf-8"?>
 
 WORDS = """# What this pins: %(todo)s.
 #
-# Take every expected row from an engine run (AGENTS.md section 2, step 3), never from memory. Give each word a `note`
+# Take every expected row from an engine run (AGENTS.md, "Adding a test case"), never from memory. Give each word a `note`
 # and exactly one behaviour label in `exercises` (`python3 scripts/suite.py labels` lists them). Delete this comment block
 # and the commented word once there is a real word.
 language: %(language)s

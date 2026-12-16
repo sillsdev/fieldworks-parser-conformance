@@ -13,7 +13,7 @@ description: >-
 This skill says which PRs a change needs, in what order, and what each repository's pin names at each step.
 Mechanics live elsewhere; follow the links and do not restate them:
 
-- Test case files, producibility, generated files, checks: [AGENTS.md](../../../AGENTS.md).
+- Overview, checks: [AGENTS.md](../../../AGENTS.md). Producibility: [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md). Derived files: [files-and-tools.md](../../../docs/files-and-tools.md).
 - Growth policy (every bug fix lands with a test case): [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 - Row format, signatures, the `batch` contract: [PROTOCOL.md](../../../PROTOCOL.md).
 - The engine build behind the rows: the one commit in `reference.commit` (ADR 0003).
@@ -137,7 +137,7 @@ fixed checker. A change that moves a manifest hash (anything in `generated/`) is
 
 ## 4. Checks before each PR
 
-Suite PR, from `<suite clone>`: run the commands in [AGENTS.md](../../../AGENTS.md) section 4 (the venv recipe, the
+Suite PR, from `<suite clone>`: run the commands in [AGENTS.md](../../../AGENTS.md) "Before you push" (the venv recipe, the
 unit tests, `suite.py check`, `parity-check.py`). That section is the one source; this page does not copy the list.
 
 Then run machine's runner against the suite branch, from `<machine clone>` with `<hc>` meaning
@@ -151,7 +151,16 @@ HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.Herm
 ```
 
 - Build the runner and run the gate tests from the machine commit named in `reference.commit` (detached), the tree the
-  `reference-engine` job builds; AGENTS.md section 4 has the filter and the count. For a row from a fix PR, record that PR's
+  `reference-engine` job builds (101 tests at the reference, all passing; do not land on a failure).
+  Do not use a machine pull request head: they lag the loader changes the fixtures need. These tests check shape
+  producibility, `exercises:` labels, `blocked_by` rule ids and rule attribution, none of which the scripts see, and the pin
+  in `conformance.commit` hides a failure until someone bumps it. A failure that is the test's expectation going stale, not
+  your data, is fixed in the machine pull request that owns the test, and you say so.
+  Also run each consuming engine's self-check you can reach (for sillsdev/machine, `--fixtures` on this clone with
+  `--include-pathological`, and on `stress/`; its `conformance/` is a clone at its own pinned commit, so it does not see
+  your change). CI builds the engine at `reference.commit` and runs its self-check, the stress self-check and
+  `--check-manifest` against your branch; a test case that waits on an unmerged engine fix gets a `pending-upstream` row in
+  `status.yaml`. For a row from a fix PR, record that PR's
   head in `reference.commit` and name the stack (building-grammars section 4, "Which SHA a row records").
 - `--propose` prints the `words.yaml` patch for each mismatch and writes nothing. Read every row against the rules.
 - `HC_CONFORMANCE_SUITE` skips machine's pin check. That is intended for trying a suite branch. It also means a
@@ -188,7 +197,7 @@ Tagging is a push. Do it only when the owner asks.
 
 - Class (a) to (d), and the PRs it depends on, in landing order, with links.
 - Which engine and which commit produced each changed row; whether a FieldWorks witness backs the claim
-  ([AGENTS.md](../../../AGENTS.md) section 1).
+  ([fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md)).
 - Checks run, with the result of each. Name any check you skipped.
 - No workflow lines in the body ("Next: sonnet-reviewer"), and `Closes #N` only when every item of #N is done.
 - For class (b): the hazard window and who was told not to bump.

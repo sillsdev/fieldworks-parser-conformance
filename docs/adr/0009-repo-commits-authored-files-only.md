@@ -5,7 +5,7 @@ Status: accepted (owner, 2026-11-27)
 ## Context
 
 Committed derived files (two manifests, `coverage.csv`, `rules.csv`) change on almost every pull request, conflict, and
-need the consuming engine's runner to regenerate (AGENTS.md section 2a). The 2026-11-27 API review estimated 14 steps and 3 pull
+need the consuming engine's runner to regenerate (docs/files-and-tools.md). The 2026-11-27 API review estimated 14 steps and 3 pull
 requests to add one test case. Separately, some test cases need long lists of words that cannot parse, which are
 mechanical to derive from an alphabet and a length.
 

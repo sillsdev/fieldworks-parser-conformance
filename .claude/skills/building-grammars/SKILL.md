@@ -16,7 +16,9 @@ This skill decides whether a need gets a new test case, builds it, and keeps the
 
 | Need | Source of truth |
 |---|---|
-| File layout, producibility, checks, landing route | [AGENTS.md](../../../AGENTS.md) |
+| Operating overview, checks, landing route | [AGENTS.md](../../../AGENTS.md) |
+| Producibility evidence | [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case) |
+| Derived files, allowlists, tools | [files-and-tools.md](../../../docs/files-and-tools.md) |
 | Word format, `morpher:`/`variants:` | [PROTOCOL.md](../../../PROTOCOL.md) |
 | Expected results come only from the reference | [ADR 0002](../../../docs/adr/0002-reference-is-the-only-source-of-expected-results.md) |
 | The reference commit | [ADR 0003](../../../docs/adr/0003-reference-commit-may-be-unmerged.md) |
@@ -58,6 +60,8 @@ Then classify the change with land-a-conformance-change section 1.
 
 ## 2. Admission: decide where it goes
 
+A request to add a test case is a need, not a decision: the ladder decides, whatever the request says.
+
 Take the first rung that fits. Paste the evidence into the commit body.
 
 1. **Already detected.** `git grep` the issue id, behaviour label and word shape across `*/words.yaml`,
@@ -90,7 +94,7 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
 
 ## 3. Build
 
-1. **Producibility.** Name the `HCLoader.cs` function that writes each behaviour (AGENTS.md section 1). The
+1. **Producibility.** Name the `HCLoader.cs` function that writes each behaviour ([producibility](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case)). The
    only exception is ADR 0001's pending-upstream allowance.
 2. **Minimal grammar.** Minimal means the fewest grammars for the family (section 2), then the fewest elements in each. Start from the nearest sibling and vary **one feature**. Remove every element no word
    needs. Reduce a generator finding the same way.
@@ -102,7 +106,7 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
    `dotnet run --project src/SIL.Machine.Morphology.HermitCrab.Conformance -c Release -- --fixtures <suite clone> --propose`,
    apply its patch unedited, run it again. Never edit a result by hand or take one from a consumer. Read every result against
    the rules; one you cannot explain is reported as a finding.
-5. **Check.** AGENTS.md section 4.
+5. **Check.** AGENTS.md, "Before you push".
 
 Done when the second `--propose` run prints no patch and the checks pass.
 
@@ -141,7 +145,7 @@ needed. Each has a kind, an upstream ref and a reason:
 - **pending upstream**: results come from a build of the upstream PR (ADR 0001).
 
 Record an exception as a row in `status.yaml` (PROTOCOL.md section 12). On a word row, `intended` is `no parse` or the sorted
-signatures joined by `; `, and `reason` says where that value comes from (AGENTS.md section 1, ADR 0011): observed on a
+signatures joined by `; `, and `reason` says where that value comes from ([producibility](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case), ADR 0011): observed on a
 fixed build, or derived (a forward synthesis, the C# source); say which rows are which. An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
 by a C# bug is an exception, never deduplicated (ADR 0006). Never write a tier; it is computed.
 

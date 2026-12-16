@@ -1,0 +1,53 @@
+# Derived files, hand-edited files and tools
+
+Reference for the files around the test cases. The routes and the checks are in [AGENTS.md](../AGENTS.md).
+
+## Ruling a construct out or deleting a test case
+
+- If you ruled a construct out, add a row to the table in [fieldworks-cannot-say.md](fieldworks-cannot-say.md) and, when the loader
+  verdict changed, update `fieldworks-writable-shapes.tsv`. Cite the `HCLoader.cs` function and line, and the FieldWorks commit
+  you read. If you delete a test case for this reason, add its row to the table in
+  [engine-only-fixture-retirement.md](engine-only-fixture-retirement.md).
+- Delete a test case by removing its directory and its line in `docs/grammars.md`. Remove a `dead-rules-allowed.tsv` line that
+  names it, and append its entry to `docs/renames.tsv` (columns and rules in
+  [building-grammars](../.claude/skills/building-grammars/maintaining.md#rename-and-telling-the-consumers)).
+
+## Derived files
+
+Nothing derived is committed (ADR 0009). `python3 scripts/suite.py generate` writes them into the untracked
+`generated/` directory (`--out DIR` writes elsewhere); `python3 scripts/suite.py check` proves they generate and hold
+their invariants.
+
+| File | Holds |
+|---|---|
+| `hc-conformance-manifest.v2.json` | one entry per test case, with hashes of `grammar.xml` and `words.yaml`, the DTD, `constructs.txt`, `parity-check.py` and the schemas; what consumers pin |
+| `stress-manifest.v2.json` | the same for `stress/edge-cases/*`, kept apart so a stress change moves only it |
+| `coverage.csv`, `rules.csv` | language x word x construct, and language x grammar rule x exercising words, re-derived from `words.yaml`, `grammar.xml` and `constructs.txt` |
+| `core-tier.txt` | the core tier, one test case id per line: what a consumer runs on every pull request. The tier of every test case is also committed in `docs/grammars.md` (`scripts/tiers.py`, rules in its docstring); a tier is computed, never authored or part of an id. |
+
+Editing a test case `README.md`, a file under `docs/`, or AGENTS.md changes nothing derived. A consumer generates its
+own copy; none of these files is read from a checkout of this repository.
+
+## Hand-edited files with no generator
+
+| File | Change it when |
+|---|---|
+| `dead-rules-allowed.tsv` | a test case declares a rule on purpose that no word exercises (add a row with the reason), or a word now exercises an allowed rule (delete the row). |
+| `unused-allowed.tsv` | a grammar element no word reaches stays on purpose (add a row with the reason; kinds and tests in `scripts/check_unused.py`), or a word now reaches it or it is gone (delete the row). A `LEFTOVER` row is a to-do, not a defence. |
+| `duplicate-boundaries-allowed.tsv` | a test case pins the loader's skip of a repeated boundary representation on purpose (add a row with the reason; `scripts/check_boundaries.py`), or it no longer holds one (delete the row). Otherwise a repeat fails the check: FieldWorks cannot load one (LT-22937). |
+| `double-listed-allowed.tsv` | a test case still lists a rule on its stratum and in a template slot because slot-only would make its FieldWorks witness stale until the witness is regenerated (add a row with the reason and the issue; `scripts/check_double_listed.py`, fpc#205, fpc#207), or it no longer does (delete the row). FieldWorks writes slot-only for a slotted inflectional affix. |
+| `constructs.txt`, `labels.tsv` | a word needs a behaviour no existing label names: add a child line to `labels.tsv` (with the labels you checked it against), or a construct to `constructs.txt` only when no parent fits. Every word must carry a label. |
+| `fieldworks-writable-shapes.tsv` | the loader census changes (see [fieldworks-cannot-say.md](fieldworks-cannot-say.md)). |
+| `fieldworks-witness-refusals.tsv` | a test case has no FieldWorks witness: add a row with the `author` refusal; a case gains a witness: delete its row (`scripts/check_fwdata.py`). |
+| `reference.commit` | the reference engine build changes (ADR 0003). |
+
+## Tools outside the checks
+
+`tools/generation-truth/` is a C# tool that prints every reading a grammar generates, the source of `intended` answers
+for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it: it needs a machine
+checkout (`MACHINE_DIR=... python3 tools/generation-truth/test.py`). Delete its `obj` and `bin` before committing.
+
+`tools/hc-project/` projects a FieldWorks witness to HermitCrab XML on Linux with the vendored HCLoader (README there,
+[projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md)). The checks never build or run it; its
+`obj` and `bin` are ignored and the privacy lint reads tracked files only.
+

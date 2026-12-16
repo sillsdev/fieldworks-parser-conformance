@@ -1,7 +1,7 @@
 """`suite.py fix`: regenerate every derived number and table the docs repeat, so none can go stale.
 
 What it rewrites (each is a pure function of the tree, so running it twice changes nothing):
-  - the witness sentences of AGENTS.md, docs/README.md and stress/README.md (count and the names of the stress witnesses);
+  - the witness sentences of docs/witnesses.md, docs/README.md and stress/README.md (count and the names of the stress witnesses);
   - the counts of test cases, languages, edge cases, stress grammars, witnesses and XAmple-subset grammars that
     README.md, docs/README.md, docs/grammars.md and stress/README.md state (see COUNT_SITES);
   - the tier table of docs/grammars.md (scripts/tiers.py);
@@ -28,8 +28,6 @@ STUB_HEADING = "## New test cases (move each bullet to its group and say what it
 COUNT_SITES = (
     ("README.md", r"\*\*(\d+) conformance grammars\*\* \((\d+) languages, (\d+) edge cases\) · \*\*(\d+) stress grammars\*\* · \*\*(\d+) FieldWorks witnesses\*\*",
      ("conformance", "languages", "edge_cases", "stress", "witnesses")),
-    ("README.md", r"^\| XAmple\b.*?\|\s*(\d+) conformance \+ (\d+) stress\b", ("xample_conformance", "xample_stress")),
-    ("README.md", r"^\| (?:Hermit Crab|PanGloss)\b.*?\|\s*all (\d+) \+ (\d+)\s*\|", ("conformance", "stress")),
     ("docs/what-it-is.md", r"today that is \*\*(\d+) test cases — (\d+) under\n`languages/`, (\d+) under `edge-cases/` — holding (\d+) words in total\*\*",
      ("conformance", "languages", "edge_cases", "case_count")),
     ("docs/what-it-is.md", r"YAML is different \((\d+)\) because", ("word_lines",)),
@@ -45,9 +43,8 @@ COUNT_SITES = (
     ("stress/README.md", r"^All (\d+) test cases are claims", ("stress",)),
     ("stress/README.md", r"\*\*(\d+) of (\d+) stress test cases carry a FieldWorks witness\*\*", ("stress_witnesses", "stress")),
     # The witness sentences below were hand-edited (issue #179): the counts and the name lists come from the tree.
-    ("AGENTS.md", r"(?s)only the (\d+) test cases that carry one are certified today \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
+    ("docs/witnesses.md", r"(?s)only the (\d+) test cases that carry one are certified today \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
      ("witnesses", "stress_witness_word", "stress_witness_names", "stress_without_witness")),
-    ("AGENTS.md", r"(?s)\bOnly\s+(.*?)\s+(has a|have a) witness \((\d+) of (\d+)\)", ("stress_witness_names", "stress_witness_verb", "stress_witnesses", "stress")),
     ("docs/README.md", r"^Only (.*?) of the (\d+) have a FieldWorks witness so far", ("stress_witness_names", "stress")),
     ("stress/README.md", r"^All \d+ test cases are claims read from the loader, except (.*?), which carry witnesses\.", ("stress_witness_names",)),
     ("stress/README.md", r"so those (\w+) are certified, except that", ("stress_witness_word",)),

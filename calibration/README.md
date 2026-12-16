@@ -12,7 +12,7 @@ per-grammar maximum cost of 0.25M, tiny lexicons, nothing at work-cap scale and 
 
 They are **not conformance test cases**. They live outside `languages/`, `edge-cases/` and `stress/`, outside both
 manifests, and `docs/grammars.md` does not list them. Each `words.yaml` starts with `# kind: calibration`, keeps
-the repository's rule (only what FieldWorks can produce, section 1 of `AGENTS.md`) and its
+the repository's rule (only what FieldWorks can produce, [what FieldWorks can produce](../docs/fieldworks-cannot-say.md)) and its
 producibility is a claim read from `HCLoader.cs`; no family has a FieldWorks witness.
 
 Each family directory holds:
@@ -266,3 +266,17 @@ python3 scripts/check_calibration.py                              # shape check 
 
 Every random choice has a fixed seed, so the grammars regenerate byte for byte. The selection depends on the
 engine build that measured it (0.19.4); a new build changes `ladder.tsv`, not the words, until `select` is run.
+
+## Changing the families
+
+The rule that only what FieldWorks can produce is allowed applies here too.
+
+- Every `cal-*` family is generated: batch A (scale) by `python3 scripts/calib_a_gen.py grammars ...`, batch B
+  (structure) by `python3 scripts/calib_b_gen.py grammar <family> <dir>`. `scripts/check_calibration.py` regenerates each
+  grammar from both generators and fails on a difference. Change the generator, not the XML.
+- `words.txt`, `words.yaml` and `ladder.tsv` are measurement records (engine and reference builds are named in the README
+  and in each header); regenerate them with the `select` and `yaml` stages of batch A's generator, or with batch B's `pick_words.py` and
+  `finalize.py` (scripts/), never by hand. Batch B words.yaml analyses come from the C# reference's trace.
+- A work-cap word list carries its cap in its file name. Never run it without that cap.
+- `scripts/check_calibration.py` needs the same requirements as the other checks and runs in CI.
+

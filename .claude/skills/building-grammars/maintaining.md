@@ -145,3 +145,14 @@ PanGloss lead with the tag and the new entries.
 When asked for one, list the test cases whose every bug and behaviour label is detected elsewhere, and
 exceptions that `python3 scripts/suite.py status` reports resolved. Report each candidate with a proposed decision
 (merge, retire, keep with reason) to the requester; apply accepted decisions with this page.
+
+## Measuring what a test case detects
+
+Before a merge or retirement, `scripts/fixture_value.py` says which bugs a test case detects and which engine code only
+it reaches (ADR 0008). `bugs` lists every cited bug and the test cases citing it; `detection` replays the suite on a bug
+build and the reference and names the words that differ; `coverage` runs one instrumented reference run per test case
+(about 30 minutes, needs `dotnet-coverage`). Run `detection` and `coverage` through
+`stile run --class background -- <command>`, which waits for the machine to have room.
+The reports are derived: attach them to the issue that uses them, never
+commit them. They inform the decision and never make it: coverage only nominates, and the last detector of a bug stays.
+`python3 scripts/fixture_value.py --help` has the builds-file format.

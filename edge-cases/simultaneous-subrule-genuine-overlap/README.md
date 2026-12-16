@@ -140,7 +140,7 @@ Synthetic. A simultaneous voicing rule `[vless] -> [vd] / [vless] _` over roots 
 
 ##### Producibility
 
-Read from the loader, with no FieldWorks witness (AGENTS.md section 1): `HCLoader.LoadRewriteRule` writes the simultaneous rule (`ApplicationMode = RewriteApplicationMode.Simultaneous`, census row `phonological-rule @multipleApplicationOrder=simultaneous`).
+Read from the loader, with no FieldWorks witness (docs/fieldworks-cannot-say.md): `HCLoader.LoadRewriteRule` writes the simultaneous rule (`ApplicationMode = RewriteApplicationMode.Simultaneous`, census row `phonological-rule @multipleApplicationOrder=simultaneous`).
 
 ##### Status
 
