@@ -504,18 +504,12 @@ words:
         exercises:
           - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: γêýeê
-    note: '[cell tw] zat may take neither twin of wa: no parse.'
-    parses:
-      - signature: CO_ZAT_tw+COA_tw|γêýeê
-        rules:
-          - rCoA_tw
-        exercises:
-          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
-      - signature: CO_ZAT_tw+COA_tw|γêýeê
-        rules:
-          - rCoA_tw
-        exercises:
-          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+    note: '[cell tw] zat has one prohibition per wa twin (a single rule naming both twins would bar only their co-occurrence), so it may take neither: no parse.'
+    expect_fail: true
+    blocked_by:
+      - a_eCo_zat_tw
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: ûêýeê
     note: '[cell tw] rat has no prohibition, the two wa twins have the same form and constraints: two readings.'
     parses:
@@ -532,6 +526,8 @@ words:
   - word: òêýeê
     note: '[cell tw] jat is excluded with the morpheme rCoA, which names both twins together: no parse.'
     expect_fail: true
+    blocked_by:
+      - eCo_jat_tw
     exercises:
       - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: ôêýeêαê
@@ -554,19 +550,11 @@ words:
           - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: γêýeêαê
     note: '[cell tw] As zatwa with a following xa: no parse.'
-    parses:
-      - signature: CO_ZAT_tw+COA_tw+CON_tw|γêýeêαê
-        rules:
-          - rCoA_tw
-          - rCoN_tw
-        exercises:
-          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
-      - signature: CO_ZAT_tw+COA_tw+CON_tw|γêýeêαê
-        rules:
-          - rCoA_tw
-          - rCoN_tw
-        exercises:
-          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+    expect_fail: true
+    blocked_by:
+      - a_eCo_zat_tw
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: ûêýeêαê
     note: '[cell tw] As ratwa with a following xa: two readings.'
     parses:
@@ -585,6 +573,8 @@ words:
   - word: òêýeêαê
     note: '[cell tw] As jatwa with a following xa: no parse.'
     expect_fail: true
+    blocked_by:
+      - eCo_jat_tw
     exercises:
       - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: õê
