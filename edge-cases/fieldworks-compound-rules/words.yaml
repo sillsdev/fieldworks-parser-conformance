@@ -288,3 +288,107 @@ words:
     expect_fail: true
     exercises:
       - "CompoundingRule > loader default compounding rules"
+  - word: zumiveponi
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Detecting word (PanGloss#1142): the suffix needs sameShapeT, which only the second same-shape rule outputs, so the one reading goes through that rule whichever rule the stratum lists first. The suffix is in a later stratum.
+    parses:
+      - signature: "ZUMI+VEPO+SUFT|zumiveponi"
+        rules: ["crE6", "sufT"]
+    exercises:
+      - "CompoundingRule"
+  - word: zumivepo
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] The two rules join the same shapes, so the compound is reached through either: two analyses, one signature.
+    parses:
+      - signature: "ZUMI+VEPO|zumivepo"
+        rules: ["crE5"]
+      - signature: "ZUMI+VEPO|zumivepo"
+        rules: ["crE6"]
+    exercises:
+      - "CompoundingRule"
+  - word: vepozumini
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Control: the members in the wrong order (the left category must be the non-head) have no analysis.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: veponi
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Control: the suffix on the bare right root, which is not sameShapeT.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: zumini
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Control: the suffix on the bare left root.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: zumi
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Bare left stem.
+    parses:
+      - signature: "ZUMI|zumi"
+        rules: []
+    exercises:
+      - "CompoundingRule"
+  - word: vepo
+    note: >-
+      [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Bare right stem.
+    parses:
+      - signature: "VEPO|vepo"
+        rules: []
+    exercises:
+      - "CompoundingRule"
+  - word: wisuhadoni
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Detecting word (PanGloss#1142): the suffix needs sameShapeT, which only the second same-shape rule outputs, so the one reading goes through that rule whichever rule the stratum lists first. The suffix is in a later stratum.
+    parses:
+      - signature: "WISU+HADO+SUFT|wisuhadoni"
+        rules: ["crE8", "sufT"]
+    exercises:
+      - "CompoundingRule"
+  - word: wisuhado
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] The two rules join the same shapes, so the compound is reached through either: two analyses, one signature.
+    parses:
+      - signature: "WISU+HADO|wisuhado"
+        rules: ["crE7"]
+      - signature: "WISU+HADO|wisuhado"
+        rules: ["crE8"]
+    exercises:
+      - "CompoundingRule"
+  - word: hadowisuni
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Control: the members in the wrong order (the left category must be the non-head) have no analysis.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: hadoni
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Control: the suffix on the bare right root, which is not sameShapeT.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: wisuni
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Control: the suffix on the bare left root.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule"
+  - word: wisu
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Bare left stem.
+    parses:
+      - signature: "WISU|wisu"
+        rules: []
+    exercises:
+      - "CompoundingRule"
+  - word: hado
+    note: >-
+      [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Bare right stem.
+    parses:
+      - signature: "HADO|hado"
+        rules: []
+    exercises:
+      - "CompoundingRule"

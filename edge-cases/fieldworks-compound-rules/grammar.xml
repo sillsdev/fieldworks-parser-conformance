@@ -30,6 +30,12 @@
       <PartOfSpeech id="posL"><Name>rightL</Name></PartOfSpeech>
       <PartOfSpeech id="posR"><Name>override</Name></PartOfSpeech>
       <PartOfSpeech id="posS"><Name>exoResult</Name></PartOfSpeech>
+      <PartOfSpeech id="posM"><Name>leftM</Name></PartOfSpeech>
+      <PartOfSpeech id="posN"><Name>rightN</Name></PartOfSpeech>
+      <PartOfSpeech id="posO"><Name>leftO</Name></PartOfSpeech>
+      <PartOfSpeech id="posP"><Name>rightP</Name></PartOfSpeech>
+      <PartOfSpeech id="posT"><Name>sameShapeT</Name></PartOfSpeech>
+      <PartOfSpeech id="posU"><Name>sameShapeU</Name></PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
@@ -61,7 +67,7 @@
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crE1 crE2 crE3 crE4 crX1 crX2 sufA sufB sufC sufD sufF sufG sufR sufS">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crE1 crE2 crE3 crE4 crX1 crX2 crE5 crE6 crE8 crE7 sufA sufB sufC sufD sufF sufG sufR sufS">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crE1" headPartsOfSpeech="posB" nonHeadPartsOfSpeech="posA">
@@ -162,6 +168,74 @@
                 <MorphologicalOutput>
                   <CopyFromInput index="crX2h" />
                   <CopyFromInput index="crX2n" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crE5" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posM" outputPartOfSpeech="posU">
+            <Name>SameShapeOutU</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crE5h"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crE5n"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crE5n" />
+                  <CopyFromInput index="crE5h" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crE6" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posM" outputPartOfSpeech="posT">
+            <Name>SameShapeOutT</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crE6h"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crE6n"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crE6n" />
+                  <CopyFromInput index="crE6h" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crE7" headPartsOfSpeech="posP" nonHeadPartsOfSpeech="posO" outputPartOfSpeech="posU">
+            <Name>SameShapeOutU2</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crE7h"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crE7n"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crE7n" />
+                  <CopyFromInput index="crE7h" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crE8" headPartsOfSpeech="posP" nonHeadPartsOfSpeech="posO" outputPartOfSpeech="posT">
+            <Name>SameShapeOutT2</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crE8h"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crE8n"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crE8n" />
+                  <CopyFromInput index="crE8h" />
                 </MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
@@ -356,7 +430,48 @@
             <MorphemeId>BONU</MorphemeId>
             <Gloss>bonu</Gloss>
           </LexicalEntry>
+          <LexicalEntry id="eM" partOfSpeech="posM">
+            <Allomorphs><Allomorph id="aM"><PhoneticShape>zumi</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>ZUMI</MorphemeId>
+            <Gloss>zumi</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eN" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aN"><PhoneticShape>vepo</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>VEPO</MorphemeId>
+            <Gloss>vepo</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eO" partOfSpeech="posO">
+            <Allomorphs><Allomorph id="aO"><PhoneticShape>wisu</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>WISU</MorphemeId>
+            <Gloss>wisu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eP" partOfSpeech="posP">
+            <Allomorphs><Allomorph id="aP"><PhoneticShape>hado</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>HADO</MorphemeId>
+            <Gloss>hado</Gloss>
+          </LexicalEntry>
         </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="sufT">
+        <Name>Late</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="sufT" requiredPartsOfSpeech="posT" outputPartOfSpeech="posT">
+            <Name>sufT</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufT0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="sufTs"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="sufTs" />
+                  <InsertSegments><PhoneticShape>ni</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUFT</MorphemeId>
+            <Gloss>sufT</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
       </Stratum>
     </Strata>
   </Language>
