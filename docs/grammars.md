@@ -111,7 +111,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-middle-context` | core | carries MetathesisRule > middle context between the switches |
 | `edge-cases/metathesis-skipped-optional-both-pairings` | core | carries MetathesisRule > right-to-left application |
 | `edge-cases/metathesis-swap-then-gap` | core | carries MetathesisRule, MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum, MetathesisRule > middle context between the switches |
-| `edge-cases/morphotactic-attribute-breadth` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
+| `edge-cases/morphotactic-attribute-breadth` | core | carries Disjunctive allomorphs / free-fluctuation, Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/mpr-gated-exception` | core | carries AffixProcessRule: reduplication (ReduplicationHint), RewriteRule direction (Dir): left-to-right |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
@@ -130,7 +130,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 | `edge-cases/recursive-endocentric-compounding` | core | carries CompoundingRule > recursion |
 | `edge-cases/right-to-left-segments-environment` | core | FieldWorks witness; carries MetathesisRule > right-to-left application, RewriteRule direction (Dir): right-to-left |
-| `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation, Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
+| `edge-cases/same-form-allomorphs-by-class` | core | carries Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by environment, Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class |
 | `edge-cases/simultaneous-epenthesis-cascade` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-partial-segment-focus` | core | FieldWorks witness; carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-rule-deleted-node-shift` | core | FieldWorks witness; carries RewriteRule Simultaneous > deleted node inside a multi-node focus |
