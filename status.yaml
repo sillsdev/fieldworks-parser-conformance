@@ -1314,3 +1314,27 @@ exceptions:
     affects: engine
     reason: "Cell edge. The reference gives no parse for this word, a run of the focus at the word edge (the whole word, or beside the anchor ô): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for ôóóó at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R3_edge|ôóóó"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "úúúûúú"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell split. The reference gives no parse for this word, a odd run split from another run by the non-target û: its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for úúúûúú at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "S32_split|úúúûúú"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "úúúûúúú"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell split. The reference gives no parse for this word, a odd run split from another run by the non-target û: its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for úúúûúúú at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "S33_split|úúúûúúú"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "úúûúúú"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell split. The reference gives no parse for this word, a odd run split from another run by the non-target û: its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for úúûúúú at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "S23_split|úúûúúú"

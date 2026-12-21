@@ -68,6 +68,9 @@
       <PartOfSpeech id="posN_edge">
         <Name>N_edge</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_split">
+        <Name>N_split</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -155,6 +158,14 @@
           <Symbol id="symY_edge">ó</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_split">
+        <Name>segment_split</Name>
+        <Symbols>
+          <Symbol id="symS_split">û</Symbol>
+          <Symbol id="symN_split">ù</Symbol>
+          <Symbol id="symY_split">ú</Symbol>
+        </Symbols>
+      </SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -165,6 +176,7 @@
           <Symbol id="cell_expansion">cell expansion</Symbol>
           <Symbol id="cell_selfov">cell selfov</Symbol>
           <Symbol id="cell_edge">cell edge</Symbol>
+          <Symbol id="cell_split">cell split</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -456,6 +468,27 @@
           </Representations>
           <FeatureValue feature="featSeg_edge" symbolValues="symY_edge"/>
           <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cS_split">
+          <Representations>
+            <Representation>û</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_split" symbolValues="symS_split"/>
+          <FeatureValue feature="cell" symbolValues="cell_split"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_split">
+          <Representations>
+            <Representation>ù</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_split" symbolValues="symN_split"/>
+          <FeatureValue feature="cell" symbolValues="cell_split"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_split">
+          <Representations>
+            <Representation>ú</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_split" symbolValues="symY_split"/>
+          <FeatureValue feature="cell" symbolValues="cell_split"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_feeding">
           <Representations>
@@ -791,6 +824,16 @@
         <FeatureValue feature="featSeg_edge" symbolValues="symY_edge"/>
         <FeatureValue feature="cell" symbolValues="cell_edge"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_split">
+        <Name>N_split</Name>
+        <FeatureValue feature="featSeg_split" symbolValues="symN_split"/>
+        <FeatureValue feature="cell" symbolValues="cell_split"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_split">
+        <Name>Y_split</Name>
+        <FeatureValue feature="featSeg_split" symbolValues="symY_split"/>
+        <FeatureValue feature="cell" symbolValues="cell_split"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -1073,9 +1116,28 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prSelf_split" multipleApplicationOrder="simultaneous">
+        <Name>nnyy_split</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncN_split"/>
+            <SimpleContext naturalClass="ncN_split"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_split"/>
+                <SimpleContext naturalClass="ncY_split"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -1353,6 +1415,42 @@
             </Allomorphs>
             <MorphemeId>R3_edge</MorphemeId>
             <Gloss>ôòòò</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eS33_split" partOfSpeech="posN_split">
+            <Allomorphs>
+              <Allomorph id="aS33_split">
+                <PhoneticShape>ùùùûùùù</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>S33_split</MorphemeId>
+            <Gloss>ùùùûùùù</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eS32_split" partOfSpeech="posN_split">
+            <Allomorphs>
+              <Allomorph id="aS32_split">
+                <PhoneticShape>ùùùûùù</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>S32_split</MorphemeId>
+            <Gloss>ùùùûùù</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eS23_split" partOfSpeech="posN_split">
+            <Allomorphs>
+              <Allomorph id="aS23_split">
+                <PhoneticShape>ùùûùùù</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>S23_split</MorphemeId>
+            <Gloss>ùùûùùù</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eS22_split" partOfSpeech="posN_split">
+            <Allomorphs>
+              <Allomorph id="aS22_split">
+                <PhoneticShape>ùùûùù</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>S22_split</MorphemeId>
+            <Gloss>ùùûùù</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

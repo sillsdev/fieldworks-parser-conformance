@@ -462,3 +462,31 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: úúúûúúú
+    note: '[cell split] Detector: two odd runs of three split by the non-target û (root ùùùûùùù). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: úúúûúú
+    note: '[cell split] Detector: an odd run of three, û, an even run of two (root ùùùûùù). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: úúûúúú
+    note: '[cell split] Detector: an even run of two, û, an odd run of three (root ùùûùùù). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: úúûúú
+    note: '[cell split] Control: an even run either side of û (root ùùûùù). It parses.'
+    parses:
+      - signature: S22_split|úúûúú
+        rules:
+          - prSelf_split
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ùùùûùùù
+    note: '[cell split] Control: the underlying shape of the odd/odd word; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
