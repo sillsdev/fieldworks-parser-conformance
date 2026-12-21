@@ -62,6 +62,9 @@
       <PartOfSpeech id="posDemo_iterative_feeding">
         <Name>demo_iterative_feeding</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_selfov">
+        <Name>N_selfov</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -125,6 +128,14 @@
           <Symbol id="nplus_features">nplus</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_selfov">
+        <Name>segment_selfov</Name>
+        <Symbols>
+          <Symbol id="symK_selfov">k</Symbol>
+          <Symbol id="symN_selfov">n</Symbol>
+          <Symbol id="symY_selfov">y</Symbol>
+        </Symbols>
+      </SymbolicFeature>
       <SymbolicFeature id="featSeg_expansion">
         <Name>segment_expansion</Name>
         <Symbols>
@@ -141,6 +152,7 @@
           <Symbol id="cell_insert">cell insert</Symbol>
           <Symbol id="cell_features">cell features</Symbol>
           <Symbol id="cell_expansion">cell expansion</Symbol>
+          <Symbol id="cell_selfov">cell selfov</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -390,6 +402,27 @@
           </Representations>
           <FeatureValue feature="featSeg_expansion" symbolValues="symU_expansion"/>
           <FeatureValue feature="cell" symbolValues="cell_expansion"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_selfov">
+          <Representations>
+            <Representation>k</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_selfov" symbolValues="symK_selfov"/>
+          <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_selfov">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_selfov" symbolValues="symN_selfov"/>
+          <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_selfov">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_selfov" symbolValues="symY_selfov"/>
+          <FeatureValue feature="cell" symbolValues="cell_selfov"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_feeding">
           <Representations>
@@ -701,6 +734,20 @@
         <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
         <FeatureValue feature="cell" symbolValues="cell_feeding"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_selfov">
+        <Name>Any_selfov</Name>
+        <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_selfov">
+        <Name>N_selfov</Name>
+        <FeatureValue feature="featSeg_selfov" symbolValues="symN_selfov"/>
+        <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_selfov">
+        <Name>Y_selfov</Name>
+        <FeatureValue feature="featSeg_selfov" symbolValues="symY_selfov"/>
+        <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -945,10 +992,52 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prSelf_selfov" multipleApplicationOrder="simultaneous">
+        <Name>nnyy_selfov</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncN_selfov"/>
+            <SimpleContext naturalClass="ncN_selfov"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_selfov"/>
+                <SimpleContext naturalClass="ncY_selfov"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov">
         <Name>S</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
+            <Name>sufN_selfov</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSuf_selfov">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stemSuf_selfov">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_selfov"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stemSuf_selfov"/>
+                  <InsertSegments>
+                    <PhoneticShape>n</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SUF_selfov</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="entryPU" partOfSpeech="posV">
             <Allomorphs>
@@ -1094,6 +1183,42 @@
             </Allomorphs>
             <MorphemeId>GABA_iterative_feeding</MorphemeId>
             <Gloss>gaga-control</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_selfov" partOfSpeech="posN_selfov">
+            <Allomorphs>
+              <Allomorph id="aR1_selfov">
+                <PhoneticShape>kn</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_selfov</MorphemeId>
+            <Gloss>kn</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_selfov" partOfSpeech="posN_selfov">
+            <Allomorphs>
+              <Allomorph id="aR2_selfov">
+                <PhoneticShape>knn</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_selfov</MorphemeId>
+            <Gloss>knn</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_selfov" partOfSpeech="posN_selfov">
+            <Allomorphs>
+              <Allomorph id="aR3_selfov">
+                <PhoneticShape>knnn</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_selfov</MorphemeId>
+            <Gloss>knnn</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR4_selfov" partOfSpeech="posN_selfov">
+            <Allomorphs>
+              <Allomorph id="aR4_selfov">
+                <PhoneticShape>knnnn</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R4_selfov</MorphemeId>
+            <Gloss>knnnn</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

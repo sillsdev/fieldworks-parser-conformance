@@ -334,3 +334,63 @@ words:
           - prFeed_iterative_feeding
         exercises:
           - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+  - word: kn
+    note: '[cell selfov] Control: the shortest root; no run of the focus, it surfaces as itself.'
+    parses:
+      - signature: R1_selfov|kn
+        rules: []
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: knn
+    note: '[cell selfov] Control: the underlying form of the two-n root; the obligatory rule rewrites nn, so the raw shape is not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyy
+    note: '[cell selfov] Control: an even run of two. Two readings: the root knn rewritten once, and the root kn plus the suffix.'
+    parses:
+      - signature: R1_selfov+SUF_selfov|kyy
+        rules:
+          - mrSuf_selfov
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+      - signature: R2_selfov|kyy
+        rules:
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyyy
+    note: '[cell selfov] Control: an even run of four. Two readings: the root knnnn, and knnn plus the suffix; the focus tiles the run exactly.'
+    parses:
+      - signature: R3_selfov+SUF_selfov|kyyyy
+        rules:
+          - mrSuf_selfov
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+      - signature: R4_selfov|kyyyy
+        rules:
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyy
+    note: '[cell selfov] Detector: an odd run of three, where the two-segment focus overlaps itself (positions 1-2 and 2-3). Synthesis generates it from knnn and from knn plus the suffix; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyyyy
+    note: '[cell selfov] Detector: an odd run of five, only reachable as the root knnnn plus the suffix. Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: knnn
+    note: '[cell selfov] Control: the underlying odd run; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: knnnnn
+    note: '[cell selfov] Control: the underlying five-n run; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself

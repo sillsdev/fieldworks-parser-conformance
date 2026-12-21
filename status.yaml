@@ -1258,3 +1258,19 @@ exceptions:
     affects: engine
     reason: "The reference (f7103601) pairs a simultaneous rule's output with the contiguous node range of the match, deleted nodes included (FeatureSynthesisRewriteSubruleSpec.cs:30-34), so after the deletion rule prDel marks x deleted, prFeat shifts its output past it: Rdel ppxp generates bmp and Rdel2 pxpp generates bnp (sillsdev/machine#691, open; PanGloss#1245). bmn then parses only to Rplain. `intended` was observed on a build of #692 at 679837de (branch fix-sim-rule-deleted-shift, which skips deleted nodes before the pairing): every root generates bmn (Rdel, Rplain and Rdel2), and bmn parses once per route, three analyses, one for each root. bmp and bnp stay no parse on both builds, so only bmn carries the row. The signatures follow the runner's form for a bare root; the fix build was driven through the library, not hc-conformance, which cannot load it on the pinned runner."
     intended: "Rdel2|bmn; Rdel|bmn; Rplain|bmn"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "kyyy"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell selfov (letters a→k, d→n, t→y). The reference gives no parse for the odd run of three (nn -> yy at positions 1-2 and 2-3 of knnn, and of knn plus the suffix): its synthesis generates every reading of the simultaneous same-length rule nn -> yy over a run that overlaps itself, but its analysis rejects odd runs (sillsdev/machine#727, open); even runs parse. `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for kyyy at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "R2_selfov+SUF_selfov|kyyy; R3_selfov|kyyy"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "kyyyyy"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell selfov (letters a→k, d→n, t→y). The reference gives no parse for the odd run of five (knnnn plus the suffix): its synthesis generates every reading of the simultaneous same-length rule nn -> yy over a run that overlaps itself, but its analysis rejects odd runs (sillsdev/machine#727, open); even runs parse. `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for kyyyyy at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "R4_selfov+SUF_selfov|kyyyyy"
