@@ -48,7 +48,8 @@ class VendorCheck(unittest.TestCase):
     def test_provenance_round_trips(self):
         text = (self.dir / "PROVENANCE").read_text(encoding="utf-8")
         commit, hashes, sources = vf.parse_provenance(text)
-        self.assertEqual(text, vf.render_provenance(commit, hashes, "tip of origin/release/9.3.10 (the branch FieldWorks 9.3.10 was built from); the four ParserCore files are byte-identical to tag FieldWorks9.3.11"))
+        note = next(l.split("\t", 1)[1] for l in text.splitlines() if l.startswith("note\t"))
+        self.assertEqual(text, vf.render_provenance(commit, hashes, note))
         self.assertEqual("Src/LexText/ParserCore/HCLoader.cs", sources["HCLoader.cs"])
 
 
