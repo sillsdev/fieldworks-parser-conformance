@@ -1274,3 +1274,11 @@ exceptions:
     affects: engine
     reason: "Cell selfov (letters a→k, d→n, t→y). The reference gives no parse for the odd run of five (knnnn plus the suffix): its synthesis generates every reading of the simultaneous same-length rule nn -> yy over a run that overlaps itself, but its analysis rejects odd runs (sillsdev/machine#727, open); even runs parse. `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for kyyyyy at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R4_selfov+SUF_selfov|kyyyyy"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "kyyyyyyy"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell selfov (letters a→k, d→n, t→y). The reference gives no parse for the odd run of seven (knnnnnn plus the suffix, and knnnnnnn): its synthesis generates every reading of the simultaneous same-length rule nn -> yy over a run that overlaps itself, but its analysis rejects odd runs (sillsdev/machine#727, open); even runs parse. `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for kyyyyyyy at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "R6_selfov+SUF_selfov|kyyyyyyy; R7_selfov|kyyyyyyy"

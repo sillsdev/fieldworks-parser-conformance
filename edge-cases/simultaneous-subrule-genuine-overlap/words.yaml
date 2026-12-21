@@ -394,3 +394,30 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyyyyy
+    note: '[cell selfov] Control: an even run of six, only the root knnnnnn. The focus tiles the run exactly, so it parses.'
+    parses:
+      - signature: R6_selfov|kyyyyyy
+        rules:
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyyyyyy
+    note: '[cell selfov] Detector: an odd run of seven, the longest so far. Synthesis generates it from knnnnnn plus the suffix and from knnnnnnn; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: kyyyyyyyy
+    note: '[cell selfov] Control: an even run of eight, the root knnnnnnn plus the suffix. Parses.'
+    parses:
+      - signature: R7_selfov+SUF_selfov|kyyyyyyyy
+        rules:
+          - mrSuf_selfov
+          - prSelf_selfov
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: knnnnnnn
+    note: '[cell selfov] Control: the underlying run of seven; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
