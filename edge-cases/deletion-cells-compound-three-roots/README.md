@@ -8,7 +8,7 @@ It is the second grammar of the compound family, named with the family prefix (f
 
 ## Producibility
 
-FieldWorks can write this grammar: compounds come from `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` (HCLoader.cs:1891-2050: Copy, Insert +, Copy, so `+` needs a BoundaryDefinition), the deleting rule is a rewrite rule (`LoadRewriteRule`, 2052), and `MaxRoots` is a parser parameter FieldWorks passes to the morpher as `MaxStemCount` (HCParser.cs:169-198), so a compound can itself be the head of another compound.
+FieldWorks can write this grammar: compounds come from `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` (HCLoader.cs:1892-2051: Copy, Insert +, Copy, so `+` needs a BoundaryDefinition), the deleting rule is a rewrite rule (`LoadRewriteRule`, 2053), and `MaxRoots` is a parser parameter FieldWorks passes to the morpher as `MaxStemCount` (HCParser.cs:169-198), so a compound can itself be the head of another compound.
 
 ## Mutation evidence
 

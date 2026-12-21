@@ -21,7 +21,7 @@
 # What survived, converted to an equivalent FieldWorks-producible construct:
 #   - The MPR-feature-group construct now uses a FIXED group name ("exceptionFeatures", matchType
 #     "all", the default Overwrite output) matching one of HCLoader's own three hardcoded groups
-#     (HCLoader.cs:168-192) instead of a custom name with outputType="append". This is a POLARITY
+#     (HCLoader.cs:181-205) instead of a custom name with outputType="append". This is a POLARITY
 #     FLIP, not a like-for-like swap: outputType="append" itself has no FieldWorks-producible
 #     substitute anywhere (HCLoader never sets Output away from Overwrite), so what survives is
 #     "a real MPR-group interaction happens and is observable" (kulgago/kulgagego below), not "append
@@ -35,7 +35,7 @@
 #   - The bucket-2 MorphologicalOutput.MPRFeatures->MorphologicalInput.excludedMPRFeatures pair
 #     (mrConferExcl/mrExclReader, topdori/topdo/topri) was removed outright. A slot rule excludes
 #     only the features of an irregular inflection type (HCLoader.cs 1766), which are the
-#     lexEntryInflTypes group and which only a variant entry carries (796), while a derivational
+#     lexEntryInflTypes group and which only a variant entry carries (795), while a derivational
 #     affix writes only an inflection class or a production restriction (1015-1018). No grammar
 #     FieldWorks can write has an affix write the feature that a later affix excludes, so the pair
 #     could not be moved into a producible shape. Recorded on the retirement page.

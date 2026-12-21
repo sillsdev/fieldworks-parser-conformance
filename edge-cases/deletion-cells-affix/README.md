@@ -36,7 +36,7 @@ The cells are not fully independent in the reference. At the default setting the
 
 ## Producibility
 
-Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Prefix and suffix cells are ordinary inflectional affix-process rules in template slots or outside them; the inflection-class cell uses the MPR gate on the input of the same loader (1015-1018).
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2053), affix rules are `LoadInflAffixProcessRule` (1025-1056, whose allomorphs come from 1384-1663), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Prefix and suffix cells are ordinary inflectional affix-process rules in template slots or outside them; the inflection-class cell uses the MPR gate on the input of the same loader (1015-1018).
 
 ## Mutation evidence
 

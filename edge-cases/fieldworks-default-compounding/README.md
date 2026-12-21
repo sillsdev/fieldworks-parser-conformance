@@ -1,8 +1,8 @@
 # fieldworks-default-compounding
 
-Side A of the default-compounding pair (fpc#119). FieldWorks `HCLoader.cs` adds the two default compounding rules ("Default Left Head Compounding", "Default Right Head Compounding", `DefaultCompoundingRules`, line 1856) to the Morphology stratum only when the project has no compound rule and `NoDefaultCompounding` is not set (line 248). This grammar is what the loader writes then: two rules whose head and non-head are any segments, no part of speech on either, one writing head then non-head and one non-head then head. Any two stems compound, in either order, with either as the head.
+Side A of the default-compounding pair (fpc#119). FieldWorks `HCLoader.cs` adds the two default compounding rules ("Default Left Head Compounding", "Default Right Head Compounding", `DefaultCompoundingRules`, line 1858) to the Morphology stratum only when the project has no compound rule and `NoDefaultCompounding` is not set (line 248). This grammar is what the loader writes then: two rules whose head and non-head are any segments, no part of speech on either, one writing head then non-head and one non-head then head. Any two stems compound, in either order, with either as the head.
 
-Side B is `fieldworks-compound-rules`: the same two stems (`bago`, `kesu`) in a project with authored compound rules, where the defaults are gone. `HCLoader.cs` gives the same grammar whether the project sets `NoDefaultCompounding` or simply has a compound rule (the else branch at line 250), so that case is the other side of the switch.
+Side B is `fieldworks-compound-rules`: the same two stems (`bago`, `kesu`) in a project with authored compound rules, where the defaults are gone. `HCLoader.cs` gives the same grammar whether the project sets `NoDefaultCompounding` or simply has a compound rule (the else branch at line 252), so that case is the other side of the switch.
 
 | Word | Here | In `fieldworks-compound-rules` (rule `crE1`, head last, head B, non-head A) | What it shows |
 |---|---|---|---|
@@ -17,6 +17,6 @@ The switch is in the FieldWorks loader, not in hc.dll, which only reads the `gra
 
 No `fieldworks/` witness: the PanGloss `xample-projector` `author` command refuses `CompoundingRule` and always writes `NoDefaultCompounding=true`, so neither side can be authored today, and it runs only on Windows with FieldWorks. The claim is read from `HCLoader.cs`, as for `fieldworks-compound-rules`.
 
-This grammar omits the `+` boundary that `DefaultCompoundingRules` inserts between the members (`InsertSegments`, `HCLoader.cs` lines 1857-1886), as `fieldworks-compound-rules` and the other compound cases omit it; it is a boundary, not a surface segment, so no word's surface changes.
+This grammar omits the `+` boundary that `DefaultCompoundingRules` inserts between the members (`InsertSegments`, `HCLoader.cs` lines 1858-1890), as `fieldworks-compound-rules` and the other compound cases omit it; it is a boundary, not a surface segment, so no word's surface changes.
 
 The rows are the reference's (`hc-conformance --propose` at `reference.commit`, read against the rules above).

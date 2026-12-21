@@ -2,7 +2,7 @@
 
 A rewrite rule listed on the Clitics stratum (fpc#192). The rule voices a voiceless segment after a vowel. The only voiceless segment a word can hold is the `p` of the enclitic `-p` or of the root `pev`, so the rule changes a segment that a clitic placed next to a vowel: `rei` + `-p` surfaces `reiv`, and the proclitic `e-` + `pev` surfaces `evev`.
 
-FieldWorks can write it: `HCLoader.LoadLanguage` line 108 reads `NotOnClitics` (default true; false puts the rule on the clitic stratum) and lines 325-345 load the `PhRegularRule`. Segments, rule and clitics are invented.
+FieldWorks can write it: `HCLoader.LoadLanguage` line 108 reads `NotOnClitics` (default true; false puts the rule on the clitic stratum) and lines 319-333 load the `PhRegularRule`. Segments, rule and clitics are invented.
 
 ## Why a separate test case
 

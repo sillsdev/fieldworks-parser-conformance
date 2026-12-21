@@ -29,7 +29,7 @@ Most cells have a control word (a root with no deleting segment, or a word that 
 
 ## Producibility
 
-Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Infix cells use the infix branch of `LoadInflAffixProcessRule` (HCLoader.cs:1576-1594: left side any* or an anchor plus left environment, right side right environment plus any* or an anchor; valid-form check 575-577); infixes in an inflectional slot share the interfix branch. Compound cells use `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` (1891-2050: Copy, Insert +, Copy, so `+` needs a BoundaryDefinition); the linker is a suffixing interfix affix rule (568-570, 1537, 1554) on the head only. The haplology cell is a suffix rule.
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2053), affix rules are `LoadInflAffixProcessRule` (1025-1056, whose allomorphs come from 1384-1663), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. Infix cells use the infix branch of `LoadFormAffixProcessAllomorph` (HCLoader.cs:1577-1595: left side any* or an anchor plus left environment, right side right environment plus any* or an anchor; valid-form check 575-577); infixes in an inflectional slot share the interfix branch. Compound cells use `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` (1892-2051: Copy, Insert +, Copy, so `+` needs a BoundaryDefinition); the linker is a suffixing interfix affix rule (568-570, 1537, 1554) on the head only. The haplology cell is a suffix rule.
 
 ## Mutation evidence
 

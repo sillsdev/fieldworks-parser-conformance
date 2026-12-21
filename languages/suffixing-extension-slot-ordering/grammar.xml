@@ -112,7 +112,7 @@
       <!-- Bucket-2 coverage (LexicalEntry.ruleFeatures/MorphologicalOutput.MPRFeatures ->
            PhonologicalSubrule.{required,excluded}MPRFeatures): a phonological "minor rule" gated by
            an MPR flag, the same mechanism English trisyllabic laxing uses (divine/divinity vs.
-           spine/spiny) - HCLoader.cs:2057/2058 emit PhonologicalSubrule.RequiredMprFeatures/
+           spine/spiny) - HCLoader.cs:2107/2108 emit PhonologicalSubrule.RequiredMprFeatures/
            ExcludedMprFeatures from FLEx's Required/Excluded rule features on a phonological rule.
            mprPhX/mprPhY share the exceptionFeatures overwrite group, so a later affix's own MPR write can
            destroy a root's lexically-preset flag before the phonological gate is checked. -->
@@ -717,7 +717,7 @@
           </MorphologicalRule>
           <!-- ===================== reduplication in slot rules and partial rules, a required environment on a partial rule (posV10-posV14) =====================
                posV5's mrRedup is derivational. An inflectional affix builds a reduplication from an MoAffixProcess form the same way
-               (the output actions and the ReduplicationHint of LoadAffixProcessAllomorphs, HCLoader.cs 1383-1654, 1472-1483, 1509-1522),
+               (the output actions and the ReduplicationHint of LoadAffixProcessAllomorph and LoadFormAffixProcessAllomorph, HCLoader.cs 1384-1663, 1472-1483, 1509-1522),
                so a verbal reduplication that marks aspect sits in a slot (mrSlotRedS, mrSlotRedP, in the template of posV10 and posV11)
                or, in no slot, as a partial rule (mrPartRedS, mrPartRedP; IsPartial, line 1031) that a slot rule may follow (the engine lets a partial rule end a word on its own). The suffix
                and prefix types differ only in morph order; each gets its own part of speech so a word has one signature.

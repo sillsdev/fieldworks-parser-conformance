@@ -4,7 +4,7 @@ Four narrowing rules whose target holds a morpheme boundary, in a grammar with a
 
 ## Cells
 
-This test case holds 4 cells in one grammar. The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `probe` (the survivor) keeps its letters, ids and rule ids; each absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has a feature system, so a shared symbolic feature `cell` gives every segment and feature class its cell's value. The stem-any natural classes of the suffix rules (`ncAny*`) carry no feature: they are any-segment runs, which HCLoader reads as featureless (`HCLoader.cs:213-215`, `2348-2360`), and each cell's suffix rule is kept to its cell by the required part of speech (`posN`, `posN_first`, ...).
+This test case holds 4 cells in one grammar. The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `probe` (the survivor) keeps its letters, ids and rule ids; each absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar has a feature system, so a shared symbolic feature `cell` gives every segment and feature class its cell's value. The stem-any natural classes of the suffix rules (`ncAny*`) carry no feature: they are any-segment runs, which HCLoader reads as featureless (`HCLoader.cs:213-215`, `2349-2361`), and each cell's suffix rule is kept to its cell by the required part of speech (`posN`, `posN_first`, ...).
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -72,7 +72,7 @@ With `prSpirant` removed from the stratum, `aafa` and `aava` lose their `AA+PA` 
 
 Nothing was converted from the staged grammar. The grammar is the staged one byte for byte (its leading XML comment still says "Staged for PanGloss issue 33").
 
-`fieldworks_producible: true` rests on `HCLoader.cs`, not on a witness. The rule is a `PhSegmentRule`, and `LoadPhonologicalRule` builds the left-hand side from every `IPhSimpleContext` in `StrucDescOS` through `LoadPatternNode`, which handles a boundary-marker context (FieldWorks `origin/main` `d36ff645`). PanGloss staged this test case as `false` because FieldWorks' rule editor offers boundary markers only in environments; the census (`fieldworks-writable-shapes.tsv`, `phonological-rule PhoneticInput`) does not forbid a boundary in the input, and `edge-cases/boundary-first-in-narrowing-lhs` (flagged `true` since the import) has the same shape. A FieldWorks project whose rule input holds a boundary is not witnessed.
+`fieldworks_producible: true` rests on `HCLoader.cs`, not on a witness. The rule is a `PhSegmentRule`, and `LoadRewriteRule` builds the left-hand side from every `IPhSimpleContext` in `StrucDescOS` through `LoadPatternNode`, which handles a boundary-marker context (FieldWorks `origin/main` `d36ff645`). PanGloss staged this test case as `false` because FieldWorks' rule editor offers boundary markers only in environments; the census (`fieldworks-writable-shapes.tsv`, `phonological-rule PhoneticInput`) does not forbid a boundary in the input, and `edge-cases/boundary-first-in-narrowing-lhs` (flagged `true` since the import) has the same shape. A FieldWorks project whose rule input holds a boundary is not witnessed.
 
 ## Reference
 
@@ -100,7 +100,7 @@ With `prSpirant` removed from the stratum, `aafa` and `aava` lose their `AA+PA` 
 
 Nothing was converted from the staged grammar, which is the staged file byte for byte (its leading XML comment still says "Staged for PanGloss issue 33").
 
-`fieldworks_producible: true` rests on `HCLoader.cs`, not on a witness; see `narrowing-boundary-first-alpha-lhs` for the reading. `LoadPhonologicalRule` builds the left-hand side from every `IPhSimpleContext` in `StrucDescOS` through `LoadPatternNode`, which handles a boundary-marker context (FieldWorks `origin/main` `d36ff645`). PanGloss staged this test case as `false` because FieldWorks' rule editor offers boundary markers only in environments; the census does not forbid a boundary in the input, and `edge-cases/boundary-first-in-narrowing-lhs` (flagged `true`) has the same shape. A FieldWorks project whose rule input holds a boundary is not witnessed.
+`fieldworks_producible: true` rests on `HCLoader.cs`, not on a witness; see `narrowing-boundary-first-alpha-lhs` for the reading. `LoadRewriteRule` builds the left-hand side from every `IPhSimpleContext` in `StrucDescOS` through `LoadPatternNode`, which handles a boundary-marker context (FieldWorks `origin/main` `d36ff645`). PanGloss staged this test case as `false` because FieldWorks' rule editor offers boundary markers only in environments; the census does not forbid a boundary in the input, and `edge-cases/boundary-first-in-narrowing-lhs` (flagged `true`) has the same shape. A FieldWorks project whose rule input holds a boundary is not witnessed.
 
 ## Reference
 

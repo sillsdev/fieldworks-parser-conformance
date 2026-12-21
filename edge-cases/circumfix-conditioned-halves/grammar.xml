@@ -5,12 +5,12 @@
     <Name>CircumfixConditionedHalves</Name>
     <!-- A circumfix whose 4 subrules realize a 2-prefix ("pu"/"ki") x 2-suffix ("mo"/"zo")
          cross-product, built the way HCLoader's IsCircumfix() path actually builds one
-         (HCLoader.cs:1051-1082): each prefix-half allomorph x suffix-half allomorph pairing gets
+         (HCLoader.cs:1101-1132): each prefix-half allomorph x suffix-half allomorph pairing gets
          its own MorphologicalSubrule, and each half's phonological context is embedded as literal
-         mandatory pattern nodes inside the ONE shared stem Lhs (HCLoader.cs:1289-1290 for the
-         prefix-side first segment, :1298-1299 for the suffix-side last segment), never as a
+         mandatory pattern nodes inside the ONE shared stem Lhs (HCLoader.cs:1339-1340 for the
+         prefix-side first segment, :1348-1349 for the suffix-side last segment), never as a
          RequiredEnvironments element, which LoadCircumfixAffixProcessAllomorph never stacks more
-         than once per allomorph (HCLoader.cs:1273-1332, hcAllo.Environments.Add at :1322). The
+         than once per allomorph (HCLoader.cs:1323-1382, hcAllo.Environments.Add at :1372). The
          former encoding's stacked-RequiredEnvironments rejection of puabzo/kibamo/kibbzo was an
          XML-only artifact of that unproducible shape, removed 2026-09-16. -->
     <PartsOfSpeech>

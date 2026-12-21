@@ -24,7 +24,7 @@ Per cell: the detecting word (`ttp` shape), the bare root (the deletion alone), 
 Read from `HCLoader.cs` (not witnessed by a `fieldworks/` project):
 
 - `LoadCharacterDefinitionTable` and `LoadFeatureSystem` write the segments, the features and the `cell` feature; `TryLoadNaturalClass` writes the feature-defined classes.
-- `LoadRewriteRule` (2051) writes the nasal deletion, with `Direction` right-to-left at 2064-2078.
-- `LoadInflAffixProcessRule` (1025) and `LoadAffixProcessAllomorph` (1383) write the suffix rule: each input context is loaded by `LoadPatternNode`, whose `PhIterationContext` case builds `Quantifier(Minimum, Maximum, ...)` (2387-2392), and the output copies are the `MoCopyFromInput` mappings (1428).
+- `LoadRewriteRule` (2053) writes the nasal deletion, with `Direction` right-to-left at 2064-2078.
+- `LoadInflAffixProcessRule` (1025) and `LoadAffixProcessAllomorph` (1384) write the suffix rule: each input context is loaded by `LoadPatternNode`, whose `PhIterationContext` case builds `Quantifier(Minimum, Maximum, ...)` (2388-2392), and the output copies are the `MoCopyFromInput` mappings (1429).
 
 The staged `-alpha-` cells (an alpha variable on each input part) are not admitted: the loader reads affix process input without a variable table (docs/fieldworks-cannot-say.md row 31).

@@ -350,7 +350,7 @@ def infix_simulfix():
     defs, slots = [], []
 
     def infix(rid, form, left, right):
-        """HCLoader's infix shape (LoadFormAffixProcessAllomorph, HCLoader.cs 1576-1594): input part `left` is
+        """HCLoader's infix shape (LoadFormAffixProcessAllomorph, HCLoader.cs 1577-1595): input part `left` is
         any* then the left context, part `right` is the right context then any*; output is Copy left, the form
         (written +form+), Copy right. `left` and `right` are lists of natural-class ids."""
         star = '<OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>'

@@ -7,8 +7,8 @@ raise (whether the loader's irregular-form substitute over-generates) is still o
 as a record of that experiment and is not checked against the suite.
 
 Tests the claim: FieldWorks' HCLoader.cs substitute for "irregularly inflected forms" (MPR-feature
-tagging + `ExcludedMprFeatures` + a synthesized null-affix rule per slot, HCLoader.cs:626-807 and
-1702-1804) blocks the IRREGULAR entry from double-marking with the regular affix, but does NOT stop
+tagging + `ExcludedMprFeatures` + a synthesized null-affix rule per slot, HCLoader.cs:639-856 and
+1752-1854) blocks the IRREGULAR entry from double-marking with the regular affix, but does NOT stop
 the REGULAR root from independently combining with the regular affix.
 
 Both test cases are hand-built raw HermitCrab XML (`HermitCrabInput.dtd` shape), constructed to mirror
@@ -43,11 +43,11 @@ stay green.
 
 - eP = regular root (analogue of "go"), no MPR feature, ordinary `LoadLexEntry`.
 - eQ = irregular variant entry (analogue of "went"), carries MPR feature `mFeatIrr`
-  (analogue of `HCLoader.cs:746`'s `hcEntry.MprFeatures.Add(m_mprFeatures[inflType])`).
+  (analogue of `HCLoader.cs:795`'s `hcEntry.MprFeatures.Add(m_mprFeatures[inflType])`).
 - mrSFX = the regular affix (analogue of "-ed"), its subrule EXCLUDES `mFeatIrr`
-  (analogue of `HCLoader.cs:1716-1717`'s `allo.ExcludedMprFeatures.Add(...)`).
+  (analogue of `HCLoader.cs:1766-1767`'s `allo.ExcludedMprFeatures.Add(...)`).
 - mrNull = the synthesized null-affix rule, REQUIRES `mFeatIrr`
-  (analogue of `LoadNullAffixProcessRule`, `HCLoader.cs:1771-1806`).
+  (analogue of `LoadNullAffixProcessRule`, `HCLoader.cs:1821-1856`).
 - One obligatory affix-template slot holding both mrSFX and mrNull.
 
 **Measured result** (`hc-conformance.exe --fixtures .\base`, self-check mode = the C# reference
@@ -71,7 +71,7 @@ Identical grammar, plus one `MorphemeCoOccurrenceRule type="exclude" primaryMorp
 otherMorphemes="mrSFX"` (the raw-XML form of `IMoMorphAdhocProhib`, the ad hoc co-occurrence rule
 LibLCM's own model comment says exists for "co-occurrence restrictions ... which cannot be captured
 using morphosyntactic or phonological restrictions" -- `liblcm/src/SIL.LCModel/MasterLCModel.xml`
-around line 2966 -- projected by `HCLoader.LoadMorphemeCoOccurrenceRules`, `HCLoader.cs:2213-2239`).
+around line 2966 -- projected by `HCLoader.LoadMorphemeCoOccurrenceRules`, `HCLoader.cs:2263-2289`).
 
 **Measured result:**
 
@@ -110,14 +110,14 @@ To run: write each pair into `<dir>/edge-cases/<name>/{grammar.xml,words.yaml}` 
     <!--
       Synthetic probe (not modeling any real language) that hand reconstructs, at the raw HC XML
       level, EXACTLY the object shape FieldWorks' HCLoader.cs builds for an "irregularly inflected
-      form" via its documented substitute (HCLoader.cs lines 626 through 807 and 1702 through 1804):
+      form" via its documented substitute (HCLoader.cs lines 639 through 856 and 1752 through 1854):
       a synthesized MPR "feature" tagging the irregular variant's LexEntry (mirrors
-      LoadLexEntryOfVariant's hcEntry.MprFeatures.Add(m_mprFeatures[inflType]) at HCLoader.cs:746),
+      LoadLexEntryOfVariant's hcEntry.MprFeatures.Add(m_mprFeatures[inflType]) at HCLoader.cs:795),
       the regular slot rule's allomorph carrying ExcludedMprFeatures for that same MPR feature
       (mirrors LoadAffixTemplate's allo.ExcludedMprFeatures.Add(m_mprFeatures[t]) around
-      HCLoader.cs:1716), and a synthesized null-affix rule requiring that MPR feature to admit the
+      HCLoader.cs:1766), and a synthesized null-affix rule requiring that MPR feature to admit the
       irregular form bare in the same obligatory slot (mirrors LoadNullAffixProcessRule around
-      HCLoader.cs:1771 through 1806, RequiredMprFeatures set around :1783). Tests whether this
+      HCLoader.cs:1821 through 1856, RequiredMprFeatures set around :1833). Tests whether this
       construction, on its own, blocks a SEPARATE regular entry (which never carries the MPR
       feature) from combining with the regular affix, which is the claim under test. eP, eQ,
       mrSFX, mrNull are placeholder morpheme ids, not modeling any language.
@@ -144,7 +144,7 @@ To run: write each pair into `<dir>/edge-cases/<name>/{grammar.xml,words.yaml}` 
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <!-- mrSFX = the REGULAR productive affix (analogue of English "-ed"). Its subrule excludes
-               the "Irr" MPR feature, exactly as HCLoader.cs:1716-1717 does for a regular slot rule
+               the "Irr" MPR feature, exactly as HCLoader.cs:1766-1767 does for a regular slot rule
                once an ILexEntryInflType is found on the slot. -->
           <MorphologicalRule id="mrSFX" requiredPartsOfSpeech="posV" outputPartOfSpeech="posV">
             <Name>sfx</Name>
@@ -175,7 +175,7 @@ To run: write each pair into `<dir>/edge-cases/<name>/{grammar.xml,words.yaml}` 
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
-          <!-- One OBLIGATORY slot (optional="false"), matching HCLoader.cs:1727's
+          <!-- One OBLIGATORY slot (optional="false"), matching HCLoader.cs:1777's
                `!slot.Optional` gate for adding the null-affix rule. -->
           <AffixTemplate requiredPartsOfSpeech="posV">
             <Name>probeTemplate</Name>
@@ -193,7 +193,7 @@ To run: write each pair into `<dir>/edge-cases/<name>/{grammar.xml,words.yaml}` 
           </LexicalEntry>
           <!-- eQ = the irregular variant entry (analogue of "went"), loaded via HCLoader's
                LoadLexEntryOfVariant, which is the ONLY place that adds the MPR feature
-               (HCLoader.cs:746). -->
+               (HCLoader.cs:795). -->
           <LexicalEntry id="eQ" partOfSpeech="posV" ruleFeatures="mFeatIrr">
             <Allomorphs><Allomorph id="aQ"><PhoneticShape>q</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>Q</MorphemeId>
@@ -209,7 +209,7 @@ To run: write each pair into `<dir>/edge-cases/<name>/{grammar.xml,words.yaml}` 
 language: SubstituteMprProbe
 inspired_by: ["synthetic probe of FieldWorks HCLoader's irregular-inflection substitute mechanism (not modeling any real language)"]
 sources:
-  - "Src/LexText/ParserCore/HCLoader.cs:626-807,1702-1804 (LoadLexEntryOfVariant, LoadAffixTemplate, LoadNullAffixProcessRule)"
+  - "Src/LexText/ParserCore/HCLoader.cs:639-856,1752-1854 (LoadLexEntryOfVariant, LoadAffixTemplate, LoadNullAffixProcessRule)"
 requires: []
 words:
   # Deliberately bogus expected parses on every word below (signature "BOGUS|bogus") so the
@@ -251,7 +251,7 @@ words:
     <Name>SubstituteMprProbeAdhoc</Name>
     <!--
       Same construction as edge-cases/substitute-mpr-probe, PLUS one author-added
-      MorphemeCoOccurrenceRule (HCLoader.cs:341-350/2213-2239, IMoMorphAdhocProhib in LibLCM,
+      MorphemeCoOccurrenceRule (HCLoader.cs:360-364/2263-2289, IMoMorphAdhocProhib in LibLCM,
       MasterLCModel.xml around line 2964) that explicitly excludes the REGULAR root eP from
       co-occurring with the REGULAR affix mrSFX. This is the "does not apply" mechanism a grammar
       author could add by hand to close the gap the base probe measures. eP, eQ, mrSFX, mrNull are
@@ -334,7 +334,7 @@ words:
 language: SubstituteMprProbeAdhoc
 inspired_by: ["synthetic probe of an author-added ad hoc co-occurrence prohibition closing the substitute-mechanism gap (not modeling any real language)"]
 sources:
-  - "Src/LexText/ParserCore/HCLoader.cs:341-350,2213-2239 (LoadMorphemeCoOccurrenceRules, IMoMorphAdhocProhib projection)"
+  - "Src/LexText/ParserCore/HCLoader.cs:360-364,2263-2289 (LoadMorphemeCoOccurrenceRules, IMoMorphAdhocProhib projection)"
 requires: []
 words:
   # Same deliberately-bogus-expected-parses probe technique as edge-cases/substitute-mpr-probe: every

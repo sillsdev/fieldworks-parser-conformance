@@ -26,7 +26,7 @@ The cells are not fully independent in the reference. At the default setting the
 
 ## Producibility
 
-Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2052), affix rules are `LoadInflAffixProcessRule` (1383-1654), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. The metathesis cell is a `MetathesisRule`; the multi-subrule deletion cells are rewrite rules with several subrules, both written by the same loader.
+Every cell is something FieldWorks can write: phonological rules are `LoadRewriteRule` (HCLoader.cs:2053), affix rules are `LoadInflAffixProcessRule` (1025-1056, whose allomorphs come from 1384-1663), and `RealizationalRule` is not written (HCLoader.cs:1025-1027), so no cell uses one. The metathesis cell is a `MetathesisRule`; the multi-subrule deletion cells are rewrite rules with several subrules, both written by the same loader.
 
 ## Mutation evidence
 

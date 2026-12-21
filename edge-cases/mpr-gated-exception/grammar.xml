@@ -39,7 +39,7 @@
       <!-- HCLoader puts every MPR feature in one of its three groups (LoadLanguage 181-205). A slot rule
            excludes only the features of an irregular inflection type (LoadAffixTemplate 1766), which
            are the lexEntryInflTypes group, and a variant entry carries the type's feature (LoadLexEntryOfVariant
-           796). The slot is optional, so FieldWorks adds no null affix for the type (1778-1779). -->
+           795). The slot is optional, so FieldWorks adds no null affix for the type (1778-1779). -->
       <MorphologicalPhonologicalRuleFeatureGroup matchType="all" features="mprException"><Name>lexEntryInflTypes</Name></MorphologicalPhonologicalRuleFeatureGroup>
       <!-- A production restriction written by a derivational affix (LoadDerivAffixProcessRule 1015-1018). -->
       <MorphologicalPhonologicalRuleFeatureGroup matchType="all" features="mprAffixDelExcl"><Name>exceptionFeatures</Name></MorphologicalPhonologicalRuleFeatureGroup>
@@ -191,7 +191,7 @@
           <!-- Bucket-2 coverage (MorphologicalOutput.MPRFeatures->PhonologicalSubrule.excludedMPRFeatures):
                excludedMPRFeatures="mprAffixDelExcl" is a lexical-exception-by-affix gate on this
                same junction-deletion rule - see mrDelExclSrc below, the affix that confers it, and
-               eTanuk/words.yaml for the severance witness. HCLoader.cs:2058 emits
+               eTanuk/words.yaml for the severance witness. HCLoader.cs:2108 emits
                PhonologicalSubrule.ExcludedMprFeatures from FLEx's Excluded rule features on a
                phonological rule; nothing about mprException (the root-sourced exception this fixture
                already demonstrates on mrSuf's MorphologicalInput) changes this subrule's own

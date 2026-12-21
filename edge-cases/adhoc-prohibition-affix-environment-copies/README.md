@@ -22,7 +22,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 ### adhoc-prohibition-affix-environment-copies
 
-Synthetic. An ad hoc allomorph prohibition on a prefix allomorph that has two environments and two equal MoInflAffMsas (MergeMSAs off). HCLoader registers one allomorph per MSA per environment (HCLoader.cs:1160-1178), so the one FieldWorks allomorph compiles to four copies (`subTa1a`, `subTa1b`, `subTa2a`, `subTa2b`), and the prohibition is attached to every copy, on the first side and on the rest side (HCLoader.cs:2212-2236). The model is PanGloss's `adhoc-affix-environment-copies` test case.
+Synthetic. An ad hoc allomorph prohibition on a prefix allomorph that has two environments and two equal MoInflAffMsas (MergeMSAs off). HCLoader registers one allomorph per MSA per environment (HCLoader.cs:1161-1179), so the one FieldWorks allomorph compiles to four copies (`subTa1a`, `subTa1b`, `subTa2a`, `subTa2b`), and the prohibition is attached to every copy, on the first side and on the rest side (HCLoader.cs:2213-2239). The model is PanGloss's `adhoc-affix-environment-copies` test case.
 
 #### What it pins
 
@@ -84,7 +84,7 @@ Source: PanGloss-only (Rust) compile-step issues, not reference bugs.
 
 ### adhoc-prohibition-circumfix-pairings
 
-Synthetic. An ad hoc allomorph prohibition naming a circumfix lexeme form. A FieldWorks circumfix entry has a circumfix-type lexeme form plus prefix and suffix alternate forms; HCLoader emits one allomorph per prefix half x suffix half pairing (HCLoader.cs:1097-1122; here ta/to x ka/ki = four subrules) and registers all of them under `entry.LexemeFormOA`, so the prohibition reaches every pairing (HCLoader.cs:2212-2236).
+Synthetic. An ad hoc allomorph prohibition naming a circumfix lexeme form. A FieldWorks circumfix entry has a circumfix-type lexeme form plus prefix and suffix alternate forms; HCLoader emits one allomorph per prefix half x suffix half pairing (HCLoader.cs:1101-1132; here ta/to x ka/ki = four subrules) and registers all of them under `entry.LexemeFormOA`, so the prohibition reaches every pairing (HCLoader.cs:2213-2239).
 
 #### What it pins
 
