@@ -39,8 +39,11 @@ except where listed.
   of `final-template-partial-root` (`LoadLexEntry` sets `IsPartial` only when the MSA has no part
   of speech). No row changed.
 * `edge-cases/clitic-rule-designation`, `edge-cases/clitic-flex-layout-blocking-morphology`,
-  `edge-cases/non-clitic-after-final-template-layout`: dropped `isCliticRule` (FieldWorks marks a
-  clitic only through a stratum named `Clitics`) and the rules and words that depended on the
+  `edge-cases/non-clitic-after-final-template-layout`: dropped `isCliticRule` (when this was done, on
+  the 9.3.10 loader, FieldWorks marked a clitic only through a stratum named `Clitics`; since FieldWorks
+  9.3.14 it also sets `isCliticRule="true"` on the rule built from a `MoStemMsa` of an entry with an
+  affix-typed form, in any stratum, so that one shape is now producible and the three cases could
+  regain a contrast for it; they are not restored here) and the rules and words that depended on the
   non-clitic/clitic contrast, and for the last the Surface-stratum rule. All remaining rows are
   unchanged. These three now pin less than before: the blocking-stratum reset in
   `clitic-flex-layout-blocking-morphology` is no longer observable, and
