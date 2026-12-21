@@ -171,7 +171,7 @@ revision, not current verification. PanGloss-specific assertions remain in PanGl
 Synthetic feature-defined vowel class with an ambiguous minus-alpha rewrite context and a bounded right-to-left optional environment. This test case is a negative witness for the still-refused lowerability shape; the authored class is a FeatureNaturalClass, not an explicit SegmentNaturalClass.
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows, 0 skipped. The reference accepts only `ia` as `AU|[iy]a`. Evidence: `docs/divergences/evidence/079-partial-explicit-class/refusal-witnesses/`.
-FieldWorks/Machine: `HCLoader.cs:2388-2394, 2745-2770`; Machine `XmlLanguageLoader.cs:696-719`.
+FieldWorks/Machine: `HCLoader.cs:2388-2394, 2795-2820`; Machine `XmlLanguageLoader.cs:696-719`.
 Ledger: `docs/divergences/079-partial-explicit-class-disagreement.md`.
 Upstream PR: none (network closed).
 
@@ -196,7 +196,7 @@ revision, not current verification. PanGloss-specific assertions remain in PanGl
 Synthetic feature-defined vowel class with an ambiguous minus-alpha rewrite context and an unbounded left-to-right optional environment. This test case is a negative witness for the still-refused lowerability shape; the authored class is a FeatureNaturalClass, not an explicit SegmentNaturalClass.
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows, 0 skipped. The reference accepts only `ia` as `AU|[iy]a`. Evidence: `docs/divergences/evidence/079-partial-explicit-class/refusal-witnesses/`.
-FieldWorks/Machine: `HCLoader.cs:2388-2394, 2745-2770`; Machine `XmlLanguageLoader.cs:696-719`.
+FieldWorks/Machine: `HCLoader.cs:2388-2394, 2795-2820`; Machine `XmlLanguageLoader.cs:696-719`.
 Ledger: `docs/divergences/079-partial-explicit-class-disagreement.md`.
 Upstream PR: none (network closed).
 
