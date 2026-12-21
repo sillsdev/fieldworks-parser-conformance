@@ -6,6 +6,7 @@
     <PartsOfSpeech>
       <PartOfSpeech id="posV"><Name>V</Name></PartOfSpeech>
       <PartOfSpeech id="posN"><Name>N</Name></PartOfSpeech>
+      <PartOfSpeech id="posR"><Name>R</Name></PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
@@ -21,13 +22,18 @@
         <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cE"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cN"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrPlain">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="mrPlain mrCl mrPre">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrPast">
@@ -61,11 +67,48 @@
             </MorphologicalSubrules>
             <MorphemeId>NF</MorphemeId>
           </MorphologicalRule>
+          <!-- Cell isclitic (own letters b e m n t, POS R): the stem-MSA rule of an affix-typed entry, as FieldWorks 9.3.14 builds it. -->
+          <MorphologicalRule id="mrNe" requiredPartsOfSpeech="posR">
+            <Name>Template prefix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subNe">
+                <MorphologicalInput><PhoneticSequence id="stemNe"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>ne</PhoneticShape></InsertSegments><CopyFromInput index="stemNe" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NE</MorphemeId>
+          </MorphologicalRule>
+          <!-- isCliticRule="true" on a rule outside the Clitics stratum: allowed after the final template. -->
+          <MorphologicalRule id="mrCl" requiredPartsOfSpeech="posR" isCliticRule="true">
+            <Name>Designated clitic prefix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subCl">
+                <MorphologicalInput><PhoneticSequence id="stemCl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>me</PhoneticShape></InsertSegments><CopyFromInput index="stemCl" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>CL</MorphemeId>
+          </MorphologicalRule>
+          <!-- Control: the same shape without isCliticRule, refused after the final template. -->
+          <MorphologicalRule id="mrPre" requiredPartsOfSpeech="posR">
+            <Name>Plain prefix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPre">
+                <MorphologicalInput><PhoneticSequence id="stemPre"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>te</PhoneticShape></InsertSegments><CopyFromInput index="stemPre" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRE</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posV">
             <Name>verbTemplate</Name>
             <Slot morphologicalRules="mrPast"><Name>pastSlot</Name></Slot>
+          </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posR">
+            <Name>rootTemplate</Name>
+            <Slot morphologicalRules="mrNe"><Name>neSlot</Name></Slot>
           </AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posN" final="false">
             <Name>nounNonFinal</Name>
@@ -80,6 +123,10 @@
           <LexicalEntry id="eKol" partOfSpeech="posN">
             <Allomorphs><Allomorph id="aKol"><PhoneticShape>kol</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>KOL</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eBem" partOfSpeech="posR">
+            <Allomorphs><Allomorph id="aBem"><PhoneticShape>bem</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BEM</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

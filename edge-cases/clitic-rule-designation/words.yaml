@@ -54,3 +54,27 @@ words:
     blocked_by: [mrPl]
     exercises:
       - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: bem
+    note: "[cell isclitic] The template's only slot is obligatory, so the bare root is not a word."
+    expect_fail: true
+    exercises:
+      - "Affix template slots (obligatory/disjunctive/ordering)"
+  - word: nebem
+    note: "[cell isclitic] The final template on its own."
+    parses:
+      - signature: "NE+BEM|nebem"
+        rules: [mrNe]
+        exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
+  - word: menebem
+    note: >-
+      [cell isclitic] mrCl carries isCliticRule="true" and sits in Main, not Clitics, so it may follow the final
+      template (the rule FieldWorks 9.3.14 builds from the MoStemMsa of an affix-typed entry; PanGloss#1376).
+    parses:
+      - signature: "CL+NE+BEM|menebem"
+        rules: [mrNe, mrCl]
+        exercises: ["Clitic rules (Clitics stratum) after a final template"]
+  - word: tenebem
+    note: "[cell isclitic] Control: mrPre has the same shape without isCliticRule, so it may not follow the final template."
+    expect_fail: true
+    blocked_by: [mrPre]
+    exercises: ["Clitic rules (Clitics stratum) after a final template"]
