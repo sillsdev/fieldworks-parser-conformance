@@ -490,3 +490,40 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ìöïï
+    note: '[cell inter] Detector: an odd run of three whose first y is read by the later rule prLate (y -> ö after ì). Synthesis generates it from ìîîî and, through the earlier rule prFeed (í -> î), from ìííí; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ìöï
+    note: '[cell inter] Control: an even run of two read by the later rule, from ìîî and from ìíí (feeding). It parses.'
+    parses:
+      - signature: I3_inter|ìöï
+        rules:
+          - prFeed_inter
+          - prSelf_inter
+          - prLate_inter
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+      - signature: I4_inter|ìöï
+        rules:
+          - prFeed_inter
+          - prSelf_inter
+          - prLate_inter
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ìïïï
+    note: '[cell inter] Control: the run with its first y unchanged; the later rule is obligatory, so no derivation gives it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ìîîî
+    note: '[cell inter] Control: the n-run before the simultaneous rule; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ìííí
+    note: '[cell inter] Control: the m-run before the earlier rule feeds the run; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself

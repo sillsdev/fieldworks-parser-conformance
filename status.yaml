@@ -1338,3 +1338,11 @@ exceptions:
     affects: engine
     reason: "Cell split. The reference gives no parse for this word, a odd run split from another run by the non-target û: its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for úúûúúú at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "S23_split|úúûúúú"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "ìöïï"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell inter. The reference gives no parse for this word, a odd run read by the later rule prLate and fed by the earlier rule prFeed: its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for ìöïï at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "I1_inter|ìöïï; I2_inter|ìöïï"

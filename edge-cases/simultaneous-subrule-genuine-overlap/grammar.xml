@@ -71,6 +71,9 @@
       <PartOfSpeech id="posN_split">
         <Name>N_split</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_inter">
+        <Name>N_inter</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -166,6 +169,16 @@
           <Symbol id="symY_split">ú</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_inter">
+        <Name>segment_inter</Name>
+        <Symbols>
+          <Symbol id="symA_inter">ì</Symbol>
+          <Symbol id="symM_inter">í</Symbol>
+          <Symbol id="symN_inter">î</Symbol>
+          <Symbol id="symY_inter">ï</Symbol>
+          <Symbol id="symW_inter">ö</Symbol>
+        </Symbols>
+      </SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -177,6 +190,7 @@
           <Symbol id="cell_selfov">cell selfov</Symbol>
           <Symbol id="cell_edge">cell edge</Symbol>
           <Symbol id="cell_split">cell split</Symbol>
+          <Symbol id="cell_inter">cell inter</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -489,6 +503,41 @@
           </Representations>
           <FeatureValue feature="featSeg_split" symbolValues="symY_split"/>
           <FeatureValue feature="cell" symbolValues="cell_split"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_inter">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_inter" symbolValues="symA_inter"/>
+          <FeatureValue feature="cell" symbolValues="cell_inter"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_inter">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_inter" symbolValues="symM_inter"/>
+          <FeatureValue feature="cell" symbolValues="cell_inter"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_inter">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_inter" symbolValues="symN_inter"/>
+          <FeatureValue feature="cell" symbolValues="cell_inter"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_inter">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_inter" symbolValues="symY_inter"/>
+          <FeatureValue feature="cell" symbolValues="cell_inter"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cW_inter">
+          <Representations>
+            <Representation>ö</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_inter" symbolValues="symW_inter"/>
+          <FeatureValue feature="cell" symbolValues="cell_inter"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_feeding">
           <Representations>
@@ -834,6 +883,31 @@
         <FeatureValue feature="featSeg_split" symbolValues="symY_split"/>
         <FeatureValue feature="cell" symbolValues="cell_split"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncA_inter">
+        <Name>A_inter</Name>
+        <FeatureValue feature="featSeg_inter" symbolValues="symA_inter"/>
+        <FeatureValue feature="cell" symbolValues="cell_inter"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncM_inter">
+        <Name>M_inter</Name>
+        <FeatureValue feature="featSeg_inter" symbolValues="symM_inter"/>
+        <FeatureValue feature="cell" symbolValues="cell_inter"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_inter">
+        <Name>N_inter</Name>
+        <FeatureValue feature="featSeg_inter" symbolValues="symN_inter"/>
+        <FeatureValue feature="cell" symbolValues="cell_inter"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_inter">
+        <Name>Y_inter</Name>
+        <FeatureValue feature="featSeg_inter" symbolValues="symY_inter"/>
+        <FeatureValue feature="cell" symbolValues="cell_inter"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncW_inter">
+        <Name>W_inter</Name>
+        <FeatureValue feature="featSeg_inter" symbolValues="symW_inter"/>
+        <FeatureValue feature="cell" symbolValues="cell_inter"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -1135,9 +1209,71 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prFeed_inter" multipleApplicationOrder="simultaneous">
+        <Name>mn_inter</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncM_inter"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncN_inter"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prSelf_inter" multipleApplicationOrder="simultaneous">
+        <Name>nnyy_inter</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncN_inter"/>
+            <SimpleContext naturalClass="ncN_inter"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_inter"/>
+                <SimpleContext naturalClass="ncY_inter"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prLate_inter" multipleApplicationOrder="simultaneous">
+        <Name>ywafter_inter</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncY_inter"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncW_inter"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncA_inter"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -1451,6 +1587,42 @@
             </Allomorphs>
             <MorphemeId>S22_split</MorphemeId>
             <Gloss>ùùûùù</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eI1_inter" partOfSpeech="posN_inter">
+            <Allomorphs>
+              <Allomorph id="aI1_inter">
+                <PhoneticShape>ìîîî</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>I1_inter</MorphemeId>
+            <Gloss>ìîîî</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eI2_inter" partOfSpeech="posN_inter">
+            <Allomorphs>
+              <Allomorph id="aI2_inter">
+                <PhoneticShape>ìííí</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>I2_inter</MorphemeId>
+            <Gloss>ìííí</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eI3_inter" partOfSpeech="posN_inter">
+            <Allomorphs>
+              <Allomorph id="aI3_inter">
+                <PhoneticShape>ìíí</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>I3_inter</MorphemeId>
+            <Gloss>ìíí</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eI4_inter" partOfSpeech="posN_inter">
+            <Allomorphs>
+              <Allomorph id="aI4_inter">
+                <PhoneticShape>ìîî</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>I4_inter</MorphemeId>
+            <Gloss>ìîî</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
