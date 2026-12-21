@@ -324,18 +324,10 @@ defaults are pinned executably against the constructor by a unit test in sillsde
   (even one intended purely as a runaway guard) without expecting to diverge on any test case whose
   search happens to exceed it, and must not silently truncate where the reference would have
   thrown or continued.
-- **`MergeEquivalentAnalyses` — default `true`.** Consumed in `AnalysisStratumRule.Apply`
-  (around line 133): while unapplying rules within one stratum, intermediate analyses that end up
-  with identical shapes are merged into one canonical `Word`, with the others recorded on its
-  `Alternatives` list instead of being carried forward independently into the next stratum's search.
-  Every merged alternative is expanded back out (`Word.ExpandAlternatives`) immediately before
-  lexical lookup and synthesis (see the doc comment on `Morpher`), so this is designed
-  to prune redundant search state rather than to change which analyses are ultimately found. No
-  test case in this suite is known to depend on `MergeEquivalentAnalyses: false` producing a different
-  result than `true`, but the default is documented here because it is still host configuration this
-  suite's `expected.tsv` was generated under, and a reimplementation that skips the equivalent-shape
-  merge (most will — it is a C#-side performance optimization, not part of the formalism) must still
-  ensure it explores the same eventual analysis set that expansion restores.
+- **`MergeEquivalentAnalyses` — default `false`, read by nothing.** sillsdev/machine#678 replaced the equivalent-shape
+  merge in `AnalysisStratumRule.Apply` with a `SearchRootAllomorphs` cache; the property is kept on `Morpher` but no
+  code reads it, so it has no effect at the reference commit. The merge never changed which analyses are found
+  (merged alternatives were expanded back out before lexical lookup), and a `morpher:` value for it changes nothing.
 - **`guessRoot` — see section 3's "Guess-stem rendering" discussion above.** This is a
   per-call flag rather than a `Morpher` property. The legacy batch command disables it; the harness
   supports explicit `GuessRoots` settings in both self-check and settings-aware adapters.

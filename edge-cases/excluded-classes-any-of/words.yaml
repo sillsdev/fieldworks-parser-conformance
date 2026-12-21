@@ -1,6 +1,6 @@
 language: ExcludedClassesAnyOf
 inspired_by: ["a FieldWorks phonological rule whose Excluded features list names inflection classes"]
-sources: ["sillsdev/machine#668", "sillsdev/motif#954"]
+sources: ["sillsdev/machine#668", "sillsdev/machine#669", "sillsdev/motif#954"]
 requires: [phonology]
 fieldworks_producible_notes: >-
   Read from HCLoader.cs on FieldWorks main 5215421cc4, not witnessed by a project. LoadLanguage puts every inflection class in one group with MatchType Any (181-190). LoadPhonologicalRule writes each right-hand side's ExclRuleFeatsRC into the subrule's ExcludedMprFeatures (2108) through LoadMprFeatures, which writes a chosen inflection class as the class and all its subclasses (2660-2673, LoadAllInflClasses 2643-2658). A stem gets the one class of its stem MSA (744-746).
