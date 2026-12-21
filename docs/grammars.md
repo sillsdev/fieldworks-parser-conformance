@@ -134,7 +134,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/simultaneous-epenthesis-cascade` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/simultaneous-partial-segment-focus` | core | FieldWorks witness; carries RewriteRule Simultaneous > partly specified segment in a multi-node focus |
 | `edge-cases/simultaneous-rule-deleted-node-shift` | core | FieldWorks witness; carries RewriteRule Simultaneous > deleted node inside a multi-node focus |
-| `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap, RewriteRule Simultaneous > partly specified segment in a multi-node focus, RewriteRule Simultaneous > self-opaquing subrule, RewriteRule Simultaneous > subrules changing different features |
+| `edge-cases/simultaneous-subrule-genuine-overlap` | core | carries RewriteRule Simultaneous > insertion subrules at one gap, RewriteRule Simultaneous > multi-node focus overlapping itself, RewriteRule Simultaneous > partly specified segment in a multi-node focus, RewriteRule Simultaneous > self-opaquing subrule, RewriteRule Simultaneous > subrules changing different features |
 | `edge-cases/spelling-coverage-compound-affix-feeds` | core | carries CompoundingRule > allomorph identity, CompoundingRule > constituent order, CompoundingRule > several rewrite rules |
 | `edge-cases/spelling-coverage-compound-depth-limit` | core | carries CompoundingRule > depth limit |
 | `edge-cases/spelling-coverage-compound-depth-prefix-zone` | core | carries CompoundingRule > MPR on the compound, CompoundingRule > boundary marker at the junction, CompoundingRule > junction phonology |
@@ -143,7 +143,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/spelling-coverage-compound-singleton-quote-segment` | extended |  |
 | `edge-cases/spelling-coverage-copy-slots` | extended |  |
 | `edge-cases/standalone-combining-mark` | core | FieldWorks witness; carries AffixProcessRule: prefix/suffix/circumfix/infix |
-| `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names, Stem names > elsewhere allomorph, Stem names > multi-feature region |
+| `edge-cases/stem-name-restricted-root-allomorph` | core | carries Stem names > category-changing derivation, Stem names > elsewhere allomorph, Stem names > multi-feature region |
 | `edge-cases/strrep-identity` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |
 | `edge-cases/strrep-rewrite-unapplication` | core | FieldWorks witness |
 | `edge-cases/swap-across-a-deleted-node-keeps-the-gap-before-suffix` | extended |  |
@@ -162,7 +162,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile; FieldWorks witness |
 | `languages/suffixing-extension-slot-ordering` | core | language profile; carries Stem names > parent part of speech reaches a sub-category root |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, Alpha-variable phonological environments (VariableFeature/AlphaVariables), CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form |
-| `languages/templatic-root-modification` | core | language profile; carries RewriteRule Simultaneous |
+| `languages/templatic-root-modification` | core | language profile; carries RewriteRule Simultaneous, Stem names |
 <!-- tiers:end -->
 
 ## Which engines run which grammars

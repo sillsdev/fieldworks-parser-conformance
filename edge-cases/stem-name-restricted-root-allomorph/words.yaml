@@ -224,3 +224,60 @@ words:
           - mrGen_multifeature
     exercises:
       - Stem names > multi-feature region
+  - word: ben
+    note: '[cell deriv] Control: the default allomorph, bare; no number assigned, so the word is outside the region.'
+    parses:
+      - signature: ROOT_deriv|ben
+        rules: []
+        exercises:
+          - Stem names > category-changing derivation
+  - word: bec
+    note: '[cell deriv] Control: the stem-named allomorph bare; the word is outside its region.'
+    expect_fail: true
+    exercises:
+      - Stem names > category-changing derivation
+  - word: beciy
+    note: '[cell deriv] Control: the plural puts the word in the stem name region, so the stem-named allomorph is valid.'
+    parses:
+      - signature: ROOT_deriv+PL_deriv|beciy
+        rules:
+          - mrPl_deriv
+        exercises:
+          - Stem names > category-changing derivation
+  - word: beniy
+    note: '[cell deriv] Control: the plural puts the word in the region, so the default allomorph is excluded.'
+    expect_fail: true
+    exercises:
+      - Stem names > category-changing derivation
+  - word: benìí
+    note: '[cell deriv] Control: the derivation alone; the word is posA_deriv, outside the region, so the default allomorph is valid.'
+    parses:
+      - signature: ROOT_deriv+DER_deriv|benìí
+        rules:
+          - mrDer_deriv
+        exercises:
+          - Stem names > category-changing derivation
+  - word: becìí
+    note: '[cell deriv] Control: the derivation alone with the stem-named allomorph; the word has no number, so outside the region.'
+    expect_fail: true
+    exercises:
+      - Stem names > category-changing derivation
+  - word: beciyìí
+    note: '[cell deriv] Detector: stem-named allomorph, plural, then the category-changing derivation. The stem name region carries posN_deriv, so a word that is posA_deriv at the end is outside it: the HermitCrab answer, checked at the end of synthesis.'
+    expect_fail: true
+    exercises:
+      - Stem names > category-changing derivation
+  - word: beniyìí
+    note: '[cell deriv] Detector: the default allomorph, plural, then the derivation. The word ends as posA_deriv, outside the region, so the default allomorph is valid (the tamikum shape).'
+    parses:
+      - signature: ROOT_deriv+PL_deriv+DER_deriv|beniyìí
+        rules:
+          - mrPl_deriv
+          - mrDer_deriv
+        exercises:
+          - Stem names > category-changing derivation
+  - word: beniyìíiy
+    note: '[cell deriv] Control: the plural cannot follow the derivation (the rule needs posN_deriv).'
+    expect_fail: true
+    exercises:
+      - Stem names > category-changing derivation

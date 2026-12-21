@@ -13,6 +13,12 @@
       <PartOfSpeech id="posN_multifeature">
         <Name>n_multifeature</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_deriv">
+        <Name>n_deriv</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posA_deriv">
+        <Name>a_deriv</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <!-- requires: [] - pure morphotactics, zero PhonologicalRule/MetathesisRule elements. StemName
          gating operates on the word's accumulated syntactic feature structure (featPers below), not
@@ -48,6 +54,12 @@
         <Name>num_multifeature</Name>
         <Symbols>
           <Symbol id="symPl_multifeature">pl</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featNum_deriv">
+        <Name>num_deriv</Name>
+        <Symbols>
+          <Symbol id="symPl_deriv">pl</Symbol>
         </Symbols>
       </SymbolicFeature>
     </HeadFeatures>
@@ -111,6 +123,17 @@
             <AssignedHeadFeatures>
               <FeatureValue feature="featCase_multifeature" symbolValues="symGen_multifeature"/>
               <FeatureValue feature="featNum_multifeature" symbolValues="symPl_multifeature"/>
+            </AssignedHeadFeatures>
+          </Region>
+        </Regions>
+      </StemName>
+      <!-- Cell deriv: the stem name's region carries the part of speech (HCLoader LoadStemName embeds it), so a word that a derivation moved to posA_deriv is outside the region. -->
+      <StemName id="snPl_deriv" partsOfSpeech="posN_deriv">
+        <Name>pl_deriv</Name>
+        <Regions>
+          <Region>
+            <AssignedHeadFeatures>
+              <FeatureValue feature="featNum_deriv" symbolValues="symPl_deriv"/>
             </AssignedHeadFeatures>
           </Region>
         </Regions>
@@ -234,7 +257,47 @@
             <Representation>á</Representation>
           </Representations>
         </SegmentDefinition>
-      </SegmentDefinitions>
+          <SegmentDefinition id="cb_deriv">
+          <Representations>
+            <Representation>b</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ce_deriv">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cc_deriv">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cn_deriv">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ci_deriv">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cy_deriv">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cs_deriv">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="ct_deriv">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+        </SegmentDefinition>
+    </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny">
@@ -246,9 +309,12 @@
       <FeatureNaturalClass id="ncAny_multifeature">
         <Name>Any_multifeature</Name>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_deriv">
+        <Name>Any_deriv</Name>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrPers1 mrPers2 mrPlural mrNeedsP mrPers1_elsewhere mrPers2_elsewhere mrGen_multifeature mrPl_multifeature">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrPers1 mrPers2 mrPlural mrNeedsP mrPers1_elsewhere mrPers2_elsewhere mrGen_multifeature mrPl_multifeature mrPl_deriv mrDer_deriv">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <!-- Assigns featPers=1 - puts the word's FS inside snP1's region, so the stemName="snP1"
@@ -448,6 +514,51 @@
             </OutputHeadFeatures>
             <MorphemeId>PL_multifeature</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mrPl_deriv" requiredPartsOfSpeech="posN_deriv" outputPartOfSpeech="posN_deriv">
+            <Name>PL_deriv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrPl_deriv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrPl_deriv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_deriv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrPl_deriv"/>
+                  <InsertSegments>
+                    <PhoneticShape>iy</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <OutputHeadFeatures>
+              <FeatureValue feature="featNum_deriv" symbolValues="symPl_deriv"/>
+            </OutputHeadFeatures>
+            <MorphemeId>PL_deriv</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrDer_deriv" requiredPartsOfSpeech="posN_deriv" outputPartOfSpeech="posA_deriv">
+            <Name>DER_deriv</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrDer_deriv">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_mrDer_deriv">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_deriv"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_mrDer_deriv"/>
+                  <InsertSegments>
+                    <PhoneticShape>ìí</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>DER_deriv</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <!-- One morpheme, two root allomorphs: "tam" unrestricted (valid only OUTSIDE snP1's
@@ -503,6 +614,19 @@
             </Allomorphs>
             <MorphemeId>KA_multifeature</MorphemeId>
             <Gloss>ka</Gloss>
+          </LexicalEntry>
+          <!-- One root, two allomorphs: ben is the default, bec names snPl_deriv. The plural suffix assigns num=pl on posN_deriv, the derivation moves the word to posA_deriv. -->
+          <LexicalEntry id="eRoot_deriv" partOfSpeech="posN_deriv">
+            <Allomorphs>
+              <Allomorph id="aDefault_deriv">
+                <PhoneticShape>ben</PhoneticShape>
+              </Allomorph>
+              <Allomorph id="aRestricted_deriv" stemName="snPl_deriv">
+                <PhoneticShape>bec</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ROOT_deriv</MorphemeId>
+            <Gloss>root</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
