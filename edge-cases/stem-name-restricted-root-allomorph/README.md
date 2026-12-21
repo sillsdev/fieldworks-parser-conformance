@@ -27,7 +27,7 @@ A root allomorph with no stem name is the elsewhere form when a sibling has one:
 
 Rung 3 (building-grammars section 2): no other cell has a derivation whose output part of speech differs from its stem name's, `git grep` of `outputPartOfSpeech` against the stem-name grammars finds none, and every existing word replays unchanged (`--propose`: no patch, 0 failed). Own part of speech `posN_deriv` and `posA_deriv`, head feature `num_deriv`, stem name `snPl_deriv` (region `num=pl`, on `posN_deriv`), one root with the default allomorph `ben` and the stem-named allomorph `bec`, a plural suffix `iy` (`posN_deriv` to `posN_deriv`, assigns `num=pl`) and a derivation `ìí` (`posN_deriv` to `posA_deriv`).
 
-Producibility: `HCLoader.LoadStemName` embeds the part of speech in the region (`hcFS.AddValue(m_posFeature, ...)`), the root allomorph's stem name is written by `LoadRootAllomorph`, and the derivation is `LoadDerivAffixProcessRule` with an `outputPartOfSpeech` from the `MoDerivAffMsa`.
+Producibility: `HCLoader.LoadLanguage` (where stem names are loaded) embeds the part of speech in the region (`hcFS.AddValue(m_posFeature, ...)`), the root allomorph's stem name is written by `LoadRootAllomorph`, and the derivation is `LoadDerivAffixProcessRule` with an `outputPartOfSpeech` from the `MoDerivAffMsa`.
 
 Rows (reference 14dbef92): `ben`, `beciy`, `benìí` and `beniyìí` parse; `bec`, `beniy`, `becìí`, `beciyìí` and `beniyìíiy` have no parse. The shape of the issue: `beciyìí` (the issue's `tapikum`) has no parse and `beniyìí` (`tamikum`) parses. Generation agrees (the tool's readings for the cell match the parses).
 
