@@ -79,7 +79,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
 | `edge-cases/epenthesis-fed-merge` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
 | `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | extended |  |
-| `edge-cases/excluded-classes-any-of` | regression | only test case citing ?#669, machine#669 |
+| `edge-cases/excluded-classes-any-of` | regression | only test case citing machine#669 |
 | `edge-cases/expansion-overlapping-targets` | core | FieldWorks witness |
 | `edge-cases/feature-gating-breadth` | extended |  |
 | `edge-cases/feature-rule-before-merge` | core | FieldWorks witness |
