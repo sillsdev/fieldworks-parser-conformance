@@ -6,14 +6,14 @@
      excludedMPRFeatures (LoadPhonologicalRule 2108). An inflection class chosen as a rule feature is written as the
      class and all its subclasses (LoadMprFeatures 2660-2673, LoadAllInflClasses 2643-2658).
      FieldWorks means "none of these": LibLCM ExclRuleFeats is "the lexical entry must not contain ... any of the
-     feature names of this list". The reference (Machine MprFeatureSet.IsMatchExcluded, 85-91) excludes a word from
-     an any group only when it carries EVERY member named, and a stem carries one class (HCLoader 744-746), so two
-     or more excluded classes exclude no word. That is a reference defect (sillsdev/machine#668); the intended
-     answers are in status.yaml. Motif warns about it in sillsdev/motif#954.
-       prAO  a -> o before k, excludes icA and icB: should exclude both classes; the reference excludes neither.
+     feature names of this list". The reference (Machine MprFeatureSet.IsMatchExcluded) excluded a word from an
+     any group only when it carried EVERY member named (sillsdev/machine#668), so two or more excluded classes
+     excluded no word; sillsdev/machine#669 fixed that, and a word carrying any member is now excluded.
+     Motif warns about the old behaviour in sillsdev/motif#954.
+       prAO  a -> o before k, excludes icA and icB: both classes are excluded.
        prEI  e -> i before k, excludes icA only: a single class, so the rule is switched off for that class.
-       prUY  u -> y before k, excludes icP and its subclass icP1, as FieldWorks writes a parent class: should
-             exclude both; the reference excludes nothing. -->
+       prUY  u -> y before k, excludes icP and its subclass icP1, as FieldWorks writes a parent class: both
+             are excluded. -->
 <HermitCrabInput>
   <Language>
     <Name>ExcludedClassesAnyOf</Name>
@@ -110,6 +110,7 @@
           <LexicalEntry partOfSpeech="posN" id="eDek" ruleFeatures="icB"><Allomorphs><Allomorph id="aDek"><PhoneticShape>dek</PhoneticShape></Allomorph></Allomorphs><MorphemeId>DEK</MorphemeId><Gloss>dek</Gloss></LexicalEntry>
           <LexicalEntry partOfSpeech="posN" id="eMuk" ruleFeatures="icP1"><Allomorphs><Allomorph id="aMuk"><PhoneticShape>muk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>MUK</MorphemeId><Gloss>muk</Gloss></LexicalEntry>
           <LexicalEntry partOfSpeech="posN" id="eNuk" ruleFeatures="icP"><Allomorphs><Allomorph id="aNuk"><PhoneticShape>nuk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>NUK</MorphemeId><Gloss>nuk</Gloss></LexicalEntry>
+          <LexicalEntry partOfSpeech="posN" id="eGuk" ruleFeatures="icC"><Allomorphs><Allomorph id="aGuk"><PhoneticShape>guk</PhoneticShape></Allomorph></Allomorphs><MorphemeId>GUK</MorphemeId><Gloss>guk</Gloss></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>

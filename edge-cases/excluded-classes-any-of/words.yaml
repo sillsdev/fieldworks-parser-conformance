@@ -7,17 +7,13 @@ fieldworks_producible_notes: >-
 words:
   - word: bok
     note: >-
-      Reference defect (sillsdev/machine#668): bak should be excluded. prAO excludes classes A and B, but IsMatchExcluded excludes a word from an any group only when it carries both, so class A stem bak is rewritten.
-    parses:
-      - signature: "BAK|bok"
-        rules: [prAO]
+      prAO excludes classes A and B, and a word carrying either is excluded from the rule (sillsdev/machine#668, fixed in #669), so class A stem bak is not rewritten to bok.
+    expect_fail: true
     exercises:
       - "MPR features/groups"
   - word: dok
-    note: "Reference defect: class B stem dak should be excluded but is rewritten too; one class is never both A and B."
-    parses:
-      - signature: "DAK|dok"
-        rules: [prAO]
+    note: "Class B stem dak is excluded by prAO too, so it is not rewritten to dok."
+    expect_fail: true
     exercises:
       - "MPR features/groups"
   - word: gok
@@ -28,13 +24,17 @@ words:
     exercises:
       - "MPR features/groups"
   - word: bak
-    note: "Reference defect: bak should parse, since class A is excluded from the obligatory rule. The reference does not exclude it, so this form has no parse."
-    expect_fail: true
+    note: "Class A is excluded from the obligatory rule prAO, so bak keeps its a and parses."
+    parses:
+      - signature: "BAK|bak"
+        rules: []
     exercises:
       - "MPR features/groups"
   - word: dak
-    note: "Reference defect: dak should parse, since class B is excluded. The reference gives no parse."
-    expect_fail: true
+    note: "Class B is excluded from prAO, so dak keeps its a and parses."
+    parses:
+      - signature: "DAK|dak"
+        rules: []
     exercises:
       - "MPR features/groups"
   - word: bek
@@ -63,26 +63,38 @@ words:
       - "MPR features/groups"
   - word: myk
     note: >-
-      Reference defect: muk should be excluded. prUY excludes icP and icP1, which is what FieldWorks writes for the parent class P with its subclass P1. The stem muk carries only P1, not both, so the reference rewrites it.
-    parses:
-      - signature: "MUK|myk"
-        rules: [prUY]
-    exercises:
-      - "MPR features/groups"
-  - word: nyk
-    note: "Reference defect: a stem of the parent class P should be excluded, but it carries only P, so the reference rewrites it too."
-    parses:
-      - signature: "NUK|nyk"
-        rules: [prUY]
-    exercises:
-      - "MPR features/groups"
-  - word: muk
-    note: "Reference defect: muk should parse, since P1 is excluded. The reference gives no parse."
+      prUY excludes icP and icP1, which is what FieldWorks writes for the parent class P with its subclass P1. The stem muk carries P1, one of the two, so it is excluded and not rewritten to myk.
     expect_fail: true
     exercises:
       - "MPR features/groups"
+  - word: nyk
+    note: "A stem of the parent class P carries one of the two excluded classes, so prUY does not rewrite it to nyk."
+    expect_fail: true
+    exercises:
+      - "MPR features/groups"
+  - word: muk
+    note: "P1 is excluded from prUY, so muk keeps its u and parses."
+    parses:
+      - signature: "MUK|muk"
+        rules: []
+    exercises:
+      - "MPR features/groups"
   - word: nuk
-    note: "Reference defect: nuk should parse, since P is excluded. The reference gives no parse."
+    note: "P is excluded from prUY, so nuk keeps its u and parses."
+    parses:
+      - signature: "NUK|nuk"
+        rules: []
+    exercises:
+      - "MPR features/groups"
+  - word: gyk
+    note: "Control: class C is not named by prUY, so class C stem guk is rewritten to gyk."
+    parses:
+      - signature: "GUK|gyk"
+        rules: [prUY]
+    exercises:
+      - "MPR features/groups"
+  - word: guk
+    note: "Class C is not excluded, so guk is always rewritten to gyk."
     expect_fail: true
     exercises:
       - "MPR features/groups"
