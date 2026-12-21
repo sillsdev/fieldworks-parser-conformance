@@ -4,7 +4,7 @@ clitic-rule	@blockable=true	metadata		the default
 clitic-rule	@id	metadata		rule identity
 clitic-rule	@isActive=no	never	926	LoadMorphologicalRule reads no inactive state for an affix rule
 clitic-rule	@isActive=yes	metadata		the default
-clitic-rule	@isCliticRule	writes	1079-1093	true only on the rule built from a MoStemMsa of an affix-typed entry (FieldWorks 9.3.14, LT-22872), in any stratum; no other rule gets it
+clitic-rule	@isCliticRule	writes	1079-1093	true only on the rule built from a MoStemMsa of an affix-typed entry (FieldWorks 9.3.14, LT-22872), in any stratum (outside Clitics it is the derivational-rule row); no other rule gets it
 clitic-rule	@multipleApplication=0	never	1079-1093	a per-affix count is clamped to 1..10 (HCLoader.cs 138 at FieldWorks 0ead571c, PR #1263, unmerged), so 0 is never written
 clitic-rule	@multipleApplication=1	metadata		the default; also what an absent or 1 HC/AffixRules maxApps gives
 clitic-rule	@multipleApplication=2	writes	970-971	from ParserParameters HC/AffixRules/AffixRule[@guid][@maxApps] keyed on the rule's MSA (read at 131-138), HCLoader.cs at FieldWorks 0ead571c, PR #1263 (unmerged)
@@ -125,7 +125,7 @@ derivational-rule	@blockable=true	metadata		the default
 derivational-rule	@id	metadata		rule identity
 derivational-rule	@isActive=no	never	926	LoadMorphologicalRule reads no inactive state for an affix rule
 derivational-rule	@isActive=yes	metadata		the default
-derivational-rule	@isCliticRule	never	1079	never: only the MoStemMsa rule of an affix-typed entry sets it (FieldWorks 9.3.14, clitic-rule row), and this rule kind is not that
+derivational-rule	@isCliticRule	writes	1079-1093	true on the rule built from a MoStemMsa of an affix-typed entry (FieldWorks 9.3.14, LT-22872) when it sits in a stratum other than Clitics, where this check calls it a derivational rule; see the clitic-rule row
 derivational-rule	@multipleApplication=0	never	975-1023	a per-affix count is clamped to 1..10 (HCLoader.cs 138 at FieldWorks 0ead571c, PR #1263, unmerged), so 0 is never written
 derivational-rule	@multipleApplication=1	metadata		the default; also what an absent or 1 HC/AffixRules maxApps gives
 derivational-rule	@multipleApplication=2	writes	970-971	from ParserParameters HC/AffixRules/AffixRule[@guid][@maxApps] keyed on the rule's MSA (read at 131-138), HCLoader.cs at FieldWorks 0ead571c, PR #1263 (unmerged)
