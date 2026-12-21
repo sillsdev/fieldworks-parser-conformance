@@ -527,3 +527,71 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: üøø
+    note: '[cell ctrl] Control: one pair that cannot overlap itself (focus ð þ -> ø ø, root üðþ). It parses on the reference and in synthesis alike.'
+    parses:
+      - signature: C1_ctrl|üøø
+        rules:
+          - prPair_ctrl
+        exercises:
+          - RewriteRule Simultaneous
+  - word: üøøøø
+    note: '[cell ctrl] Control: two adjacent pairs, tiled exactly (root üðþðþ). It parses.'
+    parses:
+      - signature: C2_ctrl|üøøøø
+        rules:
+          - prPair_ctrl
+        exercises:
+          - RewriteRule Simultaneous
+  - word: üøøð
+    note: '[cell ctrl] Control: a pair then a leftover ð (root üðþð). It parses.'
+    parses:
+      - signature: C3_ctrl|üøøð
+        rules:
+          - prPair_ctrl
+        exercises:
+          - RewriteRule Simultaneous
+  - word: üðøøþ
+    note: '[cell ctrl] Control: a pair inside ð ... þ (root üððþþ). It parses.'
+    parses:
+      - signature: C4_ctrl|üðøøþ
+        rules:
+          - prPair_ctrl
+        exercises:
+          - RewriteRule Simultaneous
+  - word: üðþ
+    note: '[cell ctrl] Control: the underlying pair; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous
+  - word: ýÿÿÿ
+    note: '[cell tri] Control: a run of three, the focus matches once and overlaps nothing (root ýñññ). It parses.'
+    parses:
+      - signature: T3_tri|ýÿÿÿ
+        rules:
+          - prTri_tri
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ýÿÿÿÿ
+    note: '[cell tri] A run of four: the three-segment focus overlaps itself by two (root ýññññ).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ýÿÿÿÿÿ
+    note: '[cell tri] A run of five: matches overlap by two and by one (root ýñññññ).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ýÿÿÿÿÿÿ
+    note: '[cell tri] A run of six: matches overlap by two and by one, and two matches tile it (root ýññññññ).'
+    parses:
+      - signature: T6_tri|ýÿÿÿÿÿÿ
+        rules:
+          - prTri_tri
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ýññññ
+    note: '[cell tri] Control: the underlying run of four; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself

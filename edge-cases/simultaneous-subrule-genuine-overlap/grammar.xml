@@ -74,6 +74,12 @@
       <PartOfSpeech id="posN_inter">
         <Name>N_inter</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_ctrl">
+        <Name>N_ctrl</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_tri">
+        <Name>N_tri</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -179,6 +185,23 @@
           <Symbol id="symW_inter">ö</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_ctrl">
+        <Name>segment_ctrl</Name>
+        <Symbols>
+          <Symbol id="symA_ctrl">ü</Symbol>
+          <Symbol id="symP_ctrl">ð</Symbol>
+          <Symbol id="symQ_ctrl">þ</Symbol>
+          <Symbol id="symY_ctrl">ø</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featSeg_tri">
+        <Name>segment_tri</Name>
+        <Symbols>
+          <Symbol id="symA_tri">ý</Symbol>
+          <Symbol id="symN_tri">ñ</Symbol>
+          <Symbol id="symY_tri">ÿ</Symbol>
+        </Symbols>
+      </SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -191,6 +214,8 @@
           <Symbol id="cell_edge">cell edge</Symbol>
           <Symbol id="cell_split">cell split</Symbol>
           <Symbol id="cell_inter">cell inter</Symbol>
+          <Symbol id="cell_ctrl">cell ctrl</Symbol>
+          <Symbol id="cell_tri">cell tri</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -538,6 +563,55 @@
           </Representations>
           <FeatureValue feature="featSeg_inter" symbolValues="symW_inter"/>
           <FeatureValue feature="cell" symbolValues="cell_inter"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_ctrl">
+          <Representations>
+            <Representation>ü</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_ctrl" symbolValues="symA_ctrl"/>
+          <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_ctrl">
+          <Representations>
+            <Representation>ð</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_ctrl" symbolValues="symP_ctrl"/>
+          <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cQ_ctrl">
+          <Representations>
+            <Representation>þ</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_ctrl" symbolValues="symQ_ctrl"/>
+          <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_ctrl">
+          <Representations>
+            <Representation>ø</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_ctrl" symbolValues="symY_ctrl"/>
+          <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_tri">
+          <Representations>
+            <Representation>ý</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_tri" symbolValues="symA_tri"/>
+          <FeatureValue feature="cell" symbolValues="cell_tri"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_tri">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_tri" symbolValues="symN_tri"/>
+          <FeatureValue feature="cell" symbolValues="cell_tri"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_tri">
+          <Representations>
+            <Representation>ÿ</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_tri" symbolValues="symY_tri"/>
+          <FeatureValue feature="cell" symbolValues="cell_tri"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_feeding">
           <Representations>
@@ -908,6 +982,31 @@
         <FeatureValue feature="featSeg_inter" symbolValues="symW_inter"/>
         <FeatureValue feature="cell" symbolValues="cell_inter"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncP_ctrl">
+        <Name>P_ctrl</Name>
+        <FeatureValue feature="featSeg_ctrl" symbolValues="symP_ctrl"/>
+        <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncQ_ctrl">
+        <Name>Q_ctrl</Name>
+        <FeatureValue feature="featSeg_ctrl" symbolValues="symQ_ctrl"/>
+        <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_ctrl">
+        <Name>Y_ctrl</Name>
+        <FeatureValue feature="featSeg_ctrl" symbolValues="symY_ctrl"/>
+        <FeatureValue feature="cell" symbolValues="cell_ctrl"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_tri">
+        <Name>N_tri</Name>
+        <FeatureValue feature="featSeg_tri" symbolValues="symN_tri"/>
+        <FeatureValue feature="cell" symbolValues="cell_tri"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_tri">
+        <Name>Y_tri</Name>
+        <FeatureValue feature="featSeg_tri" symbolValues="symY_tri"/>
+        <FeatureValue feature="cell" symbolValues="cell_tri"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -1271,9 +1370,49 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prPair_ctrl" multipleApplicationOrder="simultaneous">
+        <Name>pqyy_ctrl</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncP_ctrl"/>
+            <SimpleContext naturalClass="ncQ_ctrl"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_ctrl"/>
+                <SimpleContext naturalClass="ncY_ctrl"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prTri_tri" multipleApplicationOrder="simultaneous">
+        <Name>nnnyyy_tri</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncN_tri"/>
+            <SimpleContext naturalClass="ncN_tri"/>
+            <SimpleContext naturalClass="ncN_tri"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_tri"/>
+                <SimpleContext naturalClass="ncY_tri"/>
+                <SimpleContext naturalClass="ncY_tri"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -1623,6 +1762,78 @@
             </Allomorphs>
             <MorphemeId>I4_inter</MorphemeId>
             <Gloss>ìîî</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eC1_ctrl" partOfSpeech="posN_ctrl">
+            <Allomorphs>
+              <Allomorph id="aC1_ctrl">
+                <PhoneticShape>üðþ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>C1_ctrl</MorphemeId>
+            <Gloss>üðþ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eC2_ctrl" partOfSpeech="posN_ctrl">
+            <Allomorphs>
+              <Allomorph id="aC2_ctrl">
+                <PhoneticShape>üðþðþ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>C2_ctrl</MorphemeId>
+            <Gloss>üðþðþ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eC3_ctrl" partOfSpeech="posN_ctrl">
+            <Allomorphs>
+              <Allomorph id="aC3_ctrl">
+                <PhoneticShape>üðþð</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>C3_ctrl</MorphemeId>
+            <Gloss>üðþð</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eC4_ctrl" partOfSpeech="posN_ctrl">
+            <Allomorphs>
+              <Allomorph id="aC4_ctrl">
+                <PhoneticShape>üððþþ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>C4_ctrl</MorphemeId>
+            <Gloss>üððþþ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eT3_tri" partOfSpeech="posN_tri">
+            <Allomorphs>
+              <Allomorph id="aT3_tri">
+                <PhoneticShape>ýñññ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T3_tri</MorphemeId>
+            <Gloss>ýñññ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eT4_tri" partOfSpeech="posN_tri">
+            <Allomorphs>
+              <Allomorph id="aT4_tri">
+                <PhoneticShape>ýññññ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T4_tri</MorphemeId>
+            <Gloss>ýññññ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eT5_tri" partOfSpeech="posN_tri">
+            <Allomorphs>
+              <Allomorph id="aT5_tri">
+                <PhoneticShape>ýñññññ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T5_tri</MorphemeId>
+            <Gloss>ýñññññ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eT6_tri" partOfSpeech="posN_tri">
+            <Allomorphs>
+              <Allomorph id="aT6_tri">
+                <PhoneticShape>ýññññññ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T6_tri</MorphemeId>
+            <Gloss>ýññññññ</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
