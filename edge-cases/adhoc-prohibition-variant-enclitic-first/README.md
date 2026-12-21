@@ -21,7 +21,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 ### adhoc-prohibition-variant-enclitic-first
 
-Synthetic. An ad hoc MORPHEME prohibition whose first morpheme is an ENCLITIC and whose rest is the Verb MSA (and, by a second prohibition, the Noun MSA) of a stem entry that has a variant entry. HCLoader loads each FieldWorks enclitic entry twice, as a clitic MorphologicalRule (no part of speech, in the stratum named Clitics, applied from that stratum's rule list) and as a stem LexicalEntry copy in the same stratum, and loads the variant once per main MSA under the MAIN entry's MSA (LoadLexEntryOfVariant, HCLoader.cs:782-852). Each FieldWorks prohibition therefore becomes one MorphemeCoOccurrenceRule per cross-product choice of copies (LoadMorphemeCoOccurrenceRules, HCLoader.cs:2262-2290): the enclitic's rule copy and stem copy, each against the four stem copies (main and variant, Verb and Noun).
+Synthetic. An ad hoc MORPHEME prohibition whose first morpheme is an ENCLITIC and whose rest is the Verb MSA (and, by a second prohibition, the Noun MSA) of a stem entry that has a variant entry. HCLoader loads each FieldWorks enclitic entry twice, as a clitic MorphologicalRule (no part of speech, in the stratum named Clitics, applied from that stratum's rule list) and as a stem LexicalEntry copy in the same stratum, and loads the variant once per main MSA under the MAIN entry's MSA (LoadLexEntryOfVariant, HCLoader.cs:782-856). Each FieldWorks prohibition therefore becomes one MorphemeCoOccurrenceRule per cross-product choice of copies (LoadMorphemeCoOccurrenceRules, HCLoader.cs:2263-2289): the enclitic's rule copy and stem copy, each against the four stem copies (main and variant, Verb and Noun).
 
 #### What it pins
 
@@ -59,7 +59,7 @@ Source: the ad hoc prohibition conformance of sillsdev/machine's integrate-confo
 
 ### adhoc-prohibition-variant-main-first-enclitic
 
-Synthetic. An ad hoc MORPHEME prohibition whose first morpheme is the Verb MSA (and, by a second prohibition, the Noun MSA) of a stem entry that has a variant entry, and whose rest is an ENCLITIC. HCLoader loads each FieldWorks enclitic entry twice, as a clitic MorphologicalRule (no part of speech, in the stratum named Clitics, applied from that stratum's rule list) and as a stem LexicalEntry copy in the same stratum, and loads the variant once per main MSA under the MAIN entry's MSA (LoadLexEntryOfVariant, HCLoader.cs:782-852). Each FieldWorks prohibition therefore becomes one MorphemeCoOccurrenceRule per cross-product choice of copies (LoadMorphemeCoOccurrenceRules, HCLoader.cs:2262-2290): each of the four stem copies (main and variant, Verb and Noun) excludes both enclitic copies.
+Synthetic. An ad hoc MORPHEME prohibition whose first morpheme is the Verb MSA (and, by a second prohibition, the Noun MSA) of a stem entry that has a variant entry, and whose rest is an ENCLITIC. HCLoader loads each FieldWorks enclitic entry twice, as a clitic MorphologicalRule (no part of speech, in the stratum named Clitics, applied from that stratum's rule list) and as a stem LexicalEntry copy in the same stratum, and loads the variant once per main MSA under the MAIN entry's MSA (LoadLexEntryOfVariant, HCLoader.cs:782-856). Each FieldWorks prohibition therefore becomes one MorphemeCoOccurrenceRule per cross-product choice of copies (LoadMorphemeCoOccurrenceRules, HCLoader.cs:2263-2289): each of the four stem copies (main and variant, Verb and Noun) excludes both enclitic copies.
 
 #### What it pins
 

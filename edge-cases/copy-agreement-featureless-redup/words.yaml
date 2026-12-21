@@ -25,14 +25,14 @@ fieldworks_producible_notes: >-
   fieldworks/ directory because the PanGloss xample-projector `author` accepts one input sequence and two
   output actions (insert plus copy), so it cannot back out a repeated copy, and a project may not be
   hand-edited. What the loader reading shows: reduplication is an MoAffixProcess; LoadAffixProcessAllomorph
-  (1383-1488) writes one input pattern per input part and a CopyFromInput by part index, with no check that a
+  (1384-1489) writes one input pattern per input part and a CopyFromInput by part index, with no check that a
   part is copied once, so copying parts 1, 2, 1, 2 and 3 is writable. A phoneme with two graphemes is one
   character definition with two representations, and its feature struct is null when the phoneme has no
-  features (LoadCharacterDefinitionTable, 2718-2745). The rewrite is an ordinary regular phonological rule
+  features (LoadCharacterDefinitionTable, 2719-2746). The rewrite is an ordinary regular phonological rule
   with vowel contexts on both sides; the stratum is unordered as the loader builds it. Not shown: the third
   part (`rest`, one or more of any segment) is written here as an iteration context 1..-1 over a natural class
-  with no features; the loader loads that shape (LoadPatternNode, 2381-2389), but an input variable in a
-  FieldWorks affix process becomes AnyStar (minimum 0, 1392), so a FieldWorks user would not naturally build
+  with no features; the loader loads that shape (LoadPatternNode, 2388-2394), but an input variable in a
+  FieldWorks affix process becomes AnyStar (minimum 0, 1393), so a FieldWorks user would not naturally build
   this part. Also not shown: a project with an entirely empty phonological feature system. The grammar sets
   no redupMorphType (implicit); the same 19 rows hold with redupMorphType="prefix", which the loader writes
   for a prefixing reduplication.

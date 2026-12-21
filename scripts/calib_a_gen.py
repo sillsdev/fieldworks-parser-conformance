@@ -90,7 +90,7 @@ def fam_large_lexicon():
     """5000 generated roots and a 10-slot optional suffix chain (6 rules per slot, 12 recurring forms).
 
     Constructs: LexicalEntry with one root allomorph (HCLoader.cs LoadLexEntry 745-760, LoadRootAllomorph 858-894);
-    AffixTemplate and Slot (LoadAffixTemplate 1722-1855); slot rules with a lone suffix form allomorph
+    AffixTemplate and Slot (LoadAffixTemplate 1723-1856); slot rules with a lone suffix form allomorph
     (LoadInflAffixProcessRule 1025, LoadFormAffixProcessAllomorph 1626).
     No phonological rule: the expected rule attribution stays exact (a phonology cascade is batch B's family)."""
     rng = random.Random(24001)
@@ -130,7 +130,7 @@ def fam_allomorph_explosion():
     Constructs: lone-suffix form allomorphs whose stem context is written in the input pattern, as
     HCLoader writes it (LoadFormAffixProcessAllomorph 1626); slot rules (LoadInflAffixProcessRule 1025); a root
     allomorph with a RequiredEnvironments right environment (LoadRootAllomorph 862-876); AffixTemplate and Slot
-    (LoadAffixTemplate 1722-1855). The stress README's open item (a near-side density workload) is this."""
+    (LoadAffixTemplate 1723-1856). The stress README's open item (a near-side density workload) is this."""
     rng = random.Random(24101)
     head = header("CalAllomorphExplosion", CHARS, NCS + SEGCLASSES)
     bases = []
@@ -208,7 +208,7 @@ def fam_homophone():
     rules plus a distinct one; 3 verb slots whose rules reuse the same forms.
 
     Constructs: LexicalEntry (LoadLexEntry 745-760); two AffixTemplates, one per part of speech
-    (LoadAffixTemplate 1722-1855, requiredPartsOfSpeech 1731-1733); slot rules (LoadInflAffixProcessRule 1025).
+    (LoadAffixTemplate 1723-1856, requiredPartsOfSpeech 1731-1733); slot rules (LoadInflAffixProcessRule 1025).
     A word with k suffixes has 4*3^k noun analyses (plus verb ones where the forms coincide)."""
     rng = random.Random(24201)
     forms = sorted({syll(rng, 1) for _ in range(12)})
@@ -263,7 +263,7 @@ def fam_compounding():
     """1200 noun roots and 300 verb roots of 2 to 8 syllables, two endocompound rules (noun+noun and verb+noun),
     and suffix templates on both parts of speech.
 
-    Constructs: CompoundingRule, endocentric (HCLoader.cs LoadEndoCompoundingRule 1891-1969); slot rules
+    Constructs: CompoundingRule, endocentric (HCLoader.cs LoadEndoCompoundingRule 1892-1962); slot rules
     (LoadInflAffixProcessRule 1025). The parser's root limit stays at its default of 2 (MaxRoots, PROTOCOL.md
     section 8): the batch command takes no morpher block, so a word of three or more roots would only measure the
     refusal. Cost scales with the roots squared at each split point instead."""
@@ -411,7 +411,7 @@ def fam_lexsize(n):
     all four and the lexicon is the only driver.
 
     Constructs: as cal-large-lexicon (HCLoader.cs LoadLexEntry 745-760, LoadRootAllomorph 858-894, LoadAffixTemplate
-    1722-1855, LoadInflAffixProcessRule 1025, LoadFormAffixProcessAllomorph 1626). No phonological rule."""
+    1723-1856, LoadInflAffixProcessRule 1025, LoadFormAffixProcessAllomorph 1626). No phonological rule."""
     rules, slots, rmap, roots, cands = lexsize_common()
     entries = [entry("r%d" % i, f, "R%d" % i) for i, f in enumerate(roots[:n])]
     xml = assemble(header("CalLexSize%dk" % (n // 1000), CHARS, NCS), [], rules, [template("nounTemplate", "posN", slots)], entries)

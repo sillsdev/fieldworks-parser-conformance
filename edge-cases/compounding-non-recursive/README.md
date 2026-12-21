@@ -37,12 +37,12 @@ propose shape and a recursion-reachability check both exist). This test case pin
 ## FieldWorks shape (converted 2026-09-16)
 
 Everything above is what HCLoader emits for a compound rule: `headProdRestrictionsMprFeatures` from
-the head MSA's productivity restrictions (HCLoader.cs:1854-1857,1888), `nonHeadPartsOfSpeech` from
+the head MSA's productivity restrictions (HCLoader.cs:1904-1907,1938), `nonHeadPartsOfSpeech` from
 the non-head MSA, the features in an `exceptionFeatures`-shaped group (matchType all, outputType
-overwrite; HCLoader.cs:168-192) and an Unordered stratum (HCLoader.cs:227). Three things the
+overwrite; HCLoader.cs:181-205) and an Unordered stratum (HCLoader.cs:240). Three things the
 test case used to carry cannot come from a FieldWorks project and were removed: the SUBRULE-level
 `HeadMorphologicalInput requiredMPRFeatures` gate (never set by either compounding loader,
-HCLoader.cs:1898-1910/1959-1998), the two custom `outputType="append"` groups, and
+HCLoader.cs:1948-1960/2009-2048), the two custom `outputType="append"` groups, and
 `morphologicalRuleOrder="linear"`. The group-AWARE subrule gate that made `tikubel` fail was pinned
 upstream by `languages/fusional-realizational-morphology` (`mitlav`/`ficlav`) and append-versus-
 overwrite by `edge-cases/mpr-overwrite-order-dependence`; both test cases have since been removed as

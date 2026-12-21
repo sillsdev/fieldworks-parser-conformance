@@ -102,18 +102,18 @@ Every construct is one the suite already uses (the stress test cases use most; `
 
 | family | constructs | `HCLoader.cs` |
 |---|---|---|
-| `cal-large-lexicon` | root entries with one allomorph; one affix template of optional slots; slot rules with a lone suffix form | `LoadLexEntry` 745-760, `LoadRootAllomorph` 858-894, `LoadAffixTemplate` 1722-1855, `LoadInflAffixProcessRule` 1025, `LoadFormAffixProcessAllomorph` 1626 |
+| `cal-large-lexicon` | root entries with one allomorph; one affix template of optional slots; slot rules with a lone suffix form | `LoadLexEntry` 745-760, `LoadRootAllomorph` 858-894, `LoadAffixTemplate` 1723-1856, `LoadInflAffixProcessRule` 1025, `LoadFormAffixProcessAllomorph` 1626 |
 | `cal-allomorph-explosion` | the same, plus 64 allomorphs per rule whose stem context sits in the input pattern, and a root allomorph with a right `RequiredEnvironments` | the above, plus `LoadRootAllomorph` 862-876 |
 | `cal-homophone-ambiguity` | several entries per surface form; one template per part of speech; rules with identical forms | `LoadLexEntry`, `LoadAffixTemplate` (`requiredPartsOfSpeech` 1731-1733), `LoadInflAffixProcessRule` |
-| `cal-compounding-large` | two endocentric compounding rules (noun+noun, verb+noun), templates on both parts of speech | `LoadEndoCompoundingRule` 1891-1969, `LoadInflAffixProcessRule` |
-| `cal-work-cap` | unslotted (unclassified) affix rules, each a lone prefix or suffix form, with a required part of speech | `LoadUnclassifiedAffixProcessRule` 1057, `LoadFormAffixProcessAllomorph` 1626-1653 |
+| `cal-compounding-large` | two endocentric compounding rules (noun+noun, verb+noun), templates on both parts of speech | `LoadEndoCompoundingRule` 1892-1962, `LoadInflAffixProcessRule` |
+| `cal-work-cap` | unslotted (unclassified) affix rules, each a lone prefix or suffix form, with a required part of speech | `LoadUnclassifiedAffixProcessRule` 1057, `LoadFormAffixProcessAllomorph` 1626-1654 |
 | `cal-prefilter-scale` | as `cal-large-lexicon`, with a template of 5 slots | as `cal-large-lexicon` |
-| `cal-deep-template-16` | one template of 16 slots (5 required, 11 optional, prefix and suffix alternating), 24 roots | `LoadAffixTemplate` 1722, `LoadInflAffixProcessRule` 1025, `LoadFormAffixProcessAllomorph` 1490 |
-| `cal-redup-long-roots` | total and partial reduplication slots (CV, CVC, final CV) over 26 long and self-repeating roots | `LoadReduplicationPatterns` 1664, `LoadReduplicationOutputActions` 1682, `LoadFormAffixProcessAllomorph` 1490 (total `[...]`), `LoadAffixTemplate` 1722 |
-| `cal-rule-cascade-32` | 32 ordered rewrite and metathesis rules (epenthesis, deletion, vowel and consonant substitution) under an 8-slot template | `LoadRewriteRule` 2052, `LoadMetathesisRule` 2152, `LoadAffixTemplate` 1722, `CreateStrata` 372 |
-| `cal-infix-simulfix` | 7 infix slots in HCLoader's two-part shape (VC_V and CV_C contexts), an ablaut simulfix suffix, a required suffix and an optional prefix | `LoadFormAffixProcessAllomorph` 1576-1594 (infix `[any*]+leftctx`, `rightctx+any*`), `LoadAffixProcessAllomorph` 1383 (Copy, InsertPhones, ModifyFromInput), `LoadAffixTemplate` 1722 |
-| `cal-clitic-chain` | 12 homophonous proclitics and 12 enclitics after a 3-slot template; enclitic forms overlap the suffixes | `LoadCliticAffixProcessRule` 1079, `LoadFormAffixProcessAllomorph` 1490, `LoadAffixTemplate` 1722, `CreateStrata` 372 |
-| `cal-templatic-nonconcat` | 15 triliteral and 5 quadriliteral pattern rules (one required slot), ablaut, re-templating, affix slots over consonant skeletons | `LoadAffixProcessAllomorph` 1383 (Copy, InsertPhones, ModifyFromInput), `LoadAffixTemplate` 1722 |
+| `cal-deep-template-16` | one template of 16 slots (5 required, 11 optional, prefix and suffix alternating), 24 roots | `LoadAffixTemplate` 1723, `LoadInflAffixProcessRule` 1025, `LoadFormAffixProcessAllomorph` 1491 |
+| `cal-redup-long-roots` | total and partial reduplication slots (CV, CVC, final CV) over 26 long and self-repeating roots | `LoadReduplicationPatterns` 1665, `LoadReduplicationOutputActions` 1683, `LoadFormAffixProcessAllomorph` 1491 (total `[...]`), `LoadAffixTemplate` 1723 |
+| `cal-rule-cascade-32` | 32 ordered rewrite and metathesis rules (epenthesis, deletion, vowel and consonant substitution) under an 8-slot template | `LoadRewriteRule` 2053, `LoadMetathesisRule` 2153, `LoadAffixTemplate` 1723, `CreateStrata` 372 |
+| `cal-infix-simulfix` | 7 infix slots in HCLoader's two-part shape (VC_V and CV_C contexts), an ablaut simulfix suffix, a required suffix and an optional prefix | `LoadFormAffixProcessAllomorph` 1577-1595 (infix `[any*]+leftctx`, `rightctx+any*`), `LoadAffixProcessAllomorph` 1384 (Copy, InsertPhones, ModifyFromInput), `LoadAffixTemplate` 1723 |
+| `cal-clitic-chain` | 12 homophonous proclitics and 12 enclitics after a 3-slot template; enclitic forms overlap the suffixes | `LoadCliticAffixProcessRule` 1079, `LoadFormAffixProcessAllomorph` 1491, `LoadAffixTemplate` 1723, `CreateStrata` 372 |
+| `cal-templatic-nonconcat` | 15 triliteral and 5 quadriliteral pattern rules (one required slot), ablaut, re-templating, affix slots over consonant skeletons | `LoadAffixProcessAllomorph` 1384 (Copy, InsertPhones, ModifyFromInput), `LoadAffixTemplate` 1723 |
 
 No batch A family uses a phonological rule, a feature system or a stratum beyond `Main`, so a rule list in `words.yaml`
 is exact (batch B's rule lists are the reference's trace; see below). Compounding stays at the parser's default of two roots (`MaxRoots`, `PROTOCOL.md` section 8): the batch
@@ -214,7 +214,7 @@ holds what is particular to them.
   9x (FieldWorks-writable root-and-pattern has few multiplicative sources). In those two the 256x rung is not dearer
   than the 64x rung; do not use them for a top end. Costs are PanGloss's own prediction.
 - **The `+` boundary (A/B).** HCLoader writes a `+` morpheme boundary inside every form-allomorph output (prefix
-  `form+`, suffix `+form`, infix `+form+`, `HCLoader.cs` 1358, 1360, 1597, 1623, 1649). The batch B grammars omit it. One A/B on the
+  `form+`, suffix `+form`, infix `+form+`, `HCLoader.cs` 1359, 1361, 1598, 1624, 1650). The batch B grammars omit it. One A/B on the
   ladder words of `cal-deep-template-16` and `cal-rule-cascade-32` with `+` emitted (`CALIB_PLUS=1` in
   `scripts/calib_b_lib.py`, a `BoundaryDefinition` and `form+`/`+form` outputs in the slot rules) found analyses
   identical and cost +0 to +9 percent (table below), so the grammars stay without it. Phonological-rule
@@ -238,7 +238,7 @@ holds what is particular to them.
   | | callgrind Ir, 6 words | 1914.6M | 1922.3M | 1.00 | |
 
 - **Infix shape and an engine divergence.** `cal-infix-simulfix` writes infixes in the shape HCLoader writes
-  (`LoadFormAffixProcessAllomorph` 1576-1594): input part `left` is `any*` then the left context, part `right` is the
+  (`LoadFormAffixProcessAllomorph` 1577-1595): input part `left` is `any*` then the left context, part `right` is the
   right context then `any*`; output is Copy left, the form, Copy right (`+` omitted as above). It is not
   a worker-invented shape. The family avoids words that hit a known divergence between the C# reference and PanGloss,
   which is being filed separately: a MoAffixProcess input `[any*] [context] [any*]` whose insertion lands where

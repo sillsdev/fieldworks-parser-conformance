@@ -28,7 +28,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows per cell.
 Divergence: PanGloss `docs/divergences/065-nullable-rewrite-environment.md` (also 067).
-FieldWorks: `HCLoader.cs:2338-2344,2745-2770`.
+FieldWorks: `HCLoader.cs:2388-2394,2795-2820`.
 Upstream PR: none (Rust-only defect).
 Every cell was graduated from PanGloss staging into this suite; the ordered words, statuses and analysis-signature multiplicities are preserved.
 The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -60,7 +60,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows per cell, in PanGloss `docs/divergences/evidence/067-ambiguous-disagreement/` and `evidence/079-partial-explicit-class/`.
 Ledger: PanGloss `docs/divergences/079-partial-explicit-class-disagreement.md` (also 067).
-FieldWorks: `HCLoader.cs:2338-2344,2745-2770,2799-2808`.
+FieldWorks: `HCLoader.cs:2388-2394,2795-2820,2849-2858`.
 Upstream PR: none (Rust-only defect).
 Every cell was graduated from PanGloss staging into this suite; the ordered words, statuses and analysis-signature multiplicities are preserved.
 The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -86,7 +86,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows per cell, all recorded in PanGloss `docs/divergences/evidence/069-overridden-alpha/`.
 Owner regression: PanGloss `docs/divergences/069-analysis-binds-overridden-alpha.md` (also 067).
-FieldWorks: `HCLoader.cs:2033-2067,2338-2344,2745-2770,2799-2808`.
+FieldWorks: `HCLoader.cs:2083-2117,2388-2394,2795-2820,2849-2858`.
 Upstream PR: none (Rust-only defect).
 Every cell was graduated from PanGloss staging into this suite; the ordered words, statuses and analysis-signature multiplicities are preserved.
 The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -120,7 +120,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 Reference: hc.dll, Machine `18cf242f`; 17 complete word rows per cell (19 in the `zero` cells) recorded with the conformance batch adapter, no skipped or capped rows.
 Divergence: PanGloss `docs/divergences/058-repeated-environment-alpha-agreement.md`.
-FieldWorks: `HCLoader.cs:2338-2344,2745-2770`.
+FieldWorks: `HCLoader.cs:2388-2394,2795-2820`.
 Upstream PR: none (Rust-only bug).
 Every cell was graduated from PanGloss staging into this suite; the ordered words, statuses and analysis-signature multiplicities are preserved.
 The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -171,7 +171,7 @@ revision, not current verification. PanGloss-specific assertions remain in PanGl
 Synthetic feature-defined vowel class with an ambiguous minus-alpha rewrite context and a bounded right-to-left optional environment. This test case is a negative witness for the still-refused lowerability shape; the authored class is a FeatureNaturalClass, not an explicit SegmentNaturalClass.
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows, 0 skipped. The reference accepts only `ia` as `AU|[iy]a`. Evidence: `docs/divergences/evidence/079-partial-explicit-class/refusal-witnesses/`.
-FieldWorks/Machine: `HCLoader.cs:2338-2344, 2745-2770`; Machine `XmlLanguageLoader.cs:696-719`.
+FieldWorks/Machine: `HCLoader.cs:2388-2394, 2795-2820`; Machine `XmlLanguageLoader.cs:696-719`.
 Ledger: `docs/divergences/079-partial-explicit-class-disagreement.md`.
 Upstream PR: none (network closed).
 
@@ -196,7 +196,7 @@ revision, not current verification. PanGloss-specific assertions remain in PanGl
 Synthetic feature-defined vowel class with an ambiguous minus-alpha rewrite context and an unbounded left-to-right optional environment. This test case is a negative witness for the still-refused lowerability shape; the authored class is a FeatureNaturalClass, not an explicit SegmentNaturalClass.
 
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows, 0 skipped. The reference accepts only `ia` as `AU|[iy]a`. Evidence: `docs/divergences/evidence/079-partial-explicit-class/refusal-witnesses/`.
-FieldWorks/Machine: `HCLoader.cs:2338-2344, 2745-2770`; Machine `XmlLanguageLoader.cs:696-719`.
+FieldWorks/Machine: `HCLoader.cs:2388-2394, 2795-2820`; Machine `XmlLanguageLoader.cs:696-719`.
 Ledger: `docs/divergences/079-partial-explicit-class-disagreement.md`.
 Upstream PR: none (network closed).
 
@@ -222,7 +222,7 @@ Synthetic ambiguous minus alpha on a complete class, with an agreeing occurrence
 on a partial class. hc.dll still requires ia, despite the omitted u in that class.
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows.
 Entry: docs/divergences/067-ambiguous-disagreement-proposals.md.
-FieldWorks: HCLoader.cs:2745-2770,2799-2808.
+FieldWorks: HCLoader.cs:2795-2820,2849-2858.
 Upstream PR: none (network closed).
 
 ##### Cell `repeated-minus`: former README of `ambiguous-disagree-repeated-minus-partial-focus`
@@ -248,5 +248,5 @@ a partial class. hc.dll requires ii from iu.
 Reference: hc.dll, Machine `18cf242f`; 16 complete rows.
 Analysis binding: docs/divergences/069-analysis-binds-overridden-alpha.md.
 Confirmed FST proposal: docs/divergences/067-ambiguous-disagreement-proposals.md.
-FieldWorks: HCLoader.cs:2338-2344,2745-2770,2799-2808.
+FieldWorks: HCLoader.cs:2388-2394,2795-2820,2849-2858.
 Upstream PR: none (network closed).

@@ -20,12 +20,12 @@ Upstream `machine/conformance/edge-cases/circumfix-cross-product-and-infix-drop`
 2-prefix x 2-suffix circumfix cross-product with NO phonological conditioning on either half. This
 test case is the conditioned counterpart: each half (prefix `pu-`/`ki-`, suffix `-mo`/`-zo`) is gated
 by the adjacent stem edge, built the way HCLoader's `IsCircumfix()` path actually builds one
-(`HCLoader.cs:1051-1082`): one `MorphologicalSubrule` per prefix-half x suffix-half pairing, with
+(`HCLoader.cs:1101-1132`): one `MorphologicalSubrule` per prefix-half x suffix-half pairing, with
 each half's phonological context embedded as literal mandatory pattern nodes inside the ONE shared
-stem `Lhs` (`HCLoader.cs:1289-1290` for the prefix-side first stem segment, `:1298-1299` for the
+stem `Lhs` (`HCLoader.cs:1339-1340` for the prefix-side first stem segment, `:1348-1349` for the
 suffix-side last stem segment) -- never as a `RequiredEnvironments` element, which
 `LoadCircumfixAffixProcessAllomorph` never stacks more than once per allomorph
-(`HCLoader.cs:1273-1332`, `hcAllo.Environments.Add` at `:1322`).
+(`HCLoader.cs:1323-1382`, `hcAllo.Environments.Add` at `:1372`).
 
 An earlier version of this test case encoded the same intent as two separate
 `RequiredEnvironments`/`Environment` entries stacked on one `MorphologicalSubrule` (a `Right`-only
@@ -56,7 +56,7 @@ gate (the prefix half's condition), an ungated `OptionalSegmentSequence` interio
 max="-1"`), and a mandatory last segment carrying its own `[V]`/`[C]` `SimpleContext` gate (the
 suffix half's condition). `MorphologicalOutput` wraps the three copied parts with the literal
 prefix/suffix `InsertSegments`. This is the literal-HC-XML equivalent of `IsCircumfix()`'s
-cross-product build (`HCLoader.cs:1051-1082`, `:1289-1299`): each half's environment is a pattern
+cross-product build (`HCLoader.cs:1101-1132`, `:1339-1349`): each half's environment is a pattern
 node embedded in the one shared stem `Lhs`, never a `RequiredEnvironments` element. Four root
 entries (`aa`/`ab`/`ba`/`bb`) cover the four initial/final V-or-C combinations.
 
@@ -64,8 +64,8 @@ entries (`aa`/`ab`/`ba`/`bb`) cover the four initial/final V-or-C combinations.
 
 The prior grammar gated each half via two stacked `RequiredEnvironments`/`Environment` entries on
 one `MorphologicalSubrule`. FieldWorks' `HCLoader` never emits that shape
-(`LoadCircumfixAffixProcessAllomorph`, `HCLoader.cs:1273-1332`, calls `hcAllo.Environments.Add` at
-most once, `:1322`), so the repository owner ruled that encoding, and the rejection it produced for
+(`LoadCircumfixAffixProcessAllomorph`, `HCLoader.cs:1323-1382`, calls `hcAllo.Environments.Add` at
+most once, `:1372`), so the repository owner ruled that encoding, and the rejection it produced for
 `puabzo`/`kibamo`/`kibbzo` (via `pg-rules/src/validity.rs`'s disjunctive-allomorph re-check), out of
 scope for this test case.
 

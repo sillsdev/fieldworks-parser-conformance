@@ -96,7 +96,7 @@ def template(name, pos, slots):
 
 
 def phon_rule(rid, name, src, dst, left=None, right=None, order="leftToRightIterative"):
-    """A PhonologicalRule with one subrule (HCLoader.cs LoadRewriteRule / LoadPhonologicalRule, 2052-2146).
+    """A PhonologicalRule with one subrule (HCLoader.cs LoadRewriteRule, 2053-2151).
     left/right are lists of pattern items ('one', nc) / ('star', nc)."""
     def tmpl(tag, items):
         parts = []

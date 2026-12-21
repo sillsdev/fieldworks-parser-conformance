@@ -22,7 +22,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 ### adhoc-prohibition-variant-msa-copies
 
-Synthetic. An ad hoc MORPHEME prohibition on the Verb MSA of a stem entry that has a variant entry (no senses, no MSAs, one variant LexEntryRef to the main entry). HCLoader registers the variant once per main MSA under the MAIN entry's MSA (AddEntry, HCLoader.cs:728-735; LoadLexEntryOfVariant, 782-852) and attaches one rule per copy (LoadMorphemeCoOccurrenceRules, 2262-2290), so the prohibition holds for the variant too. A loader that covered the main entry only still parsed the variant.
+Synthetic. An ad hoc MORPHEME prohibition on the Verb MSA of a stem entry that has a variant entry (no senses, no MSAs, one variant LexEntryRef to the main entry). HCLoader registers the variant once per main MSA under the MAIN entry's MSA (AddEntry, HCLoader.cs:730-738; LoadLexEntryOfVariant, 782-856) and attaches one rule per copy (LoadMorphemeCoOccurrenceRules, 2263-2289), so the prohibition holds for the variant too. A loader that covered the main entry only still parsed the variant.
 
 #### What it pins
 
@@ -55,7 +55,7 @@ Source: PanGloss-only (Rust) compile-step issues, not reference bugs.
 
 ### adhoc-prohibition-stem-msa-copies
 
-Synthetic. An ad hoc allomorph prohibition on a stem entry with two stem MSAs (Verb first, Noun second) and a Verb-only prefix ta-. HCLoader attaches the prohibition to every MSA copy of the stem allomorph (HCLoader.cs:2163-2189), in both directions; a loader that kept one allomorph per allomorph identity wired it to the last (Noun) copy only and still parsed the prefixed word through the Verb copy.
+Synthetic. An ad hoc allomorph prohibition on a stem entry with two stem MSAs (Verb first, Noun second) and a Verb-only prefix ta-. HCLoader attaches the prohibition to every MSA copy of the stem allomorph (HCLoader.cs:2213-2239), in both directions; a loader that kept one allomorph per allomorph identity wired it to the last (Noun) copy only and still parsed the prefixed word through the Verb copy.
 
 #### What it pins
 
@@ -84,7 +84,7 @@ Source: PanGloss-only (Rust) compile-step issues, not reference bugs.
 
 ### adhoc-prohibition-allomorph-variant-control
 
-Synthetic. Control for the morpheme-kind variant cases: an ad hoc ALLOMORPH prohibition between the stem allomorph of a variant entry and a Verb-only prefix allomorph. HCLoader loads the variant once per main MSA, each copy with its own allomorph object (LoadLexEntryOfVariant, HCLoader.cs:782-852), and keys an allomorph prohibition by that allomorph (LoadAllomorphCoOccurrenceRules, HCLoader.cs:2212-2236), so the one MoAlloAdhocProhib [variant allomorph, ta-] becomes one AllomorphCoOccurrenceRule per variant copy and never reaches the main entry's allomorph.
+Synthetic. Control for the morpheme-kind variant cases: an ad hoc ALLOMORPH prohibition between the stem allomorph of a variant entry and a Verb-only prefix allomorph. HCLoader loads the variant once per main MSA, each copy with its own allomorph object (LoadLexEntryOfVariant, HCLoader.cs:782-856), and keys an allomorph prohibition by that allomorph (LoadAllomorphCoOccurrenceRules, HCLoader.cs:2213-2239), so the one MoAlloAdhocProhib [variant allomorph, ta-] becomes one AllomorphCoOccurrenceRule per variant copy and never reaches the main entry's allomorph.
 
 #### What it pins
 

@@ -1,7 +1,7 @@
 # bad-data-rule-node-skipped-segment
 
 A project whose phoneme `dup` repeats the spelling `a` of an earlier phoneme, so HCLoader skips it (HCLoader.cs 2733-2739). A rewrite
-rule node that names it is dropped alone: `LoadPatternNode` returns false and `LoadRewriteRule` (2053-2142) adds nothing. Three
+rule node that names it is dropped alone: `LoadPatternNode` returns false and `LoadRewriteRule` (2053-2151) adds nothing. Three
 rules with disjoint alphabets pin the three places a node sits: the environment (`prEnv`), the input (`prLhs`) and the output
 (`prRhs`). Each keeps its other nodes. Scope: [ADR 0010](../../docs/adr/0010-bad-data-cases.md). The reference loader that mirrors the drop is
 sillsdev/machine#665 (`reference.commit`).

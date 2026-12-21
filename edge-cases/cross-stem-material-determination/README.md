@@ -36,12 +36,12 @@ derivation state rather than through any local phonological environment.
 ## FieldWorks shape (converted 2026-09-16)
 
 This is FieldWorks' "class-changing affix" pattern. Each derivational prefix writes an inflection
-class (`ToInflectionClassRA` → `OutMprFeatures`, HCLoader.cs:954-955); `mrSfx` is an inflectional
+class (`ToInflectionClassRA` → `OutMprFeatures`, HCLoader.cs:1003-1004); `mrSfx` is an inflectional
 affix in a template slot whose two allomorphs each name a different `InflectionClassesRC`, added to
-that allomorph's `RequiredMprFeatures` alone (HCLoader.cs:1113-1123). The features sit in an
+that allomorph's `RequiredMprFeatures` alone (HCLoader.cs:1163-1173). The features sit in an
 `inflClasses`-shaped group. The test case was first staged with `mrSfx` on the stratum's own rule
 list and `fieldworks_producible: false`; the note behind that verdict cited only the MSA-level
-list at HCLoader.cs:966-969 and missed the per-allomorph addend. Moving the rule into the slot
+list at HCLoader.cs:1015-1018 and missed the per-allomorph addend. Moving the rule into the slot
 changed no word's signature or traced rules (reference re-run below).
 
 ## What it pins

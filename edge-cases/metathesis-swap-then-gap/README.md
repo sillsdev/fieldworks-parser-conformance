@@ -14,7 +14,7 @@ deletion alone causes the rejection. Each of the six has a `reference-defect` ro
 
 **FieldWorks-producible.** A metathesis rule, a deletion rewrite rule, a prefix process and a suffix process
 (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`, `LoadAffixProcessRule`). The staged grammar named the earlier
-switch as `leftSwitch`; `LoadMetathesisRule` (2152) sets `LeftSwitchName = "r"`, so the producible form names the
+switch as `leftSwitch`; `LoadMetathesisRule` (2153) sets `LeftSwitchName = "r"`, so the producible form names the
 later group, and `pm0` now has `leftSwitch="pm0n1" rightSwitch="pm0n0"` (row 5 of
 [docs/fieldworks-cannot-say.md](../../docs/fieldworks-cannot-say.md)). All 7 staged rows replayed unchanged; control `psaa` was added so the suffix rule `SU1` is exercised by a parse. All lexemes are
 synthetic. Rows come from the C# self-check (`hc-conformance --propose`) at sillsdev/machine `ba6dfa10`; no row was
@@ -90,7 +90,7 @@ only supplies the control's `R2` and `PR0+R2` rows.
 
 **FieldWorks-producible.** A metathesis rule with a middle context, a deletion rewrite rule and two prefix processes
 (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`, `LoadAffixProcessRule`). `pr0` already names the later group as
-`leftSwitch` (`leftSwitch="pr0n2" rightSwitch="pr0n0"`), the form `LoadMetathesisRule` (2152) writes, so no
+`leftSwitch` (`leftSwitch="pr0n2" rightSwitch="pr0n0"`), the form `LoadMetathesisRule` (2153) writes, so no
 conversion was needed and all 4 staged rows replayed unchanged; control `p+t` was added so the prefix `PR1` is exercised by a parse, and `pr0` is reached by the four swapped words. All lexemes are synthetic. Rows come from the C#
 self-check (`hc-conformance --propose`) at the reference commit; no row was filled from PanGloss output.
 
