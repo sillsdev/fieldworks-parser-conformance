@@ -1282,3 +1282,35 @@ exceptions:
     affects: engine
     reason: "Cell selfov (letters a→k, d→n, t→y). The reference gives no parse for the odd run of seven (knnnnnn plus the suffix, and knnnnnnn): its synthesis generates every reading of the simultaneous same-length rule nn -> yy over a run that overlaps itself, but its analysis rejects odd runs (sillsdev/machine#727, open); even runs parse. `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for kyyyyyyy at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R6_selfov+SUF_selfov|kyyyyyyy; R7_selfov|kyyyyyyy"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "óóó"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell edge. The reference gives no parse for this word, a run of the focus at the word edge (the whole word, or beside the anchor ô): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for óóó at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "E3_edge|óóó"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "óóóóó"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell edge. The reference gives no parse for this word, a run of the focus at the word edge (the whole word, or beside the anchor ô): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for óóóóó at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "E5_edge|óóóóó"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "óóóô"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell edge. The reference gives no parse for this word, a run of the focus at the word edge (the whole word, or beside the anchor ô): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for óóóô at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "L3_edge|óóóô"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "ôóóó"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell edge. The reference gives no parse for this word, a run of the focus at the word edge (the whole word, or beside the anchor ô): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for ôóóó at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "R3_edge|ôóóó"

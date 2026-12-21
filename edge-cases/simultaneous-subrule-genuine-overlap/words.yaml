@@ -421,3 +421,44 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: óó
+    note: '[cell edge] Control: an even run of two that is the whole word (root òò): no other segment beside the run, both edges free. It parses.'
+    parses:
+      - signature: E2_edge|óó
+        rules:
+          - prSelf_edge
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: óóó
+    note: '[cell edge] Detector: an odd run of three that is the whole word (root òòò), so the run touches the left and the right edge with nothing beside it. Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: óóóó
+    note: '[cell edge] Control: an even run of four that is the whole word. It parses.'
+    parses:
+      - signature: E4_edge|óóóó
+        rules:
+          - prSelf_edge
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: óóóóó
+    note: '[cell edge] Detector: an odd run of five that is the whole word (root òòòòò). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: óóóô
+    note: '[cell edge] Detector: an odd run of three at the left edge, the anchor ô on its right (root òòòô). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ôóóó
+    note: '[cell edge] Detector: an odd run of three at the right edge, the anchor ô on its left (root ôòòò). Synthesis generates it; analysis does not find it.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: òòò
+    note: '[cell edge] Control: the underlying whole-word run of three; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself

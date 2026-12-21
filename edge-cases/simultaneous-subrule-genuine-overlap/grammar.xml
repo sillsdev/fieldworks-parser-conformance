@@ -65,6 +65,9 @@
       <PartOfSpeech id="posN_selfov">
         <Name>N_selfov</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_edge">
+        <Name>N_edge</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -144,6 +147,14 @@
           <Symbol id="symU_expansion">u</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_edge">
+        <Name>segment_edge</Name>
+        <Symbols>
+          <Symbol id="symA_edge">ô</Symbol>
+          <Symbol id="symN_edge">ò</Symbol>
+          <Symbol id="symY_edge">ó</Symbol>
+        </Symbols>
+      </SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -153,6 +164,7 @@
           <Symbol id="cell_features">cell features</Symbol>
           <Symbol id="cell_expansion">cell expansion</Symbol>
           <Symbol id="cell_selfov">cell selfov</Symbol>
+          <Symbol id="cell_edge">cell edge</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -423,6 +435,27 @@
           </Representations>
           <FeatureValue feature="featSeg_selfov" symbolValues="symY_selfov"/>
           <FeatureValue feature="cell" symbolValues="cell_selfov"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_edge">
+          <Representations>
+            <Representation>ô</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_edge" symbolValues="symA_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_edge">
+          <Representations>
+            <Representation>ò</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_edge" symbolValues="symN_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_edge">
+          <Representations>
+            <Representation>ó</Representation>
+          </Representations>
+          <FeatureValue feature="featSeg_edge" symbolValues="symY_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
         </SegmentDefinition>
         <SegmentDefinition id="cG_feeding">
           <Representations>
@@ -748,6 +781,16 @@
         <FeatureValue feature="featSeg_selfov" symbolValues="symY_selfov"/>
         <FeatureValue feature="cell" symbolValues="cell_selfov"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncN_edge">
+        <Name>N_edge</Name>
+        <FeatureValue feature="featSeg_edge" symbolValues="symN_edge"/>
+        <FeatureValue feature="cell" symbolValues="cell_edge"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncY_edge">
+        <Name>Y_edge</Name>
+        <FeatureValue feature="featSeg_edge" symbolValues="symY_edge"/>
+        <FeatureValue feature="cell" symbolValues="cell_edge"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -1011,9 +1054,28 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prSelf_edge" multipleApplicationOrder="simultaneous">
+        <Name>nnyy_edge</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncN_edge"/>
+            <SimpleContext naturalClass="ncN_edge"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncY_edge"/>
+                <SimpleContext naturalClass="ncY_edge"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -1237,6 +1299,60 @@
             </Allomorphs>
             <MorphemeId>R7_selfov</MorphemeId>
             <Gloss>knnnnnnn</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eE2_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aE2_edge">
+                <PhoneticShape>òò</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>E2_edge</MorphemeId>
+            <Gloss>òò</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eE3_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aE3_edge">
+                <PhoneticShape>òòò</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>E3_edge</MorphemeId>
+            <Gloss>òòò</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eE4_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aE4_edge">
+                <PhoneticShape>òòòò</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>E4_edge</MorphemeId>
+            <Gloss>òòòò</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eE5_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aE5_edge">
+                <PhoneticShape>òòòòò</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>E5_edge</MorphemeId>
+            <Gloss>òòòòò</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eL3_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aL3_edge">
+                <PhoneticShape>òòòô</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>L3_edge</MorphemeId>
+            <Gloss>òòòô</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_edge" partOfSpeech="posN_edge">
+            <Allomorphs>
+              <Allomorph id="aR3_edge">
+                <PhoneticShape>ôòòò</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_edge</MorphemeId>
+            <Gloss>ôòòò</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
