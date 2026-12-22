@@ -193,3 +193,24 @@ Each cell below has its own letters, its own part of speech, feature symbols, na
 Item d uses one stratum with the rules in order; a later stratum was not added (the brief offers either).
 
 Mutations (scratch copies of the case, not committed): giving `edge`, `split` and `inter` a one-segment focus (`ò -> ó` shape) moves exactly their detectors to the intended readings (`óóó`, `óóóóó`, `óóóô`, `ôóóó`; `úúúûúúú`, `úúúûúú`, `úúûúúú`; `ìöïï` to `I1_inter|ìöïï | I2_inter|ìöïï`) and nothing else of the cell; the even-run controls keep their parses (the underlying words, which are not surface words, then parse). Giving `tri` a one-segment focus moves `ýÿÿÿÿ` and `ýÿÿÿÿÿ` to `T4_tri` and `T5_tri` and leaves `ýÿÿÿ` and `ýÿÿÿÿÿÿ` alone. Making the `ctrl` rule `leftToRightIterative` moves no word of the cell (the controls are unmoved by the shape of the rule's application mode).
+
+## Cells `alpha`, `alphacont`, `reuse`, `disagree`: shared variable, two subrules, disagreeing outputs (fpc#229)
+
+Admission (building-grammars section 2, rung 3): `git grep` finds no simultaneous rule whose overlapping focus carries an alpha variable, has two subrules that share a segment, or writes outputs that disagree on a shared segment. Each cell has its own letters, part of speech, features, natural classes, rule and roots. Every earlier word replays unchanged. Producibility: `HCLoader.LoadRewriteRule` (vendored `HCLoader.cs` 2053) builds the variable table (2055) used by the focus and output contexts, writes one subrule per right-hand side with its left and right contexts, and takes `Direction` 2 as simultaneous (census rows `phonological-rule VariableFeatures`, `@multipleApplicationOrder=simultaneous`, `PhoneticInput`, `PhonologicalSubrules`).
+
+| Cell | Letters | Rule | Words |
+|---|---|---|---|
+| `alpha` | anchor `α`, `π` (voiceless), `β` (voiced) | `[C αvoice][C αvoice] -> [C αvoice][C αvoice]` | runs of 2, 3, 4 and mixed voice; the rule changes nothing, so every word is its own root. The detector is that analysis terminates with that answer |
+| `alphacont` | anchor `ω`, `τ` `δ` (stops), `θ` `ζ` (continuants) | `[C αvoice][C αvoice] -> [C αvoice +cont][C αvoice +cont]` | detectors `ωθθθ`, `ωζζζ`, `ωτζζζ` |
+| `reuse` | anchor `ы`, `т` -> `д` | `тт -> дд` / `ы` _ , then `тт -> дд` / _ `ы` | `ыддды` needs both subrules on a shared `т`; all plain rows |
+| `disagree` | `ц` -> `ч` | `цц -> чц` | detectors `ччц`, `чччц`, `ччччц`; control `чц` |
+
+Mechanism of the `disagree` rejections, read from the source at reference.commit 14dbef92 (not traced under a debugger): the same branch as the other machine#727 rows. `AnalysisRewriteRule.cs` leaves an equal-length subrule at one iterative pass; `IterativePhonologicalPatternRule.cs` resumes after the end of each unapplied match, and `FeatureAnalysisRewriteRuleSpec.cs` admits clean nodes only and marks what it unapplies dirty. Unlike the earlier cells, the surface holds only one match of the output (`чц`), so collecting every match of the surface shape does not recover these words; analysis has to match again after un-applying.
+
+`reuse` parses on the reference because each environment fails to unify with the output, which marks both subrules self-opaquing and repeats them.
+
+Mutations (scratch copies of the case, not committed): 
+- `alpha`: giving the output the opposite value of the variable (`polarity="minus"`) moves every run (`απππ`, `αππππ`, `αβββ`, `αππββ` lose their parse, `αππ` and `αββ` become the other-voiced root); the mixed control `απβπ` does not move.
+- `alphacont`: replacing the rule with two one-segment subrules, `C -> Cf` before a `C` of the same voice and after one (the same surfaces, no overlapping focus), gives exactly the intended answers on `ωθθθ`, `ωζζζ`, `ωτζζζ`; the controls `ωθθ`, `ωθθθθ`, `ωτδτ`, `ωθθζζ` do not move.
+- `reuse`: removing the second subrule takes away the parses of `ыддды`, `ыдддды` and `дды`; the controls `ыдды`, `ыдд`, `ыдддт` do not move.
+- `disagree`: replacing the rule with `ц -> ч` before `ц` (the same surfaces, no overlapping focus) gives exactly the intended answers on `ччц`, `чччц`, `ччччц`; the control `чц` does not move.

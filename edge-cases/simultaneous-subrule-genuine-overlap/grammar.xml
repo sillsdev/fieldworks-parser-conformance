@@ -80,6 +80,18 @@
       <PartOfSpeech id="posN_tri">
         <Name>N_tri</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_alpha">
+        <Name>N_alpha</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_alphacont">
+        <Name>N_alphacont</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_reuse">
+        <Name>N_reuse</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_disagree">
+        <Name>N_disagree</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -216,6 +228,10 @@
           <Symbol id="cell_inter">cell inter</Symbol>
           <Symbol id="cell_ctrl">cell ctrl</Symbol>
           <Symbol id="cell_tri">cell tri</Symbol>
+          <Symbol id="cell_disagree">cell disagree</Symbol>
+          <Symbol id="cell_reuse">cell reuse</Symbol>
+          <Symbol id="cell_alphacont">cell alphacont</Symbol>
+          <Symbol id="cell_alpha">cell alpha</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
         </Symbols>
       </SymbolicFeature>
@@ -308,6 +324,62 @@
         <Symbols>
           <Symbol id="cell_feeding_feeding">cell feeding</Symbol>
           <Symbol id="cell_iterative_feeding">cell iterative</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_alpha">
+        <Name>cons_alpha</Name>
+        <Symbols>
+          <Symbol id="consP_alpha">+</Symbol>
+          <Symbol id="consM_alpha">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoi_alpha">
+        <Name>voi_alpha</Name>
+        <Symbols>
+          <Symbol id="voiP_alpha">+</Symbol>
+          <Symbol id="voiM_alpha">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_alphacont">
+        <Name>cons_alphacont</Name>
+        <Symbols>
+          <Symbol id="consP_alphacont">+</Symbol>
+          <Symbol id="consM_alphacont">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoi_alphacont">
+        <Name>voi_alphacont</Name>
+        <Symbols>
+          <Symbol id="voiP_alphacont">+</Symbol>
+          <Symbol id="voiM_alphacont">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCont_alphacont">
+        <Name>cont_alphacont</Name>
+        <Symbols>
+          <Symbol id="contP_alphacont">+</Symbol>
+          <Symbol id="contM_alphacont">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featCons_reuse">
+        <Name>cons_reuse</Name>
+        <Symbols>
+          <Symbol id="consP_reuse">+</Symbol>
+          <Symbol id="consM_reuse">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoi_reuse">
+        <Name>voi_reuse</Name>
+        <Symbols>
+          <Symbol id="voiP_reuse">+</Symbol>
+          <Symbol id="voiM_reuse">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoi_disagree">
+        <Name>voi_disagree</Name>
+        <Symbols>
+          <Symbol id="voiP_disagree">+</Symbol>
+          <Symbol id="voiM_disagree">-</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -761,6 +833,113 @@
           <FeatureValue feature="innercell_feeding" symbolValues="cell_iterative_feeding"/>
           <FeatureValue feature="cell" symbolValues="cell_feeding"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cA_alpha">
+          <Representations>
+            <Representation>α</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alpha" symbolValues="consM_alpha"/>
+          <FeatureValue feature="featVoi_alpha" symbolValues="voiP_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_alpha">
+          <Representations>
+            <Representation>π</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alpha" symbolValues="consP_alpha"/>
+          <FeatureValue feature="featVoi_alpha" symbolValues="voiM_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_alpha">
+          <Representations>
+            <Representation>β</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alpha" symbolValues="consP_alpha"/>
+          <FeatureValue feature="featVoi_alpha" symbolValues="voiP_alpha"/>
+          <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_alphacont">
+          <Representations>
+            <Representation>ω</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alphacont" symbolValues="consM_alphacont"/>
+          <FeatureValue feature="featVoi_alphacont" symbolValues="voiP_alphacont"/>
+          <FeatureValue feature="featCont_alphacont" symbolValues="contP_alphacont"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_alphacont">
+          <Representations>
+            <Representation>τ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+          <FeatureValue feature="featVoi_alphacont" symbolValues="voiM_alphacont"/>
+          <FeatureValue feature="featCont_alphacont" symbolValues="contM_alphacont"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_alphacont">
+          <Representations>
+            <Representation>δ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+          <FeatureValue feature="featVoi_alphacont" symbolValues="voiP_alphacont"/>
+          <FeatureValue feature="featCont_alphacont" symbolValues="contM_alphacont"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cF_alphacont">
+          <Representations>
+            <Representation>θ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+          <FeatureValue feature="featVoi_alphacont" symbolValues="voiM_alphacont"/>
+          <FeatureValue feature="featCont_alphacont" symbolValues="contP_alphacont"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cV_alphacont">
+          <Representations>
+            <Representation>ζ</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+          <FeatureValue feature="featVoi_alphacont" symbolValues="voiP_alphacont"/>
+          <FeatureValue feature="featCont_alphacont" symbolValues="contP_alphacont"/>
+          <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cA_reuse">
+          <Representations>
+            <Representation>ы</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_reuse" symbolValues="consM_reuse"/>
+          <FeatureValue feature="featVoi_reuse" symbolValues="voiP_reuse"/>
+          <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_reuse">
+          <Representations>
+            <Representation>т</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_reuse" symbolValues="consP_reuse"/>
+          <FeatureValue feature="featVoi_reuse" symbolValues="voiM_reuse"/>
+          <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_reuse">
+          <Representations>
+            <Representation>д</Representation>
+          </Representations>
+          <FeatureValue feature="featCons_reuse" symbolValues="consP_reuse"/>
+          <FeatureValue feature="featVoi_reuse" symbolValues="voiP_reuse"/>
+          <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_disagree">
+          <Representations>
+            <Representation>ц</Representation>
+          </Representations>
+          <FeatureValue feature="featVoi_disagree" symbolValues="voiM_disagree"/>
+          <FeatureValue feature="cell" symbolValues="cell_disagree"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_disagree">
+          <Representations>
+            <Representation>ч</Representation>
+          </Representations>
+          <FeatureValue feature="featVoi_disagree" symbolValues="voiP_disagree"/>
+          <FeatureValue feature="cell" symbolValues="cell_disagree"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -1006,6 +1185,49 @@
         <Name>Y_tri</Name>
         <FeatureValue feature="featSeg_tri" symbolValues="symY_tri"/>
         <FeatureValue feature="cell" symbolValues="cell_tri"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncC_alpha">
+        <Name>C_alpha</Name>
+        <FeatureValue feature="featCons_alpha" symbolValues="consP_alpha"/>
+        <FeatureValue feature="cell" symbolValues="cell_alpha"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncC_alphacont">
+        <Name>C_alphacont</Name>
+        <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncCf_alphacont">
+        <Name>Cf_alphacont</Name>
+        <FeatureValue feature="featCons_alphacont" symbolValues="consP_alphacont"/>
+        <FeatureValue feature="featCont_alphacont" symbolValues="contP_alphacont"/>
+        <FeatureValue feature="cell" symbolValues="cell_alphacont"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncT_reuse">
+        <Name>T_reuse</Name>
+        <FeatureValue feature="featCons_reuse" symbolValues="consP_reuse"/>
+        <FeatureValue feature="featVoi_reuse" symbolValues="voiM_reuse"/>
+        <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncD_reuse">
+        <Name>D_reuse</Name>
+        <FeatureValue feature="featCons_reuse" symbolValues="consP_reuse"/>
+        <FeatureValue feature="featVoi_reuse" symbolValues="voiP_reuse"/>
+        <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncV_reuse">
+        <Name>V_reuse</Name>
+        <FeatureValue feature="featCons_reuse" symbolValues="consM_reuse"/>
+        <FeatureValue feature="cell" symbolValues="cell_reuse"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncT_disagree">
+        <Name>T_disagree</Name>
+        <FeatureValue feature="featVoi_disagree" symbolValues="voiM_disagree"/>
+        <FeatureValue feature="cell" symbolValues="cell_disagree"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncD_disagree">
+        <Name>D_disagree</Name>
+        <FeatureValue feature="featVoi_disagree" symbolValues="voiP_disagree"/>
+        <FeatureValue feature="cell" symbolValues="cell_disagree"/>
       </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -1410,9 +1632,149 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prSame_alpha" multipleApplicationOrder="simultaneous">
+        <Name>cacacaca_alpha</Name>
+        <VariableFeatures>
+          <VariableFeature id="varVoi_alpha" name="α" phonologicalFeature="featVoi_alpha"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncC_alpha">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoi_alpha" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+            <SimpleContext naturalClass="ncC_alpha">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoi_alpha" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncC_alpha">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoi_alpha" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+                <SimpleContext naturalClass="ncC_alpha">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoi_alpha" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prSpirant_alphacont" multipleApplicationOrder="simultaneous">
+        <Name>cacacfcf_alphacont</Name>
+        <VariableFeatures>
+          <VariableFeature id="varVoi_alphacont" name="α" phonologicalFeature="featVoi_alphacont"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncC_alphacont">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoi_alphacont" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+            <SimpleContext naturalClass="ncC_alphacont">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="varVoi_alphacont" polarity="plus"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncCf_alphacont">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoi_alphacont" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+                <SimpleContext naturalClass="ncCf_alphacont">
+                  <AlphaVariables>
+                    <AlphaVariable variableFeature="varVoi_alphacont" polarity="plus"/>
+                  </AlphaVariables>
+                </SimpleContext>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prReuse_reuse" multipleApplicationOrder="simultaneous">
+        <Name>ttdd_reuse</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncT_reuse"/>
+            <SimpleContext naturalClass="ncT_reuse"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncD_reuse"/>
+                <SimpleContext naturalClass="ncD_reuse"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncV_reuse"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncD_reuse"/>
+                <SimpleContext naturalClass="ncD_reuse"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncV_reuse"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prSplit_disagree" multipleApplicationOrder="simultaneous">
+        <Name>ttdt_disagree</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncT_disagree"/>
+            <SimpleContext naturalClass="ncT_disagree"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncD_disagree"/>
+                <SimpleContext naturalClass="ncT_disagree"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri prSame_alpha prSpirant_alphacont prReuse_reuse prSplit_disagree">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -1834,6 +2196,231 @@
             </Allomorphs>
             <MorphemeId>T6_tri</MorphemeId>
             <Gloss>ýññññññ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR1_alpha">
+                <PhoneticShape>αππ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_alpha</MorphemeId>
+            <Gloss>αππ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR2_alpha">
+                <PhoneticShape>απππ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_alpha</MorphemeId>
+            <Gloss>απππ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR3_alpha">
+                <PhoneticShape>αππππ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_alpha</MorphemeId>
+            <Gloss>αππππ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR4_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR4_alpha">
+                <PhoneticShape>αββ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R4_alpha</MorphemeId>
+            <Gloss>αββ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR5_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR5_alpha">
+                <PhoneticShape>αβββ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R5_alpha</MorphemeId>
+            <Gloss>αβββ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR6_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR6_alpha">
+                <PhoneticShape>απβπ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R6_alpha</MorphemeId>
+            <Gloss>απβπ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR7_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aR7_alpha">
+                <PhoneticShape>αππββ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R7_alpha</MorphemeId>
+            <Gloss>αππββ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR1_alphacont">
+                <PhoneticShape>ωττ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_alphacont</MorphemeId>
+            <Gloss>ωττ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR2_alphacont">
+                <PhoneticShape>ωτττ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_alphacont</MorphemeId>
+            <Gloss>ωτττ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR3_alphacont">
+                <PhoneticShape>ωττττ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_alphacont</MorphemeId>
+            <Gloss>ωττττ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR4_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR4_alphacont">
+                <PhoneticShape>ωδδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R4_alphacont</MorphemeId>
+            <Gloss>ωδδ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR5_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR5_alphacont">
+                <PhoneticShape>ωδδδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R5_alphacont</MorphemeId>
+            <Gloss>ωδδδ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR6_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR6_alphacont">
+                <PhoneticShape>ωτδτ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R6_alphacont</MorphemeId>
+            <Gloss>ωτδτ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR7_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR7_alphacont">
+                <PhoneticShape>ωττδδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R7_alphacont</MorphemeId>
+            <Gloss>ωττδδ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR8_alphacont" partOfSpeech="posN_alphacont">
+            <Allomorphs>
+              <Allomorph id="aR8_alphacont">
+                <PhoneticShape>ωτδδδ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R8_alphacont</MorphemeId>
+            <Gloss>ωτδδδ</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR1_reuse">
+                <PhoneticShape>ытты</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_reuse</MorphemeId>
+            <Gloss>ытты</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR2_reuse">
+                <PhoneticShape>ыттты</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_reuse</MorphemeId>
+            <Gloss>ыттты</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR3_reuse">
+                <PhoneticShape>ытттты</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_reuse</MorphemeId>
+            <Gloss>ытттты</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR4_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR4_reuse">
+                <PhoneticShape>ытт</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R4_reuse</MorphemeId>
+            <Gloss>ытт</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR5_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR5_reuse">
+                <PhoneticShape>тты</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R5_reuse</MorphemeId>
+            <Gloss>тты</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR6_reuse" partOfSpeech="posN_reuse">
+            <Allomorphs>
+              <Allomorph id="aR6_reuse">
+                <PhoneticShape>ыттт</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R6_reuse</MorphemeId>
+            <Gloss>ыттт</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_disagree" partOfSpeech="posN_disagree">
+            <Allomorphs>
+              <Allomorph id="aR1_disagree">
+                <PhoneticShape>цц</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_disagree</MorphemeId>
+            <Gloss>цц</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_disagree" partOfSpeech="posN_disagree">
+            <Allomorphs>
+              <Allomorph id="aR2_disagree">
+                <PhoneticShape>ццц</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_disagree</MorphemeId>
+            <Gloss>ццц</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR3_disagree" partOfSpeech="posN_disagree">
+            <Allomorphs>
+              <Allomorph id="aR3_disagree">
+                <PhoneticShape>цццц</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R3_disagree</MorphemeId>
+            <Gloss>цццц</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR4_disagree" partOfSpeech="posN_disagree">
+            <Allomorphs>
+              <Allomorph id="aR4_disagree">
+                <PhoneticShape>ццццц</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R4_disagree</MorphemeId>
+            <Gloss>ццццц</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
