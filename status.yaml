@@ -828,7 +828,7 @@ exceptions:
     ref: "sillsdev/machine#679"
     ref_type: issue
     affects: engine
-    reason: "The reference (14dbef92) misses the root տ where two տ were deleted at one place: the compound of the roots պատ and տ, in either order, surfaces as պա, and analysis restores one տ there. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 2 --max-affixes 0 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PAT_cmp+T_cmp MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants, so nothing is claimed for 1 to 3. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    reason: "The reference (14dbef92) misses the root տ where two տ were deleted at one place: the compound of the roots պատ and տ, in either order, surfaces as պա, and analysis restores one տ there. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 2 --max-affixes 0 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PAT_cmp+T_cmp MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PAT_cmp+T_cmp|պա+?; PAT_cmp+T_cmp|պա+?; PAT_cmp|պա; PA_cmp+T_cmp|պա+?; PA_cmp+T_cmp|պա+?; PA_cmp|պա"
   - case: edge-cases/convergent-deletion-optional-reduplication
     word: "πα"
@@ -836,7 +836,7 @@ exceptions:
     ref: "sillsdev/machine#679"
     ref_type: issue
     affects: engine
-    reason: "The reference (14dbef92) misses the root παττ, both alone and with the infix τ, where two or three τ were deleted at one place. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 1 --max-affixes 1 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PATT_inf and PATT_inf+INFT_inf MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants, so nothing is claimed for 1 to 3. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    reason: "The reference (14dbef92) misses the root παττ, both alone and with the infix τ, where two or three τ were deleted at one place. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 1 --max-affixes 1 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PATT_inf and PATT_inf+INFT_inf MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PATT_inf+INFT_inf|πα+?+?; PATT_inf|πα; PAT_inf|πα; PA_inf|πα"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream

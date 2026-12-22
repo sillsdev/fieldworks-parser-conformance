@@ -55,7 +55,7 @@ Admission: rung 3. No test case had a clitic that copies, or a copy outside the 
 
 `voiceT_rd` (`т -> д / а _`) and then `delD_rd` (`д -> 0 / а _ #`) sit in `Morphology`; `redCl_rd` sits in `Clitics` and copies the whole stem twice. Roots `па`, `пат`, `пад`, `пата`, `пи`.
 
-Producibility: an entry with an enclitic or proclitic form goes to the Clitics stratum (HCLoader.cs 283-306), its `MoStemMsa` builds a rule through `LoadCliticAffixProcessRule` (948, 1079-1093, which FieldWorks 9.3.14 marks `isCliticRule`), and the allomorph may be an affix process (1138-1143) whose output copies one input part twice (1383-1450), or a `[...]` form (the reduplication branch of `LoadFormAffixProcessAllomorph`, 1530-1575). Phonological rules stay in the morphology stratum by default (`NotOnClitics`, 108 and 326-330).
+Producibility: an entry with an enclitic or proclitic form goes to the Clitics stratum (HCLoader.cs 283-306), its `MoStemMsa` builds a rule through `LoadCliticAffixProcessRule` (948, 1079-1093, which FieldWorks 9.3.14 marks `isCliticRule`), and an allomorph typed as a `[...]` form copies the whole stem twice (1194-1201 calls `LoadFormAffixProcessAllomorph`, whose `[...]` branch is 1498-1517). Phonological rules stay in the morphology stratum by default (`NotOnClitics`, 108 and 326-330).
 
 | Word | Label | Reference |
 |---|---|---|
@@ -72,7 +72,7 @@ Mutation (`hc-conformance --propose` on the cell alone at `reference.commit`):
 | `voiceT_rd` | `падапада` and `пада` (to no parse), `папа` (loses `PAT+RED`) | `пипи` |
 | `redCl_rd` | `падапада`, `папа`, `пипи` (to no parse) | `пада` |
 
-The reference finds every generated reading (`tools/generation-truth --max-affixes 1 --max-roots 1 --roundtrip` on the cell alone: 6 readings, none missing), so the cell has no `status.yaml` row.
+The reference finds every generated reading (`tools/generation-truth --max-affixes 1 --max-roots 1 --roundtrip` on the cell alone: 10 readings, none missing), so the cell has no `status.yaml` row.
 
 ## Cells `cmp` and `inf`: parts that read one deletion site
 
