@@ -35,11 +35,15 @@ Consumer mutations, planted in PanGloss's surface-environment witness (`pg-foma/
 | `NoBoundarySkip` | a typed boundary may not stand between the sounds of an environment | `kifm+u` |
 | `LongestFormOnly` | only the longest representation of a segment is tried | `novr` |
 
-Two further faults of that witness have no word here. `AttestedRowsOnly` (a segment only a rule makes is ignored) and
-`NoEmptySpelling` (a sound with no spelling may not stand between two others) cannot change the answer for a word the
-reference analyses: every segment the environment reads is written by some letter of the word, that letter is a segment of
-the character table that the environment's class also matches, and FieldWorks creates no segment without a written
-representation (`HCLoader.cs` 2728-2734).
+Two further faults of that witness have no word here: `AttestedRowsOnly` (a segment only a rule makes is ignored) and
+`NoEmptySpelling` (a sound with no spelling may not stand between two others). Only one shape is known to show them: a rule
+inserts a sound whose features match no phoneme, and an environment reads it. The reference leaves such a sound out of the
+surface form (`HermitCrabExtensions.cs` `ToRegexString`) but still matches the environment against it, so the word parses.
+FieldWorks can write the rule. It is not pinned, because nobody has decided whether a word holding a sound no letter can
+spell should parse; the grammar and its results are on fpc#238.
 
-That an environment reads a segment a rule made is already pinned by `archiphoneme-environment-surface-input` (word `mpa`),
-so no cell here repeats it.
+A rule-made sound that a letter does spell cannot show `AttestedRowsOnly`: the letter's own segment also matches the
+environment's class.
+
+That an environment reads a segment a rule changed is already pinned by `archiphoneme-environment-surface-input` (word
+`mpa`), so no cell here repeats it.

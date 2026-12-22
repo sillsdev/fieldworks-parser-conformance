@@ -90,7 +90,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/final-template-partial-discriminators` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
 | `edge-cases/final-template-partial-pos-reachable` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
 | `edge-cases/final-template-partial-reachability` | extended |  |
-| `edge-cases/flex-null-affix-environments` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph, Boundary markers (CharacterDefinitionTable) > multigraph segment matches longest |
+| `edge-cases/flex-null-affix-environments` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph |
 | `edge-cases/fw-metathesis-switch-indices` | core | FieldWorks witness; carries MetathesisRule > switch indices |
 | `edge-cases/fw-metathesis-switch-indices-inverted` | core | carries MetathesisRule > switch indices |
 | `edge-cases/geminate-under-merge` | core | FieldWorks witness |
