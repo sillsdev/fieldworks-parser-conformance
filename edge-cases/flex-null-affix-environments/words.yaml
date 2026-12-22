@@ -1,7 +1,7 @@
 # This FLEx boundary representation pins the scope of machine#597, which concerns truly empty output.
 language: FlexNullAffixEnvironments
 inspired_by: ["synthetic FieldWorks null prefix and suffix environment probe"]
-sources: ["https://github.com/sillsdev/machine/issues/597"]
+sources: ["https://github.com/sillsdev/machine/issues/597", "sillsdev/PanGloss#839", "fpc#238"]
 requires: []
 words:
   - word: sag
@@ -48,3 +48,55 @@ words:
         rules: [mrST]
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
+  - word: kifmu
+    note: "[cell boundary] Control. The suffix -f requires m u to follow it; -m and -u follow, and no boundary is typed."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "BROOT+BF+BM+BU|ki+?f+?m+?u"
+        rules: [mrBF, mrBM, mrBU]
+  - word: kifm+u
+    note: "[cell boundary] Detector. The same word typed with the boundary between m and u, inside the environment of -f, which is matched across it."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "BROOT+BF+BM+BU|ki+?f+?m+?u"
+        rules: [mrBF, mrBM, mrBU]
+  - word: kifm
+    note: "[cell boundary] Negative. Only -m follows -f, so the environment m u is not met."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    expect_fail: true
+  - word: kimu
+    note: "[cell boundary] Control. -m and -u without -f, which no environment restricts."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "BROOT+BM+BU|ki+?m+?u"
+        rules: [mrBM, mrBU]
+  - word: novr
+    note: "[cell spellings] Detector. The suffix -v requires r to follow it, and r is written with its shorter representation, r."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "SROOT+SV+SR|no+?v+?[r(rh)]"
+        rules: [mrSV, mrSR]
+  - word: novrh
+    note: "[cell spellings] The same segment written with its longer representation, rh."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "SROOT+SV+SR|no+?v+?[r(rh)]"
+        rules: [mrSV, mrSR]
+  - word: nov
+    note: "[cell spellings] Negative. Nothing follows -v, so the environment r is not met."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    expect_fail: true
+  - word: norh
+    note: "[cell spellings] Control. -r without -v, written rh, which no environment restricts."
+    exercises:
+      - "Boundary markers (CharacterDefinitionTable)"
+    parses:
+      - signature: "SROOT+SR|no+?[r(rh)]"
+        rules: [mrSR]
