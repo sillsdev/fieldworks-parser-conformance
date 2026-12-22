@@ -29,5 +29,33 @@ class Duplicates(unittest.TestCase):
         self.assertEqual(sorted(check_boundaries.allowed()), ["edge-cases/duplicate-representation-first-wins"])
 
 
+def compound(output, active="yes"):
+    return ET.fromstring(f'<L><CompoundingRule id="cr" isActive="{active}"><MorphologicalOutput>{output}'
+                         "</MorphologicalOutput></CompoundingRule></L>")
+
+
+COPY = '<CopyFromInput index="a"/>'
+
+
+def insert(text):
+    return f"<InsertSegments><PhoneticShape>{text}</PhoneticShape></InsertSegments>"
+
+
+class CompoundJoins(unittest.TestCase):
+    def test_one_plus_between_the_parts_passes(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("+") + COPY)), [])
+
+    def test_a_hyphen_is_rejected(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("-") + COPY)), [("cr", ["-"])])
+
+    def test_a_plus_outside_or_repeated_is_rejected(self):
+        for output in (insert("+") + COPY + COPY, COPY + COPY + insert("+"), COPY + insert("+") + insert("+") + COPY):
+            self.assertEqual(len(check_boundaries.bad_joins(compound(output))), 1, output)
+
+    def test_no_insert_and_inactive_rules_are_not_judged(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(COPY + COPY)), [])
+        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("-") + COPY, active="no")), [])
+
+
 if __name__ == "__main__":
     unittest.main()
