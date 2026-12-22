@@ -30,7 +30,7 @@ The reference commit may be an unmerged Machine commit, provided that:
 
 | Reference | Tag | Carries | Moves back to master when |
 |---|---|---|---|
-| `f444ec0d40c3b9ffb457b1bbfaf2bc0461a0f59c` (2026-12-22) | `fpc-ref-f444ec0d` | master `2641af81`, plus what is still in open pull requests: the conformance runner (sillsdev/machine#615, #658, #660), `hc-whynot allomorph-use` (#696) and one engine fix, a morpheme ID dropped when a zero-width rule wraps another (#500). Also YamlDotNet 18.1.2 in place of 16.3.0, which has a security advisory that fails the build (fpc#243) | Machine merges those five and a master commit holds YamlDotNet 18.1.2 or later; re-point within one wave |
+| `f444ec0d40c3b9ffb457b1bbfaf2bc0461a0f59c` (2026-12-22) | `fpc-ref-f444ec0d` | master `2641af81`, plus what is still in open pull requests: the conformance runner (sillsdev/machine#615, #658, #659, #660), `hc-whynot allomorph-use` (#696) and one engine fix, a morpheme ID dropped when a zero-width rule wraps another (#500, an earlier version: its head since then also changes `SynthesisCompoundingRule.cs`, so taking all of it can move results). Also YamlDotNet 18.1.2 in place of 16.3.0, which has a security advisory that fails the build (fpc#243) | Machine merges those six and a master commit holds YamlDotNet 18.1.2 or later; re-point within one wave |
 
 The tag reached this state in three steps: `fpc-ref-827990e3` (2026-12-15), `fpc-ref-14dbef92` (2026-12-21, which merged master `2641af81` and dropped one unused test assertion) and `fpc-ref-f444ec0d` (the YamlDotNet version only).
 
