@@ -110,7 +110,7 @@ Then remove the directory, append its `docs/renames.tsv` line, run the checks.
 
 ## Remove a grammar element
 
-Before removing an allomorph (or a stem name, segment or symbol it alone uses), grep `status.yaml` `intended` rows for the test case: an intended signature names the morpheme, not the allomorph, so `check_unused.py --allomorphs` still lists an allomorph that only an intended row reaches (fpc#74 final pass: `compound-member-stated-plural` `eKal1`, `eTum1_sr`). Keep it, with a reason that names the row.
+Before removing an allomorph (or a stem name, segment or symbol it alone uses), grep `status.yaml` `intended` rows for the test case: an intended signature names the morpheme, not the allomorph, so `check_unused.py --allomorphs` still lists an allomorph that only an intended row reaches (fpc#74 final pass: `compound-member-stated-plural` `eKal1`, `eTum1_sr`). Keep it, with a reason that names the row. An entry no word uses may also be the thing a word proves is blocked, so check the word notes and the cell README, and test with blocking ignored, before removing it (fpc#234).
 
 ## Remove a word
 
