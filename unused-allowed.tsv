@@ -3,7 +3,7 @@
 # reached now or gone fails too (delete it). Which kinds are checked, and how, is in the docstring of scripts/check_unused.py.
 # A reason that starts "LEFTOVER" is not a defence: it records an element nobody has yet shown to be deliberate, so the check could
 # be switched on without fixing any fixture. Resolve each by deleting the element from grammar.xml (then delete its row) or by
-# replacing the reason with why it stays. Deliberate rows say why. The LEFTOVER rows were cleared in waves under fpc#167 (the last in wave 3); the fpc#198 Allomorph rows were resolved in the #74 final pass (18 removed from disjunctive-recheck; 8 compound-member-stated-plural rows kept because status.yaml intended rows name them; 11 kept because deleting one moves a row).
+# replacing the reason with why it stays. Deliberate rows say why. The LEFTOVER rows were cleared in waves under fpc#167 (the last in wave 3); the fpc#198 Allomorph rows were resolved in the #74 final pass (18 removed from disjunctive-recheck and restored by fpc#234, because words test them by blocking; 8 compound-member-stated-plural rows kept because status.yaml intended rows name them; 11 kept because deleting one moves a row).
 edge-cases/alias-output-with-features	SegmentDefinition	cT_literal	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
 edge-cases/alias-output-with-features	SegmentDefinition	cT_singleton	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
 edge-cases/bad-data-rule-node-skipped-segment	FeatureNaturalClass	any	The empty Any class HCLoader writes into every language; the cell merge restricts it to its cell's value, so it is no longer the empty shape the unused check skips, and no rule, environment or shape names it.
@@ -14,6 +14,24 @@ edge-cases/deletion-cells-affix	LexicalEntry	e_pad	Kept on purpose: root PAD (pa
 edge-cases/deletion-cells-affix	SegmentDefinition	c_s_bou6	Kept (fpc#197): the voiceless result of the feature rule devoice_bou6 on the voiced alveolar fricative of its cell, so a rule outputs it by features.
 edge-cases/deletion-cells-cascade	SegmentDefinition	c_p_env4	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
 edge-cases/deletion-cells-cascade	SegmentDefinition	c_t_lar1	Kept (fpc#197): the case's FieldWorks witness holds this segment as a phoneme and fieldworks-witness-grammars.tsv pins the grammar hash, so retiring it needs a regenerated witness.
+edge-cases/disjunctive-recheck	Allomorph	eDif1_dup	blocked on purpose: ôóòõ tests that eDif0_dup blocks it
+edge-cases/disjunctive-recheck	Allomorph	fwBs_me	blocked on purpose: ûøþýøc tests that fwAs_me blocks it (fwAt_me sits between)
+edge-cases/disjunctive-recheck	Allomorph	intAs_me	kept on purpose: ûøþýùc tests that intBs_me, next to it with equal constraints, is not blocked by it
+edge-cases/disjunctive-recheck	Allomorph	intAt_me	kept on purpose: ûøþýùc tests the interleaved order; listed A-s A-t B-s B-t it blocks intBs_me
+edge-cases/disjunctive-recheck	Allomorph	intBt_me	kept on purpose: ûøþýùc: form B second environment of the interleaved order; listed between A-s and B-s it blocks intBs_me
+edge-cases/disjunctive-recheck	Allomorph	loAd_me	kept on purpose: ιøδη tests that it and loBd_me free-fluctuate
+edge-cases/disjunctive-recheck	Allomorph	loAg_me	kept on purpose: ιøδη tests overlapping sets: form A is {g,d}
+edge-cases/disjunctive-recheck	Allomorph	loBe_me	kept on purpose: ιøδη tests overlapping sets: form B is {d,e}
+edge-cases/disjunctive-recheck	Allomorph	lqBd_me	kept on purpose: θøγη tests equal sets; without it a per-form merge of lqA and lqB would not flip the word
+edge-cases/disjunctive-recheck	Allomorph	lqBg_me	blocked on purpose: θøγη tests that lqAg_me blocks it (lqAd_me sits between)
+edge-cases/disjunctive-recheck	Allomorph	lrBd_me	blocked on purpose: κøδη tests that lrAd_me blocks it (lrAg_me sits between)
+edge-cases/disjunctive-recheck	Allomorph	lrBe_me	kept on purpose: κøδη is the ιøδη pair of sets with form A swapped: form B is {d,e}
+edge-cases/disjunctive-recheck	Allomorph	lvAd_me	kept on purpose: μøδη tests that it and lvBd_me free-fluctuate
+edge-cases/disjunctive-recheck	Allomorph	lvAg_me	kept on purpose: μøδη tests equal sets in opposite order: listed after A-d it blocks lvBd_me
+edge-cases/disjunctive-recheck	Allomorph	lvBg_me	kept on purpose: μøδη tests equal sets in opposite order: listed before B-d it blocks lvBd_me
+edge-cases/disjunctive-recheck	Allomorph	oneA_me	kept on purpose: ûøþýÿc tests that it and oneB_me free-fluctuate
+edge-cases/disjunctive-recheck	Allomorph	sg3_af	blocked on purpose: ìçííæ tests that sg1_af blocks it (sg2_af sits between)
+edge-cases/disjunctive-recheck	Allomorph	sw2_af	blocked on purpose: êëéíæ tests that sw1_af blocks it
 edge-cases/duplicate-representation-first-wins	BoundaryDefinition	char8	Kept (fpc#167 wave 3): the '.' boundary. HCLoader.cs adds it to every table it builds (`m_table.AddBoundary(".")`, line 2761 of FieldWorks origin/main 82a327e2), the same reason as the other fixtures that carry it; no shape, word or rule uses it here. This fixture is about duplicate representations, so its table mirrors the loader's.
 edge-cases/empty-required-template-slot	BoundaryDefinition	char8	Mirrors the project inventory of its FieldWorks witness (fieldworks/project.fwdata), which defines it whether or not a word uses it.
 edge-cases/epenthesis-fed-merge	PartOfSpeech	posN	Kept on purpose: the grammar has no lexical entry, and HermitCrabInput.dtd requires at least one PartOfSpeech (a FieldWorks project always has one), so the part of speech stays although no entry uses it.

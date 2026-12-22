@@ -20,6 +20,22 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-11); cells `dup` and `me` have none, because their test cases never landed on main.
 
+## Subrules no word parses through (cells `me`, `af`, `dup`)
+
+A blocked allomorph never appears in a parse, so `check_unused.py --allomorphs` lists the very subrule a no-parse word tests. 18 such subrules were removed as unused and restored by fpc#234; their `unused-allowed.tsv` rows name the word. Mutations, each run on a copy of this case with `--propose`; words not named are unchanged.
+
+| Change to the grammar | Words that flip |
+|---|---|
+| Remove the allomorphs ahead of `eDif1_dup`, `sw2_af`, `sg3_af`, `fwBs_me`, `lqBg_me` or `lrBd_me` (one blocked subrule per run) | `ôóòõ`, `êëéíæ`, `ìçííæ`, `ûøþýøc`, `θøγη`, `κøδη` in turn gain a parse (the removed allomorphs' own words lose theirs) |
+| Remove only the allomorph between blocker and blocked: `sg2_af`, `fwAt_me`, `lqAd_me` or `lrAg_me` | `ìçííæ`, `ûøþýøc`, `θøγη`, `κøδη` in turn gain a parse |
+| Give `intAs_me` or `oneA_me` a third environment, or `loAd_me` or `lvAd_me` a wider left context | `ûøþýùc`, `ûøþýÿc`, `ιøδη`, `μøδη` in turn lose their parse |
+| List `rInt` form by form (`intAt_me` before `intBs_me`), or `intBt_me` before `intBs_me` | `ûøþýùc` loses its parse |
+| List `loBe_me` before `loBd_me` | `ιøδη` loses its parse |
+| List `lvAg_me` after `lvAd_me`, or `lvBg_me` before `lvBd_me` | `μøδη` loses its parse |
+| One allomorph per form for `rLEq` (contexts joined) | `θøγη` gains a parse; it does not once `lqBd_me` is removed |
+
+`lrBe_me` has no mutation of its own: it keeps `rLOr` the same two forms as `rLOv`, so that `κøδη` against `ιøδη` differs only in the order of form A.
+
 ## Cell `tw`: one affix form with two far-side environments
 
 `HCLoader.LoadAffixProcessAllomorphs` writes one `AffixProcessAllomorph` per environment of a form (`HCLoader.cs:1165-1171`), in the order of `PhoneEnvRC.Concat(PositionRS)` (1217-1220). For a suffix, the left side of an environment goes into the input pattern and the right side into `RequiredEnvironments` (1604-1627); a prefix is the mirror (1634-1654). So a suffix with `/ _ [C]` and `/ _ [V]` is two subrules with the same output that differ only in an environment analysis cannot see. sillsdev/PanGloss#1536 proposes to load one allomorph holding both. These words are what that change has to keep. Read from the loader, no witness (ADR 0004). Rows are C# HermitCrab's.
