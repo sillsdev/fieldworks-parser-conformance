@@ -22,7 +22,7 @@ filled from PanGloss output.
 
 ## Cells
 
-This test case holds 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 5 cells in one grammar (cell `feed` added for fpc#232; the others folded in wave-2026-12-10 (fpc#74) and under fpc#177). The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -30,8 +30,44 @@ This test case holds 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74) 
 | `restored` | `edge-cases/metathesis-middle-context-restored-optional` | a three-node metathesis (`s t a -> a t s`) whose middle segment t a deletion restores as an optional node; the reference joins the optional p that pd restores to a switch and cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; the #619 fix alone does not change it). | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
 | `emptied` | `edge-cases/metathesis-middle-context-emptied-edges` | a metathesis with a middle segment between the switches, which the reference's analysis keeps since sillsdev/machine#620, so it parses the four words it generates (they had no parse while analysis dropped the middle context, #619; PanGloss#388). | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
 | `pos` | `edge-cases/pos-scoped-deletion-blocks-metathesis` | a part-of-speech-gated deletion in a later stratum (3 strata in all) whose analysis restores an optional `h`, so the metathesis rules of the earlier strata cannot undo their swaps in `wzr`, `vz+r` and `vzr` (sillsdev/machine#649; sillsdev/machine#520, PanGloss#28); 7 words. | `a`→`o`, `h`→`q`, `i`→`r`, `m`→`v`, `n`→`w`, `p`→`x`, `u`→`z` |
+| `feed` | fpc#232 | a metathesis across a morph boundary, then a rewrite rule that changes, deletes or is conditioned by the moved segment (left environment); 10 words. | own letters `c ç m n y u i e` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 4 + 6 + 7 = 25 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+
+## Cell `feed`: a later rule reads the segment a swap moved (fpc#232)
+
+Rule `pm_feed` swaps a consonant `c`, `m` or `n` with a following `y` or `u`. The later rules, ordered after it, are
+`pc_feed` (`c -> ç / y _`), `pd_feed` (`m -> 0 / u _`) and `pe_feed` (`i -> e / n _`). Prefixes `c+`, `m+`, `n+` and
+suffix `+yi`.
+
+| Word | Forward | What it shows |
+|---|---|---|
+| `yçi` | `c+yi` -> `y c i` -> `yçi` | the moved segment is the later rule's focus (change) |
+| `ui` | `m+ui` -> `u m i` -> `ui` | the moved segment is deleted (the bare root `ui` is the second reading) |
+| `yne` | `n+yi` -> `y n i` -> `yne` | the moved segment is the later rule's environment |
+| `iyçi` | `ic+yi` -> `i y c i` -> `iyçi` | the same as `yçi` across a suffix boundary |
+| `ymi` | `m+yi` -> `y m i` | control: swap across the boundary, no later rule matches |
+| `yçii`, `uii`, `ynei` | roots `cyii`, `muii`, `nyii` | controls: the same swap and rule inside one morph |
+| `yci`, `umi` | | controls: the later rule is obligatory |
+
+Every expected row agrees with generation (`tools/generation-truth --roundtrip`, 9 readings, none missed) and with the
+forward derivations above.
+
+**Mutations** (scratch, the whole grammar with one rule taken out of the stratum): without `pm_feed` every cell word
+with a parse loses the reading that needs the swap (`yçi`, `yne`, `ui`, `iyçi`, `ymi`, `yçii`, `ynei`, `uii`); without
+`pc_feed` `yçi`, `iyçi` and `yçii` lose their parse and `yci` gains one; without `pd_feed` `ui` loses its swapped
+reading, `uii` its parse and `umi` gains one; without `pe_feed` `yne` and `ynei` lose their parse. The control `ymi`
+moves only with `pm_feed`.
+
+Only **left** environments of the moved segment are pinned. With a **right** environment on a segment that a prefix loses
+to the root (`s -> z / _ a`, `s -> 0 / _ a` or `s -> z / _ #`, prefix `s+` on root `ta`) the reference reads the
+overlapping morph ranges of sillsdev/machine#650 and differs from the forward derivation; those words wait for a ruling
+(fpc#232). `pd_feed` follows `u`, not `y`: with `m -> 0 / y _` its analysis restores an optional `m` between the
+switches of `pm_feed` and `yçi` and `yne` are no longer parsed (sillsdev/machine#649, pinned by the other cells).
+
+**FieldWorks-producible.** A metathesis rule over segment classes, three rewrite rules with a segment focus and left
+environment, three prefix processes and a suffix process (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`,
+`LoadAffixProcessRule`). All lexemes are synthetic.
 
 ## Folded from
 
