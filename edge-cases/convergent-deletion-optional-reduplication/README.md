@@ -97,6 +97,6 @@ Mutation (`hc-conformance --propose` on each cell alone at `reference.commit`):
 | `cr1_cmp`, or `cr2_cmp` | `պա` (loses one `PA+T` route) | `պի` |
 | `delT_inf` | `πα` (to `PA`) | `πι` |
 
-Removing `infT_inf` moves no reference row, because the reference reads no infix here; it removes `PATT+INFT` from `intended`.
+Removing `infT_inf` moves no reference row, because the reference reads no infix here; it removes `PATT+INFT` from `intended`, and `infT_inf` is listed in `dead-rules-allowed.tsv` until the reference reads it.
 
 The default setting restores one deleted segment at a place, so the readings that need two are `intended` only and grade an engine through the rows (sillsdev/machine#679).
