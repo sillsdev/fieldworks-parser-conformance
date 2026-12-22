@@ -10,20 +10,22 @@ A compound whose non-head member carries a class prefix has no parse in the refe
 
 ## Cell bound (fpc#239)
 
-A second compound rule `cr2` takes category `P`, which has no affix template, so a `P` root can stand alone. `pok` is a bound root (`isBound`, written by `HCLoader.cs` 884-889) and `sum` a free one.
+A second compound rule `cr2`, joined by the boundary `+` as FieldWorks writes it (`HCLoader.cs` 1956-1958), takes category `P`, which has no affix template, so a `P` root can stand alone. `pok` is a bound root (`isBound`, written by `HCLoader.cs` 884-889) and `sum` a free one.
 
 | Word | Shape | Result |
 |---|---|---|
 | pok | bound root alone | no parse |
 | sum | free root alone (control) | parses |
-| pok-sum, sum-pok | compound, bound root as head or as non-head | parses once |
+| poksum, sumpok | compound, bound root as head or as non-head | parses once |
 
 Mutations on the reference, run on a scratch copy of this grammar:
 
 | Change | Words that move | Words that do not |
 |---|---|---|
-| drop `isBound="true"` from `apok` | `pok` parses as `POK\|pok` | `sum`, `pok-sum`, `sum-pok`, the class-prefix words |
-| drop `cr2` from the stratum | `pok-sum`, `sum-pok` no parse | `pok`, `sum`, the class-prefix words |
+| drop `isBound="true"` from `apok` | `pok` parses as `POK\|pok` | `sum`, `poksum`, `sumpok`, the class-prefix words |
+| drop `cr2` from the stratum | `poksum`, `sumpok` no parse | `pok`, `sum`, the class-prefix words |
+
+`languages/polysynthetic-stratal-derivation-chain` already pins a bound root alone, as head and as non-head (`pala`, `palaaku`, `akupala`), but in a grammar the PanGloss screen refuses; this one it decides.
 
 A root of category `N` could not show this: the final template is obligatory, so no bare `N` root is a word, bound or not.
 

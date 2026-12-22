@@ -29,6 +29,7 @@ This test case holds 5 cells; cell `nullfed` was added for fpc#239 (below). It b
 | `zeroderiv` | `edge-cases/convergent-zero-derivation-identity` | [XAmple] three null affixes beside two homophonous `-ti` suffixes, so un-applying a null affix returns the same shape and every rule is retried on it under a different history; guards an analysis-side match table (13 words). | `a`→`b`, `i`→`d`, `k`→`f`, `m`→`g`, `s`→`h`, `t`→`j`, `u`→`l`, `x`→`o` |
 | `compound` | `edge-cases/convergent-compound-homophonous-suffixes` | [XAmple] a right-headed noun-noun and a left-headed verb-noun endocentric compound rule beside four homophonous category-changing suffixes, so the compound path meets one shape from several histories; guards an analysis-side match table (18 words). | `a`→`p`, `i`→`q`, `k`→`r`, `m`→`v`, `s`→`w`, `t`→`z` |
 | `reduplication` | `edge-cases/convergent-homophonous-suffix-reduplication` | [XAmple] a CV reduplication prefix beside four homophonous category-changing suffixes and two homophonous agreement suffixes in one template slot, so the copy-agreement check runs on one shape reached by many suffix histories; guards an analysis-side match table (21 words). | `a`→`á`, `i`→`â`, `k`→`ã`, `m`→`ä`, `n`→`å`, `s`→`æ`, `t`→`ç`, `u`→`è`, `x`→`é` |
+| `nullfed` | added for fpc#239 | a null noun-to-noun affix that only an overt verb-to-noun suffix feeds (3 words) | own letters `ë ì í î ñ ï` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (15 + 13 + 18 + 21 = 67 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
@@ -37,6 +38,13 @@ Replay: every source word, mapped by its cell's letters and ids, returns the ref
 A verb root `ëì`, an overt verb-to-noun suffix `ñï`, and a null noun-to-noun affix. Unlike cell `zeroderiv`, no null affix leads into the noun category, so the overt suffix alone feeds the null one. `ëìñï` is the detecting word; the noun `íî` and the bare verb `ëì` are controls.
 
 **Optimization risk.** A pre-filter that narrows a null affix to the roots of its category must also keep the rules that lead into that category (sillsdev/PanGloss#1478). `zeroderiv` cannot show a loss: its null verb-to-noun affix brings every verb root in by another route.
+
+Mutations on the reference, run on a scratch copy of this grammar:
+
+| Change | Words that move | Words that do not |
+|---|---|---|
+| drop `niVN_nullfed` | `ëìñï` no parse | `íî`, `ëì` |
+| drop `zNN_nullfed` | `ëìñï` and `íî` lose the reading with the null affix | `ëì` |
 
 ## Folded from
 
