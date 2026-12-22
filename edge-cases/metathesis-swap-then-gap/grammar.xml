@@ -25,6 +25,12 @@
       <PartOfSpeech id="posDel_pos">
         <Name>vDel_pos</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="v_feed">
+        <Name>v_feed</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="s_feed">
+        <Name>s_feed</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -76,6 +82,7 @@
           <Symbol id="cell_restored">cell restored</Symbol>
           <Symbol id="cell_emptied">cell emptied</Symbol>
           <Symbol id="cell_pos">cell pos</Symbol>
+          <Symbol id="cell_feed">cell feed</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fcons_pos">
@@ -114,6 +121,19 @@
           <Symbol id="place_alveolar_pos">alveolar</Symbol>
           <Symbol id="place_labial_pos">labial</Symbol>
           <Symbol id="place_stop_pos">stop</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="x_feed">
+        <Name>x_feed</Name>
+        <Symbols>
+          <Symbol id="xC_feed">C</Symbol>
+          <Symbol id="xCc_feed">Cc</Symbol>
+          <Symbol id="xM_feed">M</Symbol>
+          <Symbol id="xN_feed">N</Symbol>
+          <Symbol id="xY_feed">Y</Symbol>
+          <Symbol id="xU_feed">U</Symbol>
+          <Symbol id="xI_feed">I</Symbol>
+          <Symbol id="xE_feed">E</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -293,6 +313,62 @@
           <FeatureValue feature="fplace_pos" symbolValues="place_stop_pos"/>
           <FeatureValue feature="cell" symbolValues="cell_pos"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cC_feed">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xC_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cCc_feed">
+          <Representations>
+            <Representation>ç</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xCc_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_feed">
+          <Representations>
+            <Representation>m</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xM_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cN_feed">
+          <Representations>
+            <Representation>n</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xN_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_feed">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xY_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_feed">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xU_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_feed">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xI_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_feed">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xE_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -335,6 +411,21 @@
       <SegmentNaturalClass id="ncH_pos">
         <Name>H_pos</Name>
         <Segment segment="s_h_pos"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="any_feed">
+        <Name>Any_feed</Name>
+        <FeatureValue feature="cell" symbolValues="cell_feed"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncMoved_feed">
+        <Name>Moved_feed</Name>
+        <Segment segment="cC_feed"/>
+        <Segment segment="cM_feed"/>
+        <Segment segment="cN_feed"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncOnset_feed">
+        <Name>Onset_feed</Name>
+        <Segment segment="cY_feed"/>
+        <Segment segment="cU_feed"/>
       </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
@@ -487,6 +578,93 @@
           </PhoneticTemplate>
         </StructuralDescription>
       </MetathesisRule>
+      <MetathesisRule id="pm_feed" leftSwitch="pmn1_feed" rightSwitch="pmn0_feed">
+        <Name>pm_feed</Name>
+        <StructuralDescription>
+          <PhoneticTemplate>
+            <PhoneticSequence>
+              <SimpleContext id="pmn0_feed" naturalClass="ncMoved_feed"/>
+              <SimpleContext id="pmn1_feed" naturalClass="ncOnset_feed"/>
+            </PhoneticSequence>
+          </PhoneticTemplate>
+        </StructuralDescription>
+      </MetathesisRule>
+      <PhonologicalRule id="pc_feed">
+        <Name>pc_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cC_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+              <Segment segment="cCc_feed"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cY_feed"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pd_feed">
+        <Name>pd_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cM_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cU_feed"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pe_feed">
+        <Name>pe_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cI_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+              <Segment segment="cE_feed"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cN_feed"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
       <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="mrUSuffix_pos" phonologicalRules="mrComplexMeta_pos">
@@ -540,7 +718,7 @@
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied C_feed M_feed N_feed Y_feed" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos pm_feed pc_feed pd_feed pe_feed">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
@@ -647,6 +825,90 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PR1_emptied</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="C_feed" requiredPartsOfSpeech="v_feed">
+            <Name>C_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="C_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="C_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>c+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="C_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>C_feed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="M_feed" requiredPartsOfSpeech="v_feed">
+            <Name>M_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="M_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="M_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>m+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="M_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>M_feed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="N_feed" requiredPartsOfSpeech="v_feed">
+            <Name>N_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="N_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="N_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>n+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="N_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>N_feed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="Y_feed" requiredPartsOfSpeech="s_feed">
+            <Name>Y_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="Y_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="Y_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="Y_feedS"/>
+                  <InsertSegments>
+                    <PhoneticShape>+yi</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>Y_feed</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
@@ -755,6 +1017,54 @@
             </Allomorphs>
             <MorphemeId>PAN_pos</MorphemeId>
             <Gloss>bread</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="YI_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="YI_feeda">
+                <PhoneticShape>yi</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>YI_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="UI_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="UI_feeda">
+                <PhoneticShape>ui</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>UI_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="CYII_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="CYII_feeda">
+                <PhoneticShape>cyii</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>CYII_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="MUII_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="MUII_feeda">
+                <PhoneticShape>muii</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>MUII_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="NYII_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="NYII_feeda">
+                <PhoneticShape>nyii</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NYII_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="IC_feed" partOfSpeech="s_feed">
+            <Allomorphs>
+              <Allomorph id="IC_feeda">
+                <PhoneticShape>ic</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>IC_feed</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

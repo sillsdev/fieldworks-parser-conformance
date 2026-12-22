@@ -15,8 +15,13 @@
 # sillsdev/machine#619 (fixed by machine#620; divergence 127): AnalysisMetathesisRuleSpec used to drop everything between the switch groups, so analysis of
 # pr0 (s p t -> t p s) looked for adjacent switches and could not undo the swap. #620 keeps the middle context, and tps, tp+s, t+ps and t+p+s now parse as
 # R0+PR0+PR1 and R2+PR0+PR1 on the reference (observed); the control st is unchanged. No status.yaml row remains.
+#
+# Cell feed (fpc#232): rule pm_feed swaps a consonant (c, m, n) with a following y or u across the morph boundary, then
+# pc_feed (c -> ç / y _), pd_feed (m -> 0 / u _) and pe_feed (i -> e / n _) read the moved segment. Only left
+# environments are pinned; right environments of the moved segment differ by sillsdev/machine#650 and wait for a ruling.
 language: MetathesisSwapThenGap
 inspired_by:
+  - synthetic metathesis across a morph boundary feeding rewrite rules (not modeling any real language)
   - synthetic metathesis rule followed by a deletion that restores an optional node between the switches (not modeling any real language)
   - synthetic metathesis probe (not modeling any real language)
   - synthetic metathesis rule with a middle segment and a deletion (not modeling any real language)
@@ -32,6 +37,9 @@ sources:
   - sillsdev/machine#520
   - sillsdev/PanGloss#28
   - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (a PhonologicalSubrule with requiredPartsOfSpeech), HCLoader.LoadMorphologicalRule and LoadFormAffixProcessAllomorph (suffix +u)
+  - sillsdev/machine#650
+  - fpc#232
+  - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (segment focus and left environment), HCLoader.LoadAffixProcessRule (prefixes c+, m+, n+, suffix +yi)
 requires:
   - phonology
 words:
@@ -304,3 +312,95 @@ words:
     expect_fail: true
     exercises:
       - MetathesisRule
+  - word: yçi
+    note: '[cell feed] Prefix c+ on root yi: pm_feed swaps c and y across the boundary (y c i), then pc_feed changes the moved c to ç after y.'
+    parses:
+      - signature: "YI_feed+C_feed|y+?çi"
+        rules:
+          - C_feed
+          - pc_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yne
+    note: '[cell feed] Prefix n+ on root yi: the swap gives y n i and pe_feed changes the root i to e after the moved n.'
+    parses:
+      - signature: "YI_feed+N_feed|y+?ne"
+        rules:
+          - N_feed
+          - pe_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: ui
+    note: '[cell feed] Prefix m+ on root ui: the swap gives u m i and pd_feed deletes the moved m after u. The bare root ui surfaces the same.'
+    parses:
+      - signature: "UI_feed+M_feed|u+?i"
+        rules:
+          - M_feed
+          - pd_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+      - signature: "UI_feed|ui"
+        rules:
+          - pd_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: iyçi
+    note: '[cell feed] Root ic with suffix +yi: the swap moves the suffix y before the root c, and pc_feed changes c after it.'
+    parses:
+      - signature: "IC_feed+Y_feed|iy+?çi"
+        rules:
+          - Y_feed
+          - pc_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: ymi
+    note: '[cell feed] Control without a later rule: m+yi swaps to y m i and no later rule matches (m is deleted only after u).'
+    parses:
+      - signature: "YI_feed+M_feed|y+?mi"
+        rules:
+          - M_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yçii
+    note: '[cell feed] Control with the swap inside one morph: root cyii swaps to y c i i and pc_feed changes c.'
+    parses:
+      - signature: "CYII_feed|yçii"
+        rules:
+          - pc_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: ynei
+    note: '[cell feed] Control inside one morph: root nyii swaps to y n i i and pe_feed changes the i after n.'
+    parses:
+      - signature: "NYII_feed|ynei"
+        rules:
+          - pe_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: uii
+    note: '[cell feed] Control inside one morph: root muii swaps to u m i i and pd_feed deletes m.'
+    parses:
+      - signature: "MUII_feed|uii"
+        rules:
+          - pd_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yci
+    note: '[cell feed] Control: the change after the swap is obligatory, so the unchanged y c i does not surface.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: umi
+    note: '[cell feed] Control: the deletion after the swap is obligatory, so u m i does not surface.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
