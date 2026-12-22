@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 6 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 7 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -27,6 +27,7 @@ This test case holds 6 cells in one grammar. Cell `redup` (the survivor) keeps i
 | `tworule` | PanGloss probe `fixtures-1036/tworule` (sillsdev/PanGloss#1036; never on `main`) | control: two separate rules delete the same segment (a before k) at one place; the reference finds both roots of the word `pk` (paak and pak). PanGloss's first deletion star lost paak | `a`→`n`, `k`→`ã`, `p`→`ä` |
 | `xsub` | PanGloss probe `fixtures-1036/xsub/grammar.xml` (sillsdev/PanGloss#1036; never on `main`) | one simultaneous rule with two subrules that each need the other's restored copy (a after p before a, a after a before k): root paak surfaces as `pk`, and the reference misses it at every DelReapps (sillsdev/machine#679) | `a`→`æ`, `k`→`é`, `p`→`ê` |
 | `xsub-open` | PanGloss probe `fixtures-1036/xsub/grammar2.xml` (sillsdev/PanGloss#1036; never on `main`) | the same rule with the second subrule open on the left (a before k): root paak and root pak both surface as `pk`, and the reference misses paak at DelReapps 0 only (sillsdev/machine#679) | `a`→`ì`, `k`→`ï`, `p`→`ð` |
+| `rd` | fpc#231, sillsdev/PanGloss#1248 | an enclitic in the Clitics stratum reduplicates a whole stem after two rules of the inner stratum changed or deleted its segments | new: `п`, `а`, `т`, `д`, `и` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
@@ -45,3 +46,28 @@ The detecting word of `xsub` is a reference miss, so no mutation can flip it; it
 This test case has no `variants:`, so the DelReapps 1 to 3 results of the new cells are recorded in the `reason` of their rows only. The host was chosen because `deletion-cells-*` carry `variants:` and are skipped at `reference.commit` (pending machine#670), so their new rows could not be replayed.
 
 Why this survivor and not a `deletion-cells-*` test case: those grammars carry `variants:` over the machine#670 `DelReapps` setting, which the reference skips (16 skipped runs) and this default-setting pin does not use, and a cell without variants cannot join them. `deletion-elsewhere-pair-root-recovery`, the machine PR 655 detector, was tried first: giving its feature-free grammar the `cell` feature alone made its own words `i` and `ia` return no parse on the reference, so it cannot take a cell.
+
+## Cell `rd`: a clitic that copies what an inner rule changed
+
+Admission: rung 3. No test case had a clitic that copies, or a copy outside the stratum whose rules changed the stem (`git grep -l isCliticRule edge-cases/*/grammar.xml` finds three test cases, none with two `CopyFromInput` of one part). Every earlier word replays unchanged.
+
+`voiceT_rd` (`т -> д / а _`) and then `delD_rd` (`д -> 0 / а _ #`) sit in `Morphology`; `redCl_rd` sits in `Clitics` and copies the whole stem twice. Roots `па`, `пат`, `пад`, `пата`, `пи`.
+
+Producibility: an entry with an enclitic or proclitic form goes to the Clitics stratum (HCLoader.cs 283-306), its `MoStemMsa` builds a rule through `LoadCliticAffixProcessRule` (948, 1079-1093, which FieldWorks 9.3.14 marks `isCliticRule`), and the allomorph may be an affix process (1138-1143) whose output copies one input part twice (1383-1450), or a `[...]` form (the reduplication branch of `LoadFormAffixProcessAllomorph`, 1530-1575). Phonological rules stay in the morphology stratum by default (`NotOnClitics`, 108 and 326-330).
+
+| Word | Label | Reference |
+|---|---|---|
+| `падапада` | detecting: both copies hold the changed `д` | `PATA+RED` |
+| `папа` | detecting: the copied stem lost `д`, or `т` voiced then lost | `PA+RED`, `PAD+RED`, `PAT+RED` |
+| `пада` | control: no enclitic | `PATA` |
+| `пипи` | control: enclitic, no rule touches the stem | `PI+RED` |
+
+Mutation (`hc-conformance --propose` on the cell alone at `reference.commit`):
+
+| Rules dropped | Words that change | Words that do not |
+|---|---|---|
+| `delD_rd` | `папа` (three readings to `PA+RED`) | `падапада`, `пада`, `пипи` |
+| `voiceT_rd` | `падапада` and `пада` (to no parse), `папа` (loses `PAT+RED`) | `пипи` |
+| `redCl_rd` | `падапада`, `папа`, `пипи` (to no parse) | `пада` |
+
+The reference finds every generated reading (`tools/generation-truth --max-affixes 1 --max-roots 1 --roundtrip` on the cell alone: 6 readings, none missing), so the cell has no `status.yaml` row.

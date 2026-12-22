@@ -28,6 +28,9 @@
       <PartOfSpeech id="posN_xsub-open">
         <Name>n_xsub-open</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_rd">
+        <Name>n_rd</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -103,6 +106,7 @@
           <Symbol id="cell_tworule">cell tworule</Symbol>
           <Symbol id="cell_xsub">cell xsub</Symbol>
           <Symbol id="cell_xsub-open">cell xsub-open</Symbol>
+          <Symbol id="cell_rd">cell rd</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -236,6 +240,16 @@
         <Symbols>
           <Symbol id="highP_xsub-open">high+</Symbol>
           <Symbol id="highM_xsub-open">high-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_rd">
+        <Name>id_rd</Name>
+        <Symbols>
+          <Symbol id="vp_rd">p</Symbol>
+          <Symbol id="va_rd">a</Symbol>
+          <Symbol id="vt_rd">t</Symbol>
+          <Symbol id="vd_rd">d</Symbol>
+          <Symbol id="vi_rd">i</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -581,6 +595,41 @@
           <FeatureValue feature="f_high_xsub-open" symbolValues="highP_xsub-open"/>
           <FeatureValue feature="cell" symbolValues="cell_xsub-open"/>
         </SegmentDefinition>
+        <SegmentDefinition id="p_rd">
+          <Representations>
+            <Representation>п</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vp_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_rd">
+          <Representations>
+            <Representation>а</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="va_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_rd">
+          <Representations>
+            <Representation>т</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vt_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="d_rd">
+          <Representations>
+            <Representation>д</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vd_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="i_rd">
+          <Representations>
+            <Representation>и</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vi_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -642,6 +691,14 @@
         <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
         <FeatureValue feature="cell" symbolValues="cell_alpha"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_rd">
+        <Name>Any_rd</Name>
+        <FeatureValue feature="cell" symbolValues="cell_rd"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncA_rd">
+        <Name>ncA_rd</Name>
+        <Segment segment="a_rd"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -941,9 +998,42 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="voiceT_rd" multipleApplicationOrder="leftToRightIterative">
+        <Name>voiceT_rd</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="t_rd"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="d_rd"/></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncA_rd"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="delD_rd" multipleApplicationOrder="leftToRightIterative">
+        <Name>delD_rd</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="d_rd"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncA_rd"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -1392,7 +1482,70 @@
             <MorphemeId>PAAAK_xsub-open</MorphemeId>
             <Gloss>paaak</Gloss>
           </LexicalEntry>
+          <LexicalEntry id="e_PA_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PA_rd">
+                <PhoneticShape>па</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAT_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PAT_rd">
+                <PhoneticShape>пат</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAD_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PAD_rd">
+                <PhoneticShape>пад</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAD_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PATA_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PATA_rd">
+                <PhoneticShape>пата</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PATA_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PI_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PI_rd">
+                <PhoneticShape>пи</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PI_rd</MorphemeId>
+          </LexicalEntry>
         </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="redCl_rd">
+        <Name>Clitics</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="redCl_rd" requiredPartsOfSpeech="pos_rd" isCliticRule="true">
+            <Name>reduplicating enclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="redCl_s_rd">
+                <MorphologicalInput>
+                  <PhoneticSequence id="redCl_stem_rd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_rd"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="redCl_stem_rd"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="redCl_stem_rd"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RED_rd</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
       </Stratum>
     </Strata>
   </Language>
