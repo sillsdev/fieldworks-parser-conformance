@@ -5,94 +5,94 @@
 language: TemplatePoolSeparators
 requires: []
 words:
-  - word: pata-tipa
+  - word: patatipa
     note: >-
       [cell A] Control: a head-first compound (non-head on the right), no template affix. The compounding rule is in the stratum's rule list, not in a template slot.
     parses:
-      - signature: "PATA+TIPA|pata-tipa"
+      - signature: "PATA+TIPA|pata+?tipa"
         rules: ["crAhf"]
         exercises: ["CompoundingRule > constituent order"]
-  - word: tipa=pata
+  - word: tapapita
     note: >-
       [cell A] Control: a head-last compound (non-head on the left), no template affix.
     parses:
-      - signature: "TIPA+PATA|tipa=pata"
+      - signature: "TAPA+PITA|tapa+?pita"
         rules: ["crAhl"]
         exercises: ["CompoundingRule > constituent order"]
-  - word: pataq-tipa
+  - word: pataqtipa
     note: >-
       [cell A] Detecting word: a non-final template slot on the head, then the head-first compound (non-head on the right), the separator rule between two passes.
     parses:
-      - signature: "PATA+E1+TIPA|pataq-tipa"
+      - signature: "PATA+E1+TIPA|pataq+?tipa"
         rules: ["eA1", "crAhf"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: tipa=pataq
+  - word: tapapitaq
     note: >-
       [cell A] Detecting word: a non-final template slot on the head, then the head-last compound (non-head on the left).
     parses:
-      - signature: "TIPA+PATA+E1|tipa=pataq"
+      - signature: "TAPA+PITA+E1|tapa+?pitaq"
         rules: ["eA1", "crAhl"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: pataqz-tipak
+  - word: pataqztipak
     note: >-
       [cell A] Detecting word: two non-final slots, the head-first compound, then a final slot: template, separator, template.
     parses:
-      - signature: "PATA+E1+E2+TIPA+A1|pataqz-tipak"
+      - signature: "PATA+E1+E2+TIPA+A1|pataqz+?tipak"
         rules: ["eA1", "eA2", "crAhf", "sA1"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: tipa=pataqk
+  - word: tapapitaqk
     note: >-
       [cell A] Detecting word: a non-final slot, the head-last compound, then a final slot.
     parses:
-      - signature: "TIPA+PATA+E1+A1|tipa=pataqk"
+      - signature: "TAPA+PITA+E1+A1|tapa+?pitaqk"
         rules: ["eA1", "crAhl", "sA1"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: pata-tipakr
+  - word: patatipakr
     note: >-
       [cell A] Detecting word: the head-first compound, then two final slots with slot 2 skipped.
     parses:
-      - signature: "PATA+TIPA+A1+A3|pata-tipakr"
+      - signature: "PATA+TIPA+A1+A3|pata+?tipakr"
         rules: ["crAhf", "sA1", "sA3"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: tipa=patakr
+  - word: tapapitakr
     note: >-
       [cell A] Detecting word: the head-last compound, then two final slots with slot 2 skipped.
     parses:
-      - signature: "TIPA+PATA+A1+A3|tipa=patakr"
+      - signature: "TAPA+PITA+A1+A3|tapa+?pitakr"
         rules: ["crAhl", "sA1", "sA3"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: pata-tipaq
+  - word: patatipaq
     note: >-
       [cell A] Near miss: the affix sits on the non-head on the right of a head-first compound; the reference keeps only a bare-root non-head (AnalysisCompoundingRule.cs:66-70), so there is no parse.
     expect_fail: true
     exercises: ["CompoundingRule > non-head carries an affix"]
-  - word: tipaq=pata
+  - word: tapaqpita
     note: >-
       [cell A] Near miss: the affix sits on the non-head on the left of a head-last compound, so there is no parse.
     expect_fail: true
     exercises: ["CompoundingRule > non-head carries an affix"]
-  - word: patak-tipa
+  - word: pataktipa
     note: >-
       [cell A] Near miss: a final-template slot before the compound; a final template ends the stem's affixation, so the compound cannot follow.
     expect_fail: true
     exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
-  - word: pata-tipalk
+  - word: patatipalk
     note: >-
       [cell A] Near miss: the final slots in the wrong order (slot 2 before slot 1) after the compound.
     expect_fail: true
     exercises: ["Affix template slots (obligatory/disjunctive/ordering)"]
-  - word: pata-tipal
+  - word: patatipal
     note: >-
       [cell A] Control: the head-first compound, then final slot 2 alone.
     parses:
-      - signature: "PATA+TIPA+A2|pata-tipal"
+      - signature: "PATA+TIPA+A2|pata+?tipal"
         rules: ["crAhf", "sA2"]
         exercises: ["CompoundingRule > feeds affixation"]
-  - word: pataqzc-tipa
+  - word: pataqzctipa
     note: >-
       [cell A] Control: all three non-final slots on the head, then the head-first compound.
     parses:
-      - signature: "PATA+E1+E2+E3+TIPA|pataqzc-tipa"
+      - signature: "PATA+E1+E2+E3+TIPA|pataqzc+?tipa"
         rules: ["eA1", "eA2", "eA3", "crAhf"]
         exercises: ["CompoundingRule > feeds affixation"]
   - word: budeghj

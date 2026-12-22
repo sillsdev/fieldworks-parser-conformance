@@ -6,7 +6,7 @@ The cells are kept apart by disjoint alphabets and by part of speech (each templ
 
 | Cell | Letters | Separator | Templates |
 |---|---|---|---|
-| A | roots `pata`, `tipa`; early suffixes `q z c`; final suffixes `k l r`; joins `-`, `=` | two compounding rules: `crAhf` (head first, non-head on the right, joined by `-`) and `crAhl` (head last, non-head on the left, joined by `=`) | non-final (slots `q z c`), final (slots `k l r`) |
+| A | roots `pata`, `tipa` (category `A`) and `pita`, `tapa` (category `D`); early suffixes `q z c`; final suffixes `k l r` | two compounding rules: `crAhf` on `A` (head first, non-head on the right) and `crAhl` on `D` (head last, non-head on the left) | non-final (slots `q z c`), final (slots `k l r`) |
 | B | roots `bude`, `debu`; early suffixes `s ŋ ñ`; final suffixes `g h j` | `rdB`, a suffixing reduplication: copy the first consonant and vowel after the stem (`redupMorphType="suffix"`) | non-final, final |
 | C | roots `mono`, `nomy`; slot suffixes `f v w`; enclitic `x` | `mrEncC`, an enclitic in the Clitics stratum, after the final template | final only |
 
@@ -14,14 +14,14 @@ All slots are optional. Every result is the reference's, from `hc-conformance --
 
 What the reference does here, read from the rows:
 
-- A compound takes a non-final template slot on its head (`pataq-tipa`, `tipa=pataq`) and a final slot on the whole compound (`pata-tipak`, `tipa=patakr`), and both together (`pataqz-tipak`). An affix on the non-head is refused on both sides (`pata-tipaq`, `tipaq=pata`), as in `compound-affixed-nonhead`. A final slot before the compound is refused (`patak-tipa`), as are final slots out of order (`pata-tipalk`).
+- A compound takes a non-final template slot on its head (`pataqtipa`, `tapapitaq`) and a final slot on the whole compound (`patatipakr`, `tapapitakr`), and both together (`pataqztipak`). An affix on the non-head is refused on both sides (`patatipaq`, `tapaqpita`), as in `compound-affixed-nonhead`. A final slot before the compound is refused (`pataktipa`), as are final slots out of order (`patatipalk`).
 - The reduplication takes a non-final slot inside its base (`budesbu`), a final slot after it (`budebug`) and both (`budesbug`). A final slot before the reduplication (`budegbu`) and a second copy (`budebubu`) have no parse.
 - The enclitic follows no slot, any slots, or all three (`monox`, `monofx`, `monofvwx`); a slot after it (`monoxf`) and a second enclitic (`monoxx`) have no parse.
 
-Mutation: renaming the `Clitics` stratum to `Late` removes the three enclitic words (`monox`, `monofx`, `monofvwx`: no parse) and leaves the controls (`mono`-based `monofvw`) as they were.
+Mutation: renaming the `Clitics` stratum to `Late` removes the four enclitic words (`monox`, `monofx`, `monofvwx`, `nomyvx`: no parse) and leaves the controls (`mono`-based `monofvw`) as they were.
 
-## The cell A joins are not what FieldWorks writes (open, fpc#244)
+## Why cell A has two categories (fpc#244)
 
-`crAhf` joins with `-` and `crAhl` with `=`, but FieldWorks joins every compound with one boundary `+` (`HCLoader.cs` 1956-1958), so no FieldWorks project can produce the cell A compound words. They are not respelled yet, because the visible joins are all that keeps the two head orders apart: both rules take category `A`, so with `+` in both, on a scratch copy of this grammar, `patatipa`, `tipapata`, `patatipakr`, `tipapatakr` and `patatipal` each get two parses, and the near misses `patatipaq` and `tipaqpata` parse (the other head order reads the affixed member as the head). Both rules are listed in `compound-joins-allowed.tsv` until cell A is redesigned.
+FieldWorks joins every compound with one boundary `+` (`HCLoader.cs` 1956-1958), so no visible mark says which part is the head. With both rules on one category, a two-root compound is read in both head orders (`patatipa` gets two parses), and an affixed non-head is read as an affixed head, so the near misses parse. Each head order therefore has its own category and roots: `crAhf` compounds `A` roots, `crAhl` compounds `D` roots, and a compound never mixes them. `A` and `D` are subcategories of `P`, which owns cell A's templates and suffixes and has no roots; FieldWorks loads a template or an affix of a category for its subcategories too (`HCLoader.cs` 1732, 2633-2641).
 
-Producibility, read from `HCLoader.cs` (not witnessed by a FieldWorks project): apart from the joins above, the compounding rules are what `LoadEndoCompoundingRule` writes, one per head order; the reduplication is an affix process with `redupMorphType` suffix (`fieldworks-writable-shapes.tsv`, `derivational-rule/output`, lines 1472-1483 and 1509-1522); the slots and their optional flag are `LoadAffixTemplate` (`slot`, lines 1735-1780); the enclitic is a rule in a stratum named Clitics (`clitic-rule`, lines 1079-1093). A non-final template is the `Final=false` template that `compound-affixed-nonhead` already uses.
+Producibility, read from `HCLoader.cs` (not witnessed by a FieldWorks project): the compounding rules are what `LoadEndoCompoundingRule` writes, one per head order; the reduplication is an affix process with `redupMorphType` suffix (`fieldworks-writable-shapes.tsv`, `derivational-rule/output`, lines 1472-1483 and 1509-1522); the slots and their optional flag are `LoadAffixTemplate` (`slot`, lines 1735-1780); the enclitic is a rule in a stratum named Clitics (`clitic-rule`, lines 1079-1093). A non-final template is the `Final=false` template that `compound-affixed-nonhead` already uses.
