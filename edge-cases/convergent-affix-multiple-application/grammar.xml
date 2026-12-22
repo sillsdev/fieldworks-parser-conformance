@@ -25,6 +25,12 @@
       <PartOfSpeech id="n_reduplication">
         <Name>noun_reduplication</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="n_nullfed">
+        <Name>noun_nullfed</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="v_nullfed">
+        <Name>verb_nullfed</Name>
+      </PartOfSpeech>
       <PartOfSpeech id="v_reduplication">
         <Name>verb_reduplication</Name>
       </PartOfSpeech>
@@ -167,6 +173,36 @@
             <Representation>è</Representation>
           </Representations>
         </SegmentDefinition>
+        <SegmentDefinition id="s0_nullfed">
+          <Representations>
+            <Representation>ë</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="s1_nullfed">
+          <Representations>
+            <Representation>ì</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="s2_nullfed">
+          <Representations>
+            <Representation>í</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="s3_nullfed">
+          <Representations>
+            <Representation>î</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="s4_nullfed">
+          <Representations>
+            <Representation>ñ</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="s5_nullfed">
+          <Representations>
+            <Representation>ï</Representation>
+          </Representations>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -191,6 +227,9 @@
       <FeatureNaturalClass id="ncAny_compound">
         <Name>Any_compound</Name>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_nullfed">
+        <Name>Any_nullfed</Name>
+      </FeatureNaturalClass>
       <FeatureNaturalClass id="ncAny_reduplication">
         <Name>Any_reduplication</Name>
       </FeatureNaturalClass>
@@ -210,7 +249,7 @@
       </SegmentNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="taNN taNV taVV taVN su zNV_zeroderiv zVN_zeroderiv zNN_zeroderiv tiV_zeroderiv tiN_zeroderiv su_zeroderiv cmpNN_compound cmpVN_compound siNN_compound siNV_compound siVN_compound siVV_compound red_reduplication siNN_reduplication siNV_reduplication siVN_reduplication siVV_reduplication">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="taNN taNV taVV taVN su zNV_zeroderiv zVN_zeroderiv zNN_zeroderiv tiV_zeroderiv tiN_zeroderiv su_zeroderiv cmpNN_compound cmpVN_compound siNN_compound siNV_compound siVN_compound siVV_compound red_reduplication siNN_reduplication siNV_reduplication siVN_reduplication siVV_reduplication niVN_nullfed zNN_nullfed">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="taNN" requiredPartsOfSpeech="n" outputPartOfSpeech="n" multipleApplication="2">
@@ -741,6 +780,48 @@
             </MorphologicalSubrules>
             <MorphemeId>AGRB_reduplication</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="niVN_nullfed" requiredPartsOfSpeech="v_nullfed" outputPartOfSpeech="n_nullfed">
+            <Name>ni-nominalizer_nullfed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="niVN_nullfedSub">
+                <MorphologicalInput>
+                  <PhoneticSequence id="niVN_nullfedStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_nullfed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="niVN_nullfedStem"/>
+                  <InsertSegments>
+                    <PhoneticShape>+ñï</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NI_nullfed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="zNN_nullfed" requiredPartsOfSpeech="n_nullfed" outputPartOfSpeech="n_nullfed">
+            <Name>zero-collective_nullfed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="zNN_nullfedSub">
+                <MorphologicalInput>
+                  <PhoneticSequence id="zNN_nullfedStem">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny_nullfed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="zNN_nullfedStem"/>
+                  <InsertSegments>
+                    <PhoneticShape>+∅</PhoneticShape>
+                  </InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ZNN_nullfed</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="v_reduplication">
@@ -822,6 +903,24 @@
             </Allomorphs>
             <MorphemeId>TISU_reduplication</MorphemeId>
             <Gloss>tisu</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eWalk_nullfed" partOfSpeech="v_nullfed">
+            <Allomorphs>
+              <Allomorph id="eWalk_nullfedA">
+                <PhoneticShape>ëì</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>WALK_nullfed</MorphemeId>
+            <Gloss>walk</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eKat_nullfed" partOfSpeech="n_nullfed">
+            <Allomorphs>
+              <Allomorph id="eKat_nullfedA">
+                <PhoneticShape>íî</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>KAT_nullfed</MorphemeId>
+            <Gloss>kat</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

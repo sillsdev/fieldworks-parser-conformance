@@ -6,7 +6,7 @@ sources:
   - "sillsdev/machine#676: an option to derive before compounding"
 requires: []
 fieldworks_producible_notes: >-
-  Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. The compound rule is what LoadEndoCompoundingRule writes; the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
+  Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. Compound rule cr2 is what LoadEndoCompoundingRule writes: head, one inserted +, non-head (HCLoader.cs 1956-1958). The older cr1 inserts - where the loader writes +; the root pok is a bound root, which HCLoader loads with IsBound (HCLoader.cs 884-889); the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
 words:
   - word: mkal-mtum
     note: >-
@@ -76,3 +76,33 @@ words:
         rules: ["cr1", "rB"]
         exercises:
           - "CompoundingRule > feeds affixation"
+  - word: pok
+    note: >-
+      [bound] Detecting word: a bound root alone. Without isBound it parses as POK.
+    expect_fail: true
+    exercises:
+      - "Disjunctive allomorphs / free-fluctuation > bound root allomorph"
+  - word: sum
+    note: >-
+      [bound] Control: the free root of the same category parses alone.
+    parses:
+      - signature: "SUM|sum"
+        rules: []
+        exercises:
+          - "Disjunctive allomorphs / free-fluctuation > bound root allomorph"
+  - word: poksum
+    note: >-
+      [bound] A compound with a bound root as head.
+    parses:
+      - signature: "POK+SUM|pok+?sum"
+        rules: ["cr2"]
+        exercises:
+          - "CompoundingRule > bound root member"
+  - word: sumpok
+    note: >-
+      [bound] A compound with a bound root as non-head.
+    parses:
+      - signature: "SUM+POK|sum+?pok"
+        rules: ["cr2"]
+        exercises:
+          - "CompoundingRule > bound root member"
