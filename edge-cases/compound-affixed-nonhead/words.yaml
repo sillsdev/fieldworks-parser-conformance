@@ -6,39 +6,39 @@ sources:
   - "sillsdev/machine#676: an option to derive before compounding"
 requires: []
 fieldworks_producible_notes: >-
-  Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. Compound rule cr2 is what LoadEndoCompoundingRule writes: head, one inserted +, non-head (HCLoader.cs 1956-1958). The older cr1 inserts - where the loader writes +; the root pok is a bound root, which HCLoader loads with IsBound (HCLoader.cs 884-889); the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
+  Read from HCLoader.cs, not witnessed by a project. The class features sit in the inflClasses MPR group, as HCLoader flattens inflection classes. Compound rule cr2 is what LoadEndoCompoundingRule writes: head, one inserted +, non-head (HCLoader.cs 1956-1958). cr1, which takes category N, is the same shape. The root pok is a bound root, which HCLoader loads with IsBound (HCLoader.cs 884-889); the class prefixes are two affix templates, one final and one non-final (Final=false), each with one slot of two prefix rules.
 words:
-  - word: mkal-mtum
+  - word: mkalmtum
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
-  - word: mtum-mkal
+  - word: mtummkal
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
-  - word: mtum-mtum
+  - word: mtummtum
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
-  - word: mtum-nsop
+  - word: mtumnsop
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
-  - word: nsop-mtum
+  - word: nsopmtum
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
     exercises:
       - "CompoundingRule > non-head carries an affix"
-  - word: nsop-nsop
+  - word: nsopnsop
     note: >-
       Detecting word: a compound whose non-head carries a class prefix (the non-final template). hc.dll keeps a compound split only when the non-head is a bare root, so there is no parse. Pins current behaviour.
     expect_fail: true
@@ -60,19 +60,19 @@ words:
         rules: ["rB"]
         exercises:
           - "AffixProcessRule: prefix/suffix/circumfix/infix"
-  - word: mkal-tum
+  - word: mkaltum
     note: >-
       Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
     parses:
-      - signature: "NCA+KAL+TUM|mkal-tum"
+      - signature: "NCA+KAL+TUM|mkal+?tum"
         rules: ["cr1", "rA"]
         exercises:
           - "CompoundingRule > feeds affixation"
-  - word: nsop-tum
+  - word: nsoptum
     note: >-
       Control: a bare member, or a prefixed head with a bare non-head, which parses with no option involved.
     parses:
-      - signature: "NCB+SOP+TUM|nsop-tum"
+      - signature: "NCB+SOP+TUM|nsop+?tum"
         rules: ["cr1", "rB"]
         exercises:
           - "CompoundingRule > feeds affixation"

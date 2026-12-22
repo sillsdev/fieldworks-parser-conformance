@@ -1,16 +1,16 @@
 # compound-affixed-nonhead
 
-A compound whose non-head member carries a class prefix has no parse in the reference build: `AnalysisCompoundingRule.Apply` keeps a split only if the non-head is a bare root (`AnalysisCompoundingRule.cs:66-70`). XAmple parses it, and FieldWorks LT-22721 and sillsdev/machine#676 propose opt-in options on the compound rule. Forms are invented.
+A compound whose non-head member carries a class prefix has no parse in the reference build: `AnalysisCompoundingRule.Apply` keeps a split only if the non-head is a bare root (`AnalysisCompoundingRule.cs:66-70`). XAmple parses it, and FieldWorks LT-22721 and sillsdev/machine#676 propose opt-in options on the compound rule. Both compound rules join with the boundary `+`, as FieldWorks writes it (`HCLoader.cs` 1956-1958), so no compound word shows a separator (fpc#244). Forms are invented.
 
 | Word | Shape | Result |
 |---|---|---|
-| mkal-mtum, mtum-mkal, mtum-mtum, mtum-nsop, nsop-mtum, nsop-nsop | head and non-head both prefixed | no parse |
+| mkalmtum, mtummkal, mtummtum, mtumnsop, nsopmtum, nsopnsop | head and non-head both prefixed | no parse |
 | mtum, nsop | a bare prefixed member | parses |
-| mkal-tum, nsop-tum | prefixed head, bare non-head | parses |
+| mkaltum, nsoptum | prefixed head, bare non-head | parses |
 
 ## Cell bound (fpc#239)
 
-A second compound rule `cr2`, joined by the boundary `+` as FieldWorks writes it (`HCLoader.cs` 1956-1958), takes category `P`, which has no affix template, so a `P` root can stand alone. `pok` is a bound root (`isBound`, written by `HCLoader.cs` 884-889) and `sum` a free one.
+A second compound rule `cr2` takes category `P`, which has no affix template, so a `P` root can stand alone. `pok` is a bound root (`isBound`, written by `HCLoader.cs` 884-889) and `sum` a free one.
 
 | Word | Shape | Result |
 |---|---|---|
