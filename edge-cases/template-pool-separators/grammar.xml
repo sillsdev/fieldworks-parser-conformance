@@ -4,15 +4,15 @@
   <Language>
     <Name>TemplatePoolSeparators</Name>
     <PartsOfSpeech>
+      <PartOfSpeech id="posP"><Name>P</Name></PartOfSpeech>
       <PartOfSpeech id="posA"><Name>A</Name></PartOfSpeech>
+      <PartOfSpeech id="posD"><Name>D</Name></PartOfSpeech>
       <PartOfSpeech id="posB"><Name>B</Name></PartOfSpeech>
       <PartOfSpeech id="posC"><Name>C</Name></PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="table1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="s_c0"><Representations><Representation>-</Representation></Representations></SegmentDefinition>
-        <SegmentDefinition id="s_c1"><Representations><Representation>=</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="s_p"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="s_t"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="s_a"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
@@ -42,6 +42,7 @@
         <SegmentDefinition id="s_ng"><Representations><Representation>ŋ</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="s_ny"><Representations><Representation>ñ</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
@@ -58,17 +59,17 @@
               <CompoundingSubrule>
                 <HeadMorphologicalInput><PhoneticSequence id="h_crAhf"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
                 <NonHeadMorphologicalInput><PhoneticSequence id="n_crAhf"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="h_crAhf" /><InsertSegments><PhoneticShape>-</PhoneticShape></InsertSegments><CopyFromInput index="n_crAhf" /></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="h_crAhf" /><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="n_crAhf" /></MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
-          <CompoundingRule id="crAhl" headPartsOfSpeech="posA" nonHeadPartsOfSpeech="posA" outputPartOfSpeech="posA">
+          <CompoundingRule id="crAhl" headPartsOfSpeech="posD" nonHeadPartsOfSpeech="posD" outputPartOfSpeech="posD">
             <Name>compoundHeadLast</Name>
             <CompoundingSubrules>
               <CompoundingSubrule>
                 <HeadMorphologicalInput><PhoneticSequence id="h_crAhl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
                 <NonHeadMorphologicalInput><PhoneticSequence id="n_crAhl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="n_crAhl" /><InsertSegments><PhoneticShape>=</PhoneticShape></InsertSegments><CopyFromInput index="h_crAhl" /></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="n_crAhl" /><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="h_crAhl" /></MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
@@ -86,7 +87,7 @@
             </MorphologicalSubrules>
             <MorphemeId>REDB</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="sA1" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="sA1" requiredPartsOfSpeech="posP posA posD">
             <Name>A slot 1</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_sA1">
@@ -96,7 +97,7 @@
             </MorphologicalSubrules>
             <MorphemeId>A1</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="sA2" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="sA2" requiredPartsOfSpeech="posP posA posD">
             <Name>A slot 2</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_sA2">
@@ -106,7 +107,7 @@
             </MorphologicalSubrules>
             <MorphemeId>A2</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="sA3" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="sA3" requiredPartsOfSpeech="posP posA posD">
             <Name>A slot 3</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_sA3">
@@ -116,7 +117,7 @@
             </MorphologicalSubrules>
             <MorphemeId>A3</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="eA1" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="eA1" requiredPartsOfSpeech="posP posA posD">
             <Name>A early 1</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_eA1">
@@ -126,7 +127,7 @@
             </MorphologicalSubrules>
             <MorphemeId>E1</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="eA2" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="eA2" requiredPartsOfSpeech="posP posA posD">
             <Name>A early 2</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_eA2">
@@ -136,7 +137,7 @@
             </MorphologicalSubrules>
             <MorphemeId>E2</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="eA3" requiredPartsOfSpeech="posA">
+          <MorphologicalRule id="eA3" requiredPartsOfSpeech="posP posA posD">
             <Name>A early 3</Name>
             <MorphologicalSubrules>
               <MorphologicalSubrule id="s_eA3">
@@ -238,9 +239,9 @@
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
-          <AffixTemplate requiredPartsOfSpeech="posA" final="false"><Name>tmplA0</Name><Slot optional="true" morphologicalRules="eA1"><Name>EA1</Name></Slot><Slot optional="true" morphologicalRules="eA2"><Name>EA2</Name></Slot><Slot optional="true" morphologicalRules="eA3"><Name>EA3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posP posA posD" final="false"><Name>tmplA0</Name><Slot optional="true" morphologicalRules="eA1"><Name>EA1</Name></Slot><Slot optional="true" morphologicalRules="eA2"><Name>EA2</Name></Slot><Slot optional="true" morphologicalRules="eA3"><Name>EA3</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posB" final="false"><Name>tmplB0</Name><Slot optional="true" morphologicalRules="eB1"><Name>EB1</Name></Slot><Slot optional="true" morphologicalRules="eB2"><Name>EB2</Name></Slot><Slot optional="true" morphologicalRules="eB3"><Name>EB3</Name></Slot></AffixTemplate>
-          <AffixTemplate requiredPartsOfSpeech="posA" final="true"><Name>tmplA</Name><Slot optional="true" morphologicalRules="sA1"><Name>A1</Name></Slot><Slot optional="true" morphologicalRules="sA2"><Name>A2</Name></Slot><Slot optional="true" morphologicalRules="sA3"><Name>A3</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posP posA posD" final="true"><Name>tmplA</Name><Slot optional="true" morphologicalRules="sA1"><Name>A1</Name></Slot><Slot optional="true" morphologicalRules="sA2"><Name>A2</Name></Slot><Slot optional="true" morphologicalRules="sA3"><Name>A3</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posB" final="true"><Name>tmplB</Name><Slot optional="true" morphologicalRules="sB1"><Name>B1</Name></Slot><Slot optional="true" morphologicalRules="sB2"><Name>B2</Name></Slot><Slot optional="true" morphologicalRules="sB3"><Name>B3</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posC" final="true"><Name>tmplC</Name><Slot optional="true" morphologicalRules="sC1"><Name>C1</Name></Slot><Slot optional="true" morphologicalRules="sC2"><Name>C2</Name></Slot><Slot optional="true" morphologicalRules="sC3"><Name>C3</Name></Slot></AffixTemplate>
         </AffixTemplates>
@@ -253,6 +254,8 @@
             <Allomorphs><Allomorph id="a_tipa"><PhoneticShape>tipa</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>TIPA</MorphemeId>
           </LexicalEntry>
+          <LexicalEntry id="e_pita" partOfSpeech="posD"><Allomorphs><Allomorph id="a_pita"><PhoneticShape>pita</PhoneticShape></Allomorph></Allomorphs><MorphemeId>PITA</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_tapa" partOfSpeech="posD"><Allomorphs><Allomorph id="a_tapa"><PhoneticShape>tapa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>TAPA</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_bude" partOfSpeech="posB">
             <Allomorphs><Allomorph id="a_bude"><PhoneticShape>bude</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>BUDE</MorphemeId>
