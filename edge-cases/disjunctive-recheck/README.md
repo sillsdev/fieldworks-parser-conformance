@@ -22,7 +22,7 @@ Replay: every former word, mapped by its cell's letters and ids, returns the ref
 
 ## Subrules no word parses through (cells `me`, `af`, `dup`)
 
-A blocked allomorph never appears in a parse, so `check_unused.py --allomorphs` lists the very subrule a no-parse word tests. 18 such subrules were removed as unused and restored by fpc#234; their `unused-allowed.tsv` rows name the word. Mutations, each run on a copy of this case with `--propose`; words not named are unchanged.
+A blocked allomorph never appears in a parse, so `check_unused.py --allomorphs` lists the very subrule a no-parse word tests. 18 entries were removed as unused and restored by fpc#234: 6 are blocked on purpose, and 12 set the order or pairing a word depends on. Their `unused-allowed.tsv` rows name the word. Mutations, each run on a copy of this case with `--propose`; words not named are unchanged.
 
 | Change to the grammar | Words that flip |
 |---|---|
