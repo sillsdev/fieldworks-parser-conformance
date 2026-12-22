@@ -1069,3 +1069,92 @@ words:
           - delX_xsub-open
     exercises:
       - RewriteRule Simultaneous
+  - word: падапада
+    note: '[cell rd] Detecting. Root пата: voicing (т to д after а) changes the second consonant in the inner stratum, then the enclitic in the Clitics stratum copies the whole stem with the changed д in both copies.'
+    parses:
+      - signature: PATA_rd+RED_rd|пада+?пада
+        rules:
+          - redCl_rd
+          - voiceT_rd
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: папа
+    note: '[cell rd] Detecting. The stem па is the root па, or пад or пат (voiced to пад) after the final д deletes in the inner stratum; the enclitic copies what is left.'
+    parses:
+      - signature: PAD_rd+RED_rd|па+?па
+        rules:
+          - delD_rd
+          - redCl_rd
+          - voiceT_rd
+      - signature: PAT_rd+RED_rd|па+?па
+        rules:
+          - delD_rd
+          - redCl_rd
+          - voiceT_rd
+      - signature: PA_rd+RED_rd|па+?па
+        rules:
+          - delD_rd
+          - redCl_rd
+          - voiceT_rd
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: пада
+    note: '[cell rd] Control. The same root пата without the enclitic.'
+    parses:
+      - signature: PATA_rd|пада
+        rules:
+          - voiceT_rd
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: пипи
+    note: '[cell rd] Control. The enclitic on the root пи, whose segments neither rule touches.'
+    parses:
+      - signature: PI_rd+RED_rd|пи+?пи
+        rules:
+          - redCl_rd
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: պա
+    note: '[cell cmp] Detecting. Roots պա, պատ and տ, compounded in either order; every տ after ա or տ deletes. The reference reads the root տ only where one տ was deleted.'
+    parses:
+      - signature: PAT_cmp|պա
+        rules:
+          - delT_cmp
+      - signature: PA_cmp+T_cmp|պա+?
+        rules:
+          - cr1_cmp
+          - delT_cmp
+      - signature: PA_cmp+T_cmp|պա+?
+        rules:
+          - cr2_cmp
+          - delT_cmp
+      - signature: PA_cmp|պա
+        rules:
+          - delT_cmp
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: պի
+    note: '[cell cmp] Control. The root պի, which no rule touches.'
+    parses:
+      - signature: PI_cmp|պի
+        rules: []
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: πα
+    note: '[cell inf] Detecting. Roots πα, πατ and παττ and an infix τ written between two τ; every τ after α or τ deletes.'
+    parses:
+      - signature: PAT_inf|πα
+        rules:
+          - delT_inf
+      - signature: PA_inf|πα
+        rules:
+          - delT_inf
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: πι
+    note: '[cell inf] Control. The root πι, which no rule touches.'
+    parses:
+      - signature: PI_inf|πι
+        rules: []
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule

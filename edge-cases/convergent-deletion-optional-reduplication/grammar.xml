@@ -28,6 +28,15 @@
       <PartOfSpeech id="posN_xsub-open">
         <Name>n_xsub-open</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_rd">
+        <Name>n_rd</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="pos_cmp">
+        <Name>n_cmp</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="pos_inf">
+        <Name>n_inf</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -103,6 +112,9 @@
           <Symbol id="cell_tworule">cell tworule</Symbol>
           <Symbol id="cell_xsub">cell xsub</Symbol>
           <Symbol id="cell_xsub-open">cell xsub-open</Symbol>
+          <Symbol id="cell_cmp">cell cmp</Symbol>
+          <Symbol id="cell_inf">cell inf</Symbol>
+          <Symbol id="cell_rd">cell rd</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -236,6 +248,34 @@
         <Symbols>
           <Symbol id="highP_xsub-open">high+</Symbol>
           <Symbol id="highM_xsub-open">high-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_rd">
+        <Name>id_rd</Name>
+        <Symbols>
+          <Symbol id="vp_rd">p</Symbol>
+          <Symbol id="va_rd">a</Symbol>
+          <Symbol id="vt_rd">t</Symbol>
+          <Symbol id="vd_rd">d</Symbol>
+          <Symbol id="vi_rd">i</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_cmp">
+        <Name>id_cmp</Name>
+        <Symbols>
+          <Symbol id="vp_cmp">p</Symbol>
+          <Symbol id="va_cmp">a</Symbol>
+          <Symbol id="vt_cmp">t</Symbol>
+          <Symbol id="vi_cmp">i</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_inf">
+        <Name>id_inf</Name>
+        <Symbols>
+          <Symbol id="vp_inf">p</Symbol>
+          <Symbol id="va_inf">a</Symbol>
+          <Symbol id="vt_inf">t</Symbol>
+          <Symbol id="vi_inf">i</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -581,6 +621,97 @@
           <FeatureValue feature="f_high_xsub-open" symbolValues="highP_xsub-open"/>
           <FeatureValue feature="cell" symbolValues="cell_xsub-open"/>
         </SegmentDefinition>
+        <SegmentDefinition id="p_rd">
+          <Representations>
+            <Representation>п</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vp_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_rd">
+          <Representations>
+            <Representation>а</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="va_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_rd">
+          <Representations>
+            <Representation>т</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vt_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="d_rd">
+          <Representations>
+            <Representation>д</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vd_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="i_rd">
+          <Representations>
+            <Representation>и</Representation>
+          </Representations>
+          <FeatureValue feature="id_rd" symbolValues="vi_rd"/>
+          <FeatureValue feature="cell" symbolValues="cell_rd"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="p_cmp">
+          <Representations>
+            <Representation>պ</Representation>
+          </Representations>
+          <FeatureValue feature="id_cmp" symbolValues="vp_cmp"/>
+          <FeatureValue feature="cell" symbolValues="cell_cmp"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_cmp">
+          <Representations>
+            <Representation>ա</Representation>
+          </Representations>
+          <FeatureValue feature="id_cmp" symbolValues="va_cmp"/>
+          <FeatureValue feature="cell" symbolValues="cell_cmp"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_cmp">
+          <Representations>
+            <Representation>տ</Representation>
+          </Representations>
+          <FeatureValue feature="id_cmp" symbolValues="vt_cmp"/>
+          <FeatureValue feature="cell" symbolValues="cell_cmp"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="i_cmp">
+          <Representations>
+            <Representation>ի</Representation>
+          </Representations>
+          <FeatureValue feature="id_cmp" symbolValues="vi_cmp"/>
+          <FeatureValue feature="cell" symbolValues="cell_cmp"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="p_inf">
+          <Representations>
+            <Representation>π</Representation>
+          </Representations>
+          <FeatureValue feature="id_inf" symbolValues="vp_inf"/>
+          <FeatureValue feature="cell" symbolValues="cell_inf"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_inf">
+          <Representations>
+            <Representation>α</Representation>
+          </Representations>
+          <FeatureValue feature="id_inf" symbolValues="va_inf"/>
+          <FeatureValue feature="cell" symbolValues="cell_inf"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_inf">
+          <Representations>
+            <Representation>τ</Representation>
+          </Representations>
+          <FeatureValue feature="id_inf" symbolValues="vt_inf"/>
+          <FeatureValue feature="cell" symbolValues="cell_inf"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="i_inf">
+          <Representations>
+            <Representation>ι</Representation>
+          </Representations>
+          <FeatureValue feature="id_inf" symbolValues="vi_inf"/>
+          <FeatureValue feature="cell" symbolValues="cell_inf"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -642,6 +773,36 @@
         <FeatureValue feature="fCont_alpha" symbolValues="fContMinus_alpha"/>
         <FeatureValue feature="cell" symbolValues="cell_alpha"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_rd">
+        <Name>Any_rd</Name>
+        <FeatureValue feature="cell" symbolValues="cell_rd"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncA_rd">
+        <Name>ncA_rd</Name>
+        <Segment segment="a_rd"/>
+      </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_cmp">
+        <Name>Any_cmp</Name>
+        <FeatureValue feature="cell" symbolValues="cell_cmp"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_inf">
+        <Name>Any_inf</Name>
+        <FeatureValue feature="cell" symbolValues="cell_inf"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncAT_cmp">
+        <Name>ncAT_cmp</Name>
+        <Segment segment="a_cmp"/>
+        <Segment segment="t_cmp"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncAT_inf">
+        <Name>ncAT_inf</Name>
+        <Segment segment="a_inf"/>
+        <Segment segment="t_inf"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncT_inf">
+        <Name>ncT_inf</Name>
+        <Segment segment="t_inf"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -941,9 +1102,74 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="voiceT_rd" multipleApplicationOrder="leftToRightIterative">
+        <Name>voiceT_rd</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="t_rd"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="d_rd"/></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncA_rd"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="delD_rd" multipleApplicationOrder="leftToRightIterative">
+        <Name>delD_rd</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="d_rd"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncA_rd"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="delT_cmp" multipleApplicationOrder="leftToRightIterative">
+        <Name>delT_cmp</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="t_cmp"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncAT_cmp"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="delT_inf" multipleApplicationOrder="leftToRightIterative">
+        <Name>delT_inf</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="t_inf"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncAT_inf"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp infT_inf" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_inf">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -1208,6 +1434,75 @@
             </MorphologicalSubrules>
             <MorphemeId>IVV_alpha</MorphemeId>
           </MorphologicalRule>
+          <CompoundingRule id="cr1_cmp" headPartsOfSpeech="pos_cmp" nonHeadPartsOfSpeech="pos_cmp" outputPartOfSpeech="pos_cmp">
+            <Name>cr1_cmp</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr1_cmph"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_cmp"/></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr1_cmpn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_cmp"/></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr1_cmph"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr1_cmpn"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="cr2_cmp" headPartsOfSpeech="pos_cmp" nonHeadPartsOfSpeech="pos_cmp" outputPartOfSpeech="pos_cmp">
+            <Name>cr2_cmp</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="cr2_cmph"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_cmp"/></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="cr2_cmpn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_cmp"/></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="cr2_cmpn"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="cr2_cmph"/>
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="infT_inf" requiredPartsOfSpeech="pos_inf">
+            <Name>infT_inf</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="infT_s_inf">
+                <MorphologicalInput>
+                  <PhoneticSequence id="infT_l_inf">
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_inf"/>
+                    </OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncT_inf"/>
+                  </PhoneticSequence>
+                  <PhoneticSequence id="infT_r_inf">
+                    <SimpleContext naturalClass="ncT_inf"/>
+                    <OptionalSegmentSequence min="0" max="-1">
+                      <SimpleContext naturalClass="ncAny_inf"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="infT_l_inf"/>
+                  <InsertSegments>
+                    <PhoneticShape>+τ+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="infT_r_inf"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INFT_inf</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKahta" partOfSpeech="n">
@@ -1392,7 +1687,134 @@
             <MorphemeId>PAAAK_xsub-open</MorphemeId>
             <Gloss>paaak</Gloss>
           </LexicalEntry>
+          <LexicalEntry id="e_PA_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PA_rd">
+                <PhoneticShape>па</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAT_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PAT_rd">
+                <PhoneticShape>пат</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAD_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PAD_rd">
+                <PhoneticShape>пад</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAD_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PATA_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PATA_rd">
+                <PhoneticShape>пата</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PATA_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PI_rd" partOfSpeech="pos_rd">
+            <Allomorphs>
+              <Allomorph id="a_PI_rd">
+                <PhoneticShape>пи</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PI_rd</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PA_cmp" partOfSpeech="pos_cmp">
+            <Allomorphs>
+              <Allomorph id="a_PA_cmp">
+                <PhoneticShape>պա</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA_cmp</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAT_cmp" partOfSpeech="pos_cmp">
+            <Allomorphs>
+              <Allomorph id="a_PAT_cmp">
+                <PhoneticShape>պատ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_cmp</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_T_cmp" partOfSpeech="pos_cmp">
+            <Allomorphs>
+              <Allomorph id="a_T_cmp">
+                <PhoneticShape>տ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T_cmp</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PI_cmp" partOfSpeech="pos_cmp">
+            <Allomorphs>
+              <Allomorph id="a_PI_cmp">
+                <PhoneticShape>պի</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PI_cmp</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PA_inf" partOfSpeech="pos_inf">
+            <Allomorphs>
+              <Allomorph id="a_PA_inf">
+                <PhoneticShape>πα</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PA_inf</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PAT_inf" partOfSpeech="pos_inf">
+            <Allomorphs>
+              <Allomorph id="a_PAT_inf">
+                <PhoneticShape>πατ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PAT_inf</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PATT_inf" partOfSpeech="pos_inf">
+            <Allomorphs>
+              <Allomorph id="a_PATT_inf">
+                <PhoneticShape>παττ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PATT_inf</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_PI_inf" partOfSpeech="pos_inf">
+            <Allomorphs>
+              <Allomorph id="a_PI_inf">
+                <PhoneticShape>πι</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>PI_inf</MorphemeId>
+          </LexicalEntry>
         </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="redCl_rd">
+        <Name>Clitics</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="redCl_rd" requiredPartsOfSpeech="pos_rd" isCliticRule="true">
+            <Name>reduplicating enclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="redCl_s_rd">
+                <MorphologicalInput>
+                  <PhoneticSequence id="redCl_stem_rd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_rd"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="redCl_stem_rd"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="redCl_stem_rd"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RED_rd</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
       </Stratum>
     </Strata>
   </Language>
