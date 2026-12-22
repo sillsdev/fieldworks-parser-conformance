@@ -38,7 +38,7 @@ Mutations, each run on a copy of the grammar with `--propose`; every word not na
 
 | Change to the grammar | Wrong merge it imitates | Words that flip |
 |---|---|---|
-| Require both environments: drop `д`'s and `з`'s two allomorphs, give `м` one environment of the voiced consonants, give `н`'s near-side allomorph the far-side environment too | environments ANDed | `гудп` `гуда` `гумп` `гума` `гукн` `гуна` `гукнп` `тзгу` `изгу` lose their parse; `гулп` `гула` `тшгу` `ишгу` gain one |
+| Require both environments: drop `д`'s and `з`'s two allomorphs, give `м` one environment of the voiced consonants, give `н`'s near-side allomorph the far-side environment too and delete its far-side allomorph; `р` and `ф` are left alone | environments ANDed | `гудп` `гуда` `гумп` `гума` `гукн` `гуна` `гукнп` `тзгу` `изгу` lose their parse; `гулп` `гула` `тшгу` `ишгу` gain one |
 | Delete the second allomorph of `д`, `м`, `н` and `з` | only the first environment kept | `гуда` `гума` `гуна` `изгу` lose their parse; `гула` `ишгу` gain one |
 | Give `н`'s far-side allomorph the near-side stem pattern | near-side pattern kept for both | `гуна` loses its parse |
 | Drop `к` from `н`'s near-side stem pattern | near-side context lost | `гун` `гунп` gain a parse |
