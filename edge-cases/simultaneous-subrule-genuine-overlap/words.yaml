@@ -595,3 +595,198 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: αππ
+    note: '[cell alpha] Control: a run of two with one voice value, the focus matches once.'
+    parses:
+      - signature: R1_alpha|αππ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: απππ
+    note: '[cell alpha] A run of three: the two matches share the middle segment and the variable. The rule changes nothing, so the answer is the root; the reference returns it and terminates.'
+    parses:
+      - signature: R2_alpha|απππ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: αππππ
+    note: '[cell alpha] A run of four: three matches, each sharing a segment with the next.'
+    parses:
+      - signature: R3_alpha|αππππ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: αββ
+    note: '[cell alpha] Control: the other value of the variable, a run of two.'
+    parses:
+      - signature: R4_alpha|αββ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: αβββ
+    note: '[cell alpha] The other value of the variable, a run of three.'
+    parses:
+      - signature: R5_alpha|αβββ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: απβπ
+    note: '[cell alpha] Mixed voice: no two neighbours agree, so the variable fails at both pairs.'
+    parses:
+      - signature: R6_alpha|απβπ
+        rules: []
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: αππββ
+    note: '[cell alpha] Two runs of different voice; the pair across them fails the variable.'
+    parses:
+      - signature: R7_alpha|αππββ
+        rules:
+          - prSame_alpha
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωθθ
+    note: '[cell alphacont] Control: a run of two is rewritten once.'
+    parses:
+      - signature: R1_alphacont|ωθθ
+        rules:
+          - prSpirant_alphacont
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωθθθ
+    note: '[cell alphacont] A run of three, two matches sharing the middle segment (root ωτττ).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωθθθθ
+    note: '[cell alphacont] Control: a run of four, which two matches tile.'
+    parses:
+      - signature: R3_alphacont|ωθθθθ
+        rules:
+          - prSpirant_alphacont
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωζζ
+    note: '[cell alphacont] Control: the other value of the variable, a run of two.'
+    parses:
+      - signature: R4_alphacont|ωζζ
+        rules:
+          - prSpirant_alphacont
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωζζζ
+    note: '[cell alphacont] The other value of the variable, a run of three (root ωδδδ).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωτδτ
+    note: '[cell alphacont] Control: mixed voice, the variable fails at both pairs and nothing is rewritten.'
+    parses:
+      - signature: R6_alphacont|ωτδτ
+        rules: []
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωθθζζ
+    note: '[cell alphacont] Two runs of different voice, each of two; the pair across them fails the variable.'
+    parses:
+      - signature: R7_alphacont|ωθθζζ
+        rules:
+          - prSpirant_alphacont
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωτζζζ
+    note: '[cell alphacont] Mixed voice: the variable fails at the first pair and holds over a run of three (root ωτδδδ).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ωττ
+    note: '[cell alphacont] Control: the underlying run of two; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыдды
+    note: '[cell reuse] Control: both subrules match the one site; the first wins.'
+    parses:
+      - signature: R1_reuse|ыдды
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыддды
+    note: '[cell reuse] The first subrule takes the first pair and the second takes the last pair, which shares its first segment. Analysis has to use a segment the first subrule already un-applied.'
+    parses:
+      - signature: R2_reuse|ыддды
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыдддды
+    note: '[cell reuse] Control: each subrule takes its own pair, with no shared segment.'
+    parses:
+      - signature: R3_reuse|ыдддды
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыдд
+    note: '[cell reuse] Control: the first subrule alone.'
+    parses:
+      - signature: R4_reuse|ыдд
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: дды
+    note: '[cell reuse] Control: the second subrule alone.'
+    parses:
+      - signature: R5_reuse|дды
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыддт
+    note: '[cell reuse] Three in a run with no vowel after it: only the first pair is eligible.'
+    parses:
+      - signature: R6_reuse|ыддт
+        rules:
+          - prReuse_reuse
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ыттты
+    note: '[cell reuse] Control: the underlying word; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: чц
+    note: '[cell disagree] Control: one match.'
+    parses:
+      - signature: R1_disagree|чц
+        rules:
+          - prSplit_disagree
+        exercises:
+          - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ччц
+    note: '[cell disagree] A run of three: both matches fire and disagree about the middle segment (root ццц).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: чччц
+    note: '[cell disagree] A run of four: every inner segment is in two matches that disagree (root цццц).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ччччц
+    note: '[cell disagree] A run of five (root ццццц).'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: ццц
+    note: '[cell disagree] Control: the underlying run of three; not a surface word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > multi-node focus overlapping itself
