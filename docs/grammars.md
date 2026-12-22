@@ -46,7 +46,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/clitic-phonological-rule-across-boundary` | core | carries Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum |
 | `edge-cases/clitic-rule-designation` | regression | only test case citing ?#1223, LT-22872, pangloss#1376 |
 | `edge-cases/clitic-stem-entry` | extended |  |
-| `edge-cases/compound-affixed-nonhead` | core | carries CompoundingRule > feeds affixation, CompoundingRule > non-head carries an affix |
+| `edge-cases/compound-affixed-nonhead` | core | carries CompoundingRule > feeds affixation, CompoundingRule > non-head carries an affix, Disjunctive allomorphs / free-fluctuation |
 | `edge-cases/compound-allomorph-identity` | extended |  |
 | `edge-cases/compound-head-excluded-exception-feature` | core | carries CompoundingRule > head excluded exception feature |
 | `edge-cases/compound-max-applications` | core | carries CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |
@@ -111,7 +111,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-middle-context` | core | carries MetathesisRule > middle context between the switches |
 | `edge-cases/metathesis-skipped-optional-both-pairings` | core | carries MetathesisRule > right-to-left application |
 | `edge-cases/metathesis-swap-then-gap` | core | carries MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum, MetathesisRule > middle context between the switches |
-| `edge-cases/morphotactic-attribute-breadth` | core | carries Disjunctive allomorphs / free-fluctuation, Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
+| `edge-cases/morphotactic-attribute-breadth` | core | carries Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
 | `edge-cases/mpr-gated-exception` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
@@ -361,7 +361,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (51 words).
 - `edge-cases/fieldworks-default-compounding`: [XAmple] a project with no compound rule gets the loader's two default compounding rules, so any two stems compound in either order (5 words; FieldWorks HCLoader.cs lines 248 and 1858; fpc#119); `fieldworks-compound-rules` is the other side.
-- `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse (10 words; FieldWorks LT-22721).
+- `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse; a bound root fails alone and parses as head and as non-head of a compound (14 words; FieldWorks LT-22721; fpc#239).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member) (13 words). PanGloss gives other answers on four words (status.yaml, sillsdev/machine#663).
 - `edge-cases/compound-member-stated-plural`: [XAmple] a compound rule states its non-head member's form (plural); the member's stem name answers to it. Eight cells: `pl` the plural, and, folded in by wave-2026-12-10-2, `sg` the singular, `gs` a gender and singular, `go` a gender alone, plus `po` a stated genitive plural against a stem name whose region is genitive singular, so the region only partly overlaps the stated features, and `tm` three members, the rule applied twice (`MaxRoots` 3), each non-head answering to the singular the rule states, and `ns` a North Sami-style first member whose stated form (genitive singular or genitive plural) is chosen by an exception feature, one rule each, and `sr` one root in both non-head slots under two rules that state different forms (65 words).
 - `edge-cases/compound-member-stated-plural-head-first`: [XAmple] a compound rule states its non-head member's form (plural, head first); the member's stem name answers to it (6 words).
