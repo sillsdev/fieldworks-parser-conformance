@@ -58,7 +58,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
 | `edge-cases/compounding-non-recursive` | extended |  |
-| `edge-cases/convergent-affix-multiple-application` | regression | exception in status.yaml |
+| `edge-cases/convergent-affix-multiple-application` | regression | exception in status.yaml; only test case citing pangloss#1478 |
 | `edge-cases/convergent-clitic-stratum-homophonous` | extended |  |
 | `edge-cases/convergent-deletion-optional-reduplication` | core | carries CompoundingRule > junction phonology |
 | `edge-cases/convergent-stemname-mpr-homophones` | core | carries Stem names |

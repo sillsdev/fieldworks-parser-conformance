@@ -21,7 +21,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74). The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `multiple` (the survivor, `edge-cases/convergent-affix-multiple-application`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 5 cells; cell `nullfed` was added for fpc#239 (below). It began with 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74). The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `multiple` (the survivor, `edge-cases/convergent-affix-multiple-application`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -31,6 +31,12 @@ This test case holds 4 cells in one grammar, folded in wave-2026-12-10 (fpc#74).
 | `reduplication` | `edge-cases/convergent-homophonous-suffix-reduplication` | [XAmple] a CV reduplication prefix beside four homophonous category-changing suffixes and two homophonous agreement suffixes in one template slot, so the copy-agreement check runs on one shape reached by many suffix histories; guards an analysis-side match table (21 words). | `a`→`á`, `i`→`â`, `k`→`ã`, `m`→`ä`, `n`→`å`, `s`→`æ`, `t`→`ç`, `u`→`è`, `x`→`é` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (15 + 13 + 18 + 21 = 67 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
+
+## Cell `nullfed` (fpc#239)
+
+A verb root `ëì`, an overt verb-to-noun suffix `ñï`, and a null noun-to-noun affix. Unlike cell `zeroderiv`, no null affix leads into the noun category, so the overt suffix alone feeds the null one. `ëìñï` is the detecting word; the noun `íî` and the bare verb `ëì` are controls.
+
+**Optimization risk.** A pre-filter that narrows a null affix to the roots of its category must also keep the rules that lead into that category (sillsdev/PanGloss#1478). `zeroderiv` cannot show a loss: its null verb-to-noun affix brings every verb root in by another route.
 
 ## Folded from
 

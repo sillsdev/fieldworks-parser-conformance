@@ -1522,3 +1522,33 @@ words:
           - siVV_reduplication
     exercises:
       - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ëìñï
+    note: >-
+      [cell nullfed] Detecting word: a verb takes the overt verb-to-noun suffix, then the null affix that needs a noun. No null affix leads into this noun category, so only the overt suffix feeds it.
+    parses:
+      - signature: "WALK_nullfed+NI_nullfed+ZNN_nullfed|ëì+?ñï+?∅?"
+        rules: [niVN_nullfed, zNN_nullfed]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
+      - signature: "WALK_nullfed+NI_nullfed|ëì+?ñï"
+        rules: [niVN_nullfed]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix"
+  - word: íî
+    note: "[cell nullfed] Control: a plain noun takes the null affix."
+    parses:
+      - signature: "KAT_nullfed+ZNN_nullfed|íî+?∅?"
+        rules: [zNN_nullfed]
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
+      - signature: "KAT_nullfed|íî"
+        rules: []
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
+  - word: ëì
+    note: "[cell nullfed] Control: a bare verb must not get the noun-only null affix."
+    parses:
+      - signature: "WALK_nullfed|ëì"
+        rules: []
+        exercises:
+          - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
