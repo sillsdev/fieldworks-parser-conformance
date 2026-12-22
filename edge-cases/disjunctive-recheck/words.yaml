@@ -5,6 +5,7 @@ inspired_by:
   - synthetic allomorph-disjunctivity/free-fluctuation probe (not modeling any real language); a dedicated, minimal analog of edge-cases/disjunctive-recheck's own eGray row
   - North Sami adjective case suffixes whose shape varies freely within one inflection class (a / ra); synthetic, not modeling the language
   - 'synthetic: two FieldWorks environments with the same structure on one allomorph'
+  - 'synthetic: one affix form with two far-side environments, after a North Sami derivational suffix conditioned before a consonant and before a vowel; not modeling the language'
   - 'synthetic: two forms of one entry that each list two environments, after FieldWorks Merge Entry joined two entries; not modeling a language'
 sources:
   - W3.2, history row 51 (987be2fd) deferred disjunctive-allomorph re-check half
@@ -15,9 +16,11 @@ sources:
   - Black 2025, A Conceptual Introduction to Morphological Parsing for FLEx, section 3.1.4.1 Free fluctuation
   - sillsdev/machine Allomorph.cs (_environments HashSet, SetEquals)
   - sillsdev/motif#1277
+  - sillsdev/fieldworks-parser-conformance#230
+  - sillsdev/PanGloss#1536
 requires: []
 fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule) with two MoAffixAllomorph forms spelled ra, each with one environment: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and environment, and LoadFormAffixProcessAllomorph (suffix branch) turns the left side of a suffix environment into the input pattern (Any* then the context), so the two allomorphs share a form and differ only in the stem-final class they match. The slot is required (IMoInflAffixSlot.Optional false). | Read from HCLoader.cs, not witnessed by a project. One inflectional affix entry (an affix-template slot rule; a derivational affix would give every allomorph one class list, HCLoader.cs 1015-1018) with two MoAffixAllomorph forms: LoadAffixProcessAllomorphs (the MoAffixAllomorphTags case) writes one AffixProcessAllomorph per form and per environment, and LoadAllInflClasses(affixAllo.InflectionClassesRC)
-  writes each form''s required class feature. The loader writes no free-fluctuation marker; HermitCrab infers it from equal conditioning of adjacent allomorphs. | Read from HCLoader.cs, not witnessed by a project. A root (IMoStemAllomorph) with several environments is ONE HermitCrab RootAllomorph carrying all of them (LoadRootAllomorph, HCLoader.cs 864-870); an affix form (IMoAffixAllomorph) with several environments is one AffixProcessAllomorph PER environment (LoadAffixProcessAllomorphs, 1166-1171 and LoadFormAffixProcessAllomorph (1491)), form after form in the order the forms are listed.'
+  writes each form''s required class feature. The loader writes no free-fluctuation marker; HermitCrab infers it from equal conditioning of adjacent allomorphs. | Read from HCLoader.cs, not witnessed by a project. A root (IMoStemAllomorph) with several environments is ONE HermitCrab RootAllomorph carrying all of them (LoadRootAllomorph, HCLoader.cs 864-870); an affix form (IMoAffixAllomorph) with several environments is one AffixProcessAllomorph PER environment (LoadAffixProcessAllomorphs, 1166-1171 and LoadFormAffixProcessAllomorph (1491)), form after form in the order the forms are listed. | Read from HCLoader.cs, not witnessed by a project. Cell tw: an unslotted affix with one IMoAffixAllomorph and two environments is two AffixProcessAllomorphs with the same output (HCLoader.cs 1165-1171); a suffix environment''s left side goes into the input pattern and its right side into RequiredEnvironments (1604-1627), a prefix the other way round (1634-1654).'
 words:
   - word: wak
     note: '[cell rc] eWalk''s elsewhere allomorph "wak" bare (no suffix) -- allomorph 0 "wok"''s RightEnvironment (following ncT) fails at word end, so no disjunctive rejection applies.'
@@ -403,3 +406,236 @@ words:
           - rLRv_me
         exercises:
           - Disjunctive allomorphs / free-fluctuation
+  - word: гудп
+    note: '[cell tw] Suffix form д with the environments before a consonant and before a vowel (one subrule each, in that order), then the form л with none. Before a consonant д applies through its first subrule. Flips if environments are ANDed.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rFar_tw+rOutP_tw|гу+?д+?п
+        rules:
+          - rFar_tw
+          - rOutP_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуда
+    note: '[cell tw] Before a vowel only the second subrule of д holds. Flips if only the first environment is kept.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rFar_tw+rOutA_tw|гу+?д+?а
+        rules:
+          - rFar_tw
+          - rOutA_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуд
+    note: '[cell tw] At the end of the word neither environment of д holds: no parse.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rFar_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гулп
+    note: '[cell tw] Before a consonant the earlier д holds, so the later form л is blocked.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rFar_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гула
+    note: '[cell tw] Before a vowel the second subrule of д holds, so л is blocked. Parses if only the first environment is kept.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rFar_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гул
+    note: '[cell tw] Control: at the end of the word no environment of д holds, so л applies.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rFar_tw|гу+?л
+        rules:
+          - rFar_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гумб
+    note: '[cell tw] Form м with the environments before a consonant and before a voiced segment; б is both, and the word has one reading. Two readings if the two subrules stop excluding each other.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rOv_tw+rOutB_tw|гу+?м+?б
+        rules:
+          - rOv_tw
+          - rOutB_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гумп
+    note: '[cell tw] п is a consonant and not voiced: only the first environment of м holds.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rOv_tw+rOutP_tw|гу+?м+?п
+        rules:
+          - rOv_tw
+          - rOutP_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гума
+    note: '[cell tw] а is voiced and not a consonant: only the second environment of м holds.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rOv_tw+rOutA_tw|гу+?м+?а
+        rules:
+          - rOv_tw
+          - rOutA_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гум
+    note: '[cell tw] Neither environment of м holds at the end of the word: no parse.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rOv_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гукн
+    note: '[cell tw] Form н with one near-side environment (the stem ends in к), which HCLoader puts in the stem pattern, and one far-side environment (before a vowel). After к, at the end of the word, the near-side subrule applies. Flips if the merge keeps only the far-side pattern with its environment.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eK_tw+rNear_tw|гук+?н
+        rules:
+          - rNear_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гун
+    note: '[cell tw] The stem does not end in к and no vowel follows: neither subrule of н holds. Parses if the near-side context is dropped from the stem pattern.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rNear_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуна
+    note: '[cell tw] The stem does not end in к: only the far-side subrule applies. Flips if the near-side pattern is kept for both.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rNear_tw+rOutA_tw|гу+?н+?а
+        rules:
+          - rNear_tw
+          - rOutA_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гунп
+    note: '[cell tw] Control: stem not ending in к before a consonant, no parse.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rNear_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гукнп
+    note: '[cell tw] After к before a consonant: the near-side subrule, which has no environment.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eK_tw+rNear_tw+rOutP_tw|гук+?н+?п
+        rules:
+          - rNear_tw
+          - rOutP_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гукна
+    note: '[cell tw] Both the near-side and the far-side environment of н hold: one reading.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eK_tw+rNear_tw+rOutA_tw|гук+?н+?а
+        rules:
+          - rNear_tw
+          - rOutA_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гурп
+    note: '[cell tw] Forms р then ф, each with the environments before a consonant and before a vowel, one subrule per form and environment. The first form before a consonant.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: eG_tw+rPair_tw+rOutP_tw|гу+?р+?п
+        rules:
+          - rPair_tw
+          - rOutP_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуфп
+    note: '[cell tw] The second form before a consonant is blocked by the first form, because the first form''s vowel subrule sits between the two consonant subrules. Parses if each form''s two environments are merged into one allomorph, since the two forms then have equal environment sets and free-fluctuate.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPair_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуфа
+    note: '[cell tw] The second form before a vowel is blocked the same way. Parses under the same merge.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPair_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: гуф
+    note: '[cell tw] Control: neither environment holds at the end of the word, no parse with or without the merge.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPair_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: тзгу
+    note: '[cell tw] Prefix mirror: form з with the environments after a consonant and after a vowel, then the form ш with none. After the consonant of the outer prefix т, з applies.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: rOutT_tw+rPre_tw+eG_tw|т+?з+?гу
+        rules:
+          - rOutT_tw
+          - rPre_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: изгу
+    note: '[cell tw] After the vowel of the outer prefix и only the second subrule of з holds. Flips if only the first environment is kept.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: rOutI_tw+rPre_tw+eG_tw|и+?з+?гу
+        rules:
+          - rOutI_tw
+          - rPre_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: згу
+    note: '[cell tw] At the start of the word neither environment of з holds: no parse.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPre_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: тшгу
+    note: '[cell tw] After a consonant the earlier з holds, so the later form ш is blocked.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPre_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: ишгу
+    note: '[cell tw] After a vowel the second subrule of з holds, so ш is blocked. Parses if only the first environment is kept.'
+    provenance: fieldworks-parser-conformance#230
+    expect_fail: true
+    blocked_by:
+      - rPre_tw
+    exercises:
+      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+  - word: шгу
+    note: '[cell tw] Control: at the start of the word no environment of з holds, so ш applies.'
+    provenance: fieldworks-parser-conformance#230
+    parses:
+      - signature: rPre_tw+eG_tw|ш+?гу
+        rules:
+          - rPre_tw
+        exercises:
+          - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments

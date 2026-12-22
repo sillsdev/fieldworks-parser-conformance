@@ -1,6 +1,6 @@
 # disjunctive-recheck
 
-Test cases of one family folded into one grammar of 6 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
+Test cases of one family folded into one grammar of 7 cells; this test case keeps the id of its first member and the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -16,8 +16,38 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `af` | `edge-cases/affix-free-fluctuation-class-tags` | affix allomorphs `a` and `ra` with identical class tags both parse; a differing or non-adjacent allomorph between them blocks the first. | `a`→`æ`, `i`→`ç`, `k`→`è`, `l`→`é`, `m`→`ê`, `o`→`ë`, `p`→`ì`, `r`→`í`, `s`→`î`, `t`→`ï` |
 | `dup` | `edge-cases/duplicate-environments-free-fluctuate` (never on main; ported from fpc#123) | an allomorph that lists the same environment twice compares as a set equal to a sibling that lists it once, so the two free-fluctuate (`ñóöõ` parses); a different second environment blocks (`ôóòõ`, no parse). | `i`→`ð`, `k`→`ñ`, `l`→`ò`, `o`→`ó`, `p`→`ô`, `s`→`õ`, `t`→`ö` |
 | `me` | `edge-cases/multi-environment-free-fluctuation` (never on main; sillsdev/motif#1277) | two forms whose environment lists hold two or more environments each: equal sets free-fluctuate, overlapping but different sets block, and the order of a form's per-environment allomorphs decides whether affix forms free-fluctuate, for right-context and for left-context (suffix) environments. | `a`→`ø`, `p`→`þ`, `k`→`ú`, `l`→`û`, `m`→`ü`, `n`→`ý`, `i`→`ù`, `r`→`ÿ`, `s`→`c`, `t`→`α`, `u`→`β` (left-context rows add `γ δ ε ζ η θ ι κ μ`) |
+| `tw` | (added for fpc#230, not folded) | one affix form with two environments on its far side, which the loader writes as two allomorphs that strip the same segments: either-environment acceptance, one reading, a near-side split and the blocking of a later form, on a suffix and a prefix (26 words). | its own Cyrillic alphabet, no former letters |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-12-10-2, wave-2026-12-10-11); cells `dup` and `me` have none, because their test cases never landed on main.
+
+## Cell `tw`: one affix form with two far-side environments
+
+`HCLoader.LoadAffixProcessAllomorphs` writes one `AffixProcessAllomorph` per environment of a form (`HCLoader.cs:1165-1171`), in the order of `PhoneEnvRC.Concat(PositionRS)` (1217-1220). For a suffix, the left side of an environment goes into the input pattern and the right side into `RequiredEnvironments` (1604-1627); a prefix is the mirror (1634-1654). So a suffix with `/ _ [C]` and `/ _ [V]` is two subrules with the same output that differ only in an environment analysis cannot see. sillsdev/PanGloss#1536 proposes to load one allomorph holding both. These words are what that change has to keep. Read from the loader, no witness (ADR 0004). Rows are C# HermitCrab's.
+
+| Rule | Shape | Words |
+|---|---|---|
+| `rFar_tw` | suffix form `д` {before C, before V}, then form `л` with no environment | `гудп` `гуда` parse; `гуд` none; `гулп` `гула` blocked; `гул` parses |
+| `rOv_tw` | suffix form `м` {before C, before voiced} | `гумб` (both hold) one reading; `гумп` `гума` parse; `гум` none |
+| `rNear_tw` | suffix form `н` {after `к` (near side, in the stem pattern), before V} | `гукн` `гуна` `гукнп` `гукна` parse, each once; `гун` `гунп` none |
+| `rPre_tw` | prefix form `з` {after C, after V}, then form `ш` with no environment | `тзгу` `изгу` parse; `згу` none; `тшгу` `ишгу` blocked; `шгу` parses |
+| `rPair_tw` | suffix forms `р` then `ф`, each {before C, before V} | `гурп` parses; `гуфп` `гуфа` blocked by `р`; `гуф` none |
+
+Loading one allomorph per form is not neutral across forms. `Allomorph.FreeFluctuatesWith` compares each adjacent pair of allomorphs from the earlier to the later one. Written one per environment, `р`'s before-vowel allomorph sits between the two consonant allomorphs, so `ф` is blocked. Merged, `р` and `ф` hold equal environment sets, free-fluctuate, and `гуфп` and `гуфа` parse.
+
+Mutations, each run on a copy of the grammar with `--propose`; every word not named is unchanged, the other cells included.
+
+| Change to the grammar | Wrong merge it imitates | Words that flip |
+|---|---|---|
+| Require both environments: drop `д`'s and `з`'s two allomorphs, give `м` one environment of the voiced consonants, give `н`'s near-side allomorph the far-side environment too and delete its far-side allomorph; `р` and `ф` are left alone | environments ANDed | `гудп` `гуда` `гумп` `гума` `гукн` `гуна` `гукнп` `тзгу` `изгу` lose their parse; `гулп` `гула` `тшгу` `ишгу` gain one |
+| Delete the second allomorph of `д`, `м`, `н` and `з` | only the first environment kept | `гуда` `гума` `гуна` `изгу` lose their parse; `гула` `ишгу` gain one |
+| Give `н`'s far-side allomorph the near-side stem pattern | near-side pattern kept for both | `гуна` loses its parse |
+| Drop `к` from `н`'s near-side stem pattern | near-side context lost | `гун` `гунп` gain a parse |
+| Turn `н`'s near-side context into a right environment | near side treated as far side | `гукн` `гукнп` lose their parse |
+| Move `м`'s second allomorph into its own rule with its own morpheme id | the two copies stop excluding each other | `гумб` gets two readings (`гума` changes morpheme id) |
+| Move `л` and `ш` into their own rules | the later form is not blocked | `гулп` `гула` `тшгу` `ишгу` gain a parse (`гул` `шгу` change morpheme id) |
+| One allomorph with both environments for each of `р` and `ф` | merged per form | `гуфп` `гуфа` gain a parse |
+
+Control: one allomorph with both environments for `д`, `м` and `з`, the forms with no same-environment sibling, moves no word.
 
 ## Folded from
 
