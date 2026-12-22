@@ -34,7 +34,7 @@ def compound(output, active="yes"):
                          "</MorphologicalOutput></CompoundingRule></L>")
 
 
-COPY = '<CopyFromInput index="a"/>'
+HEAD, NONHEAD = '<CopyFromInput index="h"/>', '<CopyFromInput index="n"/>'
 
 
 def insert(text):
@@ -43,18 +43,22 @@ def insert(text):
 
 class CompoundJoins(unittest.TestCase):
     def test_one_plus_between_the_parts_passes(self):
-        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("+") + COPY)), [])
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("+") + NONHEAD)), [])
 
     def test_a_hyphen_is_rejected(self):
-        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("-") + COPY)), [("cr", ["-"])])
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("-") + NONHEAD)), [("cr", ["-"])])
 
     def test_a_plus_outside_or_repeated_is_rejected(self):
-        for output in (insert("+") + COPY + COPY, COPY + COPY + insert("+"), COPY + insert("+") + insert("+") + COPY):
+        for output in (insert("+") + HEAD + NONHEAD, HEAD + NONHEAD + insert("+"), HEAD + insert("+") + insert("+") + NONHEAD):
+            self.assertEqual(len(check_boundaries.bad_joins(compound(output))), 1, output)
+
+    def test_an_inserted_context_or_one_part_copied_twice_is_rejected(self):
+        for output in (HEAD + '<InsertSimpleContext/>' + NONHEAD, HEAD + insert("+") + HEAD):
             self.assertEqual(len(check_boundaries.bad_joins(compound(output))), 1, output)
 
     def test_no_insert_and_inactive_rules_are_not_judged(self):
-        self.assertEqual(check_boundaries.bad_joins(compound(COPY + COPY)), [])
-        self.assertEqual(check_boundaries.bad_joins(compound(COPY + insert("-") + COPY, active="no")), [])
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD)), [])
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("-") + NONHEAD, active="no")), [])
 
 
 if __name__ == "__main__":

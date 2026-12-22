@@ -47,7 +47,10 @@ def bad_joins(root) -> list:
         for output in rule.iter("MorphologicalOutput"):
             texts = [(e.findtext("PhoneticShape") or "") for e in output if e.tag == "InsertSegments"]
             shape = [e.tag for e in output]
-            if texts and (texts != ["+"] or shape != ["CopyFromInput", "InsertSegments", "CopyFromInput"]):
+            if set(shape) == {"CopyFromInput"}:
+                continue  # inserts nothing: fpc#246
+            parts = {e.get("index") for e in output if e.tag == "CopyFromInput"}
+            if texts != ["+"] or shape != ["CopyFromInput", "InsertSegments", "CopyFromInput"] or len(parts) != 2:
                 found.append((rule.get("id"), texts))
                 break
     return found
@@ -82,8 +85,8 @@ def main() -> int:
             if joins.get((fid, rule)):
                 joins_seen.add((fid, rule))
                 continue
-            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts))}; FieldWorks writes one '+' between "
-                            f"the two parts (fpc#244): use that, or list the rule with a reason in compound-joins-allowed.tsv")
+            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts)) or 'no text'}; FieldWorks writes one '+' between "
+                            f"a copy of each part (fpc#244): use that, or list the rule with a reason in compound-joins-allowed.tsv")
         dups = duplicates(grammar)
         if dups and fid in allow:
             seen.add(fid)
