@@ -214,3 +214,23 @@ Mutations (scratch copies of the case, not committed):
 - `alphacont`: replacing the rule with two one-segment subrules, `C -> Cf` before a `C` of the same voice and after one (the same surfaces, no overlapping focus), gives exactly the intended answers on `ωθθθ`, `ωζζζ`, `ωτζζζ`; the controls `ωθθ`, `ωθθθθ`, `ωτδτ`, `ωθθζζ` do not move.
 - `reuse`: removing the second subrule takes away the parses of `ыддды`, `ыдддды` and `дды`; the controls `ыдды`, `ыдд`, `ыдддт` do not move.
 - `disagree`: replacing the rule with `ц -> ч` before `ц` (the same surfaces, no overlapping focus) gives exactly the intended answers on `ччц`, `чччц`, `ччччц`; the control `чц` does not move.
+
+## Cell `lenv`: an overlapping two-segment focus after a left environment (fpc#286)
+
+Admission: rung 3. The `disagree` rule has no environment, and no word ran this shape of rule, two outputs that disagree on a shared segment, behind a left environment (sillsdev/PanGloss#1566). Every earlier word replays unchanged.
+
+`prSplit_lenv` is `фф -> вф` / [`э` `ф`] _, simultaneous. Roots `эфф` and `эффф`. Producibility: `HCLoader.LoadRewriteRule` (vendored `HCLoader.cs` 2053), with the left context a natural class of segments.
+
+| Word | Label | Reference |
+|---|---|---|
+| `эвф` | detecting | `R1_lenv` |
+| `эффф` | control: the underlying run of three is not a surface word | no parse |
+
+The run of three, root `эффф`, surfaces as `эввф` by `tools/generation-truth`, and the reference gives no parse for it (the same overlapping-match miss as the `disagree` words, sillsdev/machine#727). It is not listed here and has no `status.yaml` row.
+
+Mutation (`hc-conformance --propose` at `reference.commit`):
+
+| Change | Words that change | Words that do not |
+|---|---|---|
+| `prSplit_lenv` dropped from the stratum | `эвф` (to no parse), `эффф` (to `R2_lenv`) | |
+| the left environment narrowed to `ф` | `эвф` (to no parse) | `эффф` |
