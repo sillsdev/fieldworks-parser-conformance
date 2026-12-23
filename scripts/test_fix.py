@@ -97,6 +97,7 @@ EDGE_CASES = ("edge-cases/ea", "edge-cases/eb", "edge-cases/ec")
 STRESS = tuple(f"stress/edge-cases/s{c}" for c in "abcdef")
 WITNESSED = LANGUAGES + EDGE_CASES + STRESS[:2]
 GENERATING = "edge-cases/ea"  # 2 listed words plus the 6 strings of a and b up to length 2
+XAMPLE = "edge-cases/eb"  # the one grammar with no phonological rule
 
 PAGES = {
     "README.md": "**{conformance} conformance grammars** ({languages} languages, {edge_cases} edge cases) · "
@@ -107,9 +108,10 @@ PAGES = {
                         "All {conformance} conformance and {stress} stress grammars are Hermit Crab grammars\n\n"
                         "## Which engines run which grammars\n\n"
                         "**{xample_conformance} conformance grammars and {xample_stress} stress grammars**\n\n"
+                        "#### Conformance subset\n\n- `edge-cases/eb`\n\n"
                         "## The test cases\n\n"
                         "- `languages/la`: a ({words} words).\n- `languages/lb`: b.\n- `edge-cases/ea`: c ({generated} words).\n"
-                        "- `edge-cases/eb`: d.\n- `edge-cases/ec`: e.\n\n"
+                        "- `edge-cases/eb`: [XAmple] d.\n- `edge-cases/ec`: e.\n\n"
                         "## Stress grammars\n\n"
                         "The {stress} grammars under `stress/`\n"
                         "grammars a FieldWorks project can produce. All {stress} are claims\n",
@@ -126,7 +128,7 @@ PAGES = {
 }
 VALUES = {"conformance": 5, "languages": 2, "edge_cases": 3, "stress": 6, "witnesses": 7, "case_count": 16, "word_lines": 10,
           "stress_witnesses": 2, "stress_without_witness": 4, "stress_witness_names": "`sa` and `sb`", "stress_witness_word": "two",
-          "stress_witness_verb": "have a", "xample_conformance": 0, "xample_stress": 0}
+          "stress_witness_verb": "have a", "xample_conformance": 1, "xample_stress": 0}
 CURRENT = {path: page.format(**VALUES, words=2, generated=8) for path, page in PAGES.items()}
 OUTDATED = {path: page.format(**{**dict.fromkeys(VALUES, 99), "stress_witness_names": "`gone`", "stress_witness_word": "nine"},
                               words=99, generated=99) for path, page in PAGES.items()}
@@ -144,16 +146,30 @@ class MadeUpTree(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        self.guard_the_real_tree()
         for case in LANGUAGES + EDGE_CASES + STRESS:
             words = "language: X\nwords:\n- word: xa\n- word: xb\n" if case not in STRESS else "language: X\nwords: []\n"
             if case == GENERATING:
                 words += "generated_no_parse:\n- alphabet: [a, b]\n  max_length: 2\n  note: n\n"
-            # The rule keeps every grammar out of the XAmple subset.
-            self.put(f"{case}/grammar.xml", "<x><PhonologicalRule/></x>")
+            # A rule keeps a grammar out of the XAmple subset.
+            self.put(f"{case}/grammar.xml", "<x/>" if case == XAMPLE else "<x><PhonologicalRule/></x>")
             self.put(f"{case}/words.yaml", words)
             if case in WITNESSED:
                 (self.root / case / "fieldworks").mkdir()
         self.put_pages(CURRENT)
+
+    def guard_the_real_tree(self):
+        """These tests let `fix.write` write. Should it ever ignore its root, fail before a real document is overwritten."""
+        write_text = Path.write_text
+
+        def guarded(path, *args, **kwargs):
+            if path.resolve().is_relative_to(ROOT):
+                raise AssertionError(f"a test on the made-up tree would overwrite {path}")
+            return write_text(path, *args, **kwargs)
+
+        patch = mock.patch.object(Path, "write_text", guarded)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def put(self, path, text):
         (self.root / path).parent.mkdir(parents=True, exist_ok=True)

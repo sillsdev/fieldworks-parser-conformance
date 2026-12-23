@@ -86,8 +86,8 @@ def values(root: Path = ROOT) -> dict:
         "stress_witness_names": name_list(sorted(d.name for d in stress if (d / "fieldworks").is_dir())),
         "stress_witness_verb": "has a" if sum(1 for d in stress if (d / "fieldworks").is_dir()) == 1 else "have a",
         "stress_witness_word": (NUMBER_WORDS[n] if (n := sum(1 for d in stress if (d / "fieldworks").is_dir())) < len(NUMBER_WORDS) else str(n)),
-        "xample_conformance": len(cg.xample_subset(conformance)),
-        "xample_stress": len(cg.xample_subset(stress)),
+        "xample_conformance": len(cg.xample_subset(conformance, root)),
+        "xample_stress": len(cg.xample_subset(stress, root)),
     }
 
 
@@ -236,7 +236,7 @@ def computed(root: Path = ROOT) -> dict:
     old = tiers.current_block(grammars)
     grammars = grammars.replace(old, tiers_new, 1) if old else grammars
     conformance = fixture_dirs(root)
-    subsets = {**cg.xample_subset(conformance), **cg.xample_subset(fixture_dirs(root, groups=(STRESS_GROUP,)))}
+    subsets = {**cg.xample_subset(conformance, root), **cg.xample_subset(fixture_dirs(root, groups=(STRESS_GROUP,)), root)}
     head, section, rest = split_xample(grammars)
     if section:
         section = apply_subset_lists(section, subsets)

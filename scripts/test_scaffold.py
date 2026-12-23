@@ -1,4 +1,6 @@
-"""Unit tests for `suite.py new` (scripts/scaffold.py), run against a throwaway copy of the tree so the real one is never touched."""
+"""Unit tests for `suite.py new` (scripts/scaffold.py), run against a small throwaway tree so the real one is never touched.
+
+The tree holds the real scripts, DTD, schemas and pages `fix` rewrites, and two made-up test cases."""
 import shutil
 import subprocess
 import sys
@@ -6,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import fix
+import scaffold
 from suite import ROOT
 
 CASE = "edge-cases/scaffold-probe"
@@ -17,6 +21,28 @@ words:
     expect_fail: true
     exercises: ["Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)"]
 """
+
+
+RETIRED = "edge-cases/long-gone"
+# A conformance case, and a witnessed stress case because `fix` names the witnessed stress grammars.
+NEIGHBOURS = ("edge-cases/neighbour", "stress/edge-cases/heavy")
+
+
+def make_tree(tree: Path):
+    """What `new`, `fix` and the three checks read, and no more."""
+    shutil.copytree(ROOT / "scripts", tree / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(ROOT / "schema", tree / "schema")
+    for path in ["HermitCrabInput.dtd", *sorted({page for page, _, _ in fix.COUNT_SITES})]:
+        (tree / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / path, tree / path)
+    (tree / "docs" / "renames.tsv").write_text(f"old_id\tnew_id\tcovered_by\twave\n{RETIRED}\tretired\t\twave\n", encoding="utf-8")
+    for case in NEIGHBOURS:
+        (tree / case).mkdir(parents=True)
+        (tree / case / "grammar.xml").write_text(scaffold.GRAMMAR % {"todo": "Made up", "language": "Neighbour"}, encoding="utf-8")
+        (tree / case / "words.yaml").write_text(
+            "# What this pins: a made-up neighbour.\nlanguage: Neighbour\nwords:\n- word: a\n  note: n\n  expect_fail: true\n",
+            encoding="utf-8")
+    (tree / NEIGHBOURS[1] / "fieldworks").mkdir()
 
 
 def run(copy: Path, *args):
@@ -32,7 +58,7 @@ class New(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.copy = Path(cls.tmp.name) / "tree"
-        shutil.copytree(ROOT, cls.copy, ignore=shutil.ignore_patterns(".git", "generated", "__pycache__", "obj", "bin"))
+        make_tree(cls.copy)
         cls.made = run(cls.copy, "new", CASE)
 
     @classmethod
@@ -58,7 +84,9 @@ class New(unittest.TestCase):
         self.assertEqual(unfinished.returncode, 1)
         self.assertIn(f"{CASE}: no word yet", unfinished.stdout)
         self.assertIn(f"the bullet of {CASE} still says", unfinished.stdout)
-        self.assertEqual(run_check(self.copy, "check_words_schema").returncode, 1)
+        schema = run_check(self.copy, "check_words_schema")
+        self.assertEqual(schema.returncode, 1)
+        self.assertIn(f"{CASE}/words.yaml", schema.stdout)
         # Green: a word, a real header, a real bullet.
         grammars.write_text(grammars.read_text(encoding="utf-8").replace("TODO: say what this test case pins", "a finished probe"), encoding="utf-8")
         (case / "words.yaml").write_text(FINISHED_WORDS, encoding="utf-8")
@@ -70,7 +98,8 @@ class New(unittest.TestCase):
         again = run(self.copy, "new", CASE)
         self.assertNotEqual(again.returncode, 0)
         self.assertIn("already exists", again.stderr + again.stdout)
-        retired = next(line.split("\t")[0] for line in (ROOT / "docs" / "renames.tsv").read_text(encoding="utf-8").split("\n")[1:] if line.split("\t")[:2] and len(line.split("\t")) > 1 and line.split("\t")[1] == "retired")
+        rows = (self.copy / "docs" / "renames.tsv").read_text(encoding="utf-8").splitlines()[1:]
+        retired = next(row.split("\t")[0] for row in rows if row.split("\t")[1] == "retired")
         refused = run(self.copy, "new", retired)
         self.assertNotEqual(refused.returncode, 0)
         self.assertIn("retired or remapped", refused.stderr + refused.stdout)

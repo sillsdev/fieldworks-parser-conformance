@@ -1,12 +1,17 @@
-"""Unit tests for scripts/check_unused.py: python3 -m unittest discover -s scripts -p 'test_*.py'"""
+"""Unit tests for scripts/check_unused.py: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+Whether the committed tree matches its allow-list is `suite.py check`."""
+import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
 import check_unused
+import suite
 from suite import ROOT
 
 GRAMMAR = """<?xml version="1.0" encoding="utf-8"?>
@@ -100,8 +105,12 @@ class AllowList(unittest.TestCase):
         self.assertEqual(check_unused.problems_for({hit}, {hit: "why"}), [])
         self.assertEqual(len(check_unused.problems_for(set(), {hit: "why"})), 1)
 
-    def test_the_committed_tree_matches_its_allow_list(self):
-        self.assertEqual(check_unused.problems_for(check_unused.hits(), check_unused.allowed()), [])
+    def test_suite_check_runs_the_check_and_a_difference_fails_it(self):
+        self.assertIn("check_unused", [module for _, module in suite.CHECKS])
+        with mock.patch.object(check_unused, "hits", return_value={("edge-cases/x", "PartOfSpeech", "posZ")}), \
+             mock.patch.object(check_unused, "allowed", return_value={}), \
+             mock.patch.dict(os.environ, {"HC_WHYNOT": ""}), mock.patch("builtins.print"):
+            self.assertEqual(check_unused.main(), 1)
 
 
 if __name__ == "__main__":
