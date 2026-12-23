@@ -1,10 +1,11 @@
 import tempfile
-import re
 import unittest
+from collections import defaultdict
 from pathlib import Path
 from unittest import mock
 
 import fix
+import suite
 from suite import ROOT
 
 SITES = (("a.md", r"^The list has (\d+) test cases: (\d+) languages", ("conformance", "languages")),)
@@ -62,34 +63,6 @@ class SubsetListsAndStubs(unittest.TestCase):
             self.assertEqual(fix.apply_tags_and_stubs(out, tagged, {"edge-cases/fresh": case}, root), out)
 
 
-class WholeTree(unittest.TestCase):
-    def test_the_committed_tree_is_current(self):
-        self.assertEqual(fix.stale(), [])
-
-    def test_check_fails_with_the_hint_when_something_is_stale(self):
-        with mock.patch.object(fix, "stale", return_value=["README.md has stale generated content; " + fix.HINT]):
-            with mock.patch("builtins.print") as shown:
-                self.assertEqual(fix.main(), 1)
-        self.assertIn("python3 scripts/suite.py fix", "".join(str(c) for c in shown.call_args_list))
-
-    def test_fix_refuses_to_write_when_generation_has_problems(self):
-        texts = {"__problems__": ["x: bad row"], "README.md": "changed"}
-        with mock.patch.object(fix, "computed", return_value=texts), mock.patch("builtins.print"):
-            with self.assertRaises(SystemExit):
-                fix.write()
-
-    def test_a_stale_count_makes_fix_report_the_file(self):
-        real = (ROOT / "README.md").read_text(encoding="utf-8")
-        stale_text = re.sub(r"\*\*\d+ conformance", "**999 conformance", real, count=1)
-        original = Path.read_text
-
-        def fake(self, *a, **k):
-            return stale_text if self == ROOT / "README.md" else original(self, *a, **k)
-
-        with mock.patch.object(Path, "read_text", fake):
-            self.assertTrue(any("README.md" in p and "suite.py fix" in p for p in fix.stale()))
-
-
 class WordCounts(unittest.TestCase):
     def test_counts_are_rewritten_only_where_stated_and_idempotent(self):
         text = ("- `edge-cases/a`: pins x (1 words).\n- `edge-cases/b`: no count.\n"
@@ -100,72 +73,146 @@ class WordCounts(unittest.TestCase):
         self.assertEqual(out, text.replace("pins x (1 words)", "pins x (7 words)").replace("(2 words).\n- `edge-cases/d", "(9 words).\n- `edge-cases/d"))
         self.assertEqual(fix.apply_word_counts(out, counts), out)
 
-    def test_a_stale_count_in_the_committed_page_is_repaired(self):
-        page = (ROOT / "docs" / "grammars.md").read_text(encoding="utf-8")
-        wrong = page.replace("(42 words)", "(27 words)", 1)
-        self.assertNotEqual(wrong, page)
-        self.assertEqual(fix.apply_word_counts(wrong, fix.word_counts()), page)
-        self.assertEqual(fix.word_counts()["languages/suffixing-vowel-harmony"], 42)
-
-    def test_a_count_mismatch_makes_stale_name_the_page(self):
-        page_path = ROOT / "docs" / "grammars.md"
-        wrong = page_path.read_text(encoding="utf-8").replace("(42 words)", "(27 words)", 1)
-        original = Path.read_text
-
-        def fake(self, *a, **k):
-            return wrong if self == page_path else original(self, *a, **k)
-
-        with mock.patch.object(Path, "read_text", fake):
-            self.assertTrue(any("docs/grammars.md" in p and "suite.py fix" in p for p in fix.stale()))
-
     def test_prose_counts_mid_sentence_are_not_the_fixture_count(self):
         text = "- `edge-cases/a`: pins (3 words) of prose, then ends (4 words).\n"
         self.assertEqual(fix.apply_word_counts(text, {"edge-cases/a": 9}), "- `edge-cases/a`: pins (3 words) of prose, then ends (9 words).\n")
 
 
-class WitnessSentences(unittest.TestCase):
-    """The hand-written witness-count sentences are generated (issue #179): editing one makes fix report its file."""
-    CASES = (("docs/witnesses.md", r"only the \d+ test cases that carry one", "only the 7 test cases that carry one"),
-             ("docs/README.md", r"of the \d+ have a FieldWorks witness so far", "of the 99 have a FieldWorks witness so far"),
-             ("stress/README.md", r"so those \w+ are certified", "so those three are certified"),
-             ("stress/README.md", r"the other \d+ are not", "the other 99 are not"))
+class CommittedDocs(unittest.TestCase):
+    """What can be said of the real documents by reading them. Whether their numbers are current is `suite.py check`."""
 
-    def test_each_sentence_is_recomputed(self):
-        for path, pattern, wrong in self.CASES:
-            real = (ROOT / path).read_text(encoding="utf-8")
-            stale_text = re.sub(pattern, wrong, real, count=1, flags=re.S)
-            self.assertNotEqual(real, stale_text, (path, pattern))
-            original = Path.read_text
+    def test_every_count_site_matches_its_document(self):
+        for path in sorted({p for p, _, _ in fix.COUNT_SITES}):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            self.assertEqual(fix.apply_sites(path, text, defaultdict(int))[1], [])
 
-            def fake(self, *a, _path=path, _text=stale_text, **k):
-                return _text if self == ROOT / _path else original(self, *a, **k)
+    def test_suite_check_runs_the_stale_check(self):
+        self.assertIn("fix", [module for _, module in suite.CHECKS])
 
-            with mock.patch.object(Path, "read_text", fake):
-                self.assertTrue(any(p.startswith(path) and "suite.py fix" in p for p in fix.stale()), (path, pattern))
+
+# A made-up suite: 5 test cases (2 languages, 3 edge cases), all witnessed, and 6 stress ones, 2 witnessed. The documents
+# hold one sentence for every entry of fix.COUNT_SITES.
+LANGUAGES = ("languages/la", "languages/lb")
+EDGE_CASES = ("edge-cases/ea", "edge-cases/eb", "edge-cases/ec")
+STRESS = tuple(f"stress/edge-cases/s{c}" for c in "abcdef")
+WITNESSED = LANGUAGES + EDGE_CASES + STRESS[:2]
+GENERATING = "edge-cases/ea"  # 2 listed words plus the 6 strings of a and b up to length 2
+
+PAGES = {
+    "README.md": "**{conformance} conformance grammars** ({languages} languages, {edge_cases} edge cases) · "
+                 "**{stress} stress grammars** · **{witnesses} FieldWorks witnesses**\n",
+    "docs/what-it-is.md": "today that is **{conformance} test cases — {languages} under\n`languages/`, {edge_cases} under "
+                          "`edge-cases/` — holding {case_count} words in total**\nYAML is different ({word_lines}) because\n",
+    "docs/grammars.md": "The list has {conformance} test cases: {languages} languages and {edge_cases} edge cases.\n"
+                        "All {conformance} conformance and {stress} stress grammars are Hermit Crab grammars\n\n"
+                        "## Which engines run which grammars\n\n"
+                        "**{xample_conformance} conformance grammars and {xample_stress} stress grammars**\n\n"
+                        "## The test cases\n\n"
+                        "- `languages/la`: a ({words} words).\n- `languages/lb`: b.\n- `edge-cases/ea`: c ({generated} words).\n"
+                        "- `edge-cases/eb`: d.\n- `edge-cases/ec`: e.\n\n"
+                        "## Stress grammars\n\n"
+                        "The {stress} grammars under `stress/`\n"
+                        "grammars a FieldWorks project can produce. All {stress} are claims\n",
+    "docs/README.md": "| [../stress/README.md](../stress/README.md) | the {stress} stress grammars |\n"
+                      "stress/     {stress} timing\n"
+                      "The {stress} timing grammars in `stress/`\n"
+                      "Only {stress_witness_names} of the {stress} have a FieldWorks witness so far\n",
+    "stress/README.md": "These {stress} grammars are for timing\n"
+                        "All {stress} test cases are claims read from the loader, except {stress_witness_names}, which carry witnesses.\n"
+                        "**{stress_witnesses} of {stress} stress test cases carry a FieldWorks witness**\n"
+                        "so those {stress_witness_word} are certified, except that x; the other {stress_without_witness} are not.\n",
+    "docs/witnesses.md": "only the {witnesses} test cases that carry one are certified ({stress_witness_word} of them, "
+                         "{stress_witness_names}, are stress test cases; the other {stress_without_witness} stress test cases have none)\n",
+}
+VALUES = {"conformance": 5, "languages": 2, "edge_cases": 3, "stress": 6, "witnesses": 7, "case_count": 16, "word_lines": 10,
+          "stress_witnesses": 2, "stress_without_witness": 4, "stress_witness_names": "`sa` and `sb`", "stress_witness_word": "two",
+          "stress_witness_verb": "have a", "xample_conformance": 0, "xample_stress": 0}
+CURRENT = {path: page.format(**VALUES, words=2, generated=8) for path, page in PAGES.items()}
+OUTDATED = {path: page.format(**{**dict.fromkeys(VALUES, 99), "stress_witness_names": "`gone`", "stress_witness_word": "nine"},
+                              words=99, generated=99) for path, page in PAGES.items()}
+# The hand-written witness sentences (issue #179), each by a phrase of its document that a rewording would lose.
+REWORDINGS = (("docs/witnesses.md", "test cases that carry one"), ("docs/README.md", "have a FieldWorks witness so far"),
+              ("stress/README.md", "are certified, except that"), ("stress/README.md", "are not."))
+
+
+def stale_line(path):
+    return f"{path} has stale generated content; {fix.HINT}"
+
+
+class MadeUpTree(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for case in LANGUAGES + EDGE_CASES + STRESS:
+            words = "language: X\nwords:\n- word: xa\n- word: xb\n" if case not in STRESS else "language: X\nwords: []\n"
+            if case == GENERATING:
+                words += "generated_no_parse:\n- alphabet: [a, b]\n  max_length: 2\n  note: n\n"
+            # The rule keeps every grammar out of the XAmple subset.
+            self.put(f"{case}/grammar.xml", "<x><PhonologicalRule/></x>")
+            self.put(f"{case}/words.yaml", words)
+            if case in WITNESSED:
+                (self.root / case / "fieldworks").mkdir()
+        self.put_pages(CURRENT)
+
+    def put(self, path, text):
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(text, encoding="utf-8", newline="\n")
+
+    def put_pages(self, pages):
+        for path, text in pages.items():
+            self.put(path, text)
+
+    def pages(self):
+        return {path: (self.root / path).read_text(encoding="utf-8") for path in PAGES}
+
+    def test_values_are_counted_from_the_tree(self):
+        self.assertEqual(fix.values(self.root), VALUES)
+        counts = fix.word_counts(self.root)
+        self.assertEqual((counts["languages/la"], counts[GENERATING]), (2, 8))
+
+    def test_a_current_tree_has_nothing_stale(self):
+        self.assertEqual(fix.stale(self.root), [])
+
+    def test_a_stale_count_is_reported_with_its_file_and_the_hint(self):
+        for path, right, wrong in (("README.md", "**5 conformance", "**99 conformance"),
+                                   ("docs/grammars.md", "c (8 words)", "c (99 words)")):
+            self.assertIn(right, CURRENT[path])
+            self.put(path, CURRENT[path].replace(right, wrong))
+            self.assertEqual(fix.stale(self.root), [stale_line(path)])
+            self.put(path, CURRENT[path])
+
+    def test_every_count_and_witness_sentence_is_recomputed(self):
+        self.put_pages(OUTDATED)
+        self.assertEqual(fix.stale(self.root), [stale_line(path) for path in sorted(PAGES)])
+        self.assertEqual(fix.write(self.root), sorted(PAGES))
+        self.assertEqual(self.pages(), CURRENT)
 
     def test_a_reworded_sentence_fails_loudly(self):
         """If someone rewords a generated sentence, check reports the lost anchor and fix refuses to write; neither skips it."""
-        for path, pattern, _ in self.CASES:
-            real = (ROOT / path).read_text(encoding="utf-8")
-            match = re.search(pattern, real, flags=re.S)
-            self.assertTrue(match, (path, pattern))
-            reworded = real[:match.start()] + "REWORDED" + real[match.end():]
-            original = Path.read_text
+        for path, phrase in REWORDINGS:
+            self.assertIn(phrase, CURRENT[path])
+            pages = {**OUTDATED, path: OUTDATED[path].replace(phrase, "REWORDED")}
+            self.put_pages(pages)
+            self.assertTrue(any(p.startswith(path) and "no count site matches" in p for p in fix.stale(self.root)), (path, phrase))
+            with mock.patch("builtins.print"), self.assertRaises(SystemExit):
+                fix.write(self.root)
+            self.assertEqual(self.pages(), pages)
 
-            def fake(self, *a, _path=path, _text=reworded, **k):
-                return _text if self == ROOT / _path else original(self, *a, **k)
+    def test_fix_refuses_to_write_when_generation_has_problems(self):
+        texts = {"__problems__": ["x: bad row"], "README.md": "changed"}
+        with mock.patch.object(fix, "computed", return_value=texts), mock.patch("builtins.print"):
+            with self.assertRaises(SystemExit):
+                fix.write(self.root)
+        self.assertEqual(self.pages(), CURRENT)
 
-            with mock.patch.object(Path, "read_text", fake):
-                self.assertTrue(any(p.startswith(path) and "no count site matches" in p for p in fix.stale()), (path, pattern))
-                with mock.patch("builtins.print"), mock.patch.object(Path, "write_text") as wrote:
-                    with self.assertRaises(SystemExit):
-                        fix.write()
-                    wrote.assert_not_called()
 
-    def test_values_name_the_stress_witnesses(self):
-        vals = fix.values()
-        self.assertEqual(vals["stress_witnesses"], len(vals["stress_witness_names"].replace(" and ", ", ").split(", ")))
-        self.assertIn("`affix-edge-environments`", vals["stress_witness_names"])
+class CommandLine(unittest.TestCase):
+    def test_check_fails_with_the_hint_when_something_is_stale(self):
+        with mock.patch.object(fix, "stale", return_value=["README.md has stale generated content; " + fix.HINT]):
+            with mock.patch("builtins.print") as shown:
+                self.assertEqual(fix.main(), 1)
+        self.assertIn("python3 scripts/suite.py fix", "".join(str(c) for c in shown.call_args_list))
 
 
 if __name__ == "__main__":
