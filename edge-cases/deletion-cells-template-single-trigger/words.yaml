@@ -1,0 +1,213 @@
+# What this pins: a single deleted trigger segment is restored between affix-template slots only where the rest of the word can follow (fpc#285, sillsdev/PanGloss#1556).
+#
+# At most one deleted segment can stand between two surviving ones, unlike deletion-cells-template-triggers, so a parser that treats that shape specially is tested here.
+language: DeletionCellsTemplateSingleTrigger
+inspired_by:
+  - synthetic consonant-gradation triggers in template suffixes (not modeling any real language)
+sources:
+  - https://github.com/sillsdev/fieldworks-parser-conformance/issues/285
+  - https://github.com/sillsdev/PanGloss/issues/1556
+requires: [phonology]
+words:
+- word: "pa"
+  note: "Control: bare root."
+  parses:
+  - signature: "PA|pa"
+    rules: [prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "pi"
+  note: "Restored trigger; PA raised to i before the deleted q."
+  parses:
+  - signature: "PA+GEN|pi+?"
+    rules: [mGEN, prDelQW, prRaise]
+  - signature: "PI+GEN|pi+?"
+    rules: [mGEN, prDelQW, prRaise]
+  - signature: "PI|pi"
+    rules: [prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pii"
+  note: "Trigger between root and suffix."
+  parses:
+  - signature: "PA+GEN+PL|pi+?+?i"
+    rules: [mGEN, mPL, prDelQW, prRaise]
+  - signature: "PI+GEN+PL|pi+?+?i"
+    rules: [mGEN, mPL, prDelQW, prRaise]
+  - signature: "PI+PL|pi+?i"
+    rules: [mPL, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pai"
+  note: "Control."
+  parses:
+  - signature: "PA+PL|pa+?i"
+    rules: [mPL, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "paa"
+  note: "The deleted w is first in its suffix."
+  parses:
+  - signature: "PA+ILL|pa+?a"
+    rules: [mILL, prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pia"
+  note: "The deleted w is first in its suffix."
+  parses:
+  - signature: "PI+ILL|pi+?a"
+    rules: [mILL, prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pita"
+  note: "LOC q raises a before it and deletes."
+  parses:
+  - signature: "PA+LOC|pi+?ta"
+    rules: [mLOC, prDelQW, prRaise]
+  - signature: "PI+LOC|pi+?ta"
+    rules: [mLOC, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pati"
+  note: "Control: a suffix with no trigger."
+  parses:
+  - signature: "PA+ESS|pa+?ti"
+    rules: [mESS, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "piti"
+  note: "Control: a suffix with no trigger."
+  parses:
+  - signature: "PI+ESS|pi+?ti"
+    rules: [mESS, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "paai"
+  note: "Two slots filled."
+  parses:
+  - signature: "PA+ILL+PL|pa+?a+?i"
+    rules: [mILL, mPL, prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pitai"
+  note: "Trigger in the first slot, suffix after it."
+  parses:
+  - signature: "PA+LOC+PL|pi+?ta+?i"
+    rules: [mLOC, mPL, prDelQW, prRaise]
+  - signature: "PI+LOC+PL|pi+?ta+?i"
+    rules: [mLOC, mPL, prDelQW, prRaise]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pak"
+  note: "Word-final restored trigger."
+  parses:
+  - signature: "PAK+GEN|pak+?"
+    rules: [mGEN, prDelQW]
+  - signature: "PAK|pak"
+    rules: [prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "paki"
+  note: "Trigger between root and suffix."
+  parses:
+  - signature: "PAK+GEN+PL|pak+?+?i"
+    rules: [mGEN, mPL, prDelQW, prStop]
+  - signature: "PAK+PL|pak+?i"
+    rules: [mPL, prDelQW, prStop]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "pakta"
+  note: "The q is not next to a, so nothing raises."
+  parses:
+  - signature: "PAK+LOC|pak+?ta"
+    rules: [mLOC, prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "papa"
+  note: "k becomes p only before the restored w."
+  parses:
+  - signature: "PAK+ILL|pap+?a"
+    rules: [mILL, prDelQW, prStop]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "tik"
+  note: "Word-final restored trigger."
+  parses:
+  - signature: "TIK+GEN|tik+?"
+    rules: [mGEN, prDelQW]
+  - signature: "TIK|tik"
+    rules: [prDelQW]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "tipa"
+  note: "k becomes p before the restored w."
+  parses:
+  - signature: "TIK+ILL|tip+?a"
+    rules: [mILL, prDelQW, prStop]
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots"
+- word: "paka"
+  note: "PAK+ILL surfaces as papa: k must become p before the deleted w."
+  expect_fail: true
+  exercises:
+  - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+- word: "pata"
+  note: "a before q must be i."
+  expect_fail: true
+  exercises:
+  - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+- word: "paqi"
+  note: "A trigger never surfaces."
+  expect_fail: true
+  exercises:
+  - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+- word: "pakwu"
+  note: "w deletes everywhere, so it never surfaces."
+  expect_fail: true
+  exercises:
+  - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+- word: "pau"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "piu"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "paau"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "paku"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "papu"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "tiku"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "tipu"
+  note: "No suffix supplies u; with the suffix wu of deletion-cells-template-triggers it parses."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "pikta"
+  note: "No root pik, and k survives only where no w follows."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
+- word: "pakau"
+  note: "No suffix supplies u."
+  expect_fail: true
+  exercises:
+  - "Affix template slots (obligatory/disjunctive/ordering)"
