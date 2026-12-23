@@ -39,7 +39,7 @@ words. `--roundtrip --del-reapps N` also parses every generated word with the en
 
 `--group-by REGEX` enumerates per group, the key being regex group 1 applied to a root's id or a rule's name (no
 match gives the empty key), and pools the output. It is a pure optimisation, valid only when the groups are disjoint
-cells (as `scripts/cellmerge.py` builds them: absorbed cells carry an `_suffix` on ids and names): without it a
+cells (built as the building-grammars skill, maintaining.md, says: absorbed cells carry an `_suffix` on ids and names): without it a
 grammar of many cells enumerates every cross-cell combination. The template-and-free refusal applies per group.
 
 ## Private members

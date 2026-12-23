@@ -45,7 +45,7 @@ own copy; none of these files is read from a checkout of this repository.
 ## Tools outside the checks
 
 `tools/generation-truth/` is a C# tool that prints every reading a grammar generates, the source of `intended` answers
-for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it: it needs a machine
+for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it, but CI does: it needs a machine
 checkout (`MACHINE_DIR=... python3 tools/generation-truth/test.py`). Delete its `obj` and `bin` before committing.
 
 `tools/hc-project/` projects a FieldWorks witness to HermitCrab XML on Linux with the vendored HCLoader (README there,

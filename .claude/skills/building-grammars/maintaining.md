@@ -54,7 +54,7 @@ them. Read the grammars, not a line count.
 A cell is a member's grammar with every name moved so that no segment, class, rule or word of one cell is
 visible to another:
 
-- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; the pool in `scripts/cellmerge.py` is, in order, the ASCII letters, Latin-1 (U+00E0-U+00FF), Greek (U+03B1-U+03C9), Cyrillic (U+0430-U+0448), Latin Extended-A (U+0100-U+017F) and Armenian (U+0561-U+0586), 206 lower-case and 204 upper-case letters, leaving out letters that fold into another (dotless i, long s); when it runs out the script stops and says which cell, the pool size and how many letters the members already use).
+- **Letters.** Cell 1 keeps its letters; each later cell takes letters used by no member (a letter map per cell; take letters in this order: the ASCII letters, Latin-1 (U+00E0-U+00FF), Greek (U+03B1-U+03C9), Cyrillic (U+0430-U+0448), Latin Extended-A (U+0100-U+017F) and Armenian (U+0561-U+0586), 206 lower-case and 204 upper-case letters, leaving out letters that fold into another (dotless i, long s)).
   Map the words' input and the surface part of each expected signature with it. Words that share letters would be
   parsed by every cell's roots and the results would multiply.
 - **Ids.** The survivor's cell keeps its XML ids, rule ids and `MorphemeId`s unchanged, so its signatures do not
@@ -70,21 +70,16 @@ visible to another:
   test case.
 - **Words and notes.** Prefix each word's `note` with `[cell <name>]`; each word keeps its own behaviour label.
   The README carries the cell table (cell, former test case, what differs, letter map).
+- **Generated no-parse words.** Carry each member's `generated_no_parse` rules into the merged words.yaml, mapping each
+  `alphabet` with that cell's letter map and prefixing its `note` with `[cell <name>]`. No check notices a dropped rule.
+- **Do not merge** members whose `morpher` settings differ (a grammar runs with one set), whose `variants:` differ in name,
+  order or settings, or whose MPR groups of one name differ in `matchType`, `outputType` or `isActive`. Members with the
+  same variants merge them by name, each merged variant holding every cell's mapped words in cell order.
 - **Proof.** Replay is the check in step 4; no word of one cell may parse in another.
 
-`python3 scripts/cellmerge.py SUITE OUTDIR LANGNAME survivor:cell member:cell ...` writes the merged `grammar.xml`,
-`words.yaml` and a `cellmap.json` into OUTDIR (it changes nothing else). It maps letters per cell, keeps the
-survivor's ids and suffixes the absorbed cells' ids as above, joins the MPR groups of one name into one group (it stops
-when the groups of one name differ in `matchType`, `outputType` or `isActive`), merges boundaries by representation (a table keeps one definition per representation: an absorbed cell's boundary that spells the
-host's is mapped to the host boundary and every reference rewritten; one with a new representation stays its own boundary; it stops when
-a boundary shares only part of its representations with a host boundary, and when the merged table spells one representation twice; there is no
-switch to keep a repeat, see `check_boundaries.py`) and strata, gives each cell its own `HeadFeatures` and
-`FootFeatures` (ids and names suffixed, one container in the merged grammar), creates `PhonologicalRuleDefinitions`,
-`NaturalClasses` and `StemNames` in the survivor when only an absorbed cell has them, renames only the attributes the DTD
-declares as `ID`, `IDREF` or `IDREFS` (so `matchType="any"` survives a cell with an element whose id is `any`), carries `blocked_by`, `neutralizes`
-and `generated_no_parse`, and adds the `cell` feature (named `outercell` when the survivor already has a `cell`
-feature from an earlier merge). A member may itself be a merged grammar: its ids stay as they are when it is the survivor and get the new suffix when it is absorbed. Members with `variants:` merge them by name, each merged variant holding every cell's mapped words in cell order; it stops when the members' variants differ in name, order or settings. It stops, naming the cell and the settings, when members' `morpher` settings differ (a grammar runs with one set; a different setting is a `variants:` run). It does not write the README,
-`renames.tsv` or the tier table, and the results still come from `--propose` (step 4).
+Build the cells by hand with these rules. A script that did it, `scripts/cellmerge.py`, was removed once the merge waves
+were done (fpc#253); for another large wave, restore it and its tests with
+`git checkout 6bc5f5d5be3a9133e6ab2faa9a56a3bce1464099 -- scripts/cellmerge.py scripts/test_cellmerge.py`.
 
 ## Retire
 
