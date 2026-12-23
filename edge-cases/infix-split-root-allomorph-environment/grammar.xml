@@ -461,6 +461,7 @@
           <FeatureValue feature="outercell" symbolValues="outercell_selfcompound"/>
         </SegmentDefinition>
       </SegmentDefinitions>
+    <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny">
@@ -635,6 +636,9 @@
                 </NonHeadMorphologicalInput>
                 <MorphologicalOutput>
                   <CopyFromInput index="nh_compound"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
                   <CopyFromInput index="hd_compound"/>
                 </MorphologicalOutput>
               </CompoundingSubrule>
@@ -964,6 +968,9 @@
                 </NonHeadMorphologicalInput>
                 <MorphologicalOutput>
                   <CopyFromInput index="hd_selfcompound"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
                   <CopyFromInput index="nh_selfcompound"/>
                 </MorphologicalOutput>
               </CompoundingSubrule>
