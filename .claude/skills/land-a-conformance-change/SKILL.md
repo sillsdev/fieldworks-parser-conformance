@@ -96,8 +96,8 @@ Step 4 is why the order is suite first: machine's CI needs S1 to exist on the su
 
 `reference.commit` names the machine commit the rows come from (it may be an unmerged PR stack, ADR 0003). The
 `reference-engine` job in `.github/workflows/checks.yml` builds `hc-conformance` at it and runs the self-check, the
-stress self-check and `--check-manifest` against every suite PR, so a row the reference rejects cannot land. It does not
-run Machine's gate tests (section 4). A word the reference gets wrong or an unmerged fix is a `status.yaml` row of kind
+stress self-check and `--check-manifest` against every suite PR, so a row the reference rejects cannot land. It
+also runs Machine's gate tests (section 4). A word the reference gets wrong or an unmerged fix is a `status.yaml` row of kind
 `reference-defect` (with `intended`) or `pending-upstream` (ADR 0001, 0007, 0011); the runner reports a satisfied row.
 When the upstream fix merges, a follow-up suite PR re-points `reference.commit` to a build that has it and retires the row
 (the rows' `ref` shows `closed` in `python3 scripts/suite.py status` until then).
@@ -153,6 +153,8 @@ HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.Herm
 - Build the runner and run the gate tests from the machine commit named in `reference.commit` (detached), the tree the
   `reference-engine` job builds (101 tests at the reference, all passing; do not land on a failure). CI runs 100: it leaves
   out `EveryConformanceFixturePassesSelfCheck`, which repeats the runner's own pass over the suite.
+  Build each `reference.commit` once, in one checkout, and use it for every task and review (`HC_CONFORMANCE_SUITE` names
+  the suite to check). CI caches its build the same way.
   Do not use a machine pull request head: they lag the loader changes the fixtures need. These tests check shape
   producibility, `exercises:` labels, `blocked_by` rule ids and rule attribution, none of which the scripts see, and the pin
   in `conformance.commit` hides a failure until someone bumps it. A failure that is the test's expectation going stale, not

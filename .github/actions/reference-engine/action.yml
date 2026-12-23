@@ -30,6 +30,7 @@ runs:
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
+        rm -rf "$RUNNER_TEMP/machine" # whatever a failed restore left
         git init "$RUNNER_TEMP/machine"
         git -C "$RUNNER_TEMP/machine" fetch --depth 1 https://github.com/sillsdev/machine.git "${{ steps.ref.outputs.sha }}"
         git -C "$RUNNER_TEMP/machine" checkout --detach FETCH_HEAD
