@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- Deleted triggers recovered across template slots (fpc#285). Cells A (nouns) and C (verbs) share three rules; cell B has its own letters. -->
+<HermitCrabInput>
+  <Language>
+    <Name>DeletionCellsTemplateTriggers</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN"><Name>noun</Name></PartOfSpeech>
+      <PartOfSpeech id="posB"><Name>nounB</Name></PartOfSpeech>
+      <PartOfSpeech id="posV"><Name>verb</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="table1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="s_a"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_i"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_k"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_p"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_t"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_u"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_q"><Representations><Representation>q</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_w"><Representations><Representation>w</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_e"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_m"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_y"><Representations><Representation>y</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="s_z"><Representations><Representation>z</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <SegmentNaturalClass id="ncQW"><Name>QW</Name><Segment segment="s_q"/><Segment segment="s_w"/></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncYZ"><Name>YZ</Name><Segment segment="s_y"/><Segment segment="s_z"/></SegmentNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prRaise">
+        <Name>a raises to i before q</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_a"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_i"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="s_q"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prStop">
+        <Name>k becomes p before w</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_k"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_p"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="s_w"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prDelQW">
+        <Name>q and w delete</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncQW"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput/></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prDelE">
+        <Name>e deletes before y</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_e"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput/><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="s_y"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prDelYZ">
+        <Name>y and z delete</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncYZ"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput/></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" phonologicalRules="prRaise prStop prDelQW prDelE prDelYZ">
+        <Name>Morphology</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mGEN" requiredPartsOfSpeech="posN">
+            <Name>GEN</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mGEN">
+                <MorphologicalInput><PhoneticSequence id="st_mGEN"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mGEN"/><InsertSegments><PhoneticShape>+q</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>GEN</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mLOC" requiredPartsOfSpeech="posN">
+            <Name>LOC</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mLOC">
+                <MorphologicalInput><PhoneticSequence id="st_mLOC"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mLOC"/><InsertSegments><PhoneticShape>+qta</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>LOC</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mILL" requiredPartsOfSpeech="posN">
+            <Name>ILL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mILL">
+                <MorphologicalInput><PhoneticSequence id="st_mILL"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mILL"/><InsertSegments><PhoneticShape>+wa</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ILL</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mESS" requiredPartsOfSpeech="posN">
+            <Name>ESS</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mESS">
+                <MorphologicalInput><PhoneticSequence id="st_mESS"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mESS"/><InsertSegments><PhoneticShape>+ti</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ESS</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mP1" requiredPartsOfSpeech="posN">
+            <Name>P1</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mP1">
+                <MorphologicalInput><PhoneticSequence id="st_mP1"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mP1"/><InsertSegments><PhoneticShape>+wu</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>P1</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mPL" requiredPartsOfSpeech="posN">
+            <Name>PL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mPL">
+                <MorphologicalInput><PhoneticSequence id="st_mPL"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mPL"/><InsertSegments><PhoneticShape>+i</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PL</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mZE" requiredPartsOfSpeech="posB">
+            <Name>ZE</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mZE">
+                <MorphologicalInput><PhoneticSequence id="st_mZE"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mZE"/><InsertSegments><PhoneticShape>+ze</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>ZE</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mYM" requiredPartsOfSpeech="posB">
+            <Name>YM</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mYM">
+                <MorphologicalInput><PhoneticSequence id="st_mYM"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mYM"/><InsertSegments><PhoneticShape>+ym</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>YM</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mPST" requiredPartsOfSpeech="posV">
+            <Name>PST</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mPST">
+                <MorphologicalInput><PhoneticSequence id="st_mPST"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mPST"/><InsertSegments><PhoneticShape>+q</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PST</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mNPST" requiredPartsOfSpeech="posV">
+            <Name>NPST</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mNPST">
+                <MorphologicalInput><PhoneticSequence id="st_mNPST"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mNPST"/><InsertSegments><PhoneticShape>+i</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>NPST</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mPRF" requiredPartsOfSpeech="posV">
+            <Name>PRF</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mPRF">
+                <MorphologicalInput><PhoneticSequence id="st_mPRF"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mPRF"/><InsertSegments><PhoneticShape>+kiq</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PRF</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="m3SG" requiredPartsOfSpeech="posV">
+            <Name>3SG</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_m3SG">
+                <MorphologicalInput><PhoneticSequence id="st_m3SG"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_m3SG"/><InsertSegments><PhoneticShape>+wu</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>3SG</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="m3PL" requiredPartsOfSpeech="posV">
+            <Name>3PL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_m3PL">
+                <MorphologicalInput><PhoneticSequence id="st_m3PL"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_m3PL"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>3PL</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mIMP" requiredPartsOfSpeech="posV">
+            <Name>IMP</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mIMP">
+                <MorphologicalInput><PhoneticSequence id="st_mIMP"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mIMP"/><InsertSegments><PhoneticShape>+q</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IMP</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posN" final="true"><Name>templateA</Name><Slot optional="true" morphologicalRules="mGEN mLOC mILL mESS"><Name>A1</Name></Slot><Slot optional="true" morphologicalRules="mP1 mPL"><Name>A2</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posB" final="true"><Name>templateB</Name><Slot optional="true" morphologicalRules="mZE"><Name>B1</Name></Slot><Slot optional="true" morphologicalRules="mYM"><Name>B2</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posV" final="true"><Name>templateC</Name><Slot optional="false" morphologicalRules="mPST mNPST mPRF"><Name>C1</Name></Slot><Slot optional="false" morphologicalRules="m3SG m3PL mIMP"><Name>C2</Name></Slot></AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <LexicalEntry id="e_PA" partOfSpeech="posN"><Allomorphs><Allomorph id="a_PA"><PhoneticShape>pa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>PA</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_PI" partOfSpeech="posN"><Allomorphs><Allomorph id="a_PI"><PhoneticShape>pi</PhoneticShape></Allomorph></Allomorphs><MorphemeId>PI</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_PAK" partOfSpeech="posN"><Allomorphs><Allomorph id="a_PAK"><PhoneticShape>pak</PhoneticShape></Allomorph></Allomorphs><MorphemeId>PAK</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_TIK" partOfSpeech="posN"><Allomorphs><Allomorph id="a_TIK"><PhoneticShape>tik</PhoneticShape></Allomorph></Allomorphs><MorphemeId>TIK</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_E" partOfSpeech="posB"><Allomorphs><Allomorph id="a_E"><PhoneticShape>e</PhoneticShape></Allomorph></Allomorphs><MorphemeId>E</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_ME" partOfSpeech="posB"><Allomorphs><Allomorph id="a_ME"><PhoneticShape>me</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ME</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_TU" partOfSpeech="posV"><Allomorphs><Allomorph id="a_TU"><PhoneticShape>tu</PhoneticShape></Allomorph></Allomorphs><MorphemeId>TU</MorphemeId></LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered">
+        <Name>Surface</Name>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

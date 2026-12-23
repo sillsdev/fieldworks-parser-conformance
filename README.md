@@ -3,7 +3,7 @@
 **One suite of grammars, words and expected parses, so every FieldWorks parser engine gives the same answers.**
 A linguist's project should parse a word the same way whichever engine runs it. This suite checks that it does.
 
-**143 conformance grammars** (6 languages, 137 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
+**144 conformance grammars** (6 languages, 138 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
 
 ## Who uses it
 
