@@ -18,7 +18,7 @@ Each cell has its own part of speech, so the cells do not mix. A and C share thr
 
 Roots: `pa`, `pi`, `pak`, `tik` (A), `e`, `me` (B), `tu` (C).
 
-A word's `signature` shape keeps the `+` boundaries, and a deleted segment that analysis restored shows as `?`. `pa`, `e` and `me` are controls whose trace still lists the deletion rules.
+In a word's `signature` each `+` boundary is written `+?`, and a deleted segment does not appear. `pa`, `e` and `me` are controls whose trace still lists the deletion rules.
 
 ## Producibility
 

@@ -2,9 +2,9 @@
 
 At most one deleted trigger sound has to be restored between two affix-template slots (fpc#285, sillsdev/PanGloss#1556). All forms are invented.
 
-## Admission (rung 4, grammar-wide)
+## Admission (a separate grammar beside its sibling)
 
-This is cell A of `deletion-cells-template-triggers` without the suffix `wu`. The need is a whole grammar in which two deleted triggers can never meet in one place. In that grammar they can (`q` then `wu`), and a PanGloss speed filter then switches itself off for the whole grammar, so its words test the switch-off and never the filter. Adding `wu`, or cell B or C, here would do the same. Do not add them.
+None of the rung-4 reasons names this case exactly; the nearest is grammar-wide, because the condition belongs to the whole grammar and not to a word or a cell. This is cell A of `deletion-cells-template-triggers` without the suffix `wu`. The need is a whole grammar in which two deleted triggers can never meet in one place. In that grammar they can (`q` then `wu`), and, as the PanGloss lead reports, a PanGloss speed filter then switches itself off for the whole grammar, so its words test the switch-off and never the filter. Adding `wu`, or cell B or C, here would do the same. Do not add them.
 
 ## Rules, template and roots
 
@@ -12,11 +12,22 @@ This is cell A of `deletion-cells-template-triggers` without the suffix `wu`. Th
 - Two optional slots: GEN `q`, LOC `qta`, ILL `wa`, ESS `ti`; then PL `i`.
 - Roots: `pa`, `pi`, `pak`, `tik`.
 
-A deleted segment that analysis restored shows as `?` in a word's `signature`. `u` stays in the character table so that `pau`, `papu` and the like are no-parse words and not bad input.
+In a word's `signature` each `+` boundary is written `+?`, and a deleted segment does not appear. `u` stays in the character table so that `pau`, `papu` and the like are no-parse words and not bad input.
 
 ## Expected results
 
 Every row is what `tools/generation-truth` generates from the grammar. With `--roundtrip --del-reapps 0` the reference finds all 40 generated readings, and here that does not depend on any unrelated rule (compare the Interaction section of `deletion-cells-template-triggers`).
+
+## Mutation
+
+Each row is `hc-conformance --propose` at `reference.commit` with one change to the grammar. Words that change only in their `rules` list are left out.
+
+| Change | Words whose answer changes |
+|---|---|
+| drop `a -> i` | `pa`, `pi`, `pii`, `pai`, `pita`, `pitai`, `pata` |
+| drop `k -> p` | `papa`, `tipa`, `paka` |
+| keep `q`, `w` | `pi`, `pii`, `paa`, `pia`, `pita`, `paai`, `pitai`, `pak`, `paki`, `pakta`, `papa`, `tik`, `tipa` |
+| make the first slot required | `pa`, `pi`, `pii`, `pai`, `pak`, `paki`, `tik` |
 
 ## Producibility
 
