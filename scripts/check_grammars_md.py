@@ -102,14 +102,14 @@ def xample_features_and_rules(grammar: Path) -> tuple:
     return features, rules
 
 
-def xample_subset(directories: list) -> dict:
+def xample_subset(directories: list, root: Path = ROOT) -> dict:
     """fixture id -> needs morpher-settings, for every grammar in the XAmple subset."""
     subset = {}
     for d in directories:
         features, rules = xample_features_and_rules(d / "grammar.xml")
         if not features and not rules:
             words = (d / "words.yaml").read_text(encoding="utf-8-sig")
-            subset[fixture_id(d)] = re.search(r"^morpher:", words, re.M) is not None
+            subset[fixture_id(d, root)] = re.search(r"^morpher:", words, re.M) is not None
     return subset
 
 
