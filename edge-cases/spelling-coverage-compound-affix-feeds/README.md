@@ -32,7 +32,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. A compound and both a prefix and a suffix rule in one stratum: the compound `cr1` joins head and non-head with the `+` boundary between them, `PRE` writes `s` before a verb and `SUF` writes `i` after one, all in one unordered stratum.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets. A typed `+` parses as the compound it joins (`a+p`).
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -66,7 +66,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. One compound `cr1` and one free prefix `PRE` (writes `s` before a verb) in an unordered stratum. The rows show where C# lets the prefix apply relative to the compounding.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -83,7 +83,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. One compound `cr1` and one free suffix `SUF` (writes `i` after a verb) in an unordered stratum. The rows show where C# lets the suffix apply relative to the compounding.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -299,7 +299,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. The two compounding rules of `multirule` (head-first `cr1` and non-head-first `cr2`) together with the free prefix `PRE` (writes `s`) and suffix `SUF` (writes `i`).
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -316,7 +316,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. Two compounding rules in one stratum: `cr1` joins head then non-head with a null boundary insertion (`^0`), `cr2` joins non-head then head. The stem cap is the default of two.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -354,7 +354,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. The `template-feeds` grammar plus a free suffix `DSUF` (writes `e`) listed in the stratum beside the compound. The rows show how C# combines the free suffix, the compounding and the template affixes.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -390,7 +390,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 Synthetic grammar with two verb roots `x` and `y`, aliased vowels and no phonological rules. One compound `cr1` listed in the stratum, and a prefix `TPRE` and suffix `TSUF` reachable only through the slots of one affix template for verbs. The rows show how C# lets the template affixes combine with the compounding.
 
-Every word over the grammar's symbols up to the length shown in `words.yaml` is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
+Every word over the grammar's symbols other than the `+` boundary, up to the length shown in `words.yaml`, is listed, with the analyses C# HermitCrab returns for it (an empty list means no analysis), so the rows pin which spellings parse and how many analyses each gets.
 
 Source: sillsdev/PanGloss pull request 355. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 

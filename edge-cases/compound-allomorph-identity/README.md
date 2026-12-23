@@ -46,7 +46,7 @@ Each cell's own rationale, as it stood before the merge. Ids and letters in them
 
 ##### Two allomorphs of one entry under ordinary compounding
 
-One lexical entry has two root allomorphs and a copy/copy non-recursive compounding rule. Reusing one allomorph (`aa`, `pp`) is the single identity `[m]`; using both (`ap`, `pa`) is `[m, m]`. The structural neighbors (`aaa`, an explicit boundary) are rejected.
+One lexical entry has two root allomorphs and a copy/copy non-recursive compounding rule. Reusing one allomorph (`aa`, `pp`) is the single identity `[m]`; using both (`ap`, `pa`) is `[m, m]`. The structural neighbors (`aaa`, an explicit `^0`) are rejected. A typed `+` parses as the compound it joins (`a+p`).
 
 Synthetic forms. Source: sillsdev/PanGloss pull request 353. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
