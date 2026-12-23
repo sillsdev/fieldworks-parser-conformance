@@ -168,6 +168,30 @@ class Report(unittest.TestCase):
         self.assertEqual((strict, plain), (1, 0))
         self.assertTrue(any("no such variant" in str(c.args[0]) for c in out.call_args_list))
 
+    def test_each_upstream_ref_is_asked_once_and_every_row_gets_its_own_answer(self):
+        def row(case, ref, **more):
+            return {"case": case, "kind": "pending-upstream", "ref": ref, "ref_type": "issue", "affects": "engine", "reason": "r", **more}
+
+        head = {"ref_type": "pr", "head": "a" * 40}
+        rows = [row("edge-cases/a", "o/r#1"), row("edge-cases/b", "o/r#2"), row("edge-cases/c", "o/r#1"),
+                row("edge-cases/d", "o/r#1", affects="loader"), row("edge-cases/e", "o/r#1", **head),
+                row("edge-cases/f", "o/r#1", **{**head, "head": "b" * 40})]
+        asked = []
+
+        def resolver(e, _):
+            asked.append((e["ref"], e["kind"], e["head"], e["affects"]))
+            return ("issue-closed", "closed") if e["ref"] == "o/r#1" and e["kind"] == "issue" and e["affects"] == "engine" else ("pending", "open")
+
+        with mock.patch("builtins.print") as out:
+            code = exceptions.report(strict=True, rows=rows, resolver=resolver, check=lambda: [])
+        text = "\n".join(str(c.args[0]) for c in out.call_args_list)
+        self.assertEqual(code, 1)
+        self.assertEqual(len(asked), 5)
+        self.assertEqual(len(set(asked)), 5)
+        closed, pending = text.split("PENDING", 1)
+        for case, where in zip("abcdef", (closed, pending, closed, pending, pending, pending)):
+            self.assertIn(f"edge-cases/{case}:", where)
+
     def test_strict_fails_loudly_on_an_unreadable_github_ref(self):
         rows = [{"case": "edge-cases/x", "word": "w", "kind": "reference-defect", "ref": "sillsdev/machine#1",
                  "ref_type": "issue", "affects": "engine", "reason": "r"}]

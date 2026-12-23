@@ -17,6 +17,11 @@ class RunChecks(unittest.TestCase):
                 self.assertEqual(suite.run_checks(), 0 if failing is None else 1, failing)
             self.assertEqual(called, names)
 
+    def test_the_check_command_returns_what_the_checks_return(self):
+        for code in (0, 1):
+            with mock.patch.object(suite, "run_checks", return_value=code):
+                self.assertEqual(suite.main(["check"]), code)
+
 
 if __name__ == "__main__":
     unittest.main()
