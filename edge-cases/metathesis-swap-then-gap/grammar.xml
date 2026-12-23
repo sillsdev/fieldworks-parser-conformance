@@ -134,6 +134,12 @@
           <Symbol id="xU_feed">U</Symbol>
           <Symbol id="xI_feed">I</Symbol>
           <Symbol id="xE_feed">E</Symbol>
+            <Symbol id="xS_feed">S</Symbol>
+            <Symbol id="xZ_feed">Z</Symbol>
+            <Symbol id="xD_feed">D</Symbol>
+            <Symbol id="xH_feed">H</Symbol>
+            <Symbol id="xT_feed">T</Symbol>
+            <Symbol id="xA_feed">A</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -369,6 +375,48 @@
           <FeatureValue feature="x_feed" symbolValues="xE_feed"/>
           <FeatureValue feature="cell" symbolValues="cell_feed"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cSr_feed">
+          <Representations>
+            <Representation>š</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xS_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cZr_feed">
+          <Representations>
+            <Representation>ž</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xZ_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cDr_feed">
+          <Representations>
+            <Representation>đ</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xD_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cHr_feed">
+          <Representations>
+            <Representation>ħ</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xH_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cTr_feed">
+          <Representations>
+            <Representation>ŧ</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xT_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cAr_feed">
+          <Representations>
+            <Representation>ā</Representation>
+          </Representations>
+          <FeatureValue feature="x_feed" symbolValues="xA_feed"/>
+          <FeatureValue feature="cell" symbolValues="cell_feed"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -421,6 +469,9 @@
         <Segment segment="cC_feed"/>
         <Segment segment="cM_feed"/>
         <Segment segment="cN_feed"/>
+        <Segment segment="cSr_feed"/>
+        <Segment segment="cDr_feed"/>
+        <Segment segment="cHr_feed"/>
       </SegmentNaturalClass>
       <SegmentNaturalClass id="ncOnset_feed">
         <Name>Onset_feed</Name>
@@ -665,6 +716,80 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="pz_feed">
+        <Name>pz_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cSr_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+              <Segment segment="cZr_feed"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cAr_feed"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pg_feed">
+        <Name>pg_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cDr_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence/>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cAr_feed"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="pt_feed">
+        <Name>pt_feed</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cHr_feed"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+              <Segment segment="cTr_feed"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate finalBoundaryCondition="true">
+                  <PhoneticSequence/>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
       <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="mrUSuffix_pos" phonologicalRules="mrComplexMeta_pos">
@@ -718,7 +843,7 @@
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied C_feed M_feed N_feed Y_feed" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos pm_feed pc_feed pd_feed pe_feed">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied C_feed M_feed N_feed Y_feed S_feed D_feed H_feed" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos pm_feed pc_feed pd_feed pe_feed pz_feed pg_feed pt_feed">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
@@ -910,6 +1035,69 @@
             </MorphologicalSubrules>
             <MorphemeId>Y_feed</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="S_feed" requiredPartsOfSpeech="v_feed">
+            <Name>S_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="S_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="S_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>š+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="S_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>S_feed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="D_feed" requiredPartsOfSpeech="v_feed">
+            <Name>D_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="D_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="D_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>đ+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="D_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>D_feed</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="H_feed" requiredPartsOfSpeech="v_feed">
+            <Name>H_feed</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="H_feed0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="H_feedS">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="any_feed"/>
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments>
+                    <PhoneticShape>ħ+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="H_feedS"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>H_feed</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="r0" partOfSpeech="v">
@@ -1065,6 +1253,38 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>IC_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="YA_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="YA_feeda">
+                <PhoneticShape>yā</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>YA_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="SYA_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="SYA_feeda">
+                <PhoneticShape>šyā</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>SYA_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="DYA_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="DYA_feeda">
+                <PhoneticShape>đyā</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>DYA_feed</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="HYA_feed" partOfSpeech="v_feed">
+            <Allomorphs>
+              <Allomorph id="HYA_feeda">
+                <PhoneticShape>ħyā</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>HYA_feed</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

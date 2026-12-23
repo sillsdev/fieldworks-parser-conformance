@@ -30,15 +30,18 @@ This test case holds 5 cells in one grammar (cell `feed` added for fpc#232; the 
 | `restored` | `edge-cases/metathesis-middle-context-restored-optional` | a three-node metathesis (`s t a -> a t s`) whose middle segment t a deletion restores as an optional node; the reference joins the optional p that pd restores to a switch and cannot parse asa or +asa, which its own GenerateWords produces from R0 and PRE+R0 (sillsdev/machine#649; the #619 fix alone does not change it). | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
 | `emptied` | `edge-cases/metathesis-middle-context-emptied-edges` | a metathesis with a middle segment between the switches, which the reference's analysis keeps since sillsdev/machine#620, so it parses the four words it generates (they had no parse while analysis dropped the middle context, #619; PanGloss#388). | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
 | `pos` | `edge-cases/pos-scoped-deletion-blocks-metathesis` | a part-of-speech-gated deletion in a later stratum (3 strata in all) whose analysis restores an optional `h`, so the metathesis rules of the earlier strata cannot undo their swaps in `wzr`, `vz+r` and `vzr` (sillsdev/machine#649; sillsdev/machine#520, PanGloss#28); 7 words. | `a`→`o`, `h`→`q`, `i`→`r`, `m`→`v`, `n`→`w`, `p`→`x`, `u`→`z` |
-| `feed` | fpc#232 | a metathesis across a morph boundary, then a rewrite rule that changes, deletes or is conditioned by the moved segment (left environment); 10 words. | own letters `c ç m n y u i e` |
+| `feed` | fpc#232 | a metathesis across a morph boundary, then rewrite rules that change, delete or are conditioned by the moved segment (left or right environment); 17 words. | own letters `c ç m n y u i e š ž đ ħ ŧ ā` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 4 + 6 + 7 = 25 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
 ## Cell `feed`: a later rule reads the segment a swap moved (fpc#232)
 
-Rule `pm_feed` swaps a consonant `c`, `m` or `n` with a following `y` or `u`. The later rules, ordered after it, are
-`pc_feed` (`c -> ç / y _`), `pd_feed` (`m -> 0 / u _`) and `pe_feed` (`i -> e / n _`). Prefixes `c+`, `m+`, `n+` and
-suffix `+yi`.
+Rule `pm_feed` swaps a consonant `c`, `m`, `n`, `š`, `đ` or `ħ` with a following `y` or `u`. The later rules, ordered
+after it, are `pc_feed` (`c -> ç / y _`), `pd_feed` (`m -> 0 / u _`), `pe_feed` (`i -> e / n _`), `pz_feed`
+(`š -> ž / _ ā`), `pg_feed` (`đ -> 0 / _ ā`) and `pt_feed` (`ħ -> ŧ` at the word end). Prefixes `c+`, `m+`, `n+`, `š+`,
+`đ+`, `ħ+` and suffix `+yi`.
+
+The rules with a left environment or none, where the reference is right:
 
 | Word | Forward | What it shows |
 |---|---|---|
@@ -48,26 +51,49 @@ suffix `+yi`.
 | `iyçi` | `ic+yi` -> `i y c i` -> `iyçi` | the same as `yçi` across a suffix boundary |
 | `ymi` | `m+yi` -> `y m i` | control: swap across the boundary, no later rule matches |
 | `yçii`, `uii`, `ynei` | roots `cyii`, `muii`, `nyii` | controls: the same swap and rule inside one morph |
+| `ħyçii` | `ħ+cyii` -> `ħ y c i i` -> `ħyçii` | control: prefix `ħ+` before a swap inside the root; the reference agrees |
 | `yci`, `umi` | | controls: the later rule is obligatory |
 
-Every expected row agrees with generation (`tools/generation-truth --roundtrip`, 9 readings, none missed) and with the
-forward derivations above.
+The rules with a right environment, where the reference differs (sillsdev/machine#650). Each pairs a prefix on root
+`yā` with a root (`šyā`, `đyā`, `ħyā`) that has the same swap inside one morph:
 
-**Mutations** (scratch, the whole grammar with one rule taken out of the stratum): without `pm_feed` every cell word
-with a parse loses the reading that needs the swap (`yçi`, `yne`, `ui`, `iyçi`, `ymi`, `yçii`, `ynei`, `uii`); without
-`pc_feed` `yçi`, `iyçi` and `yçii` lose their parse and `yci` gains one; without `pd_feed` `ui` loses its swapped
-reading, `uii` its parse and `umi` gains one; without `pe_feed` `yne` and `ynei` lose their parse. The control `ymi`
-moves only with `pm_feed`.
+| Word | Reference | Intended |
+|---|---|---|
+| `yžā` | root `šyā` | root `šyā`, and `š+yā` |
+| `yšā` | `š+yā` | no parse |
+| `yā` | `đyā`, `yā` | `đyā`, `đ+yā`, `yā` |
+| `yđā` | `đ+yā` | no parse |
+| `yħā` | root `ħyā` | root `ħyā`, and `ħ+yā` |
+| `yŧā` | no parse | no parse (control) |
 
-Only **left** environments of the moved segment are pinned. With a **right** environment on a segment that a prefix loses
-to the root (`s -> z / _ a`, `s -> 0 / _ a` or `s -> z / _ #`, prefix `s+` on root `ta`) the reference reads the
-overlapping morph ranges of sillsdev/machine#650 and differs from the forward derivation; those words wait for a ruling
-(fpc#232). `pd_feed` follows `u`, not `y`: with `m -> 0 / y _` its analysis restores an optional `m` between the
-switches of `pm_feed` and `yçi` and `yne` are no longer parsed (sillsdev/machine#649, pinned by the other cells).
+**The intended answers of this cell are derived by hand**, not generated. `tools/generation-truth` runs the reference's
+own synthesis, which rebuilds the same overlapping morph ranges after a swap, so it repeats the reference's answer. The
+intended answers are what the rules give when applied one after another to the segments in surface order (owner ruling on
+sillsdev/machine#650); each `status.yaml` row shows its derivation. PanGloss 0.49.0 gives the same answers.
 
-**FieldWorks-producible.** A metathesis rule over segment classes, three rewrite rules with a segment focus and left
-environment, three prefix processes and a suffix process (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`,
-`LoadAffixProcessRule`). All lexemes are synthetic.
+The expected rows of the cell agree with the reference's generation (`tools/generation-truth`) except `yŧā`, which it
+generates from `ħ+yā` (the same defect) while the reference's analysis rejects it. The rows of the first table also
+agree with the forward derivations above.
+
+**Mutations** (scratch, the whole grammar with one rule taken out of the stratum; reference results):
+
+- without `pm_feed` every cell word with a parse loses the reading that needs the swap (`yçi`, `yne`, `ui`, `iyçi`,
+  `ymi`, `yçii`, `ħyçii`, `ynei`, `uii`, `yžā`, `yšā`, `yā`, `yđā`, `yħā`);
+- without `pc_feed` `yçi`, `iyçi`, `yçii` and `ħyçii` lose their parse and `yci` gains one;
+- without `pd_feed` `ui` loses its swapped reading, `uii` its parse and `umi` gains one;
+- without `pe_feed` `yne` and `ynei` lose their parse;
+- without `pz_feed` `yžā` loses its parse and `yšā` gains the root `šyā`;
+- without `pg_feed` `yā` loses `đyā` and `yđā` gains it;
+- without `pt_feed` `yħā` gains `ħ+yā`.
+
+The control `ymi` moves only with `pm_feed`, and `yŧā` moves with none.
+
+`pd_feed` follows `u`, not `y`: with `m -> 0 / y _` its analysis restores an optional `m` between the switches of
+`pm_feed` and `yçi` and `yne` are no longer parsed (sillsdev/machine#649, pinned by the other cells).
+
+**FieldWorks-producible.** A metathesis rule over segment classes, six rewrite rules with a segment focus and a left
+environment, a right environment or a word-final boundary, six prefix processes and a suffix process
+(`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`, `LoadAffixProcessRule`). All lexemes are synthetic.
 
 ## Folded from
 
