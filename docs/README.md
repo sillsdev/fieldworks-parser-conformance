@@ -64,7 +64,7 @@ Rationale documents for individual test case groups: [final-template-partial-dis
 
 | | |
 |---|---|
-| [fieldworks-cannot-say.md](fieldworks-cannot-say.md) | the rule, the round-trip standard, and the 27-row table of what FieldWorks cannot say |
+| [fieldworks-cannot-say.md](fieldworks-cannot-say.md) | the rule, the round-trip standard, the table of what FieldWorks cannot say, and a verdict on each row |
 | [projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md) | projecting a FieldWorks witness to HermitCrab XML on Linux (`tools/hc-project/`, `vendor/fieldworks/`) |
 | [engine-only-fixture-retirement.md](engine-only-fixture-retirement.md) | the 25 test cases still removed for needing a construct FieldWorks cannot produce (seven more were restored), and which construct |
 
