@@ -13,7 +13,7 @@
 //
 // usage: generation-truth GRAMMAR.xml [--max-affixes N] [--max-roots N] [--words w1,w2,...] [--no-compounds]
 //                                     [--group-by REGEX] [--roundtrip --del-reapps N] | --check-members
-// --group-by REGEX: a grammar built by scripts/cellmerge.py holds disjoint cells (a `cell` feature on every segment makes
+// --group-by REGEX: a grammar of merged test cases holds disjoint cells (a `cell` feature on every segment makes
 // a rule of one cell unable to apply to a root of another). The key of a root is REGEX's first group on its id and the key
 // of a rule is that group on its name (no match: the empty key); only roots and rules with equal keys are combined. This
 // only skips combinations that could not synthesise anything; run without it on a small grammar to see that.

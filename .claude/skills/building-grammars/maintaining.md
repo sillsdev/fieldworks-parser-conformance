@@ -70,6 +70,11 @@ visible to another:
   test case.
 - **Words and notes.** Prefix each word's `note` with `[cell <name>]`; each word keeps its own behaviour label.
   The README carries the cell table (cell, former test case, what differs, letter map).
+- **Generated no-parse words.** Carry each member's `generated_no_parse` rules into the merged words.yaml, mapping each
+  `alphabet` with that cell's letter map and prefixing its `note` with `[cell <name>]`. No check notices a dropped rule.
+- **Do not merge** members whose `morpher` settings differ (a grammar runs with one set), whose `variants:` differ in name,
+  order or settings, or whose MPR groups of one name differ in `matchType`, `outputType` or `isActive`. Members with the
+  same variants merge them by name, each merged variant holding every cell's mapped words in cell order.
 - **Proof.** Replay is the check in step 4; no word of one cell may parse in another.
 
 Build the cells by hand with these rules. A script that did it, `scripts/cellmerge.py`, was removed once the merge waves
