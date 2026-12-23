@@ -254,6 +254,46 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse: analysis restores an optional segment between the switches of a metathesis rule and cannot undo the swap (sillsdev/machine#649, open). Intended answer: run of the #619 fix (293f6f8d) with an experiment that pairs only non-optional nodes in AnalysisMetathesisRuleSpec.ApplyRhs; the same experiment gives the issue's own answers for the q3f fixture (PRE+R0|at+?s, PRE+R2|at+?sa). The value equals every forward derivation of the word (GenerateWords over every root and NU0/SU1 subset, checked in review of #117), and analysis keeps only derivations that synthesize the word, so a both-pairings fix gives the same answer."
     intended: "NU0+R0+SU1|+?spaa; NU0+R0+SU1|+?spaa"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "yžā"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell feed, hand-derived. The reference differs because after the swap it rebuilds overlapping morph ranges (sillsdev/machine#650), so the later rule does not see ā after the moved segment. Root šyā: underlying š y ā; pm_feed swaps š and y, giving y š ā; pz_feed (š -> ž before ā) gives y ž ā. Prefix š+ on root yā: underlying š+y ā; after the swap y+š ā; after pz_feed y+ž ā. No other root or prefix combination gives yžā: only š becomes ž, and where pg_feed deletes a prefix đ+ the result is šyā, not yžā. The reference reads only the root. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "SYA_feed|yžā; YA_feed+S_feed|y+?žā"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "yšā"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell feed, hand-derived. The reference differs because after the swap it rebuilds overlapping morph ranges (sillsdev/machine#650), so the later rule does not see ā after the moved segment. Prefix š+ on root yā: underlying š+y ā; after the swap y+š ā; after pz_feed (š -> ž before ā) y+ž ā, not y š ā. No other combination gives yšā: pz_feed changes every š before ā, so š and ā could only meet afterwards if pg_feed deleted a đ between them. That needs š đ ā after the swap; the nearest underlying form, š+đ+yā (š đ y ā), swaps đ with y to š y đ ā and surfaces as š y ā, not y š ā. The reference parses yšā as š+yā. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "no parse"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "yā"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell feed, hand-derived. The reference differs because after the swap it rebuilds overlapping morph ranges (sillsdev/machine#650), so the later rule does not see ā after the moved segment. Bare root yā: underlying y ā, no swap and no later rule, giving y ā. Root đyā: underlying đ y ā; after the swap y đ ā; pg_feed (đ -> 0 before ā) gives y ā. Prefix đ+ on root yā: underlying đ+y ā; after the swap y+đ ā; after pg_feed y+ā. No other combination gives yā: no rule deletes the letter of any other prefix here (pd_feed deletes m only after u). The reference misses đ+yā. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "DYA_feed|yā; YA_feed+D_feed|y+?ā; YA_feed|yā"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "yđā"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell feed, hand-derived. The reference differs because after the swap it rebuilds overlapping morph ranges (sillsdev/machine#650), so the later rule does not see ā after the moved segment. Prefix đ+ on root yā: underlying đ+y ā; after the swap y+đ ā; after pg_feed (đ -> 0 before ā) y+ā, not y đ ā. No other combination gives yđā: pg_feed deletes every đ before ā and the only rule after it, pt_feed, changes only a word-final ħ, so no derivation ends with đ before ā. The reference parses yđā as đ+yā. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "no parse"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "yħā"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell feed, hand-derived. The reference differs because of the overlapping morph ranges of sillsdev/machine#650. Root ħyā: underlying ħ y ā; pm_feed gives y ħ ā; pt_feed (ħ -> ŧ at the word end) does not apply because ā follows ħ, giving y ħ ā. Prefix ħ+ on root yā: underlying ħ+y ā; after the swap y+ħ ā; pt_feed does not apply, giving y+ħ ā. No other root or prefix combination gives yħā: where pg_feed deletes a prefix đ+ the result is ħyā, not yħā. The reference reads only the root, because its overlapping ranges make ħ look word-final in the prefixed derivation. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "HYA_feed|yħā; YA_feed+H_feed|y+?ħā"
   - case: edge-cases/metathesis-boundary-null-prefix
     word: "ljk"
     kind: reference-defect

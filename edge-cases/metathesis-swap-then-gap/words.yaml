@@ -17,8 +17,9 @@
 # R0+PR0+PR1 and R2+PR0+PR1 on the reference (observed); the control st is unchanged. No status.yaml row remains.
 #
 # Cell feed (fpc#232): rule pm_feed swaps a consonant (c, m, n) with a following y or u across the morph boundary, then
-# pc_feed (c -> ç / y _), pd_feed (m -> 0 / u _) and pe_feed (i -> e / n _) read the moved segment. Only left
-# environments are pinned; right environments of the moved segment differ by sillsdev/machine#650 and wait for a ruling.
+# pc_feed (c -> ç / y _), pd_feed (m -> 0 / u _) and pe_feed (i -> e / n _) read the moved segment from the left.
+# pz_feed (š -> ž / _ ā), pg_feed (đ -> 0 / _ ā) and pt_feed (ħ -> ŧ at the word end) have a right environment, where the
+# reference differs (sillsdev/machine#650); status.yaml records the intended answers, derived by hand (see README.md).
 language: MetathesisSwapThenGap
 inspired_by:
   - synthetic metathesis across a morph boundary feeding rewrite rules (not modeling any real language)
@@ -39,7 +40,7 @@ sources:
   - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (a PhonologicalSubrule with requiredPartsOfSpeech), HCLoader.LoadMorphologicalRule and LoadFormAffixProcessAllomorph (suffix +u)
   - sillsdev/machine#650
   - fpc#232
-  - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (segment focus and left environment), HCLoader.LoadAffixProcessRule (prefixes c+, m+, n+, suffix +yi)
+  - FieldWorks HCLoader.LoadMetathesisRule, HCLoader.LoadRewriteRule (segment focus, left or right environment, word-final boundary), HCLoader.LoadAffixProcessRule (prefixes c+, m+, n+, š+, đ+, ħ+, suffix +yi)
 requires:
   - phonology
 words:
@@ -376,6 +377,16 @@ words:
           - pm_feed
         exercises:
           - MetathesisRule > interaction with a rewrite rule
+  - word: ħyçii
+    note: '[cell feed] Control: prefix ħ+ on root cyii, whose swap and rule stay inside the root; the reference reads the prefix here.'
+    parses:
+      - signature: "H_feed+CYII_feed|ħ+?yçii"
+        rules:
+          - H_feed
+          - pc_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
   - word: ynei
     note: '[cell feed] Control inside one morph: root nyii swaps to y n i i and pe_feed changes the i after n.'
     parses:
@@ -401,6 +412,64 @@ words:
       - MetathesisRule > interaction with a rewrite rule
   - word: umi
     note: '[cell feed] Control: the deletion after the swap is obligatory, so u m i does not surface.'
+    expect_fail: true
+    exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: yžā
+    note: '[cell feed] Root šyā, or prefix š+ on root yā: pm_feed swaps š and y, then pz_feed changes the moved š before ā. The reference reads only the root (sillsdev/machine#650); status.yaml records the intended answer.'
+    parses:
+      - signature: "SYA_feed|yžā"
+        rules:
+          - pm_feed
+          - pz_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yšā
+    note: '[cell feed] The change after the swap is obligatory, so y š ā should not surface. The reference parses it as š+yā (sillsdev/machine#650); status.yaml records the intended answer.'
+    parses:
+      - signature: "YA_feed+S_feed|y+?šā"
+        rules:
+          - S_feed
+          - pm_feed
+          - pz_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yā
+    note: '[cell feed] Bare root yā, root đyā, or prefix đ+ on root yā: pg_feed deletes the moved đ before ā. The reference misses the prefixed reading (sillsdev/machine#650); status.yaml records the intended answer.'
+    parses:
+      - signature: "DYA_feed|yā"
+        rules:
+          - pg_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+      - signature: "YA_feed|yā"
+        rules:
+          - pg_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yđā
+    note: '[cell feed] The deletion after the swap is obligatory, so y đ ā should not surface. The reference parses it as đ+yā (sillsdev/machine#650); status.yaml records the intended answer.'
+    parses:
+      - signature: "YA_feed+D_feed|y+?đā"
+        rules:
+          - D_feed
+          - pg_feed
+          - pm_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yħā
+    note: '[cell feed] Root ħyā, or prefix ħ+ on root yā: ā follows the moved ħ, so the word-final rule pt_feed leaves it. The reference reads only the root (sillsdev/machine#650); status.yaml records the intended answer.'
+    parses:
+      - signature: "HYA_feed|yħā"
+        rules:
+          - pm_feed
+          - pt_feed
+        exercises:
+          - MetathesisRule > interaction with a rewrite rule
+  - word: yŧā
+    note: '[cell feed] Control: ħ is not at the word end, so y ŧ ā does not surface. The reference agrees.'
     expect_fail: true
     exercises:
       - MetathesisRule > interaction with a rewrite rule
