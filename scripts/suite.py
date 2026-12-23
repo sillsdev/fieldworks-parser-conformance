@@ -60,7 +60,8 @@ def load_words(path: Path):
     """Return the parsed words.yaml (PyYAML required)."""
     if _yaml is None:
         raise RuntimeError("PyYAML is required: pip install -r scripts/requirements.txt")
-    return _yaml.safe_load(read_text(path))
+    # The C parser reads the suite about ten times faster; PyYAML wheels carry it, a source build may not.
+    return _yaml.load(read_text(path), Loader=getattr(_yaml, "CSafeLoader", _yaml.SafeLoader))
 
 
 LABEL_SEP = " > "

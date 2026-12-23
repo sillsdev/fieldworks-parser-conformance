@@ -1,8 +1,12 @@
 """Unit tests for `suite.py check`'s runner: fake check modules, no real check is run."""
 import sys
+import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest import mock
+
+import yaml
 
 import suite
 
@@ -21,6 +25,26 @@ class RunChecks(unittest.TestCase):
         for code in (0, 1):
             with mock.patch.object(suite, "run_checks", return_value=code):
                 self.assertEqual(suite.main(["check"]), code)
+
+
+class LoadWords(unittest.TestCase):
+    """load_words uses the C parser when PyYAML has it: it must read what the Python one reads, and stay a safe loader."""
+
+    def load(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "words.yaml"
+            path.write_text(text, encoding="utf-8")
+            return suite.load_words(path)
+
+    def test_it_reads_what_the_python_parser_reads(self):
+        text = ("language: ፀa  # comment\nwords:\n  - word: 'no'\n    note: no\n  - {word: \"\\u0301e\\U00010330\", n: 012, f: 1e3, d: 2026-12-22}\n"
+                "  - word: \"\"\n    note: >-\n      folded\n      text: here\n    sig: |\n      A|b\n  - &x {word: ~}\n  - *x\n")
+        self.assertEqual(repr(self.load(text)), repr(yaml.load(text, yaml.SafeLoader)))
+
+    def test_it_refuses_python_objects_and_broken_yaml(self):
+        for text in ("words: !!python/object/apply:os.getcwd []\n", "words: [a\n"):
+            with self.assertRaises(yaml.YAMLError):
+                self.load(text)
 
 
 if __name__ == "__main__":
