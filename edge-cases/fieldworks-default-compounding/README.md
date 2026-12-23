@@ -17,6 +17,6 @@ The switch is in the FieldWorks loader, not in hc.dll, which only reads the `gra
 
 No `fieldworks/` witness: the PanGloss `xample-projector` `author` command refuses `CompoundingRule` and always writes `NoDefaultCompounding=true`, so neither side can be authored today, and it runs only on Windows with FieldWorks. The claim is read from `HCLoader.cs`, as for `fieldworks-compound-rules`.
 
-This grammar omits the `+` boundary that `DefaultCompoundingRules` inserts between the members (`InsertSegments`, `HCLoader.cs` lines 1858-1890), as `fieldworks-compound-rules` and the other compound cases omit it; it is a boundary, not a surface segment, so no word's surface changes.
+Both rules insert the `+` boundary that `DefaultCompoundingRules` writes between the members (`InsertSegments`, `HCLoader.cs` lines 1858-1890), as `fieldworks-compound-rules` does. It is a boundary, not a surface segment, so a word is spelled without it and a signature shows it as `+?`.
 
 The rows are the reference's (`hc-conformance --propose` at `reference.commit`, read against the rules above).

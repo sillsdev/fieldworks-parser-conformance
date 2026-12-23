@@ -54,7 +54,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with the `+` boundary between them, the output the loader writes (1952-1961).
 
 ##### Cell `separated`: former README of `compound-allomorph-identity-separated`
 
@@ -68,7 +68,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with the `+` boundary between them, the output the loader writes (1952-1961).
 - `LoadInflAffixProcessRule`, `LoadDerivAffixProcessRule` and `LoadFormAffixProcessAllomorph` write the affix rules and their allomorphs.
 
 ### Cell `distinct-entries`: former README of `compound-allomorph-identity-distinct-entries`
@@ -106,7 +106,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each joining the stems with the `+` boundary between them, the output the loader writes (1952-1961).
 
 ##### Cell `same-spelling`: former README of `compound-allomorph-identity-same-spelling`
 
@@ -120,4 +120,4 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 1 rule here is an endocompound joining the stems with the `+` boundary between them, the output the loader writes (1952-1961).

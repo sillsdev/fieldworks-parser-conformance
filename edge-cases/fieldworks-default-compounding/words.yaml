@@ -9,7 +9,7 @@ fieldworks_producible_notes: >-
   this pair). A project with no compound rule and NoDefaultCompounding unset gets, in the Morphology stratum,
   the two rules DefaultCompoundingRules returns: head and non-head are any segments, output is head then non-head
   ("Default Left Head Compounding") or non-head then head ("Default Right Head Compounding"); neither has a part of speech.
-  The loader writes a "+" boundary between the members, which no test case here spells.
+  The loader writes a "+" boundary between the members, and so do both rules here.
 words:
   - word: bago
     note: >-
@@ -33,9 +33,9 @@ words:
     note: >-
       Both defaults compound the two stems, one with each as head: the left-head rule (head BAGO, non-head KESU) and the right-head rule (non-head BAGO, head KESU) give the same surface. The control shared with fieldworks-compound-rules, where its one authored rule still parses it.
     parses:
-      - signature: "BAGO+KESU|bagokesu"
+      - signature: "BAGO+KESU|bago+?kesu"
         rules: [dcL]
-      - signature: "BAGO+KESU|bagokesu"
+      - signature: "BAGO+KESU|bago+?kesu"
         rules: [dcR]
     exercises:
       - "CompoundingRule > loader default compounding rules"
@@ -44,9 +44,9 @@ words:
     note: >-
       The head-first order of the pair: KESU then BAGO. The defaults parse it in both head choices; the authored rule of fieldworks-compound-rules writes non-head then head only (BAGO then KESU), so there it has no parse. The detecting word for the switch.
     parses:
-      - signature: "KESU+BAGO|kesubago"
+      - signature: "KESU+BAGO|kesu+?bago"
         rules: [dcL]
-      - signature: "KESU+BAGO|kesubago"
+      - signature: "KESU+BAGO|kesu+?bago"
         rules: [dcR]
     exercises:
       - "CompoundingRule > loader default compounding rules"
@@ -55,9 +55,9 @@ words:
     note: >-
       The same stem twice, the same category on both sides. The defaults ask for no category, so it parses; the authored rule of fieldworks-compound-rules needs category A before category B, so there it does not. A second detecting word for the switch, apart from the order.
     parses:
-      - signature: "KESU|kesukesu"
+      - signature: "KESU|kesu+?kesu"
         rules: [dcL]
-      - signature: "KESU|kesukesu"
+      - signature: "KESU|kesu+?kesu"
         rules: [dcR]
     exercises:
       - "CompoundingRule > loader default compounding rules"

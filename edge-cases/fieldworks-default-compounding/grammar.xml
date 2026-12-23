@@ -8,8 +8,8 @@
          Compounding" and "Default Right Head Compounding", HCLoader.cs line 1858), added to the Morphology stratum
          when CompoundRulesOS is empty (line 248). Each has an any-segment head and non-head and no part-of-speech or
          feature requirement, so any two stems compound in either order. Here both stems are roots of different
-         categories, which the default rules ignore. FieldWorks puts a "+" boundary between the members; the
-         other compound test cases omit it and so does this one. The other side of the switch is fieldworks-compound-rules,
+         categories, which the default rules ignore. FieldWorks puts a "+" boundary between the members, and so
+         do both rules here. The other side of the switch is fieldworks-compound-rules,
          the same stems with authored compound rules, where the defaults are gone. -->
     <PartsOfSpeech>
       <PartOfSpeech id="posA"><Name>leftA</Name></PartOfSpeech>
@@ -27,6 +27,7 @@
         <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
@@ -47,6 +48,7 @@
                 </NonHeadMorphologicalInput>
                 <MorphologicalOutput>
                   <CopyFromInput index="dcLh" />
+                  <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
                   <CopyFromInput index="dcLn" />
                 </MorphologicalOutput>
               </CompoundingSubrule>
@@ -64,6 +66,7 @@
                 </NonHeadMorphologicalInput>
                 <MorphologicalOutput>
                   <CopyFromInput index="dcRn" />
+                  <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
                   <CopyFromInput index="dcRh" />
                 </MorphologicalOutput>
               </CompoundingSubrule>
