@@ -1,9 +1,10 @@
 name: checks
 
+# No run on main: the protect-main ruleset lets only an up-to-date pull request with both jobs green merge, so main holds
+# files that were already checked (fpc#250). workflow_dispatch runs it on main by hand.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

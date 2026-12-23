@@ -62,7 +62,7 @@ If you cannot tell, reproduce on the reference engine first (section 3).
 | 2 | Machine: bump pin to S1, CI green, merge | S1 | S1 | S0 |
 | 3 | PanGloss: bump pin to S1. Fix or record the rows it fails. | S1 | S1 | S1 |
 
-Run machine's runner on the suite branch before step 1 merges (section 4). Suite CI does not run an engine.
+Run machine's runner on the suite branch before step 1 merges (section 4). Suite CI runs only the reference engine, not the fixed build.
 
 ### (b) Reference-engine fix
 
