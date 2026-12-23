@@ -20,4 +20,12 @@ Every row is what `tools/generation-truth` generates from the grammar. With `--r
 
 ## Producibility
 
-The shapes are those of `deletion-cells-template-triggers`. There is no witness, for the reason `fieldworks-witness-refusals.tsv` gives.
+The shapes are those of `deletion-cells-template-triggers`. There is no witness. `xample-projector author` and `project` accept the grammar, and `verify-parity` refuses it: the engine of the installed FieldWorks (SIL.Machine 3.8.2.0) gives fewer analyses than `words.yaml` on six of the 30 words (`fieldworks-witness-refusals.tsv`).
+
+| Word | `words.yaml` | FieldWorks engine |
+|---|---|---|
+| `pi`, `pii` | 3 | 2 |
+| `pita`, `pitai` | 2 | 1 |
+| `papa`, `tipa` | 1 | 0 |
+
+The reference gives the `words.yaml` counts on the XML FieldWorks projected.
