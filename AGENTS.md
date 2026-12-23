@@ -32,9 +32,9 @@ grammars. A test case earns its place by what it detects (ADR 0008), so the suit
 
 ## Landing
 
-- Adding words or extending a test case goes straight to `main` after the checks below pass.
-- Merges, retirements, renames, and changes to the file format, PROTOCOL.md or these docs go through a pull request.
-  Test case changes need a sonnet-reviewer LAND verdict before they merge.
+- Every change goes through a pull request. GitHub blocks direct pushes to `main`, and merges only a pull request that
+  contains the current `main` and whose CI jobs pass. CI does not run again on `main`.
+- Test case changes need a sonnet-reviewer LAND verdict before they merge.
 - The conformance lead files and updates the Machine conformance tool pull requests (hc-conformance, hc-whynot) and never
   merges them; Machine maintainers do.
 - Pull request order, what each `conformance.commit` pin names, and the PR checklist are in
