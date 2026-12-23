@@ -32,6 +32,7 @@ This test case holds 12 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `cmpn` | fpc#265, sillsdev/PanGloss#1247 | a compound whose first member ends at a deleted segment, where no root is spelled like what is left | new: `პ`, `ა`, `ტ`, `ი` |
 | `cmpl` | fpc#265, sillsdev/PanGloss#1247 | control: a compound whose first member begins at a deleted segment (word-initial deletion) | new: `ፐ`, `አ`, `ተ`, `ኢ` |
 | `inf` | fpc#231, sillsdev/PanGloss#1247 | an infix whose inserted segment and right part are both deleted at one place | new: `π`, `α`, `τ`, `ι` |
+| `wedge` | fpc#286 | a whole-root copy read across a segment deleted at a word edge (own section below) | new: `ⲛ`, `ⲁ`, `ⲧ` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
