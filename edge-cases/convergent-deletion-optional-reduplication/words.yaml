@@ -1206,3 +1206,92 @@ words:
         rules: []
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+  - word: ⲁⲧⲁ
+    note: '[cell wedge] Control: the root ⲛⲁⲧⲁ lost its first ⲛ at the word start.'
+    parses:
+      - signature: 'NATA_wedge|ⲁⲧⲁ'
+        rules:
+          - delNi_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲁⲧⲁⲛⲁⲧⲁ
+    note: '[cell wedge] Detecting. The whole root is doubled, and only the first copy lost its ⲛ: the copy check must read across the restored segment at the word start.'
+    parses:
+      - signature: 'NATA_wedge+RED_wedge|ⲁⲧⲁ+?ⲛⲁⲧⲁ'
+        rules:
+          - red_wedge
+          - delNi_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲧⲁ
+    note: '[cell wedge] Control: the root ⲧⲁ, and ⲧⲁⲛ with its last ⲛ deleted at the word end.'
+    parses:
+      - signature: 'TAN_wedge|ⲧⲁ'
+        rules:
+          - delNf_wedge
+      - signature: 'TA_wedge|ⲧⲁ'
+        rules:
+          - delNf_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲧⲁⲧⲁ
+    note: '[cell wedge] Control: a doubled root that no deletion touches.'
+    parses:
+      - signature: 'TA_wedge+RED_wedge|ⲧⲁ+?ⲧⲁ'
+        rules:
+          - red_wedge
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ⲧⲁⲛⲧⲁ
+    note: '[cell wedge] Detecting. Only the second copy lost its ⲛ, at the word end.'
+    parses:
+      - signature: 'TAN_wedge+RED_wedge|ⲧⲁⲛ+?ⲧⲁ'
+        rules:
+          - red_wedge
+          - delNf_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲁ
+    note: '[cell wedge] Control: the root ⲛⲁⲛ lost both ⲛ.'
+    parses:
+      - signature: 'NAN_wedge|ⲁ'
+        rules:
+          - delNi_wedge
+          - delNf_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲁⲛⲛⲁ
+    note: '[cell wedge] Detecting. Each copy lost the ⲛ at its own word edge, and both ⲛ stay inside.'
+    parses:
+      - signature: 'NAN_wedge+RED_wedge|ⲁⲛ+?ⲛⲁ'
+        rules:
+          - red_wedge
+          - delNi_wedge
+          - delNf_wedge
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲛⲁⲧⲁⲛⲁⲧⲁ
+    note: '[cell wedge] Near miss: the first ⲛ is at the word start and always deletes.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲧⲁⲛⲧⲁⲛ
+    note: '[cell wedge] Near miss: the last ⲛ is at the word end and always deletes.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⲁⲧⲁⲧⲁ
+    note: '[cell wedge] Near miss: no root doubles to this.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ⲁⲧⲁⲁⲧⲁ
+    note: '[cell wedge] Near miss: a medial ⲛ does not delete.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ⲧⲁⲁ
+    note: '[cell wedge] Near miss: no root or copy spells this.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'

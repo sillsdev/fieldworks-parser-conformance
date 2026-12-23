@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 11 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 12 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -75,6 +75,22 @@ Mutation (`hc-conformance --propose` on the cell alone at `reference.commit`):
 | `redCl_rd` | `падапада`, `папа`, `пипи` (to no parse) | `пада` |
 
 The reference finds every generated reading (`tools/generation-truth --max-affixes 1 --max-roots 1 --roundtrip` on the cell alone: 10 readings, none missing), so the cell has no `status.yaml` row.
+
+## Cell `wedge`: a whole-root copy across a segment deleted at a word edge (fpc#286)
+
+Admission: rung 3. No word doubled a whole stem in the stratum whose rule deleted a segment at a word edge: cell `rd` copies in the Clitics stratum after its deletions have run, and cells `cmp`, `cmpn` and `cmpl` compound two roots. Every earlier word replays unchanged. Need: a consumer that checks the two copies against each other before restoring a deleted segment refuses `ⲁⲧⲁⲛⲁⲧⲁ` (sillsdev/PanGloss#1588).
+
+`delNi_wedge` (`ⲛ -> 0 / # _`) and `delNf_wedge` (`ⲛ -> 0 / _ #`) follow the suffix `red_wedge`, which writes the stem, `+`, the stem. Roots `ⲛⲁⲧⲁ`, `ⲧⲁⲛ`, `ⲧⲁ`, `ⲛⲁⲛ`.
+
+Producibility: the suffix is a `[...]` form, which `LoadFormAffixProcessAllomorph` writes as two copies of the stem around `+` with `redupMorphType` suffix (`HCLoader.cs` 1498-1517); the two deletions are `LoadRewriteRule` (2053).
+
+Mutation (`hc-conformance --propose` at `reference.commit`, one rule dropped from its stratum list):
+
+| Rule dropped | Words that change | Words that do not |
+|---|---|---|
+| `delNi_wedge` | `ⲁⲧⲁ`, `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲁ`, `ⲁⲛⲛⲁ`, `ⲛⲁⲧⲁⲛⲁⲧⲁ` | `ⲧⲁⲧⲁ`, `ⲧⲁⲛⲧⲁ` |
+| `delNf_wedge` | `ⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁ`, `ⲁⲛⲛⲁ`, `ⲧⲁⲛⲧⲁⲛ` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ` |
+| `red_wedge` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁⲛⲛⲁ` | `ⲁⲧⲁ`, `ⲧⲁ`, `ⲁ` |
 
 ## Cells `cmp` and `inf`: parts that read one deletion site
 
