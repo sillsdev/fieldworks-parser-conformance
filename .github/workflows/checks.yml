@@ -51,30 +51,14 @@ jobs:
       HC_CONFORMANCE_SUITE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
-      - name: Read reference.commit
-        id: ref
-        run: |
-          sha="$(tr -d '[:space:]' < reference.commit)"
-          echo "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "reference.commit must hold one full 40-character lowercase SHA"; exit 1; }
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-      - name: Fetch the reference engine
-        # By SHA: the commit may be the tip of an unmerged pull request (no branch names it).
-        run: |
-          git init "$RUNNER_TEMP/machine"
-          git -C "$RUNNER_TEMP/machine" fetch --depth 1 https://github.com/sillsdev/machine.git "${{ steps.ref.outputs.sha }}"
-          git -C "$RUNNER_TEMP/machine" checkout --detach FETCH_HEAD
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: |
-            10.0.x
-      - name: Build hc-conformance
-        # HC_CONFORMANCE_SUITE makes the build skip its own clone of the suite.
-        run: dotnet build -c Release "$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance/SIL.Machine.Morphology.HermitCrab.Conformance.csproj"
+      - uses: ./.github/actions/reference-engine
+      - name: Name the runner
+        run: echo "HC_CONFORMANCE=$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance/bin/Release/net10.0/hc-conformance.dll" >> "$GITHUB_ENV"
       - name: Conformance fixtures match the reference engine
-        run: dotnet run --no-build -c Release --project "$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance" -- --fixtures "$GITHUB_WORKSPACE" --include-pathological
+        run: dotnet "$HC_CONFORMANCE" --fixtures "$GITHUB_WORKSPACE" --include-pathological
       - name: Stress fixtures match the reference engine
         if: always()
-        run: dotnet run --no-build -c Release --project "$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance" -- --fixtures "$GITHUB_WORKSPACE/stress" --include-pathological
+        run: dotnet "$HC_CONFORMANCE" --fixtures "$GITHUB_WORKSPACE/stress" --include-pathological
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -86,11 +70,16 @@ jobs:
           python scripts/suite.py generate
       - name: The reference engine accepts the manifest
         if: always()
-        run: dotnet run --no-build -c Release --project "$RUNNER_TEMP/machine/src/SIL.Machine.Morphology.HermitCrab.Conformance" -- --fixtures "$GITHUB_WORKSPACE" --check-manifest
+        run: dotnet "$HC_CONFORMANCE" --fixtures "$GITHUB_WORKSPACE" --check-manifest
       - name: Machine gate tests (Conformance, FieldWorksProducibleShape, StatusYaml)
         # AGENTS.md "Before you push": the tests that caught two P1 holds by hand (#109, #124) run here, against this checkout.
+        # EveryConformanceFixturePassesSelfCheck is left out: it repeats the fixtures step above on fewer fixtures (fpc#252).
+        # The dll is named, not the project, so nothing is built or restored again. No test found is an error.
         if: always()
-        run: dotnet test "$RUNNER_TEMP/machine/tests/SIL.Machine.Morphology.HermitCrab.Tests" -c Release --filter "(FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml)"
+        run: >-
+          dotnet test "$RUNNER_TEMP/machine/tests/SIL.Machine.Morphology.HermitCrab.Tests/bin/Release/net10.0/SIL.Machine.Morphology.HermitCrab.Tests.dll"
+          --filter "(FullyQualifiedName~Conformance|FullyQualifiedName~FieldWorksProducibleShape|FullyQualifiedName~StatusYaml)&FullyQualifiedName!~EveryConformanceFixturePassesSelfCheck"
+          -- RunConfiguration.TreatNoTestsAsError=true
       - name: generation-truth builds against the reference engine and its private members exist
         # Builds on the HermitCrab project already built above; test.py runs --check-members, then compares two fixtures.
         if: always()

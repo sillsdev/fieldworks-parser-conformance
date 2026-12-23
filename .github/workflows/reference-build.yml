@@ -1,0 +1,26 @@
+name: reference build
+
+# Saves the build of the reference engine where every pull request can read it: caches made on a pull request are its own.
+# It builds only when reference.commit or the build steps change; the schedule only keeps GitHub from dropping an unused cache
+# after 7 days (fpc#252).
+on:
+  push:
+    branches: [main]
+    paths:
+      - reference.commit
+      - .github/actions/reference-engine/**
+      - .github/workflows/reference-build.yml
+  schedule:
+    - cron: "17 6 */5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/reference-engine

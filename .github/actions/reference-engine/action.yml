@@ -1,0 +1,43 @@
+name: Reference engine
+description: >-
+  Puts sillsdev/machine at the commit named in reference.commit, with hc-conformance and Machine's HermitCrab tests built, in
+  $RUNNER_TEMP/machine. The build is cached per commit. A pull request reads only its own caches and main's, so
+  .github/workflows/reference-build.yml saves it on main; without a cache this builds it.
+runs:
+  using: composite
+  steps:
+    - name: Read reference.commit
+      id: ref
+      shell: bash
+      run: |
+        sha="$(tr -d '[:space:]' < reference.commit)"
+        echo "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "reference.commit must hold one full 40-character lowercase SHA"; exit 1; }
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+        # Inside the cached directory, so later builds against this checkout (generation-truth) download no packages.
+        echo "NUGET_PACKAGES=$RUNNER_TEMP/machine/.nuget-packages" >> "$GITHUB_ENV"
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: |
+          10.0.x
+    - name: Restore the build of this commit
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/machine
+        key: machine-ubuntu-22.04-${{ steps.ref.outputs.sha }}-${{ hashFiles('.github/actions/reference-engine/action.yml') }}
+    - name: Fetch the reference engine
+      # By SHA: the commit may be the tip of an unmerged pull request (no branch names it).
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        rm -rf "$RUNNER_TEMP/machine" # whatever a failed restore left
+        git init "$RUNNER_TEMP/machine"
+        git -C "$RUNNER_TEMP/machine" fetch --depth 1 https://github.com/sillsdev/machine.git "${{ steps.ref.outputs.sha }}"
+        git -C "$RUNNER_TEMP/machine" checkout --detach FETCH_HEAD
+    - name: Build hc-conformance and the gate tests
+      # The test project builds hc-conformance too. HC_CONFORMANCE_SUITE makes the build skip its own clone of the suite.
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        HC_CONFORMANCE_SUITE: ${{ github.workspace }}
+      run: dotnet build -c Release "$RUNNER_TEMP/machine/tests/SIL.Machine.Morphology.HermitCrab.Tests"
