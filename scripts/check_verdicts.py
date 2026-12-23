@@ -2,7 +2,8 @@
 """Every shape FieldWorks cannot write has a verdict (ADR 0013, fpc#266).
 
 docs/fieldworks-cannot-say.md holds the table of shapes and a "Verdicts" table keyed by its row numbers. A struck row
-needs none. A bug or uncertain verdict links a Jira key or an fpc issue; a don't care gives a reason.
+needs none. A bug or uncertain verdict links a Jira key or an fpc issue; a don't care gives a reason. A row outside its
+table, and an fpc link whose label and URL numbers differ, fail too.
 Standard library only.
 """
 import re
@@ -19,6 +20,25 @@ def cells(line: str) -> list:
     return [cell.strip() for cell in line.strip().strip("|").split("|")]
 
 
+ROW = re.compile(r"\s*\|?\s*\d+\s*\|")
+FPC_LINK = re.compile(r"\[(?:fpc)?#(\d+)\]\(https://github\.com/sillsdev/fieldworks-parser-conformance/issues/(\d+)")
+
+
+def stray(text: str) -> list:
+    """Lines that read as a table row but belong to no table, so no other check sees them."""
+    found, inside, verdicts = [], False, False
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith(("| # | Construct |", "| Row |")):
+            inside, verdicts = True, verdicts or line.startswith("| Row |")
+            continue
+        inside = inside and line.startswith("|")
+        if line.startswith("#"):
+            verdicts = False
+        elif not inside and (ROW.match(line) or (verdicts and "|" in line)):
+            found.append(f"line {number}: a row outside its table (after a blank line, or no leading '|')")
+    return found
+
+
 def table(text: str, header: str) -> list:
     """The body rows of the first table whose header line starts with `header`."""
     rows, inside = [], False
@@ -33,7 +53,8 @@ def table(text: str, header: str) -> list:
 
 
 def problems(text: str) -> list:
-    found = []
+    found = stray(text)
+    found += [f"link labelled #{label} points at issue {url}" for label, url in FPC_LINK.findall(text) if label != url]
     shapes = table(text, "| # | Construct |")
     verdicts = table(text, "| Row |")
     if not shapes:

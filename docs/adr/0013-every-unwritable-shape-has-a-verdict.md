@@ -28,4 +28,4 @@ A workaround does not decide.
   in Machine or FieldWorks (an LT ticket counts). An fpc issue does not.
 - A verdict is a best judgement. A real example can reopen it.
 - `suite.py check` fails on a row without a verdict, on a bug or uncertain verdict without a key or issue, and on a
-  don't care without a reason. It cannot tell whether a verdict is right.
+  don't care without a reason, on a row outside its table, and on an fpc link whose label and number differ. It cannot tell whether a verdict is right.

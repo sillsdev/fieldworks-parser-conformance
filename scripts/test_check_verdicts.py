@@ -39,6 +39,17 @@ class Verdicts(unittest.TestCase):
     def test_missing_cell(self):
         self.assertIn("needs 5 cells", self.found("| 1 | all | don't care |")[0])
 
+    def test_malformed_verdict_row(self):
+        self.assertIn("outside its table", self.found("| 1 | all | don't care | why | - |", "junk | row")[0])
+
+    def test_shape_row_after_a_blank_line(self):
+        text = doc("| 1 | all | don't care | why | - |").replace("| 2 | ~~struck~~", "\n| 2 | ~~struck~~")
+        self.assertIn("outside its table", check_verdicts.problems(text)[0])
+
+    def test_link_label_and_url_differ(self):
+        wrong = ISSUE.replace("[#1]", "[#274]")
+        self.assertIn("labelled #274", self.found(f"| 1 | all | uncertain | why | {wrong} |")[0])
+
     def test_the_committed_document_passes(self):
         self.assertEqual(check_verdicts.problems(check_verdicts.DOC.read_text(encoding="utf-8")), [])
 
