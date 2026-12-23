@@ -74,8 +74,7 @@ jobs:
       - name: Machine gate tests (Conformance, FieldWorksProducibleShape, StatusYaml)
         # AGENTS.md "Before you push": the tests that caught two P1 holds by hand (#109, #124) run here, against this checkout.
         # EveryConformanceFixturePassesSelfCheck is left out: it repeats the fixtures step above on fewer fixtures (fpc#252).
-        # The dll is named, not the project: with no NuGet packages on a cache hit, --no-build on the project can skip every
-        # test and still pass. No test found is an error.
+        # The dll is named, not the project, so nothing is built or restored again. No test found is an error.
         if: always()
         run: >-
           dotnet test "$RUNNER_TEMP/machine/tests/SIL.Machine.Morphology.HermitCrab.Tests/bin/Release/net10.0/SIL.Machine.Morphology.HermitCrab.Tests.dll"

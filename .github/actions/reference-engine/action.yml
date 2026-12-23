@@ -13,6 +13,8 @@ runs:
         sha="$(tr -d '[:space:]' < reference.commit)"
         echo "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "reference.commit must hold one full 40-character lowercase SHA"; exit 1; }
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
+        # Inside the cached directory, so later builds against this checkout (generation-truth) download no packages.
+        echo "NUGET_PACKAGES=$RUNNER_TEMP/machine/.nuget-packages" >> "$GITHUB_ENV"
     - uses: actions/setup-dotnet@v5
       with:
         dotnet-version: |
