@@ -11,7 +11,7 @@ Each former test case is one **cell**: its own segments, natural classes, rules,
 | `prefix-zone` | `edge-cases/spelling-coverage-compound-depth-prefix-zone` | 2 cells in one grammar, each with its own rules and words. `prefix-zone`: 2 cells in one grammar, each with its own rules and words. `prefix-zone`: A suffix-first compounding rule has a prefix rule beside it; `reordered-prefix`: the prefix copies both input parts in reverse order; `depth3`: 2 cells in one grammar, each with its own rules and words. `depth3`: the two rules grow the head at opposite ends; `singleton`: two compounding rules over single-segment roots grow past two stems. | unchanged |
 | `asymmetric` | `edge-cases/spelling-coverage-compound-depth-asymmetric` | The head-first rule licenses different entries on each side. | `a`→`w`, `p`→`x`, `s`→`z`, `t`→`à`, `á`→`â` |
 | `ms` | `edge-cases/spelling-coverage-compound-depth-medial-suffix` | 2 cells in one grammar, each with its own rules and words. `depth-medial-suffix`: A compound grows on both sides of a suffixed stem, so a suffix can sit between two stems; `singleton`: two single-segment stems compound; a third stem makes a suffix between stems possible. | `a`→`ã`, `b`→`ä`, `d`→`å`, `f`→`æ`, `g`→`ç`, `p`→`è`, `s`→`ê`, `t`→`ë`, `á`→`ì` |
-| `jm` | `edge-cases/spelling-coverage-compound-junction-mark` | 2 cells in one grammar, each with its own rules and words. `mark`: A phoneme spelling that begins with a combining mark follows a root at the compound junction; `boundary-mark`: `ø`, standing for `é`, is a spelling of the `+` compound boundary. | `a`→`í`, `b`→`î`, `d`→`ï`, `f`→`ð`, `g`→`ñ`, `h`→`ò`, `p`→`ó`, `s`→`ô`, `t`→`õ`, `á`→`ö`, `é`→`ø` |
+| `jm` | `edge-cases/spelling-coverage-compound-junction-mark` | 2 cells in one grammar, each with its own rules and words. `mark`: A phoneme spelling that begins with a combining mark follows a root at the compound junction; `boundary-mark`: `ȳ` is a spelling of the `+` compound boundary, typed precomposed; it decomposes under NFD to `y` plus a combining macron. | `a`→`í`, `b`→`î`, `d`→`ï`, `f`→`ð`, `g`→`ñ`, `h`→`ò`, `p`→`ó`, `s`→`ô`, `t`→`õ`, `á`→`ö`, `é`→`ȳ` |
 | `mpr-output` | `edge-cases/spelling-coverage-compound-depth-mpr-output` | A compound subrule adds an MPR feature, so the next application may see a different head MPR set. | `a`→`é`, `p`→`ù`, `s`→`ú`, `t`→`û`, `á`→`ü` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-10). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -225,14 +225,14 @@ Compounds at the junction where a character that decomposes to a base plus a com
 
 #### Cells
 
-Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Every compound rule writes the one `+` boundary, which is also spelled `-`, `=` and `ø`, so a signature shows every spelling at a junction. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped. `MaxRoots: 3` is the setting of every cell.
+Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Every compound rule writes the one `+` boundary, which is also spelled `-`, `=` and `ȳ`, so a signature shows every spelling at a junction. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped. `MaxRoots: 3` is the setting of every cell.
 
 The grammar declares a shared symbolic feature `cell`, every segment carries its cell's value, and each feature-defined natural class is restricted to its cell's value. Without it a feature class or a segment context of one cell accepts the other cells' segments, because an unspecified feature matches anything.
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
 | `mark` | `edge-cases/spelling-coverage-compound-junction-mark` | A phoneme spelling that begins with a combining mark follows a root at the compound junction. | unchanged |
-| `boundary-mark` | `edge-cases/spelling-coverage-compound-junction-boundary-mark` | `ø`, standing for `é`, is a spelling of the `+` compound boundary. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g`, `á`→`h` |
+| `boundary-mark` | `edge-cases/spelling-coverage-compound-junction-boundary-mark` | `ȳ` is a spelling of the `+` compound boundary, typed precomposed; it decomposes under NFD to `y` plus a combining macron. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g`, `á`→`h` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-4). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
@@ -259,7 +259,7 @@ FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule 
 
 ##### spelling-coverage-compound-junction-boundary-mark
 
-`ø`, standing for `é`, is a spelling of the `+` compound boundary.
+`ȳ` is a spelling of the `+` compound boundary, typed precomposed; it decomposes under NFD to `y` plus a combining macron.
 
 Synthetic roots and compounding rules; MaxRoots is set in `words.yaml` where the row needs it. Source: sillsdev/PanGloss pull request 367. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
