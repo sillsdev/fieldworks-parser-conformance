@@ -110,7 +110,7 @@ Rust HermitCrab and the FST-plus-Rust outcomes. Unusually for this repo, upstrea
 
 ## Cells
 
-This test case holds 7 cells in one grammar, folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 5 ids are in `docs/renames.tsv`. Cell `overlap` (the survivor, `edge-cases/simultaneous-subrule-genuine-overlap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 7 cells in one grammar, not counting those added later, which have their own sections below. The 7 were folded in wave-2026-12-10 (fpc#74) and under fpc#177. The survivor keeps its id; the other 5 ids are in `docs/renames.tsv`. Cell `overlap` (the survivor, `edge-cases/simultaneous-subrule-genuine-overlap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -214,3 +214,24 @@ Mutations (scratch copies of the case, not committed):
 - `alphacont`: replacing the rule with two one-segment subrules, `C -> Cf` before a `C` of the same voice and after one (the same surfaces, no overlapping focus), gives exactly the intended answers on `ωθθθ`, `ωζζζ`, `ωτζζζ`; the controls `ωθθ`, `ωθθθθ`, `ωτδτ`, `ωθθζζ` do not move.
 - `reuse`: removing the second subrule takes away the parses of `ыддды`, `ыдддды` and `дды`; the controls `ыдды`, `ыдд`, `ыдддт` do not move.
 - `disagree`: replacing the rule with `ц -> ч` before `ц` (the same surfaces, no overlapping focus) gives exactly the intended answers on `ччц`, `чччц`, `ччччц`; the control `чц` does not move.
+
+## Cell `lenv`: an overlapping two-segment focus after a left environment (fpc#286)
+
+Admission: rung 3. The `disagree` rule has no environment, and no word ran this shape of rule, two outputs that disagree on a shared segment, behind a left environment (sillsdev/PanGloss#1566). Every earlier word replays unchanged.
+
+`prSplit_lenv` is `фф -> вф` / [`э` `ф`] _, simultaneous. Roots `эфф` and `эффф`. Producibility: `HCLoader.LoadRewriteRule` (vendored `HCLoader.cs` 2053), with the left context a natural class of segments.
+
+| Word | Label | Reference |
+|---|---|---|
+| `эвф` | detecting | `R1_lenv` |
+| `эввф` | detecting, known miss | no parse; intended `R2_lenv` |
+| `эффф` | control: the underlying run of three is not a surface word | no parse |
+
+The reference gives no parse for `эввф` (the same overlapping-match miss as the `disagree` words, sillsdev/machine#727), so `words.yaml` records no parse and `status.yaml` records the intended `R2_lenv`, which `tools/generation-truth` prints.
+
+Mutation (`hc-conformance --propose` at `reference.commit`):
+
+| Change | Words that change | Words that do not |
+|---|---|---|
+| `prSplit_lenv` dropped from the stratum | `эвф` (to no parse), `эффф` (to `R2_lenv`) | `эввф` |
+| the left environment narrowed to `ф` | `эвф` (to no parse) | `эввф`, `эффф` |

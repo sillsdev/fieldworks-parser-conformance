@@ -43,6 +43,9 @@
       <PartOfSpeech id="pos_inf">
         <Name>n_inf</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_wedge">
+        <Name>n_wedge</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -123,6 +126,7 @@
           <Symbol id="cell_cmpl">cell cmpl</Symbol>
           <Symbol id="cell_inf">cell inf</Symbol>
           <Symbol id="cell_rd">cell rd</Symbol>
+          <Symbol id="cell_wedge">cell wedge</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -302,6 +306,14 @@
           <Symbol id="va_inf">a</Symbol>
           <Symbol id="vt_inf">t</Symbol>
           <Symbol id="vi_inf">i</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_wedge">
+        <Name>id_wedge</Name>
+        <Symbols>
+          <Symbol id="vn_wedge">n</Symbol>
+          <Symbol id="va_wedge">a</Symbol>
+          <Symbol id="vt_wedge">t</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -794,6 +806,27 @@
           <FeatureValue feature="id_inf" symbolValues="vi_inf"/>
           <FeatureValue feature="cell" symbolValues="cell_inf"/>
         </SegmentDefinition>
+        <SegmentDefinition id="n_wedge">
+          <Representations>
+            <Representation>ⲛ</Representation>
+          </Representations>
+          <FeatureValue feature="id_wedge" symbolValues="vn_wedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_wedge">
+          <Representations>
+            <Representation>ⲁ</Representation>
+          </Representations>
+          <FeatureValue feature="id_wedge" symbolValues="va_wedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wedge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_wedge">
+          <Representations>
+            <Representation>ⲧ</Representation>
+          </Representations>
+          <FeatureValue feature="id_wedge" symbolValues="vt_wedge"/>
+          <FeatureValue feature="cell" symbolValues="cell_wedge"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -898,6 +931,10 @@
         <Name>ncT_inf</Name>
         <Segment segment="t_inf"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_wedge">
+        <Name>Any_wedge</Name>
+        <FeatureValue feature="cell" symbolValues="cell_wedge"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -1294,9 +1331,41 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="delNi_wedge" multipleApplicationOrder="leftToRightIterative">
+        <Name>delNi_wedge</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="n_wedge"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="delNf_wedge" multipleApplicationOrder="leftToRightIterative">
+        <Name>delNf_wedge</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="n_wedge"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -1710,6 +1779,24 @@
             </MorphologicalSubrules>
             <MorphemeId>INFT_inf</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="red_wedge" requiredPartsOfSpeech="pos_wedge">
+            <Name>reduplicating suffix</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="red_s_wedge">
+                <MorphologicalInput>
+                  <PhoneticSequence id="red_stem_wedge"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_wedge"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput redupMorphType="suffix">
+                  <CopyFromInput index="red_stem_wedge"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="red_stem_wedge"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RED_wedge</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKahta" partOfSpeech="n">
@@ -2045,6 +2132,38 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>PI_inf</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_NATA_wedge" partOfSpeech="pos_wedge">
+            <Allomorphs>
+              <Allomorph id="a_NATA_wedge">
+                <PhoneticShape>ⲛⲁⲧⲁ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NATA_wedge</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_TAN_wedge" partOfSpeech="pos_wedge">
+            <Allomorphs>
+              <Allomorph id="a_TAN_wedge">
+                <PhoneticShape>ⲧⲁⲛ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TAN_wedge</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_TA_wedge" partOfSpeech="pos_wedge">
+            <Allomorphs>
+              <Allomorph id="a_TA_wedge">
+                <PhoneticShape>ⲧⲁ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TA_wedge</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_NAN_wedge" partOfSpeech="pos_wedge">
+            <Allomorphs>
+              <Allomorph id="a_NAN_wedge">
+                <PhoneticShape>ⲛⲁⲛ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NAN_wedge</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

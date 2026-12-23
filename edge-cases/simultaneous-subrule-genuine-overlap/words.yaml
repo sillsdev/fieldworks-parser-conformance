@@ -790,3 +790,21 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
+  - word: эвф
+    note: '[cell lenv] Control: one match of the rule after the vowel э (root эфф).'
+    parses:
+      - signature: 'R1_lenv|эвф'
+        rules:
+          - prSplit_lenv
+    exercises:
+      - 'RewriteRule Simultaneous > multi-node focus overlapping itself'
+  - word: эввф
+    note: '[cell lenv] Detecting. The run of three after э (root эффф): both matches fire, the second with the first ф as its left context. The reference gives no parse (status.yaml, sillsdev/machine#727).'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule Simultaneous > multi-node focus overlapping itself'
+  - word: эффф
+    note: '[cell lenv] Near miss: the underlying run of three; not a surface word.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule Simultaneous > multi-node focus overlapping itself'

@@ -92,6 +92,9 @@
       <PartOfSpeech id="posN_disagree">
         <Name>N_disagree</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_lenv">
+        <Name>N_lenv</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -229,6 +232,7 @@
           <Symbol id="cell_ctrl">cell ctrl</Symbol>
           <Symbol id="cell_tri">cell tri</Symbol>
           <Symbol id="cell_disagree">cell disagree</Symbol>
+          <Symbol id="cell_lenv">cell lenv</Symbol>
           <Symbol id="cell_reuse">cell reuse</Symbol>
           <Symbol id="cell_alphacont">cell alphacont</Symbol>
           <Symbol id="cell_alpha">cell alpha</Symbol>
@@ -380,6 +384,14 @@
         <Symbols>
           <Symbol id="voiP_disagree">+</Symbol>
           <Symbol id="voiM_disagree">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="featVoi_lenv">
+        <Name>voi_lenv</Name>
+        <Symbols>
+          <Symbol id="voiP_lenv">+</Symbol>
+          <Symbol id="voiM_lenv">-</Symbol>
+          <Symbol id="voiV_lenv">voc</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -940,6 +952,27 @@
           <FeatureValue feature="featVoi_disagree" symbolValues="voiP_disagree"/>
           <FeatureValue feature="cell" symbolValues="cell_disagree"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cA_lenv">
+          <Representations>
+            <Representation>э</Representation>
+          </Representations>
+          <FeatureValue feature="featVoi_lenv" symbolValues="voiV_lenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_lenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_lenv">
+          <Representations>
+            <Representation>ф</Representation>
+          </Representations>
+          <FeatureValue feature="featVoi_lenv" symbolValues="voiM_lenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_lenv"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_lenv">
+          <Representations>
+            <Representation>в</Representation>
+          </Representations>
+          <FeatureValue feature="featVoi_lenv" symbolValues="voiP_lenv"/>
+          <FeatureValue feature="cell" symbolValues="cell_lenv"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -1229,6 +1262,21 @@
         <FeatureValue feature="featVoi_disagree" symbolValues="voiP_disagree"/>
         <FeatureValue feature="cell" symbolValues="cell_disagree"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncT_lenv">
+        <Name>T_lenv</Name>
+        <FeatureValue feature="featVoi_lenv" symbolValues="voiM_lenv"/>
+        <FeatureValue feature="cell" symbolValues="cell_lenv"/>
+      </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncD_lenv">
+        <Name>D_lenv</Name>
+        <FeatureValue feature="featVoi_lenv" symbolValues="voiP_lenv"/>
+        <FeatureValue feature="cell" symbolValues="cell_lenv"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncAT_lenv">
+        <Name>AT_lenv</Name>
+        <Segment segment="cA_lenv"/>
+        <Segment segment="cT_lenv"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prOverlapDemo" multipleApplicationOrder="simultaneous">
@@ -1772,9 +1820,37 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prSplit_lenv" multipleApplicationOrder="simultaneous">
+        <Name>ttdt_lenv</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncT_lenv"/>
+            <SimpleContext naturalClass="ncT_lenv"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <SimpleContext naturalClass="ncD_lenv"/>
+                <SimpleContext naturalClass="ncT_lenv"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <SimpleContext naturalClass="ncAT_lenv"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri prSame_alpha prSpirant_alphacont prReuse_reuse prSplit_disagree">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri prSame_alpha prSpirant_alphacont prReuse_reuse prSplit_disagree prSplit_lenv">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -2421,6 +2497,22 @@
             </Allomorphs>
             <MorphemeId>R4_disagree</MorphemeId>
             <Gloss>ццццц</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR1_lenv" partOfSpeech="posN_lenv">
+            <Allomorphs>
+              <Allomorph id="aR1_lenv">
+                <PhoneticShape>эфф</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R1_lenv</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eR2_lenv" partOfSpeech="posN_lenv">
+            <Allomorphs>
+              <Allomorph id="aR2_lenv">
+                <PhoneticShape>эффф</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>R2_lenv</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
