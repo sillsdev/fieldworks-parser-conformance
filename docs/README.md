@@ -48,7 +48,7 @@ Read [AGENTS.md](../AGENTS.md). It starts with the one rule (expected results co
 | | |
 |---|---|
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | the growth policy and how to run the checks |
-| [AGENTS.md](../AGENTS.md) | extend first, the landing routes, what to run before you push, and where each topic lives |
+| [AGENTS.md](../AGENTS.md) | extend first, how changes land, what to run before you push, and where each topic lives |
 | [files-and-tools.md](files-and-tools.md) | derived files, hand-edited allowlists, tools outside the checks |
 | [witnesses.md](witnesses.md) | the `fieldworks/` witness rules |
 | [truncation-companions.md](truncation-companions.md) | the three truncation edge cases derived from one grammar |

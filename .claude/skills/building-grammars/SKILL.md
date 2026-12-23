@@ -176,8 +176,8 @@ results to make a failing run pass.
 
 ## 6. Land and report
 
-Route per AGENTS.md "Landing": additions go to `main` after the gate; merges, retirements, renames and
-format or protocol changes go through a PR with a sonnet-reviewer LAND verdict. Commit only authored files
+Route per AGENTS.md "Landing": every change goes through a PR with CI green, and test case changes also need a
+sonnet-reviewer LAND verdict. Commit only authored files
 (ADR 0009). Report: the need line; the rung and reason; detecting word, control and mutation result; the
 changed-result table or "none"; exceptions added; the checks run; the SHA.
 
