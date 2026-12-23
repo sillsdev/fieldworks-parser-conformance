@@ -16,11 +16,11 @@ words:
     note: >-
       Detecting word: the same compound with LST's stem-named allomorph da (stemName snIll). The required match is checked against the whole word's case=ill, so it parses. The suffix attaches to the head or to the compound, so two identical signatures. Pins current behaviour (Refs sillsdev/machine#663).
     parses:
-      - signature: "LST+GIL+ILL|dagilii"
+      - signature: "LST+GIL+ILL|da+?gilii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
-      - signature: "LST+GIL+ILL|dagilii"
+      - signature: "LST+GIL+ILL|da+?gilii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
@@ -28,11 +28,11 @@ words:
     note: >-
       Control: LST's default allomorph with a suffix that assigns no feature. Nothing puts the word in snIll's region, so the default allomorph is valid and it parses.
     parses:
-      - signature: "LST+GIL+PX|dangilma"
+      - signature: "LST+GIL+PX|dan+?gilma"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound non-head member"
-      - signature: "LST+GIL+PX|dangilma"
+      - signature: "LST+GIL+PX|dan+?gilma"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound non-head member"
@@ -46,11 +46,11 @@ words:
     note: >-
       Control: KOR has no stem-named allomorph, so the compound takes the illative.
     parses:
-      - signature: "KOR+GIL+ILL|korgilii"
+      - signature: "KOR+GIL+ILL|kor+?gilii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
-      - signature: "KOR+GIL+ILL|korgilii"
+      - signature: "KOR+GIL+ILL|kor+?gilii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
@@ -64,11 +64,11 @@ words:
     note: >-
       Head-side control: the head MON takes its stem-named allomorph mo, which snIll requires and the illative supplies.
     parses:
-      - signature: "KOR+MON+ILL|kormoii"
+      - signature: "KOR+MON+ILL|kor+?moii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound head member"
-      - signature: "KOR+MON+ILL|kormoii"
+      - signature: "KOR+MON+ILL|kor+?moii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound head member"
@@ -82,11 +82,11 @@ words:
     note: >-
       Head-side control: the default head allomorph with the feature-less suffix parses.
     parses:
-      - signature: "KOR+MON+PX|kormonma"
+      - signature: "KOR+MON+PX|kor+?monma"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound head member"
-      - signature: "KOR+MON+PX|kormonma"
+      - signature: "KOR+MON+PX|kor+?monma"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound head member"
@@ -94,11 +94,11 @@ words:
     note: >-
       Oblique-stem shape: TAV is the left member in its oblique stem tavllu (snIll) before an illative head. The head's case is inside snIll, so the stem-named allomorph matches the whole word and parses.
     parses:
-      - signature: "TAV+PEM+ILL|tavllupemraii"
+      - signature: "TAV+PEM+ILL|tavllu+?pemraii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
-      - signature: "TAV+PEM+ILL|tavllupemraii"
+      - signature: "TAV+PEM+ILL|tavllu+?pemraii"
         rules: ["crN", "sufIll"]
         exercises:
           - "Stem names > compound non-head member"
@@ -118,11 +118,11 @@ words:
     note: >-
       Oblique-stem shape control: the default allomorph before a head outside snIll parses.
     parses:
-      - signature: "TAV+PEM+PX|tavlupemrama"
+      - signature: "TAV+PEM+PX|tavlu+?pemrama"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound non-head member"
-      - signature: "TAV+PEM+PX|tavlupemrama"
+      - signature: "TAV+PEM+PX|tavlu+?pemrama"
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound non-head member"

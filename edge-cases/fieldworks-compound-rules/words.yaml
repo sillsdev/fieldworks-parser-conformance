@@ -106,7 +106,7 @@ words:
     note: >-
       Endocentric, HeadLast=true, OverridingMsa with no part of speech: A+B compounds through EndoHeadLast, and has no analysis without that rule.
     parses:
-      - signature: "BAGO+KESU|bagokesu"
+      - signature: "BAGO+KESU|bago+?kesu"
         rules: ["crE1"]
         exercises:
           - "CompoundingRule"
@@ -120,11 +120,11 @@ words:
     note: >-
       EndoHeadLast, no override: the result keeps the head's (right member's) category B, so the B suffix reaches it. The suffix also attaches to the head stem before compounding, so both engines return two identical-signature analyses.
     parses:
-      - signature: "BAGO+KESU+SUFB|bagokesure"
+      - signature: "BAGO+KESU+SUFB|bago+?kesure"
         rules: ["crE1", "sufB"]
         exercises:
           - "CompoundingRule"
-      - signature: "BAGO+KESU+SUFB|bagokesure"
+      - signature: "BAGO+KESU+SUFB|bago+?kesure"
         rules: ["crE1", "sufB"]
         exercises:
           - "CompoundingRule"
@@ -138,7 +138,7 @@ words:
     note: >-
       Endocentric, HeadLast=false, OverridingMsa with no part of speech: C+D compounds through EndoHeadFirst.
     parses:
-      - signature: "MITA+LONU|mitalonu"
+      - signature: "MITA+LONU|mita+?lonu"
         rules: ["crE2"]
         exercises:
           - "CompoundingRule"
@@ -152,7 +152,7 @@ words:
     note: >-
       EndoHeadFirst, no override: the result keeps the head's (left member's) category C, so the C suffix reaches the compound.
     parses:
-      - signature: "MITA+LONU+SUFC|mitalonuvi"
+      - signature: "MITA+LONU+SUFC|mita+?lonuvi"
         rules: ["crE2", "sufC"]
         exercises:
           - "CompoundingRule"
@@ -166,7 +166,7 @@ words:
     note: >-
       Endocentric, HeadLast=true, OverridingMsa naming category R: E+F compounds through EndoHeadLastOverride.
     parses:
-      - signature: "TABE+DISI|tabedisi"
+      - signature: "TABE+DISI|tabe+?disi"
         rules: ["crE3"]
         exercises:
           - "CompoundingRule"
@@ -180,7 +180,7 @@ words:
     note: >-
       EndoHeadLastOverride: the override category R is the result, so the R suffix reaches the compound (R is a category no stem has, so only the compound can take it).
     parses:
-      - signature: "TABE+DISI+SUFR|tabedisifu"
+      - signature: "TABE+DISI+SUFR|tabe+?disifu"
         rules: ["crE3", "sufR"]
         exercises:
           - "CompoundingRule"
@@ -188,7 +188,7 @@ words:
     note: >-
       EndoHeadLastOverride: the F suffix attaches to the head stem disi before compounding, not to the compound; pins that a derived head is still a head.
     parses:
-      - signature: "TABE+DISI+SUFF|tabedisizu"
+      - signature: "TABE+DISI+SUFF|tabe+?disizu"
         rules: ["sufF", "crE3"]
         exercises:
           - "CompoundingRule"
@@ -196,7 +196,7 @@ words:
     note: >-
       Endocentric, HeadLast=false, OverridingMsa naming category R: G+H compounds through EndoHeadFirstOverride.
     parses:
-      - signature: "NUKA+GELO|nukagelo"
+      - signature: "NUKA+GELO|nuka+?gelo"
         rules: ["crE4"]
         exercises:
           - "CompoundingRule"
@@ -210,7 +210,7 @@ words:
     note: >-
       EndoHeadFirstOverride: the override category R is the result, so the R suffix reaches the compound.
     parses:
-      - signature: "NUKA+GELO+SUFR|nukagelofu"
+      - signature: "NUKA+GELO+SUFR|nuka+?gelofu"
         rules: ["crE4", "sufR"]
         exercises:
           - "CompoundingRule"
@@ -224,11 +224,11 @@ words:
     note: >-
       Exocentric rule (ToMsa category S): I+J compounds. The loader emits one rule per head choice, so the rows are two analyses with the same signature, one through ExoRightHead (crX1) and one through ExoLeftHead (crX2).
     parses:
-      - signature: "SOLU+TAMO|solutamo"
+      - signature: "SOLU+TAMO|solu+?tamo"
         rules: ["crX1"]
         exercises:
           - "CompoundingRule"
-      - signature: "SOLU+TAMO|solutamo"
+      - signature: "SOLU+TAMO|solu+?tamo"
         rules: ["crX2"]
         exercises:
           - "CompoundingRule"
@@ -242,11 +242,11 @@ words:
     note: >-
       Exocentric: the result takes ToMsa's category S, so the S suffix reaches the compound (S is a category no stem has); again one analysis per head choice.
     parses:
-      - signature: "SOLU+TAMO+SUFS|solutamohu"
+      - signature: "SOLU+TAMO+SUFS|solu+?tamohu"
         rules: ["crX1", "sufS"]
         exercises:
           - "CompoundingRule"
-      - signature: "SOLU+TAMO+SUFS|solutamohu"
+      - signature: "SOLU+TAMO+SUFS|solu+?tamohu"
         rules: ["crX2", "sufS"]
         exercises:
           - "CompoundingRule"
@@ -292,7 +292,7 @@ words:
     note: >-
       [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] Detecting word (PanGloss#1142): the suffix needs sameShapeT, which only the second same-shape rule outputs, so the one reading goes through that rule whichever rule the stratum lists first. The suffix is in a later stratum.
     parses:
-      - signature: "ZUMI+VEPO+SUFT|zumiveponi"
+      - signature: "ZUMI+VEPO+SUFT|zumi+?veponi"
         rules: ["crE6", "sufT"]
     exercises:
       - "CompoundingRule"
@@ -300,9 +300,9 @@ words:
     note: >-
       [same shape, A first: crE5 (output sameShapeU) before crE6 (output sameShapeT)] The two rules join the same shapes, so the compound is reached through either: two analyses, one signature.
     parses:
-      - signature: "ZUMI+VEPO|zumivepo"
+      - signature: "ZUMI+VEPO|zumi+?vepo"
         rules: ["crE5"]
-      - signature: "ZUMI+VEPO|zumivepo"
+      - signature: "ZUMI+VEPO|zumi+?vepo"
         rules: ["crE6"]
     exercises:
       - "CompoundingRule"
@@ -344,7 +344,7 @@ words:
     note: >-
       [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] Detecting word (PanGloss#1142): the suffix needs sameShapeT, which only the second same-shape rule outputs, so the one reading goes through that rule whichever rule the stratum lists first. The suffix is in a later stratum.
     parses:
-      - signature: "WISU+HADO+SUFT|wisuhadoni"
+      - signature: "WISU+HADO+SUFT|wisu+?hadoni"
         rules: ["crE8", "sufT"]
     exercises:
       - "CompoundingRule"
@@ -352,9 +352,9 @@ words:
     note: >-
       [same shape, B first: crE8 (output sameShapeT) before crE7 (output sameShapeU)] The two rules join the same shapes, so the compound is reached through either: two analyses, one signature.
     parses:
-      - signature: "WISU+HADO|wisuhado"
+      - signature: "WISU+HADO|wisu+?hado"
         rules: ["crE7"]
-      - signature: "WISU+HADO|wisuhado"
+      - signature: "WISU+HADO|wisu+?hado"
         rules: ["crE8"]
     exercises:
       - "CompoundingRule"

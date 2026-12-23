@@ -49,7 +49,7 @@ words:
       to prove the rule still works normally at depth 1 before the depth-2 negative witness below.
     provenance: "docs/conformance/representative-typology-basis.md S1.2.1"
     parses:
-      - signature: "ROOT1+ROOT2|tevimafl"
+      - signature: "ROOT1+ROOT2|tevi+?mafl"
         rules: [cr1]
     exercises:
       - "CompoundingRule > recursion"
@@ -58,7 +58,7 @@ words:
     note: ROOT2(head)+ROOT3(nonhead) via one application of cr1 -- a second depth-1 positive control (different root pair, same shape as tevimafl).
     provenance: "docs/conformance/representative-typology-basis.md S1.2.1"
     parses:
-      - signature: "ROOT2+ROOT3|maflisra"
+      - signature: "ROOT2+ROOT3|mafl+?isra"
         rules: [cr1]
     exercises:
       - "CompoundingRule > recursion"
@@ -103,17 +103,17 @@ variants:
     note: C# oracle observation with MaxRoots = 3.
   - word: tevimafl
     parses:
-    - signature: ROOT1+ROOT2|tevimafl
+    - signature: ROOT1+ROOT2|tevi+?mafl
       rules: [cr1]
     note: C# oracle observation with MaxRoots = 3.
   - word: maflisra
     parses:
-    - signature: ROOT2+ROOT3|maflisra
+    - signature: ROOT2+ROOT3|mafl+?isra
       rules: [cr1]
     note: C# oracle observation with MaxRoots = 3.
   - word: tevimaflisra
     parses:
-    - signature: ROOT1+ROOT2+ROOT3|tevimaflisra
+    - signature: ROOT1+ROOT2+ROOT3|tevi+?mafl+?isra
       rules: [cr1, cr1]
     note: >-
       C# oracle observation with MaxRoots = 3: two applications of cr1, within its cap of 9. Mutation: with the

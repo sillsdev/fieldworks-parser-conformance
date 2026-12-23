@@ -8,9 +8,11 @@ so no FieldWorks project can write one. Representations compare after NFD normal
 `duplicate-boundaries-allowed.tsv` lists the test cases that pin the skip on purpose (columns: test case id, reason). A listed
 test case that holds no duplicate fails too.
 
-A compound rule that inserts text must write it as FieldWorks does: one `+` between the two copies (fpc#244, `HCLoader.cs`
-1956-1958). An inactive rule is not loaded, and a rule that inserts nothing is not judged. `compound-joins-allowed.tsv` lists
-the rules that differ (columns: test case id, rule id, reason). A listed rule that no longer differs fails too.
+A compound rule must join its parts as FieldWorks does: one `+` between the two copies (fpc#244, fpc#246, `HCLoader.cs`
+1956-1958). The copies are one of a head part and one of a non-head part, and `+` is a boundary, not a segment. A rule that
+inserts nothing differs too. An inactive rule is not loaded and is not judged.
+`compound-joins-allowed.tsv` lists the rules that differ (columns: test case id, rule id, reason). A listed rule that no longer
+differs fails too.
 Standard library only.
 """
 import sys
@@ -39,18 +41,20 @@ def duplicates(root) -> list:
 
 
 def bad_joins(root) -> list:
-    """[(rule id, [inserted texts])] for each loaded compound rule that inserts anything but one `+` between two copies."""
+    """[(rule id, [inserted texts])] for each loaded compound rule whose output is not one `+` between a copy of the head and a copy of
+    the non-head, or whose grammar spells `+` as a segment."""
     found = []
+    plus_segment = any(rep.text == "+" for segment in root.iter("SegmentDefinition") for rep in segment.iter("Representation"))
     for rule in root.iter("CompoundingRule"):
         if rule.get("isActive") == "no":
             continue
+        head, nonhead = ({s.get("id") for side in rule.iter(tag) for s in side.iter("PhoneticSequence")}
+                         for tag in ("HeadMorphologicalInput", "NonHeadMorphologicalInput"))
         for output in rule.iter("MorphologicalOutput"):
             texts = [(e.findtext("PhoneticShape") or "") for e in output if e.tag == "InsertSegments"]
             shape = [e.tag for e in output]
-            if set(shape) == {"CopyFromInput"}:
-                continue  # inserts nothing: fpc#246
             parts = {e.get("index") for e in output if e.tag == "CopyFromInput"}
-            if texts != ["+"] or shape != ["CopyFromInput", "InsertSegments", "CopyFromInput"] or len(parts) != 2:
+            if texts != ["+"] or shape != ["CopyFromInput", "InsertSegments", "CopyFromInput"] or len(parts) != 2 or not (parts & head and parts & nonhead) or plus_segment:
                 found.append((rule.get("id"), texts))
                 break
     return found
@@ -85,8 +89,9 @@ def main() -> int:
             if joins.get((fid, rule)):
                 joins_seen.add((fid, rule))
                 continue
-            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts)) or 'no text'}; FieldWorks writes one '+' between "
-                            f"a copy of each part (fpc#244): use that, or list the rule with a reason in compound-joins-allowed.tsv")
+            extra = " but copies one member twice, or spells '+' as a segment" if texts == ["+"] else ""
+            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts)) or 'no text'}{extra}; FieldWorks writes one '+' boundary between "
+                            f"a copy of the head and a copy of the non-head (fpc#244): use that, or list the rule with a reason in compound-joins-allowed.tsv")
         dups = duplicates(grammar)
         if dups and fid in allow:
             seen.add(fid)

@@ -29,8 +29,11 @@ class Duplicates(unittest.TestCase):
         self.assertEqual(sorted(check_boundaries.allowed()), ["edge-cases/duplicate-representation-first-wins"])
 
 
-def compound(output, active="yes"):
-    return ET.fromstring(f'<L><CompoundingRule id="cr" isActive="{active}"><MorphologicalOutput>{output}'
+def compound(output, active="yes", segment="a"):
+    parts = "".join(f'<{side}MorphologicalInput>' + "".join(f'<PhoneticSequence id="{i}"/>' for i in ids) + f"</{side}MorphologicalInput>"
+                    for side, ids in (("Head", ("h", "h2")), ("NonHead", ("n",))))
+    return ET.fromstring(f'<L><SegmentDefinition><Representations><Representation>{segment}</Representation></Representations></SegmentDefinition>'
+                         f'<CompoundingRule id="cr" isActive="{active}">{parts}<MorphologicalOutput>{output}'
                          "</MorphologicalOutput></CompoundingRule></L>")
 
 
@@ -56,8 +59,18 @@ class CompoundJoins(unittest.TestCase):
         for output in (HEAD + '<InsertSimpleContext/>' + NONHEAD, HEAD + insert("+") + HEAD):
             self.assertEqual(len(check_boundaries.bad_joins(compound(output))), 1, output)
 
-    def test_no_insert_and_inactive_rules_are_not_judged(self):
-        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD)), [])
+    def test_a_rule_that_inserts_nothing_is_rejected(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD)), [("cr", [])])
+
+    def test_two_copies_of_the_same_part_are_rejected(self):
+        output = HEAD + insert("+") + '<CopyFromInput index="h2"/>'
+        self.assertEqual(check_boundaries.bad_joins(compound(output)), [("cr", ["+"])])
+
+    def test_a_plus_that_is_a_segment_is_rejected(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("+") + NONHEAD, segment="+")), [("cr", ["+"])])
+
+    def test_inactive_rules_are_not_judged(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD, active="no")), [])
         self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("-") + NONHEAD, active="no")), [])
 
 

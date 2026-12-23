@@ -19,7 +19,7 @@ words:
   - word: aa
     note: '[cell plain] [cell plain] C# returns 1 analysis (ROOT|aa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_plain_plain|aa
+      - signature: ROOT_plain_plain|a+?a
         rules:
           - cr1_plain_plain
         exercises:
@@ -27,7 +27,7 @@ words:
   - word: ap
     note: '[cell plain] [cell plain] C# returns 1 analysis (ROOT+ROOT|ap): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_plain_plain+ROOT_plain_plain|ap
+      - signature: ROOT_plain_plain+ROOT_plain_plain|a+?p
         rules:
           - cr1_plain_plain
         exercises:
@@ -35,7 +35,7 @@ words:
   - word: pa
     note: '[cell plain] [cell plain] C# returns 1 analysis (ROOT+ROOT|pa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_plain_plain+ROOT_plain_plain|pa
+      - signature: ROOT_plain_plain+ROOT_plain_plain|p+?a
         rules:
           - cr1_plain_plain
         exercises:
@@ -43,7 +43,7 @@ words:
   - word: pp
     note: '[cell plain] [cell plain] C# returns 1 analysis (ROOT|pp): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_plain_plain|pp
+      - signature: ROOT_plain_plain|p+?p
         rules:
           - cr1_plain_plain
         exercises:
@@ -78,7 +78,7 @@ words:
       - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?b
         rules:
           - PRE_separated_plain
-      - signature: ROOT_separated_plain+ROOT_separated_plain|db
+      - signature: ROOT_separated_plain+ROOT_separated_plain|d+?b
         rules:
           - cr1_separated_plain
     exercises:
@@ -89,7 +89,7 @@ words:
       - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?d
         rules:
           - PRE_separated_plain
-      - signature: ROOT_separated_plain|dd
+      - signature: ROOT_separated_plain|d+?d
         rules:
           - cr1_separated_plain
     exercises:
@@ -97,7 +97,7 @@ words:
   - word: bb
     note: '[cell plain] [cell separated] C# returns 1 analysis (ROOT|aa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_separated_plain|bb
+      - signature: ROOT_separated_plain|b+?b
         rules:
           - cr1_separated_plain
         exercises:
@@ -105,7 +105,7 @@ words:
   - word: bd
     note: '[cell plain] [cell separated] C# returns 1 analysis (ROOT+ROOT|ap): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_separated_plain+ROOT_separated_plain|bd
+      - signature: ROOT_separated_plain+ROOT_separated_plain|b+?d
         rules:
           - cr1_separated_plain
         exercises:
@@ -113,11 +113,11 @@ words:
   - word: ddb
     note: '[cell plain] [cell separated] C# returns 2 analyses (PRE+ROOT+ROOT|p(^0)?pa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?db
+      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?d+?b
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
-      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?db
+      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?d+?b
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
@@ -126,11 +126,11 @@ words:
   - word: dbd
     note: '[cell plain] [cell separated] C# returns 2 analyses (PRE+ROOT+ROOT|p(^0)?ap): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?bd
+      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?b+?d
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
-      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?bd
+      - signature: PRE_separated_plain+ROOT_separated_plain+ROOT_separated_plain|d(^0)?b+?d
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
@@ -154,11 +154,11 @@ words:
   - word: dbb
     note: '[cell plain] [cell separated] C# returns 2 analyses (PRE+ROOT|p(^0)?aa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?bb
+      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?b+?b
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
-      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?bb
+      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?b+?b
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
@@ -167,11 +167,11 @@ words:
   - word: ddd
     note: '[cell plain] [cell separated] C# returns 2 analyses (PRE+ROOT|p(^0)?pp): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?dd
+      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?d+?d
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
-      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?dd
+      - signature: PRE_separated_plain+ROOT_separated_plain|d(^0)?d+?d
         rules:
           - PRE_separated_plain
           - cr1_separated_plain
@@ -204,12 +204,12 @@ words:
   - word: jj
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 3 analyses (X|pp; Y|pp): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries|jj
+      - signature: X_distinct-entries_distinct-entries|j+?j
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries|jj
+      - signature: X_distinct-entries_distinct-entries|j+?j
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -221,12 +221,12 @@ words:
   - word: ff
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 2 analyses (X|aa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries|ff
+      - signature: X_distinct-entries_distinct-entries|f+?f
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries|ff
+      - signature: X_distinct-entries_distinct-entries|f+?f
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -234,12 +234,12 @@ words:
   - word: fj
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 2 analyses (X+X|ap): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|fj
+      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|f+?j
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|fj
+      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|f+?j
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -247,12 +247,12 @@ words:
   - word: jf
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 2 analyses (X+X|pa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jf
+      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|j+?f
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jf
+      - signature: X_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|j+?f
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -260,12 +260,12 @@ words:
   - word: fjj
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 2 analyses (X+Y|app): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|fjj
+      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|f+?jj
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|fjj
+      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|f+?jj
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -273,12 +273,12 @@ words:
   - word: jjf
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 2 analyses (Y+X|ppa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jjf
+      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jj+?f
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jjf
+      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jj+?f
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -286,22 +286,22 @@ words:
   - word: jjj
     note: '[cell distinct-entries] [cell distinct-entries] C# returns 4 analyses (X+Y|ppp; Y+X|ppp): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|jjj
+      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|j+?jj
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|jjj
+      - signature: X_distinct-entries_distinct-entries+Y_distinct-entries_distinct-entries|j+?jj
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jjj
+      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jj+?j
         rules:
           - cr1_distinct-entries_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jjj
+      - signature: Y_distinct-entries_distinct-entries+X_distinct-entries_distinct-entries|jj+?j
         rules:
           - cr2_distinct-entries_distinct-entries
         exercises:
@@ -333,22 +333,22 @@ words:
   - word: gg
     note: '[cell distinct-entries] [cell same-spelling] C# returns 4 analyses (ROOT+ROOT|aa; ROOT|aa): pins that this spelling is a route and its morpheme sequence.'
     parses:
-      - signature: ROOT_same-spelling_distinct-entries+ROOT_same-spelling_distinct-entries|gg
+      - signature: ROOT_same-spelling_distinct-entries+ROOT_same-spelling_distinct-entries|g+?g
         rules:
           - cr1_same-spelling_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: ROOT_same-spelling_distinct-entries+ROOT_same-spelling_distinct-entries|gg
+      - signature: ROOT_same-spelling_distinct-entries+ROOT_same-spelling_distinct-entries|g+?g
         rules:
           - cr1_same-spelling_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: ROOT_same-spelling_distinct-entries|gg
+      - signature: ROOT_same-spelling_distinct-entries|g+?g
         rules:
           - cr1_same-spelling_distinct-entries
         exercises:
           - CompoundingRule
-      - signature: ROOT_same-spelling_distinct-entries|gg
+      - signature: ROOT_same-spelling_distinct-entries|g+?g
         rules:
           - cr1_same-spelling_distinct-entries
         exercises:

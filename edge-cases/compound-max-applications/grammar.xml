@@ -32,6 +32,7 @@
         <SegmentDefinition id="cR"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
@@ -54,7 +55,7 @@
                     <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
                   </PhoneticSequence>
                 </NonHeadMorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="hd" /><CopyFromInput index="nh" /></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="hd" /><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="nh" /></MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>

@@ -28,6 +28,7 @@
         <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+    <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
@@ -42,7 +43,7 @@
               <CompoundingSubrule>
                 <HeadMorphologicalInput excludedMPRFeatures="mprBar"><PhoneticSequence id="crNNh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
                 <NonHeadMorphologicalInput><PhoneticSequence id="crNNn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="crNNn" /><CopyFromInput index="crNNh" /></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="crNNn" /><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crNNh" /></MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
