@@ -173,8 +173,12 @@ def report(machine_checkout=None, strict=False, rows=None, resolver=resolve, che
     for line in broken:
         print(line)
     found = {k: [] for k, _ in GROUPS}
+    states = {}  # many rows cite one upstream issue: ask about each once per report
     for row in rows:
-        state, reason = resolver(entry(row), machine_checkout)
+        upstream = (row["ref"], row["ref_type"], row.get("head"), row["affects"])  # all that resolve() reads
+        if upstream not in states:
+            states[upstream] = resolver(entry(row), machine_checkout)
+        state, reason = states[upstream]
         word = (f" {row['word']!r}" if "word" in row else "") + (f" (variant {row['variant']})" if "variant" in row else "")
         line = f"  {row['case']}{word}: {row['ref']} ({row['kind']}, affects {row['affects']}): {reason}"
         if state == "unreadable":
