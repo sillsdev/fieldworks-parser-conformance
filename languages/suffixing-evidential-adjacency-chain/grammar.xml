@@ -28,6 +28,7 @@
         <SegmentDefinition id="cY"><Representations><Representation>y</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cCh"><Representations><Representation>ch</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <!-- Universal "matches any segment" class, used only inside MorphologicalInput stem patterns
@@ -70,7 +71,7 @@
                   <PhoneticSequence id="stemP1c"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence><SimpleContext naturalClass="ncConsonant" /></PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="stemP1c" /><InsertSegments><PhoneticShape>ni</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="stemP1c" /><InsertSegments><PhoneticShape>+ni</PhoneticShape></InsertSegments>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
               <!-- post-vowel allomorph: "-y" -->
@@ -79,7 +80,7 @@
                   <PhoneticSequence id="stemP1v"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence><SimpleContext naturalClass="ncVowel" /></PhoneticSequence>
                 </MorphologicalInput>
                 <MorphologicalOutput>
-                  <CopyFromInput index="stemP1v" /><InsertSegments><PhoneticShape>y</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="stemP1v" /><InsertSegments><PhoneticShape>+y</PhoneticShape></InsertSegments>
                 </MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
@@ -91,7 +92,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPerson2">
                 <MorphologicalInput><PhoneticSequence id="stemP2"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemP2" /><InsertSegments><PhoneticShape>nki</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemP2" /><InsertSegments><PhoneticShape>+nki</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>2SG</MorphemeId>
@@ -102,7 +103,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPerson3">
                 <MorphologicalInput><PhoneticSequence id="stemP3"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemP3" /><InsertSegments><PhoneticShape>n</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemP3" /><InsertSegments><PhoneticShape>+n</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>3SG</MorphemeId>
@@ -116,7 +117,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPerson1PlIncl">
                 <MorphologicalInput><PhoneticSequence id="stemP1pi"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemP1pi" /><InsertSegments><PhoneticShape>tuku</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemP1pi" /><InsertSegments><PhoneticShape>+tuku</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>1PL.INCL</MorphemeId>
@@ -129,7 +130,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPerson2Pl">
                 <MorphologicalInput><PhoneticSequence id="stemP2pl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemP2pl" /><InsertSegments><PhoneticShape>lupa</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemP2pl" /><InsertSegments><PhoneticShape>+lupa</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>2PL</MorphemeId>
@@ -140,7 +141,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPlural">
                 <MorphologicalInput><PhoneticSequence id="stemPl"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemPl" /><InsertSegments><PhoneticShape>chik</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemPl" /><InsertSegments><PhoneticShape>+chik</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PL</MorphemeId>
@@ -154,7 +155,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subDual">
                 <MorphologicalInput><PhoneticSequence id="stemDu"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemDu" /><InsertSegments><PhoneticShape>puk</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemDu" /><InsertSegments><PhoneticShape>+puk</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>DU</MorphemeId>
@@ -165,7 +166,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEvidDirect">
                 <MorphologicalInput><PhoneticSequence id="stemEd"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEd" /><InsertSegments><PhoneticShape>mi</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemEd" /><InsertSegments><PhoneticShape>+mi</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>DIR</MorphemeId>
@@ -181,11 +182,11 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEvidRepA">
                 <MorphologicalInput><PhoneticSequence id="stemErA"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemErA" /><InsertSegments><PhoneticShape>si</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemErA" /><InsertSegments><PhoneticShape>+si</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
               <MorphologicalSubrule id="subEvidRepB">
                 <MorphologicalInput><PhoneticSequence id="stemErB"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemErB" /><InsertSegments><PhoneticShape>shi</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemErB" /><InsertSegments><PhoneticShape>+shi</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>REP</MorphemeId>
@@ -202,7 +203,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEvidConj">
                 <MorphologicalInput><PhoneticSequence id="stemEc"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEc" /><InsertSegments><PhoneticShape>cha</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemEc" /><InsertSegments><PhoneticShape>+cha</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>CONJ</MorphemeId>
@@ -216,7 +217,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEvidAssum">
                 <MorphologicalInput><PhoneticSequence id="stemEa"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEa" /><InsertSegments><PhoneticShape>tan</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemEa" /><InsertSegments><PhoneticShape>+tan</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>ASSUM</MorphemeId>
@@ -229,7 +230,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subEvidMir">
                 <MorphologicalInput><PhoneticSequence id="stemEm"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemEm" /><InsertSegments><PhoneticShape>was</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemEm" /><InsertSegments><PhoneticShape>+was</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>MIR</MorphemeId>

@@ -20,6 +20,7 @@
         <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
@@ -36,7 +37,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPfxA">
                 <MorphologicalInput><PhoneticSequence id="stemPfxA"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><InsertSegments><PhoneticShape>pa</PhoneticShape></InsertSegments><CopyFromInput index="stemPfxA" /></MorphologicalOutput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>pa+</PhoneticShape></InsertSegments><CopyFromInput index="stemPfxA" /></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PFXA</MorphemeId>
@@ -46,7 +47,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subSfxA">
                 <MorphologicalInput><PhoneticSequence id="stemSfxA"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemSfxA" /><InsertSegments><PhoneticShape>sa</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemSfxA" /><InsertSegments><PhoneticShape>+sa</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFXA</MorphemeId>
@@ -56,7 +57,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subPfxB">
                 <MorphologicalInput><PhoneticSequence id="stemPfxB"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="stemPfxB" /></MorphologicalOutput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="stemPfxB" /></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>PFXB</MorphemeId>
@@ -66,7 +67,7 @@
             <MorphologicalSubrules>
               <MorphologicalSubrule id="subSfxB">
                 <MorphologicalInput><PhoneticSequence id="stemSfxB"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
-                <MorphologicalOutput><CopyFromInput index="stemSfxB" /><InsertSegments><PhoneticShape>la</PhoneticShape></InsertSegments></MorphologicalOutput>
+                <MorphologicalOutput><CopyFromInput index="stemSfxB" /><InsertSegments><PhoneticShape>+la</PhoneticShape></InsertSegments></MorphologicalOutput>
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>SFXB</MorphemeId>
