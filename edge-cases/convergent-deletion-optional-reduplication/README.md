@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 9 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 11 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -29,6 +29,8 @@ This test case holds 9 cells in one grammar. Cell `redup` (the survivor) keeps i
 | `xsub-open` | PanGloss probe `fixtures-1036/xsub/grammar2.xml` (sillsdev/PanGloss#1036; never on `main`) | the same rule with the second subrule open on the left (a before k): root paak and root pak both surface as `pk`, and the reference misses paak at DelReapps 0 only (sillsdev/machine#679) | `a`→`ì`, `k`→`ï`, `p`→`ð` |
 | `rd` | fpc#231, sillsdev/PanGloss#1248 | an enclitic in the Clitics stratum reduplicates a whole stem after two rules of the inner stratum changed or deleted its segments | new: `п`, `а`, `т`, `д`, `и` |
 | `cmp` | fpc#231, sillsdev/PanGloss#1247 | a compound member whose only segment was deleted at a place the other member also lost one, on the head side and on the non-head side | new: `պ`, `ա`, `տ`, `ի` |
+| `cmpn` | fpc#265, sillsdev/PanGloss#1247 | a compound whose first member ends at a deleted segment, where no root is spelled like what is left | new: `პ`, `ა`, `ტ`, `ი` |
+| `cmpl` | fpc#265, sillsdev/PanGloss#1247 | control: a compound whose first member begins at a deleted segment (word-initial deletion) | new: `ፐ`, `አ`, `ተ`, `ኢ` |
 | `inf` | fpc#231, sillsdev/PanGloss#1247 | an infix whose inserted segment and right part are both deleted at one place | new: `π`, `α`, `τ`, `ι` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
@@ -100,3 +102,30 @@ Mutation (`hc-conformance --propose` on each cell alone at `reference.commit`):
 Removing `infT_inf` moves no reference row, because the reference reads no infix here; it removes `PATT+INFT` from `intended`, and `infT_inf` is listed in `dead-rules-allowed.tsv` until the reference reads it.
 
 The default setting restores one deleted segment at a place, so the readings that need two are `intended` only and grade an engine through the rows (sillsdev/machine#679).
+
+## Cells `cmpn` and `cmpl`: a first member that ends or begins at a deleted segment
+
+Admission: rung 3. In cell `cmp` a root `պա` is spelled like the part of `պատ` that is left, and no cell had a compound whose first member begins at a deleted segment. Every earlier word replays unchanged.
+
+Each cell is a copy of `cmp` (both compounding rules, output joined by one `+`). `cmpn` has roots `პატ`, `ტ`, `პი`, and `delT_cmpn` deletes `ტ` after `ა` or `ტ`. `cmpl` has roots `ተአ`, `ፐ`, `ፐኢ`, and `delT_cmpl` deletes a word-initial `ተ`. The rules are `cr3_` and `cr4_` because `cr1_cmpn` and `cr2_cmpn` are already sequence ids of cell `cmp`.
+
+Producibility: compound rules are `LoadEndoCompoundingRule` (HCLoader.cs 1892), each member one `AnyPlus()` part; the deletion rules, after a segment and word-initial, are `LoadRewriteRule` (2053).
+
+| Word | Label | Reference | `intended` (status.yaml) |
+|---|---|---|---|
+| `პა` | detecting | `PAT` | adds `PAT+T` twice |
+| `პაპი` | second detecting word: one restore is enough, so the reference itself reads the compound | `PAT+PI` twice | the same |
+| `პი` | control | `PI` | the same |
+| `አፐ` | detecting | `TA+P` twice | the same |
+| `ፐኢ` | control | `PI` | the same |
+
+Mutation (`hc-conformance --propose` on each cell alone at `reference.commit`):
+
+| Removed | Words that change | Words that do not |
+|---|---|---|
+| `delT_cmpn` | `პა` and `პაპი` (to no parse) | `პი` |
+| `cr3_cmpn`, or `cr4_cmpn` | `პაპი` (loses one route); `პა` loses one `PAT+T` route of `intended` | `პი`, and the reference row of `პა` |
+| `delT_cmpl` | `አፐ` (to no parse) | `ፐኢ` |
+| `cr3_cmpl`, or `cr4_cmpl` | `አፐ` (loses one route) | `ፐኢ` |
+
+At `DelReapps` 1, 2 and 3 the reference gives exactly the `intended` readings of `პა` (run by hand on the cell alone). `tools/generation-truth --max-roots 2 --max-affixes 0` on each cell alone lists no other reading of these words.
