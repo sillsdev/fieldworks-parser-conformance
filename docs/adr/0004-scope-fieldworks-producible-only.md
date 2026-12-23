@@ -22,6 +22,7 @@ Separately, issue #23 asked for XAmple as a second reference.
 ## Consequences
 
 - Every test case answers "could a FieldWorks user hit this?" with yes, or with a cited upstream change that would make it so.
+- A shape that is out of scope still gets a verdict: is it a FieldWorks bug? ([ADR 0013](0013-every-unwritable-shape-has-a-verdict.md))
 - A consumer's engine-only cases have a home that is not this suite, so the suite stays small enough to review.
 - Today: no `words.yaml` carries `fieldworks_producible`, and the schema and the checks reject it. The evidence is the census
   `fieldworks-writable-shapes.tsv` and the witnesses. Issue #23 is closed when this ADR lands.

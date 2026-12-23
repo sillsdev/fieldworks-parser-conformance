@@ -196,6 +196,7 @@ CHECKS = (
     ("FieldWorks witnesses are well formed", "check_fwdata"),
     ("vendor/fieldworks matches its PROVENANCE hashes", "vendor_fieldworks"),
     ("Calibration families are well formed", "check_calibration"),
+    ("Every shape FieldWorks cannot write has a verdict", "check_verdicts"),
     ("docs/renames.tsv is a sound, append-only contract", "check_renames"),
     ("Generated counts, tables and stubs are current (suite.py fix)", "fix"),
     ("Relative links resolve", "check_links"),

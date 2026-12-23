@@ -12,6 +12,7 @@ write one from memory or copy one from a consumer. The suite also holds only wha
 because FieldWorks builds every grammar through `HCLoader.cs`, which writes less than the XML can say
 ([docs/fieldworks-cannot-say.md](docs/fieldworks-cannot-say.md)). Vocabulary is in [GLOSSARY.md](GLOSSARY.md), the reasons
 in [docs/adr/](docs/adr/).
+A shape FieldWorks cannot write gets a verdict (bug, don't care, uncertain) before a case is turned away (ADR 0013).
 
 ## Extend first
 

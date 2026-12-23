@@ -23,7 +23,8 @@ read from the loader. Test cases without a witness rest on the loader reading al
 - Check each construct it uses against the table below, against the census `fieldworks-writable-shapes.tsv` (every DTD
   member, with the `HCLoader.cs` line that writes it, only labels it, or never writes it), and against
   [PROTOCOL.md](../PROTOCOL.md) section 9. Name the `HCLoader.cs` function that writes each construct you rely on.
-- If the grammar needs a construct in that table, stop. Rewrite the grammar without it or do not add it. There is no flag:
+- If the grammar needs a construct in that table, stop. First make sure the shape has a [verdict](#verdicts); add one
+  if it does not ([ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md)). Then rewrite the grammar without it or do not add it. There is no flag:
   `fieldworks_producible` is not a `words.yaml` key, and the consuming engines' gates fail a grammar that uses a shape the
   loader never writes.
 - A new construct goes into `fieldworks-writable-shapes.tsv`, with its loader line, before a test case may use it.
@@ -43,7 +44,8 @@ The suite keeps only grammars a real FieldWorks project can produce (see the rul
 constructs below are valid in `HermitCrabInput.dtd`, and the engine implements them except where a row
 says otherwise, but `HCLoader.cs` never writes them. No FieldWorks project can reach them, so a test case
 that needs one would test the engine against input FieldWorks never sends, and the suite does not pin
-them. Do not author a test case for any of them. The `todo` lines in `semantic-coverage-baseline.txt` (from sillsdev/machine#480) for
+them. Do not author a test case for any of them. Each row also has a [verdict](#verdicts): is it a
+FieldWorks bug, do we not care, or are we not sure yet. The `todo` lines in `semantic-coverage-baseline.txt` (from sillsdev/machine#480) for
 `Family`, `RealizationalRule`, `CharacterDefinitionTable/isActive/no`,
 `MorphologicalPhonologicalRuleFeatureGroup/outputType/append`, `isCliticRule`, `ExcludedEnvironments`,
 `blockable/false`, the foot-feature elements and `HeadRequiredHeadFeatures` and
@@ -95,12 +97,15 @@ protocol's section 9 holds the rule that applies these to a test case.
 | 31 | An `AlphaVariable` on a context of an affix process rule's `MorphologicalInput` | `LoadAffixProcessAllomorph` (1384) loads each input context with the two-argument `LoadPatternNode` (2363), which passes a null variable table (2365). `TryLoadSimpleContext` (2795) reads the context's `PlusConstrRS` and `MinusConstrRS` through `GetVariables` (2815), which indexes that table (2819), so a context with an alpha constraint would throw instead of loading. Only `LoadRewriteRule` (2053) builds a table (2055). | none (two staged PanGloss cells, `nullable-copy-partition-alpha-ltr` and `-alpha-rtl`, were not admitted) |
 | 32 | The compound-rule options `inflectBeforeCompounding` and `deriveBeforeCompounding` | `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` write no such attribute and `AnalysisCompoundingRule.Apply` (`AnalysisCompoundingRule.cs:66-70`) keeps only a bare-root non-head. FieldWorks LT-22721 (open) proposes the inflection option; the derivation option is PanGloss's proposal, sillsdev/machine#676. Fixtures that set either are PanGloss-only until a loader writes them. | none |
 | 33 | A compound member pattern other than one open-ended part: fixed segments, a bounded sequence, or two or more `PhoneticSequence` parts in `HeadMorphologicalInput` or `NonHeadMorphologicalInput` | `LoadEndoCompoundingRule` (1892) gives the head and the non-head one part each, built from `AnyPlus()` (1928, 1930), and `LoadExoCompoundingRule` (1972) does the same (1993, 1995). Neither reads any other pattern from the project. | none (two proposed PanGloss cells, `cmpf` and `cmpo` of sillsdev/PanGloss#1654, were not admitted) |
+| 34 | Linking sounds in a compound: a compound rule output that inserts segments between the two parts (a `MoCompoundRule`'s Linker) | `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` insert only a `+` between the parts (1956-1958; `LoadExoCompoundingRule` does the same) and never read the Linker. | none |
+| 35 | A compound rule that joins its two parts with no boundary | Both compound loaders always insert one `+` between the parts (1956-1958). | none (cells were respelled with `+`, fpc#246) |
+| 36 | A compound rule that marks the join with a boundary other than `+` | Both compound loaders write `+` and no other marker (1956-1958). | none (cells were respelled with `+`, fpc#246) |
 
 Rows 1 to 6, 8, 9, 10, 17 and 18 cover the 26 `No` rows of `fieldworks-producibility.tsv` (row 17
-holds nine, row 9 five, row 10 three, row 1 two, and rows 2 to 6, 8 and 18 one each). Rows 7, 11 to 16 and 19 to 33
+holds nine, row 9 five, row 10 three, row 1 two, and rows 2 to 6, 8 and 18 one each). Rows 7, 11 to 16 and 19 to 36
 are shapes that no per-attribute row can express: the usage-level and mechanical checks of the protocol's
 section 9 and the retirement record's list of what the suite no longer covers. Test cases were deleted for
-rows 1 to 5, 7 to 11 and 20; rows 6, 12 to 16, 19 and 21 to 33 cost no test case, though rows 24 and 27 cost
+rows 1 to 5, 7 to 11 and 20; rows 6, 12 to 16, 19 and 21 to 36 cost no test case, though rows 24 and 27 cost
 words.
 
 `fieldworks-writable-shapes.tsv` is the census behind rows 11 to 28: for each rule kind (slot rule, unslotted
@@ -155,3 +160,65 @@ No word depended on any of them.
 
 The 23 test cases removed for these constructs, each mapped to the construct that disqualified it, are in
 [`docs/engine-only-fixture-retirement.md`](engine-only-fixture-retirement.md).
+
+## Verdicts
+
+Every shape in the table above has a verdict ([ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md)):
+**FieldWorks bug** (grammars need it, or a person would expect it to work), **don't care**, or **uncertain**.
+A workaround does not change the verdict. A real example can reopen any verdict.
+
+A bug or an uncertain row links a Jira key or an fpc issue under
+[fpc#281](https://github.com/sillsdev/fieldworks-parser-conformance/issues/281). A verdict does not mean anyone has reproduced the problem in FieldWorks.
+`suite.py check` fails when a row has no verdict.
+
+| Row | Part of the row | Verdict | Why | Ticket or issue |
+|---|---|---|---|---|
+| 1 | all | don't care | one orthography per grammar; FieldWorks has one phoneme set | - |
+| 2 | all | FieldWorks bug | an unmarked stem should get the default (unmarked noun is singular) | [#274](https://github.com/sillsdev/fieldworks-parser-conformance/issues/274) |
+| 3 | all | don't care | templates with features do the same job | - |
+| 4 | all | don't care | internal engine bookkeeping | - |
+| 6 | all | FieldWorks bug | users need derivational affixes in a set order | LT-22749 |
+| 7 | inactive lexical entry | FieldWorks bug | users want to hide an entry from the parser only | LT-22810 |
+| 7 | any other inactive item, and a second feature system | don't care | no need, and no user would look for it | - |
+| 8 | all | FieldWorks bug | the regular form still parses beside the irregular one | LT-22920 |
+| 9 | all | don't care | templates and "requires more derivation" do the same job | - |
+| 10 | a compound member must not carry an exception feature | FieldWorks bug | some stems never head a compound | LT-22941 |
+| 10 | exception features on the compound result | FieldWorks bug | FieldWorks saves them and no parser reads them | LT-22793, LT-22824 |
+| 10 | a compound member limited by inflection class | FieldWorks bug | some languages compound only some classes | LT-22794 |
+| 11 | all | don't care | derivational affixes can do it | - |
+| 12 | all | FieldWorks bug | the field and its help text are there, and the limit is ignored | [#269](https://github.com/sillsdev/fieldworks-parser-conformance/issues/269) |
+| 13 | all | FieldWorks bug | an affix allowed only with another morpheme | [#275](https://github.com/sillsdev/fieldworks-parser-conformance/issues/275) |
+| 14 | a prefix's right-hand environment | FieldWorks bug | what the user types is checked too early | LT-22922 |
+| 14 | a suffix's left-hand environment | don't care | it is kept as part of the input pattern, so it still applies | - |
+| 14 | environment on a reduplication form | FieldWorks bug | the field accepts it and the parser drops it | [#270](https://github.com/sillsdev/fieldworks-parser-conformance/issues/270) |
+| 14 | environment on an infix | FieldWorks bug | the field accepts it and it is read as a position | [#271](https://github.com/sillsdev/fieldworks-parser-conformance/issues/271) |
+| 14 | environment on an affix process | don't care | the input pattern already says it | - |
+| 15 | all | don't care | internal engine flag | - |
+| 16 | all | don't care | derivational affixes change the category | - |
+| 17 | all | don't care | no engine reads it | - |
+| 18 | all | don't care | no engine reads it | - |
+| 19 | all | don't care | head features carry the same data | - |
+| 20 | all | FieldWorks bug | users asked for "not in this environment" | LT-22921 |
+| 21 | all | don't care | nothing blocks today (row 8), so there is nothing to switch off | - |
+| 22 | an affix applies 2 to 9 times | FieldWorks bug | users need an affix to repeat | LT-22699 |
+| 22 | a cap of 0, or above 9 | don't care | no such need | - |
+| 23 | a cap of 0, or above 9 | don't care | no such need; the dialog allows 1 to 9 | - |
+| 23 | a cap on a non-headed compound rule | FieldWorks bug | the dialog accepts the number and the loader ignores it | [#272](https://github.com/sillsdev/fieldworks-parser-conformance/issues/272) |
+| 24 | head features required of a compound member | FieldWorks bug | some compounds need, say, a genitive first word | LT-22942, LT-22795 |
+| 24 | features of the compound result | FieldWorks bug | a compound may have its own gender or number | [#276](https://github.com/sillsdev/fieldworks-parser-conformance/issues/276) |
+| 25 | all | don't care | an empty region is unfinished data | - |
+| 26 | all | don't care | the required features already pass to the word | - |
+| 27 | rule features outside the three groups | don't care | no such need | - |
+| 27 | an affix barred from stems with an exception feature | FieldWorks bug | phonological rules offer this, so users expect it on affixes | [#273](https://github.com/sillsdev/fieldworks-parser-conformance/issues/273) |
+| 27 | inflection type required or written by a rule | don't care | no such need | - |
+| 27 | two inflection classes on one entry | uncertain | two analyses may already cover it | [#278](https://github.com/sillsdev/fieldworks-parser-conformance/issues/278) |
+| 28 | all | don't care | an empty slot is unfinished data | - |
+| 29 | all | uncertain | the loader may already accept it | [#279](https://github.com/sillsdev/fieldworks-parser-conformance/issues/279) |
+| 30 | all | don't care | no language need | - |
+| 31 | all | FieldWorks bug | users asked twice for affix rules where features agree or disagree | LT-22266 |
+| 32 | all | FieldWorks bug | many languages inflect or derive a word before compounding it | LT-22721 |
+| 33 | a member limited by its sounds (fixed or bounded segments) | uncertain | best guess don't care; one real language example makes it a bug | [#280](https://github.com/sillsdev/fieldworks-parser-conformance/issues/280) |
+| 33 | a member split into parts that are all copied | don't care | another spelling of the same limit | - |
+| 34 | all | FieldWorks bug | German and Slavic compounds have linking sounds, and the data model has a field for them | LT-22824 |
+| 35 | all | don't care | sound rules that do not name `+` apply across it | - |
+| 36 | all | FieldWorks bug | a sound rule may apply only where compound parts join | [#277](https://github.com/sillsdev/fieldworks-parser-conformance/issues/277) |

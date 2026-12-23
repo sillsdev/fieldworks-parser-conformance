@@ -4,7 +4,8 @@ Reference for the files around the test cases. The routes and the checks are in 
 
 ## Ruling a construct out or deleting a test case
 
-- If you ruled a construct out, add a row to the table in [fieldworks-cannot-say.md](fieldworks-cannot-say.md) and, when the loader
+- If you ruled a construct out, add a row to the table in [fieldworks-cannot-say.md](fieldworks-cannot-say.md), give it a
+  [verdict](fieldworks-cannot-say.md#verdicts) and, when the loader
   verdict changed, update `fieldworks-writable-shapes.tsv`. Cite the `HCLoader.cs` function and line, and the FieldWorks commit
   you read. If you delete a test case for this reason, add its row to the table in
   [engine-only-fixture-retirement.md](engine-only-fixture-retirement.md).

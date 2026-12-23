@@ -17,7 +17,8 @@ The cheap path, in order of preference:
 3. **Add an edge-case** when the pin is too specific to embed naturalistically (an XML-loader quirk, a
    crash, an unusual rule shape). It must still be a grammar FieldWorks can produce; a pin that needs
    a construct in [the section on what FieldWorks cannot produce](docs/fieldworks-cannot-say.md#what-the-xml-can-say-but-fieldworks-cannot-so-we-do-not-test-it)
-   belongs outside this suite.
+   belongs outside this suite, after it has a
+   [verdict](docs/fieldworks-cannot-say.md#verdicts).
 4. **Add a new `languages/` member** only for genuinely new typological territory not covered by any
    of the six, not for an incremental variant of one that already exists.
 

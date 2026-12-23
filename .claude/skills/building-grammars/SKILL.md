@@ -28,6 +28,7 @@ This skill decides whether a need gets a new test case, builds it, and keeps the
 | Exceptions, `status.yaml` | [ADR 0007](../../../docs/adr/0007-exceptions-live-in-status-yaml.md) |
 | What a test case is valued for | [ADR 0008](../../../docs/adr/0008-value-is-detection.md) |
 | Authored versus derived files, generated no-parse words | [ADR 0009](../../../docs/adr/0009-repo-commits-authored-files-only.md) |
+| Verdict on each shape FieldWorks cannot write | [ADR 0013](../../../docs/adr/0013-every-unwritable-shape-has-a-verdict.md) |
 | Bad-data cases (a project item HCLoader drops with a warning) | [ADR 0010](../../../docs/adr/0010-bad-data-cases.md) |
 | Consumers grade a reference-defect row against its `intended` answer | [ADR 0011](../../../docs/adr/0011-consumers-implement-the-intended-answer.md) |
 | A row that chooses between defensible behaviours cites an owner ruling | [ADR 0012](../../../docs/adr/0012-rulings-for-reference-defect-rows.md) |
@@ -95,7 +96,8 @@ Done when the commit body names the rung, its evidence and, for rungs 4 and 5, t
 ## 3. Build
 
 1. **Producibility.** Name the `HCLoader.cs` function that writes each behaviour ([producibility](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case)). The
-   only exception is ADR 0001's pending-upstream allowance.
+   only exception is ADR 0001's pending-upstream allowance. When FieldWorks cannot write it, give the shape its
+   [verdict](../../../docs/fieldworks-cannot-say.md#verdicts) before you turn the case away ([ADR 0013](../../../docs/adr/0013-every-unwritable-shape-has-a-verdict.md)).
 2. **Minimal grammar.** Minimal means the fewest grammars for the family (section 2), then the fewest elements in each. Start from the nearest sibling and vary **one feature**. Remove every element no word
    needs. Reduce a generator finding the same way.
 3. **Words.** At least one **detecting word** and one **control**, each with its behaviour label (ADR 0008). Take the label from `constructs.txt` or `labels.tsv`; admit a new child label there, with the labels you checked it against, only when it names something no existing label does.
