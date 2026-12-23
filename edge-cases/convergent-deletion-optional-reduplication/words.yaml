@@ -1140,6 +1140,54 @@ words:
         rules: []
     exercises:
       - CompoundingRule > junction phonology
+  - word: პა
+    note: '[cell cmpn] Detecting. Roots პატ and ტ, compounded in either order; every ტ after ა or ტ deletes, so the first word ends at a deleted segment and no root is spelled like what is left.'
+    parses:
+      - signature: PAT_cmpn|პა
+        rules:
+          - delT_cmpn
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: პი
+    note: '[cell cmpn] Control. The root პი, which no rule touches.'
+    parses:
+      - signature: PI_cmpn|პი
+        rules: []
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: პაპი
+    note: '[cell cmpn] Second detecting word. Roots პატ and პი: the first word ends at a deleted segment that needs one restore, so the reference reads it and the compound rules show in its row.'
+    parses:
+      - signature: PAT_cmpn+PI_cmpn|პა+?პი
+        rules:
+          - cr3_cmpn
+          - delT_cmpn
+      - signature: PAT_cmpn+PI_cmpn|პა+?პი
+        rules:
+          - cr4_cmpn
+          - delT_cmpn
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: አፐ
+    note: '[cell cmpl] Detecting. Roots ተአ and ፐ, compounded in either order; a word-initial ተ deletes, so the first word begins at a deleted segment.'
+    parses:
+      - signature: TA_cmpl+P_cmpl|አ+?ፐ
+        rules:
+          - cr3_cmpl
+          - delT_cmpl
+      - signature: TA_cmpl+P_cmpl|አ+?ፐ
+        rules:
+          - cr4_cmpl
+          - delT_cmpl
+    exercises:
+      - CompoundingRule > junction phonology
+  - word: ፐኢ
+    note: '[cell cmpl] Control. The root ፐኢ, which no rule touches.'
+    parses:
+      - signature: PI_cmpl|ፐኢ
+        rules: []
+    exercises:
+      - CompoundingRule > junction phonology
   - word: πα
     note: '[cell inf] Detecting. Roots πα, πατ and παττ and an infix τ written between two τ; every τ after α or τ deletes.'
     parses:
