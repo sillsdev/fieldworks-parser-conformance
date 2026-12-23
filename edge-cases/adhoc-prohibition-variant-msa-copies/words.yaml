@@ -80,7 +80,7 @@ words:
   - word: taga
     note: '[cell variant-msa] Control: ga has no prohibition, so the Verb-only prefix attaches to its Verb copy.'
     parses:
-      - signature: TA_variant-msa+GAV_variant-msa|taga
+      - signature: TA_variant-msa+GAV_variant-msa|ta+?ga
         rules:
           - mrTa_variant-msa
         exercises:
@@ -88,7 +88,7 @@ words:
   - word: tagi
     note: '[cell variant-msa] Control: the variant gi has no prohibition either.'
     parses:
-      - signature: TA_variant-msa+GAV_variant-msa|tagi
+      - signature: TA_variant-msa+GAV_variant-msa|ta+?gi
         rules:
           - mrTa_variant-msa
         exercises:
@@ -101,7 +101,7 @@ words:
     exercises:
       - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: tadi
-    note: '[cell variant-msa] Stem first: the same prohibition must also hold for the variant di, which HCLoader registers under the main Verb MSA: no analysis. Attaching the rule to the main entry only would parse TA+DAV|tadi.'
+    note: '[cell variant-msa] Stem first: the same prohibition must also hold for the variant di, which HCLoader registers under the main Verb MSA: no analysis. Attaching the rule to the main entry only would parse TA+DAV|ta+?di.'
     expect_fail: true
     blocked_by:
       - eDiV_variant-msa
@@ -115,7 +115,7 @@ words:
     exercises:
       - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: tabi
-    note: '[cell variant-msa] Prefix first: the rest-side copy that is the variant bi is covered too: no analysis. Dropping the variant from the rest side would parse TA+BAV|tabi.'
+    note: '[cell variant-msa] Prefix first: the rest-side copy that is the variant bi is covered too: no analysis. Dropping the variant from the rest side would parse TA+BAV|ta+?bi.'
     expect_fail: true
     blocked_by:
       - mrTa_variant-msa
@@ -157,7 +157,7 @@ words:
   - word: mfkf
     note: '[cell stem-msa] Control: the Verb-only prefix ta- attaches to the Verb copy of ga (no prohibition on ga); the Noun copy is refused by the prefix''s Verb requirement.'
     parses:
-      - signature: TA_stem-msa+GAV_stem-msa|mfkf
+      - signature: TA_stem-msa+GAV_stem-msa|mf+?kf
         rules:
           - mrTa_stem-msa
         exercises:
@@ -201,13 +201,13 @@ words:
   - word: qnpn
     note: '[cell allomorph-control] Control: the prohibition names the variant allomorph only, so the Verb-only prefix still attaches to the main stem la.'
     parses:
-      - signature: TA_allomorph-control+LAV_allomorph-control|qnpn
+      - signature: TA_allomorph-control+LAV_allomorph-control|qn+?pn
         rules:
           - mrTa_allomorph-control
         exercises:
           - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
   - word: qnpo
-    note: '[cell allomorph-control] Variant allomorph first: the variant li under its Verb copy is excluded with ta-: no analysis. A loader that dropped the prohibition would parse TA+LAV|tali; one that spread it to the main entry would also lose tala.'
+    note: '[cell allomorph-control] Variant allomorph first: the variant li under its Verb copy is excluded with ta-: no analysis. A loader that dropped the prohibition would parse TA+LAV|ta+?li; one that spread it to the main entry would also lose tala.'
     expect_fail: true
     blocked_by:
       - aLiV_allomorph-control

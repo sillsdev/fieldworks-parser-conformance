@@ -118,12 +118,12 @@ words:
       surface word has two genuinely distinct analyses. Root-final vowel "a" selects mrPerson1's
       post-vowel allomorph "-y".
     parses:
-      - signature: "TUPA+1SG|tupay"
+      - signature: "TUPA+1SG|tupa+?y"
         gloss: gather-1SG
         rules: [mrPerson1]
         exercises:
           - "Affix template slots (obligatory/disjunctive/ordering)"
-      - signature: "TUPA2+1SG|tupay"
+      - signature: "TUPA2+1SG|tupa+?y"
         gloss: arrive-1SG
         rules: [mrPerson1]
         exercises:
@@ -132,7 +132,7 @@ words:
   - word: sipuy
     note: Root SIPU ends in vowel "u"; mrPerson1's post-vowel allomorph "-y" fires, same as tupay but with a non-homophonous root (single unambiguous parse).
     parses:
-      - signature: "SIPU+1SG|sipuy"
+      - signature: "SIPU+1SG|sipu+?y"
         gloss: weave-1SG
         rules: [mrPerson1]
         exercises:
@@ -141,7 +141,7 @@ words:
   - word: walakni
     note: Root WALAK ends in consonant "k"; mrPerson1's post-consonant allomorph "-ni" fires -- the environment-conditioned allomorph selection pair with sipuy/tupay, done lexically (the stem pattern ends in the class), not via a phonological rule.
     parses:
-      - signature: "WALAK+1SG|walakni"
+      - signature: "WALAK+1SG|walak+?ni"
         gloss: carry.about-1SG
         rules: [mrPerson1]
         exercises:
@@ -164,7 +164,7 @@ words:
   - word: walaknki
     note: Root WALAK + 2SG ("-nki"), the unconstrained disjunctive-slot-1 sibling of mrPerson1/mrPerson3.
     parses:
-      - signature: "WALAK+2SG|walaknki"
+      - signature: "WALAK+2SG|walak+?nki"
         gloss: carry.about-2SG
         rules: [mrPerson2]
         exercises:
@@ -173,7 +173,7 @@ words:
   - word: sipun
     note: Root SIPU + 3SG ("-n"), the third disjunctive slot-1 choice.
     parses:
-      - signature: "SIPU+3SG|sipun"
+      - signature: "SIPU+3SG|sipu+?n"
         gloss: weave-3SG
         rules: [mrPerson3]
         exercises:
@@ -182,7 +182,7 @@ words:
   - word: walaknichik
     note: Root WALAK + 1SG("-ni", obligatory slot 1) + PL("-chik", optional slot 2) -- proves an optional slot composes once the obligatory slot is satisfied.
     parses:
-      - signature: "WALAK+1SG+PL|walakni(ch)ik"
+      - signature: "WALAK+1SG+PL|walak+?ni+?(ch)ik"
         gloss: carry.about-1SG-PL
         rules: [mrPerson1, mrPlural]
         exercises:
@@ -191,7 +191,7 @@ words:
   - word: sipuymi
     note: Root SIPU + 1SG("-y") + DIR evidential ("-mi", optional slot 3) -- the evidential chain's direct-evidence member, skipping the optional number slot entirely.
     parses:
-      - signature: "SIPU+1SG+DIR|sipuymi"
+      - signature: "SIPU+1SG+DIR|sipu+?y+?mi"
         gloss: weave-1SG-DIR
         rules: [mrPerson1, mrEvidDirect]
         exercises:
@@ -200,7 +200,7 @@ words:
   - word: walaknkisi
     note: Root WALAK + 2SG + REP evidential, allomorph A ("-si"). Pairs with walaknkishi to demonstrate free-fluctuation -- neither allomorph is rejected in favor of the other (Allomorph.FreeFluctuatesWith), they are simply two independently valid surface realizations of REP.
     parses:
-      - signature: "WALAK+2SG+REP|walaknkisi"
+      - signature: "WALAK+2SG+REP|walak+?nki+?si"
         gloss: carry.about-2SG-REP
         rules: [mrPerson2, mrEvidReportative]
         exercises:
@@ -209,7 +209,7 @@ words:
   - word: walaknkishi
     note: Root WALAK + 2SG + REP evidential, allomorph B ("-shi") -- the free-fluctuation partner of walaknkisi (see that word's note).
     parses:
-      - signature: "WALAK+2SG+REP|walaknki(sh)i"
+      - signature: "WALAK+2SG+REP|walak+?nki+?(sh)i"
         gloss: carry.about-2SG-REP
         rules: [mrPerson2, mrEvidReportative]
         exercises:
@@ -222,7 +222,7 @@ words:
       satisfied since person is 3SG, not 2SG; rule2 (excludes eTupa2, see walaknkicha's note) is
       satisfied since the root here is SIPU, not eTupa2.
     parses:
-      - signature: "SIPU+3SG+CONJ|sipun(ch)a"
+      - signature: "SIPU+3SG+CONJ|sipu+?n+?(ch)a"
         gloss: weave-3SG-CONJ
         rules: [mrPerson3, mrEvidConjectural]
         exercises:
@@ -235,7 +235,7 @@ words:
       (aTaki/aKanta, a native/Spanish-contact-loan doublet); this word uses the allomorph that
       carries NO AllomorphCoOccurrenceRule at all.
     parses:
-      - signature: "SING+1SG|takiy"
+      - signature: "SING+1SG|taki+?y"
         gloss: sing-1SG
         rules: [mrPerson1]
         exercises:
@@ -247,7 +247,7 @@ words:
       AllomorphCoOccurrenceRule excluding co-occurrence with CONJ's subrule (subEvidConj), but CONJ
       is absent here, so the rule is vacuously satisfied and the word is valid.
     parses:
-      - signature: "SING+1SG|kantay"
+      - signature: "SING+1SG|kanta+?y"
         gloss: sing-1SG
         rules: [mrPerson1]
         exercises:
@@ -260,7 +260,7 @@ words:
       kantancha below) is scoped to that one allomorph, not to the whole SING morpheme (C#'s
       Allomorph.AllomorphCoOccurrenceRules lives on RootAllomorph, not Morpheme).
     parses:
-      - signature: "SING+3SG+CONJ|takin(ch)a"
+      - signature: "SING+3SG+CONJ|taki+?n+?(ch)a"
         gloss: sing-3SG-CONJ
         rules: [mrPerson3, mrEvidConjectural]
         exercises:
@@ -285,7 +285,7 @@ words:
       here, since the person is mrPerson1.
     provenance: "W6, MorphemeCoOccurrenceRule + all 5 adjacency kinds"
     parses:
-      - signature: "WALAK+1SG+ASSUM|walaknitan"
+      - signature: "WALAK+1SG+ASSUM|walak+?ni+?tan"
         gloss: carry.about-1SG-ASSUM
         rules: [mrPerson1, mrEvidAssum]
         exercises:
@@ -297,7 +297,7 @@ words:
       mrEvidAssum does not refuse mrPlural, so the word still parses, unlike walaknichikwas below.
       It does not tell "somewhereToLeft" from "adjacentToLeft": mrPerson1 is not refused under either.
     parses:
-      - signature: "WALAK+1SG+PL+ASSUM|walakni(ch)iktan"
+      - signature: "WALAK+1SG+PL+ASSUM|walak+?ni+?(ch)ik+?tan"
         gloss: carry.about-1SG-PL-ASSUM
         rules: [mrPerson1, mrPlural, mrEvidAssum]
         exercises:
@@ -322,7 +322,7 @@ words:
       carries exclude rules refusing mrPlural and every person other than mrPerson1 "adjacentToLeft"
       -- none applies here, since the adjacent morpheme is mrPerson1.
     parses:
-      - signature: "WALAK+1SG+MIR|walakniwas"
+      - signature: "WALAK+1SG+MIR|walak+?ni+?was"
         gloss: carry.about-1SG-MIR
         rules: [mrPerson1, mrEvidMir]
         exercises:
@@ -345,7 +345,7 @@ words:
       member) carries exclude rules refusing every evidential other than mrEvidDirect
       "somewhereToRight" -- none applies here, since the evidential is mrEvidDirect.
     parses:
-      - signature: "SIPU+1PL.INCL+DIR|siputukumi"
+      - signature: "SIPU+1PL.INCL+DIR|sipu+?tuku+?mi"
         gloss: weave-1PL.INCL-DIR
         rules: [mrPerson1PlIncl, mrEvidDirect]
         exercises:
@@ -358,7 +358,7 @@ words:
       below. It does not tell "somewhereToRight" from "adjacentToRight": mrEvidDirect is not refused
       under either.
     parses:
-      - signature: "SIPU+1PL.INCL+PL+DIR|siputuku(ch)ikmi"
+      - signature: "SIPU+1PL.INCL+PL+DIR|sipu+?tuku+?(ch)ik+?mi"
         gloss: weave-1PL.INCL-PL-DIR
         rules: [mrPerson1PlIncl, mrPlural, mrEvidDirect]
         exercises:
@@ -371,7 +371,7 @@ words:
       this word parses. As a require rule ("mrEvidDirect must be present", which FieldWorks cannot
       express) it had no parse.
     parses:
-      - signature: "SIPU+1PL.INCL|siputuku"
+      - signature: "SIPU+1PL.INCL|sipu+?tuku"
         gloss: weave-1PL.INCL
         rules: [mrPerson1PlIncl]
         exercises:
@@ -395,7 +395,7 @@ words:
       mrPerson1PlIncl) carries exclude rules refusing mrPlural and every evidential other than
       mrEvidDirect "adjacentToRight" -- none applies here, since the evidential is mrEvidDirect.
     parses:
-      - signature: "SIPU+2PL+DIR|sipulupami"
+      - signature: "SIPU+2PL+DIR|sipu+?lupa+?mi"
         gloss: weave-2PL-DIR
         rules: [mrPerson2Pl, mrEvidDirect]
         exercises:
@@ -426,7 +426,7 @@ words:
   - word: walaknkichikmi
     note: Root WALAK + 2SG(slot1, obligatory) + PL(slot2, optional) + DIR(slot3, optional) -- the full 3-slot evidential chain filled at once, showing all three slots compose together in one word.
     parses:
-      - signature: "WALAK+2SG+PL+DIR|walaknki(ch)ikmi"
+      - signature: "WALAK+2SG+PL+DIR|walak+?nki+?(ch)ik+?mi"
         gloss: carry.about-2SG-PL-DIR
         rules: [mrPerson2, mrPlural, mrEvidDirect]
         exercises:
@@ -481,7 +481,7 @@ words:
       that tells "adjacentToLeft" from "somewhereToLeft"; walaknichikwas cannot, because PL is refused. Making the rule
       "somewhereToLeft" would refuse this word.
     parses:
-      - signature: "WALAK+2SG+DU+MIR|walaknkipukwas"
+      - signature: "WALAK+2SG+DU+MIR|walak+?nki+?puk+?was"
         rules: [mrPerson2, mrDual, mrEvidMir]
         exercises:
           - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
@@ -493,7 +493,7 @@ words:
       "adjacentToRight" from "somewhereToRight"; sipulupasi cannot, because its REP is adjacent. Making the rule "somewhereToRight"
       would refuse this word.
     parses:
-      - signature: "SIPU+2PL+DU+REP|sipulupapuk(sh)i"
+      - signature: "SIPU+2PL+DU+REP|sipu+?lupa+?puk+?(sh)i"
         rules: [mrPerson2Pl, mrDual, mrEvidReportative]
         exercises:
           - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
@@ -502,7 +502,7 @@ words:
     note: >-
       Control: WALAK+1SG+DU+MIR. mrPerson1 is the one person mrEvidMir does not refuse, so the word parses under either scope.
     parses:
-      - signature: "WALAK+1SG+DU+MIR|walaknipukwas"
+      - signature: "WALAK+1SG+DU+MIR|walak+?ni+?puk+?was"
         rules: [mrPerson1, mrDual, mrEvidMir]
         exercises:
           - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"
@@ -511,7 +511,7 @@ words:
     note: >-
       Control: SIPU+2PL+DU, no evidential. DU is refused by no rule, so the word parses; it also keeps mrDual exercised.
     parses:
-      - signature: "SIPU+2PL+DU|sipulupapuk"
+      - signature: "SIPU+2PL+DU|sipu+?lupa+?puk"
         rules: [mrPerson2Pl, mrDual]
         exercises:
           - "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule"

@@ -53,7 +53,7 @@ NFC vs NFD inputs, as a named future-fixture target).
   `pán`/`"pán"` (PAH + the `mrSuf` "-n" suffix) additionally confirms the fix survives when
   more surface text (`mrSuf`'s own inserted segment) follows the boundary run, not just when the
   boundary sits at the end of the whole word.
-- `pan` (`PA+SUF|pan`) is the plain-root positive control carried through the same derivation, so a
+- `pan` (`PA+SUF|pa+?n`) is the plain-root positive control carried through the same derivation, so a
   reader can see the PA/PAH pair differ by exactly the tone mark and nothing else, bare and affixed.
 
 ## Reference discipline

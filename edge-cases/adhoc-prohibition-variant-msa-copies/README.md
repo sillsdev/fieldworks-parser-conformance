@@ -90,7 +90,7 @@ Synthetic. Control for the morpheme-kind variant cases: an ad hoc ALLOMORPH proh
 
 - `la`, `li`: parse as Noun and Verb.
 - `tala` (control): the prohibition names the variant allomorph only, so the Verb-only prefix still attaches to the main stem: `TA+LAV` once.
-- `tali`: variant allomorph first: the variant's Verb copy is excluded with `ta-`: no analysis. A loader that dropped the prohibition would parse `TA+LAV|tali`; one that spread it to the main entry would also lose `tala`.
+- `tali`: variant allomorph first: the variant's Verb copy is excluded with `ta-`: no analysis. A loader that dropped the prohibition would parse `TA+LAV|ta+?li`; one that spread it to the main entry would also lose `tala`.
 
 Not covered here: morpheme-kind prohibitions over variants (the two enclitic cases and `adhoc-prohibition-variant-msa-copies`).
 
