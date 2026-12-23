@@ -126,7 +126,7 @@ live `HCLoader` parses with the test case's expected parse counts. Counts below 
 
 **The producibility census (issue #1).** `fieldworks-witness-refusals.tsv` has one row for every counted test case
 (`edge-cases/`, `languages/`, `stress/edge-cases/`) that has no FieldWorks witness: the case, the PanGloss sha of the
-projector (`e07629cb4`), the step that refused (`author`), and the first refusal cause. Every counted test case is
+projector (`e07629cb4`, or a later one for a row re-run since), the step that refused (`author`), and the first refusal cause. Every counted test case is
 therefore either witnessed (`fieldworks-witness-grammars.tsv`, 52) or listed here with a cause (109); the two make the 161
 counted. The census is measured when every case has a witness or a known cause, not when every case has a witness.
 `scripts/check_fwdata.py` (part of `suite.py check`) fails a case with neither, a row for a case that now has a

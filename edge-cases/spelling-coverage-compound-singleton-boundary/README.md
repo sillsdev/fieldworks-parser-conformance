@@ -4,14 +4,14 @@ Test cases of one family (the grammars are the same shape and differ in one para
 
 ## Cells
 
-Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Each cell has its own boundary definition: the boundary character of every cell after the first is mapped like a letter (the map column), because two cells cannot share a boundary spelling that appears in signatures. The `junction-deletion` cell folded under fpc#177 is the exception: its `+` boundary is the host's `+` boundary (cellmerge maps a member boundary to the host boundary with the same spelling), so the grammar holds one `+` boundary, and neither the host nor the folded grammar has a rule node that names a boundary. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped.
+Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Every compound rule writes the one `+` boundary, which is also spelled `"`, so a signature shows both spellings at a junction. `&` is a second boundary marker that no rule writes: the word `r&r` has no analysis. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped.
 
 The grammar declares three cell-feature layers: `outercell` (one value per source grammar), `cell_singleton-boundary` (the singleton-boundary cells) and `innercell_junction-deletion` (the junction-deletion cell). Every segment carries its cell's values, and each feature-defined natural class is restricted to its cell's values. Without it a feature class or a segment context of one cell accepts the other cells' segments, because an unspecified feature matches anything.
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
-| `singleton-boundary` | `edge-cases/spelling-coverage-compound-singleton-boundary` | 4 cells in one grammar, each with its own rules and words. `boundary`: at two stems, the literal `+` boundary is typed in accepted compounds of single-segment roots; `quote-boundary`: A literal double quote is a spelling of the `+` boundary used by both compounding rules; `thai-mark`: thai mai ek (U+0E48), a combining mark, is listed as a segment and starts a root; `merging-mark`: A segment U+0301 (a combining acute) follows a root, and neither compounding rule writes a boundary at the junction. | unchanged |
-| `boundary` | `edge-cases/spelling-coverage-compound-boundary` | The compound inserts a `+` morpheme boundary between the stems, as the loader writes it; the boundary may also be declared explicitly in the character table (the same grammar), and a doubled boundary is not a route. | `a`→`r`, `e`→`v`, `i`→`w`, `x`→`â`, `y`→`ã`, `á`→`ä`, `+`→`&` |
+| `singleton-boundary` | `edge-cases/spelling-coverage-compound-singleton-boundary` | 4 cells in one grammar, each with its own rules and words. `boundary`: at two stems, the literal `+` boundary is typed in accepted compounds of single-segment roots; `quote-boundary`: A literal double quote is a spelling of the `+` boundary used by both compounding rules; `thai-mark`: thai mai ek (U+0E48), a combining mark, is listed as a segment and starts a root; `merging-mark`: A segment U+0301 (a combining acute) follows a root, and the words type no boundary at the junction. | unchanged |
+| `boundary` | `edge-cases/spelling-coverage-compound-boundary` | The compound inserts a `+` morpheme boundary between the stems, as the loader writes it; the boundary may also be declared explicitly in the character table (the same grammar), and a doubled boundary is not a route. | `a`→`r`, `e`→`v`, `i`→`w`, `x`→`â`, `y`→`ã`, `á`→`ä` |
 | `junction-deletion` | `edge-cases/spelling-coverage-compound-singleton-junction-deletion` | 6 cells in one grammar (folded under fpc#177): a compound junction with a boundary of `+` and one phonological rule across or at it: deletion, epenthesis, feature change, a word-final feature change in the same stratum, metathesis, and a word-final feature change in a root stratum before the compounding stratum. Its `+` boundary is the host's `+` boundary: cellmerge maps a member boundary to the host boundary with the same spelling, so the grammar holds one `+` boundary and no rule node names a second one. | `a`→`e`, `à`→`è`, `á`→`é`, `â`→`ê`, `b`→`å`, `d`→`æ`, `f`→`ç`, `g`→`ë`, `h`→`ì`, `j`→`í`, `k`→`î`, `l`→`ï`, `m`→`ð`, `n`→`ñ`, `o`→`ò`, `p`→`ó`, `q`→`ô`, `r`→`õ`, `s`→`ö`, `t`→`ø`, `v`→`ù`, `w`→`ú`, `x`→`û`, `z`→`ü`, `+`→`+` (the host's `+` boundary, shared) |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-7; the junction-deletion cell was folded in wave-2026-12-10-100). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
@@ -28,16 +28,16 @@ Compounds of single-segment roots at two stems, where the character table holds 
 
 #### Cells
 
-Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Each cell has its own boundary definition: the boundary character of every cell after the first is mapped like a letter (the map column), because two cells cannot share a boundary spelling that appears in signatures. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped. `MaxRoots: 2` is the setting of every cell.
+Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. Every compound rule writes the one `+` boundary, which is also spelled `"`, so a signature shows both spellings at a junction. A character the cell tests (a quote, a combining mark, a Thai mark) is never mapped. `MaxRoots: 2` is the setting of every cell.
 
 The grammar declares a shared symbolic feature `cell`, every segment carries its cell's value, and each feature-defined natural class is restricted to its cell's value. Without it a feature class or a segment context of one cell accepts the other cells' segments, because an unspecified feature matches anything.
 
 | Cell | Former test case | What differs | Letters (former to cell) |
 |---|---|---|---|
 | `boundary` | `edge-cases/spelling-coverage-compound-singleton-boundary` | At two stems, the literal `+` boundary is typed in accepted compounds of single-segment roots. | unchanged |
-| `quote-boundary` | `edge-cases/spelling-coverage-compound-singleton-quote-boundary` | A literal double quote is a spelling of the `+` boundary used by both compounding rules. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g`, `+`→`~` |
-| `thai-mark` | `edge-cases/spelling-coverage-compound-singleton-thai-mark` | Thai mai ek (U+0E48), a combining mark, is listed as a segment and starts a root. | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l`, `+`→`#` |
-| `merging-mark` | `edge-cases/spelling-coverage-compound-singleton-merging-mark` | A segment U+0301 (a combining acute) follows a root, and neither compounding rule writes a boundary at the junction. | `a`→`m`, `p`→`n`, `s`→`o`, `t`→`q`, `+`→`%` |
+| `quote-boundary` | `edge-cases/spelling-coverage-compound-singleton-quote-boundary` | A literal double quote is a spelling of the `+` boundary used by both compounding rules. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
+| `thai-mark` | `edge-cases/spelling-coverage-compound-singleton-thai-mark` | Thai mai ek (U+0E48), a combining mark, is listed as a segment and starts a root. | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
+| `merging-mark` | `edge-cases/spelling-coverage-compound-singleton-merging-mark` | A segment U+0301 (a combining acute) follows a root, and the words type no boundary at the junction. | `a`→`m`, `p`→`n`, `s`→`o`, `t`→`q` |
 
 Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-4). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
 
@@ -94,7 +94,7 @@ FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule 
 
 ##### spelling-coverage-compound-singleton-merging-mark
 
-A segment U+0301 (a combining acute) follows a root, and neither compounding rule writes a boundary at the junction.
+A segment U+0301 (a combining acute) follows a root, and the words type no boundary at the junction.
 
 Synthetic roots and compounding rules; MaxRoots is set in `words.yaml` where the row needs it. Source: sillsdev/PanGloss pull request 367. The expected rows are what C# HermitCrab (sillsdev/machine `e63b8863d37d3189c2b11fcaf9d43be74962ad70` returned on a fresh `hc-conformance --propose` run over this grammar and word list; none is copied from PanGloss's staged copy.
 
@@ -102,7 +102,7 @@ FieldWorks producibility is read from `HCLoader.cs`, and every compounding rule 
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each with the `+` boundary between the stems, the output the loader writes (1952-1961).
 - `LoadInflAffixProcessRule`, `LoadDerivAffixProcessRule` and `LoadFormAffixProcessAllomorph` write the affix rules and their allomorphs.
 
 ### Cell `boundary`: former README of `spelling-coverage-compound-boundary`
@@ -141,7 +141,7 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `epenthesis` | `edge-cases/spelling-coverage-compound-singleton-junction-epenthesis` | An epenthesis rule inserts a segment between a stem-final and a stem-initial segment across the compound junction. | `a`→`b`, `p`→`d`, `s`→`f`, `t`→`g` |
 | `featchange` | `edge-cases/spelling-coverage-compound-singleton-junction-featchange` | A feature-change rule rewrites a stem-final segment before a stem-initial segment across the compound junction. | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
 | `final-change` | `edge-cases/spelling-coverage-compound-singleton-junction-final-change` | A one-node feature change applies only at a word-final anchor, in the same stratum as the compounding rules. | `a`→`m`, `p`→`n`, `s`→`o`, `t`→`q` |
-| `metathesis` | `edge-cases/spelling-coverage-compound-singleton-junction-metathesis` | A metathesis rule swaps a stem-final `p` and a stem-initial `t` across a compound junction with no written boundary. | `a`→`r`, `p`→`v`, `s`→`w`, `t`→`x` |
+| `metathesis` | `edge-cases/spelling-coverage-compound-singleton-junction-metathesis` | A metathesis rule swaps a stem-final `p` and a stem-initial `t` across a compound junction where the word types no boundary. | `a`→`r`, `p`→`v`, `s`→`w`, `t`→`x` |
 | `root-stratum-final-change` | `edge-cases/spelling-coverage-compound-singleton-junction-root-stratum-final-change` | a word-final one-node feature change in the root stratum, with the compounding rules and lexical entries in a later stratum. | `a`→`z`, `p`→`à`, `s`→`á`, `t`→`â` |
 
 Two words are shared: `+` and `++` were negative controls in both `final-change` and `root-stratum-final-change`, with no analysis and the same label, and spell the same input in the merged grammar, where inputs must be unique. Each is kept once, noted for both cells. Every other former word is kept.
@@ -228,7 +228,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 ##### spelling-coverage-compound-singleton-junction-metathesis
 
-A metathesis rule swaps a stem-final `p` and a stem-initial `t` across a compound junction with no written boundary. C# accepts `tp` as `Z+Y` through the swap.
+A metathesis rule swaps a stem-final `p` and a stem-initial `t` across a compound junction where the word types no boundary. C# accepts `tp` as `Z+Y` through the swap.
 
 Synthetic roots, two compounding rules `cr1` and `cr2`, and a prefix `PRE` (the last grammar of the group has no compounding rule). The word list is the words C# HermitCrab accepts over the grammar's symbols, with a few rejected controls where a row says so; each row is what C# returns.
 
@@ -240,7 +240,7 @@ FieldWorks producibility is read from `HCLoader.cs`; no `fieldworks/` witness is
 
 - `LoadCharacterDefinitionTable` writes the segments and their spellings.
 - `LoadRootAllomorph` writes each root's allomorph.
-- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each joining the stems with no `+` between them. The loader writes a `+` there (see "What producible does not cover" in docs/fieldworks-cannot-say.md), so the boundary is left out of this grammar.
+- `LoadEndoCompoundingRule` writes each compounding rule as one subrule, so the 2 rules here are separate endocompounds (unique names), each with the `+` boundary between the stems, the output the loader writes (1952-1961).
 - `LoadInflAffixProcessRule`, `LoadDerivAffixProcessRule` and `LoadFormAffixProcessAllomorph` write the affix rules and their allomorphs.
 - `LoadMetathesisRule` writes the metathesis rule.
 
