@@ -151,7 +151,8 @@ HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.Herm
 ```
 
 - Build the runner and run the gate tests from the machine commit named in `reference.commit` (detached), the tree the
-  `reference-engine` job builds (101 tests at the reference, all passing; do not land on a failure).
+  `reference-engine` job builds (101 tests at the reference, all passing; do not land on a failure). CI runs 100: it leaves
+  out `EveryConformanceFixturePassesSelfCheck`, which repeats the runner's own pass over the suite.
   Do not use a machine pull request head: they lag the loader changes the fixtures need. These tests check shape
   producibility, `exercises:` labels, `blocked_by` rule ids and rule attribution, none of which the scripts see, and the pin
   in `conformance.commit` hides a failure until someone bumps it. A failure that is the test's expectation going stale, not
@@ -165,8 +166,8 @@ HC_CONFORMANCE_SUITE=<suite clone> dotnet test tests/SIL.Machine.Morphology.Herm
 - `--propose` prints the `words.yaml` patch for each mismatch and writes nothing. Read every row against the rules.
 - `HC_CONFORMANCE_SUITE` skips machine's pin check. That is intended for trying a suite branch. It also means a
   green local run says nothing about whether the pin is on the suite's `main`.
-- The `reference-engine` job runs the runner but not the gate tests, so a shape or label failure passes CI. Run the
-  gate tests locally before a test case change lands.
+- The `reference-engine` job runs the runner and the gate tests. Run the gate tests locally too before a test case change
+  lands.
 
 Machine PR that bumps the pin ([machine runner README](https://github.com/sillsdev/machine/blob/master/src/SIL.Machine.Morphology.HermitCrab.Conformance/README.md)):
 
