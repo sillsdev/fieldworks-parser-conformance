@@ -56,8 +56,11 @@ class CompoundJoins(unittest.TestCase):
         for output in (HEAD + '<InsertSimpleContext/>' + NONHEAD, HEAD + insert("+") + HEAD):
             self.assertEqual(len(check_boundaries.bad_joins(compound(output))), 1, output)
 
-    def test_no_insert_and_inactive_rules_are_not_judged(self):
-        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD)), [])
+    def test_a_rule_that_inserts_nothing_is_rejected(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD)), [("cr", [])])
+
+    def test_inactive_rules_are_not_judged(self):
+        self.assertEqual(check_boundaries.bad_joins(compound(HEAD + NONHEAD, active="no")), [])
         self.assertEqual(check_boundaries.bad_joins(compound(HEAD + insert("-") + NONHEAD, active="no")), [])
 
 
