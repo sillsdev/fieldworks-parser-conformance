@@ -1480,3 +1480,11 @@ exceptions:
     affects: engine
     reason: "Cell disagree. The reference gives no parse for this word, a run whose overlapping matches disagree about a segment (the surface holds the output of the last match only, so the other matches show only after one has been un-applied): its synthesis generates every reading of the simultaneous same-length rule over a run that overlaps itself, but its analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for ччччц at reference.commit 14dbef92, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R4_disagree|ччччц"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "эввф"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell lenv. The reference gives no parse for this word, a run of three after a left environment whose overlapping matches disagree about a segment. Forward: in the root эффф the rule фф -> вф / [э ф] _ matches at the first and second ф (after э) and at the second and third (after the first ф); applied together they give эввф, and analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for эввф at reference.commit f444ec0d, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
+    intended: "R2_lenv|эввф"

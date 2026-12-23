@@ -224,13 +224,14 @@ Admission: rung 3. The `disagree` rule has no environment, and no word ran this 
 | Word | Label | Reference |
 |---|---|---|
 | `эвф` | detecting | `R1_lenv` |
+| `эввф` | detecting, known miss | no parse; intended `R2_lenv` |
 | `эффф` | control: the underlying run of three is not a surface word | no parse |
 
-The run of three, root `эффф`, surfaces as `эввф` by `tools/generation-truth`, and the reference gives no parse for it (the same overlapping-match miss as the `disagree` words, sillsdev/machine#727). It is not listed here and has no `status.yaml` row.
+The reference gives no parse for `эввф` (the same overlapping-match miss as the `disagree` words, sillsdev/machine#727), so `words.yaml` records no parse and `status.yaml` records the intended `R2_lenv`, which `tools/generation-truth` prints.
 
 Mutation (`hc-conformance --propose` at `reference.commit`):
 
 | Change | Words that change | Words that do not |
 |---|---|---|
-| `prSplit_lenv` dropped from the stratum | `эвф` (to no parse), `эффф` (to `R2_lenv`) | |
-| the left environment narrowed to `ф` | `эвф` (to no parse) | `эффф` |
+| `prSplit_lenv` dropped from the stratum | `эвф` (to no parse), `эффф` (to `R2_lenv`) | `эввф` |
+| the left environment narrowed to `ф` | `эвф` (to no parse) | `эввф`, `эффф` |
