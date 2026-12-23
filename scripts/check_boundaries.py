@@ -89,7 +89,8 @@ def main() -> int:
             if joins.get((fid, rule)):
                 joins_seen.add((fid, rule))
                 continue
-            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts)) or 'no text'}; FieldWorks writes one '+' boundary between "
+            extra = " but copies one member twice, or spells '+' as a segment" if texts == ["+"] else ""
+            problems.append(f"{fid}: compound rule {rule} inserts {', '.join(map(repr, texts)) or 'no text'}{extra}; FieldWorks writes one '+' boundary between "
                             f"a copy of the head and a copy of the non-head (fpc#244): use that, or list the rule with a reason in compound-joins-allowed.tsv")
         dups = duplicates(grammar)
         if dups and fid in allow:
