@@ -4,7 +4,7 @@ Readings that need a deleted segment restored, which a PanGloss engine or speed 
 
 ## Admission (rung 4, cost)
 
-No word of these shapes was found in an existing test case. Added to `deletion-cells-template-triggers` with their own letters and rules, the cells that need two deleted triggers to meet made its default run pass 300 seconds (7 seconds before). They are together here instead, and each replay of this test case takes under 30 seconds.
+No word of these shapes was found in an existing test case. Added to `deletion-cells-template-triggers` with their own letters and rules, the cells that need two deleted triggers to meet made its default run pass 300 seconds (7 seconds before). They are together here instead, and a reference replay of this test case takes under 40 seconds.
 
 ## Filter note
 

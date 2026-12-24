@@ -187,7 +187,7 @@ variants:
     note: '[cell multisymbol] Detector. The prefix N- inserts the archiphoneme N, and rule prN rewrites it as the natural class {m n}, whose place is both labial and coronal. The root ka needs a labial segment on its left. A subsumption match requires the segment''s place values to be contained in the labial class, and they are not, so the environment fails and the word has no analysis. An engine that matches by overlap of the place values accepts it.'
     expect_fail: true
   - word: 'ses'
-    note: '[cell left-optional] Detector. Rule prCE_left turns c into e after any run of e, none included, so it changes both c of the prefix sc-.'
+    note: '[cell left-optional] Detector. Rule prCE_left turns c into e after any run of e, none included, so it changes the c of the prefix sc- although no e stands before it.'
     parses:
     - signature: 'AFFIX_left+ROOT_left|ses'
       rules:

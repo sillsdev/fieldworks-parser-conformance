@@ -52,7 +52,7 @@ Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), 
 
 Dropping `prDelz_left` changes only `i`: `ol` keeps its answer in a correct engine. Keep the rule for `ol` too: PanGloss before cdc1413d7 lost it only because the rule was there.
 
-The last row is the variant `del-reapps-one`. At `DelReapps` 0 the reference misses `i`; `status.yaml` records it under sillsdev/machine#679. PanGloss 5984b7e73 misses `i` at `DelReapps` 1. This cell needs a grammar with one deletion rule: beside others, that build finds the reading.
+The last row is the variant `del-reapps-one`, checked with PanGloss cdc1413d7 instead. At `DelReapps` 0 the reference misses `i`; `status.yaml` records it under sillsdev/machine#679. PanGloss 5984b7e73 misses `i` at `DelReapps` 1. This cell needs a grammar with one deletion rule: beside others, that build finds the reading.
 
 ### Producibility
 
