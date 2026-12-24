@@ -1,0 +1,241 @@
+"""The formula list as data: step x step x meeting place x order x rule direction, why a formula cannot be, and the
+small grammars (configs) that try to make the two steps meet. `python3 formulas.py` prints the counts."""
+import itertools
+
+from steps import STEPS
+
+PLACES = ["same", "inside", "beside", "overlap"]
+# one rule, two subrules (LoadRewriteRule: one StrucDesc shared by every RightHandSide)
+ONE_RULE = [("D", "D"), ("D", "C"), ("C", "D"), ("C", "C"), ("I", "I")]
+
+
+def states():
+    return [(letter, d) for letter, s in STEPS.items() for d in s["dirs"]]
+
+
+def is_morph(letter):
+    return STEPS[letter]["kind"] == "morph"
+
+
+def why_not(a, b, group, place):
+    """Why this formula cannot be, or None. a is the step applied first."""
+    sa, sb = STEPS[a], STEPS[b]
+    if place == "inside":
+        if group == "self":
+            return "impossible: one rule's matches that sit between each other's sounds share a sound (that is @overlap)"
+        if not (sa["parts"] or sb["parts"]):
+            return "impossible: neither step has two parts to sit between"
+    if place == "same" and not (sa["gap"] and sb["gap"]):
+        return "not distinct: a step that acts on a sound, not a gap, meets another in one place only as @overlap"
+    if place == "beside" and is_morph(a) and is_morph(b):
+        return "not distinct: neither step has an environment, so two affixes next to each other are @same"
+    if place == "overlap":
+        if b == "I":
+            return "impossible: insertion adds a sound and touches no existing one"
+        if b in ("A", "X", "K"):
+            return "impossible: this affix step adds sounds and changes none"
+        if group == "self" and a in ("I", "D"):
+            return "impossible: one deletion or insertion rule cannot act twice on one sound"
+        if group == "one" and (a, b) in (("D", "D"), ("I", "I")):
+            return "impossible: subrules are disjunctive, one applies at a position"
+    return None
+
+
+def formulas():
+    out = []
+
+    def add(a, da, b, db, group, unit):
+        for place in PLACES:
+            reason = why_not(a, b, group, place)
+            out.append(dict(id=f"{a}{da} {b}{db} @{place}" + ("" if group == "two" else f" [{group} rule]"),
+                            first=a, first_dir=da, second=b, second_dir=db, group=group, place=place,
+                            unit=unit, not_writable=reason))
+
+    for (a, da), (b, db) in itertools.product(states(), states()):
+        if is_morph(a) and is_morph(b):
+            x, y = sorted([a, b], key=list(STEPS).index)
+            unit = (x, da, y, db, "two")
+        else:
+            unit = (a, da, b, db, "two")
+        add(a, da, b, db, "two", unit)
+    for a, b in ONE_RULE:
+        for d in "LRM":
+            add(a, d, b, d, "one", (a, d, b, d, "one"))
+    for letter, d in states():
+        if not is_morph(letter):
+            add(letter, d, letter, d, "self", (letter, d, letter, d, "self"))
+    # what the grammar formats cannot say at all
+    for a, b, place, reason in [
+        ("S", "*", "*", "not writable: a metathesis rule has no simultaneous direction (LoadMetathesisRule maps it to left to right)"),
+        ("D|I|C", "S", "*", "not writable: one rule cannot be both a rewrite and a metathesis (LoadRewriteRule, LoadMetathesisRule)"),
+        ("D", "I", "*", "not writable: subrules of one rule share one StrucDesc, so insertion cannot join deletion or change (LoadRewriteRule)"),
+    ]:
+        out.append(dict(id=f"{a} {b} @{place} [excluded]", first=a, first_dir="", second=b, second_dir="", group="excluded",
+                        place=place, unit=None, not_writable=reason))
+    return out
+
+
+# ---- configs -----------------------------------------------------------------------------------------------------
+
+ROOTS = ["".join(p) for n in range(1, 5) for p in itertools.product("abc", repeat=n)]
+SHORT_ROOTS = ["".join(p) for n in range(1, 3) for p in itertools.product("abc", repeat=n)]
+TINY_ROOTS = ["a", "b", "ab", "ba", "aa", "c"]
+
+
+def rewrite(name, d, letter, target, out, left=None, right=None, width=1):
+    if letter == "I":
+        left, right = insertion_env(d, target, left, right)
+    lhs = [] if letter == "I" else [target] * width
+    rhs = [] if letter == "D" else [out] * width if letter == "C" else [target]
+    return dict(kind="rewrite", name=name, dir=d, lhs=lhs, subs=[(rhs, left, right)])
+
+
+def insertion_env(d, inserted, left, right):
+    """An iterative insertion runs for ever (InfiniteLoopException, or a crash right to left) unless its environment
+    is behind the scan and is not the inserted sound, so that is the only shape used; simultaneous takes any."""
+    if d == "M":
+        return left, right
+    env = (left or right) if d == "L" else (right or left)
+    env = env or "#"
+    if env == inserted:
+        env = "c" if inserted == "b" else "b"
+    return (env, None) if d == "L" else (None, env)
+
+
+def produced(letter, target, out):
+    """The sound a rewrite step leaves behind."""
+    return None if letter == "D" else target if letter == "I" else out
+
+
+def swap(name, d, pair):
+    return dict(kind="metathesis", name=name, dir=d, pair=pair)
+
+
+def pair_specs(a, b):
+    """(target, out, left, right) x 2 for two rewrite steps; a is applied first."""
+    base = [
+        (("a", None, None), ("b", None, None)),
+        (("a", None, None), ("a", None, None)),
+        (("a", None, None), ("b", "a", None)),
+        (("a", None, None), ("b", None, "a")),
+        (("a", "b", None), ("b", None, None)),
+        (("a", None, "b"), ("b", None, None)),
+        (("a", "b", "a"), ("a", "a", "c")),  # each needs the other's sound
+        (("a", "b", None), ("a", None, "c")),
+        (("a", "b", None), ("a", "b", None)),
+        (("a", None, "#"), ("a", None, "#")),
+        (("a", None, "b"), ("b", "a", None)),
+    ]
+    specs = []
+    for (t1, l1, r1), (t2, l2, r2) in base:
+        for o1 in (["d", "b"] if a == "C" else ["d"]):
+            specs.append(((t1, o1, l1, r1), (t2, "d" if b != "C" or t2 != "d" else "c", l2, r2)))
+    p = produced(a, "a", "d")
+    if p and p != "a":
+        for t2, l2, r2 in [(p, None, None), ("b", p, None), ("b", None, p)]:
+            specs.append((("a", "d", None, None), (t2, "c", l2, r2)))
+    return specs
+
+
+def rule_vs_morph(letter, shape_count):
+    """(target, out, left, right) for the rule beside a morphological step."""
+    envs = [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")]
+    return [(t, o, l, r) for t in "ab" for o in (["d"] if letter != "C" else ["d", "b" if t == "a" else "a"]) for l, r in envs]
+
+
+def configs(unit):
+    a, da, b, db, group = unit
+    sa, sb = STEPS[a], STEPS[b]
+    out, seen = [], set()
+
+    def add(phon=(), morph=(), roots=ROOTS, rule_first=False, steps=()):
+        cfg = dict(roots=roots, phon=list(phon), morph=list(morph), rule_first=rule_first, steps=list(steps))
+        key = repr(cfg)
+        if key not in seen:
+            seen.add(key)
+            out.append(cfg)
+
+    if group == "self":
+        if sa["kind"] == "metathesis":
+            for pair in sa["pairs"]:
+                add([swap("P1", da, pair)], steps=["P1"])
+        else:
+            envs = [(None, None), ("b", None), (None, "b"), ("a", None), (None, "a"), ("#", None), (None, "#")]
+            for l, r in envs:
+                if a != "C":
+                    add([rewrite("P1", da, a, "a", None, l, r)], steps=["P1"])
+                    continue
+                for o in "db":
+                    for w in (1, 2):
+                        add([rewrite("P1", da, a, "a", o, l, r, w)], steps=["P1"])
+                for lhs, rhs in [("aa", "ddd"), ("ab", "dd"), ("aa", "db")]:
+                    add([dict(kind="rewrite", name="P1", dir=da, lhs=list(lhs), subs=[(list(rhs), l, r)])], steps=["P1"])
+    elif group == "one":
+        envs = [("b", None), (None, "b"), ("a", None), (None, "a"), (None, "#"), ("#", None), ("b", "a"), ("a", "c"), (None, None)]
+        widths = [1, 2] if "C" in (a, b) else [1]
+        for (l1, r1), (l2, r2) in itertools.permutations(envs, 2):
+            if (l1, r1) == (None, None):  # an unconditioned first subrule leaves the second nothing
+                continue
+            for w in widths:
+                if a == "I":
+                    subs = [(["a"], *insertion_env(da, "a", l1, r1)), (["b"], *insertion_env(da, "b", l2, r2))]
+                    lhs = []
+                else:
+                    lhs = ["a"] * w
+                    subs = [([] if x == "D" else [o] * w, l, r) for x, o, l, r in [(a, "d", l1, r1), (b, "b" if b == "C" else "d", l2, r2)]]
+                add([dict(kind="rewrite", name="P1", dir=da, lhs=lhs, subs=subs)], steps=["P1", "P1"])
+    elif sa["kind"] == "morph" and sb["kind"] == "morph":
+        for x in sa["shapes"]:
+            for y in sb["shapes"]:
+                compounds = (x.startswith("cmp")) + (y.startswith("cmp"))
+                roots = TINY_ROOTS if compounds == 2 else SHORT_ROOTS if compounds else ROOTS
+                add(morph=[("M1", x), ("M2", y)], roots=roots, steps=["M1", "M2"])
+    elif sa["kind"] == "morph" or sb["kind"] == "morph":
+        rule_first = sb["kind"] == "morph"
+        morph_letter, rule_letter, d = (b, a, da) if rule_first else (a, b, db)
+        for shape in STEPS[morph_letter]["shapes"]:
+            roots = SHORT_ROOTS if shape.startswith("cmp") else ROOTS
+            if rule_letter == "S":
+                rules = [swap("P1", d, p) for p in STEPS["S"]["pairs"]]
+            else:
+                rules = [rewrite("P1", d, rule_letter, t, o, l, r, w)
+                         for t, o, l, r in rule_vs_morph(rule_letter, 0) for w in STEPS[rule_letter]["widths"]]
+            for rule in rules:
+                add([rule], [("M1", shape)], roots, rule_first, ["P1", "M1"] if rule_first else ["M1", "P1"])
+    elif a == "S" and b == "S":
+        for p1, p2 in itertools.product(sa["pairs"], sb["pairs"]):
+            add([swap("P1", da, p1), swap("P2", db, p2)], steps=["P1", "P2"])
+    elif a == "S" or b == "S":
+        other, od = (b, db) if a == "S" else (a, da)
+        specs = [(t, o, l, r) for t in "abc" for o in ["d"] for l, r in
+                 [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")] if not (o == t)]
+        if other == "C":
+            specs += [("a", "b", None, None), ("b", "a", None, None), ("c", "a", None, None)]
+        for pair in STEPS["S"]["pairs"][:3]:
+            for t, o, l, r in specs:
+                for w in STEPS[other]["widths"]:
+                    rules = [swap("P1", da, pair), rewrite("P2", od, other, t, o, l, r, w)] if a == "S" else \
+                            [rewrite("P1", od, other, t, o, l, r, w), swap("P2", db, pair)]
+                    add(rules, steps=["P1", "P2"])
+    else:
+        for (t1, o1, l1, r1), (t2, o2, l2, r2) in pair_specs(a, b):
+            for w1 in sa["widths"]:
+                for w2 in sb["widths"]:
+                    add([rewrite("P1", da, a, t1, o1, l1, r1, w1), rewrite("P2", db, b, t2, o2, l2, r2, w2)], steps=["P1", "P2"])
+    return out
+
+
+def units():
+    seen = {}
+    for f in formulas():
+        if f["unit"] and not f["not_writable"]:
+            seen.setdefault(f["unit"], []).append(f)
+    return seen
+
+
+if __name__ == "__main__":
+    fs = formulas()
+    live = [f for f in fs if not f["not_writable"]]
+    us = units()
+    print(f"formulas {len(fs)}: to run {len(live)}, not writable / impossible / not distinct {len(fs) - len(live)}")
+    print(f"units (sets of grammars) {len(us)}: grammars {sum(len(configs(u)) for u in us)}")

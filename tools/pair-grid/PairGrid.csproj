@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk" InitialTargets="NeedHcDir">
+  <!-- References the already built reference DLLs (the folder of hc-conformance.dll), so the grid runs the same
+       binaries the suite's expected results come from and never builds into the Machine checkout. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <HcDir Condition="'$(HcDir)' == ''">$(HC_DIR)</HcDir>
+  </PropertyGroup>
+  <Target Name="NeedHcDir">
+    <Error Condition="'$(HcDir)' == ''" Text="Set HC_DIR to the output folder of the reference hc-conformance build." />
+  </Target>
+  <ItemGroup Condition="'$(HcDir)' != ''">
+    <Reference Include="$(HcDir)/*.dll" Exclude="$(HcDir)/hc*.dll" />
+  </ItemGroup>
+</Project>

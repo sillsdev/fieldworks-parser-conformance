@@ -1,0 +1,329 @@
+"""Where the steps of one generated word acted, and which meeting places that makes. Positions are followed through the
+rule chain: every node keeps an id, a deleted node stays in the shape (token "~x"), "+" is a boundary."""
+import difflib
+import itertools
+
+from steps import STEPS
+
+
+def base(t):
+    return t.lstrip("~")
+
+
+def alive(t):
+    return t != "+" and not t.startswith("~")
+
+
+def neighbours(tokens, i, j):
+    """Indices of the nearest live segments before i and after j."""
+    left = next((k for k in range(i - 1, -1, -1) if alive(tokens[k])), None)
+    right = next((k for k in range(j + 1, len(tokens)) if alive(tokens[k])), None)
+    return left, right
+
+
+class Trace:
+    def __init__(self, reading, config):
+        self.rules = {r["name"]: r for r in config["phon"]}
+        self.shapes = dict(config["morph"])
+        steps = reading["steps"]
+        self.ids = list(range(len(steps[0]["in"]))) if steps else []
+        self.tok = list(steps[0]["in"]) if steps else []
+        self.next = len(self.ids)
+        self.apps = []
+        for s in steps:
+            self._apply(s)
+
+    def _new(self):
+        self.next += 1
+        return self.next
+
+    def _apply(self, step):
+        name, tin, tout = step["rule"], step["in"], step["out"]
+        if tin != self.tok:  # align what the chain holds with what this rule was given
+            ids = [None] * len(tin)
+            for a, b, n in difflib.SequenceMatcher(None, [base(t) for t in self.tok], [base(t) for t in tin], autojunk=False).get_matching_blocks():
+                ids[b:b + n] = self.ids[a:a + n]
+            self.ids = [i if i is not None else self._new() for i in ids]
+        iin = list(self.ids)
+        changed, inserted, parts, matches = [], [], None, []
+        rule = self.rules.get(name)
+        if rule is not None and len(tin) == len(tout):
+            changed = [i for i in range(len(tin)) if tin[i] != tout[i]]
+            out = list(iin)
+            if rule["kind"] == "metathesis":
+                pool = list(changed)
+                for i in changed:
+                    j = next((k for k in pool if base(tin[k]) == base(tout[i])), None)
+                    if j is not None:
+                        out[i] = iin[j]
+                        pool.remove(j)
+        else:
+            # a rule of another length only adds nodes (a deleted node stays), and so does a morphological step:
+            # neither changes a sound, so no existing node is ever "changed" here
+            added = inserted_positions(rule, tin, tout) if rule is not None else None
+            out = [None] * len(tout)
+            if added is not None:
+                old = iter(iin)
+                out = [None if j in added else next(old) for j in range(len(tout))]
+            else:
+                a, b = [base(t) for t in tin], [base(t) for t in tout]
+                for i, j, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+                    out[j:j + n] = iin[i:i + n]
+            for j, i in enumerate(out):
+                if i is None:
+                    out[j] = self._new()
+                    inserted.append(j)
+        tiles = []
+        if changed:
+            width = 2 if rule["kind"] == "metathesis" else max(1, len(rule["lhs"]))
+            tiles = tiling(rule, tin, tout, changed, width)
+            matches = [{iin[i] for i in block} for block in tiles or []]
+        touched = {out[j] for j in inserted} | {iin[i] for i in changed}
+        if rule is None:
+            what, arg = self.shapes[name].split(":")
+            new = {out[j] for j in inserted}
+            old = [i for i, t in zip(iin, tin) if t != "+"]
+            if what == "cmp":
+                parts = (set(old), {out[j] for j in inserted if tout[j] != "+"})
+            elif what == "inf":
+                first = min(inserted, default=len(tout))
+                parts = (set(out[:first]), {i for j, i in enumerate(out) if j > first and i not in new})
+            elif what == "red" and old:
+                source = set(old) if arg == "full" else {old[0]} if arg == "first" else {old[-1]}
+                parts = (source, {out[j] for j in inserted if tout[j] != "+"})
+                touched |= source
+        self.apps.append(dict(rule=name, iin=iin, tin=tin, tout=tout, changed=changed, inserted=inserted,
+                              touched=touched, parts=parts, out=out, tiles=tiles,
+                              matches=matches))
+        self.ids, self.tok = out, list(tout)
+
+    # ---- per application ------------------------------------------------------------------------------------
+    def env_nodes(self, app, positions):
+        """Ids of the live sounds the applied subrule's environment looks at, beside the given input positions."""
+        rule = self.rules.get(app["rule"])
+        found = set()
+        if rule is None or rule["kind"] == "metathesis" or not positions:
+            return found
+        k = subrule_of(rule, app, positions)
+        if k is None:
+            return found
+        _, l, r = rule["subs"][k]
+        left, right = neighbours(app["tin"], min(positions), max(positions))
+        if l not in (None, "#") and left is not None:
+            found.add(app["iin"][left])
+        if r not in (None, "#") and right is not None:
+            found.add(app["iin"][right])
+        return found
+
+    def targets(self, app):
+        """Input positions a rule acted on, one list per place it acted."""
+        if app["tiles"] is not None:
+            return app["tiles"]
+        width = max(1, len(self.rules[app["rule"]].get("lhs", [1]))) if app["rule"] in self.rules else 1
+        return [app["changed"][i:i + width] for i in range(0, len(app["changed"]), width)]
+
+
+def tiling(rule, tin, tout, changed, width):
+    """The changed positions as disjoint matches of the rule (neighbouring live sounds that fit it), or None when they
+    cannot be split that way: then two applications shared a sound."""
+    live = [i for i, t in enumerate(tin) if alive(t) or i in changed]
+    todo, out = set(changed), []
+    while todo:
+        first = min(todo)
+        block = live[live.index(first):live.index(first) + width]
+        if len(block) < width or not set(block) <= todo:
+            return None
+        before = [base(tin[i]) for i in block]
+        if rule["kind"] == "metathesis":
+            if sorted(before) != sorted(rule["pair"]) or before[::-1] != [base(tout[i]) for i in block]:
+                return None
+        elif rule["lhs"] and before != rule["lhs"]:
+            return None
+        out.append(block)
+        todo -= set(block)
+    return out
+
+
+def inserted_positions(rule, tin, tout):
+    """Where in tout the new sounds of an insertion are: of the ways to read tin inside tout, the one that puts most of
+    them where the rule's environment holds. None when tout is not tin plus the rule's sounds."""
+    extra = len(tout) - len(tin)
+    if rule["kind"] == "metathesis" or rule["lhs"] or extra <= 0:
+        return None
+    sounds = {x for rhs, _, _ in rule["subs"] for x in rhs}
+    best, score = None, -1
+    for added in itertools.combinations([j for j, t in enumerate(tout) if t in sounds], extra):
+        if [t for j, t in enumerate(tout) if j not in added] != tin:
+            continue
+        here = sum(insert_subrule(rule, tin, tout, added, j)[1] for j in added)
+        if here > score:
+            best, score = set(added), here
+    return best
+
+
+def insert_subrule(rule, tin, tout, added, j):
+    """(index of the subrule that inserted tout[j], whether its environment holds there)."""
+    before = j - sum(1 for k in added if k < j)
+    fits = [k for k, (rhs, _, _) in enumerate(rule["subs"]) if tout[j] in rhs]
+    for k in fits:
+        if _holds(rule["subs"][k], tin, [before, before - 1]) or _holds(rule["subs"][k], tout, [j]):
+            return k, True
+    return (fits[0] if fits else None), False
+
+
+def subrule_of(rule, app, block):
+    """The subrule that acted on these input positions."""
+    deleted = app["tout"][block[0]].startswith("~")
+    fits = [k for k, sub in enumerate(rule["subs"]) if (not sub[0]) == deleted
+            and (deleted or sub[0][0] == base(app["tout"][block[0]]))]
+    return next((k for k in fits if _holds(rule["subs"][k], app["tin"], block)
+                 or _holds(rule["subs"][k], app["tout"], block)), fits[0] if fits else None)
+
+
+def insert_env(trace, app, only=None):
+    """Ids of the sounds beside each inserted sound that its own subrule's environment looks at."""
+    rule = trace.rules.get(app["rule"])
+    found = set()
+    if rule is None or rule["kind"] == "metathesis":
+        return found
+    for j in app["inserted"] if only is None else [only]:
+        k = insert_subrule(rule, app["tin"], app["tout"], app["inserted"], j)[0]
+        if k is None:
+            continue
+        _, l, r = rule["subs"][k]
+        # the input position the new sound went in before
+        before = j - sum(1 for x in app["inserted"] if x < j)
+        left, right = neighbours(app["tin"], before, before - 1)
+        if l not in (None, "#") and left is not None:
+            found.add(app["iin"][left])
+        if r not in (None, "#") and right is not None:
+            found.add(app["iin"][right])
+    return found
+
+
+def env_of(trace, app):
+    found = insert_env(trace, app)
+    for block in trace.targets(app):
+        found |= trace.env_nodes(app, block)
+    return found
+
+
+def relations(trace, one, two, letters):
+    """The meeting places of two steps. one/two: {letter, touched, env, parts}; one was applied first."""
+    pos = {i: k for k, i in enumerate(trace.ids)}
+    dead = {i for i, t in zip(trace.ids, trace.tok) if not alive(t)}
+    t1 = sorted(pos[i] for i in one["touched"] if i in pos)
+    t2 = sorted(pos[i] for i in two["touched"] if i in pos)
+    out = set()
+    if not t1 or not t2:
+        return out
+    if one["touched"] & two["touched"]:
+        out.add("overlap")
+    if (one["env"] & two["touched"]) or (two["env"] & one["touched"]):
+        out.add("beside")
+    if STEPS[letters[0]]["gap"] and STEPS[letters[1]]["gap"] and "overlap" not in out:
+        either = one["touched"] | two["touched"]
+        for a, b in itertools.product(t1, t2):
+            if all(trace.ids[k] in dead or trace.ids[k] in either for k in range(min(a, b) + 1, max(a, b))):
+                out.add("same")
+                break
+    for part_step, other in ((one, two), (two, one)):
+        letter, parts = part_step["letter"], part_step["parts"]
+        o = [pos[i] for i in other["touched"] - part_step["touched"] if i in pos]
+        if letter in ("S", "C"):  # between the sounds of one match, not of two separate ones
+            for match in part_step.get("matches", ()):
+                own = [pos[i] for i in match if i in pos]
+                if len(own) >= 2 and any(min(own) < x < max(own) for x in o):
+                    out.add("inside")
+        elif parts:
+            a, b = ([pos[i] for i in p if i in pos] for p in parts)
+            if a and b:
+                if min(a) > min(b):
+                    a, b = b, a
+                o = [pos[i] for i in other["touched"] if i in pos]
+                if any(max(a) <= x <= min(b) for x in o):
+                    out.add("inside")
+    return out
+
+
+def _holds(sub, tokens, block):
+    _, left, right = sub
+    l, r = neighbours(tokens, min(block), max(block))
+    ok_left = left is None or (l is None if left == "#" else l is not None and base(tokens[l]) == left)
+    ok_right = right is None or (r is None if right == "#" else r is not None and base(tokens[r]) == right)
+    return ok_left and ok_right
+
+
+def meetings(reading, config, unit):
+    """The set of (first letter, second letter, place) this word realises, and how many of the steps applied."""
+    a, _, b, _, group = unit
+    trace = Trace(reading, config)
+    found = set()
+    if group == "self":
+        applied = 0
+        for app in trace.apps:
+            if app["rule"] != "P1" or not app["touched"]:
+                continue
+            applied = 1
+            rule = trace.rules["P1"]
+            # two applications shared a sound only if what changed cannot be split into separate matches
+            if app["tiles"] is None:
+                found.add((a, a, "overlap"))
+            if rule["kind"] == "metathesis":
+                ends = sorted((min(x), max(x)) for x in app["tiles"] or [])
+                if any(not any(alive(t) for t in app["tin"][x[1] + 1:y[0]]) for x, y in zip(ends, ends[1:])):
+                    found.add((a, a, "beside"))
+                continue
+            blocks = trace.targets(app) or [[j] for j in app["inserted"]]
+            steps = []
+            for block in blocks:
+                ins = not app["changed"]
+                touched = {app["out"][block[0]]} if ins else {app["iin"][i] for i in block}
+                env = insert_env(trace, app, block[0]) if ins else trace.env_nodes(app, block)
+                steps.append(dict(letter=a, touched=touched, env=env, parts=None))
+            for x, y in itertools.combinations(steps, 2):
+                found |= {(a, a, p) for p in relations(trace, x, y, (a, a)) if p in ("same", "beside")}
+        return found, applied
+    if group == "one":
+        applied = 0
+        for app in trace.apps:
+            if app["rule"] != "P1" or not app["changed"] and not app["inserted"]:
+                continue
+            rule = trace.rules["P1"]
+            per = [dict(letter=x, touched=set(), env=set(), parts=None) for x in (a, b)]
+            if not rule["lhs"]:
+                for j in app["inserted"]:
+                    k = 0 if base(app["tout"][j]) == rule["subs"][0][0][0] else 1
+                    per[k]["touched"].add(app["out"][j])
+                    per[k]["env"] |= insert_env(trace, app, j)
+            else:
+                for block in trace.targets(app):
+                    k = subrule_of(rule, app, block)
+                    if k is None:
+                        continue
+                    ids = {app["iin"][i] for i in block}
+                    per[k]["touched"] |= ids
+                    per[k].setdefault("matches", []).append(ids)
+                    per[k]["env"] |= trace.env_nodes(app, block)
+            applied = sum(bool(p["touched"]) for p in per)
+            if applied == 2:
+                found |= {(a, b, p) for p in relations(trace, per[0], per[1], (a, b))}
+        return found, applied
+    names = config["steps"]
+    letter = {names[0]: a, names[1]: b}
+    if "M1" in names and "M2" in names:
+        letter = {"M1": a, "M2": b}
+    applied = {}
+    for index, app in enumerate(trace.apps):
+        if app["rule"] in letter and app["touched"]:
+            applied.setdefault(app["rule"], []).append((index, app))
+    for x, y in itertools.permutations(list(applied), 2):
+        for (i, one), (j, two) in itertools.product(applied[x], applied[y]):
+            if i >= j:
+                continue
+            sides = [dict(letter=letter[x], touched=one["touched"], env=env_of(trace, one), parts=one["parts"],
+                          matches=one["matches"]),
+                     dict(letter=letter[y], touched=two["touched"], env=env_of(trace, two), parts=two["parts"],
+                          matches=two["matches"])]
+            found |= {(letter[x], letter[y], p) for p in relations(trace, *sides, (letter[x], letter[y]))}
+    return found, len(applied)
