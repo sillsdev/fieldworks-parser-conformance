@@ -1,11 +1,8 @@
 # The conformance suite: documentation
 
-These documents ship **with** the test cases. That is deliberate: a consumer receives this repository and
-nothing else (sillsdev/machine and PanGloss clone it at a pinned commit), so anything explaining the suite that
-lives outside it may as well not exist.
+These documents ship with the test cases because consumers (sillsdev/machine and PanGloss) clone this repository at a pinned commit and receive nothing outside it.
 
-The one rule: the suite holds only what a real FieldWorks project can produce. The rule, and the constructs left out, are in
-[what FieldWorks cannot say](fieldworks-cannot-say.md#what-the-xml-can-say-but-fieldworks-cannot-so-we-do-not-test-it).
+The suite holds only what a real FieldWorks project can produce. The rule and the omitted constructs are in [what FieldWorks cannot say](fieldworks-cannot-say.md#what-the-xml-can-say-but-fieldworks-cannot-so-we-do-not-test-it).
 
 ## By reader
 
@@ -13,72 +10,62 @@ The one rule: the suite holds only what a real FieldWorks project can produce. T
 
 | | |
 |---|---|
-| [../README.md](../README.md) | the front page: what the suite is, the three projects, a quick start |
-| [what-it-is.md](what-it-is.md) | the suite, the test case contract, the two-file format |
-| [../GLOSSARY.md](../GLOSSARY.md) | the canonical terms the suite uses |
+| [../README.md](../README.md) | front page: what the suite is, the three projects, and a quick start |
+| [how-it-works.md](how-it-works.md) | how FieldWorks projects into HermitCrab, how parsing runs, real-project usage, and repo boundaries |
+| [what-it-is.md](what-it-is.md) | the suite, the test case contract, and the two-file format |
+| [../GLOSSARY.md](../GLOSSARY.md) | canonical terms used in the suite |
 | [grammars.md](grammars.md) | every grammar in the suite, one line each, grouped by area, and which engines run which |
 
 ### Implementing an engine
 
-You need **`PROTOCOL.md` and nothing else here.** Your entire obligation is to produce the same
-parses for each test case's `grammar.xml` and words. If you do, you inherit whatever this suite covers.
+Implementing an engine requires only `PROTOCOL.md` (which includes the declined-rule diagnostic contract from ADR 0014): your obligation is to produce the same parses for each test case's `grammar.xml` and words and emit the required diagnostics.
 
 | | |
 |---|---|
-| [PROTOCOL.md](../PROTOCOL.md) | the adapter contract an engine must implement |
-| [rule-order.md](rule-order.md) | the rule-order contract, strata and the engine cascade |
+| [PROTOCOL.md](../PROTOCOL.md) | the adapter contract an engine implements |
+| [rule-order.md](rule-order.md) | the rule-order contract, strata, and the engine cascade |
+| [adr/0014-declined-rules.md](adr/0014-declined-rules.md) | rule shapes parsers need not support ("won't fix") and the required diagnostic |
 
-The measurements that justify calling the test case set complete (counterfactual census, interface inventory,
-severance sweep, interaction chains, data-flow obligations) were computed by running sillsdev/machine's
-HermitCrab engine (sillsdev/machine#480). They are not part of this repository, and you are never measured
-against them.
+Measurements of how complete the test case set is (counterfactual census, interface inventory, severance sweep, interaction chains, data-flow obligations) were computed by running sillsdev/machine's HermitCrab engine (sillsdev/machine#480). They live outside this repository, and engines are never measured against them.
 
 ### Consuming the suite
 
 | | |
 |---|---|
 | [consuming.md](consuming.md) | who uses the suite, how they pin it, what passing means, and the manifest and test case files |
-| [grammars.md](grammars.md) | the six-language table and every test case, and the XAmple subset |
+| [grammars.md](grammars.md) | the six-language table, every test case, and the XAmple subset |
 | [../stress/README.md](../stress/README.md) | the 18 stress grammars and what their expected output means |
 
 ### Contributing
 
-Read [AGENTS.md](../AGENTS.md). It starts with the one rule (expected results come only from the reference) and "extend before adding".
+Read [AGENTS.md](../AGENTS.md) first. It opens with the expected-results rule and "extend before adding".
 
 | | |
 |---|---|
-| [CONTRIBUTING.md](../CONTRIBUTING.md) | the growth policy and how to run the checks |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | growth policy and how to run the checks |
 | [AGENTS.md](../AGENTS.md) | extend first, how changes land, what to run before you push, and where each topic lives |
-| [files-and-tools.md](files-and-tools.md) | derived files, hand-edited allowlists, tools outside the checks |
+| [files-and-tools.md](files-and-tools.md) | derived files, hand-edited allowlists, and tools outside the checks |
 | [witnesses.md](witnesses.md) | the `fieldworks/` witness rules |
 | [truncation-companions.md](truncation-companions.md) | the three truncation edge cases derived from one grammar |
 
-Rationale documents for individual test case groups: [final-template-partial-discriminators.md](final-template-partial-discriminators.md),
-[final-template-partial-root.md](final-template-partial-root.md),
-[shared-template-unconstrained-suffix.md](shared-template-unconstrained-suffix.md),
-[template-category-sharing.md](template-category-sharing.md),
-[irregular-variant-overgeneration.md](irregular-variant-overgeneration.md) and
-[parser-settings-variants.md](parser-settings-variants.md).
+Rationale documents for individual test case groups: [final-template-partial-discriminators.md](final-template-partial-discriminators.md), [final-template-partial-root.md](final-template-partial-root.md), [shared-template-unconstrained-suffix.md](shared-template-unconstrained-suffix.md), [template-category-sharing.md](template-category-sharing.md), [irregular-variant-overgeneration.md](irregular-variant-overgeneration.md), and [parser-settings-variants.md](parser-settings-variants.md).
 
 ### Auditing
 
 | | |
 |---|---|
-| [fieldworks-cannot-say.md](fieldworks-cannot-say.md) | the rule, the round-trip standard, the table of what FieldWorks cannot say, and a verdict on each row |
+| [fieldworks-cannot-say.md](fieldworks-cannot-say.md) | the producibility rule, the round-trip standard, the table of what FieldWorks cannot say, and a verdict on each row |
 | [projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md) | projecting a FieldWorks witness to HermitCrab XML on Linux (`tools/hc-project/`, `vendor/fieldworks/`) |
 | [engine-only-fixture-retirement.md](engine-only-fixture-retirement.md) | the 25 test cases still removed for needing a construct FieldWorks cannot produce (seven more were restored), and which construct |
+| [../tools/pair-grid/README.md](../tools/pair-grid/README.md) | systematic pair-grid testing of two-step rule interactions |
 
-`.fwdata` witnesses and XAMPLE comparison are produced and run by
-[PanGloss](https://github.com/sillsdev/PanGloss)'s `xample-projector` tool, which stays in PanGloss; this
-repo stores the witnesses and its checks never open them. An optional tool, `tools/hc-project/`, projects a witness
-to HermitCrab XML on Linux with a vendored copy of FieldWorks' `HCLoader`
-([projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md)).
+`.fwdata` witnesses and XAMPLE comparison are produced and run by [PanGloss](https://github.com/sillsdev/PanGloss)'s `xample-projector` tool, which stays in PanGloss; this repo stores the witnesses and its checks never open them. An optional tool, `tools/hc-project/`, projects a witness to HermitCrab XML on Linux with a vendored copy of FieldWorks' `HCLoader` ([projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md)).
 
 ## Directory map
 
 ```
-languages/<name>/    grammar.xml + words.yaml   -- 6 typologically-selected synthetic languages
-edge-cases/<name>/   grammar.xml + words.yaml   -- 210 focused micro-grammars for things no shared grammar hosts
+languages/<name>/    grammar.xml + words.yaml   # 6 typologically selected synthetic languages
+edge-cases/<name>/   grammar.xml + words.yaml   # 140 focused micro-grammars for things no shared grammar hosts
 stress/              18 timing and optimisation-parity grammars (not conformance; see stress/README.md)
                      docs/grammars.md and that README list each; the derived stress manifest hashes them
 docs/grammars.md     one line for every fixture above; scripts/check_grammars_md.py keeps it complete
@@ -87,8 +74,10 @@ unused-allowed.tsv   other grammar elements no word reaches (natural classes, se
 duplicate-boundaries-allowed.tsv  test cases that hold two boundaries with one representation on purpose, with the reason
 compound-joins-allowed.tsv        compound rules that do not insert exactly one `+` between their parts, with the reason
 double-listed-allowed.tsv         test cases that still list a rule on a stratum and in a slot, awaiting a ruling, with the reason
+declined-rules.tsv   committed derived list of every declined rule by test case (ADR 0014)
+declined-shapes.tsv  committed derived table of declined shapes, alternatives, and issue URL (ADR 0014)
 constructs.txt       the top level of the behaviour-label vocabulary, which `exercises:` values are drawn from
-labels.tsv          the child levels of that vocabulary, each with the labels it was checked against
+labels.tsv           the child levels of that vocabulary, each with the labels it was checked against
 fieldworks-writable-shapes.tsv  the census of which DTD members HCLoader.cs writes (see below)
 fieldworks-witness-refusals.tsv  the test cases with no FieldWorks witness, each with the `author` refusal that explains it
 HermitCrabInput.dtd  the published grammar DTD (the authoritative copy)
@@ -96,13 +85,12 @@ schema/              Draft 2020-12 contracts for the authoring and product forma
 generated/           untracked: the manifests, coverage.csv, rules.csv and core-tier.txt that `scripts/suite.py generate` writes
 parity-check.py      the engine-free migration parity proof
 scripts/             the checks CI runs
-tools/               generation-truth: prints the readings a grammar generates (needs a machine checkout; CI runs its small test)
+tools/               generation-truth, hc-project, and pair-grid (outside suite.py check)
 PROTOCOL.md          the adapter contract
 reference.commit     the one engine build the ground truth comes from
 AGENTS.md            how to change the suite
 CONTRIBUTING.md      the growth policy and how to run the checks
 ```
 
-The 18 timing grammars in `stress/` are listed in that directory's README and in `docs/grammars.md`. The manifest above does not
-count them; the derived stress manifest does, in the same layout.
-Only `affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs` of the 18 have a FieldWorks witness so far; the rule and the expected-output meaning are in `stress/README.md`.
+The 18 timing grammars in `stress/` are listed in that directory's README and in `docs/grammars.md`. The conformance manifest omits them; the derived stress manifest hashes them in the same layout.
+Only `affix-edge-environments`, `athabaskan-prefix-complex`, `bantu-extension-chain`, `bantu-extension-required-slot`, `derivation-chain-homophone-roots`, `early-lexicon-agglutinative`, `excluded-cooccurrence`, `prefix-class-density`, `required-template-slot`, `stem-edge-gating-austronesian-nasal-prefix`, `stem-edge-gating-bantu-concord` and `stem-edge-gating-zero-allomorphs` of the 18 have a FieldWorks witness so far; the rule and expected-output meaning are in `stress/README.md`.

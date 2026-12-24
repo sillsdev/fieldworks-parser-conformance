@@ -1,7 +1,6 @@
 # The FieldWorks parser conformance suite
 
-**One suite of grammars, words and expected parses, so every FieldWorks parser engine gives the same answers.**
-A linguist's project should parse a word the same way whichever engine runs it. This suite checks that it does.
+One suite of grammars, words, and expected parses so every FieldWorks parser engine gives the same answers. A linguist's project should parse a word the same way whichever engine runs it. For how FieldWorks projects, HermitCrab parsing, and the suite boundaries fit together, start with [docs/how-it-works.md](docs/how-it-works.md).
 
 **146 conformance grammars** (6 languages, 140 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
 
@@ -9,21 +8,17 @@ A linguist's project should parse a word the same way whichever engine runs it. 
 
 | Project | Role |
 |---|---|
-| [FieldWorks](https://github.com/sillsdev/FieldWorks) | The linguists' app. It does not run the suite. It limits it: a grammar is here only if a FieldWorks project can produce it. |
+| [FieldWorks](https://github.com/sillsdev/FieldWorks) | The linguists' app. It does not run the suite, though it bounds it: a grammar belongs here only if a FieldWorks project can produce it. |
 | [machine](https://github.com/sillsdev/machine) (Hermit Crab, C#) | The reference engine. Its build, named in `reference.commit`, produced every expected parse, and its CI runs the whole suite. |
 | [PanGloss](https://github.com/sillsdev/PanGloss) | A Rust parser ported from Hermit Crab. It runs the same test cases and must match. |
 
-An engine consumes the suite by pinning a commit in `conformance.commit` and cloning it into `conformance/`
-([docs/consuming.md](docs/consuming.md)).
+An engine consumes the suite by pinning a commit in `conformance.commit` and cloning it into `conformance/` ([docs/consuming.md](docs/consuming.md)).
 
 ## The rules
 
-Expected results come only from the reference engine, never from memory or from another engine
-([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)). A grammar is here only if a real FieldWorks
-project can produce it ([what FieldWorks cannot say](docs/fieldworks-cannot-say.md)).
+Expected results come only from the reference engine, never from memory or from another engine ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)). A grammar belongs here only if a real FieldWorks project can produce it ([what FieldWorks cannot say](docs/fieldworks-cannot-say.md)). Rule shapes the owner declined for now ("won't fix") are tracked in `declined-rules.tsv` and `declined-shapes.tsv` ([ADR 0014](docs/adr/0014-declined-rules.md)).
 
-**Extend before adding.** If you want to add a test case, add words or extend an existing grammar instead; a new test case
-needs a named reason it cannot merge ([AGENTS.md](AGENTS.md)).
+Extend before adding. If you want to add a test case, add words or extend an existing grammar instead; a new test case needs a named reason it cannot merge ([AGENTS.md](AGENTS.md)).
 
 ## Try it
 
@@ -38,9 +33,12 @@ python scripts/suite.py check
 
 | If you want to | Go to |
 |---|---|
+| Understand how FieldWorks parsing works | [docs/how-it-works.md](docs/how-it-works.md) |
 | Change the suite (people and agents) | [AGENTS.md](AGENTS.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Learn the test case format | [docs/what-it-is.md](docs/what-it-is.md) |
 | Browse the grammars and which engines run them | [docs/grammars.md](docs/grammars.md) |
+| See rule shapes declined for now ("won't fix") | [docs/adr/0014-declined-rules.md](docs/adr/0014-declined-rules.md) |
+| Explore rule-pair round-trip checks | [tools/pair-grid/README.md](tools/pair-grid/README.md) |
 | Write an engine adapter | [PROTOCOL.md](PROTOCOL.md) |
 | Time an engine | [stress/README.md](stress/README.md) |
 | Look up a term | [GLOSSARY.md](GLOSSARY.md) |
