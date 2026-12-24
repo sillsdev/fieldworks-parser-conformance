@@ -14,6 +14,8 @@ Admission: rung 3. Letters `k`, `s`, `x`, `g`, `h`, each with its own `place` va
 
 No root contains `x`.
 
+`prTwo` is a declined rule and the miss is won't fix ([ADR 0014](../../docs/adr/0014-declined-rules.md)).
+
 `gh` differs from `kss` in two ways: `prOne` inserts one segment rather than two, and what it inserts is not the `s` that `prDrop` names as its environment. So the control does not isolate either one.
 
 | Word | Role | Reference | `intended` |

@@ -59,6 +59,12 @@ class Problems(unittest.TestCase):
         found = self.check(doc(CASE_ROW.replace("reason: r\n", f"reason: \"Owner ruling: {url}\"\n")))
         self.assertTrue(any("reference-defect" in m for m in found))
 
+    def test_a_wont_fix_cites_a_comment_on_the_rows_own_issue_in_the_same_form(self):
+        url = "https://github.com/sillsdev/machine/issues/2#issuecomment-7413395603"
+        self.assertEqual(self.ruled(f"Declined rule. Won't fix: {url}"), [])
+        self.assertTrue(any("row's ref" in m for m in self.ruled(f"Won't fix: {url.replace('issues/2#', 'issues/3#')}")))
+        self.assertTrue(any("must be followed" in m for m in self.ruled("Won't fix: later")))
+
     def test_a_stress_test_case_takes_no_exception(self):
         self.assertTrue(self.check(doc(CASE_ROW.replace("edge-cases/x", "stress/edge-cases/x"))))
 

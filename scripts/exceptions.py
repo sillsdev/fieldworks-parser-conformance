@@ -89,26 +89,32 @@ def intended_problems(intended: str, expected: list) -> list:
     return []
 
 
+# The markers a row's reason may cite a comment with, each with the ADR that defines it.
 RULING = "Owner ruling:"
+WONT_FIX = "Won't fix:"
+CITATIONS = ((RULING, "ADR 0012"), (WONT_FIX, "ADR 0014"))
 RULING_URL = re.compile(r"^ (https://github\.com/([\w.-]+/[\w.-]+)/issues/(\d+)#issuecomment-\d+)(?![\w#/-])")
 
 
 def ruling_problems(row: dict) -> list:
-    """Why an `Owner ruling:` in a row's reason is not a citation of the owner's comment on the row's own issue (ADR 0012).
-    Each occurrence must be followed by `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` with
-    `<owner>/<repo>#<N>` equal to the row's `ref`. Only a reference-defect row with `intended` may carry one."""
+    """Why an `Owner ruling:` (ADR 0012) or `Won't fix:` (ADR 0014) in a row's reason is not a citation of a comment on
+    the row's own issue. Each occurrence must be followed by
+    `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` with `<owner>/<repo>#<N>` equal to the row's
+    `ref`. Only a reference-defect row with `intended` may carry one."""
     reason = row["reason"]
-    if RULING not in reason:
-        return []
-    if row["kind"] != "reference-defect" or "intended" not in row:
-        return [f"`{RULING}` appears only on a reference-defect row that has `intended` (ADR 0012)"]
     found = []
-    for m in re.finditer(re.escape(RULING), reason):
-        url = RULING_URL.match(reason[m.end():])
-        if not url:
-            found.append(f"`{RULING}` must be followed by a URL of the form https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>")
-        elif f"{url.group(2)}#{url.group(3)}" != row["ref"]:
-            found.append(f"`{RULING}` cites {url.group(2)}#{url.group(3)}, and the row's ref is {row['ref']}")
+    for marker, adr in CITATIONS:
+        if marker not in reason:
+            continue
+        if row["kind"] != "reference-defect" or "intended" not in row:
+            found.append(f"`{marker}` appears only on a reference-defect row that has `intended` ({adr})")
+            continue
+        for m in re.finditer(re.escape(marker), reason):
+            url = RULING_URL.match(reason[m.end():])
+            if not url:
+                found.append(f"`{marker}` must be followed by a URL of the form https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>")
+            elif f"{url.group(2)}#{url.group(3)}" != row["ref"]:
+                found.append(f"`{marker}` cites {url.group(2)}#{url.group(3)}, and the row's ref is {row['ref']}")
     return found
 
 

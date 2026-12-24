@@ -2,6 +2,8 @@
 
 Status: accepted (owner, 2026-12-02); amends [ADR 0002](0002-reference-is-the-only-source-of-expected-results.md) and [ADR 0007](0007-exceptions-live-in-status-yaml.md)
 
+Amended 2026-12-24: a consumer is not graded on `intended` for a row marked `Won't fix:`; see [ADR 0014](0014-declined-rules.md).
+
 Amended 2026-12-07: a row that picks between defensible behaviours cites the owner's ruling; see [ADR 0012](0012-rulings-for-reference-defect-rows.md).
 
 ## Context

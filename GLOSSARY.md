@@ -45,6 +45,10 @@ _Avoid_: expected result (that is the reference's actual output), fixed answer
 A row stating why the reference rejects a named analysis of a word that does not parse. It may name one failure, or a list of failures of which at least one must occur. Rows are opt-in: they belong to test cases about where and why a rule applies or is blocked, not to every word that fails to parse. It is pending, and counts as no coverage, until the reference's own answer has been read against the grammar by a person or a reviewer agent, with equal weight.
 _Avoid_: diagnosis, explanation
 
+**Declined rule**:
+A phonological rule of a shape the owner has decided parsers need not support; a parser reports it with the alternative (ADR 0014).
+_Avoid_: unsupported rule, known limitation, unwritable shape (that is a shape FieldWorks cannot write)
+
 **Ruling**:
 The owner's statement, posted on the upstream issue, that picks the intended answer where more than one behaviour is defensible.
 _Avoid_: decision (unqualified), verdict
