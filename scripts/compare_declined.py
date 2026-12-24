@@ -8,6 +8,7 @@ included, and exits 1 on any difference. `--capabilities` is the engine's set (P
 whose command runs longer than `--timeout` seconds (default 60) is a problem. Standard library only.
 """
 import argparse
+import math
 import subprocess
 import sys
 import tempfile
@@ -104,10 +105,14 @@ def main(argv=None) -> int:
     parser.add_argument("--timeout", type=float, default=TIMEOUT, help="seconds per test case")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="the engine command")
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
-    if not args.command:
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        print(f"error: --timeout must be a positive finite number, got {args.timeout!r}", file=sys.stderr)
+        return 2
+    command = args.command[1:] if args.command and args.command[0] == "--" else args.command
+    if not command:
         print(__doc__)
         return 2
-    problems, skipped = run(args.command, capabilities=[c.strip() for c in args.capabilities.split(",") if c.strip()],
+    problems, skipped = run(command, capabilities=[c.strip() for c in args.capabilities.split(",") if c.strip()],
                             timeout=args.timeout)
     for case in skipped:
         print(f"SKIPPED {case} (needs phonology)")
