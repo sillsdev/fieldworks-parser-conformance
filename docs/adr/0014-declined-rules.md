@@ -26,24 +26,26 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 - A reference-defect row in `status.yaml` that exists only because of a declined shape says so in `reason` as the exact text
   `Won't fix: <URL of the decision comment>`, in the form and with the checks of ADR 0012's `Owner ruling:`. No key is added.
   The row and its word stay. A consumer is not graded on `intended` for such a row.
-- `declined-rules.tsv` at the suite root lists every declined rule of every grammar: test case, rule id, shape, advice.
-  `suite.py fix` writes it from the grammars and `suite.py check` fails when it is out of date.
-- A consumer reports each listed rule with severity warning or error, naming the rule, the shape and the alternative, reports no
-  other rule, and still loads the grammar and parses (PROTOCOL.md section 15).
+- `declined-rules.tsv` at the suite root lists every declined rule of every grammar: test case, rule id, shape.
+  `declined-shapes.tsv` describes each shape: what the rule looks like, the reason, the alternative and the request URL.
+  `suite.py fix` writes both and `suite.py check` fails when either is out of date.
+- The owner's message has three parts: **This is not supported. Do this instead. If you need this feature, open an issue in
+  fpc and say which rule is needed for which language.** The request URL is the issue form
+  `.github/ISSUE_TEMPLATE/declined-rule.yml`.
+- A consumer reports each listed rule with severity warning or error, naming the rule and the shape, with that message and
+  the request URL in it, reports no other rule, and still loads the grammar and parses (PROTOCOL.md section 15).
 
 ## What stays open
 
-- **Changing two or more sounds at once** (sillsdev/machine#727 and #691) was proposed as a second shape and is on hold: two
-  real grammars in use have such rules, and the owner is being asked again. Those rules are not listed, and their `status.yaml`
-  rows are unchanged.
-- The issue for the declined shape stays open as the record. A later fix in the reference turns the gate red, as for any
-  reference defect (ADR 0002).
+The owner has decided there will be no fix. Rules that change two or more sounds at once (sillsdev/machine#727 and #691) may
+join later with an exact boundary, under which a rule is listed only if a reading can really be lost. Until that boundary is
+settled they are not listed.
 
 ## Consequences
 
 - C# HermitCrab gives no declined-rule message. That is its known state and no gate fails on it.
-- `declined-rules.tsv` is a derived file that is committed, unlike those of ADR 0009: a consumer reads it from its pinned clone,
-  and a change to it is reviewed. It is not in either manifest.
+- `declined-rules.tsv` and `declined-shapes.tsv` are derived files that are committed, unlike those of ADR 0009: a consumer
+  reads them from its pinned clone, and a change is reviewed. They are in neither manifest.
 - A second shape is one more row in `scripts/declined.py`'s `SHAPES`, with its ADR change.
 
 ## Alternatives considered

@@ -11,7 +11,7 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
   - a stub bullet in docs/grammars.md for each test case with no bullet, taken from the header sentence of its
     words.yaml (move the bullet to its group and say what it pins);
   - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py);
-  - declined-rules.tsv (scripts/declined.py, ADR 0014).
+  - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014).
 
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
@@ -252,6 +252,7 @@ def computed(root: Path = ROOT) -> dict:
     found = declined.rows(root)
     if found or (root / declined.TSV).is_file():
         texts[declined.TSV] = declined.render(found)
+        texts[declined.SHAPES_TSV] = declined.render_shapes()
     texts["__problems__"] = problems
     return texts
 

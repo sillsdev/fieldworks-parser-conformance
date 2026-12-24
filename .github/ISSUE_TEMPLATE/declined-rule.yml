@@ -1,0 +1,36 @@
+name: I need a rule that is not supported
+description: Your parser said a rule is not supported, and your language needs it.
+title: "I need a rule that is not supported: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us which rule your language needs. You do not need to know anything about the parser's code.
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, as written in FieldWorks
+      description: Copy the rule as FieldWorks shows it, with its name. A screenshot is fine.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The language's name, and its three-letter ISO 639-3 code if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: One or two example words
+      description: For each word, say what it should mean or how it should divide into parts.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the suggested alternative does not work (optional)
+      description: If you tried what the message suggested, say what went wrong.
+    validations:
+      required: false

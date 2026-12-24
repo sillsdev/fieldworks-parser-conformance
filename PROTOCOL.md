@@ -904,7 +904,9 @@ at once is not declined.
 
 `declined-rules.tsv`, at the suite root, lists every declined rule of every conformance and stress grammar. Its first line
 is a header, then one tab-separated line per rule: `case`, `rule` (the `id` of the `PhonologicalRule` in `grammar.xml`),
-`shape`, `advice`. `python3 scripts/suite.py fix` writes it and `suite.py check` fails when it is out of date.
+`shape`. `declined-shapes.tsv`, beside it, has one line per shape: `shape`, `looks_like`, `reason`, `alternative`,
+`request_url` (where a user asks for the rule). `python3 scripts/suite.py fix` writes both and `suite.py check` fails when
+either is out of date.
 
 A consumer, for each test case, reports each listed rule with severity `warning` or `error`, naming the rule, the shape and
 the alternative, and reports no rule that is not listed, so every other rule of the suite is a negative control. It still
@@ -915,11 +917,13 @@ loads the grammar and parses: the report changes no parse row. To hand in its an
 ```
 
 `<output.tsv>` holds one line per declined rule and nothing else (an empty file when there is none), with 4 tab-separated
-columns: `rule`, `severity` (`warning` or `error`), `shape`, `message`. The message gives the alternative in the engine's
-own words; `advice` is the suite's wording, and the text is not compared. The command exits 0 when the grammar loads.
+columns: `rule`, `severity` (`warning` or `error`), `shape`, `message`. The message says, in substance: **this is not
+supported; do this instead; if you need this feature, open an issue in fpc and say which rule is needed for which
+language**. It gives the alternative in the engine's own words and contains the shape's `request_url`. Only the URL is
+compared as text. The command exits 0 when the grammar loads.
 
 `python3 scripts/compare_declined.py <engine-binary>` runs the command on every test case and compares: every listed rule
-reported with a permitted severity, its listed shape and a message; no other rule reported. An engine that does not declare
+reported with a permitted severity, its listed shape and a message that contains the request URL; no other rule reported. An engine that does not declare
 the `phonology` capability (section 5) is not asked.
 
 The reference, C# HermitCrab, gives no such message and has no `rule-diagnostics` command. That is its known state, not a

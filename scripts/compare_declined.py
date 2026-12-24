@@ -10,17 +10,18 @@ import sys
 import tempfile
 from pathlib import Path
 
-from declined import TSV, HEADER
+from declined import HEADER, SHAPES, TSV
 from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id, read_text
 
 SEVERITIES = ("warning", "error")
+REQUEST_URLS = {shape.name: shape.request_url for shape in SHAPES}
 
 
 def listed(path=ROOT / TSV) -> dict:
     """{case: {rule: shape}} from declined-rules.tsv."""
     found = {}
     for line in read_text(path).splitlines()[1:]:
-        case, rule, shape, _ = line.split("\t", len(HEADER) - 1)
+        case, rule, shape = line.split("\t", len(HEADER) - 1)
         found.setdefault(case, {})[rule] = shape
     return found
 
@@ -44,8 +45,11 @@ def compare(case: str, expected: dict, output: str) -> list:
             problems.append(f"{case}: {rule} has severity {severity!r}, not {' or '.join(SEVERITIES)}")
         if shape != expected[rule]:
             problems.append(f"{case}: {rule} has shape {shape!r}, not {expected[rule]!r}")
-        if not message.strip():
-            problems.append(f"{case}: {rule} names no alternative (the message is empty)")
+        url = REQUEST_URLS[expected[rule]]
+        if url not in message:
+            problems.append(f"{case}: {rule}'s message does not contain the request URL {url}")
+        if not message.replace(url, "").strip():
+            problems.append(f"{case}: {rule} names no alternative (the message is empty but for the URL)")
     problems += [f"{case}: {rule} ({expected[rule]}) is not reported" for rule in sorted(set(expected) - seen)]
     return problems
 

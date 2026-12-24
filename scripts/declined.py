@@ -1,7 +1,7 @@
 """Declined rules (ADR 0014): the rules of the suite's grammars that have a shape a parser is not asked to support.
 
-`rows()` reads every grammar and `render()` is the text of declined-rules.tsv, which `suite.py fix` writes and
-`suite.py check` compares. SHAPES is the one table of declined shapes: a shape is added by adding a row.
+SHAPES is the one table of declined shapes: a shape is added by adding a row. `suite.py fix` writes declined-shapes.tsv
+from it (`render_shapes()`) and declined-rules.tsv from the grammars (`render(rows())`); `suite.py check` compares both.
 A sound is a segment or a natural class. Boundary markers and optional or repeated groups are not counted.
 Standard library only.
 """
@@ -12,18 +12,27 @@ from typing import Callable, NamedTuple
 from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id
 
 TSV = "declined-rules.tsv"
-HEADER = ("case", "rule", "shape", "advice")
+HEADER = ("case", "rule", "shape")
+SHAPES_TSV = "declined-shapes.tsv"
+SHAPES_HEADER = ("shape", "looks_like", "reason", "alternative", "request_url")
+# Where a user asks for a declined rule: the form of .github/ISSUE_TEMPLATE/declined-rule.yml.
+REQUEST_URL = "https://github.com/sillsdev/fieldworks-parser-conformance/issues/new?template=declined-rule.yml"
 
 
 class Shape(NamedTuple):
     name: str
     applies: Callable  # (input elements, input sounds, output sounds) -> bool, of one subrule
-    advice: str
+    looks_like: str
+    reason: str
+    alternative: str
+    request_url: str = REQUEST_URL
 
 
 SHAPES = (
     # A boundary-only input has elements, so it is not an empty input.
     Shape("insert-many", lambda elements, before, after: elements == 0 and after >= 2,
+          "An empty input and two or more sounds in an output: 0 > dd / # _",
+          "C# HermitCrab generates the word and then gives no parse (sillsdev/machine#739).",
           "Insert one sound per rule: 0 > dd / # _ becomes 0 > d / # _, then 0 > d / # _ d."),
 )
 
@@ -90,14 +99,17 @@ def rule_shapes(root) -> list:
 
 
 def rows(root=ROOT) -> list:
-    """[(case, rule, shape, advice)] over every conformance and stress grammar."""
-    advice = {shape.name: shape.advice for shape in SHAPES}
+    """[(case, rule, shape)] over every conformance and stress grammar."""
     found = []
     for directory in fixture_dirs(root) + fixture_dirs(root, groups=(STRESS_GROUP,)):
         for rule, shape in rule_shapes(ET.parse(directory / "grammar.xml").getroot()):
-            found.append((fixture_id(directory, root), rule, shape, advice[shape]))
+            found.append((fixture_id(directory, root), rule, shape))
     return found
 
 
-def render(found: list) -> str:
-    return "".join("\t".join(row) + "\n" for row in [HEADER, *found])
+def render(found: list, header=HEADER) -> str:
+    return "".join("\t".join(row) + "\n" for row in [header, *found])
+
+
+def render_shapes() -> str:
+    return render([(s.name, s.looks_like, s.reason, s.alternative, s.request_url) for s in SHAPES], SHAPES_HEADER)

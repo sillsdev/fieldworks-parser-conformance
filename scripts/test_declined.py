@@ -68,6 +68,16 @@ class Detection(unittest.TestCase):
 
 
 class SuiteList(unittest.TestCase):
+    def test_every_listed_shape_is_described(self):
+        self.assertLessEqual({shape for _, _, shape in declined.rows()}, {shape.name for shape in declined.SHAPES})
+
+    def test_the_committed_shapes_are_current(self):
+        self.assertEqual((declined.ROOT / declined.SHAPES_TSV).read_text(encoding="utf-8"), declined.render_shapes())
+
+    def test_the_request_url_names_the_issue_form_in_the_tree(self):
+        form = declined.REQUEST_URL.split("template=")[1]
+        self.assertTrue((declined.ROOT / ".github" / "ISSUE_TEMPLATE" / form).is_file())
+
     def test_the_committed_list_is_current(self):
         self.assertEqual((declined.ROOT / declined.TSV).read_text(encoding="utf-8"), declined.render(declined.rows()))
 
@@ -80,13 +90,15 @@ class Compare(unittest.TestCase):
 
     def test_a_warning_or_an_error_passes(self):
         for severity in ("warning", "error"):
-            self.assertEqual(self.problems(f"r\t{severity}\tinsert-many\tsplit it\n"), [])
+            self.assertEqual(self.problems(f"r\t{severity}\tinsert-many\tsplit it; {declined.REQUEST_URL}\n"), [])
 
     def test_each_difference_is_reported(self):
-        good = "r\twarning\tinsert-many\tsplit it\n"
+        url = declined.REQUEST_URL
+        good = f"r\twarning\tinsert-many\tsplit it; {url}\n"
         for output, words in (("", "is not reported"), (good + "q\twarning\tinsert-many\tx\n", "not a declined rule"),
                               (good.replace("warning", "info"), "severity"), (good.replace("insert-many", "other"), "shape"),
-                              (good.replace("split it", " "), "no alternative"), (good + "junk\n", "columns")):
+                              (good.replace("split it; ", ""), "no alternative"), (good.replace(url, ""), "request URL"),
+                              (good + "junk\n", "columns")):
             with self.subTest(words):
                 self.assertTrue(any(words in p for p in self.problems(output)), self.problems(output))
 
