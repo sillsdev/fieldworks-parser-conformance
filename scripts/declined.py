@@ -5,6 +5,7 @@ from it (`render_shapes()`) and declined-rules.tsv from the grammars (`render(ro
 A sound is a segment or a natural class. Boundary markers and optional or repeated groups are not counted.
 Standard library only.
 """
+import itertools
 import unicodedata
 import xml.etree.ElementTree as ET
 from typing import Callable, NamedTuple
@@ -19,21 +20,119 @@ SHAPES_HEADER = ("shape", "looks_like", "reason", "alternative", "request_url")
 REQUEST_URL = "https://github.com/sillsdev/fieldworks-parser-conformance/issues/new?template=declined-rule.yml"
 
 
+class Slot(NamedTuple):
+    members: frozenset  # segment IDs that can match this sound slot
+    alphas: tuple = ()  # ((var_id, feat_id, polarity), ...)
+
+
+class SubruleInfo(NamedTuple):
+    input_elements: int  # raw element count in PhoneticInput/PhoneticSequence (boundary markers included)
+    before_count: int
+    after_count: int
+    before_slots: list  # [Slot, ...]
+    after_slots: list  # [Slot, ...]
+    simultaneous: bool
+    segments: dict  # {seg_id: {feat_id: frozenset(sym_ids)}}
+    feat_syms: dict  # {feat_id: tuple(sym_ids)}
+
+
 class Shape(NamedTuple):
     name: str
-    applies: Callable  # (input elements, input sounds, output sounds) -> bool, of one subrule
+    applies: Callable  # (SubruleInfo) -> bool
     looks_like: str
     reason: str
     alternative: str
     request_url: str = REQUEST_URL
 
 
+def _slot_ok(seg_feats: dict, alphas: tuple, binding: dict) -> bool:
+    for var, feat, polarity in alphas:
+        svals = seg_feats.get(feat)
+        if not svals:
+            return False
+        val = binding[var]
+        if polarity == "minus":
+            if not any(sv != val for sv in svals):
+                return False
+        elif val not in svals:
+            return False
+    return True
+
+
+def _can_overlap(slots: list, segments: dict, feat_syms: dict) -> bool:
+    """Whether `slots` (m >= 2) can overlap itself for some shift 1 <= k < m."""
+    m = len(slots)
+    if m < 2:
+        return False
+    shifts = [k for k in range(1, m) if all(slots[i].members & slots[i + k].members for i in range(m - k))]
+    if not shifts:
+        return False
+    var_feats = {}
+    for slot in slots:
+        for var, feat, _ in slot.alphas:
+            var_feats[var] = feat
+    if not var_feats:
+        return True
+    vars_list = list(var_feats)
+    domains = []
+    for var in vars_list:
+        syms = feat_syms.get(var_feats[var], ())
+        if not syms:
+            return True
+        candidates = set()
+        for slot in slots:
+            for v, f, pol in slot.alphas:
+                if v != var:
+                    continue
+                if pol == "plus":
+                    for sid in slot.members:
+                        candidates.update(segments[sid].get(f, ()))
+                else:
+                    candidates.update(syms)
+        domain = tuple(s for s in syms if s in candidates)
+        if not domain:
+            return False
+        domains.append(domain)
+    total = 1
+    for domain in domains:
+        total *= len(domain)
+    if total > 4096:
+        return True
+    valid = set()
+    for combo in itertools.product(*domains):
+        binding = dict(zip(vars_list, combo))
+        slot_sets = tuple(frozenset(sid for sid in slot.members if _slot_ok(segments[sid], slot.alphas, binding))
+                          for slot in slots)
+        if all(slot_sets):
+            valid.add(slot_sets)
+    for k in shifts:
+        for b1 in valid:
+            for b2 in valid:
+                if all(b2[i] & b1[i + k] for i in range(m - k)):
+                    return True
+    return False
+
+
+def _change_many_overlap(info: SubruleInfo) -> bool:
+    if info.before_count < 2 or info.after_count < 2:
+        return False
+    if _can_overlap(info.after_slots, info.segments, info.feat_syms):
+        return True
+    return info.simultaneous and _can_overlap(info.before_slots, info.segments, info.feat_syms)
+
+
 SHAPES = (
     # A boundary-only input has elements, so it is not an empty input.
-    Shape("insert-many", lambda elements, before, after: elements == 0 and after >= 2,
+    Shape("insert-many", lambda info: info.input_elements == 0 and info.after_count >= 2,
           "An empty input and two or more sounds in an output: 0 > dd / # _",
           "C# HermitCrab generates the word and can give no parse for it (sillsdev/machine#739).",
           "Insert one sound per rule: 0 > dd / # _ becomes 0 > d / # _, then 0 > d / # _ d."),
+    Shape("change-many-overlap", _change_many_overlap,
+          "Two or more sounds changed to two or more sounds that can overlap themselves "
+          "(in the output, or in the input when simultaneous): bb > pp, ab > dd, or simultaneous aa > db",
+          "C# HermitCrab generates the word and can give no parse for it (sillsdev/machine#727, sillsdev/machine#691).",
+          "Split into one rule per sound in order, each with context "
+          "(for example, bb > pp becomes b > p / _ b, then b > p / p _)."),
 )
 
 
@@ -46,6 +145,66 @@ def _segment_spellings(root) -> dict:
     return {table.get("id"): sorted((_nfd(r.text or "") for d in table.iter("SegmentDefinition") for r in d.iter("Representation")),
                                     key=len, reverse=True)
             for table in root.iter("CharacterDefinitionTable")}
+
+
+def _segment_spelling_ids(root) -> dict:
+    """{table id: {nfd spelling: frozenset(seg_ids)}} for active segment definitions."""
+    tables = {}
+    for table in root.iter("CharacterDefinitionTable"):
+        mapping = {}
+        for sd in table.iter("SegmentDefinition"):
+            if sd.get("isActive") == "no":
+                continue
+            sid = sd.get("id")
+            for rep in sd.iter("Representation"):
+                spelling = _nfd(rep.text or "")
+                if spelling:
+                    mapping.setdefault(spelling, set()).add(sid)
+        tables[table.get("id")] = {k: frozenset(v) for k, v in mapping.items()}
+    return tables
+
+
+def _inventory(root) -> tuple:
+    """(feat_syms, segments, natural_classes) for active definitions."""
+    feat_syms = {
+        sf.get("id"): tuple(s.get("id") for s in sf.findall("Symbols/Symbol") if s.get("isActive") != "no")
+        for sf in root.iter("SymbolicFeature")
+        if sf.get("isActive") != "no"
+    }
+    segments = {}
+    for sd in root.iter("SegmentDefinition"):
+        if sd.get("isActive") == "no":
+            continue
+        feats = {}
+        for fv in sd.findall("FeatureValue"):
+            if fv.get("isActive") == "no":
+                continue
+            sv = (fv.get("symbolValues") or "").split()
+            if sv:
+                feats[fv.get("feature")] = frozenset(sv)
+        segments[sd.get("id")] = feats
+    natural_classes = {}
+    for snc in root.iter("SegmentNaturalClass"):
+        if snc.get("isActive") == "no":
+            continue
+        natural_classes[snc.get("id")] = frozenset(
+            s.get("segment") for s in snc.findall("Segment") if s.get("segment") in segments
+        )
+    for fnc in root.iter("FeatureNaturalClass"):
+        if fnc.get("isActive") == "no":
+            continue
+        req = {}
+        for fv in fnc.findall("FeatureValue"):
+            if fv.get("isActive") == "no":
+                continue
+            sv = (fv.get("symbolValues") or "").split()
+            if sv:
+                req[fv.get("feature")] = frozenset(sv)
+        natural_classes[fnc.get("id")] = frozenset(
+            sid for sid, sfeats in segments.items()
+            if all(sfeats.get(fid, frozenset()) & allowed for fid, allowed in req.items())
+        )
+    return feat_syms, segments, natural_classes
 
 
 def _boundary_spellings(root) -> list:
@@ -66,16 +225,37 @@ def _count_shape(text: str, segments: list, boundaries: list) -> int:
     return found
 
 
+def _shape_slots(text: str, spelling_ids: dict, boundaries: list) -> list:
+    """The Slot list of a `Segments` string: longest match, boundaries skipped."""
+    text, found, at = _nfd(text), [], 0
+    spellings = sorted(spelling_ids, key=len, reverse=True)
+    while at < len(text):
+        boundary = next((b for b in boundaries if b and text.startswith(b, at)), "")
+        segment = next((s for s in spellings if s and text.startswith(s, at)), "")
+        if len(boundary) > len(segment):
+            at += len(boundary)
+            continue
+        found.append(Slot(spelling_ids[segment] if segment else frozenset()))
+        at += len(segment) or 1
+    return found
+
+
 def _sequence(parent, tag: str) -> list:
     sequence = parent.find(f"{tag}/PhoneticSequence")
     return [] if sequence is None else list(sequence)
 
 
 def rule_shapes(root) -> list:
-    """[(rule id, shape name)] of one parsed grammar. A rule that no stratum names, and an inactive rule or subrule, is
-    not loaded and is not judged."""
-    segments, boundaries = _segment_spellings(root), _boundary_spellings(root)
-    every = sorted((s for spellings in segments.values() for s in spellings), key=len, reverse=True)
+    """[(rule id, shape name)] of one parsed grammar. A rule that no active stratum names, and an inactive rule or
+    subrule, is not loaded and is not judged."""
+    spellings, boundaries = _segment_spellings(root), _boundary_spellings(root)
+    spelling_ids = _segment_spelling_ids(root)
+    every = sorted((s for table in spellings.values() for s in table), key=len, reverse=True)
+    every_ids = {}
+    for table in spelling_ids.values():
+        for k, v in table.items():
+            every_ids[k] = every_ids.get(k, frozenset()) | v
+    feat_syms, segments, natural_classes = _inventory(root)
 
     def sounds(elements) -> int:
         total = 0
@@ -83,19 +263,54 @@ def rule_shapes(root) -> list:
             if element.tag in ("Segment", "SimpleContext"):
                 total += 1
             elif element.tag == "Segments":
-                table = segments.get(element.get("characterDefinitionTable"), every)
+                table = spellings.get(element.get("characterDefinitionTable"), every)
                 total += _count_shape(element.findtext("PhoneticShape") or "", table, boundaries)
         return total
 
-    on_a_stratum = {i for stratum in root.iter("Stratum") for i in (stratum.get("phonologicalRules") or "").split()}
+    def to_slots(elements, var_feats: dict) -> list:
+        slots = []
+        for element in elements:
+            if element.tag == "Segment":
+                sid = element.get("segment")
+                slots.append(Slot(frozenset((sid,)) if sid in segments else frozenset()))
+            elif element.tag == "SimpleContext":
+                members = natural_classes.get(element.get("naturalClass"), frozenset())
+                alphas = tuple(
+                    (a.get("variableFeature"), var_feats[a.get("variableFeature")], a.get("polarity") or "plus")
+                    for a in element.findall("AlphaVariables/AlphaVariable")
+                    if a.get("variableFeature") in var_feats
+                )
+                slots.append(Slot(members, alphas))
+            elif element.tag == "Segments":
+                table = spelling_ids.get(element.get("characterDefinitionTable"), every_ids)
+                slots.extend(_shape_slots(element.findtext("PhoneticShape") or "", table, boundaries))
+        return slots
+
+    on_a_stratum = {
+        i for stratum in root.iter("Stratum")
+        if stratum.get("isActive") != "no"
+        for i in (stratum.get("phonologicalRules") or "").split()
+    }
     found = []
     for rule in root.iter("PhonologicalRule"):
         if rule.get("isActive") == "no" or rule.get("id") not in on_a_stratum:
             continue
+        var_feats = {
+            vf.get("id"): vf.get("phonologicalFeature")
+            for vf in rule.findall("VariableFeatures/VariableFeature")
+        }
         before = _sequence(rule, "PhoneticInput")
+        before_count = sounds(before)
+        before_slots = to_slots(before, var_feats)
+        simultaneous = rule.get("multipleApplicationOrder") == "simultaneous"
         outputs = [_sequence(s, "PhoneticOutput") for s in rule.iter("PhonologicalSubrule") if s.get("isActive") != "no"]
+        infos = [
+            SubruleInfo(len(before), before_count, sounds(after), before_slots, to_slots(after, var_feats),
+                        simultaneous, segments, feat_syms)
+            for after in outputs
+        ]
         for shape in SHAPES:
-            if any(shape.applies(len(before), sounds(before), sounds(after)) for after in outputs):
+            if any(shape.applies(info) for info in infos):
                 found.append((rule.get("id"), shape.name))
     return found
 

@@ -900,8 +900,9 @@ so no consumer needs to accept a new key.
 ## 15. Declined rules: `declined-rules.tsv`
 
 A declined rule is a phonological rule of a shape parsers need not support ([ADR 0014](docs/adr/0014-declined-rules.md)).
-The one shape is `insert-many`: an empty input and two or more sounds in an output. A rule that changes two or more sounds
-at once is not declined.
+The shapes are `insert-many` (an empty input and two or more sounds in an output) and `change-many-overlap` (two or more
+sounds changed to two or more sounds that can overlap themselves in the output, or in the input when simultaneous). A rule
+that changes two or more sounds without self-overlap is not declined.
 
 `declined-rules.tsv`, at the suite root, lists every declined rule of every conformance and stress grammar. Its first line
 is a header, then one tab-separated line per rule: `case`, `rule` (the `id` of the `PhonologicalRule` in `grammar.xml`),
@@ -923,7 +924,7 @@ supported; do this instead; if you need this feature, open an issue in fpc and s
 language**. It gives the alternative in the engine's own words and contains the shape's `request_url`. Only the URL is
 compared as text. The command exits 0 when the grammar loads.
 
-Only an active rule that a stratum names, with an active subrule, is listed.
+Only an active rule that an active stratum names, with an active subrule, is listed.
 
 `python3 scripts/compare_declined.py [--capabilities LIST] [--timeout SECONDS] <engine-binary>` runs the command on every test case and compares: every listed rule
 reported with a permitted severity, its listed shape and a message that contains the request URL; each at most once; no other rule reported. `--capabilities`

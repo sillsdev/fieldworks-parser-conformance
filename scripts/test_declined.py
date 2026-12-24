@@ -8,33 +8,53 @@ from unittest import mock
 import compare_declined
 import declined
 
-SEG = '<Segment segment="d"/>'
-NC = '<SimpleContext naturalClass="nc"/>'
+def seg(name: str) -> str:
+    return f'<Segment segment="{name}"/>'
+
+
+def nc(name: str, *alphas) -> str:
+    if not alphas:
+        return f'<SimpleContext naturalClass="{name}"/>'
+    items = "".join(f'<AlphaVariable variableFeature="{vf}" polarity="{pol}"/>' for vf, pol in alphas)
+    return f'<SimpleContext naturalClass="{name}"><AlphaVariables>{items}</AlphaVariables></SimpleContext>'
+
+
+SEG = seg("d")
+NC = nc("nc")
 BDRY = '<BoundaryMarker boundary="plus"/>'
 
 
-def grammar(body: str, stratum_rules: str = "r m a") -> ET.Element:
-    table = ("<CharacterDefinitionTable id='t'><SegmentDefinitions>"
-             + "".join(f"<SegmentDefinition id='{s}'><Representations><Representation>{s}</Representation></Representations></SegmentDefinition>"
-                       for s in ("d", "ch"))
-             + "</SegmentDefinitions><BoundaryDefinitions><BoundaryDefinition id='plus'><Representations><Representation>+</Representation>"
+def grammar(body: str, stratum_rules: str = "r m a", stratum_attrs: str = "",
+            features: str = "", extra_segs: str = "", classes: str = "") -> ET.Element:
+    default_segs = "".join(
+        f"<SegmentDefinition id='{s}'><Representations><Representation>{s}</Representation></Representations></SegmentDefinition>"
+        for s in ("d", "ch", "a", "b", "c", "e", "i", "p")
+    )
+    table = (f"<CharacterDefinitionTable id='t'><SegmentDefinitions>{default_segs}{extra_segs}</SegmentDefinitions>"
+             "<BoundaryDefinitions><BoundaryDefinition id='plus'><Representations><Representation>+</Representation>"
              "</Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>")
-    return ET.fromstring(f"<HermitCrabInput>{table}<Stratum phonologicalRules='{stratum_rules}'/>{body}</HermitCrabInput>")
+    feat_xml = f"<PhonologicalFeatureSystem>{features}</PhonologicalFeatureSystem>" if features else ""
+    nc_xml = f"<NaturalClasses>{classes}</NaturalClasses>" if classes else ""
+    return ET.fromstring(f"<HermitCrabInput>{feat_xml}{table}{nc_xml}"
+                         f"<Stratum {stratum_attrs} phonologicalRules='{stratum_rules}'/>{body}</HermitCrabInput>")
 
 
-def rule(before: str, *after: str, tag="PhonologicalRule", attrs="", sub_attrs="") -> str:
+def rule(before: str, *after: str, tag="PhonologicalRule", attrs="", sub_attrs="", var_feats="") -> str:
     inside = f"<PhoneticSequence>{before}</PhoneticSequence>" if before else ""
     subrules = "".join(f"<PhonologicalSubrule {sub_attrs}><PhoneticOutput><PhoneticSequence>{a}</PhoneticSequence></PhoneticOutput>"
                        "</PhonologicalSubrule>" for a in after)
-    return f"<{tag} id='r' {attrs}><PhoneticInput>{inside}</PhoneticInput><PhonologicalSubrules>{subrules}</PhonologicalSubrules></{tag}>"
+    vf_xml = f"<VariableFeatures>{var_feats}</VariableFeatures>" if var_feats else ""
+    return f"<{tag} id='r' {attrs}>{vf_xml}<PhoneticInput>{inside}</PhoneticInput><PhonologicalSubrules>{subrules}</PhonologicalSubrules></{tag}>"
 
 
-def found(*args, **kwargs) -> list:
-    return declined.rule_shapes(grammar(rule(*args, **kwargs)))
+def found(*args, stratum_attrs="", features="", extra_segs="", classes="", **kwargs) -> list:
+    return declined.rule_shapes(grammar(rule(*args, **kwargs), stratum_attrs=stratum_attrs,
+                                        features=features, extra_segs=extra_segs, classes=classes))
 
 
 class Detection(unittest.TestCase):
     DECLINED = [("r", "insert-many")]
+    OVERLAP = [("r", "change-many-overlap")]
 
     def test_insert_many(self):
         for output in (SEG + SEG, NC + NC, SEG + BDRY + SEG, "<Segments><PhoneticShape>dch</PhoneticShape></Segments>"):
@@ -50,13 +70,94 @@ class Detection(unittest.TestCase):
                 self.assertEqual(found(before, after), [])
 
     def test_shapes_that_are_not_declined(self):
-        cases = {"one-rule change of two sounds": (SEG + SEG, SEG + SEG), "change of three sounds": (NC + NC + NC, NC + NC + NC),
-                 "merge of two into one": (SEG + SEG, SEG), "merge of three into two": (SEG + SEG + SEG, SEG + SEG),
-                 "deleting two sounds": (SEG + SEG, ""), "one sound into two": (SEG, SEG + SEG),
+        cases = {"non-overlapping change of two sounds": (seg("a") + seg("b"), seg("c") + seg("d")),
+                 "iterative input-only overlap LTR": (seg("a") + seg("a"), seg("d") + seg("b")),
+                 "merge of two into one": (seg("a") + seg("i"), seg("e")),
+                 "merge of three into two non-overlapping": (seg("a") + seg("b") + seg("c"), seg("d") + seg("e")),
+                 "deleting two sounds": (SEG + SEG, ""),
+                 "one sound into two": (seg("a"), seg("b") + seg("b")),
                  "insertion beside a boundary input": (BDRY, SEG + SEG)}
         for name, (before, after) in cases.items():
             with self.subTest(name):
                 self.assertEqual(found(before, after), [])
+
+    def test_change_many_overlap_segment_rules(self):
+        cases = {
+            "bb > pp (LTR)": (seg("b") + seg("b"), seg("p") + seg("p"), ""),
+            "ab > dd (LTR)": (seg("a") + seg("b"), seg("d") + seg("d"), ""),
+            "aa > db (simultaneous input overlap)": (seg("a") + seg("a"), seg("d") + seg("b"), "multipleApplicationOrder='simultaneous'"),
+            "bb > pp (RTL)": (seg("b") + seg("b"), seg("p") + seg("p"), "multipleApplicationOrder='rightToLeftIterative'"),
+            "abc > cbc (shift k=2 overlap)": (
+                seg("a") + seg("b") + seg("c"), seg("c") + seg("b") + seg("c"), ""
+            ),
+            "Segments element overlap": (
+                "<Segments><PhoneticShape>bb</PhoneticShape></Segments>",
+                "<Segments><PhoneticShape>pp</PhoneticShape></Segments>",
+                "",
+            ),
+        }
+        for name, (before, after, attrs) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(found(before, after, attrs=attrs), self.OVERLAP)
+        # Simultaneous rule with non-overlapping input and non-overlapping output is NOT declined
+        self.assertEqual(found(seg("a") + seg("b"), seg("c") + seg("d"), attrs="multipleApplicationOrder='simultaneous'"), [])
+        # Iterative RTL input-only overlap is NOT declined
+        self.assertEqual(found(seg("a") + seg("a"), seg("d") + seg("b"), attrs="multipleApplicationOrder='rightToLeftIterative'"), [])
+        # Non-overlapping Segments element is NOT declined
+        self.assertEqual(found("<Segments><PhoneticShape>ab</PhoneticShape></Segments>",
+                               "<Segments><PhoneticShape>cd</PhoneticShape></Segments>"), [])
+        # Multiple overlapping subrules list the rule once
+        self.assertEqual(found(seg("a") + seg("b"), seg("d") + seg("d"), seg("p") + seg("p")), self.OVERLAP)
+
+    def test_change_many_overlap_natural_classes(self):
+        features = ("<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+                    "<SymbolicFeature id='fNas'><Symbols><Symbol id='nP'>+</Symbol><Symbol id='nM'>-</Symbol></Symbols></SymbolicFeature>")
+        extra = (
+            "<SegmentDefinition id='sp'><Representations><Representation>P</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/><FeatureValue feature='fNas' symbolValues='nM'/></SegmentDefinition>"
+            "<SegmentDefinition id='sb'><Representations><Representation>B</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fNas' symbolValues='nM'/></SegmentDefinition>"
+            "<SegmentDefinition id='sm'><Representations><Representation>M</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fNas' symbolValues='nP'/></SegmentDefinition>"
+        )
+        classes = (
+            "<FeatureNaturalClass id='ncVoi'><Name>voi</Name><FeatureValue feature='fVoi' symbolValues='vP'/></FeatureNaturalClass>"
+            "<FeatureNaturalClass id='ncNas'><Name>nas</Name><FeatureValue feature='fNas' symbolValues='nP'/></FeatureNaturalClass>"
+            "<FeatureNaturalClass id='ncVl'><Name>vl</Name><FeatureValue feature='fVoi' symbolValues='vM'/></FeatureNaturalClass>"
+            "<SegmentNaturalClass id='ncSB'><Name>sb</Name><Segment segment='sb'/></SegmentNaturalClass>"
+            "<SegmentNaturalClass id='ncSM'><Name>sm</Name><Segment segment='sm'/></SegmentNaturalClass>"
+        )
+        # Feature classes overlapping on sm (+voi, +nas)
+        self.assertEqual(found(nc("ncVl") + nc("ncVl"), nc("ncVoi") + nc("ncNas"),
+                               features=features, extra_segs=extra, classes=classes), self.OVERLAP)
+        # Disjoint feature classes (+voi vs -voi)
+        self.assertEqual(found(nc("ncSB") + nc("ncSM"), nc("ncVoi") + nc("ncVl"),
+                               features=features, extra_segs=extra, classes=classes), [])
+        # Segment natural class overlap vs disjoint
+        self.assertEqual(found(nc("ncVl") + nc("ncVl"), nc("ncSB") + nc("ncSB"),
+                               features=features, extra_segs=extra, classes=classes), self.OVERLAP)
+        self.assertEqual(found(nc("ncVl") + nc("ncVl"), nc("ncSB") + nc("ncSM"),
+                               features=features, extra_segs=extra, classes=classes), [])
+
+    def test_change_many_overlap_alpha_variables(self):
+        features = "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+        extra = (
+            "<SegmentDefinition id='sp'><Representations><Representation>P</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/></SegmentDefinition>"
+            "<SegmentDefinition id='sb'><Representations><Representation>B</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/></SegmentDefinition>"
+        )
+        classes = (
+            "<SegmentNaturalClass id='ncPB'><Name>pb</Name><Segment segment='sp'/><Segment segment='sb'/></SegmentNaturalClass>"
+            "<SegmentNaturalClass id='ncB'><Name>b</Name><Segment segment='sb'/></SegmentNaturalClass>"
+        )
+        vf = "<VariableFeature id='vVoi' name='α' phonologicalFeature='fVoi'/>"
+        # {P,B}+α {P,B}-α: app1 with α=+ gives BP, app2 with α=- gives PB -> overlaps on P (and B)
+        self.assertEqual(found(nc("ncPB") + nc("ncPB"), nc("ncPB", ("vVoi", "plus")) + nc("ncPB", ("vVoi", "minus")),
+                               features=features, extra_segs=extra, classes=classes, var_feats=vf), self.OVERLAP)
+        # {B}+α {P,B}-α: slot0 forces α=+, so slot1 must be P -> output is always BP, no overlap
+        self.assertEqual(found(nc("ncPB") + nc("ncPB"), nc("ncB", ("vVoi", "plus")) + nc("ncPB", ("vVoi", "minus")),
+                               features=features, extra_segs=extra, classes=classes, var_feats=vf), [])
 
     def test_optional_groups_are_not_counted(self):
         self.assertEqual(found("", f"<OptionalSegmentSequence>{SEG}{SEG}</OptionalSegmentSequence>"), [])
@@ -69,9 +170,15 @@ class Detection(unittest.TestCase):
     def test_a_rule_no_stratum_names_is_not_listed(self):
         self.assertEqual(declined.rule_shapes(grammar(rule("", SEG + SEG), stratum_rules="other")), [])
 
+    def test_a_rule_only_on_an_inactive_stratum_is_not_listed(self):
+        self.assertEqual(found("", SEG + SEG, stratum_attrs="isActive='no'"), [])
+        self.assertEqual(found(seg("b") + seg("b"), seg("p") + seg("p"), stratum_attrs="isActive='no'"), [])
+
     def test_inactive_rules_and_subrules_are_not_listed(self):
         self.assertEqual(found("", SEG + SEG, attrs="isActive='no'"), [])
         self.assertEqual(found("", SEG + SEG, sub_attrs="isActive='no'"), [])
+        self.assertEqual(found(seg("b") + seg("b"), seg("p") + seg("p"), attrs="isActive='no'"), [])
+        self.assertEqual(found(seg("b") + seg("b"), seg("p") + seg("p"), sub_attrs="isActive='no'"), [])
 
 
 class Run(unittest.TestCase):
@@ -112,6 +219,25 @@ class Run(unittest.TestCase):
         with mock.patch.object(compare_declined, "run", return_value=([], [])) as run, mock.patch("builtins.print"):
             self.assertEqual(compare_declined.main(["--capabilities", "", "--timeout", "5", "engine", "--flag"]), 0)
         run.assert_called_once_with(["engine", "--flag"], capabilities=[], timeout=5.0)
+
+    def test_the_command_line_strips_a_leading_double_dash(self):
+        with mock.patch.object(compare_declined, "run", return_value=([], [])) as run, mock.patch("builtins.print"):
+            self.assertEqual(compare_declined.main(["--capabilities", "", "--", "engine", "--flag"]), 0)
+        run.assert_called_once_with(["engine", "--flag"], capabilities=[], timeout=60)
+        with mock.patch.object(compare_declined, "run") as run, mock.patch("builtins.print"):
+            self.assertEqual(compare_declined.main(["--"]), 2)
+        run.assert_not_called()
+
+    def test_the_command_line_rejects_invalid_timeout(self):
+        for bad in ("0", "-1", "nan", "inf"):
+            with self.subTest(bad):
+                with mock.patch.object(compare_declined, "run") as run, mock.patch("builtins.print"):
+                    self.assertEqual(compare_declined.main(["--timeout", bad, "engine"]), 2)
+                run.assert_not_called()
+        with self.subTest("-inf"):
+            with mock.patch.object(compare_declined, "run") as run, mock.patch("builtins.print"):
+                self.assertEqual(compare_declined.main(["--timeout=-inf", "engine"]), 2)
+            run.assert_not_called()
 
 
 class SuiteList(unittest.TestCase):
