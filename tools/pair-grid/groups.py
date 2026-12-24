@@ -32,7 +32,11 @@ GROUPS = [
     ("META-DEL", "metathesis with a deletion", "parsing",
      "Unapplying the swap edits one window in place, and with restored optional segments it is not the window synthesis swapped.",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#649"),
-    ("META", "metathesis with another swap, change or insertion", "parsing",
+    ("META-CHG", "metathesis with a change", "parsing",
+     "Unapplying the change leaves sounds that could match either side of the swap, and analysis undoes the swap on "
+     "the wrong window (or one synthesis never swapped).",
+     HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#740"),
+    ("META", "metathesis with another swap or insertion", "parsing",
      "Unapplying a swap tries one window and keeps only that result, so when underspecified or optional segments let "
      "several windows match it can undo the wrong one (or one that synthesis never swapped).",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39",
@@ -81,10 +85,14 @@ def classify(r):
         return "INSERT2"
     if meta:
         deletes = any(not x[0] for p in phon if p["kind"] != "metathesis" for x in p["subs"])
-        return "META-DEL" if deletes else "META"
+        if deletes:
+            return "META-DEL"
+        changes = any(p["kind"] != "metathesis" and p["lhs"] and any(len(x[0]) == len(p["lhs"]) for x in p["subs"])
+                      for p in phon)
+        return "META-CHG" if changes else "META"
     if subs:
         swapped = [v for label, v in r.get("changes", []) if "other order" in label]
-        both_wide = all(len(p["lhs"]) == 2 for p in subs)
+        both_wide = all(len(p["lhs"]) == 2 and p["dir"] == "M" for p in subs)
         return "UNEXPLAINED" if both_wide and swapped != ["parses"] else "SUBRULES"
     if wide:
         return "WINDOW-SIM" if any(p["dir"] == "M" for p in wide) else "WINDOW-IT"
