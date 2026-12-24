@@ -4,7 +4,7 @@ Pins how an allomorph environment reads a segment an archiphoneme rule filled in
 
 ## Cells
 
-This test case holds 2 cells in one grammar, folded under fpc#177. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol per cell and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
+This test case holds 7 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other five are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol per cell and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -18,3 +18,37 @@ Replay: every source word, mapped by its cell's letters and ids, returns the ref
 ### Cell `multisymbol`: `edge-cases/multisymbol-environment-containment`
 
 It had no README and no `fieldworks/` witness. Its words.yaml header said: inspired by archiphoneme-environment-surface-input; synthetic. Ids and letters in its words are the source ones; the cell table above translates them. Folded under fpc#177 and fpc#74 (2026-12-15 coverage review, slice 1: 0 unique engine lines or branches against the rest of the suite); the old id is in `docs/renames.tsv`. PanGloss's `csharp_port_rewrite.rs` names the old id only in a doc comment.
+
+## Environment cells (fpc#293)
+
+Five more cells pin readings that a PanGloss build before cdc1413d7 lost or wrongly gave, beside an environment that can match nothing or a segment a rule widened. Each cell has its own letters, parts of speech and rule ids, and its words' notes start with `[cell <name>]`.
+
+Admission (rung 3): no word of these shapes was found in an existing test case, and this grammar already pins how an environment reads a segment. A new grammar was not needed.
+
+| Cell | Rule or environment | Detector | Control |
+|---|---|---|---|
+| `left-optional` | `prCE_left`: c becomes e after any run of e | `ses` | `s` |
+| `after-deletion` | `prQO_left`: q becomes o after any run of o, beside `prDelz_left`, which deletes z | `ol` | `l` |
+| `allomorph-required` | the only allomorph requires an optional u on its left | `rvr` | `rv` |
+| `allomorph-earlier` | the first allomorph requires an optional u, so the second never applies | `wxw`, `wxy` | `wx` |
+| `widened-vowels` | `prIK_widen`: a vowel class becomes K before any run of vowels and then X | `KKXK` | `I` |
+
+There is no cell for an excluded environment: FieldWorks never writes `ExcludedEnvironments` on a root allomorph.
+
+### Mutation
+
+Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), which agrees with the reference on all 17 words of this test case.
+
+| Change | Words whose answer changes |
+|---|---|
+| `prCE_left`: e run needs at least one | `ses` |
+| `prQO_left`: o run needs at least one | `ol` |
+| required allomorph: u not optional | `rvr` |
+| earlier allomorph: u not optional | `wxw`, `wxy` |
+| drop `prIK_widen` | `KKXK` |
+
+Dropping `prDelz_left` changes no word.
+
+### Producibility
+
+The rules are ordinary rewrite and deletion rules (`LoadRewriteRule`); a run of zero or more is an iteration context (`LoadPatternNode`); an optional segment in an allomorph environment is `(u)` (`LoadPatternNodes`), written as a required environment (`HCLoader.cs` 862-876). There is no witness for these cells.

@@ -17,6 +17,11 @@
       <PartOfSpeech id="posN_multisymbol">
         <Name>n_multisymbol</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posLeft"><Name>Left</Name></PartOfSpeech>
+      <PartOfSpeech id="posDel"><Name>Del</Name></PartOfSpeech>
+      <PartOfSpeech id="posReq"><Name>Req</Name></PartOfSpeech>
+      <PartOfSpeech id="posElse"><Name>Else</Name></PartOfSpeech>
+      <PartOfSpeech id="posU"><Name>U</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fNas">
@@ -54,8 +59,31 @@
         <Symbols>
           <Symbol id="cell_base">cell base</Symbol>
           <Symbol id="cell_multisymbol">cell multisymbol</Symbol>
+        <Symbol id="cell_environment">cell environment</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="nameEnv">
+        <Name>name_environment</Name>
+        <Symbols>
+          <Symbol id="nm_c">c</Symbol>
+          <Symbol id="nm_e">e</Symbol>
+          <Symbol id="nm_s">s</Symbol>
+          <Symbol id="nm_q">q</Symbol>
+          <Symbol id="nm_o">o</Symbol>
+          <Symbol id="nm_l">l</Symbol>
+          <Symbol id="nm_z">z</Symbol>
+          <Symbol id="nm_r">r</Symbol>
+          <Symbol id="nm_v">v</Symbol>
+          <Symbol id="nm_u">u</Symbol>
+          <Symbol id="nm_w">w</Symbol>
+          <Symbol id="nm_x">x</Symbol>
+          <Symbol id="nm_y">y</Symbol>
+          <Symbol id="nm_I">I</Symbol>
+          <Symbol id="nm_K">K</Symbol>
+          <Symbol id="nm_X">X</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="vowelEnv"><Name>vowel_environment</Name><Symbols><Symbol id="vw_yes">+</Symbol><Symbol id="vw_no">-</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
@@ -168,6 +196,22 @@
           <FeatureValue feature="fNas_multisymbol" symbolValues="fNasPlus_multisymbol"/>
           <FeatureValue feature="cell" symbolValues="cell_multisymbol"/>
         </SegmentDefinition>
+        <SegmentDefinition id="s_c"><Representations><Representation>c</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_c"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_e"><Representations><Representation>e</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_e"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_s"><Representations><Representation>s</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_s"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_q"><Representations><Representation>q</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_q"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_o"><Representations><Representation>o</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_o"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_l"><Representations><Representation>l</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_l"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_z"><Representations><Representation>z</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_z"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_r"><Representations><Representation>r</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_r"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_v"><Representations><Representation>v</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_v"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_u"><Representations><Representation>u</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_u"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_w"><Representations><Representation>w</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_w"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_x"><Representations><Representation>x</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_x"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_y"><Representations><Representation>y</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_y"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_I"><Representations><Representation>I</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_I"/><FeatureValue feature="vowelEnv" symbolValues="vw_yes"/></SegmentDefinition>
+        <SegmentDefinition id="s_K"><Representations><Representation>K</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_K"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_X"><Representations><Representation>X</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_X"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -210,6 +254,10 @@
         <Segment segment="cM_multisymbol"/>
         <Segment segment="cNn_multisymbol"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_env"><Name>Any_env</Name><FeatureValue feature="cell" symbolValues="cell_environment"/></FeatureNaturalClass>
+      <SegmentNaturalClass id="ncE"><Name>E</Name><Segment segment="s_e"/></SegmentNaturalClass>
+      <SegmentNaturalClass id="ncO"><Name>O</Name><Segment segment="s_o"/></SegmentNaturalClass>
+      <FeatureNaturalClass id="ncIu"><Name>V_env</Name><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="vowelEnv" symbolValues="vw_yes"/></FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prM">
@@ -281,9 +329,29 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prCE_left" multipleApplicationOrder="leftToRightIterative">
+        <Name>c becomes e after any run of e</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_c"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_e"/></PhoneticSequence></PhoneticOutput><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncE"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prQO_left" multipleApplicationOrder="leftToRightIterative">
+        <Name>q becomes o after any run of o</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_q"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_o"/></PhoneticSequence></PhoneticOutput><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncO"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prDelz_left" multipleApplicationOrder="leftToRightIterative">
+        <Name>z deletes</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="s_z"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput/></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prIK_widen" multipleApplicationOrder="leftToRightIterative">
+        <Name>I becomes K before any run of I and X</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncIu"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_K"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncIu"/></OptionalSegmentSequence><Segment segment="s_X"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN prN_multisymbol">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN prN_multisymbol prCE_left prQO_left prDelz_left prIK_widen">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrN" requiredPartsOfSpeech="posN">
@@ -349,6 +417,66 @@
             </MorphologicalSubrules>
             <MorphemeId>P_multisymbol</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mAFFIX_left" requiredPartsOfSpeech="posLeft">
+            <Name>AFFIX_left</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mAFFIX_left">
+                <MorphologicalInput><PhoneticSequence id="st_mAFFIX_left"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>sc</PhoneticShape></InsertSegments><CopyFromInput index="st_mAFFIX_left"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFFIX_left</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mAFFIX_del" requiredPartsOfSpeech="posDel">
+            <Name>AFFIX_del</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mAFFIX_del">
+                <MorphologicalInput><PhoneticSequence id="st_mAFFIX_del"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>q</PhoneticShape></InsertSegments><CopyFromInput index="st_mAFFIX_del"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFFIX_del</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mAFFIX_req" requiredPartsOfSpeech="posReq">
+            <Name>AFFIX_req</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mAFFIX_req">
+                <MorphologicalInput><PhoneticSequence id="st_mAFFIX_req"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>rv</PhoneticShape></InsertSegments><CopyFromInput index="st_mAFFIX_req"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFFIX_req</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mAFFIX_else" requiredPartsOfSpeech="posElse">
+            <Name>AFFIX_else</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mAFFIX_else">
+                <MorphologicalInput><PhoneticSequence id="st_mAFFIX_else"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>wx</PhoneticShape></InsertSegments><CopyFromInput index="st_mAFFIX_else"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFFIX_else</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mINNER_u" requiredPartsOfSpeech="posU">
+            <Name>INNER_u</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mINNER_u">
+                <MorphologicalInput><PhoneticSequence id="st_mINNER_u"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mINNER_u"/><InsertSegments><PhoneticShape>I</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>INNER_u</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mOUTER_u" requiredPartsOfSpeech="posU">
+            <Name>OUTER_u</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mOUTER_u">
+                <MorphologicalInput><PhoneticSequence id="st_mOUTER_u"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mOUTER_u"/><InsertSegments><PhoneticShape>XK</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>OUTER_u</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posN">
@@ -363,6 +491,11 @@
               <Name>prefixSlot_multisymbol</Name>
             </Slot>
           </AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posLeft" final="true"><Name>t_Left</Name><Slot optional="true" morphologicalRules="mAFFIX_left"><Name>AFFIX_leftslot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posDel" final="true"><Name>t_Del</Name><Slot optional="true" morphologicalRules="mAFFIX_del"><Name>AFFIX_delslot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posReq" final="true"><Name>t_Req</Name><Slot optional="true" morphologicalRules="mAFFIX_req"><Name>AFFIX_reqslot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posElse" final="true"><Name>t_Else</Name><Slot optional="true" morphologicalRules="mAFFIX_else"><Name>AFFIX_elseslot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posU" final="true"><Name>t_U</Name><Slot optional="true" morphologicalRules="mINNER_u"><Name>INNER_uslot</Name></Slot><Slot optional="true" morphologicalRules="mOUTER_u"><Name>OUTER_uslot</Name></Slot></AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="ePA" partOfSpeech="posN">
@@ -454,6 +587,11 @@
             <MorphemeId>KA_multisymbol</MorphemeId>
             <Gloss>ka</Gloss>
           </LexicalEntry>
+          <LexicalEntry id="e_ROOT_left" partOfSpeech="posLeft"><Allomorphs><Allomorph id="a_ROOT_left_0"><PhoneticShape>s</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_left</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_ROOT_del" partOfSpeech="posDel"><Allomorphs><Allomorph id="a_ROOT_del_0"><PhoneticShape>l</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_del</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_ROOT_req" partOfSpeech="posReq"><Allomorphs><Allomorph id="a_ROOT_req_0"><PhoneticShape>r</PhoneticShape><RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="1"><Segment segment="s_u"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments></Allomorph></Allomorphs><MorphemeId>ROOT_req</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_ROOT_else" partOfSpeech="posElse"><Allomorphs><Allomorph id="a_ROOT_else_0"><PhoneticShape>w</PhoneticShape><RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="1"><Segment segment="s_u"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="a_ROOT_else_1"><PhoneticShape>y</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_else</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_ROOT_u" partOfSpeech="posU"><Allomorphs><Allomorph id="a_ROOT_u_0"><PhoneticShape>I</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_u</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>
