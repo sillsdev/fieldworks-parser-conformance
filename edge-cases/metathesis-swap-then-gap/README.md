@@ -22,7 +22,7 @@ filled from PanGloss output.
 
 ## Cells
 
-This test case holds 5 cells in one grammar (cell `feed` added for fpc#232; the others folded in wave-2026-12-10 (fpc#74) and under fpc#177). The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
+This test case holds 6 cells in one grammar (cell `feed` added for fpc#232, `swapchange` for fpc#299; the others folded in wave-2026-12-10 (fpc#74) and under fpc#177). The survivor keeps its id; the other 3 ids are in `docs/renames.tsv`. Cell `gap` (the survivor, `edge-cases/metathesis-swap-then-gap`) keeps its letters, ids and rule ids; every absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` of an absorbed cell starts with `[cell <name>]`, and each word keeps its own behaviour label. Where the grammar has a feature system, a shared symbolic feature `cell` (`outercell` when the survivor already has one) gives every segment and feature class its cell's value, so no class or segment context of one cell accepts another cell's segments.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -31,6 +31,7 @@ This test case holds 5 cells in one grammar (cell `feed` added for fpc#232; the 
 | `emptied` | `edge-cases/metathesis-middle-context-emptied-edges` | a metathesis with a middle segment between the switches, which the reference's analysis keeps since sillsdev/machine#620, so it parses the four words it generates (they had no parse while analysis dropped the middle context, #619; PanGloss#388). | `a`→`h`, `p`→`j`, `s`→`k`, `t`→`l` |
 | `pos` | `edge-cases/pos-scoped-deletion-blocks-metathesis` | a part-of-speech-gated deletion in a later stratum (3 strata in all) whose analysis restores an optional `h`, so the metathesis rules of the earlier strata cannot undo their swaps in `wzr`, `vz+r` and `vzr` (sillsdev/machine#649; sillsdev/machine#520, PanGloss#28); 7 words. | `a`→`o`, `h`→`q`, `i`→`r`, `m`→`v`, `n`→`w`, `p`→`x`, `u`→`z` |
 | `feed` | fpc#232 | a metathesis across a morph boundary, then rewrite rules that change, delete or are conditioned by the moved segment (left or right environment); 17 words. | own letters `c ç m n y u i e š ž đ ħ ŧ ā` |
+| `swapchange` | fpc#299 | a swap followed by a change, which the reference cannot parse (sillsdev/machine#649). | own letters `ɛ ɓ ɗ` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged (8 + 4 + 6 + 7 = 25 words; `hc-conformance --propose` prints no patch on reference.commit), and no word of one cell parses in another. Detection (ADR 0008): every source word is kept with its status.yaml row and its behaviour labels, so every word that fails on a bug build still does; the bug-build results are in the commit that folded this family.
 
@@ -171,3 +172,14 @@ parse to `nui`, `mu+i` or `mui`; `status.yaml` gives the intended analyses. `ai`
 **FieldWorks-producible.** Metathesis rules, a rewrite rule with a part-of-speech-gated subrule, a suffix process and
 roots in three strata (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`, `LoadMorphologicalRule` and `LoadFormAffixProcessAllomorph`). All lexemes are synthetic.
 Rows come from the reference run (`hc-conformance --propose`); no row was taken from PanGloss output.
+
+## Cell `swapchange`: a change after a swap (fpc#299, sillsdev/machine#649)
+
+Admission: rung 3. Letters `ɛ`, `ɓ`, `ɗ`; roots `ɛɓ` and `ɛɓɛ`. `pm_swapchange` swaps `ɛ ɓ` to `ɓ ɛ`, then `pr_swapchange` is `ɛ -> ɗ` (`HCLoader.LoadMetathesisRule`, `LoadRewriteRule`). Nothing is deleted.
+
+| Word | Role | Reference | `intended` |
+|---|---|---|---|
+| `ɓɗ` | control: root `ɛɓ` | `R1_swapchange` | |
+| `ɓɗɗ` | detector: root `ɛɓɛ` becomes `ɓɛɛ`, then `ɓɗɗ` | no parse | `R2_swapchange` |
+
+Mutation, run in the reference (hc-conformance at f444ec0d), words.yaml cut to the detector, while the word was placed: dropping `pm_swapchange` from the stratum and spelling root `ɛɓɛ` as `ɓɛɛ` makes `ɓɗɗ` parse. PanGloss 0.50.0, on the same change, loses `ɓɗ`, which needs the swap.

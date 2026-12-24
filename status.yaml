@@ -294,6 +294,14 @@ exceptions:
     affects: engine
     reason: "Cell feed, hand-derived. The reference differs because of the overlapping morph ranges of sillsdev/machine#650. Root ħyā: underlying ħ y ā; pm_feed gives y ħ ā; pt_feed (ħ -> ŧ at the word end) does not apply because ā follows ħ, giving y ħ ā. Prefix ħ+ on root yā: underlying ħ+y ā; after the swap y+ħ ā; pt_feed does not apply, giving y+ħ ā. No other root or prefix combination gives yħā: where pg_feed deletes a prefix đ+ the result is ħyā, not yħā. The reference reads only the root, because its overlapping ranges make ħ look word-final in the prefixed derivation. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
     intended: "HYA_feed|yħā; YA_feed+H_feed|y+?ħā"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "ɓɗɗ"
+    kind: reference-defect
+    ref: "sillsdev/machine#649"
+    ref_type: issue
+    affects: engine
+    reason: "Cell swapchange: pm_swapchange swaps ɛɓ in root ɛɓɛ (ɓɛɛ), pr_swapchange turns both ɛ into ɗ (ɓɗɗ), and the reference gives no parse. The shape is wider than the issue's title, which names a node a deletion restored: this grammar deletes nothing. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_swapchange|ɓɗɗ"
   - case: edge-cases/metathesis-boundary-null-prefix
     word: "ljk"
     kind: reference-defect

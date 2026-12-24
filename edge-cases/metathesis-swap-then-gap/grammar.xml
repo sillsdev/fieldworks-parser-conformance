@@ -31,6 +31,7 @@
       <PartOfSpeech id="s_feed">
         <Name>s_feed</Name>
       </PartOfSpeech>
+    <PartOfSpeech id="posN_swapchange"><Name>N_swapchange</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f">
@@ -75,6 +76,13 @@
           <Symbol id="gM_emptied">-</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="f_swapchange"><Name>f_swapchange</Name><Symbols>
+      <Symbol id="fP_swapchange">+</Symbol>
+      <Symbol id="fM_swapchange">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="g_swapchange"><Name>g_swapchange</Name><Symbols>
+      <Symbol id="gP_swapchange">+</Symbol>
+      <Symbol id="gM_swapchange">-</Symbol>
+      </Symbols></SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -83,6 +91,7 @@
           <Symbol id="cell_emptied">cell emptied</Symbol>
           <Symbol id="cell_pos">cell pos</Symbol>
           <Symbol id="cell_feed">cell feed</Symbol>
+        <Symbol id="cell_swapchange">cell swapchange</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fcons_pos">
@@ -417,6 +426,9 @@
           <FeatureValue feature="x_feed" symbolValues="xA_feed"/>
           <FeatureValue feature="cell" symbolValues="cell_feed"/>
         </SegmentDefinition>
+      <SegmentDefinition id="cA_swapchange"><Representations><Representation>ɛ</Representation></Representations><FeatureValue feature="f_swapchange" symbolValues="fP_swapchange"/><FeatureValue feature="g_swapchange" symbolValues="gP_swapchange"/><FeatureValue feature="cell" symbolValues="cell_swapchange"/></SegmentDefinition>
+      <SegmentDefinition id="cB_swapchange"><Representations><Representation>ɓ</Representation></Representations><FeatureValue feature="f_swapchange" symbolValues="fP_swapchange"/><FeatureValue feature="g_swapchange" symbolValues="gM_swapchange"/><FeatureValue feature="cell" symbolValues="cell_swapchange"/></SegmentDefinition>
+      <SegmentDefinition id="cD_swapchange"><Representations><Representation>ɗ</Representation></Representations><FeatureValue feature="f_swapchange" symbolValues="fM_swapchange"/><FeatureValue feature="g_swapchange" symbolValues="gM_swapchange"/><FeatureValue feature="cell" symbolValues="cell_swapchange"/></SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -790,6 +802,8 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+    <MetathesisRule id="pm_swapchange" leftSwitch="pmR_swapchange" rightSwitch="pmL_swapchange" multipleApplicationOrder="leftToRightIterative"><Name>pm_swapchange</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence><Segment id="pmL_swapchange" segment="cA_swapchange"/><Segment id="pmR_swapchange" segment="cB_swapchange"/></PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule>
+    <PhonologicalRule id="pr_swapchange" multipleApplicationOrder="leftToRightIterative"><Name>pr_swapchange</Name><PhoneticInput><PhoneticSequence><Segment segment="cA_swapchange"/></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cD_swapchange"/></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
       <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="mrUSuffix_pos" phonologicalRules="mrComplexMeta_pos">
@@ -843,7 +857,7 @@
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied C_feed M_feed N_feed Y_feed S_feed D_feed H_feed" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos pm_feed pc_feed pd_feed pe_feed pz_feed pg_feed pt_feed">
+      <Stratum characterDefinitionTable="t" morphologicalRuleOrder="unordered" morphologicalRules="NU0 SU1 PRE_restored PR0_emptied PR1_emptied C_feed M_feed N_feed Y_feed S_feed D_feed H_feed" phonologicalRules="pm0 pd0 pr1_restored pd_restored td_restored pd0_emptied pr0_emptied prHDel_pos pm_feed pc_feed pd_feed pe_feed pz_feed pg_feed pt_feed pm_swapchange pr_swapchange">
         <Name>S0</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="NU0" requiredPartsOfSpeech="v">
@@ -1286,6 +1300,8 @@
             </Allomorphs>
             <MorphemeId>HYA_feed</MorphemeId>
           </LexicalEntry>
+        <LexicalEntry id="eR1_swapchange" partOfSpeech="posN_swapchange"><Allomorphs><Allomorph id="aR1_swapchange"><PhoneticShape>ɛɓ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1_swapchange</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR2_swapchange" partOfSpeech="posN_swapchange"><Allomorphs><Allomorph id="aR2_swapchange"><PhoneticShape>ɛɓɛ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2_swapchange</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>
