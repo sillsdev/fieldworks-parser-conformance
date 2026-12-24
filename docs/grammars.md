@@ -16,7 +16,7 @@ The list has 146 test cases: 6 languages and 140 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-119 core, 10 regression, 17 extended.
+119 core, 11 regression, 16 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/duplicate-slot-name` | core | carries Affix template slots (obligatory/disjunctive/ordering) > two slots share a name |
 | `edge-cases/empty-required-template-slot` | core | FieldWorks witness |
 | `edge-cases/epenthesis-fed-merge` | core | FieldWorks witness; carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |
-| `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | extended |  |
+| `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge` | regression | exception in status.yaml |
 | `edge-cases/excluded-classes-any-of` | regression | only test case citing machine#669 |
 | `edge-cases/expansion-overlapping-targets` | core | FieldWorks witness |
 | `edge-cases/feature-gating-breadth` | extended |  |
@@ -396,7 +396,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/deletion-cells-cascade`: 5 cells in one grammar, each with its own rules and words. `cascaded-blowup`: Synthetic; `lardil-final-cascade`: Lardil (Hale 1973; Klokeid 1976) (sillsdev/machine#670, DelReapps 0 to 3); `trailing-star`: Synthetic; `star-metathesis`: Synthetic; `env-needs-copy`: Synthetic.
 - `edge-cases/deletion-reinserted-feature-unapply`: final devoicing followed by cluster simplification, undone in the right order on analysis.
 - `edge-cases/epenthesis-fed-merge`: an epenthesis whose output is merged by a later rule.
-- `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge`: 2 cells in one grammar, each with its own rules and words. `with-root`: the same chain with the metathesis swapping the inserted segment with the root's first segment (sillsdev/PanGloss#374); `before-suffix`: an epenthesis between a prefix and a root, then a metathesis that swaps the prefix segment with the inserted one, before a suffix (sillsdev/PanGloss#374).
+- `edge-cases/epenthesis-then-swap-with-root-keeps-its-edge`: 3 cells in one grammar, each with its own rules and words. `with-root`: the same chain with the metathesis swapping the inserted segment with the root's first segment (sillsdev/PanGloss#374); `before-suffix`: an epenthesis between a prefix and a root, then a metathesis that swaps the prefix segment with the inserted one, before a suffix (sillsdev/PanGloss#374); `skip`: a swap that skips its own last match after an insertion (sillsdev/machine#650, fpc#299).
 - `edge-cases/expansion-overlapping-targets`: an expansion whose two-segment output overlaps itself in a run of vowels.
 - `edge-cases/feature-rule-before-merge`: a feature-changing rule that feeds a later merge.
 - `edge-cases/geminate-under-merge`: a long consonant shortened, then fused with a vowel.

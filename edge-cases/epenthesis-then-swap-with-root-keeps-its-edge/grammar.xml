@@ -10,6 +10,7 @@
       <PartOfSpeech id="v_before-suffix">
         <Name>V_before-suffix</Name>
       </PartOfSpeech>
+    <PartOfSpeech id="posN_skip"><Name>N_skip</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f_with-root">
@@ -40,11 +41,16 @@
           <Symbol id="gM_before-suffix">-</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_skip"><Name>segment_skip</Name><Symbols>
+      <Symbol id="symI_skip">i</Symbol>
+      <Symbol id="symM_skip">m</Symbol>
+      </Symbols></SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
           <Symbol id="cell_with-root">cell with-root</Symbol>
           <Symbol id="cell_before-suffix">cell before-suffix</Symbol>
+        <Symbol id="cell_skip">cell skip</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -115,6 +121,8 @@
           <FeatureValue feature="g_before-suffix" symbolValues="gM_before-suffix"/>
           <FeatureValue feature="cell" symbolValues="cell_before-suffix"/>
         </SegmentDefinition>
+      <SegmentDefinition id="cI_skip"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featSeg_skip" symbolValues="symI_skip"/><FeatureValue feature="cell" symbolValues="cell_skip"/></SegmentDefinition>
+      <SegmentDefinition id="cM_skip"><Representations><Representation>m</Representation></Representations><FeatureValue feature="featSeg_skip" symbolValues="symM_skip"/><FeatureValue feature="cell" symbolValues="cell_skip"/></SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="b">
@@ -235,9 +243,11 @@
           </PhoneticTemplate>
         </StructuralDescription>
       </MetathesisRule>
+    <PhonologicalRule id="pe_skip" multipleApplicationOrder="rightToLeftIterative"><Name>pe_skip</Name><PhoneticInput><PhoneticSequence/></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cI_skip"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cM_skip"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+    <MetathesisRule id="pm_skip" leftSwitch="pmR_skip" rightSwitch="pmL_skip" multipleApplicationOrder="leftToRightIterative"><Name>pm_skip</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence><Segment id="pmL_skip" segment="cI_skip"/><Segment id="pmR_skip" segment="cM_skip"/></PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t_with-root" morphologicalRuleOrder="unordered" morphologicalRules="PR0_with-root PR0_before-suffix" phonologicalRules="pe0_with-root pm_with-root pe0_before-suffix pm_before-suffix">
+      <Stratum characterDefinitionTable="t_with-root" morphologicalRuleOrder="unordered" morphologicalRules="PR0_with-root PR0_before-suffix" phonologicalRules="pe0_with-root pm_with-root pe0_before-suffix pm_before-suffix pe_skip pm_skip">
         <Name>S0_with-root</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="PR0_with-root" requiredPartsOfSpeech="v_with-root">
@@ -316,6 +326,8 @@
             </Allomorphs>
             <MorphemeId>R1_before-suffix</MorphemeId>
           </LexicalEntry>
+        <LexicalEntry id="eR0_skip" partOfSpeech="posN_skip"><Allomorphs><Allomorph id="aR0_skip"><PhoneticShape>m</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R0_skip</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR2_skip" partOfSpeech="posN_skip"><Allomorphs><Allomorph id="aR2_skip"><PhoneticShape>mmm</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2_skip</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
       <Stratum characterDefinitionTable="t_with-root" morphologicalRuleOrder="unordered" morphologicalRules="SU1_with-root SU1_before-suffix">
