@@ -13,12 +13,13 @@ SHAPE_ONLY = ("STRATUM", "INSERT2", "META", "META-DEL", "SUBRULES", "WINDOW-SIM"
 
 
 def excluded_but_realised(all_formulas, units):
-    """Keys some word realised although the formula is declared not writable: the exclusion or meet.py is wrong."""
+    """Keys some word realised although the formula is declared not writable, impossible or hidden: the claim or
+    meet.py is wrong."""
     live, excluded = set(), []
     for f in all_formulas:
         if f["unit"]:
             entry = (unit_name(tuple(f["unit"])), f"{f['first']} {f['second']} {f['place']}")
-            if f["not_writable"]:
+            if f["not_writable"] or f.get("verdict"):
                 excluded.append(entry)
             else:
                 live.add(entry)
@@ -40,6 +41,9 @@ def load(out, sub="units"):
 def cell(formula, units, known):
     if formula["not_writable"]:
         return dict(status="not writable", words=0, failures=0, group=formula["not_writable"])
+    if formula.get("verdict"):
+        status, reason = formula["verdict"]
+        return dict(status=status, words=0, failures=0, group=reason)
     u = units.get(unit_name(tuple(formula["unit"])))
     if u is None:
         return dict(status="crashed or not run", words=0, failures=0, group="not run")
@@ -72,7 +76,7 @@ def cell(formula, units, known):
 
 def pangloss(formula, pg, c):
     """reads / misses N / - (nothing generated, or the cell is not writable)."""
-    if formula["not_writable"]:
+    if formula["not_writable"] or formula.get("verdict"):
         return "-"
     u = pg.get(unit_name(tuple(formula["unit"])))
     if u is None:
@@ -96,9 +100,9 @@ def main():
         with open(path) as f:
             known = json.load(f)
     pg = load(args.out, "pg")
-    wrong = excluded_but_realised(formulas(), units)
+    wrong = sorted(set(excluded_but_realised(formulas(), units) + excluded_but_realised(formulas(), pg)))
     if wrong:
-        raise SystemExit("words realise formulas declared not writable: " + "; ".join(f"{n} {k}" for n, k in wrong))
+        raise SystemExit("words realise formulas declared not writable, impossible or hidden: " + "; ".join(f"{n} {k}" for n, k in wrong))
     counts = collections.Counter()
     pg_counts = collections.Counter()
     with open(os.path.join(args.out, "grid.tsv"), "w") as f:

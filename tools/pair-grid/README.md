@@ -6,6 +6,9 @@ not give are counted as `extra`. No answer is written by hand. It is not part of
 
 - `steps.py`: the step table (letter, how it goes into a grammar, what kind of place it acts on) and the XML.
 - `formulas.py`: the formula list, why a formula cannot be, and the grammars for each. `python3 formulas.py` counts them.
+- Some formulas FieldWorks can write have no word that could be credited with them: `formulas.verdict` marks them
+  `impossible` or `hidden by machine#N`, with the reason. Their grammars still run, and `report.py` stops if a word
+  realises one.
 - `meet.py`: which meeting places a generated word realised, followed through the rule trace. A cell no word realised is
   `not exercised`.
 - `Program.cs`: generates (the engine's synthesis, as `../generation-truth`) and parses at DeletionReapplications 0, 1 and 4.

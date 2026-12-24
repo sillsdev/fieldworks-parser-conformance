@@ -1,5 +1,6 @@
 """The formula list as data: step x step x meeting place x order x rule direction, why a formula cannot be, and the
 small grammars (configs) that try to make the two steps meet. `python3 formulas.py` prints the counts."""
+import collections
 import itertools
 
 from steps import STEPS
@@ -46,13 +47,62 @@ def why_not(a, b, group, place):
     return None
 
 
+def verdict(a, b, db, da, group, place):
+    """(status, reason) when no word can be credited with a formula that FieldWorks can write, else None. a is the step
+    applied first. Its grammars still run, so report.py stops if a word realises it."""
+    gone = "impossible"
+    affix_only = is_morph(a) and is_morph(b)
+    rules = STEPS[a]["kind"] != "morph"
+    no_env = STEPS[a]["kind"] in ("metathesis", "morph") and STEPS[b]["kind"] in ("metathesis", "morph")
+    if place == "beside":
+        if group == "two" and no_env and not affix_only:
+            return gone, "neither step has an environment: a metathesis rule and an affix read no neighbour"
+        if group == "two" and rules and b in ("A", "X", "K"):
+            return gone, "the affix's sounds are not there when the rule reads its environment, and an affix has none"
+        if group == "two" and a == "D" and inserts(b):
+            return gone, "a deleted sound is in no environment, and the inserted sound is not there when the deletion applies"
+        if (group == "self" and inserts(a)) or (group == "one" and a == b and inserts(a) and da == "M"):
+            return gone, ("an insertion never reads what it inserted: simultaneous reads the input, and iterative "
+                          "with such an environment runs for ever")
+    if place == "same" and group == "self" and inserts(a) and da != "M":
+        return gone, "an iterative insertion that inserts twice in one gap runs for ever"
+    if place == "inside":
+        if group == "one":
+            return gone, ("a match's two sounds are neighbours when it is made: a simultaneous rule matches before "
+                          "it deletes, and an iterative one has passed its own deletions")
+        if group == "two" and b == "A" and a in ("C", "S", "X", "R", "K"):
+            return gone, "a prefix or suffix applied later attaches at the word's edge, outside what is already there"
+        if group == "two" and b == "C" and (a == "A" or inserts(a)):
+            return gone, ("the change's two sounds are neighbours when it applies, and its target never spans a "
+                          "morpheme boundary (SynthesisRewriteRuleSpec.CheckTarget)")
+        if group == "two" and b == "S" and inserts(a):
+            return gone, "the swap's two sounds are neighbours when it applies, inserted ones included"
+        if group == "two" and a == "A" and b == "S" and db == "R":
+            return gone, ("only a morpheme boundary can lie between the swapped sounds, and right-to-left metathesis "
+                          "moves it outside them")
+        if group == "two" and a in ("C", "S") and b in ("C", "D"):
+            return gone, "the first step's two sounds are neighbours, and the second adds no sound that could come between"
+        if group == "two" and a == "D" and b == "C":
+            return "hidden by machine#691", ("the change pairs its output with the deleted sound and leaves its own "
+                                             "second sound alone, so the meeting comes out as @overlap")
+    if place == "overlap":
+        if group == "two" and a == "D" and b in ("D", "S"):
+            return gone, "a deleted sound is not matched, deleted again or moved by a swap"
+        if group == "self" and a in ("C", "S") and da != "M":
+            return gone, "an iterative rule never matches again a sound it has already changed or swapped"
+        if group == "one" and "C" in (a, b) and da != "M":
+            return gone, "an iterative rule's matches never share a sound"
+    return None
+
+
 def formulas():
     out = []
 
     def add(a, da, b, db, group, unit):
         for place in PLACES:
             reason = why_not(a, b, group, place)
-            out.append(dict(id=f"{a}{da} {b}{db} @{place}" + ("" if group == "two" else f" [{group} rule]"),
+            out.append(dict(verdict=None if reason else verdict(a, b, db, da, group, place),
+                            id=f"{a}{da} {b}{db} @{place}" + ("" if group == "two" else f" [{group} rule]"),
                             first=a, first_dir=da, second=b, second_dir=db, group=group, place=place,
                             unit=unit, not_writable=reason))
 
@@ -73,7 +123,7 @@ def formulas():
     for letter, d in states():
         for place in ("head", "nonhead") if letter == "K" else ("on",):
             out.append(dict(id=f"N- {letter}{d} @{place}", first="N", first_dir="-", second=letter, second_dir=d,
-                            group="stem", place=place, unit=("N", "-", letter, d, "stem"), not_writable=None))
+                            group="stem", place=place, unit=("N", "-", letter, d, "stem"), not_writable=None, verdict=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
         ("S", "*", "*", "not writable: a metathesis rule has no simultaneous direction (LoadMetathesisRule maps it to left to right)"),
@@ -81,7 +131,7 @@ def formulas():
         ("D", "I|J", "*", "not writable: subrules of one rule share one StrucDesc, so insertion cannot join deletion or change (LoadRewriteRule)"),
     ]:
         out.append(dict(id=f"{a} {b} @{place} [excluded]", first=a, first_dir="", second=b, second_dir="", group="excluded",
-                        place=place, unit=None, not_writable=reason))
+                        place=place, unit=None, not_writable=reason, verdict=None))
     return out
 
 
@@ -265,4 +315,6 @@ if __name__ == "__main__":
     live = [f for f in fs if not f["not_writable"]]
     us = units()
     print(f"formulas {len(fs)}: to run {len(live)}, not writable / impossible / not distinct {len(fs) - len(live)}")
+    for status, n in sorted(collections.Counter(f["verdict"][0] for f in live if f["verdict"]).items()):
+        print(f"  of those run, {status}: {n}")
     print(f"units (sets of grammars) {len(us)}: grammars {sum(len(configs(u)) for u in us)}")

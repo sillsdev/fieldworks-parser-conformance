@@ -144,6 +144,24 @@ def tiling(rule, tin, tout, changed, width):
     return out
 
 
+def subrules_share_a_sound(rule, tin):
+    """Whether two matches of a simultaneous rule that took different subrules share a sound. Every match is made on the
+    input, and at each start the first subrule whose environment holds takes it."""
+    live = [i for i, t in enumerate(tin) if alive(t)]
+    width, taken = len(rule["lhs"]), {}
+    for start in range(len(live) - width + 1):
+        block = live[start:start + width]
+        if [tin[i] for i in block] != rule["lhs"]:
+            continue
+        k = next((k for k, sub in enumerate(rule["subs"]) if _holds(sub, tin, block)), None)
+        if k is None:
+            continue
+        if any(taken.get(i, k) != k for i in block):
+            return True
+        taken.update(dict.fromkeys(block, k))
+    return False
+
+
 def inserted_positions(rule, tin, tout):
     """Where in tout the new sounds of an insertion are: of the ways to read tin inside tout, the one that puts most of
     them where the rule's environment holds, the earliest such positions on a tie. None when tout is not tin plus the
@@ -319,6 +337,9 @@ def meetings(reading, config, unit):
                     per[k].setdefault("matches", []).append(ids)
                     per[k]["env"] |= trace.env_nodes(app, block)
             applied = sum(bool(p["touched"]) for p in per)
+            # the positions above are split into one block per change, so a shared sound has to be read from the input
+            if rule["dir"] == "M" and rule["lhs"] and subrules_share_a_sound(rule, app["tin"]):
+                found.add((a, b, "overlap"))
             if applied == 2:
                 found |= {(a, b, p) for p in relations(trace, per[0], per[1], (a, b))}
         return found, applied

@@ -100,6 +100,44 @@ class Insertions(unittest.TestCase):
         self.assertEqual(meet.inserted_positions(rule, ["a"] * 13, ["a"] * 26), set(range(13)))
 
 
+def formula_named(name):
+    return next(f for f in formulas.formulas() if f["id"] == name)
+
+
+class Verdicts(unittest.TestCase):
+    def test_a_formula_no_word_can_show_says_why(self):
+        for name, status in [("DL CL @inside", "hidden by machine#691"), ("SL SR @beside", "impossible"),
+                             ("IL CL @inside", "impossible"), ("CL CL @overlap [one rule]", "impossible")]:
+            cell = report.cell(formula_named(name), {}, {})
+            self.assertEqual(cell["status"], status, name)
+            self.assertTrue(cell["group"], name)
+
+    def test_formulas_that_words_can_show_keep_no_verdict(self):
+        for name in ("CM CM @overlap [one rule]", "DM CM @overlap [one rule]", "CL A- @same", "A- CL @beside",
+                     "IL IL @beside [one rule]", "DL CL @overlap", "DL R- @beside", "SL A- @same"):
+            self.assertIsNone(formula_named(name)["verdict"], name)
+
+    def test_a_word_that_realises_an_impossible_formula_is_an_error(self):
+        f = formula_named("SL SR @beside")
+        units = {run.unit_name(f["unit"]): dict(realised={"S S beside": 1}, failed={})}
+        self.assertEqual(report.excluded_but_realised([f], units), [("SL_SR_two", "S S beside")])
+
+
+class SubrulesOfOneRule(unittest.TestCase):
+    def overlaps(self, before, after, direction):
+        rule = dict(kind="rewrite", name="P1", dir=direction, lhs=["a", "a"],
+                    subs=[(["d", "d"], "b", None), (["b", "b"], "a", None)])
+        config = dict(phon=[rule], morph=[], steps=["P1", "P1"])
+        found = meet.meetings({"steps": [step("P1", before, after)]}, config, ("C", direction, "C", direction, "one"))[0]
+        return ("C", "C", "overlap") in found
+
+    def test_two_simultaneous_subrules_that_take_one_sound_overlap(self):
+        self.assertTrue(self.overlaps("baaa", "bdbb", "M"))
+
+    def test_two_simultaneous_subrules_on_separate_sounds_do_not(self):
+        self.assertFalse(self.overlaps("baacaa", "bddcbb", "M"))
+
+
 class Accounting(unittest.TestCase):
     formula = dict(id="x", first="D", second="D", place="beside", unit=("D", "L", "D", "L", "two"), not_writable=None)
 
