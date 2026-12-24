@@ -16,6 +16,8 @@ not give are counted as `extra`. No answer is written by hand. It is not part of
   the engine binaries (a hash of the worker's `.dll` folder, and of `pangloss`); a record from other binaries is
   refused, so a new build takes another `--out`.
 
+- `stem.py`: the stem-name units, run by `run.py` (which then needs `--pangloss`). Parsing back cannot see a wrong
+  stem-name check, so both engines parse the words the forms make with and without the stem names.
 - `pg.py`: the same words on the same grammars through PanGloss (`batch`), one file per unit in `<dir>/pg`.
 - `diagnose.py`: shrinks the smallest word that fails at DeletionReapplications 4, per unit and place, to the steps it
   needs, and records what changes it.
@@ -27,7 +29,7 @@ not give are counted as `extra`. No answer is written by hand. It is not part of
 HC_DIR=<output folder of the reference hc-conformance build> dotnet build tools/pair-grid -c Release -o /tmp/pg
 rm -rf tools/pair-grid/obj tools/pair-grid/bin
 P=tools/pair-grid; PG=<pangloss binary>
-stile run --class background -- python3 $P/run.py --worker /tmp/pg/PairGrid.dll --out <dir> --jobs 4
+stile run --class background -- python3 $P/run.py --worker /tmp/pg/PairGrid.dll --pangloss $PG --out <dir> --jobs 4
 stile run --class background -- python3 $P/pg.py --worker /tmp/pg/PairGrid.dll --pangloss $PG --out <dir> --jobs 4
 stile run --class normal -- python3 $P/diagnose.py --worker /tmp/pg/PairGrid.dll --pangloss $PG --out <dir>
 stile run --class normal -- python3 $P/crosscheck.py --worker /tmp/pg/PairGrid.dll --out <dir>
@@ -41,4 +43,5 @@ It cannot find a mistake generation and analysis share, a bug in spelling or gra
 more steps or longer roots (1 to 4 sounds) than it lists.
 
 Acceptance. Of the bugs it was built against it finds 7 of 8: #679, #701, #691, #727, #628, #649 by parsing back, and
-#650 where the engines disagree; it misses #630. Of 3 held out it found #520 and missed #686 and machine#739.
+#650 where the engines disagree; it misses #630. Of 3 held out it found #520 and missed #686 and machine#739;
+machine#739 is found since two-sound insertion became a step. Stem names (machine#663) show only by comparing engines.

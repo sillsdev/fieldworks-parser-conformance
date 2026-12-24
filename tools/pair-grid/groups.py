@@ -46,7 +46,9 @@ GROUPS = [
      "When the output offers two overlapping places where the change could have applied, analysis commits to one and "
      "never tries the other. Control: aa>bb left-to-right reads bbb from baa, not from aab; right-to-left the reverse.", HC + "AnalysisRewriteRule.cs:47, IterativePhonologicalPatternRule.cs:29",
      "same code as machine#727, which names simultaneous rules only"),
-    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established.", "-", "unknown"),
+    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established. The cells are two insertion rules, one or both adding two sounds, with no deletion; in "
+     "the smallest case the second insertion lands between the first one's two sounds, so this may be machine#739's "
+     "optional node left by an insertion instead of a deletion (not confirmed).", "-", "unknown"),
 ]
 EXTRA = {
     "B650": ("a swap rule skips a match after moving segments across morphs", "generating",
@@ -155,7 +157,11 @@ def main():
             lines.append("- Probe (roots ab, ba, b; rule 0 -> a), outside the grid: left-to-right loops with no "
                          "environment, _#, _b, a_, _a; right-to-left loops with #_, a_, _a and throws ArgumentException "
                          "with none, NullReferenceException with b_. Simultaneous always works. The grid uses only "
-                         "environments that work, so these are not cells.")
+                         "environments that work, so these are not cells. The exceptions are the engine's, not this tool's: "
+                         "Morpher.ParseWord throws them too. Smallest, right to left, 0 -> a: no environment on root b "
+                         "gives InfiniteLoopException, b_ on root bb gives NullReferenceException; with no environment on "
+                         "roots ab, ba, aa one grammar can throw InfiniteLoopException, ArgumentException (start offset "
+                         "greater than end offset) or NullReferenceException from run to run.")
             continue
         m = members.get(key, [])
         if key == "UNEXPLAINED":
