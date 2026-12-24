@@ -13,7 +13,8 @@ HC = "PhonologicalRules/"
 # key, title, where it goes wrong, mechanism, code at f444ec0d, known issue; the first matching predicate wins
 GROUPS = [
     ("B691", "a rule rewrites a deleted segment", "generating",
-     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it.",
+     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it. HermitCrab "
+     "generates the wrong word here, so PanGloss is right not to read it.",
      HC + "FeatureSynthesisRewriteSubruleSpec.cs:30-37", "machine#691"),
     ("STRATUM", "compounding rule in a later stratum than the roots", "parsing",
      "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
@@ -146,7 +147,7 @@ def main():
             continue
         reads = sum(not n for _, _, n in m)
         lines.append(f"| {key}: {title} | {where} | {len(m)} | {reads} | {len(m) - reads} | {issue} |")
-    lines += ["", "In B650 HermitCrab is the wrong one, so a PanGloss miss there is the right answer."]
+    lines += ["", "In B691 and B650 HermitCrab generates the wrong word, so a PanGloss miss there is the right answer."]
     for key, title, where, mechanism, code, issue in table:
         lines += ["", f"## {key}: {title}", "", f"- Goes wrong: {where}.", f"- Mechanism: {mechanism}",
                   f"- Code: {code}", f"- Issue: {issue}"]

@@ -13,8 +13,14 @@ from run import GRAMMAR_SECONDS, UNIT_SECONDS, unit_name
 from steps import STEPS, grammar_xml
 
 
-def places(sig, cfg, unit):
-    """The formula places a reading realises: the slot of a stem-named root, once the other step is in the word."""
+def rule_applied(reading):
+    return any(s["rule"] == "P1" and s["in"] != s["out"] for s in reading["steps"])
+
+
+def places(sig, cfg, unit, applied):
+    """The formula places a reading realises: the slot of a stem-named root, once the other step is in the word (applied:
+    for a rule step, its rule changed this word). Of a compound whose two roots are both stem-named only the non-head
+    counts, so that what fails there is not filed under the head too."""
     second = unit[2]
     ids = sig.split("+")
     roots = [i[2:] for i in ids if i.startswith("r.")]
@@ -25,10 +31,11 @@ def places(sig, cfg, unit):
             return []
         shape = dict(cfg["morph"])["M1"]
         slots = ("head", "nonhead") if shape == "cmp:head" else ("nonhead", "head")
-        return sorted({slot for slot, r in zip(slots, roots) if r in STEM_ROOTS})
-    if STEPS[second]["kind"] == "morph" and "M1" not in ids:
-        return []
-    return ["on"]
+        stemmed = {slot for slot, r in zip(slots, roots) if r in STEM_ROOTS}
+        return ["nonhead"] if "nonhead" in stemmed else sorted(stemmed)
+    if STEPS[second]["kind"] == "morph":
+        return ["on"] if "M1" in ids else []
+    return ["on"] if applied else []
 
 
 def ask_engines(worker, cfg, binary, tmp):
@@ -61,10 +68,10 @@ def run_unit(unit, worker, out, binary, replay=False):
     spent = 0.0
     totals = dict(realised={}, failed={}, examples={}, pg_failed={}, pg_examples={})
     errors, pg_errors = [], []
-    done = timeouts = crashed = unfinished = 0
+    done = timeouts = crashed = unfinished = unanswered = 0
 
-    def count(table, sig, cfg, item=None):
-        for place in places(sig, cfg, unit):
+    def count(table, sig, cfg, applied, item=None):
+        for place in places(sig, cfg, unit, applied):
             key = f"N {unit[2]} {place}"
             totals[table][key] = totals[table].get(key, 0) + 1
             if item and len(totals[table.replace("failed", "examples")].setdefault(key, [])) < 3:
@@ -94,25 +101,34 @@ def run_unit(unit, worker, out, binary, replay=False):
                 pg_errors.append([index, [other]])
                 continue
             own = {(g["surface"], g["sig"]) for g in made["gen"]}
+            # the trace of the word, from either grammar, says whether the other step's rule applied to it
+            ruled = {(g["surface"], g["sig"]) for g in made["gen"] + value["spelled"]["gen"] if rule_applied(g)}
+            parsed, open_words = machine["parse"].get("1", {}), 0
             for word in value["words"]:
-                mine, theirs = set(machine["parse"]["1"].get(word, [])), other.get(word)
-                unfinished += theirs is None
+                if word not in parsed:  # the parse threw or the grammar did not load: an error above, not a miss
+                    continue
+                mine, theirs = set(parsed[word]), other.get(word)
+                open_words += theirs is None
                 theirs_set = set(theirs or ())
                 for sig in mine | theirs_set | {s for w, s in own if w == word}:
-                    count("realised", sig, cfg)
+                    applied = (word, sig) in ruled
+                    count("realised", sig, cfg, applied)
                     item = dict(config=index, word=word, sig=sig, generated=(word, sig) in own,
                                 machine=sig in mine, pangloss=sig in theirs_set)
                     if sig not in mine:
-                        count("failed", sig, cfg, item)
+                        count("failed", sig, cfg, applied, item)
                     if theirs is not None and sig not in theirs_set:
-                        count("pg_failed", sig, cfg, item)
+                        count("pg_failed", sig, cfg, applied, item)
+            unfinished += open_words
+            unanswered += bool(open_words)
     common = dict(unit=unit, configs=len(cfgs), done=done, seconds=round(spent, 1))
     with open(os.path.join(out, "pg", unit_name(unit) + ".json"), "w") as f:
         json.dump(dict(common, unfinished=unfinished, error_configs=len(errors) + len(pg_errors),
                        errors=(errors + pg_errors)[:5], failed=totals["pg_failed"], examples=totals["pg_examples"]), f)
-    # words PanGloss could not be asked about hold no comparison, so they keep the cell from passing too
+    # a word PanGloss did not finish holds no comparison, and only PanGloss can read more here, so its grammar is
+    # "unanswered" and keeps the cell from passing
     with open(path, "w") as f:
-        json.dump(dict(common, timeouts=timeouts, crashed=crashed, never_run=len(cfgs) - done - timeouts - crashed,
+        json.dump(dict(common, timeouts=timeouts, crashed=crashed, unanswered=unanswered, never_run=len(cfgs) - done - timeouts - crashed,
                        error_configs=len(errors) + len(pg_errors), errors=(errors + pg_errors)[:5],
                        realised=totals["realised"], failed=totals["failed"], hard=totals["failed"], extras={},
                        examples=totals["examples"]), f)
