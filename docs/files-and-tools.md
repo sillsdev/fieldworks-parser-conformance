@@ -15,7 +15,9 @@ Reference for the files around the test cases. The routes and the checks are in 
 
 ## Derived files
 
-Nothing derived is committed (ADR 0009). `python3 scripts/suite.py generate` writes them into the untracked
+Nothing derived is committed (ADR 0009), except `declined-rules.tsv` (every declined rule, by test case) and
+`declined-shapes.tsv` (each declined shape), which `suite.py fix` writes and `suite.py check` compares
+([ADR 0014](adr/0014-declined-rules.md)). `python3 scripts/suite.py generate` writes the others into the untracked
 `generated/` directory (`--out DIR` writes elsewhere); `python3 scripts/suite.py check` proves they generate and hold
 their invariants.
 
@@ -48,6 +50,9 @@ own copy; none of these files is read from a checkout of this repository.
 `tools/generation-truth/` is a C# tool that prints every reading a grammar generates, the source of `intended` answers
 for reference-defect rows (building-grammars skill, section 4). `suite.py check` does not run it, but CI does: it needs a machine
 checkout (`MACHINE_DIR=... python3 tools/generation-truth/test.py`). Delete its `obj` and `bin` before committing.
+
+`scripts/compare_declined.py` grades an engine's declined-rule reports against `declined-rules.tsv`
+([PROTOCOL.md](../PROTOCOL.md) section 15). `suite.py check` does not run it.
 
 `tools/hc-project/` projects a FieldWorks witness to HermitCrab XML on Linux with the vendored HCLoader (README there,
 [projecting-witnesses-on-linux.md](projecting-witnesses-on-linux.md)). The checks never build or run it; its

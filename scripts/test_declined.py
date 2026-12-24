@@ -1,5 +1,9 @@
+import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest import mock
 
 import compare_declined
 import declined
@@ -9,13 +13,13 @@ NC = '<SimpleContext naturalClass="nc"/>'
 BDRY = '<BoundaryMarker boundary="plus"/>'
 
 
-def grammar(body: str) -> ET.Element:
+def grammar(body: str, stratum_rules: str = "r m a") -> ET.Element:
     table = ("<CharacterDefinitionTable id='t'><SegmentDefinitions>"
              + "".join(f"<SegmentDefinition id='{s}'><Representations><Representation>{s}</Representation></Representations></SegmentDefinition>"
                        for s in ("d", "ch"))
              + "</SegmentDefinitions><BoundaryDefinitions><BoundaryDefinition id='plus'><Representations><Representation>+</Representation>"
              "</Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>")
-    return ET.fromstring(f"<HermitCrabInput>{table}{body}</HermitCrabInput>")
+    return ET.fromstring(f"<HermitCrabInput>{table}<Stratum phonologicalRules='{stratum_rules}'/>{body}</HermitCrabInput>")
 
 
 def rule(before: str, *after: str, tag="PhonologicalRule", attrs="", sub_attrs="") -> str:
@@ -62,9 +66,52 @@ class Detection(unittest.TestCase):
                 "</PhoneticShape></InsertSegments></MorphologicalOutput></MorphologicalRule>")
         self.assertEqual(declined.rule_shapes(grammar(body)), [])
 
+    def test_a_rule_no_stratum_names_is_not_listed(self):
+        self.assertEqual(declined.rule_shapes(grammar(rule("", SEG + SEG), stratum_rules="other")), [])
+
     def test_inactive_rules_and_subrules_are_not_listed(self):
         self.assertEqual(found("", SEG + SEG, attrs="isActive='no'"), [])
         self.assertEqual(found("", SEG + SEG, sub_attrs="isActive='no'"), [])
+
+
+class Run(unittest.TestCase):
+    """compare_declined.run on a one-case tree, with a Python script as the engine."""
+
+    def run_engine(self, script: str, grammar_body="<PhonologicalRule id='r'/>", **options):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = root / "edge-cases" / "x"
+            case.mkdir(parents=True)
+            (case / "grammar.xml").write_text(f"<HermitCrabInput>{grammar_body}</HermitCrabInput>", encoding="utf-8")
+            (case / "words.yaml").write_text("words: []\n", encoding="utf-8")
+            (root / declined.TSV).write_text(declined.render([]), encoding="utf-8")
+            engine = root / "engine.py"
+            engine.write_text(f"import sys, time\nout = sys.argv[-1]\n{script}\n", encoding="utf-8")
+            return compare_declined.run([sys.executable, str(engine)], root, **options)
+
+    SILENT = "open(out, 'w').close()"
+
+    def test_a_silent_engine_passes_a_case_with_no_declined_rule(self):
+        self.assertEqual(self.run_engine(self.SILENT), ([], []))
+
+    def test_a_hung_engine_is_a_problem(self):
+        problems, _ = self.run_engine("time.sleep(30)", timeout=0.5)
+        self.assertEqual(problems, ["edge-cases/x: the engine did not finish in 0.5 seconds"])
+
+    def test_output_that_is_not_utf8_is_a_problem(self):
+        problems, _ = self.run_engine("open(out, 'wb').write(bytes([255]))")
+        self.assertEqual(problems, ["edge-cases/x: the output is not UTF-8"])
+
+    def test_without_phonology_a_phonological_case_is_skipped(self):
+        self.assertEqual(self.run_engine("sys.exit(1)", capabilities=()), ([], ["edge-cases/x"]))
+
+    def test_without_phonology_a_morphotactic_case_is_still_asked(self):
+        self.assertEqual(self.run_engine(self.SILENT, grammar_body="", capabilities=()), ([], []))
+
+    def test_the_command_line_takes_the_capabilities_in_the_section_5_form(self):
+        with mock.patch.object(compare_declined, "run", return_value=([], [])) as run, mock.patch("builtins.print"):
+            self.assertEqual(compare_declined.main(["--capabilities", "", "--timeout", "5", "engine", "--flag"]), 0)
+        run.assert_called_once_with(["engine", "--flag"], capabilities=[], timeout=5.0)
 
 
 class SuiteList(unittest.TestCase):
@@ -91,6 +138,10 @@ class Compare(unittest.TestCase):
     def test_a_warning_or_an_error_passes(self):
         for severity in ("warning", "error"):
             self.assertEqual(self.problems(f"r\t{severity}\tinsert-many\tsplit it; {declined.REQUEST_URL}\n"), [])
+
+    def test_a_rule_reported_twice_is_a_problem(self):
+        line = f"r\twarning\tinsert-many\tsplit it; {declined.REQUEST_URL}\n"
+        self.assertEqual(self.problems(line + line), ["c: r is reported on more than one line"])
 
     def test_each_difference_is_reported(self):
         url = declined.REQUEST_URL

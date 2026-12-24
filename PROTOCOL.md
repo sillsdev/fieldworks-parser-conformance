@@ -808,7 +808,8 @@ exceptions:
   unchecked"); Won't Fix/Won't Do gives `rejected`, other resolutions `issue-closed`.
 - `python3 scripts/suite.py status [--strict]` lists every row by state; `--strict` fails on `merged`,
   `closed-unmerged`, `issue-closed` and `rejected`. `python3 scripts/suite.py check` validates the file.
-- A consumer other than the reference is graded against `intended` on every `reference-defect` word row: it must
+- A consumer other than the reference is graded against `intended` on every `reference-defect` word row, except a
+  `Won't fix:` row (below): it must
   give those signatures and must not reproduce the reference's defect ([ADR
   0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). `intended` is the literal `no parse`, or the
   signatures of section 3's form sorted ordinally and joined by `; ` (a repeated signature is repeated, as in section
@@ -922,9 +923,13 @@ supported; do this instead; if you need this feature, open an issue in fpc and s
 language**. It gives the alternative in the engine's own words and contains the shape's `request_url`. Only the URL is
 compared as text. The command exits 0 when the grammar loads.
 
-`python3 scripts/compare_declined.py <engine-binary>` runs the command on every test case and compares: every listed rule
-reported with a permitted severity, its listed shape and a message that contains the request URL; no other rule reported. An engine that does not declare
-the `phonology` capability (section 5) is not asked.
+Only an active rule that a stratum names, with an active subrule, is listed.
+
+`python3 scripts/compare_declined.py [--capabilities LIST] [--timeout SECONDS] <engine-binary>` runs the command on every test case and compares: every listed rule
+reported with a permitted severity, its listed shape and a message that contains the request URL; each at most once; no other rule reported. `--capabilities`
+takes the engine's set in the form of section 5 (default `phonology`); an engine that does not declare `phonology` is not
+asked on a test case that needs it. A command that exceeds the timeout (default 60 seconds), or writes output that is not
+UTF-8, is a problem of that test case.
 
 The reference, C# HermitCrab, gives no such message and has no `rule-diagnostics` command. That is its known state, not a
 failing gate.
