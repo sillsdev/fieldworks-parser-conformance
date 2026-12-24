@@ -43,3 +43,15 @@ words:
     expect_fail: true
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: gh
+    note: 'Control for the two-segment insertion: a one-segment insertion beside the same deletion rule.'
+    parses:
+    - signature: "ONE|gh"
+      rules: [prOne]
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: kss
+    note: 'Detector: two segments inserted after k, with a deletion rule after s.'
+    expect_fail: true
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment insertion beside a deletion rule"

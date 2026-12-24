@@ -12,6 +12,7 @@
       <PartOfSpeech id="posFirst"><Name>first</Name></PartOfSpeech>
       <PartOfSpeech id="posSecond"><Name>second</Name></PartOfSpeech>
       <PartOfSpeech id="posBoth"><Name>both</Name></PartOfSpeech>
+      <PartOfSpeech id="posPair"><Name>pair</Name></PartOfSpeech>
       <PartOfSpeech id="posOver"><Name>over</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -20,13 +21,18 @@
       <SymbolicFeature id="featHigh"><Name>high</Name><Symbols><Symbol id="highP">+</Symbol><Symbol id="highM">-</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="featBack"><Name>back</Name><Symbols><Symbol id="backP">+</Symbol><Symbol id="backM">-</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="featRound"><Name>round</Name><Symbols><Symbol id="roundP">+</Symbol><Symbol id="roundM">-</Symbol></Symbols></SymbolicFeature>
-      <SymbolicFeature id="featPlace"><Name>place</Name><Symbols><Symbol id="placeT">t</Symbol><Symbol id="placeV">vowel</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featPlace"><Name>place</Name><Symbols><Symbol id="placeT">t</Symbol><Symbol id="placeV">vowel</Symbol><Symbol id="placeK">k</Symbol><Symbol id="placeS">s</Symbol><Symbol id="placeX">x</Symbol><Symbol id="placeG">g</Symbol><Symbol id="placeH">h</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="table1"><Name>Main</Name><SegmentDefinitions>
       <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featHigh" symbolValues="highM" /><FeatureValue feature="featBack" symbolValues="backM" /><FeatureValue feature="featRound" symbolValues="roundM" /><FeatureValue feature="featPlace" symbolValues="placeT" /></SegmentDefinition>
       <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featCons" symbolValues="consM" /><FeatureValue feature="featVoc" symbolValues="vocP" /><FeatureValue feature="featHigh" symbolValues="highM" /><FeatureValue feature="featBack" symbolValues="backP" /><FeatureValue feature="featRound" symbolValues="roundM" /><FeatureValue feature="featPlace" symbolValues="placeV" /></SegmentDefinition>
       <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featCons" symbolValues="consM" /><FeatureValue feature="featVoc" symbolValues="vocP" /><FeatureValue feature="featHigh" symbolValues="highP" /><FeatureValue feature="featBack" symbolValues="backP" /><FeatureValue feature="featRound" symbolValues="roundP" /><FeatureValue feature="featPlace" symbolValues="placeV" /></SegmentDefinition>
       <SegmentDefinition id="cO"><Representations><Representation>o</Representation></Representations><FeatureValue feature="featCons" symbolValues="consM" /><FeatureValue feature="featVoc" symbolValues="vocP" /><FeatureValue feature="featHigh" symbolValues="highM" /><FeatureValue feature="featBack" symbolValues="backP" /><FeatureValue feature="featRound" symbolValues="roundP" /><FeatureValue feature="featPlace" symbolValues="placeV" /></SegmentDefinition>
+    <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featPlace" symbolValues="placeK" /></SegmentDefinition>
+    <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featPlace" symbolValues="placeS" /></SegmentDefinition>
+    <SegmentDefinition id="cX"><Representations><Representation>x</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featPlace" symbolValues="placeX" /></SegmentDefinition>
+    <SegmentDefinition id="cG"><Representations><Representation>g</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featPlace" symbolValues="placeG" /></SegmentDefinition>
+    <SegmentDefinition id="cH"><Representations><Representation>h</Representation></Representations><FeatureValue feature="featCons" symbolValues="consP" /><FeatureValue feature="featVoc" symbolValues="vocM" /><FeatureValue feature="featPlace" symbolValues="placeH" /></SegmentDefinition>
     </SegmentDefinitions></CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncVowel"><Name>Vowel</Name><FeatureValue feature="featCons" symbolValues="consM" /><FeatureValue feature="featVoc" symbolValues="vocP" /></FeatureNaturalClass>
@@ -55,12 +61,17 @@
           </Environment>
         </PhonologicalSubrule></PhonologicalSubrules>
       </PhonologicalRule>
+    <PhonologicalRule id="prTwo"><Name>prTwo</Name><PhoneticInput /><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cS"/><Segment segment="cS"/></PhoneticSequence></PhoneticOutput><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cK"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+    <PhonologicalRule id="prOne"><Name>prOne</Name><PhoneticInput /><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cH"/></PhoneticSequence></PhoneticOutput><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cG"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+    <PhonologicalRule id="prDrop"><Name>prDrop</Name><PhoneticInput><PhoneticSequence><Segment segment="cX"/></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence/></PhoneticOutput><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cS"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
     </PhonologicalRuleDefinitions>
-    <Strata><Stratum characterDefinitionTable="table1" phonologicalRules="prRule1 prRule2"><Name>Main</Name><LexicalEntries>
+    <Strata><Stratum characterDefinitionTable="table1" phonologicalRules="prRule1 prRule2 prTwo prOne prDrop"><Name>Main</Name><LexicalEntries>
       <LexicalEntry id="eFirst" partOfSpeech="posFirst"><Allomorphs><Allomorph id="aFirst"><PhoneticShape>uaa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>FIRST</MorphemeId><Gloss>first-control</Gloss></LexicalEntry>
       <LexicalEntry id="eSecond" partOfSpeech="posSecond"><Allomorphs><Allomorph id="aSecond"><PhoneticShape>uaa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>SECOND</MorphemeId><Gloss>second-control</Gloss></LexicalEntry>
       <LexicalEntry id="eBoth" partOfSpeech="posBoth"><Allomorphs><Allomorph id="aBoth"><PhoneticShape>uaa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>BOTH</MorphemeId><Gloss>both-rules</Gloss></LexicalEntry>
       <LexicalEntry id="eOver" partOfSpeech="posOver"><Allomorphs><Allomorph id="aOver"><PhoneticShape>uaaa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>OVER</MorphemeId><Gloss>overlap-negative</Gloss></LexicalEntry>
+    <LexicalEntry id="eTWO" partOfSpeech="posPair"><Allomorphs><Allomorph id="aTWO"><PhoneticShape>k</PhoneticShape></Allomorph></Allomorphs><MorphemeId>TWO</MorphemeId></LexicalEntry>
+    <LexicalEntry id="eONE" partOfSpeech="posPair"><Allomorphs><Allomorph id="aONE"><PhoneticShape>g</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ONE</MorphemeId></LexicalEntry>
     </LexicalEntries></Stratum></Strata>
   </Language>
 </HermitCrabInput>

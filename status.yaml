@@ -1633,3 +1633,11 @@ exceptions:
     affects: engine
     reason: "The same miss at MaxRoots 3. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "LATEN+LATEH|fobe+?ruda"
+  - case: edge-cases/iterative-epenthesis-cascade
+    word: "kss"
+    kind: reference-defect
+    ref: "sillsdev/machine#739"
+    ref_type: issue
+    affects: engine
+    reason: "prTwo inserts ss after the k of root k, and prDrop (x deleted after s) finds no x, yet the reference gives no parse. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "TWO|kss"
