@@ -18,7 +18,7 @@ The suite holds only what a real FieldWorks project can produce. The rule and th
 
 ### Implementing an engine
 
-Implementing an engine requires `PROTOCOL.md` and nothing else here: your obligation is to produce the same parses for each test case's `grammar.xml` and words (plus declined-rule messages per ADR 0014).
+Implementing an engine requires only `PROTOCOL.md` (which includes the declined-rule diagnostic contract from ADR 0014): your obligation is to produce the same parses for each test case's `grammar.xml` and words and emit the required diagnostics.
 
 | | |
 |---|---|

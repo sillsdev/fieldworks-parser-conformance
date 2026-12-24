@@ -5,7 +5,7 @@ Lists every way two grammar steps can meet (fpc#295), builds tiny grammars for e
 - `steps.py`: the step table (letter, how it goes into a grammar, what kind of place it acts on) and the XML. Steps include `E` (1-to-2 expansion, `a > dd`) and `M` (2-to-1 merge, `ai > e` / `aa > d`).
 - `formulas.py`: the formula list, why a formula cannot exist, and the grammars for each. `python3 formulas.py` counts them.
 - Some formulas FieldWorks can write have no word that could be credited with them: `formulas.verdict` marks them `impossible` or `hidden by machine#N`, with the reason. Their grammars still run, and `report.py` stops if a word realises one.
-- Each cell has three results (`formulas.grammar_kind`): without two-sound insertion (`insert-many`, declined under ADR 0014, sillsdev/machine#727 comment 8035406800), with one-sound grammars only (`change-many-overlap` is declined under ADR 0014), and the two-sound insertion grammars alone.
+- Each cell has three results (`formulas.grammar_kind`): without two-sound insertion (`insert-many`, declined under ADR 0014, sillsdev/machine#739 comment 8035407438), with one-sound grammars only (`change-many-overlap` is declined under ADR 0014, sillsdev/machine#727 comment 8039296275), and the two-sound insertion grammars alone.
 - `meet.py`: which meeting places a generated word realised, followed through the rule trace. A cell no word realised is `not exercised`.
 - `Program.cs`: generates (using the engine's synthesis, as `../generation-truth`) and parses at `DeletionReapplications` 0, 1, and 4.
 - `run.py`, `report.py`: run all cells (resumable) and write `grid.tsv` and the summary. A cell with a grammar that crashed, timed out, had an engine error, or never ran is `crashed or not run`, never `passed`.

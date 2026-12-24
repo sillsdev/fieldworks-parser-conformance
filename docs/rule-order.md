@@ -2,7 +2,7 @@
 
 This is the order in which a conforming engine applies phonological and morphological rules. It is fixed by the reference engine, so every consumer must reproduce it. For the surrounding FieldWorks loading and parsing flow, see [how-it-works.md](how-it-works.md).
 
-Rule order is part of the contract. A parse runs in two passes: the word is torn down to find candidate stems, then built back up to check that the rebuild reproduces the surface form. This is analysis-by-synthesis (propose by stripping, confirm by regenerating), and the engine calls the first pass `unapply` and the second pass `apply`.
+A parse runs in two passes: the word is torn down to find candidate stems, then built back up to check that the rebuild reproduces the surface form. This is analysis-by-synthesis (propose by stripping, confirm by regenerating), and the engine calls the first pass `unapply` and the second pass `apply`.
 
 | Pass | Direction | Per-stratum order |
 |---|---|---|

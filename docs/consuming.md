@@ -1,6 +1,6 @@
 # Consuming the suite from another repository
 
-This repository contains no engine. It describes who uses the suite, how consumers pin it, what passing means, and which files a consumer reads.
+This repository contains no engine. Each consumer pins a commit, reads the authored grammar and word files, and checks its parses and declined-rule diagnostics.
 
 ## Who uses it and how it is pinned
 
@@ -10,7 +10,7 @@ sillsdev/machine (C# HermitCrab) and PanGloss each name a commit of `main` in a 
 
 An engine reproduces the reference implementation's observable parse behaviour (signature, status, and pinned crash) on every test case its declared capability profile admits. On a `reference-defect` word row of `status.yaml`, it gives that row's `intended` answer instead ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)), except on a `Won't fix:` row, which passes with either ([ADR 0014](adr/0014-declined-rules.md)).
 
-Consumers also check declined-rule diagnostics against `declined-rules.tsv` and `declined-shapes.tsv` using `scripts/compare_declined.py` ([PROTOCOL.md](../PROTOCOL.md) section 15, [ADR 0014](adr/0014-declined-rules.md)). Each listed rule is reported with severity `warning` or `error`, naming the rule, the shape, the alternative, and the request URL, while the grammar still loads and parses.
+Consumers also check declined-rule diagnostics against `declined-rules.tsv` and `declined-shapes.tsv` using `scripts/compare_declined.py` ([PROTOCOL.md](../PROTOCOL.md) section 15, [ADR 0014](adr/0014-declined-rules.md)). Each listed rule is reported with severity `warning` or `error`, naming the rule, the shape, the alternative, and the request URL, with no unlisted rule reported, while the grammar still loads and parses.
 
 How complete the test case set is, measured per DTD surface, is tracked by the consuming engines.
 
