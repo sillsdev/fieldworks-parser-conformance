@@ -1,6 +1,6 @@
 # A reference-defect row that chooses between defensible behaviours cites a ruling
 
-Status: accepted (owner, 2026-12-07); amends [ADR 0011](0011-consumers-implement-the-intended-answer.md)
+Status: accepted (owner, 2026-12-07); amends [ADR 0011](0011-consumers-implement-the-intended-answer.md); amended by [ADR 0014](0014-declined-rules.md), which adds the `Won't fix:` citation in the same form
 
 ## Context
 

@@ -823,6 +823,10 @@ exceptions:
   row's `ref` ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md)). A row where the reference is plainly
   broken needs none. `suite.py check` validates the form, the issue and the kind; the LAND review enforces that a
   choice row has one. No key carries it, so a strict reader of `status.yaml` is unaffected.
+- A `reference-defect` row that exists only because of a declined rule shape (section 15) has, in `reason`, the exact text
+  `Won't fix: <URL>`, the URL being the decision comment on the row's own issue, in the form of `Owner ruling:` above
+  ([ADR 0014](docs/adr/0014-declined-rules.md)). `suite.py check` validates it the same way. **A consumer is not graded on
+  `intended` for these rows**: the word passes whether the consumer gives the expected result or `intended`.
 - `status.yaml` is optional and additive for the reference's own gate. `words.yaml` has no `upstream` key.
 - `allows_never_shape(entries, shape)` in `scripts/upstream.py` is the producibility rule that the machine
   `FieldWorksProducibleShape` gate applies to the rows of a test case, once per never-written shape; fpc itself has no
@@ -891,3 +895,37 @@ so no consumer needs to accept a new key.
   `python3 scripts/suite.py labels "<label>"` lists the words carrying one (a top-level label includes its children's). `generate`
   writes the same table as `labels.csv` (label, test case, word, words, source; a generated rule is one row with source `generated`, naming `generated_no_parse[i]`
   with the number of words it spans, so generated words are counted apart from listed ones). It is derived and never committed (ADR 0009).
+
+## 15. Declined rules: `declined-rules.tsv`
+
+A declined rule is a phonological rule of a shape parsers need not support ([ADR 0014](docs/adr/0014-declined-rules.md)).
+The one shape is `insert-many`: an empty input and two or more sounds in an output. A rule that changes two or more sounds
+at once is not declined.
+
+`declined-rules.tsv`, at the suite root, lists every declined rule of every conformance and stress grammar. Its first line
+is a header, then one tab-separated line per rule: `case`, `rule` (the `id` of the `PhonologicalRule` in `grammar.xml`),
+`shape`. `declined-shapes.tsv`, beside it, has one line per shape: `shape`, `looks_like`, `reason`, `alternative`,
+`request_url` (where a user asks for the rule). `python3 scripts/suite.py fix` writes both and `suite.py check` fails when
+either is out of date.
+
+A consumer, for each test case, reports each listed rule with severity `warning` or `error`, naming the rule, the shape and
+the alternative, and reports no rule that is not listed, so every other rule of the suite is a negative control. It still
+loads the grammar and parses: the report changes no parse row. To hand in its answer the adapter implements one more command:
+
+```
+<engine-binary> rule-diagnostics <grammar> <output.tsv>
+```
+
+`<output.tsv>` holds one line per declined rule and nothing else (an empty file when there is none), with 4 tab-separated
+columns: `rule`, `severity` (`warning` or `error`), `shape`, `message`. The message says, in substance: **this is not
+supported; do this instead; if you need this feature, open an issue in fpc and say which rule is needed for which
+language**. It gives the alternative in the engine's own words and contains the shape's `request_url`. Only the URL is
+compared as text. The command exits 0 when the grammar loads.
+
+`python3 scripts/compare_declined.py <engine-binary>` runs the command on every test case and compares: every listed rule
+reported with a permitted severity, its listed shape and a message that contains the request URL; no other rule reported. An engine that does not declare
+the `phonology` capability (section 5) is not asked.
+
+The reference, C# HermitCrab, gives no such message and has no `rule-diagnostics` command. That is its known state, not a
+failing gate.
+

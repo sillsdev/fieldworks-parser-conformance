@@ -1,6 +1,6 @@
 # The repo commits authored files only; no-parse words may be generated
 
-Status: accepted (owner, 2026-11-27)
+Status: accepted (owner, 2026-11-27); amended by [ADR 0014](0014-declined-rules.md), which commits two derived files, `declined-rules.tsv` and `declined-shapes.tsv`
 
 ## Context
 

@@ -10,7 +10,8 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
     listed plus generated no-parse words (the `caseCount` rule of docs/what-it-is.md); bullets without a count stay so;
   - a stub bullet in docs/grammars.md for each test case with no bullet, taken from the header sentence of its
     words.yaml (move the bullet to its group and say what it pins);
-  - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py).
+  - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py);
+  - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014).
 
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
@@ -220,6 +221,7 @@ def computed(root: Path = ROOT) -> dict:
     """{relative path: regenerated text} for every file fix owns, as it should read now."""
     import cell_readmes
     import check_grammars_md as cg
+    import declined
     import tiers
 
     tiers.facts.cache_clear()
@@ -247,6 +249,10 @@ def computed(root: Path = ROOT) -> dict:
     cell_texts, cell_problems = cell_readmes.computed(root)
     texts.update(cell_texts)
     problems += cell_problems
+    found = declined.rows(root)
+    if found or (root / declined.TSV).is_file():
+        texts[declined.TSV] = declined.render(found)
+        texts[declined.SHAPES_TSV] = declined.render_shapes()
     texts["__problems__"] = problems
     return texts
 
@@ -256,7 +262,7 @@ def stale(root: Path = ROOT) -> list:
     texts = computed(root)
     problems = list(texts.pop("__problems__"))
     for path, new in sorted(texts.items()):
-        if (root / path).read_text(encoding="utf-8") != new:
+        if not (root / path).is_file() or (root / path).read_text(encoding="utf-8") != new:
             problems.append(f"{path} has stale generated content; {HINT}")
     return problems
 
@@ -272,7 +278,7 @@ def write(root: Path = ROOT) -> list:
     changed = []
     for path, new in sorted(texts.items()):
         target = root / path
-        if target.read_text(encoding="utf-8") != new:
+        if not target.is_file() or target.read_text(encoding="utf-8") != new:
             target.write_text(new, encoding="utf-8", newline="\n")
             changed.append(path)
     for problem in problems:
