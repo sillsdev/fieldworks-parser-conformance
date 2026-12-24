@@ -24,7 +24,9 @@ while ((line = Console.ReadLine()) != null)
     var parsed = new Dictionary<string, Dictionary<string, List<string>>>();
     try
     {
-        Run(line, generated, parsed, errors);
+        // "G<tab>path" generates only: parsing is then some other engine's job (pg.py).
+        bool generateOnly = line.StartsWith("G\t");
+        Run(generateOnly ? line[2..] : line, generateOnly, generated, parsed, errors);
     }
     catch (Exception e)
     {
@@ -34,7 +36,7 @@ while ((line = Console.ReadLine()) != null)
     Console.Out.Flush();
 }
 
-void Run(string path, Dictionary<string, object> generated, Dictionary<string, Dictionary<string, List<string>>> parsed, List<string> errors)
+void Run(string path, bool generateOnly, Dictionary<string, object> generated, Dictionary<string, Dictionary<string, List<string>>> parsed, List<string> errors)
 {
     Language lang = XmlLanguageLoader.Load(path);
     var tracer = new Tracer(lang);
@@ -99,6 +101,8 @@ void Run(string path, Dictionary<string, object> generated, Dictionary<string, D
                 if (errors.Count > 20) return;
             }
         }
+
+    if (generateOnly) return;
 
     // 4 is not part of the grid: it is run only on words missed at 1, to tell a miss that more deletion
     // re-applications cure (machine#679) from one they do not.

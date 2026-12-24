@@ -25,11 +25,11 @@ class Worker:
     def __init__(self, dll):
         self.dll, self.proc, self.buf = dll, None, b""
 
-    def ask(self, path, seconds):
+    def ask(self, path, seconds, generate_only=False):
         if self.proc is None:
             self.proc = subprocess.Popen(["dotnet", self.dll], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
             self.buf = b""
-        self.proc.stdin.write((path + "\n").encode())
+        self.proc.stdin.write((("G\t" if generate_only else "") + path + "\n").encode())
         self.proc.stdin.flush()
         end = time.time() + seconds
         while b"\n" not in self.buf:
