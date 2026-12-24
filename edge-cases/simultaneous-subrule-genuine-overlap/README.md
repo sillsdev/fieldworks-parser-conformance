@@ -235,3 +235,29 @@ Mutation (`hc-conformance --propose` at `reference.commit`):
 |---|---|---|
 | `prSplit_lenv` dropped from the stratum | `эвф` (to no parse), `эффф` (to `R2_lenv`) | `эввф` |
 | the left environment narrowed to `ф` | `эвф` (to no parse) | `эввф`, `эффф` |
+
+## Cells `ltrpair`, `rtlpair`, `order`: iterative rules (fpc#299)
+
+Admission: rung 3. These three rules are iterative, not simultaneous; they share the grammar so that the case's cells stay in one place (`HCLoader.LoadRewriteRule`).
+
+| Cell | Letters | Rule | Roots |
+|---|---|---|---|
+| `ltrpair` | `κ`, `γ` | `κκ -> γγ`, left to right | `κκ`, `κκγ` |
+| `rtlpair` | `λ`, `μ` | `λλ -> μμ`, right to left | `λλ`, `μλλ` |
+| `order` | `ж`, `з`, `и` | one rule, two subrules in order: `ж -> з / _ ж`, then `ж -> и` | `ж`, `жж` |
+
+| Word | Role | Reference | `intended` |
+|---|---|---|---|
+| `γγ` | control | `R1_ltrpair` | |
+| `γγγ` | detector: root `κκγ` | no parse | `R2_ltrpair` (sillsdev/machine#727) |
+| `μμ` | control | `R1_rtlpair` | |
+| `μμμ` | detector: root `μλλ` | no parse | `R2_rtlpair` (sillsdev/machine#727) |
+| `и` | control | `R1_order` | |
+| `зи` | detector: root `жж` | no parse | `R2_order` (sillsdev/machine#701) |
+
+Mutations, run in the reference (hc-conformance at f444ec0d), words.yaml cut to the detector, while the word was placed:
+
+- `pr_ltrpair` to right to left and `pr_rtlpair` to left to right: `γγγ` and `μμμ` parse.
+- `pr_order` split into two rules in the same order: `зи` parses.
+
+PanGloss 0.50.0, on the same changes, keeps the parses of `γγ`, `μμ` and `и`.

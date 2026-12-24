@@ -1496,6 +1496,30 @@ exceptions:
     affects: engine
     reason: "Cell lenv. The reference gives no parse for this word, a run of three after a left environment whose overlapping matches disagree about a segment. Forward: in the root эффф the rule фф -> вф / [э ф] _ matches at the first and second ф (after э) and at the second and third (after the first ф); applied together they give эввф, and analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for эввф at reference.commit f444ec0d, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R2_lenv|эввф"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "γγγ"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell ltrpair: leftToRightIterative pr_ltrpair (κκ -> γγ) turns root κκγ into γγγ, and the reference gives no parse. The shape is wider than the issue's title, which names simultaneous rules: this rule is iterative. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_ltrpair|γγγ"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "μμμ"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell rtlpair: rightToLeftIterative pr_rtlpair (λλ -> μμ) turns root μλλ into μμμ, and the reference gives no parse. The shape is wider than the issue's title, which names simultaneous rules: this rule is iterative. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_rtlpair|μμμ"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "зи"
+    kind: reference-defect
+    ref: "sillsdev/machine#701"
+    ref_type: issue
+    affects: engine
+    reason: "Cell order: iterative pr_order rewrites ж to з before ж and ж to и elsewhere, so root жж surfaces as зи, and the reference gives no parse. The shape is wider than the issue's title, which names a root deleted by a simultaneous rule: this rule is iterative and deletes nothing. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_order|зи"
   - case: edge-cases/deletion-cells-required-slots
     word: "AA"
     kind: reference-defect

@@ -808,3 +808,39 @@ words:
     expect_fail: true
     exercises:
       - 'RewriteRule Simultaneous > multi-node focus overlapping itself'
+  - word: γγ
+    note: '[cell ltrpair] control'
+    parses:
+    - signature: "R1_ltrpair|γγ"
+      rules: [pr_ltrpair]
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: γγγ
+    note: '[cell ltrpair] detector'
+    expect_fail: true
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output"
+  - word: μμ
+    note: '[cell rtlpair] control'
+    parses:
+    - signature: "R1_rtlpair|μμ"
+      rules: [pr_rtlpair]
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: μμμ
+    note: '[cell rtlpair] detector'
+    expect_fail: true
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output"
+  - word: и
+    note: '[cell order] control'
+    parses:
+    - signature: "R1_order|и"
+      rules: [pr_order]
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: зи
+    note: '[cell order] detector'
+    expect_fail: true
+    exercises:
+    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules, the first conditioned on a segment the second rewrites"
