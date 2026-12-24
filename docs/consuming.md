@@ -4,7 +4,7 @@ This repository contains no engine. Each consumer pins a commit, reads the autho
 
 ## Who uses it and how it is pinned
 
-sillsdev/machine (C# HermitCrab) and PanGloss each name a commit of `main` in a file called `conformance.commit` and clone this repository at that commit into an ignored `conformance/` directory. Neither uses a submodule, and `HC_CONFORMANCE_SUITE` names a local copy instead. Both run it through their own runners, and their gates, ledgers, and coverage measurements live in their own repositories. To change the suite, read [AGENTS.md](../AGENTS.md). Where a test case or document names a ledger, test, or source path of one of those repositories, that is a historical or cross-repository reference, not a file here. The single engine build behind every expected row is the commit in `reference.commit`; hashes cited in prose are history.
+sillsdev/machine (C# HermitCrab) and PanGloss each name a commit of `main` in a file called `conformance.commit` and clone this repository at that commit into an ignored `conformance/` directory. Neither uses a submodule, and `HC_CONFORMANCE_SUITE` names a local copy instead. Both run it through their own runners, and their gates, ledgers (such as [PanGloss's divergences](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md)), and coverage measurements live in their own repositories. To change the suite, read [AGENTS.md](../AGENTS.md). Where a test case or document names a ledger, test, or source path of one of those repositories, that is a historical or cross-repository reference, not a file here. The single engine build behind every expected row is the commit in `reference.commit`; hashes cited in prose are history.
 
 ## What passing means today
 
