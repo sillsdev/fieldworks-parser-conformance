@@ -1,4 +1,5 @@
 """The counting of tools/pair-grid: which meetings are credited, which exclusions hold, and when a cell may pass."""
+import gzip
 import json
 import os
 import sys
@@ -10,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "pair-gri
 
 import formulas  # noqa: E402
 import meet  # noqa: E402
+import raw  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
 
@@ -76,6 +78,8 @@ class Accounting(unittest.TestCase):
 
     def run_with(self, answer):
         class Fake:
+            dll = __file__  # stands for the engine binary
+
             def ask(self, path, seconds, generate_only=False):
                 return answer
 
@@ -99,8 +103,42 @@ class Accounting(unittest.TestCase):
         self.assertEqual(sum(u["failed"].values()), u["configs"])
 
     def test_an_engine_error_is_recorded(self):
-        u = self.run_with({"gen": [], "parse": {}, "errors": ["parse b at 1: Exception"]})
+        reading = {"surface": "b", "sig": "r.ab", "steps": [step("P1", "ab", ["~a", "b"])]}
+        u = self.run_with({"gen": [reading], "parse": {"1": {}}, "errors": ["parse b at 1: Exception"]})
         self.assertEqual(u["error_configs"], u["configs"])
+        formula = dict(self.formula, first="D", second="D", place="never met")
+        u = dict(u, realised={"D D never met": 1})
+        self.assertEqual(report.cell(formula, {"DL_DL_two": u}, {})["status"], "crashed or not run")
+
+
+class Records(unittest.TestCase):
+    def test_an_answer_is_reused_only_from_the_same_engine_binaries(self):
+        with tempfile.TemporaryDirectory() as out:
+            binary = os.path.join(out, "pangloss")
+            Path(binary).write_text("build 1")
+            first = raw.engine_id(binary)
+            self.assertEqual(raw.Raw(out, "u", first).ask("<x/>", lambda: 1)["value"], 1)
+            self.assertEqual(raw.Raw(out, "u", first).ask("<x/>", lambda: 2)["value"], 1)
+            Path(binary).write_text("build 2")
+            with self.assertRaisesRegex(SystemExit, "other engine binaries"):
+                raw.Raw(out, "u", raw.engine_id(binary))
+            self.assertEqual(raw.Raw(out, "u", None, replay=True).ask("<x/>", None)["value"], 1)
+
+    def test_a_record_that_names_no_binaries_is_refused(self):
+        with tempfile.TemporaryDirectory() as out:
+            with gzip.open(os.path.join(out, "u.jsonl.gz"), "wt") as f:
+                f.write(json.dumps(dict(key="k", s=0, value=1)) + "\n")
+            for engine, replay in (("abc", False), (None, True)):
+                with self.assertRaisesRegex(SystemExit, "does not say which engine binaries"):
+                    raw.Raw(out, "u", engine, replay)
+
+    def test_every_dll_beside_the_worker_is_part_of_its_identity(self):
+        with tempfile.TemporaryDirectory() as out:
+            for name in ("PairGrid.dll", "SIL.Machine.dll"):
+                Path(out, name).write_text("1")
+            first = raw.engine_id(os.path.join(out, "PairGrid.dll"))
+            Path(out, "SIL.Machine.dll").write_text("2")
+            self.assertNotEqual(raw.engine_id(os.path.join(out, "PairGrid.dll")), first)
 
 
 if __name__ == "__main__":

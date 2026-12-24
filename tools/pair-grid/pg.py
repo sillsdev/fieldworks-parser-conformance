@@ -13,7 +13,7 @@ import tempfile
 
 from formulas import configs, units
 from meet import meetings
-from raw import Raw
+from raw import Raw, engine_id
 from run import GRAMMAR_SECONDS, UNIT_SECONDS, Worker, unit_name
 from steps import grammar_xml
 
@@ -42,7 +42,8 @@ def run_unit(unit, worker, out, binary, replay=False):
     path = os.path.join(out, "pg", unit_name(unit) + ".json")
     if os.path.exists(path):
         return
-    raw = Raw(os.path.join(out, "raw", "pangloss"), unit_name(unit), replay)
+    raw = Raw(os.path.join(out, "raw", "pangloss"), unit_name(unit),
+              engine_id(getattr(worker, "dll", None), binary), replay)
     spent = 0.0
     cfgs = configs(unit)
     failed, examples, errors = {}, {}, []

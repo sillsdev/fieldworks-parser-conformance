@@ -116,8 +116,9 @@ def main():
     tested = sum(v for k, v in counts.items() if k == "passed" or k.startswith("failed"))
     lines.insert(1, f"  writable: {sum(counts.values()) - counts['not writable']}; of them tested (passed or failed): {tested}")
     lines.append(f"units run {len(units)} of {len(planned_units())}; grammars planned {planned}: ran {total('done')}, "
-                 f"timed out {total('timeouts')}, killed the worker {total('crashed')}, never run (unit time cap) "
-                 f"{planned - total('done') - total('timeouts') - total('crashed')}; ran with engine errors "
+                 f"timed out {total('timeouts')}, killed the worker {total('crashed')}, never run in a started unit "
+                 f"(its time cap) {total('never_run')}, in units not started "
+                 f"{planned - sum(u['configs'] for u in units.values())}; ran with engine errors "
                  f"{total('error_configs') - total('crashed')}")
     lines.append(f"units with failures where the steps did not meet: {sum(1 for u in units.values() if u['failed'].get('no meeting'))}")
     lines.append(f"units with extra parses: {sum(1 for u in units.values() if u['extras'])}")

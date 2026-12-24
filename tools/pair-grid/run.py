@@ -16,7 +16,7 @@ import time
 
 from formulas import configs, units
 from meet import meetings
-from raw import Raw
+from raw import Raw, engine_id
 from steps import grammar_xml
 
 GRAMMAR_SECONDS = 30
@@ -102,7 +102,7 @@ def run_unit(unit, worker, out, replay=False):
     if os.path.exists(path):
         return
     cfgs = configs(unit)
-    raw = Raw(os.path.join(out, "raw", "machine"), unit_name(unit), replay)
+    raw = Raw(os.path.join(out, "raw", "machine"), unit_name(unit), engine_id(getattr(worker, "dll", None)), replay)
     spent = 0.0
     realised, failed, hard, errors, examples, extras = {}, {}, {}, [], {}, {}
     timeouts, done, crashed = 0, 0, 0

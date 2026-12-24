@@ -12,7 +12,9 @@ not give are counted as `extra`. No answer is written by hand. It is not part of
 - `run.py`, `report.py`: run all cells (resumable) and write `grid.tsv` and the summary. A cell with a grammar that
   crashed, timed out, had an engine error or never ran is `crashed or not run`, never `passed`.
 - `raw.py`: every grammar's raw answer is kept in `<dir>/raw` (compressed). After a change to the counting, delete
-  `<dir>/units` and `<dir>/pg` and run `run.py` and `pg.py` again with `--replay`: no engine runs.
+  `<dir>/units` and `<dir>/pg` and run `run.py` and `pg.py` again with `--replay`: no engine runs. Each record names
+  the engine binaries (a hash of the worker's `.dll` folder, and of `pangloss`); a record from other binaries is
+  refused, so a new build takes another `--out`.
 
 - `pg.py`: the same words on the same grammars through PanGloss (`batch`), one file per unit in `<dir>/pg`.
 - `diagnose.py`: shrinks the smallest word that fails at DeletionReapplications 4, per unit and place, to the steps it
