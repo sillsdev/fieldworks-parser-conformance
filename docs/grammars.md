@@ -86,7 +86,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/feature-gating-breadth` | extended |  |
 | `edge-cases/feature-rule-before-merge` | core | FieldWorks witness |
 | `edge-cases/featureless-target` | core | FieldWorks witness |
-| `edge-cases/fieldworks-compound-rules` | core | carries CompoundingRule > loader default compounding rules |
+| `edge-cases/fieldworks-compound-rules` | core | carries CompoundingRule > loader default compounding rules, CompoundingRule > recursion |
 | `edge-cases/fieldworks-default-compounding` | core | carries CompoundingRule > loader default compounding rules |
 | `edge-cases/final-template-merge-key` | core | carries Affix template slots (obligatory/disjunctive/ordering) |
 | `edge-cases/final-template-partial-discriminators` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: reachability |
@@ -361,7 +361,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/compounding-breadth`: [XAmple] head and non-head feature requirements, a compound output part of speech that a suffix rejects, and a switched-off compounding rule (7 words, replayed under two settings variants).
 - `edge-cases/compound-max-applications`: [XAmple] a recursive compounding rule capped at two applications, with the root limit raised to four (7 words).
 - `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
-- `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, plus a category mismatch and a disabled rule (51 words).
+- `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, a second compound built on the first one's output category, plus a category mismatch and a disabled rule (67 words).
 - `edge-cases/fieldworks-default-compounding`: [XAmple] a project with no compound rule gets the loader's two default compounding rules, so any two stems compound in either order (5 words; FieldWorks HCLoader.cs lines 248 and 1858; fpc#119); `fieldworks-compound-rules` is the other side.
 - `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse; a bound root fails alone and parses as head and as non-head of a compound (14 words; FieldWorks LT-22721; fpc#239).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member) (13 words). PanGloss gives other answers on four words (status.yaml, sillsdev/machine#663).

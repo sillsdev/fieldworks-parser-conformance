@@ -2,7 +2,7 @@ language: FieldWorksCompoundRules
 inspired_by: ["synthetic FieldWorks compound-rule probe (not modeling any real language)"]
 sources:
   - "FieldWorks HCLoader.cs LoadEndoCompoundingRule / LoadExoCompoundingRule"
-requires: []
+requires: [morpher-settings]
 fieldworks_producible_notes: >-
   Read from HCLoader.cs, not witnessed by a project. Each compound rule is what LoadEndoCompoundingRule (HeadLast true and false; the OverridingMsa part of speech becomes outputPartOfSpeech, a null one leaves it out) or LoadExoCompoundingRule (one rule per head choice, ToMsa part of speech as outputPartOfSpeech) writes; NoDefaultCompounding=true means no default rules; a disabled rule is not loaded (the Disabled filter in the compound-rule loop of HCLoader.cs), so it is an absent rule here. Suffixes are derivational affix rules with a required and an output part of speech. No template, no feature, no MPR restriction.
 words:
@@ -392,3 +392,392 @@ words:
         rules: []
     exercises:
       - "CompoundingRule"
+  - word: tabedisibago
+    note: >-
+      Detecting word: crE3 outputs R, so crZ (head R, non-head A) builds a second compound on it. Two stems are the limit at the default, three in the three-roots variant.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: nukagelobago
+    note: >-
+      Detecting word: the same with the head-first inner rule crE4, whose output is also R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisibagohu
+    note: >-
+      Detecting word: the S suffix follows the outer output S.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisifubago
+    note: >-
+      Detecting word: the R suffix sits between the joins, on the inner output R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisifubagohu
+    note: >-
+      Detecting word: the R suffix between the joins and the S suffix after the outer one.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisizubago
+    note: >-
+      Detecting word: the F suffix on the innermost head, before either join.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisibagofu
+    note: >-
+      Control: the R suffix after the outer compound, whose category is S.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisibagopa
+    note: >-
+      Control: the compound has category S, so the A suffix cannot follow it, and a non-head cannot carry a suffix of its own.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisikesu
+    note: >-
+      Control: the outer member has category B, not the A that crZ asks for.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: bagotabedisi
+    note: >-
+      Control: the right stems with the outer member on the wrong side.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: disitabebago
+    note: >-
+      Control: the inner join in the wrong order.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: mitalonubago
+    note: >-
+      Control: the inner compound has category C, not R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: solutamobago
+    note: >-
+      Control: the inner exocentric compound has category S, not R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: bagokesubago
+    note: >-
+      Control: the inner compound has category B, not R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabebago
+    note: >-
+      Control: the bare stem tabe has category E, not R.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+  - word: tabedisibagobago
+    note: >-
+      Control: four stems, over the limit in both runs; crZ also applies only once.
+    expect_fail: true
+    exercises:
+      - "CompoundingRule > recursion"
+
+variants:
+- name: three-roots
+  morpher:
+    MaxRoots: 3
+  words:
+  - word: bago
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "BAGO|bago"
+      rules: []
+  - word: kesu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "KESU|kesu"
+      rules: []
+  - word: mita
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "MITA|mita"
+      rules: []
+  - word: lonu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "LONU|lonu"
+      rules: []
+  - word: tabe
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE|tabe"
+      rules: []
+  - word: disi
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "DISI|disi"
+      rules: []
+  - word: nuka
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "NUKA|nuka"
+      rules: []
+  - word: gelo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "GELO|gelo"
+      rules: []
+  - word: solu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "SOLU|solu"
+      rules: []
+  - word: tamo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TAMO|tamo"
+      rules: []
+  - word: demu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "DEMU|demu"
+      rules: []
+  - word: bonu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "BONU|bonu"
+      rules: []
+  - word: bagokesu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "BAGO+KESU|bago+?kesu"
+      rules: [crE1]
+  - word: kesubago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: bagokesure
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "BAGO+KESU+SUFB|bago+?kesure"
+      rules: [crE1, sufB]
+    - signature: "BAGO+KESU+SUFB|bago+?kesure"
+      rules: [crE1, sufB]
+  - word: bagokesupa
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: mitalonu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "MITA+LONU|mita+?lonu"
+      rules: [crE2]
+  - word: lonumita
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: mitalonuvi
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "MITA+LONU+SUFC|mita+?lonuvi"
+      rules: [crE2, sufC]
+  - word: mitalonuzo
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabedisi
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI|tabe+?disi"
+      rules: [crE3]
+  - word: disitabe
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabedisifu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+SUFR|tabe+?disifu"
+      rules: [crE3, sufR]
+  - word: tabedisizu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+SUFF|tabe+?disizu"
+      rules: [sufF, crE3]
+  - word: nukagelo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "NUKA+GELO|nuka+?gelo"
+      rules: [crE4]
+  - word: gelonuka
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: nukagelofu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "NUKA+GELO+SUFR|nuka+?gelofu"
+      rules: [crE4, sufR]
+  - word: nukagelowa
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: solutamo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "SOLU+TAMO|solu+?tamo"
+      rules: [crX1]
+    - signature: "SOLU+TAMO|solu+?tamo"
+      rules: [crX2]
+  - word: tamosolu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: solutamohu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "SOLU+TAMO+SUFS|solu+?tamohu"
+      rules: [crX1, sufS]
+    - signature: "SOLU+TAMO+SUFS|solu+?tamohu"
+      rules: [crX2, sufS]
+  - word: bagomita
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: demubonu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: bonudemu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: bagopa
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "BAGO+SUFA|bagopa"
+      rules: [sufA]
+  - word: bagore
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: kesukesu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: zumiveponi
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "ZUMI+VEPO+SUFT|zumi+?veponi"
+      rules: [crE6, sufT]
+  - word: zumivepo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "ZUMI+VEPO|zumi+?vepo"
+      rules: [crE5]
+    - signature: "ZUMI+VEPO|zumi+?vepo"
+      rules: [crE6]
+  - word: vepozumini
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: veponi
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: zumini
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: zumi
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "ZUMI|zumi"
+      rules: []
+  - word: vepo
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "VEPO|vepo"
+      rules: []
+  - word: wisuhadoni
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "WISU+HADO+SUFT|wisu+?hadoni"
+      rules: [crE8, sufT]
+  - word: wisuhado
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "WISU+HADO|wisu+?hado"
+      rules: [crE7]
+    - signature: "WISU+HADO|wisu+?hado"
+      rules: [crE8]
+  - word: hadowisuni
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: hadoni
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: wisuni
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: wisu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "WISU|wisu"
+      rules: []
+  - word: hado
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "HADO|hado"
+      rules: []
+  - word: tabedisibago
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+BAGO|tabe+?disi+?bago"
+      rules: [crE3, crZ]
+  - word: nukagelobago
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "NUKA+GELO+BAGO|nuka+?gelo+?bago"
+      rules: [crE4, crZ]
+  - word: tabedisibagohu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+BAGO+SUFS|tabe+?disi+?bagohu"
+      rules: [crE3, crZ, sufS]
+  - word: tabedisifubago
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+SUFR+BAGO|tabe+?disifu+?bago"
+      rules: [crE3, sufR, crZ]
+  - word: tabedisifubagohu
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+SUFR+BAGO+SUFS|tabe+?disifu+?bagohu"
+      rules: [crE3, sufR, crZ, sufS]
+  - word: tabedisizubago
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "TABE+DISI+SUFF+BAGO|tabe+?disizu+?bago"
+      rules: [sufF, crE3, crZ]
+  - word: tabedisibagofu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabedisibagopa
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabedisikesu
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: bagotabedisi
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: disitabebago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: mitalonubago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: solutamobago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: bagokesubago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabebago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: tabedisibagobago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true

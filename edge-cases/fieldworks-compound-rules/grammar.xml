@@ -12,7 +12,9 @@
          shape. crX1 and crX2 are the two rules the loader emits for one exocentric rule (right head, then left
          head), both with the ToMsa part of speech; FieldWorks gives them the same name, here they differ because
          the harness cannot attribute a fired rule to a duplicated name. Stems K and L (demu, bonu) belong to a
-         rule that is disabled in the project: the loader skips disabled rules, so the grammar has none.
+         rule that is disabled in the project: the loader skips disabled rules, so the grammar has none. crZ is an
+         endocentric HeadLast=false rule with head category R (the output of crE3 and crE4), non-head A and an
+         OverridingMsa part of speech S, so a finished compound can be the head of a second compound at MaxRoots 3.
          Suffixes are derivational affix rules (required and output part of speech); sufR and sufS name
          categories no stem has, so only a compound can take them. -->
     <PartsOfSpeech>
@@ -68,7 +70,7 @@
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crE1 crE2 crE3 crE4 crX1 crX2 crE5 crE6 crE8 crE7 sufA sufB sufC sufD sufF sufG sufR sufS">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crE1 crE2 crE3 crE4 crX1 crX2 crE5 crE6 crE8 crE7 crZ sufA sufB sufC sufD sufF sufG sufR sufS">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crE1" headPartsOfSpeech="posB" nonHeadPartsOfSpeech="posA">
@@ -103,6 +105,24 @@
                   <CopyFromInput index="crE2h" />
                   <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
                   <CopyFromInput index="crE2n" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crZ" headPartsOfSpeech="posR" nonHeadPartsOfSpeech="posA" outputPartOfSpeech="posS">
+            <Name>ChainOnCompound</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crZh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crZn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crZh" />
+                  <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="crZn" />
                 </MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
