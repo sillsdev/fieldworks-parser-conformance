@@ -9,7 +9,7 @@ from run import unit_name
 
 
 # groups assigned from the grammar's shape, with no control run for the cell
-SHAPE_ONLY = ("META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
+SHAPE_ONLY = ("INSERT2", "META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
 
 
 def excluded_but_realised(all_formulas, units):

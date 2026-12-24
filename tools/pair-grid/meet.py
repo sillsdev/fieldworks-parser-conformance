@@ -274,12 +274,13 @@ def meetings(reading, config, unit):
                 if any(not any(alive(t) for t in app["tin"][x[1] + 1:y[0]]) for x, y in zip(ends, ends[1:])):
                     found.add((a, a, "beside"))
                 continue
-            blocks = trace.targets(app) or [[j] for j in app["inserted"]]
+            n = max(1, len(rule["subs"][0][0])) if not rule["lhs"] else 1  # the sounds one insertion adds
+            blocks = trace.targets(app) or [app["inserted"][i:i + n] for i in range(0, len(app["inserted"]), n)]
             steps = []
             for block in blocks:
                 ins = not app["changed"]
-                touched = {app["out"][block[0]]} if ins else {app["iin"][i] for i in block}
-                env = insert_env(trace, app, block[0]) if ins else trace.env_nodes(app, block)
+                touched = {app["out"][i] for i in block} if ins else {app["iin"][i] for i in block}
+                env = set().union(*(insert_env(trace, app, i) for i in block)) if ins else trace.env_nodes(app, block)
                 steps.append(dict(letter=a, touched=touched, env=env, parts=None))
             for x, y in itertools.combinations(steps, 2):
                 found |= {(a, a, p) for p in relations(trace, x, y, (a, a)) if p in ("same", "beside")}

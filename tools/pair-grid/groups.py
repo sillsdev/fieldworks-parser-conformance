@@ -19,6 +19,14 @@ GROUPS = [
      "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
      "compounds roots from an earlier stratum. FieldWorks writes this with the Strata parser parameter (HCLoader.cs:453).",
      "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "new cause (no known issue)"),
+    ("INSERT2", "a two-sound insertion beside a deletion rule", "parsing",
+     "Undoing the deletion puts an optional segment between the two inserted sounds, and unapplying the insertion marks "
+     "two consecutive nodes, so one inserted sound stays required.",
+     HC + "EpenthesisAnalysisRewriteRuleSpec.cs:43-52", "machine#739"),
+    ("N663", "stem name of a compound non-head", "parsing and generating",
+     "A compound non-head's stem names are checked against the whole word's features; generation makes the same check, "
+     "so only the other engine shows it.", "RootAllomorph.cs CheckAllomorphConstraints, Morpher.cs IsWordValid (as the "
+     "issue names them)", "machine#663, ruled a defect"),
     ("META-DEL", "metathesis with a deletion", "parsing",
      "Unapplying the swap edits one window in place, and with restored optional segments it is not the window synthesis swapped.",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#649"),
@@ -65,6 +73,9 @@ def classify(r):
         return "B691"
     if r["config"]["rule_first"] and any(s.startswith("cmp") for _, s in r["config"]["morph"]):
         return "STRATUM"
+    two = any(p["kind"] != "metathesis" and not p["lhs"] and len(p["subs"][0][0]) == 2 for p in phon)
+    if two and any(p["kind"] != "metathesis" and any(not x[0] for x in p["subs"]) for p in phon):
+        return "INSERT2"
     if meta:
         deletes = any(not x[0] for p in phon if p["kind"] != "metathesis" for x in p["subs"])
         return "META-DEL" if deletes else "META"
@@ -97,7 +108,10 @@ def main():
         u = units.get(unit)
         if not u or not u["failed"].get(key):
             continue
-        if not u["hard"].get(key):
+        if f["group"] == "stem":
+            # only a compound puts a stem-named root beside another root; anything else is not explained
+            group, record = ("N663" if f["second"] == "K" else "UNEXPLAINED"), None
+        elif not u["hard"].get(key):
             group, record = "K679", None
         else:
             group, record = by_cell[(unit, key)]
@@ -151,6 +165,11 @@ def main():
         if not m:
             lines.append("- No cells.")
             continue
+        if key == "N663":
+            item = min((i for u in units.values() if u["unit"][4] == "stem" for k, v in u["examples"].items() for i in v),
+                       key=lambda i: (len(i["word"]), i["word"], i["sig"]))
+            lines.append(f"- Smallest case: word `{item['word']}` read as `{item['sig']}` (a stem-named root's second form is "
+                         f"the root + c; M0 assigns the region): PanGloss reads it, Machine does not.")
         if key == "B650":
             r = min(wrong.values(), key=lambda r: (len(r["shape"]), r["unit"]))
             lines.append(f"- Smallest case: unit {r['unit']}: the last rule gets `{r['shape']}` and records "

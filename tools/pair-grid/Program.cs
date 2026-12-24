@@ -25,8 +25,12 @@ while ((line = Console.ReadLine()) != null)
     try
     {
         // "G<tab>path" generates only: parsing is then some other engine's job (pg.py).
-        bool generateOnly = line.StartsWith("G\t");
-        Run(generateOnly ? line[2..] : line, generateOnly, generated, parsed, errors);
+        // "P<tab>path<tab>word word ..." parses the given words at DeletionReapplications 1 (stem.py).
+        string[] ask = line.Split('\t');
+        if (ask[0] == "P")
+            Parse(ask[1], ask[2].Split(' ', StringSplitOptions.RemoveEmptyEntries), parsed, errors);
+        else
+            Run(ask[^1], ask[0] == "G", generated, parsed, errors);
     }
     catch (Exception e)
     {
@@ -34,6 +38,24 @@ while ((line = Console.ReadLine()) != null)
     }
     Console.WriteLine(JsonSerializer.Serialize(new { gen = generated.Values, parse = parsed, errors }));
     Console.Out.Flush();
+}
+
+void Parse(string path, string[] words, Dictionary<string, Dictionary<string, List<string>>> parsed, List<string> errors)
+{
+    var m = new Morpher(new TraceManager(), XmlLanguageLoader.Load(path), 1) { DeletionReapplications = 1, MaxStemCount = 3 };
+    var result = parsed["1"] = new();
+    foreach (var s in words)
+    {
+        try
+        {
+            result[s] = m.ParseWord(s).Select(Signature).Distinct().ToList();
+        }
+        catch (Exception e)
+        {
+            errors.Add($"parse {s} at 1: {(e.InnerException ?? e).GetType().Name}");
+            if (errors.Count > 20) return;
+        }
+    }
 }
 
 void Run(string path, bool generateOnly, Dictionary<string, object> generated, Dictionary<string, Dictionary<string, List<string>>> parsed, List<string> errors)
@@ -48,7 +70,7 @@ void Run(string path, bool generateOnly, Dictionary<string, object> generated, D
     var compounds = rules.OfType<CompoundingRule>().ToList();
 
     // Each rule is used at most once; a compounding rule up to its MaxApplicationCount.
-    IEnumerable<List<(IMorphologicalRule rule, LexEntry nonHead)>> Chains(List<(IMorphologicalRule, LexEntry)> used)
+    IEnumerable<List<(IMorphologicalRule rule, RootAllomorph nonHead)>> Chains(List<(IMorphologicalRule, RootAllomorph)> used)
     {
         yield return new(used);
         foreach (var r in affixes.Where(r => used.All(u => u.Item1 != r)))
@@ -58,7 +80,7 @@ void Run(string path, bool generateOnly, Dictionary<string, object> generated, D
             used.RemoveAt(used.Count - 1);
         }
         foreach (var cr in compounds.Where(cr => used.Count(u => u.Item1 == cr) < cr.MaxApplicationCount))
-            foreach (var nh in roots)
+            foreach (var nh in roots.SelectMany(r => r.Allomorphs))
             {
                 used.Add((cr, nh));
                 foreach (var c in Chains(used)) yield return c;
@@ -78,7 +100,7 @@ void Run(string path, bool generateOnly, Dictionary<string, object> generated, D
                 foreach (var (rule, nh) in chain)
                 {
                     unapply.Invoke(w, new object[] { rule, null });
-                    if (nh != null) nonHead.Invoke(w, new object[] { new Word(nh.Allomorphs.First(), new FeatureStruct()) });
+                    if (nh != null) nonHead.Invoke(w, new object[] { new Word(nh, new FeatureStruct()) });
                 }
                 w.Freeze();
                 foreach (var v in synth.Apply(w).Where(x => (bool)valid.Invoke(gen, new object[] { x })))

@@ -118,7 +118,8 @@ def main():
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "pg"), exist_ok=True)
-    todo = [u for u in units() if re.search(args.unit, unit_name(u))]
+    # stem-name units need both engines at once: stem.py, through run.py
+    todo = [u for u in units() if u[4] != "stem" and re.search(args.unit, unit_name(u))]
     workers = queue.Queue()
     for _ in range(args.jobs):
         workers.put(Worker(args.worker))

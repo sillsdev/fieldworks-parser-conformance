@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import tempfile
 
 from formulas import configs
@@ -81,12 +82,18 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
     p.add_argument("--pangloss", required=True)
+    p.add_argument("--unit", default="", help="redo only these units; the other records of diagnosis.json are kept")
     args = p.parse_args()
     out = []
+    if args.unit:
+        with open(os.path.join(args.out, "diagnosis.json")) as f:
+            out = [r for r in json.load(f) if not re.search(args.unit, r["unit"])]
     tmpdir = tempfile.mkdtemp()
     probe = Probe(Worker(args.worker), os.path.join(tmpdir, "d.xml"))
     seen = {}
     for name, u in sorted(load(args.out).items()):
+        if args.unit and not re.search(args.unit, name) or name.endswith("_stem"):  # stem units: groups.py
+            continue
         cfgs = configs(tuple(u["unit"]))
         for key, items in u["examples"].items():
             if not key.endswith(" !"):

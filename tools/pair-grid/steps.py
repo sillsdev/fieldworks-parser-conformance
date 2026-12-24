@@ -17,6 +17,8 @@ STEPS = {
               loader="HCLoader.LoadRewriteRule (empty StrucChange)"),
     "I": dict(name="insert", kind="rewrite", dirs="LRM", gap=True, parts=False, widths=[1],
               loader="HCLoader.LoadRewriteRule (empty StrucDesc)"),
+    "J": dict(name="insert two", kind="rewrite", dirs="LRM", gap=True, parts=False, widths=[2],
+              loader="HCLoader.LoadRewriteRule (empty StrucDesc, two segments in StrucChange)"),
     "C": dict(name="change", kind="rewrite", dirs="LRM", gap=False, parts=True, widths=[1, 2],
               loader="HCLoader.LoadRewriteRule"),
     "S": dict(name="swap", kind="metathesis", dirs="LR", gap=False, parts=True,
@@ -31,6 +33,9 @@ STEPS = {
               loader="HCLoader.LoadFormAffixProcessAllomorph ([...] forms)"),
     "K": dict(name="compound", kind="morph", dirs="-", gap=True, parts=True, shapes=["cmp:head", "cmp:nonhead"],
               loader="HCLoader.LoadEndoCompoundingRule"),
+    # not applied to a word: some roots get a second form under a stem name, and an affix M0 assigns its region
+    "N": dict(name="stem name", kind="stem", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadRootAllomorph (StemNameRA) and the stem name loop (m_stemNames)"),
 }
 
 DIR_XML = {"L": "leftToRightIterative", "R": "rightToLeftIterative", "M": "simultaneous"}
@@ -117,7 +122,8 @@ def morph_xml(name, shape):
 
 
 def grammar_xml(config):
-    """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool}"""
+    """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
+    the root + c], bare?: the same forms without their stem name, to spell every word the forms could make}"""
     feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
     segs = "".join(
         f'<SegmentDefinition id="c_{c}"><Representations><Representation>{c}</Representation></Representations>'
@@ -127,9 +133,24 @@ def grammar_xml(config):
     mrules = " ".join(n for n, _ in config["morph"])
     phon = config["phon"]
     prules = " ".join(r["name"] for r in phon)
+    stem = config.get("stem", [])
+    name = "" if config.get("bare") else ' stemName="sn"'
+
+    def forms(r):
+        extra = f'<Allomorph id="s_{r}"{name}><PhoneticShape>{r}c</PhoneticShape></Allomorph>' if r in stem else ""
+        return f'<Allomorph id="a_{r}"><PhoneticShape>{r}</PhoneticShape></Allomorph>{extra}'
+
     entries = "".join(
-        f'<LexicalEntry id="e_{r}" partOfSpeech="v"><Allomorphs><Allomorph id="a_{r}"><PhoneticShape>{r}</PhoneticShape></Allomorph></Allomorphs>'
+        f'<LexicalEntry id="e_{r}" partOfSpeech="v"><Allomorphs>{forms(r)}</Allomorphs>'
         f"<MorphemeId>r.{r}</MorphemeId></LexicalEntry>" for r in config["roots"])
+    head_features = stem_names = ""
+    if stem:
+        head_features = ('<HeadFeatures><SymbolicFeature id="case"><Name>case</Name><Symbols><Symbol id="ill">ill</Symbol>'
+                         "</Symbols></SymbolicFeature></HeadFeatures>")
+        stem_names = ('<StemNames><StemName id="sn" partsOfSpeech="v"><Name>sn</Name><Regions><Region><AssignedHeadFeatures>'
+                      '<FeatureValue feature="case" symbolValues="ill"/></AssignedHeadFeatures></Region></Regions></StemName></StemNames>')
+        morph = [m.replace("<MorphemeId>M0</MorphemeId>", '<OutputHeadFeatures><FeatureValue feature="case" symbolValues="ill"/>'
+                           "</OutputHeadFeatures><MorphemeId>M0</MorphemeId>") for m in morph]
 
     def stratum(name, mr, pr, ent, body):
         attrs = 'characterDefinitionTable="t" morphologicalRuleOrder="unordered" phonologicalRuleOrder="linear"'
@@ -153,6 +174,7 @@ def grammar_xml(config):
         '<PartsOfSpeech><PartOfSpeech id="v"><Name>v</Name></PartOfSpeech></PartsOfSpeech>'
         '<PhonologicalFeatureSystem><SymbolicFeature id="f"><Name>f</Name><Symbols><Symbol id="fP">+</Symbol><Symbol id="fM">-</Symbol></Symbols></SymbolicFeature>'
         '<SymbolicFeature id="g"><Name>g</Name><Symbols><Symbol id="gP">+</Symbol><Symbol id="gM">-</Symbol></Symbols></SymbolicFeature></PhonologicalFeatureSystem>'
+        f"{head_features}{stem_names}"
         f'<CharacterDefinitionTable id="t"><Name>t</Name><SegmentDefinitions>{segs}</SegmentDefinitions>'
         '<BoundaryDefinitions><BoundaryDefinition id="bdry"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>'
         '<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>'

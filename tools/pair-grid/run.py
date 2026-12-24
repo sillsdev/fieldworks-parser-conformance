@@ -177,10 +177,12 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--pangloss", help="needed for the stem-name units (stem.py)")
     p.add_argument("--unit", default="")
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
-    os.makedirs(os.path.join(args.out, "units"), exist_ok=True)
+    for sub in ("units", "pg"):
+        os.makedirs(os.path.join(args.out, sub), exist_ok=True)
     todo = [u for u in units() if re.search(args.unit, unit_name(u))]
     workers = queue.Queue()
     for _ in range(args.jobs):
@@ -189,7 +191,11 @@ def main():
     def one(unit):
         w = workers.get()
         try:
-            run_unit(unit, w, args.out, args.replay)
+            if unit[4] != "stem":
+                run_unit(unit, w, args.out, args.replay)
+            else:
+                import stem  # it imports this module
+                stem.run_unit(unit, w, args.out, args.pangloss, args.replay)
         finally:
             workers.put(w)
         print(unit_name(unit), flush=True)
