@@ -1,10 +1,10 @@
 # archiphoneme-environment-surface-input
 
-Pins how an allomorph environment reads a segment an archiphoneme rule filled in: the labial left environment of a root holds only where the filled segment is labial.
+Pins how an allomorph environment reads a segment an archiphoneme rule filled in: the labial left environment of a root holds only where the filled segment is labial. Five further cells pin environments that can match nothing, and a rule that widens two vowels of one word.
 
 ## Cells
 
-This test case holds 7 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other five are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol per cell and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
+This test case holds 7 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other five are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol for each of the first two cells and one, `cell_environment`, shared by the other five, and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -21,7 +21,7 @@ It had no README and no `fieldworks/` witness. Its words.yaml header said: inspi
 
 ## Environment cells (fpc#293)
 
-Five more cells pin readings that a PanGloss build before cdc1413d7 lost or wrongly gave, beside an environment that can match nothing or a segment a rule widened. Each cell has its own letters, parts of speech and rule ids, and its words' notes start with `[cell <name>]`.
+Five more cells pin readings that a PanGloss build before cdc1413d7 lost or wrongly gave, beside an environment that can match nothing or a segment a rule widened. Each cell has its own part of speech and rule ids, and its own letters except that `allomorph-required` and `allomorph-earlier` share `u`, and its words' notes start with `[cell <name>]`.
 
 Admission (rung 3): no word of these shapes was found in an existing test case, and this grammar already pins how an environment reads a segment. A new grammar was not needed.
 
@@ -47,7 +47,7 @@ Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), 
 | earlier allomorph: u not optional | `wxw`, `wxy` |
 | drop `prIK_widen` | `KKXK` |
 
-Dropping `prDelz_left` changes no word.
+Dropping `prDelz_left` changes no word in a correct engine. Keep it: PanGloss before cdc1413d7 lost `ol` only because this rule was there.
 
 ### Producibility
 
