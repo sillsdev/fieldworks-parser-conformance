@@ -1295,3 +1295,19 @@ words:
     expect_fail: true
     exercises:
       - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ⵜ
+    note: '[cell copy] Detecting. The roots ⵜ, ⵜⵜ and ⵜⵜⵜ lose every ⵜ after a ⵜ, and the suffix (X Y Z to X X Y Z, with Y and Z runs of ⵜ) applies to ⵜⵜⵜ: each surfaces as ⵜ, so analysis re-reads a restored segment in an unbounded run.'
+    parses:
+      - signature: 'TT_copy|ⵜ'
+        rules:
+          - delT_copy
+      - signature: 'T_copy|ⵜ'
+        rules:
+          - delT_copy
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⵜⵜ
+    note: '[cell copy] Control: a ⵜ after a ⵜ always deletes, so the underlying shape of TT never surfaces.'
+    expect_fail: true
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'

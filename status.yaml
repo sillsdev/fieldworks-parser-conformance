@@ -892,6 +892,14 @@ exceptions:
     affects: engine
     reason: "The reference (14dbef92) misses the root παττ, both alone and with the infix τ, where two or three τ were deleted at one place. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 1 --max-affixes 1 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PATT_inf and PATT_inf+INFT_inf MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PATT_inf+INFT_inf|πα+?+?; PATT_inf|πα; PAT_inf|πα; PA_inf|πα"
+  - case: edge-cases/convergent-deletion-optional-reduplication
+    word: "ⵜ"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "Cell copy. The reference (f444ec0d) misses the roots TTT, bare and with the suffix: the suffix copies ⵜⵜⵜ to ⵜⵜⵜⵜ and every ⵜ after a ⵜ deletes, so both surface as ⵜ, and analysis at DelReapps 0 does not restore enough of them. Generation (tools/generation-truth, built against f444ec0d, run with --max-roots 1 --max-affixes 1 --words and --roundtrip on this grammar) gives exactly the intended readings and reports TTT and AFF+TTT MISSING at DelReapps 0 and none at 1, 2 and 3. The row states the default run (DelReapps 0); this test case has no variants. `intended` is the synthesis' readings, derived and not observed on a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "AFF_copy+TTT_copy|ⵜ; TTT_copy|ⵜ; TT_copy|ⵜ; T_copy|ⵜ"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream
     ref: "sillsdev/machine#670"
