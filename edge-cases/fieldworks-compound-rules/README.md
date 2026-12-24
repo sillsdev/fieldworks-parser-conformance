@@ -35,7 +35,7 @@ The second stratum is the loader's (HCLoader.cs:372-423 (`CreateStrata`) writes 
 A screen that knows the stem limit and the parts of speech must not reject a word that has a reading. `crZ` takes as head
 a finished compound of category R. The default run (`MaxRoots` 2) reads no three-root word; the variant `three-roots`
 (`MaxRoots` 3, a `ParserParameters` setting, HCParser.cs) repeats every word. `crZ` is what
-`LoadEndoCompoundingRule` (HCLoader.cs:1891) writes.
+`LoadEndoCompoundingRule` (HCLoader.cs:1892) writes.
 
 | Three-root variant | Words |
 |---|---|
@@ -53,7 +53,7 @@ Mutations, each run with the reference at f444ec0d:
 
 | Change | Words that change | Do not change |
 |---|---|---|
-| `crZ` head R to the unused category K | the six detecting words | tabedisi |
+| `crZ` head R to category K, which no rule names | the six detecting words | tabedisi |
 | `crE3` output R to K | tabedisifu, and the five detecting words built on `crE3` | tabedisi, nukagelobago |
 
 The rows of this section are from the reference at f444ec0d. `tools/generation-truth` (`--max-roots 3 --max-affixes 2`, a
