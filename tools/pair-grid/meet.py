@@ -146,24 +146,36 @@ def tiling(rule, tin, tout, changed, width):
 
 def inserted_positions(rule, tin, tout):
     """Where in tout the new sounds of an insertion are: of the ways to read tin inside tout, the one that puts most of
-    them where the rule's environment holds. None when tout is not tin plus the rule's sounds."""
+    them where the rule's environment holds, the earliest such positions on a tie. None when tout is not tin plus the
+    rule's sounds. Dynamic programming over (j in tout, i in tin): tout[j] is tin[i] kept, or added before tin[i]."""
     extra = len(tout) - len(tin)
     if rule["kind"] == "metathesis" or rule["lhs"] or extra <= 0:
         return None
     sounds = {x for rhs, _, _ in rule["subs"] for x in rhs}
-    best, score = None, -1
-    for added in itertools.combinations([j for j, t in enumerate(tout) if t in sounds], extra):
-        if [t for j, t in enumerate(tout) if j not in added] != tin:
-            continue
-        here = sum(insert_subrule(rule, tin, tout, added, j)[1] for j in added)
-        if here > score:
-            best, score = set(added), here
-    return best
+    best = {(len(tout), len(tin)): (0, False)}  # (j, i) -> (most environments holding from here on, add tout[j])
+    for j in range(len(tout) - 1, -1, -1):
+        for i in range(max(0, j - extra), min(j, len(tin)) + 1):
+            here = None
+            if tout[j] in sounds and (j + 1, i) in best:
+                here = (best[j + 1, i][0] + insert_subrule(rule, tin, tout, j, i)[1], True)
+            if i < len(tin) and tout[j] == tin[i] and (j + 1, i + 1) in best:
+                if here is None or best[j + 1, i + 1][0] > here[0]:
+                    here = (best[j + 1, i + 1][0], False)
+            if here is not None:
+                best[j, i] = here
+    if (0, 0) not in best:
+        return None
+    added, i = set(), 0
+    for j in range(len(tout)):
+        if best[j, i][1]:
+            added.add(j)
+        else:
+            i += 1
+    return added
 
 
-def insert_subrule(rule, tin, tout, added, j):
-    """(index of the subrule that inserted tout[j], whether its environment holds there)."""
-    before = j - sum(1 for k in added if k < j)
+def insert_subrule(rule, tin, tout, j, before):
+    """(index of the subrule that inserted tout[j] before tin[before], whether its environment holds there)."""
     fits = [k for k, (rhs, _, _) in enumerate(rule["subs"]) if tout[j] in rhs]
     for k in fits:
         if _holds(rule["subs"][k], tin, [before, before - 1]) or _holds(rule["subs"][k], tout, [j]):
@@ -187,12 +199,12 @@ def insert_env(trace, app, only=None):
     if rule is None or rule["kind"] == "metathesis":
         return found
     for j in app["inserted"] if only is None else [only]:
-        k = insert_subrule(rule, app["tin"], app["tout"], app["inserted"], j)[0]
+        # the input position the new sound went in before
+        before = j - sum(1 for x in app["inserted"] if x < j)
+        k = insert_subrule(rule, app["tin"], app["tout"], j, before)[0]
         if k is None:
             continue
         _, l, r = rule["subs"][k]
-        # the input position the new sound went in before
-        before = j - sum(1 for x in app["inserted"] if x < j)
         left, right = neighbours(app["tin"], before, before - 1)
         if l not in (None, "#") and left is not None:
             found.add(app["iin"][left])

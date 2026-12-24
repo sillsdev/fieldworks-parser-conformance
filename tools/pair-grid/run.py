@@ -12,6 +12,7 @@ import re
 import select
 import subprocess
 import tempfile
+import threading
 import time
 
 from formulas import configs, units
@@ -22,6 +23,16 @@ from steps import grammar_xml
 GRAMMAR_SECONDS = 30
 UNIT_SECONDS = 300
 KEEP = 3
+SLOW_SECONDS = 30
+
+
+def watch(unit, index):
+    """A started timer that says so if counting this grammar (our own code, which has no time cap) takes long."""
+    timer = threading.Timer(SLOW_SECONDS, print, [f"{unit_name(unit)}: counting grammar {index} takes over {SLOW_SECONDS} s"],
+                            {"flush": True})
+    timer.daemon = True
+    timer.start()
+    return timer
 
 
 class Worker:
@@ -125,6 +136,7 @@ def run_unit(unit, worker, out, replay=False):
             crashed += 1
             continue
         done += 1
+        slow = watch(unit, index)
         cache = {}
 
         def meet(reading):
@@ -162,6 +174,7 @@ def run_unit(unit, worker, out, replay=False):
                     examples[key_hard] = sorted(examples[key_hard], key=lambda x: x[0])[:KEEP]
                 examples.setdefault(key, []).append((size, item))
                 examples[key] = sorted(examples[key], key=lambda x: x[0])[:KEEP]
+        slow.cancel()
     if os.path.exists(tmp):
         os.remove(tmp)
     with open(path + ".tmp", "w") as f:
