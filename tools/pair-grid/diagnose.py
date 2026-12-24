@@ -12,7 +12,7 @@ import tempfile
 from formulas import configs
 from pg import pangloss_parse
 from report import load
-from run import Worker, run_config
+from run import Worker, run_config, writes_deleted
 
 
 def describe(cfg):
@@ -89,9 +89,7 @@ def diagnose(probe, cfg, word, sig, pangloss):
     reading = next(g for g in r["gen"] if g["surface"] == word and g["sig"] == sig)
     rec["steps"] = [[s["rule"], "".join(s["in"]), "".join(s["out"])] for s in reading["steps"]]
     rec["parsed"] = r["parse"]["1"].get(word, [])
-    # a rule that rewrites a deleted node is wrong in synthesis (machine#691)
-    rec["writes_deleted"] = any(len(s["in"]) == len(s["out"]) and any(
-        a.startswith("~") and a != b for a, b in zip(s["in"], s["out"])) for s in reading["steps"])
+    rec["writes_deleted"] = writes_deleted(reading["steps"])
     rec["changes"] = []
     for label, t in variations(small):
         rr = run_config(probe.worker, t, probe.tmp, 60)

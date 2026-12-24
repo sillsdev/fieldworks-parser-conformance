@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 
-from formulas import STEM_ROOTS, configs
+from formulas import KINDS, STEM_ROOTS, configs, grammar_kind
 from pg import pangloss_parse
 from raw import Raw, engine_id
 from run import GRAMMAR_SECONDS, UNIT_SECONDS, unit_name
@@ -66,11 +66,13 @@ def run_unit(unit, worker, out, binary, replay=False):
     raw = Raw(os.path.join(out, "raw", "stem"), unit_name(unit),
               engine_id(getattr(worker, "dll", None), binary), replay)
     spent = 0.0
-    totals = dict(realised={}, failed={}, examples={}, pg_failed={}, pg_examples={})
-    errors, pg_errors = [], []
-    done = timeouts = crashed = unfinished = unanswered = 0
+    kinds = {k: dict(totals=dict(realised={}, failed={}, examples={}, pg_failed={}, pg_examples={}), errors=[],
+                     pg_errors=[], configs=0, done=0, timeouts=0, crashed=0, unfinished=0, unanswered=0) for k in KINDS}
+    for cfg in cfgs:
+        kinds[grammar_kind(cfg)]["configs"] += 1
 
     def count(table, sig, cfg, applied, item=None):
+        totals = kinds[grammar_kind(cfg)]["totals"]
         for place in places(sig, cfg, unit, applied):
             key = f"N {unit[2]} {place}"
             totals[table][key] = totals[table].get(key, 0) + 1
@@ -86,19 +88,20 @@ def run_unit(unit, worker, out, binary, replay=False):
                 continue
             spent += record["s"]
             value = record["value"]
+            b = kinds[grammar_kind(cfg)]
             if value is None:
-                timeouts += 1
+                b["timeouts"] += 1
                 continue
             made, machine, other = value["made"], value["machine"], value["other"]
             failures = made["errors"] + value["spelled"]["errors"] + machine["errors"]
             if failures:
-                errors.append([index, failures[:3]])
+                b["errors"].append([index, failures[:3]])
             if "worker died" in failures:
-                crashed += 1
+                b["crashed"] += 1
                 continue
-            done += 1
+            b["done"] += 1
             if isinstance(other, str):
-                pg_errors.append([index, [other]])
+                b["pg_errors"].append([index, [other]])
                 continue
             own = {(g["surface"], g["sig"]) for g in made["gen"]}
             # the trace of the word, from either grammar, says whether the other step's rule applied to it
@@ -119,16 +122,19 @@ def run_unit(unit, worker, out, binary, replay=False):
                         count("failed", sig, cfg, applied, item)
                     if theirs is not None and sig not in theirs_set:
                         count("pg_failed", sig, cfg, applied, item)
-            unfinished += open_words
-            unanswered += bool(open_words)
-    common = dict(unit=unit, configs=len(cfgs), done=done, seconds=round(spent, 1))
-    with open(os.path.join(out, "pg", unit_name(unit) + ".json"), "w") as f:
-        json.dump(dict(common, unfinished=unfinished, error_configs=len(errors) + len(pg_errors),
-                       errors=(errors + pg_errors)[:5], failed=totals["pg_failed"], examples=totals["pg_examples"]), f)
-    # a word PanGloss did not finish holds no comparison, and only PanGloss can read more here, so its grammar is
-    # "unanswered" and keeps the cell from passing
-    with open(path, "w") as f:
-        json.dump(dict(common, timeouts=timeouts, crashed=crashed, unanswered=unanswered, never_run=len(cfgs) - done - timeouts - crashed,
-                       error_configs=len(errors) + len(pg_errors), errors=(errors + pg_errors)[:5],
-                       realised=totals["realised"], failed=totals["failed"], hard=totals["failed"], extras={},
-                       examples=totals["examples"]), f)
+            b["unfinished"] += open_words
+            b["unanswered"] += bool(open_words)
+    machine_side, pg_side = {}, {}
+    for name, b in kinds.items():
+        totals, found = b["totals"], b["errors"] + b["pg_errors"]
+        common = dict(configs=b["configs"], done=b["done"], error_configs=len(found), errors=found[:5])
+        pg_side[name] = dict(common, unfinished=b["unfinished"], failed=totals["pg_failed"], examples=totals["pg_examples"])
+        # a word PanGloss did not finish holds no comparison, and only PanGloss can read more here, so its grammar is
+        # "unanswered" and keeps the cell from passing
+        machine_side[name] = dict(common, timeouts=b["timeouts"], crashed=b["crashed"], unanswered=b["unanswered"],
+                                  never_run=b["configs"] - b["done"] - b["timeouts"] - b["crashed"],
+                                  realised=totals["realised"], failed=totals["failed"], hard=totals["failed"], extras={},
+                                  examples=totals["examples"])
+    for file, side in ((os.path.join(out, "pg", unit_name(unit) + ".json"), pg_side), (path, machine_side)):
+        with open(file, "w") as f:
+            json.dump(dict(side, unit=unit, seconds=round(spent, 1)), f)

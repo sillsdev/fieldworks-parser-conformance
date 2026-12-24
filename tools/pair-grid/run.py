@@ -15,7 +15,7 @@ import tempfile
 import threading
 import time
 
-from formulas import configs, units
+from formulas import KINDS, configs, grammar_kind, units
 from meet import meetings
 from raw import Raw, engine_id
 from steps import grammar_xml
@@ -108,6 +108,12 @@ def failures_of(result):
                     yield "extra", reapps, s, sig, None
 
 
+def writes_deleted(steps):
+    """A rule that rewrites a deleted node is wrong in synthesis (machine#691)."""
+    return any(len(s["in"]) == len(s["out"]) and any(a.startswith("~") and a != b for a, b in zip(s["in"], s["out"]))
+               for s in steps)
+
+
 def run_unit(unit, worker, out, replay=False):
     path = os.path.join(out, "units", unit_name(unit) + ".json")
     if os.path.exists(path):
@@ -115,8 +121,10 @@ def run_unit(unit, worker, out, replay=False):
     cfgs = configs(unit)
     raw = Raw(os.path.join(out, "raw", "machine"), unit_name(unit), engine_id(getattr(worker, "dll", None)), replay)
     spent = 0.0
-    realised, failed, hard, errors, examples, extras = {}, {}, {}, [], {}, {}
-    timeouts, done, crashed = 0, 0, 0
+    kinds = {k: dict(configs=0, done=0, timeouts=0, crashed=0, errors=[], error_configs=0, realised={}, failed={},
+                     hard={}, examples={}, extras={}) for k in KINDS}
+    for cfg in cfgs:
+        kinds[grammar_kind(cfg)]["configs"] += 1
     tmp = os.path.join(tempfile.gettempdir(), f"pair-grid-{os.getpid()}-{unit_name(unit)}.xml")
     for index, cfg in enumerate(cfgs):
         left = UNIT_SECONDS - spent  # engine time, as recorded, so a replay stops where the run did
@@ -127,15 +135,18 @@ def run_unit(unit, worker, out, replay=False):
             continue
         spent += record["s"]
         result = record["value"]
+        b = kinds[grammar_kind(cfg)]
+        realised, failed, hard, examples, extras = (b[k] for k in ("realised", "failed", "hard", "examples", "extras"))
         if result is None:
-            timeouts += 1
+            b["timeouts"] += 1
             continue
         if result["errors"]:
-            errors.append([index, result["errors"][:3]])
+            b["errors"].append([index, result["errors"][:3]])
+            b["error_configs"] += 1
         if result["errors"] == ["worker died"]:
-            crashed += 1
+            b["crashed"] += 1
             continue
-        done += 1
+        b["done"] += 1
         slow = watch(unit, index)
         cache = {}
 
@@ -155,7 +166,9 @@ def run_unit(unit, worker, out, replay=False):
             counted.add((surface, sig, id(reading)))
             cured = sig in result["parse"].get("4", {}).get(surface, result["parse"]["1"].get(surface, []))
             item = dict(config=index, reapps=reapps, word=surface, sig=sig, cured_at_4=cured,
-                        parsed=result["parse"][reapps].get(surface, []), rules=[s["rule"] for s in reading["steps"]] if reading else [])
+                        parsed=result["parse"][reapps].get(surface, []), rules=[s["rule"] for s in reading["steps"]] if reading else [],
+                        steps=[[s["rule"], "".join(s["in"]), "".join(s["out"])] for s in reading["steps"]] if reading else [],
+                        writes_deleted=bool(reading) and writes_deleted(reading["steps"]))
             size = (len(cfg["phon"]) + len(cfg["morph"]), len(surface) + len(sig), index)
             if kind == "extra":
                 extras.setdefault("n", 0)
@@ -177,11 +190,11 @@ def run_unit(unit, worker, out, replay=False):
         slow.cancel()
     if os.path.exists(tmp):
         os.remove(tmp)
+    for b in kinds.values():
+        b.update(never_run=b["configs"] - b["done"] - b["timeouts"] - b["crashed"], errors=b["errors"][:10],
+                 examples={k: [i for _, i in v] for k, v in b["examples"].items()})
     with open(path + ".tmp", "w") as f:
-        json.dump(dict(unit=unit, configs=len(cfgs), done=done, timeouts=timeouts, crashed=crashed,
-                       never_run=len(cfgs) - done - timeouts - crashed, seconds=round(spent, 1),
-                       realised=realised, failed=failed, hard=hard, extras=extras, errors=errors[:10], error_configs=len(errors),
-                       examples={k: [i for _, i in v] for k, v in examples.items()}), f)
+        json.dump(dict(kinds, unit=unit, seconds=round(spent, 1)), f)
     os.replace(path + ".tmp", path)
 
 

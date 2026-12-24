@@ -4,8 +4,9 @@ import collections
 import json
 import os
 
-from formulas import formulas
-from report import load
+from diagnose import describe
+from formulas import configs, formulas, grammar_kind
+from report import VIEWS, load
 from run import unit_name
 
 HC = "PhonologicalRules/"
@@ -47,9 +48,8 @@ GROUPS = [
      "When the output offers two overlapping places where the change could have applied, analysis commits to one and "
      "never tries the other. Control: aa>bb left-to-right reads bbb from baa, not from aab; right-to-left the reverse.", HC + "AnalysisRewriteRule.cs:47, IterativePhonologicalPatternRule.cs:29",
      "same code as machine#727, which names simultaneous rules only"),
-    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established. The cells are two insertion rules, one or both adding two sounds, with no deletion; in "
-     "the smallest case the second insertion lands between the first one's two sounds, so this may be machine#739's "
-     "optional node left by an insertion instead of a deletion (not confirmed).", "-", "unknown"),
+    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established. Two subrules of one simultaneous rule over one "
+     "sound (@overlap [one rule]) look like machine#727 or machine#691 by shape; neither is confirmed.", "-", "unknown"),
 ]
 EXTRA = {
     "B650": ("a swap rule skips a match after moving segments across morphs", "generating",
@@ -100,9 +100,18 @@ def main():
     p.add_argument("--out", required=True)
     args = p.parse_args()
     with open(os.path.join(args.out, "diagnosis.json")) as f:
-        records = json.load(f)
-    units, pg = load(args.out), load(args.out, "pg")
-    by_cell = {(r["unit"], r["key"]): (classify(r), r) for r in records}
+        diagnosed = json.load(f)
+    cells = {name: view_groups(args.out, name, kinds, diagnosed) for name, kinds in VIEWS.items()}
+    with open(os.path.join(args.out, "cell-groups.json"), "w") as f:
+        json.dump(cells, f)
+
+
+def view_groups(out, name, kinds, diagnosed):
+    """Files one view's failing cells and writes its groups file."""
+    records = [r for r in diagnosed if grammar_kind(r["config"]) in kinds]
+    units, pg = load(out, kinds=kinds), load(out, "pg", kinds)
+    by_cell = {(r["unit"], r["key"]): r for r in records}
+    unshrunk = 0
     cells, members, assigned = {}, collections.defaultdict(list), {}
     for f in formulas():
         if f["not_writable"]:
@@ -117,21 +126,26 @@ def main():
         elif not u["hard"].get(key):
             group, record = "K679", None
         else:
-            group, record = by_cell[(unit, key)]
+            item, record = u["examples"][key + " !"][0], by_cell.get((unit, key))
+            if not record or (record["word"], record["sig"]) != (item["word"], item["sig"]):
+                # diagnose.py shrank another kind of grammar's word for this cell, so this one is filed as it stands
+                cfg = configs(tuple(f["unit"]))[item["config"]]
+                record = dict(item, config=cfg, grammar=describe(cfg), changes=[], pangloss="not asked for this word",
+                              unit=unit, key=key)
+                unshrunk += 1
+            group = classify(record)
         cells[f["id"]] = "U unexplained" if group == "UNEXPLAINED" else group
         members[group].append((f["id"], record, pg.get(unit, {}).get("failed", {}).get(key, 0)))
         assigned[(unit, key)] = group
-    with open(os.path.join(args.out, "crosscheck.json")) as f:
-        wrong = {(r["unit"], r["key"]): r for r in json.load(f) if r["wrong_generation"]}
+    with open(os.path.join(out, "crosscheck.json")) as f:
+        wrong = {(r["unit"], r["key"]): r for r in json.load(f) if r["wrong_generation"]
+                 and any(i["word"] == r["word"] for i in pg.get(r["unit"], {}).get("examples", {}).get(r["key"], []))}
     for f in formulas():
         if f["not_writable"] or cell_key(f) not in wrong:
             continue
         r, (unit, key) = wrong[cell_key(f)], cell_key(f)
         cells[f["id"]] = "B650"
         members["B650"].append((f["id"], None, pg[unit]["failed"][key]))
-    with open(os.path.join(args.out, "cell-groups.json"), "w") as f:
-        json.dump(cells, f)
-
     lines = ["# Failure groups", "",
              "Machine f444ec0d. A cell is one formula; it is filed under the mechanism of its smallest failing word, so a "
              "cell can hide a second mechanism (machine#628, the expansion aa -> ddd, is inside the C C cells of the "
@@ -139,6 +153,7 @@ def main():
              "machine#630, where synthesis and analysis make the same mistake. Mechanisms come from reading the named code plus the changes listed with "
              "each smallest case; none was confirmed by patching Machine. PanGloss columns: the same words on the same "
              "grammars.", "",
+             f"Counted here: {'every grammar without a two-sound insertion' if 'c2' in kinds else 'one-sound grammars only'}.", "",
              "| group | where | cells | PanGloss reads all | PanGloss misses some | known issue |", "|---|---|---|---|---|---|"]
     table = [(g[0], g[1], g[2], g[3], g[4], g[5]) for g in GROUPS] + [(k, *v) for k, v in EXTRA.items()]
     for key, title, where, _, _, issue in table:
@@ -208,9 +223,11 @@ def main():
               "Read by hand from one case each: K- K- is this harness: it allows Machine three stems, and `pangloss batch` has no such "
               "option. A- SR is an order difference: PanGloss reads root b then M1, Machine M1 then root b, after the swap "
               "moved the prefix."]
-    with open(os.path.join(args.out, "groups.md"), "w") as f:
+    with open(os.path.join(out, "groups.md" if name == "without_j" else "groups-one-sound.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
-    print({k: len(v) for k, v in members.items()}, "pg-only", len(pg_only), "no-meeting", dict(nomeet))
+    print(name, {k: len(v) for k, v in members.items()}, "pg-only", len(pg_only), "no-meeting", dict(nomeet),
+          "unshrunk", unshrunk)
+    return cells
 
 
 if __name__ == "__main__":
