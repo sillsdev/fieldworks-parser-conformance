@@ -1496,3 +1496,75 @@ exceptions:
     affects: engine
     reason: "Cell lenv. The reference gives no parse for this word, a run of three after a left environment whose overlapping matches disagree about a segment. Forward: in the root эффф the rule фф -> вф / [э ф] _ matches at the first and second ф (after э) and at the second and third (after the first ф); applied together they give эввф, and analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for эввф at reference.commit f444ec0d, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R2_lenv|эввф"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "AA"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: X and Y both delete by prDelXY at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "ROOT_q+INNER_q+OUTER_q|A+?+?A"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "CI"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelXY deletes both suffix Y side by side after I, at the end of the word. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "ROOT_s+INNER_s+OUTER_s|C+?I+?"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "d"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelo deletes o twice and prDelClass then deletes the j, all at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "D+A1+A2|d+?+?"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "D"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelE_rtl deletes E (twice with root DD, three times with root DE) and prDelClass then deletes the j. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "DD+E1+E2|D+?+?; DE+E1+E2|D+?+?"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "U"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: K becomes j and prDelClass deletes both j at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "UK+Y3|U+?"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "T"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelClass deletes the root b and the suffix O at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "I3+IT3|+?T"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "W"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelClass deletes the root O and the suffix O at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "I4+IT4b|+?W"
+  - case: edge-cases/deletion-cells-required-slots
+    word: "M"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelClass deletes the root O and the suffix O at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "I5+IT4c|+?M"
+  - case: edge-cases/archiphoneme-environment-surface-input
+    word: "i"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelz_left deletes the root z and the suffix z at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "J4+IT4|i"

@@ -22,6 +22,7 @@
       <PartOfSpeech id="posDel"><Name>Del</Name></PartOfSpeech>
       <PartOfSpeech id="posReq"><Name>Req</Name></PartOfSpeech>
       <PartOfSpeech id="posElse"><Name>Else</Name></PartOfSpeech>
+      <PartOfSpeech id="posOne"><Name>One</Name></PartOfSpeech>
       <PartOfSpeech id="posU"><Name>U</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
@@ -82,6 +83,7 @@
           <Symbol id="nm_I">I</Symbol>
           <Symbol id="nm_K">K</Symbol>
           <Symbol id="nm_X">X</Symbol>
+          <Symbol id="nm_i">i</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="vowelEnv"><Name>vowel_environment</Name><Symbols><Symbol id="vw_yes">+</Symbol><Symbol id="vw_no">-</Symbol></Symbols></SymbolicFeature>
@@ -213,6 +215,7 @@
         <SegmentDefinition id="s_I"><Representations><Representation>I</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_I"/><FeatureValue feature="vowelEnv" symbolValues="vw_yes"/></SegmentDefinition>
         <SegmentDefinition id="s_K"><Representations><Representation>K</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_K"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
         <SegmentDefinition id="s_X"><Representations><Representation>X</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_X"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="s_i"><Representations><Representation>i</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_i"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -458,6 +461,16 @@
             </MorphologicalSubrules>
             <MorphemeId>AFFIX_else</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mIT4" requiredPartsOfSpeech="posOne">
+            <Name>IT4</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="s_mIT4">
+                <MorphologicalInput><PhoneticSequence id="st_mIT4"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_env"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="st_mIT4"/><InsertSegments><PhoneticShape>zi</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IT4</MorphemeId>
+          </MorphologicalRule>
           <MorphologicalRule id="mINNER_u" requiredPartsOfSpeech="posU">
             <Name>INNER_u</Name>
             <MorphologicalSubrules>
@@ -496,6 +509,7 @@
           <AffixTemplate requiredPartsOfSpeech="posDel" final="true"><Name>t_Del</Name><Slot optional="true" morphologicalRules="mAFFIX_del"><Name>AFFIX_delslot</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posReq" final="true"><Name>t_Req</Name><Slot optional="true" morphologicalRules="mAFFIX_req"><Name>AFFIX_reqslot</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posElse" final="true"><Name>t_Else</Name><Slot optional="true" morphologicalRules="mAFFIX_else"><Name>AFFIX_elseslot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posOne" final="true"><Name>t_One</Name><Slot optional="true" morphologicalRules="mIT4"><Name>IT4slot</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posU" final="true"><Name>t_U</Name><Slot optional="true" morphologicalRules="mINNER_u"><Name>INNER_uslot</Name></Slot><Slot optional="true" morphologicalRules="mOUTER_u"><Name>OUTER_uslot</Name></Slot></AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
@@ -592,6 +606,7 @@
           <LexicalEntry id="e_ROOT_del" partOfSpeech="posDel"><Allomorphs><Allomorph id="a_ROOT_del_0"><PhoneticShape>l</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_del</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_ROOT_req" partOfSpeech="posReq"><Allomorphs><Allomorph id="a_ROOT_req_0"><PhoneticShape>r</PhoneticShape><RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="1"><Segment segment="s_u"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments></Allomorph></Allomorphs><MorphemeId>ROOT_req</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_ROOT_else" partOfSpeech="posElse"><Allomorphs><Allomorph id="a_ROOT_else_0"><PhoneticShape>w</PhoneticShape><RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="1"><Segment segment="s_u"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="a_ROOT_else_1"><PhoneticShape>y</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_else</MorphemeId></LexicalEntry>
+          <LexicalEntry id="e_J4" partOfSpeech="posOne"><Allomorphs><Allomorph id="a_J4_0"><PhoneticShape>z</PhoneticShape></Allomorph></Allomorphs><MorphemeId>J4</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_ROOT_u" partOfSpeech="posU"><Allomorphs><Allomorph id="a_ROOT_u_0"><PhoneticShape>I</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_u</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>

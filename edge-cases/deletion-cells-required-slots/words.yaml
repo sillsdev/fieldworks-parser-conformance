@@ -1,0 +1,253 @@
+# What this pins: readings that need a deleted segment restored, or a rewrite undone, beside affix slots, an optional segment or a changed trigger (fpc#293).
+#
+# Ten parts of speech share six rules, four of them deletion rules. A further deletion rule makes a replay take more than five minutes.
+language: DeletionCellsRequiredSlots
+inspired_by:
+  - synthetic deletion rules beside required affix slots (not modeling any real language)
+sources:
+  - https://github.com/sillsdev/fieldworks-parser-conformance/issues/293
+  - https://github.com/sillsdev/PanGloss/issues/1556
+requires: [phonology, morpher-settings]
+words:
+- word: 'AA'
+  note: '[cell deleted-inside] Detector. Each required suffix loses a segment, side by side between the two vowels, so two deletions meet; DelReapps 1 restores both.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'A'
+  note: '[cell deleted-inside] Control. The bare root, with both slots required.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'CI'
+  note: '[cell deleted-at-end] Detector. As cell deleted-inside, with both deleted segments at the end of the word, after I.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'C'
+  note: '[cell deleted-at-end] Control. The bare root.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'd'
+  note: '[cell two-slots] Detector. o deletes before j, or before one o and j, and then j deletes.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'do'
+  note: '[cell two-slots] The same suffixes on the root do.'
+  parses:
+  - signature: 'DA+A1+A2|do+?+?'
+    rules:
+    - mA1
+    - mA2
+    - prDelClass
+    - prDelo
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'dooj'
+  note: '[cell two-slots] Control. The form with no o deleted.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'D'
+  note: '[cell right-to-left] Detector. E deletes before j by a right-to-left rule, then j deletes; two roots give two readings.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'DEEj'
+  note: '[cell right-to-left] Control. The form with no deletion.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'U'
+  note: '[cell changed-trigger] Detector. K becomes j before j, and both j delete.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'Uj'
+  note: '[cell changed-trigger] Control. A j left in the word.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'ex'
+  note: '[cell rewrite-bare-root] Detector. s becomes x after an optional j, so the bare root es surfaces as ex.'
+  parses:
+  - signature: 'AT|ex'
+    rules:
+    - prSX
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+- word: 'es'
+  note: '[cell rewrite-bare-root] Control. The unrewritten root.'
+  expect_fail: true
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form'
+- word: 'VV'
+  note: '[cell delete-bare-root] Detector. E deletes before V after an optional j, so the root VEV surfaces as VV.'
+  parses:
+  - signature: 'ATA|VV'
+    rules:
+    - prDelE_rtl
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+- word: 'VEV'
+  note: '[cell delete-bare-root] Control. The form with no deletion.'
+  expect_fail: true
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form'
+- word: 'T'
+  note: '[cell class-rule-root] Detector. One class rule deletes the root b and the suffix O.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'OT'
+  note: '[cell class-rule-root] Control. The suffix with its O kept.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'W'
+  note: '[cell class-rule-vowels] Detector. The class rule deletes the root O and the suffix O.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'OW'
+  note: '[cell class-rule-vowels] Control. The form with the root O kept.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'M'
+  note: '[cell class-rule-slot] Detector. As cell class-rule-vowels, with another suffix.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+- word: 'OM'
+  note: '[cell class-rule-slot] Control. The form with the root O kept.'
+  expect_fail: true
+  exercises:
+  - 'Affix template slots (obligatory/disjunctive/ordering)'
+variants:
+- name: del-reapps-one
+  morpher:
+    DelReapps: 1
+  words:
+  - word: 'AA'
+    note: '[cell deleted-inside] Detector. Each required suffix loses a segment, side by side between the two vowels, so two deletions meet; DelReapps 1 restores both.'
+    parses:
+    - signature: 'ROOT_q+INNER_q+OUTER_q|A+?+?A'
+      rules:
+      - mINNER_q
+      - mOUTER_q
+      - prDelXY
+  - word: 'A'
+    note: '[cell deleted-inside] Control. The bare root, with both slots required.'
+    expect_fail: true
+  - word: 'CI'
+    note: '[cell deleted-at-end] Detector. As cell deleted-inside, with both deleted segments at the end of the word, after I.'
+    parses:
+    - signature: 'ROOT_s+INNER_s+OUTER_s|C+?I+?'
+      rules:
+      - mINNER_s
+      - mOUTER_s
+      - prDelXY
+  - word: 'C'
+    note: '[cell deleted-at-end] Control. The bare root.'
+    expect_fail: true
+  - word: 'd'
+    note: '[cell two-slots] Detector. o deletes before j, or before one o and j, and then j deletes.'
+    parses:
+    - signature: 'D+A1+A2|d+?+?'
+      rules:
+      - mA1
+      - mA2
+      - prDelClass
+      - prDelo
+  - word: 'do'
+    note: '[cell two-slots] The same suffixes on the root do.'
+    parses:
+    - signature: 'DA+A1+A2|do+?+?'
+      rules:
+      - mA1
+      - mA2
+      - prDelClass
+      - prDelo
+  - word: 'dooj'
+    note: '[cell two-slots] Control. The form with no o deleted.'
+    expect_fail: true
+  - word: 'D'
+    note: '[cell right-to-left] Detector. E deletes before j by a right-to-left rule, then j deletes; two roots give two readings.'
+    parses:
+    - signature: 'DD+E1+E2|D+?+?'
+      rules:
+      - mE1
+      - mE2
+      - prDelClass
+      - prDelE_rtl
+    - signature: 'DE+E1+E2|D+?+?'
+      rules:
+      - mE1
+      - mE2
+      - prDelClass
+      - prDelE_rtl
+  - word: 'DEEj'
+    note: '[cell right-to-left] Control. The form with no deletion.'
+    expect_fail: true
+  - word: 'U'
+    note: '[cell changed-trigger] Detector. K becomes j before j, and both j delete.'
+    parses:
+    - signature: 'UK+Y3|U+?'
+      rules:
+      - mY3
+      - prDelClass
+      - prKj
+  - word: 'Uj'
+    note: '[cell changed-trigger] Control. A j left in the word.'
+    expect_fail: true
+  - word: 'ex'
+    note: '[cell rewrite-bare-root] Detector. s becomes x after an optional j, so the bare root es surfaces as ex.'
+    parses:
+    - signature: 'AT|ex'
+      rules:
+      - prSX
+  - word: 'es'
+    note: '[cell rewrite-bare-root] Control. The unrewritten root.'
+    expect_fail: true
+  - word: 'VV'
+    note: '[cell delete-bare-root] Detector. E deletes before V after an optional j, so the root VEV surfaces as VV.'
+    parses:
+    - signature: 'ATA|VV'
+      rules:
+      - prDelE_rtl
+  - word: 'VEV'
+    note: '[cell delete-bare-root] Control. The form with no deletion.'
+    expect_fail: true
+  - word: 'T'
+    note: '[cell class-rule-root] Detector. One class rule deletes the root b and the suffix O.'
+    parses:
+    - signature: 'I3+IT3|+?T'
+      rules:
+      - mIT3
+      - prDelClass
+  - word: 'OT'
+    note: '[cell class-rule-root] Control. The suffix with its O kept.'
+    expect_fail: true
+  - word: 'W'
+    note: '[cell class-rule-vowels] Detector. The class rule deletes the root O and the suffix O.'
+    parses:
+    - signature: 'I4+IT4b|+?W'
+      rules:
+      - mIT4b
+      - prDelClass
+  - word: 'OW'
+    note: '[cell class-rule-vowels] Control. The form with the root O kept.'
+    expect_fail: true
+  - word: 'M'
+    note: '[cell class-rule-slot] Detector. As cell class-rule-vowels, with another suffix.'
+    parses:
+    - signature: 'I5+IT4c|+?M'
+      rules:
+      - mIT4c
+      - prDelClass
+  - word: 'OM'
+    note: '[cell class-rule-slot] Control. The form with the root O kept.'
+    expect_fail: true

@@ -6,6 +6,7 @@ sources:
   - sillsdev/machine#648 review
   - sillsdev/PanGloss#634
 requires:
+  - morpher-settings
   - phonology
 words:
   - word: mpa
@@ -138,3 +139,118 @@ words:
       rules: []
     exercises:
     - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+  - word: 'i'
+    note: '[cell root-and-suffix] Detector. Rule prDelz_left deletes the root z and the z of the suffix -zi at one place; DelReapps 1 restores both.'
+    expect_fail: true
+    exercises:
+    - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+  - word: 'zi'
+    note: '[cell root-and-suffix] Control. The form with no deletion.'
+    expect_fail: true
+    exercises:
+    - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+variants:
+- name: del-reapps-one
+  morpher:
+    DelReapps: 1
+  words:
+  - word: mpa
+    note: '[cell base] Control. Rule prM fills the archiphoneme N of the prefix N- with m before p, and the root pa, which needs a labial segment on its left, finds it.'
+    parses:
+      - signature: N+PA|[mN][ap][kapt]
+        gloss: N-pa
+        rules:
+          - mrN
+          - prM
+  - word: nta
+    note: '[cell base] Control. Rule prN fills N with n before t, which is not labial, so the root ta cannot follow.'
+    expect_fail: true
+  - word: Nka
+    note: '[cell base] Detector. No rule fills N before k, so N stays in the surface form. The root ka needs a labial segment on its left, and N has no place, so the environment does not hold and the word has no analysis. An engine that lets the underspecified N unify with a labial environment accepts it.'
+    expect_fail: true
+  - word: gb
+    note: '[cell multisymbol] Control. The prefix N- inserts N, rule prN rewrites it as the natural class {m n}, and the root a has no environment, so nothing checks the segment''s place and the word parses.'
+    parses:
+      - signature: N_multisymbol+A_multisymbol|[fgH][dbhj]
+        gloss: N-a
+        rules:
+          - mrN_multisymbol
+          - prN_multisymbol
+  - word: hdb
+    note: '[cell multisymbol] Control. The prefix P- inserts p, which is plainly labial, and the root ka, which needs a labial segment on its left, finds it.'
+    parses:
+      - signature: P_multisymbol+KA_multisymbol|[bh][db][dbhj]
+        gloss: P-ka
+        rules:
+          - mrP_multisymbol
+  - word: fdb
+    note: '[cell multisymbol] Detector. The prefix N- inserts the archiphoneme N, and rule prN rewrites it as the natural class {m n}, whose place is both labial and coronal. The root ka needs a labial segment on its left. A subsumption match requires the segment''s place values to be contained in the labial class, and they are not, so the environment fails and the word has no analysis. An engine that matches by overlap of the place values accepts it.'
+    expect_fail: true
+  - word: 'ses'
+    note: '[cell left-optional] Detector. Rule prCE_left turns c into e after any run of e, none included, so it changes the c of the prefix sc- although no e stands before it.'
+    parses:
+    - signature: 'AFFIX_left+ROOT_left|ses'
+      rules:
+      - mAFFIX_left
+      - prCE_left
+  - word: 's'
+    note: '[cell left-optional] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_left|s'
+      rules: []
+  - word: 'ol'
+    note: '[cell after-deletion] Detector. As cell left-optional, beside a rule that deletes z, so analysis holds an optional z next to the site.'
+    parses:
+    - signature: 'AFFIX_del+ROOT_del|ol'
+      rules:
+      - mAFFIX_del
+      - prQO_left
+  - word: 'l'
+    note: '[cell after-deletion] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_del|l'
+      rules: []
+  - word: 'rvr'
+    note: '[cell allomorph-required] Detector. The only allomorph of the root requires an optional u on its left, which holds where there is none.'
+    parses:
+    - signature: 'AFFIX_req+ROOT_req|rvr'
+      rules:
+      - mAFFIX_req
+  - word: 'rv'
+    note: '[cell allomorph-required] Control. The prefix alone.'
+    expect_fail: true
+  - word: 'wxw'
+    note: '[cell allomorph-earlier] Detector. The first allomorph requires an optional u on its left, so it applies where there is none.'
+    parses:
+    - signature: 'AFFIX_else+ROOT_else|wxw'
+      rules:
+      - mAFFIX_else
+  - word: 'wxy'
+    note: '[cell allomorph-earlier] Detector. The first allomorph always fits, so the second never applies.'
+    expect_fail: true
+  - word: 'wx'
+    note: '[cell allomorph-earlier] Control. The prefix alone.'
+    expect_fail: true
+  - word: 'KKXK'
+    note: '[cell widened-vowels] Detector. Rule prIK_widen turns two vowels of one word into K, each before any run of vowels and then X.'
+    parses:
+    - signature: 'ROOT_u+INNER_u+OUTER_u|KKXK'
+      rules:
+      - mINNER_u
+      - mOUTER_u
+      - prIK_widen
+  - word: 'I'
+    note: '[cell widened-vowels] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_u|I'
+      rules: []
+  - word: 'i'
+    note: '[cell root-and-suffix] Detector. Rule prDelz_left deletes the root z and the z of the suffix -zi at one place; DelReapps 1 restores both.'
+    parses:
+    - signature: 'J4+IT4|i'
+      rules:
+      - mIT4
+      - prDelz_left
+  - word: 'zi'
+    note: '[cell root-and-suffix] Control. The form with no deletion.'
+    expect_fail: true
