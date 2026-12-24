@@ -53,8 +53,6 @@ def cell(formula, units, known):
     if failures:
         if not group or group.startswith("U"):
             status = "failed unexplained"
-        elif group == "STRATUM":
-            status = "failed new cause"
         elif group in SHAPE_ONLY:
             status = "failed like a known issue (by shape)"
         else:

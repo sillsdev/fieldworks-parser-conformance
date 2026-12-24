@@ -18,7 +18,7 @@ GROUPS = [
     ("STRATUM", "compounding rule in a later stratum than the roots", "parsing",
      "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
      "compounds roots from an earlier stratum. FieldWorks writes this with the Strata parser parameter (HCLoader.cs:453).",
-     "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "new cause (no known issue)"),
+     "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "machine#738, filed from this grid"),
     ("INSERT2", "a two-sound insertion beside a deletion rule", "parsing",
      "Undoing the deletion puts an optional segment between the two inserted sounds, and unapplying the insertion marks "
      "two consecutive nodes, so one inserted sound stays required.",
