@@ -5,6 +5,7 @@ import json
 import os
 
 from formulas import formulas
+from report import load
 from run import unit_name
 
 HC = "PhonologicalRules/"
@@ -80,23 +81,13 @@ def cell_key(f):
     return unit_name(tuple(f["unit"])), f"{f['first']} {f['second']} {f['place']}"
 
 
-def load(out, sub):
-    d = os.path.join(out, sub)
-    got = {}
-    for name in os.listdir(d):
-        if name.endswith(".json"):
-            with open(os.path.join(d, name)) as f:
-                got[name[:-5]] = json.load(f)
-    return got
-
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
     args = p.parse_args()
     with open(os.path.join(args.out, "diagnosis.json")) as f:
         records = json.load(f)
-    units, pg = load(args.out, "units"), load(args.out, "pg")
+    units, pg = load(args.out), load(args.out, "pg")
     by_cell = {(r["unit"], r["key"]): (classify(r), r) for r in records}
     cells, members, assigned = {}, collections.defaultdict(list), {}
     for f in formulas():
@@ -127,8 +118,8 @@ def main():
     lines = ["# Failure groups", "",
              "Machine f444ec0d. A cell is one formula; it is filed under the mechanism of its smallest failing word, so a "
              "cell can hide a second mechanism (machine#628, the expansion aa -> ddd, is inside the C C cells of the "
-             "window groups). Not found by this grid: machine#650 and #630, where synthesis and analysis make the same "
-             "mistake. Mechanisms come from reading the named code plus the changes listed with "
+             "window groups). machine#650 is found only where the two engines disagree (B650). Not found by this grid: "
+             "machine#630, where synthesis and analysis make the same mistake. Mechanisms come from reading the named code plus the changes listed with "
              "each smallest case; none was confirmed by patching Machine. PanGloss columns: the same words on the same "
              "grammars.", "",
              "| group | where | cells | PanGloss reads all | PanGloss misses some | known issue |", "|---|---|---|---|---|---|"]

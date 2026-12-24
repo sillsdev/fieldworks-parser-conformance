@@ -2,13 +2,13 @@
 usage: diagnose.py --out DIR --worker PairGrid.dll --pangloss BIN -> DIR/diagnosis.json"""
 import argparse
 import copy
-import glob
 import json
 import os
 import tempfile
 
 from formulas import configs
 from pg import pangloss_parse
+from report import load
 from run import Worker, run_config
 
 
@@ -86,15 +86,13 @@ def main():
     tmpdir = tempfile.mkdtemp()
     probe = Probe(Worker(args.worker), os.path.join(tmpdir, "d.xml"))
     seen = {}
-    for path in sorted(glob.glob(os.path.join(args.out, "units", "*.json"))):
-        with open(path) as f:
-            u = json.load(f)
+    for name, u in sorted(load(args.out).items()):
         cfgs = configs(tuple(u["unit"]))
         for key, items in u["examples"].items():
             if not key.endswith(" !"):
                 continue
             item = items[0]
-            memo = (os.path.basename(path), item["config"], item["word"], item["sig"])
+            memo = (name, item["config"], item["word"], item["sig"])
             if memo not in seen:
                 word, sig = item["word"], item["sig"]
                 cfg = cfgs[item["config"]]
@@ -120,7 +118,7 @@ def main():
                     got = pangloss_parse(args.pangloss, probe.tmp, [word], probe.tmp)
                     rec["pangloss"] = got if isinstance(got, str) else "reads" if sig in (got.get(word) or ()) else "misses"
                 seen[memo] = rec
-            out.append(dict(seen[memo], unit=os.path.basename(path)[:-5], key=key[:-2]))
+            out.append(dict(seen[memo], unit=name, key=key[:-2]))
     probe.worker.close()
     with open(os.path.join(args.out, "diagnosis.json"), "w") as f:
         json.dump(out, f)

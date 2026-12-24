@@ -4,15 +4,35 @@ import collections
 import json
 import os
 
-from formulas import formulas
+from formulas import configs, formulas, units as planned_units
 from run import unit_name
 
 
-def load(out):
+# groups assigned from the grammar's shape, with no control run for the cell
+SHAPE_ONLY = ("META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
+
+
+def excluded_but_realised(all_formulas, units):
+    """Keys some word realised although the formula is declared not writable: the exclusion or meet.py is wrong."""
+    live, excluded = set(), []
+    for f in all_formulas:
+        if f["unit"]:
+            entry = (unit_name(tuple(f["unit"])), f"{f['first']} {f['second']} {f['place']}")
+            if f["not_writable"]:
+                excluded.append(entry)
+            else:
+                live.add(entry)
+    return sorted({(n, k) for n, k in excluded if (n, k) not in live and n in units
+                   and (units[n]["realised"].get(k) or units[n]["failed"].get(k))})
+
+
+def load(out, sub="units"):
+    """The unit files of this formula list; others in the folder (a later branch's) are left alone."""
     units = {}
-    for name in os.listdir(os.path.join(out, "units")):
-        if name.endswith(".json"):
-            with open(os.path.join(out, "units", name)) as f:
+    planned = {unit_name(u) + ".json" for u in planned_units()}
+    for name in os.listdir(os.path.join(out, sub)) if os.path.isdir(os.path.join(out, sub)) else []:
+        if name in planned:
+            with open(os.path.join(out, sub, name)) as f:
                 units[name[:-5]] = json.load(f)
     return units
 
@@ -22,7 +42,7 @@ def cell(formula, units, known):
         return dict(status="not writable", words=0, failures=0, group=formula["not_writable"])
     u = units.get(unit_name(tuple(formula["unit"])))
     if u is None:
-        return dict(status="not finished", words=0, failures=0, group="not run")
+        return dict(status="crashed or not run", words=0, failures=0, group="not run")
     key = f"{formula['first']} {formula['second']} {formula['place']}"
     words, failures = u["realised"].get(key, 0), u["failed"].get(key, 0)
     group = known.get(formula["id"], "")
@@ -35,12 +55,15 @@ def cell(formula, units, known):
             status = "failed unexplained"
         elif group == "STRATUM":
             status = "failed new cause"
-        elif group in ("META", "WINDOW-IT", "SUBRULES"):
-            status = "failed near a known issue"
+        elif group in SHAPE_ONLY:
+            status = "failed like a known issue (by shape)"
         else:
             status = "failed known"
-    elif u["timeouts"] or u["done"] < u["configs"]:
-        status, group = "not finished", f"{u['done']}/{u['configs']} grammars, {u['timeouts']} timed out"
+    elif u["timeouts"] or u["error_configs"] or u["done"] < u["configs"]:
+        # a grammar that crashed, timed out or never ran may hold the failing word, so this is never a pass
+        status = "crashed or not run"
+        group = (f"{u['done']}/{u['configs']} grammars ran; {u['timeouts']} timed out, {u['crashed']} killed the worker, "
+                 f"{u['never_run']} never run; {u['error_configs']} with engine errors")
     elif words:
         status, group = "passed", ""
     else:
@@ -73,12 +96,10 @@ def main():
     if os.path.exists(path):
         with open(path) as f:
             known = json.load(f)
-    pg = {}
-    pg_dir = os.path.join(args.out, "pg")
-    for name in os.listdir(pg_dir) if os.path.isdir(pg_dir) else []:
-        if name.endswith(".json"):
-            with open(os.path.join(pg_dir, name)) as f:
-                pg[name[:-5]] = json.load(f)
+    pg = load(args.out, "pg")
+    wrong = excluded_but_realised(formulas(), units)
+    if wrong:
+        raise SystemExit("words realise formulas declared not writable: " + "; ".join(f"{n} {k}" for n, k in wrong))
     counts = collections.Counter()
     pg_counts = collections.Counter()
     with open(os.path.join(args.out, "grid.tsv"), "w") as f:
@@ -90,8 +111,14 @@ def main():
             pg_counts[f"Machine {c['status']} / PanGloss {reads.split()[0]}"] += 1
             f.write(f"{formula['id']}\t{c['status']}\t{c['words']}\t{c['failures']}\t{c['group']}\t{reads}\n")
     lines = [f"cells {sum(counts.values())}"] + [f"  {k}: {v}" for k, v in sorted(counts.items())]
-    lines.append(f"units run {len(units)}; grammars {sum(u['done'] for u in units.values())}; "
-                 f"timed out {sum(u['timeouts'] for u in units.values())}; with engine errors {sum(u['error_configs'] for u in units.values())}")
+    planned = sum(len(configs(u)) for u in planned_units())
+    total = lambda k: sum(u[k] for u in units.values())
+    tested = sum(v for k, v in counts.items() if k == "passed" or k.startswith("failed"))
+    lines.insert(1, f"  writable: {sum(counts.values()) - counts['not writable']}; of them tested (passed or failed): {tested}")
+    lines.append(f"units run {len(units)} of {len(planned_units())}; grammars planned {planned}: ran {total('done')}, "
+                 f"timed out {total('timeouts')}, killed the worker {total('crashed')}, never run (unit time cap) "
+                 f"{planned - total('done') - total('timeouts') - total('crashed')}; ran with engine errors "
+                 f"{total('error_configs') - total('crashed')}")
     lines.append(f"units with failures where the steps did not meet: {sum(1 for u in units.values() if u['failed'].get('no meeting'))}")
     lines.append(f"units with extra parses: {sum(1 for u in units.values() if u['extras'])}")
     lines.append("cells by Machine status and PanGloss:")

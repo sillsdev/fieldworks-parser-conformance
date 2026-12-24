@@ -1,6 +1,6 @@
 # pair-grid
 
-Lists every way two grammar steps can meet (fpc#295), builds tiny grammars for each, generates every word they make and
+Lists every way two of the listed grammar steps can meet (fpc#295), builds tiny grammars for each from the listed configs, generates every word they make and
 parses each back. A failure is a word generated and not parsed to the same root and affixes; parses that generation does
 not give are counted as `extra`. No answer is written by hand. It is not part of the checks.
 
@@ -9,7 +9,10 @@ not give are counted as `extra`. No answer is written by hand. It is not part of
 - `meet.py`: which meeting places a generated word realised, followed through the rule trace. A cell no word realised is
   `not exercised`.
 - `Program.cs`: generates (the engine's synthesis, as `../generation-truth`) and parses at DeletionReapplications 0, 1 and 4.
-- `run.py`, `report.py`: run all cells (resumable) and write `grid.tsv` and the summary.
+- `run.py`, `report.py`: run all cells (resumable) and write `grid.tsv` and the summary. A cell with a grammar that
+  crashed, timed out, had an engine error or never ran is `crashed or not run`, never `passed`.
+- `raw.py`: every grammar's raw answer is kept in `<dir>/raw` (compressed). After a change to the counting, delete
+  `<dir>/units` and `<dir>/pg` and run `run.py` and `pg.py` again with `--replay`: no engine runs.
 
 - `pg.py`: the same words on the same grammars through PanGloss (`batch`), one file per unit in `<dir>/pg`.
 - `diagnose.py`: shrinks the smallest word that fails at DeletionReapplications 4, per unit and place, to the steps it
@@ -28,6 +31,9 @@ stile run --class normal -- python3 $P/diagnose.py --worker /tmp/pg/PairGrid.dll
 stile run --class normal -- python3 $P/crosscheck.py --worker /tmp/pg/PairGrid.dll --out <dir>
 python3 $P/groups.py --out <dir> && python3 $P/report.py --out <dir>
 ```
+
+`stile run --class ... --` only queues the command on a shared machine; leave it off without stile.
+`python3 -m unittest discover -s scripts -p 'test_pair_grid.py'` checks the counting without .NET.
 
 It cannot find a mistake generation and analysis share, a bug in spelling or grammatical features, or one that needs
 more steps or longer roots (1 to 4 sounds) than it lists.

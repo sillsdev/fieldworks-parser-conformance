@@ -1,6 +1,7 @@
 """Parses the same generated words, on the same grammars, with PanGloss. usage: pg.py --out DIR --worker PairGrid.dll
---pangloss BIN [--jobs 4] [--unit REGEX]. Generation is still Machine's synthesis (the worker, generate only). One
-JSON file per unit goes to DIR/pg; report.py adds the PanGloss columns from them."""
+--pangloss BIN [--jobs 4] [--unit REGEX] [--replay]. Generation is still Machine's synthesis (the worker, generate
+only). One JSON file per unit goes to DIR/pg; report.py adds the PanGloss columns from them. Raw answers go to
+DIR/raw/pangloss, as in run.py."""
 import argparse
 import concurrent.futures
 import json
@@ -9,10 +10,10 @@ import queue
 import re
 import subprocess
 import tempfile
-import time
 
 from formulas import configs, units
 from meet import meetings
+from raw import Raw
 from run import GRAMMAR_SECONDS, UNIT_SECONDS, Worker, unit_name
 from steps import grammar_xml
 
@@ -37,29 +38,48 @@ def pangloss_parse(binary, grammar, words, tmp):
     return got
 
 
-def run_unit(unit, worker, out, binary):
+def run_unit(unit, worker, out, binary, replay=False):
     path = os.path.join(out, "pg", unit_name(unit) + ".json")
     if os.path.exists(path):
         return
-    started = time.time()
+    raw = Raw(os.path.join(out, "raw", "pangloss"), unit_name(unit), replay)
+    spent = 0.0
     cfgs = configs(unit)
     failed, examples, errors = {}, {}, []
     done = unfinished = error_configs = 0
     with tempfile.TemporaryDirectory() as t:
         tmp = os.path.join(t, "g")
         for index, cfg in enumerate(cfgs):
-            left = UNIT_SECONDS - (time.time() - started)
+            left = UNIT_SECONDS - spent
             if left <= 0:
                 break
-            with open(tmp + ".xml", "w") as f:
-                f.write(grammar_xml(cfg))
-            result = worker.ask(tmp + ".xml", min(GRAMMAR_SECONDS, left), generate_only=True)
-            if result is None:
+            xml = grammar_xml(cfg)
+
+            def call():
+                with open(tmp + ".xml", "w") as f:
+                    f.write(xml)
+                result = worker.ask(tmp + ".xml", min(GRAMMAR_SECONDS, left), generate_only=True)
+                if result is None:
+                    return None
+                words = sorted({r["surface"] for r in result["gen"]})
+                got = pangloss_parse(binary, tmp + ".xml", words, tmp) if words else {}
+                if not isinstance(got, str):
+                    got = {w: None if v is None else sorted(v) for w, v in got.items()}
+                return dict(gen=result["gen"], errors=result["errors"], got=got)
+
+            record = raw.ask(xml, call)
+            if record is None:
+                continue
+            spent += record["s"]
+            value = record["value"]
+            if value is None:
                 unfinished += 1
                 continue
-            readings = [r for r in result["gen"]]
-            words = sorted({r["surface"] for r in readings})
-            got = pangloss_parse(binary, tmp + ".xml", words, tmp) if words else {}
+            if value["errors"]:  # generation was partial, so what follows is not the whole grammar
+                error_configs += 1
+                if len(errors) < 5:
+                    errors.append([index, value["errors"][:3]])
+            readings, got = value["gen"], value["got"]
             if isinstance(got, str):
                 error_configs += 1
                 if len(errors) < 5:
@@ -68,8 +88,8 @@ def run_unit(unit, worker, out, binary):
             done += 1
             for reading in readings:
                 parsed = got.get(reading["surface"])
-                if parsed is None:  # capped or timed out: neither read nor missed
-                    unfinished += reading["surface"] in got
+                if parsed is None:  # capped, timed out or no row at all: neither read nor missed
+                    unfinished += 1
                     continue
                 if reading["sig"] in parsed:
                     continue
@@ -82,7 +102,7 @@ def run_unit(unit, worker, out, binary):
                     examples[key] = sorted(examples[key], key=lambda x: x[0])[:3]
     with open(path + ".tmp", "w") as f:
         json.dump(dict(unit=unit, configs=len(cfgs), done=done, unfinished=unfinished, error_configs=error_configs,
-                       errors=errors, failed=failed, seconds=round(time.time() - started, 1),
+                       errors=errors, failed=failed, seconds=round(spent, 1),
                        examples={k: [i for _, i in v] for k, v in examples.items()}), f)
     os.replace(path + ".tmp", path)
 
@@ -94,6 +114,7 @@ def main():
     p.add_argument("--pangloss", required=True)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--unit", default="")
+    p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "pg"), exist_ok=True)
     todo = [u for u in units() if re.search(args.unit, unit_name(u))]
@@ -104,7 +125,7 @@ def main():
     def one(unit):
         w = workers.get()
         try:
-            run_unit(unit, w, args.out, args.pangloss)
+            run_unit(unit, w, args.out, args.pangloss, args.replay)
         finally:
             workers.put(w)
         print(unit_name(unit), flush=True)

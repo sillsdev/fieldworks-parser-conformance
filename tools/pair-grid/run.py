@@ -1,6 +1,8 @@
-"""Runs the grid. usage: run.py --out DIR --worker PairGrid.dll [--jobs 4] [--unit REGEX]
+"""Runs the grid. usage: run.py --out DIR --worker PairGrid.dll [--jobs 4] [--unit REGEX] [--replay]
 
-One JSON file per unit goes to DIR/units; a unit whose file is there is skipped. report.py makes grid.tsv from them."""
+One JSON file per unit goes to DIR/units; a unit whose file is there is skipped. report.py makes grid.tsv from them.
+The engine's raw answers go to DIR/raw/machine; a grammar recorded there is not run again, so after a change to the
+counting, delete DIR/units and run with --replay."""
 import argparse
 import concurrent.futures
 import json
@@ -14,6 +16,7 @@ import time
 
 from formulas import configs, units
 from meet import meetings
+from raw import Raw
 from steps import grammar_xml
 
 GRAMMAR_SECONDS = 30
@@ -63,6 +66,16 @@ def run_config(worker, cfg, path, seconds=GRAMMAR_SECONDS):
     return worker.ask(path, seconds)
 
 
+def recorded_config(raw, worker, cfg, path, seconds):
+    xml = grammar_xml(cfg)
+
+    def call():
+        with open(path, "w") as f:
+            f.write(xml)
+        return worker.ask(path, seconds)
+    return raw.ask(xml, call)
+
+
 def failures_of(result):
     """(kind, reapps, surface, signature, reading or None). kind: missed = generated and not parsed; extra."""
     gen = {}
@@ -84,26 +97,34 @@ def failures_of(result):
                     yield "extra", reapps, s, sig, None
 
 
-def run_unit(unit, worker, out):
+def run_unit(unit, worker, out, replay=False):
     path = os.path.join(out, "units", unit_name(unit) + ".json")
     if os.path.exists(path):
         return
     cfgs = configs(unit)
-    started = time.time()
+    raw = Raw(os.path.join(out, "raw", "machine"), unit_name(unit), replay)
+    spent = 0.0
     realised, failed, hard, errors, examples, extras = {}, {}, {}, [], {}, {}
-    timeouts, done = 0, 0
+    timeouts, done, crashed = 0, 0, 0
     tmp = os.path.join(tempfile.gettempdir(), f"pair-grid-{os.getpid()}-{unit_name(unit)}.xml")
     for index, cfg in enumerate(cfgs):
-        left = UNIT_SECONDS - (time.time() - started)
+        left = UNIT_SECONDS - spent  # engine time, as recorded, so a replay stops where the run did
         if left <= 0:
             break
-        result = run_config(worker, cfg, tmp, min(GRAMMAR_SECONDS, left))
+        record = recorded_config(raw, worker, cfg, tmp, min(GRAMMAR_SECONDS, left))
+        if record is None:
+            continue
+        spent += record["s"]
+        result = record["value"]
         if result is None:
             timeouts += 1
             continue
-        done += 1
         if result["errors"]:
             errors.append([index, result["errors"][:3]])
+        if result["errors"] == ["worker died"]:
+            crashed += 1
+            continue
+        done += 1
         cache = {}
 
         def meet(reading):
@@ -115,7 +136,11 @@ def run_unit(unit, worker, out):
             for first, second, place in meet(reading)[0]:
                 key = f"{first} {second} {place}"
                 realised[key] = realised.get(key, 0) + 1
+        counted = set()
         for kind, reapps, surface, sig, reading in failures_of(result):
+            if (surface, sig, id(reading)) in counted:  # once per word, however many of the passes miss it
+                continue
+            counted.add((surface, sig, id(reading)))
             cured = sig in result["parse"].get("4", {}).get(surface, result["parse"]["1"].get(surface, []))
             item = dict(config=index, reapps=reapps, word=surface, sig=sig, cured_at_4=cured,
                         parsed=result["parse"][reapps].get(surface, []), rules=[s["rule"] for s in reading["steps"]] if reading else [])
@@ -140,7 +165,8 @@ def run_unit(unit, worker, out):
     if os.path.exists(tmp):
         os.remove(tmp)
     with open(path + ".tmp", "w") as f:
-        json.dump(dict(unit=unit, configs=len(cfgs), done=done, timeouts=timeouts, seconds=round(time.time() - started, 1),
+        json.dump(dict(unit=unit, configs=len(cfgs), done=done, timeouts=timeouts, crashed=crashed,
+                       never_run=len(cfgs) - done - timeouts - crashed, seconds=round(spent, 1),
                        realised=realised, failed=failed, hard=hard, extras=extras, errors=errors[:10], error_configs=len(errors),
                        examples={k: [i for _, i in v] for k, v in examples.items()}), f)
     os.replace(path + ".tmp", path)
@@ -152,6 +178,7 @@ def main():
     p.add_argument("--worker", required=True)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--unit", default="")
+    p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "units"), exist_ok=True)
     todo = [u for u in units() if re.search(args.unit, unit_name(u))]
@@ -162,7 +189,7 @@ def main():
     def one(unit):
         w = workers.get()
         try:
-            run_unit(unit, w, args.out)
+            run_unit(unit, w, args.out, args.replay)
         finally:
             workers.put(w)
         print(unit_name(unit), flush=True)

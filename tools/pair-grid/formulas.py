@@ -30,8 +30,6 @@ def why_not(a, b, group, place):
     if place == "beside" and is_morph(a) and is_morph(b):
         return "not distinct: neither step has an environment, so two affixes next to each other are @same"
     if place == "overlap":
-        if a == "D":
-            return "impossible: a deleted sound is skipped by every later match (SynthesisRewriteRule filter)"
         if b == "I":
             return "impossible: insertion adds a sound and touches no existing one"
         if b in ("A", "X", "K"):

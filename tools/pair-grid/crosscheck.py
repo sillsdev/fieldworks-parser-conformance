@@ -3,12 +3,12 @@ intermediate shape. Another surface means the rule did something else inside the
 spelled as a root: HermitCrab generated a wrong word (machine#650).
 usage: crosscheck.py --out DIR --worker PairGrid.dll -> DIR/crosscheck.json"""
 import argparse
-import glob
 import json
 import os
 import tempfile
 
 from formulas import configs
+from report import load
 from run import Worker, run_config
 
 
@@ -30,7 +30,7 @@ def check(worker, cfg, word, sig, tmp):
             return None
         shape, recorded = sounds(last["in"]), sounds(last["out"])
         alone = run_config(worker, dict(cfg, phon=rules, morph=[], roots=[shape], rule_first=False), tmp, 60)
-        return shape, recorded, sorted({g["surface"] for g in alone["gen"]}) if alone else []
+        return shape, recorded, sorted({g["surface"] for g in alone["gen"]}) if alone and not alone["errors"] else []
     return None
 
 
@@ -41,22 +41,20 @@ def main():
     args = p.parse_args()
     worker, tmp = Worker(args.worker), os.path.join(tempfile.mkdtemp(), "c.xml")
     out = []
-    for path in sorted(glob.glob(os.path.join(args.out, "pg", "*.json"))):
-        with open(path) as f:
-            pg = json.load(f)
-        with open(os.path.join(args.out, "units", os.path.basename(path))) as f:
-            machine = json.load(f)
+    machines = load(args.out)
+    for name, pg in sorted(load(args.out, "pg").items()):
+        machine = machines[name]
         cfgs = configs(tuple(pg["unit"]))
         for key, items in pg["examples"].items():
             if key == "no meeting" or machine["failed"].get(key):
                 continue
             item = items[0]
             got = check(worker, cfgs[item["config"]], item["word"], item["sig"], tmp)
-            record = dict(unit=os.path.basename(path)[:-5], key=key, word=item["word"], sig=item["sig"],
+            record = dict(unit=name, key=key, word=item["word"], sig=item["sig"],
                           wrong_generation=False)
             if got:
                 shape, recorded, alone = got
-                record.update(shape=shape, recorded=recorded, alone=alone, wrong_generation=recorded not in alone)
+                record.update(shape=shape, recorded=recorded, alone=alone, wrong_generation=bool(alone) and recorded not in alone)
             out.append(record)
     worker.close()
     with open(os.path.join(args.out, "crosscheck.json"), "w") as f:
