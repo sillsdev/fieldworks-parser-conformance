@@ -58,3 +58,83 @@ words:
       - prN_multisymbol
     exercises:
       - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
+  - word: 'ses'
+    note: '[cell left-optional] Detector. Rule prCE_left turns c into e after any run of e, none included, so it changes the c of the prefix sc- although no e stands before it.'
+    parses:
+    - signature: 'AFFIX_left+ROOT_left|ses'
+      rules:
+      - mAFFIX_left
+      - prCE_left
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: 's'
+    note: '[cell left-optional] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_left|s'
+      rules: []
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: 'ol'
+    note: '[cell after-deletion] Detector. As cell left-optional, beside a rule that deletes z, so analysis holds an optional z next to the site.'
+    parses:
+    - signature: 'AFFIX_del+ROOT_del|ol'
+      rules:
+      - mAFFIX_del
+      - prQO_left
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: 'l'
+    note: '[cell after-deletion] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_del|l'
+      rules: []
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat'
+  - word: 'rvr'
+    note: '[cell allomorph-required] Detector. The only allomorph of the root requires an optional u on its left, which holds where there is none.'
+    parses:
+    - signature: 'AFFIX_req+ROOT_req|rvr'
+      rules:
+      - mAFFIX_req
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment'
+  - word: 'rv'
+    note: '[cell allomorph-required] Control. The prefix alone.'
+    expect_fail: true
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment'
+  - word: 'wxw'
+    note: '[cell allomorph-earlier] Detector. The first allomorph requires an optional u on its left, so it applies where there is none.'
+    parses:
+    - signature: 'AFFIX_else+ROOT_else|wxw'
+      rules:
+      - mAFFIX_else
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment'
+  - word: 'wxy'
+    note: '[cell allomorph-earlier] Detector. The first allomorph always fits, so the second never applies.'
+    expect_fail: true
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment'
+  - word: 'wx'
+    note: '[cell allomorph-earlier] Control. The prefix alone.'
+    expect_fail: true
+    exercises:
+    - 'CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment'
+  - word: 'KKXK'
+    note: '[cell widened-vowels] Detector. Rule prIK_widen turns two vowels of one word into K, each before any run of vowels and then X.'
+    parses:
+    - signature: 'ROOT_u+INNER_u+OUTER_u|KKXK'
+      rules:
+      - mINNER_u
+      - mOUTER_u
+      - prIK_widen
+    exercises:
+    - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+  - word: 'I'
+    note: '[cell widened-vowels] Control. The bare root.'
+    parses:
+    - signature: 'ROOT_u|I'
+      rules: []
+    exercises:
+    - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
