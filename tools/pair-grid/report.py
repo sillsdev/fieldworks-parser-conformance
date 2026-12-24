@@ -26,6 +26,8 @@ def cell(formula, units, known):
     key = f"{formula['first']} {formula['second']} {formula['place']}"
     words, failures = u["realised"].get(key, 0), u["failed"].get(key, 0)
     group = known.get(formula["id"], "")
+    if failures and not u.get("hard", {}).get(key, 0) and not group:
+        group = "K679"
     if failures:
         status = "failed known" if group and not group.startswith("U") else "failed unexplained"
     elif u["timeouts"] or u["done"] < u["configs"]:

@@ -85,9 +85,23 @@ TINY_ROOTS = ["a", "b", "ab", "ba", "aa", "c"]
 
 
 def rewrite(name, d, letter, target, out, left=None, right=None, width=1):
+    if letter == "I":
+        left, right = insertion_env(d, target, left, right)
     lhs = [] if letter == "I" else [target] * width
     rhs = [] if letter == "D" else [out] * width if letter == "C" else [target]
     return dict(kind="rewrite", name=name, dir=d, lhs=lhs, subs=[(rhs, left, right)])
+
+
+def insertion_env(d, inserted, left, right):
+    """An iterative insertion runs for ever (InfiniteLoopException, or a crash right to left) unless its environment
+    is behind the scan and is not the inserted sound, so that is the only shape used; simultaneous takes any."""
+    if d == "M":
+        return left, right
+    env = (left or right) if d == "L" else (right or left)
+    env = env or "#"
+    if env == inserted:
+        env = "c" if inserted == "b" else "b"
+    return (env, None) if d == "L" else (None, env)
 
 
 def produced(letter, target, out):
@@ -166,7 +180,7 @@ def configs(unit):
                 continue
             for w in widths:
                 if a == "I":
-                    subs = [(["a"], l1, r1), (["b"], l2, r2)]
+                    subs = [(["a"], *insertion_env(da, "a", l1, r1)), (["b"], *insertion_env(da, "b", l2, r2))]
                     lhs = []
                 else:
                     lhs = ["a"] * w

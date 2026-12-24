@@ -72,6 +72,8 @@ def failures_of(result):
     for s, sig in gen:
         by_surface.setdefault(s, set()).add(sig)
     for reapps, parsed in result["parse"].items():
+        if reapps == "4":
+            continue
         for (s, sig), readings in gen.items():
             if s in parsed and sig not in parsed[s]:
                 for r in readings:
@@ -88,7 +90,7 @@ def run_unit(unit, worker, out):
         return
     cfgs = configs(unit)
     started = time.time()
-    realised, failed, errors, examples, extras, single = {}, {}, [], {}, {}, {}
+    realised, failed, hard, errors, examples, extras = {}, {}, {}, [], {}, {}
     timeouts, done = 0, 0
     tmp = os.path.join(tempfile.gettempdir(), f"pair-grid-{os.getpid()}-{unit_name(unit)}.xml")
     for index, cfg in enumerate(cfgs):
@@ -114,7 +116,8 @@ def run_unit(unit, worker, out):
                 key = f"{first} {second} {place}"
                 realised[key] = realised.get(key, 0) + 1
         for kind, reapps, surface, sig, reading in failures_of(result):
-            item = dict(config=index, reapps=reapps, word=surface, sig=sig,
+            cured = sig in result["parse"].get("4", {}).get(surface, result["parse"]["1"].get(surface, []))
+            item = dict(config=index, reapps=reapps, word=surface, sig=sig, cured_at_4=cured,
                         parsed=result["parse"][reapps].get(surface, []), rules=[s["rule"] for s in reading["steps"]] if reading else [])
             size = (len(cfg["phon"]) + len(cfg["morph"]), len(surface) + len(sig), index)
             if kind == "extra":
@@ -127,13 +130,18 @@ def run_unit(unit, worker, out):
             keys = [f"{f} {s} {p}" for f, s, p in found] or ["no meeting"]
             for key in keys:
                 failed[key] = failed.get(key, 0) + 1
+                if not cured:
+                    hard[key] = hard.get(key, 0) + 1
+                    key_hard = key + " !"
+                    examples.setdefault(key_hard, []).append((size, item))
+                    examples[key_hard] = sorted(examples[key_hard], key=lambda x: x[0])[:KEEP]
                 examples.setdefault(key, []).append((size, item))
                 examples[key] = sorted(examples[key], key=lambda x: x[0])[:KEEP]
     if os.path.exists(tmp):
         os.remove(tmp)
     with open(path + ".tmp", "w") as f:
         json.dump(dict(unit=unit, configs=len(cfgs), done=done, timeouts=timeouts, seconds=round(time.time() - started, 1),
-                       realised=realised, failed=failed, extras=extras, errors=errors[:10], error_configs=len(errors),
+                       realised=realised, failed=failed, hard=hard, extras=extras, errors=errors[:10], error_configs=len(errors),
                        examples={k: [i for _, i in v] for k, v in examples.items()}), f)
     os.replace(path + ".tmp", path)
 

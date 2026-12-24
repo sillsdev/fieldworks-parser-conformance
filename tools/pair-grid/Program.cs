@@ -67,11 +67,12 @@ void Run(string path, Dictionary<string, object> generated, Dictionary<string, D
     var surfaces = new SortedSet<string>(StringComparer.Ordinal);
     var chains = Chains(new()).ToList();
     foreach (var head in roots)
+        foreach (var headForm in head.Allomorphs)
         foreach (var chain in chains)
         {
             try
             {
-                var w = new Word(head.Allomorphs.First(), new FeatureStruct());
+                var w = new Word(headForm, new FeatureStruct());
                 foreach (var (rule, nh) in chain)
                 {
                     unapply.Invoke(w, new object[] { rule, null });
@@ -86,6 +87,7 @@ void Run(string path, Dictionary<string, object> generated, Dictionary<string, D
                     for (var l = v.CurrentTrace as Link; l != null; l = l.Prev)
                         steps.Add(new { rule = l.Rule, @in = l.In, @out = l.Out, sub = l.Sub });
                     steps.Reverse();
+                    if (surface.Length == 0) continue; // every sound deleted: not a word
                     var reading = new { surface, sig, steps };
                     generated[surface + "\t" + sig + "\t" + JsonSerializer.Serialize(steps)] = reading;
                     surfaces.Add(surface);
@@ -98,12 +100,18 @@ void Run(string path, Dictionary<string, object> generated, Dictionary<string, D
             }
         }
 
-    foreach (int reapps in new[] { 0, 1 })
+    // 4 is not part of the grid: it is run only on words missed at 1, to tell a miss that more deletion
+    // re-applications cure (machine#679) from one they do not.
+    var wanted = new Dictionary<string, HashSet<string>>();
+    foreach (dynamic r in generated.Keys.Select(k => k.Split('\t')))
+        (wanted.TryGetValue((string)r[0], out HashSet<string> set) ? set : wanted[(string)r[0]] = new()).Add((string)r[1]);
+    foreach (int reapps in new[] { 0, 1, 4 })
     {
         var m = new Morpher(new TraceManager(), lang, 1) { DeletionReapplications = reapps, MaxStemCount = 3 };
         var result = parsed[reapps.ToString()] = new();
         foreach (var s in surfaces)
         {
+            if (reapps == 4 && wanted[s].All(sig => parsed["1"].TryGetValue(s, out var got) && got.Contains(sig))) continue;
             try
             {
                 result[s] = m.ParseWord(s).Select(Signature).Distinct().ToList();
