@@ -4,7 +4,7 @@ Pins how an allomorph environment reads a segment an archiphoneme rule filled in
 
 ## Cells
 
-This test case holds 7 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other five are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol for each of the first two cells and one, `cell_environment`, shared by the other five, and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
+This test case holds 8 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other six are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol for each of the first two cells and one, `cell_environment`, shared by the other six, and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -21,7 +21,7 @@ It had no README and no `fieldworks/` witness. Its words.yaml header said: inspi
 
 ## Environment cells (fpc#293)
 
-Five more cells pin readings that a PanGloss build before cdc1413d7 lost or wrongly gave, beside an environment that can match nothing or a segment a rule widened. Each cell has its own part of speech and rule ids, and its own letters except that `allomorph-required` and `allomorph-earlier` share `u`, and its words' notes start with `[cell <name>]`.
+Five of these cells pin readings that a PanGloss build before cdc1413d7 lost or wrongly gave, beside an environment that can match nothing or a segment a rule widened. The sixth, `root-and-suffix`, needs a deletion to apply twice. Each cell has its own part of speech and rule ids, and its own letters except that `allomorph-required` and `allomorph-earlier` share `u` and `root-and-suffix` shares `z` and `prDelz_left` with `after-deletion`, and its words' notes start with `[cell <name>]`.
 
 Admission (rung 3): no word of these shapes was found in an existing test case, and this grammar already pins how an environment reads a segment. A new grammar was not needed.
 
@@ -32,12 +32,13 @@ Admission (rung 3): no word of these shapes was found in an existing test case, 
 | `allomorph-required` | the only allomorph requires an optional u on its left | `rvr` | `rv` |
 | `allomorph-earlier` | the first allomorph requires an optional u, so the second never applies | `wxw`, `wxy` | `wx` |
 | `widened-vowels` | `prIK_widen`: a vowel class becomes K before any run of vowels and then X | `KKXK` | `I` |
+| `root-and-suffix` | `prDelz_left` deletes the root z and the suffix z at one place | `i` | `zi` |
 
 There is no cell for an excluded environment: FieldWorks never writes `ExcludedEnvironments` on a root allomorph.
 
 ### Mutation
 
-Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), which agrees with the reference on all 17 words of this test case.
+Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), which agrees with the reference on the 17 words of the first seven cells.
 
 | Change | Words whose answer changes |
 |---|---|
@@ -47,7 +48,11 @@ Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), 
 | earlier allomorph: u not optional | `wxw`, `wxy` |
 | drop `prIK_widen` | `KKXK` |
 
-Dropping `prDelz_left` changes no word in a correct engine. Keep it: PanGloss before cdc1413d7 lost `ol` only because this rule was there.
+| drop `prDelz_left` (`DelReapps` 1) | `i` |
+
+Dropping `prDelz_left` changes only `i`: `ol` keeps its answer in a correct engine. Keep the rule for `ol` too: PanGloss before cdc1413d7 lost it only because the rule was there.
+
+The last row is the variant `del-reapps-one`. At `DelReapps` 0 the reference misses `i`; `status.yaml` records it under sillsdev/machine#679. PanGloss 5984b7e73 misses `i` at `DelReapps` 1. This cell needs a grammar with one deletion rule: beside others, that build finds the reading.
 
 ### Producibility
 

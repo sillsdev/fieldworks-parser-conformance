@@ -1,0 +1,51 @@
+# deletion-cells-required-slots
+
+Readings that need a deleted segment restored, which a PanGloss engine or speed filter lost or could lose (fpc#293, sillsdev/PanGloss#1556). All forms are invented.
+
+## Admission (rung 4, cost)
+
+No word of these shapes was found in an existing test case. Added to `deletion-cells-template-triggers` with their own letters and rules, the cells that need two deleted triggers to meet made its default run pass 300 seconds (7 seconds before). They are together here instead, and each replay of this test case takes under 30 seconds.
+
+## Filter note
+
+This grammar mixes shapes on purpose, so a PanGloss speed filter that acts only on some grammars may switch itself off for all of it. A word here does not show that the filter keeps the reading.
+
+## Cells
+
+Each cell has its own part of speech. Rules, in order: `K -> j / _ j`; `s -> x / (j) _`; `X, Y -> 0 / [A I] _`; `o -> 0 / _ (o) j`; `E -> 0 / (j) _ [j V]`, right to left; `j, b, O -> 0`.
+
+| Cell | What it needs | Detector | Control |
+|---|---|---|---|
+| `after-vowel` | two required suffixes lose a trigger after the root vowel | `AA` | `A` |
+| `between-vowels` | the same with the suffix vowel between the triggers | `CI` | `C` |
+| `two-slots` | two required suffixes, three deletions | `d`, `do` | `dooj` |
+| `right-to-left` | the same with a right-to-left rule, two roots | `D` | `DEEj` |
+| `changed-trigger` | a segment changes into the deleted trigger | `U` | `Uj` |
+| `rewrite-bare-root` | a rewrite after an optional segment, no affix | `ex` | `es` |
+| `delete-bare-root` | a deletion after an optional segment, no affix | `VV` | `VEV` |
+| `class-rule-root` | a class rule deletes a root consonant and a suffix vowel | `T` | `OT` |
+| `class-rule-vowels` | a class rule deletes a root vowel and a suffix vowel | `W` | `OW` |
+| `class-rule-slot` | the same with another suffix | `M` | `OM` |
+
+## Expected results
+
+At `DelReapps` 0 the reference misses `AA`, `CI`, `d`, `D`, `U`, `T`, `W` and `M`; `status.yaml` records each under sillsdev/machine#679. At `DelReapps` 1 (variant `del-reapps-one`) it gives every reading `tools/generation-truth` generates.
+
+PanGloss 5984b7e73 misses `AA`, `CI`, `D` and `U`. The other detectors do not tell that build apart here. PanGloss cdc1413d7 misses `U` at both settings, although the reference finds it at `DelReapps` 1.
+
+## Mutation
+
+Each row drops one rule from the grammar. The first was checked with the reference and the rest with PanGloss cdc1413d7 at `DelReapps` 1, on the words that build gets right (all but `U`).
+
+| Dropped rule | Words whose answer changes |
+|---|---|
+| `K -> j` (reference) | `U` |
+| `s -> x` | `ex`, `es` |
+| delete `X`, `Y` | `AA`, `CI` |
+| delete `o` | `d`, `do` |
+| delete `E` | `D`, `VV`, `VEV` |
+| delete `j`, `b`, `O` | `d`, `do`, `D`, `T`, `W`, `M` |
+
+## Producibility
+
+Suffixes are `+form` affix rules used only in template slots (`LoadFormAffixProcessAllomorph`, `LoadAffixTemplate`); a required slot is a slot that is not optional (`LoadAffixTemplate`); the rules are ordinary rewrite and deletion rules (`LoadRewriteRule`), with segment classes and an optional segment as an iteration context (`LoadPatternNode`). There is no witness.
