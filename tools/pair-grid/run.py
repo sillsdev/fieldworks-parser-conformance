@@ -109,8 +109,9 @@ def failures_of(result):
 
 
 def writes_deleted(steps):
-    """A rule that rewrites a deleted node is wrong in synthesis (machine#691)."""
-    return any(len(s["in"]) == len(s["out"]) and any(a.startswith("~") and a != b for a, b in zip(s["in"], s["out"]))
+    """A phonological rule that rewrites a deleted node is wrong in synthesis (machine#691)."""
+    return any(s["rule"].startswith("P") and len(s["in"]) == len(s["out"])
+               and any(a.startswith("~") and a != b for a, b in zip(s["in"], s["out"]))
                for s in steps)
 
 

@@ -14,7 +14,7 @@ VIEWS = {"without_j": ("one", "c2"), "one_sound": ("one",)}
 
 
 # groups assigned from the grammar's shape, with no control run for the cell
-SHAPE_ONLY = ("STRATUM", "INSERT2", "META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
+SHAPE_ONLY = ("STRATUM", "INSERT2", "META", "META-DEL", "META-CHG", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
 
 
 def excluded_but_realised(all_formulas, units):
@@ -35,7 +35,7 @@ def excluded_but_realised(all_formulas, units):
 def merge(u, kinds):
     """One unit file's counts over the chosen kinds of grammar, with the smallest examples of them."""
     parts = [u[k] for k in kinds]
-    out = dict(unit=u["unit"], seconds=u["seconds"])
+    out = dict(unit=u["unit"], seconds=u["seconds"], has_c2=bool(u.get("c2", {}).get("configs")))
     for field, value in parts[0].items():
         values = [p[field] for p in parts]
         if isinstance(value, int):
@@ -76,6 +76,8 @@ def cell(formula, units, known, everything=None):
         return dict(status="not writable", words=0, failures=0, group=formula["not_writable"])
     u = units.get(unit_name(tuple(formula["unit"])))
     if u is not None and not u.get("configs", 1):  # no grammar of this view has the step, proof or no proof
+        if u.get("has_c2"):
+            return dict(status="only with a two-sound change", words=0, failures=0, group="only grammars with a two-sound change have this step")
         return dict(status="won't fix", words=0, failures=0, group="only grammars with a two-sound insertion have this step")
     if formula.get("verdict"):
         status, reason = formula["verdict"]

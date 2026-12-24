@@ -7,7 +7,11 @@ from steps import STEPS
 
 PLACES = ["same", "inside", "beside", "overlap"]
 # one rule, two subrules (LoadRewriteRule: one StrucDesc shared by every RightHandSide)
-ONE_RULE = [("D", "D"), ("D", "C"), ("C", "D"), ("C", "C"), ("I", "I"), ("J", "J")]
+ONE_RULE = [
+    ("D", "D"), ("D", "C"), ("C", "D"), ("C", "C"), ("I", "I"), ("J", "J"),
+    ("E", "E"), ("E", "D"), ("D", "E"), ("E", "C"), ("C", "E"),
+    ("M", "M"), ("M", "C"), ("C", "M"),
+]
 STEM_ROOTS, PLAIN_ROOTS = ["a", "ab"], ["b", "ba"]
 
 
@@ -78,10 +82,12 @@ def verdict(a, b, db, da, group, place):
         if group == "two" and b == "S" and inserts(a):
             return gone, "the swap's two sounds are neighbours when it applies, inserted ones included"
         if group == "two" and a == "A" and b == "S" and db == "R":
-            return gone, ("only a morpheme boundary can lie between the swapped sounds, and right-to-left metathesis "
-                          "moves it outside them")
+            return gone, ("in Machine's SynthesisMetathesisRuleSpec.ApplyRhs, right-to-left metathesis attaches the "
+                          "morpheme boundary to the later-in-shape group and MoveNodesAfter skips boundaries, moving "
+                          "it outside the swapped sounds (an engine RTL asymmetry, not a definition-level impossibility)")
         if group == "two" and a in ("C", "S") and b in ("C", "D"):
-            return gone, "the first step's two sounds are neighbours, and the second adds no sound that could come between"
+            return gone, ("for equal-length rules in this grid, the first step's two sounds are neighbours and the "
+                          "second adds no sound that could come between (unlike a 1->2 expansion E)")
         if group == "two" and a == "D" and b == "C":
             return "hidden by machine#691", ("the change pairs its output with the deleted sound and leaves its own "
                                              "second sound alone, so the meeting comes out as @overlap")
@@ -99,10 +105,10 @@ KINDS = ("one", "c2", "j")  # grammars are counted apart by the most sounds one 
 
 
 def grammar_kind(cfg):
-    """"j": a rule inserts two sounds (won't fix, machine#727 comment 8035406800); "c2": a rule changes two or more (on
-    hold, real grammars use them); "one": neither."""
-    wide = {"c2" if r["lhs"] else "j" for r in cfg["phon"] if r["kind"] == "rewrite"
-            for rhs, _, _ in r["subs"] if len(rhs) >= 2}
+    """"j": a rule inserts two or more sounds (won't fix, machine#727 comment 8035406800); "c2": a rule maps two or
+    more sounds to two or more (on hold, real grammars use them); "one": neither (includes 1->2 expand and 2->1 merge)."""
+    wide = {"j" if not r["lhs"] else "c2" for r in cfg["phon"] if r["kind"] == "rewrite"
+            for rhs, _, _ in r["subs"] if len(rhs) >= 2 and (not r["lhs"] or len(r["lhs"]) >= 2)}
     return "j" if "j" in wide else "c2" if wide else "one"
 
 
@@ -156,6 +162,10 @@ TINY_ROOTS = ["a", "b", "ab", "ba", "aa", "c"]
 def rewrite(name, d, letter, target, out, left=None, right=None, width=1):
     if inserts(letter):
         left, right = insertion_env(d, target, left, right)
+    if letter == "E":
+        return dict(kind="rewrite", name=name, dir=d, lhs=[target], subs=[(list(out), left, right)])
+    if letter == "M":
+        return dict(kind="rewrite", name=name, dir=d, lhs=list(target), subs=[([out], left, right)])
     lhs = [] if inserts(letter) else [target] * width
     rhs = ([] if letter == "D" else [out] * width if letter == "C" else
            [target] * STEPS[letter]["widths"][0] if inserts(letter) else [target])
@@ -209,9 +219,100 @@ def pair_specs(a, b):
     return specs
 
 
+def em_targets(letter):
+    """(target, out) variants for E (gemination + breaking) and M (identical + distinct pair)."""
+    if letter == "E":
+        return [("a", "dd"), ("a", "db"), ("b", "dd")]
+    return [("aa", "d"), ("ab", "d")]
+
+
+def em_pair_specs(a, b):
+    """Lean (target, out, left, right) x 2 specs when E or M is one of two rewrite steps; a is applied first."""
+    def default_variants(letter):
+        if letter == "E":
+            return [("a", "dd"), ("a", "db")]
+        if letter == "M":
+            return [("aa", "d"), ("ab", "d")]
+        if letter == "C":
+            return [("a", "d"), ("b", "d")]
+        return [("a", "d")] if letter != "D" else [("a", None)]
+
+    base_envs = [
+        ((None, None), (None, None)),
+        ((None, None), ("a", None)),
+        ((None, None), (None, "a")),
+        (("b", None), (None, None)),
+        ((None, "b"), (None, None)),
+        ((None, "#"), (None, "#")),
+    ]
+    specs = []
+    for (t1, o1) in default_variants(a):
+        for (t2, o2) in default_variants(b):
+            for (l1, r1), (l2, r2) in base_envs:
+                specs.append(((t1, o1, l1, r1), (t2, o2, l2, r2)))
+    # cross-step feeding & inside cases
+    if a == "E":
+        if b == "E":
+            specs += [(("a", "dd", None, None), ("d", "bb", None, None)),
+                      (("a", "db", None, None), ("d", "cc", None, None))]
+        elif b == "M":
+            specs += [(("a", "dd", None, None), ("dd", "c", None, None)),
+                      (("a", "db", None, None), ("db", "c", None, None)),
+                      (("a", "db", None, None), ("bb", "c", None, None))]
+        elif b == "C":
+            specs += [(("a", "dd", None, None), ("d", "c", None, None)),
+                      (("a", "db", None, None), ("d", "c", None, "b"))]
+        elif b == "D":
+            specs += [(("a", "dd", None, None), ("d", None, None, None)),
+                      (("a", "db", None, None), ("d", None, None, "b"))]
+        elif inserts(b):
+            specs += [(("a", "dd", None, None), ("c", None, "d", None)),
+                      (("a", "dd", None, None), ("c", None, None, "d")),
+                      (("a", "db", None, None), ("c", None, "d", None)),
+                      (("a", "db", None, None), ("c", None, None, "b"))]
+    elif a == "M":
+        if b == "E":
+            specs += [(("aa", "d", None, None), ("d", "bb", None, None)),
+                      (("ab", "d", None, None), ("d", "bb", None, None)),
+                      (("ab", "d", None, None), ("d", "bc", None, None))]
+        elif b == "M":
+            specs += [(("aa", "d", None, None), ("db", "c", None, None)),
+                      (("ab", "d", None, None), ("da", "c", None, None))]
+        elif b == "C":
+            specs += [(("aa", "d", None, None), ("d", "c", None, None)),
+                      (("ab", "d", None, None), ("d", "c", None, None)),
+                      (("ab", "d", None, None), ("b", "c", "d", None))]
+        elif b == "D":
+            specs += [(("aa", "d", None, None), ("d", None, None, None)),
+                      (("ab", "d", None, None), ("d", None, None, None)),
+                      (("ab", "d", None, None), ("b", None, "d", None))]
+        elif inserts(b):
+            specs += [(("aa", "d", None, None), ("c", None, "d", None)),
+                      (("ab", "d", None, None), ("c", None, None, "d"))]
+    else:
+        if a == "D" and b == "M":
+            specs += [(("c", None, None, None), ("ab", "d", None, None)),
+                      (("c", None, None, None), ("aa", "d", None, None))]
+        elif a == "C" and b == "E":
+            specs += [(("a", "b", None, None), ("b", "dd", None, None)),
+                      (("a", "b", None, None), ("b", "dc", None, None))]
+        elif a == "C" and b == "M":
+            specs += [(("a", "b", None, None), ("bb", "d", None, None)),
+                      (("a", "d", None, None), ("db", "c", None, None))]
+        elif inserts(a) and b == "E":
+            specs += [(("a", None, None, "b"), ("a", "dd", None, None)),
+                      (("b", None, "a", None), ("b", "dd", None, None))]
+        elif inserts(a) and b == "M":
+            specs += [(("a", None, None, "b"), ("ab", "d", None, None)),
+                      (("a", None, "a", None), ("aa", "d", None, None))]
+    return specs
+
+
 def rule_vs_morph(letter, shape_count):
     """(target, out, left, right) for the rule beside a morphological step."""
     envs = [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")]
+    if letter in ("E", "M"):
+        return [(t, o, l, r) for t, o in em_targets(letter) for l, r in envs]
     return [(t, o, l, r) for t in "ab" for o in (["d"] if letter != "C" else ["d", "b" if t == "a" else "a"]) for l, r in envs]
 
 
@@ -249,6 +350,10 @@ def configs(unit):
         else:
             envs = [(None, None), ("b", None), (None, "b"), ("a", None), (None, "a"), ("#", None), (None, "#")]
             for l, r in envs:
+                if a in ("E", "M"):
+                    for t, o in em_targets(a):
+                        add([rewrite("P1", da, a, t, o, l, r)], steps=["P1"])
+                    continue
                 if a != "C":
                     add([rewrite("P1", da, a, "a", None, l, r)], steps=["P1"])
                     continue
@@ -259,7 +364,9 @@ def configs(unit):
                     add([dict(kind="rewrite", name="P1", dir=da, lhs=list(lhs), subs=[(list(rhs), l, r)])], steps=["P1"])
     elif group == "one":
         envs = [("b", None), (None, "b"), ("a", None), (None, "a"), (None, "#"), ("#", None), ("b", "a"), ("a", "c"), (None, None)]
-        widths = [1, 2] if "C" in (a, b) else [1]
+        if "E" in (a, b) or "M" in (a, b):
+            envs = [("b", None), (None, "b"), ("a", None), (None, "a"), (None, "#"), ("#", None), (None, None)]
+        widths = [2] if "M" in (a, b) else [1] if "E" in (a, b) else ([1, 2] if "C" in (a, b) else [1])
         for (l1, r1), (l2, r2) in itertools.permutations(envs, 2):
             if (l1, r1) == (None, None):  # an unconditioned first subrule leaves the second nothing
                 continue
@@ -268,6 +375,15 @@ def configs(unit):
                     n = sa["widths"][0]
                     subs = [(["a"] * n, *insertion_env(da, "a", l1, r1)), (["b"] * n, *insertion_env(da, "b", l2, r2))]
                     lhs = []
+                elif "M" in (a, b):
+                    lhs = ["a", "a"]
+                    sub_rhs = lambda x, second: ["d"] if (x == "M" and not second) else ["c"] if x == "M" else ["b", "b"]
+                    subs = [(sub_rhs(a, False), l1, r1), (sub_rhs(b, True), l2, r2)]
+                elif "E" in (a, b):
+                    lhs = ["a"]
+                    sub_rhs = lambda x, second: ([] if x == "D" else (["d", "b"] if second else ["d", "d"]) if x == "E"
+                                                 else ["b"] if second else ["d"])
+                    subs = [(sub_rhs(a, False), l1, r1), (sub_rhs(b, True), l2, r2)]
                 else:
                     lhs = ["a"] * w
                     subs = [([] if x == "D" else [o] * w, l, r) for x, o, l, r in [(a, "d", l1, r1), (b, "b" if b == "C" else "d", l2, r2)]]
@@ -295,16 +411,30 @@ def configs(unit):
             add([swap("P1", da, p1), swap("P2", db, p2)], steps=["P1", "P2"])
     elif a == "S" or b == "S":
         other, od = (b, db) if a == "S" else (a, da)
-        specs = [(t, o, l, r) for t in "abc" for o in ["d"] for l, r in
-                 [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")] if not (o == t)]
-        if other == "C":
-            specs += [("a", "b", None, None), ("b", "a", None, None), ("c", "a", None, None)]
-        for pair in STEPS["S"]["pairs"][:3]:
-            for t, o, l, r in specs:
-                for w in STEPS[other]["widths"]:
-                    rules = [swap("P1", da, pair), rewrite("P2", od, other, t, o, l, r, w)] if a == "S" else \
-                            [rewrite("P1", od, other, t, o, l, r, w), swap("P2", db, pair)]
+        if other in ("E", "M"):
+            specs = [(t, o, l, r) for t, o in em_targets(other) for l, r in
+                     [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")]]
+            for pair in STEPS["S"]["pairs"][:3]:
+                for t, o, l, r in specs:
+                    rules = [swap("P1", da, pair), rewrite("P2", od, other, t, o, l, r)] if a == "S" else \
+                            [rewrite("P1", od, other, t, o, l, r), swap("P2", db, pair)]
                     add(rules, steps=["P1", "P2"])
+        else:
+            specs = [(t, o, l, r) for t in "abc" for o in ["d"] for l, r in
+                     [(None, None), ("a", None), (None, "a"), ("b", None), (None, "b"), ("#", None), (None, "#")] if not (o == t)]
+            if other == "C":
+                specs += [("a", "b", None, None), ("b", "a", None, None), ("c", "a", None, None)]
+            for pair in STEPS["S"]["pairs"][:3]:
+                for t, o, l, r in specs:
+                    for w in STEPS[other]["widths"]:
+                        rules = [swap("P1", da, pair), rewrite("P2", od, other, t, o, l, r, w)] if a == "S" else \
+                                [rewrite("P1", od, other, t, o, l, r, w), swap("P2", db, pair)]
+                        add(rules, steps=["P1", "P2"])
+    elif "E" in (a, b) or "M" in (a, b):
+        for (t1, o1, l1, r1), (t2, o2, l2, r2) in em_pair_specs(a, b):
+            for w1 in sa["widths"]:
+                for w2 in sb["widths"]:
+                    add([rewrite("P1", da, a, t1, o1, l1, r1, w1), rewrite("P2", db, b, t2, o2, l2, r2, w2)], steps=["P1", "P2"])
     else:
         for (t1, o1, l1, r1), (t2, o2, l2, r2) in pair_specs(a, b):
             for w1 in sa["widths"]:

@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "pair-grid"))
 
 import formulas  # noqa: E402
+import groups  # noqa: E402
 import meet  # noqa: E402
 import raw  # noqa: E402
 import report  # noqa: E402
@@ -132,8 +133,9 @@ class GrammarKinds(unittest.TestCase):
                    not_writable=None, verdict=None, group="two")
 
     def test_a_grammar_is_counted_by_its_widest_rule(self):
-        for cfg, expected in [(wide("a", "d"), "one"), (wide("aa", ""), "one"), (wide("aa", "dd"), "c2"),
-                              (wide("aa", "ddd"), "c2"), (wide("", "aa"), "j")]:
+        for cfg, expected in [(wide("a", "d"), "one"), (wide("aa", ""), "one"),
+                              (wide("a", "dd"), "one"), (wide("aa", "d"), "one"),
+                              (wide("aa", "dd"), "c2"), (wide("aa", "ddd"), "c2"), (wide("", "aa"), "j")]:
             self.assertEqual(formulas.grammar_kind(cfg), expected, cfg)
 
     def unit(self, **buckets):
@@ -328,6 +330,95 @@ class Records(unittest.TestCase):
             first = raw.engine_id(os.path.join(out, "PairGrid.dll"))
             Path(out, "SIL.Machine.dll").write_text("2")
             self.assertNotEqual(raw.engine_id(os.path.join(out, "PairGrid.dll")), first)
+
+
+class ExpandAndMerge(unittest.TestCase):
+    def test_expand_then_insert_is_inside_and_beside(self):
+        rules = [rewrite("P1", "a", "dd", "L"), rewrite("P2", "", "c", "L", left="d")]
+        steps = [step("P1", "a", ["~a", "d", "d"]), step("P2", ["~a", "d", "d"], ["~a", "d", "c", "d", "c"])]
+        got = realised(rules, steps, ("E", "L", "I", "L", "two"))
+        self.assertIn(("E", "I", "inside"), got)
+        self.assertIn(("E", "I", "beside"), got)
+
+    def test_change_then_expand_is_inside_and_overlap(self):
+        rules = [rewrite("P1", "aa", "bb", "L"), rewrite("P2", "b", "dd", "L")]
+        steps = [step("P1", "aa", "bb"), step("P2", "bb", ["~b", "d", "d", "~b", "d", "d"])]
+        got = realised(rules, steps, ("C", "L", "E", "L", "two"))
+        self.assertIn(("C", "E", "inside"), got)
+        self.assertIn(("C", "E", "overlap"), got)
+
+    def test_swap_then_expand_is_inside_and_overlap(self):
+        rules = [dict(kind="metathesis", name="P1", dir="L", pair=("a", "b")), rewrite("P2", "b", "dd", "L")]
+        steps = [step("P1", "ab", "ba"), step("P2", "ba", ["~b", "d", "d", "a"])]
+        got = realised(rules, steps, ("S", "L", "E", "L", "two"))
+        self.assertIn(("S", "E", "inside"), got)
+        self.assertIn(("S", "E", "overlap"), got)
+
+    def test_delete_then_merge_is_inside(self):
+        rules = [rewrite("P1", "c", "", "L"), rewrite("P2", "ab", "d", "L")]
+        steps = [step("P1", "acb", ["a", "~c", "b"]), step("P2", ["a", "~c", "b"], ["~a", "~c", "~b", "d"])]
+        got = realised(rules, steps, ("D", "L", "M", "L", "two"))
+        self.assertEqual(got, {("D", "M", "inside")})
+
+    def test_narrow_alignment_handles_breaking_and_overlapping_simultaneous_merge(self):
+        e_rule = rewrite("P1", "a", "bb", "L")
+        self.assertEqual(meet.align_narrow(e_rule, ["a", "b"], ["~a", "b", "b", "b"]),
+                         ([0, 3], [1, 2], [0], []))
+        m_rule = rewrite("P1", "aa", "d", "M")
+        self.assertIn(("M", "M", "overlap"),
+                      realised([m_rule], [step("P1", "aaa", ["~a", "~a", "~d", "~a", "d"])], ("M", "M", "M", "M", "self")))
+        self.assertIn(("M", "M", "overlap"),
+                      realised([m_rule], [step("P1", "aaaa", ["~a", "~a", "~d", "~a", "~d", "~a", "d"])], ("M", "M", "M", "M", "self")))
+
+    def test_em_verdicts_and_clarified_reason_texts(self):
+        self.assertEqual(formula_named("EL A- @beside")["verdict"][0], "impossible")
+        self.assertIn("RTL", formula_named("A- SR @inside")["verdict"][1])
+        self.assertIn("equal-length", formula_named("CL CL @inside")["verdict"][1])
+        self.assertIsNone(formula_named("DM MM @inside")["verdict"])
+        self.assertIsNone(formula_named("SL EL @inside")["verdict"])
+        self.assertIsNone(formula_named("CL EL @inside")["verdict"])
+
+    def test_groups_splits_740_from_649(self):
+        swap_rule = dict(kind="metathesis", name="P1", dir="L", pair=("a", "b"))
+        chg_cfg = dict(phon=[swap_rule, rewrite("P2", "a", "d", "L")], morph=[], rule_first=False)
+        del_cfg = dict(phon=[swap_rule, rewrite("P2", "a", "", "L")], morph=[], rule_first=False)
+        ins_cfg = dict(phon=[swap_rule, rewrite("P2", "", "d", "L")], morph=[], rule_first=False)
+        self.assertEqual(groups.classify({"config": chg_cfg}), "META-CHG")
+        self.assertEqual(groups.classify({"config": del_cfg}), "META-DEL")
+        self.assertEqual(groups.classify({"config": ins_cfg}), "META")
+        self.assertIn("META-CHG", report.SHAPE_ONLY)
+
+    def test_writes_deleted_ignores_morphological_steps(self):
+        self.assertFalse(run.writes_deleted([
+            {"rule": "P1", "in": ["a", "a"], "out": ["~a", "~a", "d"]},
+            {"rule": "M1", "in": ["~a", "~a", "d"], "out": ["d", "+", "a"]},
+        ]))
+        self.assertTrue(run.writes_deleted([
+            {"rule": "P2", "in": ["b", "~a", "b"], "out": ["d", "~d", "b"]},
+        ]))
+
+    def test_narrow_blocks_do_not_span_live_segments(self):
+        rules = [rewrite("P1", "", "a", "M"), rewrite("P2", "aa", "d", "M")]
+        steps = [
+            step("P1", "abba", "aaababaaa"),
+            step("P2", "aaababaaa", ["~a", "~a", "~d", "~a", "d", "b", "a", "b", "~a", "~a", "~d", "~a", "d"]),
+        ]
+        got = realised(rules, steps, ("I", "M", "M", "M", "two"))
+        self.assertNotIn(("I", "M", "inside"), got)
+        self.assertIn(("I", "M", "overlap"), got)
+
+    def test_zero_config_non_j_unit_reports_only_with_two_sound_change(self):
+        f = formula_named("CL ML @beside [one rule]")
+        u = dict(configs=0, has_c2=True, done=0, timeouts=0, crashed=0, never_run=0, error_configs=0, realised={}, failed={}, hard={})
+        self.assertEqual(report.cell(f, {"CL_ML_one": u}, {})["status"], "only with a two-sound change")
+
+    def test_groups_separates_iterative_merge_subrules_from_simultaneous_overlap(self):
+        it_cfg = dict(phon=[dict(kind="rewrite", name="P1", dir="L", lhs=["a", "a"],
+                                 subs=[(["d"], None, "a"), (["c"], None, "#")])], morph=[], rule_first=False)
+        sim_cfg = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                  subs=[(["d"], "a", None), (["c"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify({"config": it_cfg}), "SUBRULES")
+        self.assertEqual(groups.classify({"config": sim_cfg}), "UNEXPLAINED")
 
 
 if __name__ == "__main__":
