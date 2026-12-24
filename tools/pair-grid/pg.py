@@ -14,7 +14,7 @@ import tempfile
 from formulas import configs, units
 from meet import meetings
 from raw import Raw, engine_id
-from run import GRAMMAR_SECONDS, UNIT_SECONDS, Worker, unit_name
+from run import GRAMMAR_SECONDS, UNIT_SECONDS, Worker, unit_name, watch
 from steps import grammar_xml
 
 
@@ -87,6 +87,7 @@ def run_unit(unit, worker, out, binary, replay=False):
                     errors.append([index, got])
                 continue
             done += 1
+            slow = watch(unit, index)
             for reading in readings:
                 parsed = got.get(reading["surface"])
                 if parsed is None:  # capped, timed out or no row at all: neither read nor missed
@@ -101,6 +102,7 @@ def run_unit(unit, worker, out, binary, replay=False):
                     size = [len(cfg["phon"]) + len(cfg["morph"]), len(item["word"]) + len(item["sig"]), index]
                     examples.setdefault(key, []).append([size, item])
                     examples[key] = sorted(examples[key], key=lambda x: x[0])[:3]
+            slow.cancel()
     with open(path + ".tmp", "w") as f:
         json.dump(dict(unit=unit, configs=len(cfgs), done=done, unfinished=unfinished, error_configs=error_configs,
                        errors=errors, failed=failed, seconds=round(spent, 1),
@@ -118,7 +120,8 @@ def main():
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "pg"), exist_ok=True)
-    todo = [u for u in units() if re.search(args.unit, unit_name(u))]
+    # stem-name units need both engines at once: stem.py, through run.py
+    todo = [u for u in units() if u[4] != "stem" and re.search(args.unit, unit_name(u))]
     workers = queue.Queue()
     for _ in range(args.jobs):
         workers.put(Worker(args.worker))

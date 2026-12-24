@@ -6,11 +6,16 @@ from steps import STEPS
 
 PLACES = ["same", "inside", "beside", "overlap"]
 # one rule, two subrules (LoadRewriteRule: one StrucDesc shared by every RightHandSide)
-ONE_RULE = [("D", "D"), ("D", "C"), ("C", "D"), ("C", "C"), ("I", "I")]
+ONE_RULE = [("D", "D"), ("D", "C"), ("C", "D"), ("C", "C"), ("I", "I"), ("J", "J")]
+STEM_ROOTS, PLAIN_ROOTS = ["a", "ab"], ["b", "ba"]
+
+
+def inserts(letter):
+    return letter in ("I", "J")
 
 
 def states():
-    return [(letter, d) for letter, s in STEPS.items() for d in s["dirs"]]
+    return [(letter, d) for letter, s in STEPS.items() if s["kind"] != "stem" for d in s["dirs"]]
 
 
 def is_morph(letter):
@@ -30,13 +35,13 @@ def why_not(a, b, group, place):
     if place == "beside" and is_morph(a) and is_morph(b):
         return "not distinct: neither step has an environment, so two affixes next to each other are @same"
     if place == "overlap":
-        if b == "I":
+        if inserts(b):
             return "impossible: insertion adds a sound and touches no existing one"
         if b in ("A", "X", "K"):
             return "impossible: this affix step adds sounds and changes none"
-        if group == "self" and a in ("I", "D"):
+        if group == "self" and (inserts(a) or a == "D"):
             return "impossible: one deletion or insertion rule cannot act twice on one sound"
-        if group == "one" and (a, b) in (("D", "D"), ("I", "I")):
+        if group == "one" and (a, b) in (("D", "D"), ("I", "I"), ("J", "J")):
             return "impossible: subrules are disjunctive, one applies at a position"
     return None
 
@@ -64,11 +69,16 @@ def formulas():
     for letter, d in states():
         if not is_morph(letter):
             add(letter, d, letter, d, "self", (letter, d, letter, d, "self"))
+    # a stem name meets a step as the property of a root: the root's place in the word is the meeting place
+    for letter, d in states():
+        for place in ("head", "nonhead") if letter == "K" else ("on",):
+            out.append(dict(id=f"N- {letter}{d} @{place}", first="N", first_dir="-", second=letter, second_dir=d,
+                            group="stem", place=place, unit=("N", "-", letter, d, "stem"), not_writable=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
         ("S", "*", "*", "not writable: a metathesis rule has no simultaneous direction (LoadMetathesisRule maps it to left to right)"),
         ("D|I|C", "S", "*", "not writable: one rule cannot be both a rewrite and a metathesis (LoadRewriteRule, LoadMetathesisRule)"),
-        ("D", "I", "*", "not writable: subrules of one rule share one StrucDesc, so insertion cannot join deletion or change (LoadRewriteRule)"),
+        ("D", "I|J", "*", "not writable: subrules of one rule share one StrucDesc, so insertion cannot join deletion or change (LoadRewriteRule)"),
     ]:
         out.append(dict(id=f"{a} {b} @{place} [excluded]", first=a, first_dir="", second=b, second_dir="", group="excluded",
                         place=place, unit=None, not_writable=reason))
@@ -83,10 +93,11 @@ TINY_ROOTS = ["a", "b", "ab", "ba", "aa", "c"]
 
 
 def rewrite(name, d, letter, target, out, left=None, right=None, width=1):
-    if letter == "I":
+    if inserts(letter):
         left, right = insertion_env(d, target, left, right)
-    lhs = [] if letter == "I" else [target] * width
-    rhs = [] if letter == "D" else [out] * width if letter == "C" else [target]
+    lhs = [] if inserts(letter) else [target] * width
+    rhs = ([] if letter == "D" else [out] * width if letter == "C" else
+           [target] * STEPS[letter]["widths"][0] if inserts(letter) else [target])
     return dict(kind="rewrite", name=name, dir=d, lhs=lhs, subs=[(rhs, left, right)])
 
 
@@ -104,7 +115,7 @@ def insertion_env(d, inserted, left, right):
 
 def produced(letter, target, out):
     """The sound a rewrite step leaves behind."""
-    return None if letter == "D" else target if letter == "I" else out
+    return None if letter == "D" else target if inserts(letter) else out
 
 
 def swap(name, d, pair):
@@ -155,7 +166,22 @@ def configs(unit):
             seen.add(key)
             out.append(cfg)
 
-    if group == "self":
+    if group == "stem":
+        def stem(phon=(), morph=()):
+            add(phon, [("M0", "suf:b"), *morph], STEM_ROOTS + PLAIN_ROOTS, steps=["M0"])
+            out[-1]["stem"] = STEM_ROOTS
+
+        if sb["kind"] == "morph":
+            for shape in sb["shapes"]:
+                stem(morph=[("M1", shape)])
+        elif b == "S":
+            for pair in sb["pairs"]:
+                stem([swap("P1", db, pair)])
+        else:
+            for t, o, l, r in rule_vs_morph(b, 0):
+                for w in sb["widths"]:
+                    stem([rewrite("P1", db, b, t, o, l, r, w)])
+    elif group == "self":
         if sa["kind"] == "metathesis":
             for pair in sa["pairs"]:
                 add([swap("P1", da, pair)], steps=["P1"])
@@ -177,8 +203,9 @@ def configs(unit):
             if (l1, r1) == (None, None):  # an unconditioned first subrule leaves the second nothing
                 continue
             for w in widths:
-                if a == "I":
-                    subs = [(["a"], *insertion_env(da, "a", l1, r1)), (["b"], *insertion_env(da, "b", l2, r2))]
+                if inserts(a):
+                    n = sa["widths"][0]
+                    subs = [(["a"] * n, *insertion_env(da, "a", l1, r1)), (["b"] * n, *insertion_env(da, "b", l2, r2))]
                     lhs = []
                 else:
                     lhs = ["a"] * w

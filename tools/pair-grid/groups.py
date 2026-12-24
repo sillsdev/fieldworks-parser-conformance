@@ -13,12 +13,21 @@ HC = "PhonologicalRules/"
 # key, title, where it goes wrong, mechanism, code at f444ec0d, known issue; the first matching predicate wins
 GROUPS = [
     ("B691", "a rule rewrites a deleted segment", "generating",
-     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it.",
+     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it. HermitCrab "
+     "generates the wrong word here, so PanGloss is right not to read it.",
      HC + "FeatureSynthesisRewriteSubruleSpec.cs:30-37", "machine#691"),
     ("STRATUM", "compounding rule in a later stratum than the roots", "parsing",
      "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
      "compounds roots from an earlier stratum. FieldWorks writes this with the Strata parser parameter (HCLoader.cs:453).",
-     "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "new cause (no known issue)"),
+     "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "machine#738, filed from this grid"),
+    ("INSERT2", "a two-sound insertion beside a deletion rule", "parsing",
+     "Undoing the deletion puts an optional segment between the two inserted sounds, and unapplying the insertion marks "
+     "two consecutive nodes, so one inserted sound stays required.",
+     HC + "EpenthesisAnalysisRewriteRuleSpec.cs:43-52", "machine#739"),
+    ("N663", "stem name of a compound non-head", "parsing and generating",
+     "A compound non-head's stem names are checked against the whole word's features; generation makes the same check, "
+     "so only the other engine shows it.", "RootAllomorph.cs CheckAllomorphConstraints, Morpher.cs IsWordValid (as the "
+     "issue names them)", "machine#663, ruled a defect"),
     ("META-DEL", "metathesis with a deletion", "parsing",
      "Unapplying the swap edits one window in place, and with restored optional segments it is not the window synthesis swapped.",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#649"),
@@ -38,7 +47,9 @@ GROUPS = [
      "When the output offers two overlapping places where the change could have applied, analysis commits to one and "
      "never tries the other. Control: aa>bb left-to-right reads bbb from baa, not from aab; right-to-left the reverse.", HC + "AnalysisRewriteRule.cs:47, IterativePhonologicalPatternRule.cs:29",
      "same code as machine#727, which names simultaneous rules only"),
-    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established.", "-", "unknown"),
+    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established. The cells are two insertion rules, one or both adding two sounds, with no deletion; in "
+     "the smallest case the second insertion lands between the first one's two sounds, so this may be machine#739's "
+     "optional node left by an insertion instead of a deletion (not confirmed).", "-", "unknown"),
 ]
 EXTRA = {
     "B650": ("a swap rule skips a match after moving segments across morphs", "generating",
@@ -65,6 +76,9 @@ def classify(r):
         return "B691"
     if r["config"]["rule_first"] and any(s.startswith("cmp") for _, s in r["config"]["morph"]):
         return "STRATUM"
+    two = any(p["kind"] != "metathesis" and not p["lhs"] and len(p["subs"][0][0]) == 2 for p in phon)
+    if two and any(p["kind"] != "metathesis" and any(not x[0] for x in p["subs"]) for p in phon):
+        return "INSERT2"
     if meta:
         deletes = any(not x[0] for p in phon if p["kind"] != "metathesis" for x in p["subs"])
         return "META-DEL" if deletes else "META"
@@ -97,7 +111,10 @@ def main():
         u = units.get(unit)
         if not u or not u["failed"].get(key):
             continue
-        if not u["hard"].get(key):
+        if f["group"] == "stem":
+            # only a compound puts a stem-named root beside another root; anything else is not explained
+            group, record = ("N663" if f["second"] == "K" else "UNEXPLAINED"), None
+        elif not u["hard"].get(key):
             group, record = "K679", None
         else:
             group, record = by_cell[(unit, key)]
@@ -130,7 +147,7 @@ def main():
             continue
         reads = sum(not n for _, _, n in m)
         lines.append(f"| {key}: {title} | {where} | {len(m)} | {reads} | {len(m) - reads} | {issue} |")
-    lines += ["", "In B650 HermitCrab is the wrong one, so a PanGloss miss there is the right answer."]
+    lines += ["", "In B691 and B650 HermitCrab generates the wrong word, so a PanGloss miss there is the right answer."]
     for key, title, where, mechanism, code, issue in table:
         lines += ["", f"## {key}: {title}", "", f"- Goes wrong: {where}.", f"- Mechanism: {mechanism}",
                   f"- Code: {code}", f"- Issue: {issue}"]
@@ -141,7 +158,11 @@ def main():
             lines.append("- Probe (roots ab, ba, b; rule 0 -> a), outside the grid: left-to-right loops with no "
                          "environment, _#, _b, a_, _a; right-to-left loops with #_, a_, _a and throws ArgumentException "
                          "with none, NullReferenceException with b_. Simultaneous always works. The grid uses only "
-                         "environments that work, so these are not cells.")
+                         "environments that work, so these are not cells. The exceptions are the engine's, not this tool's: "
+                         "Morpher.ParseWord throws them too. Smallest, right to left, 0 -> a: no environment on root b "
+                         "gives InfiniteLoopException, b_ on root bb gives NullReferenceException; with no environment on "
+                         "roots ab, ba, aa one grammar can throw InfiniteLoopException, ArgumentException (start offset "
+                         "greater than end offset) or NullReferenceException from run to run.")
             continue
         m = members.get(key, [])
         if key == "UNEXPLAINED":
@@ -151,6 +172,11 @@ def main():
         if not m:
             lines.append("- No cells.")
             continue
+        if key == "N663":
+            item = min((i for u in units.values() if u["unit"][4] == "stem" for k, v in u["examples"].items() for i in v),
+                       key=lambda i: (len(i["word"]), i["word"], i["sig"]))
+            lines.append(f"- Smallest case: word `{item['word']}` read as `{item['sig']}` (a stem-named root's second form is "
+                         f"the root + c; M0 assigns the region): PanGloss reads it, Machine does not.")
         if key == "B650":
             r = min(wrong.values(), key=lambda r: (len(r["shape"]), r["unit"]))
             lines.append(f"- Smallest case: unit {r['unit']}: the last rule gets `{r['shape']}` and records "

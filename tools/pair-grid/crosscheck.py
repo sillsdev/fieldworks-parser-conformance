@@ -1,11 +1,14 @@
 """Where Machine passes a cell and PanGloss does not read its words, runs the word's last rule alone on the recorded
 intermediate shape. Another surface means the rule did something else inside the derivation than on the same sounds
 spelled as a root: HermitCrab generated a wrong word (machine#650).
-usage: crosscheck.py --out DIR --worker PairGrid.dll -> DIR/crosscheck.json"""
+usage: crosscheck.py --out DIR --worker PairGrid.dll [--jobs 4] -> DIR/crosscheck.json"""
 import argparse
+import concurrent.futures
 import json
 import os
+import queue
 import tempfile
+import threading
 
 from formulas import configs
 from report import load
@@ -38,25 +41,38 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
+    p.add_argument("--jobs", type=int, default=4)
     args = p.parse_args()
-    worker, tmp = Worker(args.worker), os.path.join(tempfile.mkdtemp(), "c.xml")
-    out = []
+    todo = []
     machines = load(args.out)
     for name, pg in sorted(load(args.out, "pg").items()):
         machine = machines[name]
-        cfgs = configs(tuple(pg["unit"]))
         for key, items in pg["examples"].items():
-            if key == "no meeting" or machine["failed"].get(key):
-                continue
-            item = items[0]
-            got = check(worker, cfgs[item["config"]], item["word"], item["sig"], tmp)
-            record = dict(unit=name, key=key, word=item["word"], sig=item["sig"],
-                          wrong_generation=False)
-            if got:
-                shape, recorded, alone = got
-                record.update(shape=shape, recorded=recorded, alone=alone, wrong_generation=bool(alone) and recorded not in alone)
-            out.append(record)
-    worker.close()
+            if key != "no meeting" and not machine["failed"].get(key):
+                todo.append((name, tuple(pg["unit"]), key, items[0]))
+    workers = queue.Queue()
+    for _ in range(args.jobs):
+        workers.put(Worker(args.worker))
+    tmpdir = tempfile.mkdtemp()
+
+    def one(case):
+        name, unit, key, item = case
+        cfg = configs(unit)[item["config"]]
+        worker = workers.get()
+        try:
+            got = check(worker, cfg, item["word"], item["sig"], os.path.join(tmpdir, f"{name}.{threading.get_ident()}.xml"))
+        finally:
+            workers.put(worker)
+        record = dict(unit=name, key=key, word=item["word"], sig=item["sig"], wrong_generation=False)
+        if got:
+            shape, recorded, alone = got
+            record.update(shape=shape, recorded=recorded, alone=alone, wrong_generation=bool(alone) and recorded not in alone)
+        return record
+
+    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
+        out = list(pool.map(one, todo))
+    while not workers.empty():
+        workers.get().close()
     with open(os.path.join(args.out, "crosscheck.json"), "w") as f:
         json.dump(out, f)
     for r in out:

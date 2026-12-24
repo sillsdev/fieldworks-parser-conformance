@@ -1,7 +1,9 @@
 """The counting of tools/pair-grid: which meetings are credited, which exclusions hold, and when a cell may pass."""
 import gzip
+import itertools
 import json
 import os
+import random
 import sys
 import tempfile
 import unittest
@@ -14,6 +16,7 @@ import meet  # noqa: E402
 import raw  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
+import stem  # noqa: E402
 
 
 def step(rule, before, after):
@@ -53,6 +56,48 @@ class Meetings(unittest.TestCase):
         steps = [step("P1", "bab", ["b", "~a", "b"]), step("P2", ["b", "~a", "b"], ["d", "~d", "b"])]
         self.assertIn(("D", "C", "overlap"), realised(rules, steps, ("D", "L", "C", "L", "two")))
         self.assertIsNone(formulas.why_not("D", "C", "two", "overlap"))
+
+
+def searched_positions(rule, tin, tout):
+    """meet.inserted_positions as it was: every set of positions tried in turn. The oracle, too slow for long words."""
+    extra = len(tout) - len(tin)
+    if rule["kind"] == "metathesis" or rule["lhs"] or extra <= 0:
+        return None
+    sounds = {x for rhs, _, _ in rule["subs"] for x in rhs}
+    best, score = None, -1
+    for added in itertools.combinations([j for j, t in enumerate(tout) if t in sounds], extra):
+        if [t for j, t in enumerate(tout) if j not in added] != tin:
+            continue
+        here = sum(meet.insert_subrule(rule, tin, tout, j, j - sum(1 for k in added if k < j))[1] for j in added)
+        if here > score:
+            best, score = set(added), here
+    return best
+
+
+class Insertions(unittest.TestCase):
+    def test_the_same_positions_as_trying_every_set(self):
+        pick = random.Random(295).choice
+        found = 0
+        for _ in range(4000):
+            tin = [pick(["a", "a", "b", "c", "+", "~a"]) for _ in range(pick(range(7)))]
+            tout = list(tin)
+            for _ in range(pick(range(1, 6))):
+                tout.insert(pick(range(len(tout) + 1)), pick(["a", "a", "b"]))
+            if pick(range(5)) == 0:  # not tin plus the rule's sounds
+                tout[pick(range(len(tout)))] = "c"
+            subs = [(["a"] * pick([1, 2]), pick([None, "a", "b", "#"]), pick([None, "a", "b", "#"]))]
+            if pick([True, False]):
+                subs.append((["b"], pick([None, "a", "#"]), pick([None, "a", "#"])))
+            rule = dict(kind="rewrite", name="P1", dir="M", lhs=[], subs=subs)
+            want = searched_positions(rule, tin, tout)
+            self.assertEqual(meet.inserted_positions(rule, tin, tout), want, (tin, tout, subs))
+            found += want is not None
+        self.assertGreater(found, 1000)
+
+    def test_a_long_word_ends_at_once(self):
+        rule = dict(kind="rewrite", name="P1", dir="M", lhs=[], subs=[(["a"], None, None)])
+        # C(26, 13) sets for the search
+        self.assertEqual(meet.inserted_positions(rule, ["a"] * 13, ["a"] * 26), set(range(13)))
 
 
 class Accounting(unittest.TestCase):
@@ -109,6 +154,71 @@ class Accounting(unittest.TestCase):
         formula = dict(self.formula, first="D", second="D", place="never met")
         u = dict(u, realised={"D D never met": 1})
         self.assertEqual(report.cell(formula, {"DL_DL_two": u}, {})["status"], "crashed or not run")
+
+
+class StemCells(unittest.TestCase):
+    rule_unit = ("N", "-", "D", "L", "stem")
+    unruled = {"surface": "a", "sig": "r.a", "steps": []}
+    ruled = {"surface": "b", "sig": "r.ab", "steps": [{"rule": "P1", "in": ["a", "b"], "out": ["~a", "b"], "sub": 0}]}
+
+    def run_stem(self, readings, machine, pangloss, errors=()):
+        """The stem unit on engines that give these answers for every grammar."""
+        class Fake:
+            dll = __file__  # stands for the engine binary
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    return {"gen": readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, stem.pangloss_parse = stem.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                stem.run_unit(self.rule_unit, Fake(), out, __file__)
+                return report.load(out)["N-_DL_stem"]
+        finally:
+            stem.pangloss_parse = real
+
+    def cell(self, unit):
+        formula = next(f for f in formulas.formulas() if f["id"] == "N- DL @on")
+        return report.cell(formula, {"N-_DL_stem": unit}, {})
+
+    def test_a_word_pangloss_does_not_finish_keeps_the_cell_from_passing(self):
+        answered = self.run_stem([self.ruled], {"b": ["r.ab"]}, {"b": {"r.ab"}})
+        self.assertEqual(self.cell(answered)["status"], "passed")
+        for pangloss in ({"b": None}, {}):
+            unit = self.run_stem([self.ruled], {"b": ["r.ab"]}, pangloss)
+            self.assertEqual(self.cell(unit)["status"], "crashed or not run", pangloss)
+
+    def test_a_rule_step_is_credited_only_to_words_the_rule_applied_to(self):
+        unit = self.run_stem([self.unruled, self.ruled], {"a": ["r.a"], "b": ["r.ab"]}, {"a": {"r.a"}, "b": {"r.ab"}})
+        self.assertEqual(unit["realised"], {"N D on": unit["configs"]})
+        never = self.run_stem([self.unruled], {"a": ["r.a"]}, {"a": {"r.a"}})
+        self.assertEqual(self.cell(never)["status"], "not exercised")
+
+    def test_a_word_whose_parse_throws_is_an_error_and_not_a_miss(self):
+        unit = self.run_stem([self.ruled], {}, {"b": {"r.ab"}}, ["parse b at 1: Exception"])
+        self.assertEqual(unit["failed"], {})
+        self.assertEqual(self.cell(unit)["status"], "crashed or not run")
+
+    def test_the_head_is_credited_only_beside_a_plain_nonhead(self):
+        unit = ("N", "-", "K", "-", "stem")
+        for shape, head_first in (("cmp:head", True), ("cmp:nonhead", False)):
+            cfg = dict(morph=[("M1", shape)])
+            sig = lambda head, nonhead: "+".join(["r." + head, "r." + nonhead][:: 1 if head_first else -1])
+            self.assertEqual(stem.places(sig("a", "b"), cfg, unit, False), ["head"], shape)
+            self.assertEqual(stem.places(sig("b", "a"), cfg, unit, False), ["nonhead"], shape)
+            self.assertEqual(stem.places(sig("a", "a"), cfg, unit, False), ["nonhead"], shape)
+
+
+class Shapes(unittest.TestCase):
+    def test_a_later_stratum_compound_is_filed_by_shape(self):
+        formula = dict(id="x", first="K", second="K", place="same", unit=("K", "-", "K", "-", "two"), not_writable=None)
+        unit = dict(realised={"K K same": 2}, failed={"K K same": 1}, hard={"K K same": 1})
+        cell = report.cell(formula, {"K-_K-_two": unit}, {"x": "STRATUM"})
+        self.assertEqual(cell["status"], "failed like a known issue (by shape)")
 
 
 class Records(unittest.TestCase):

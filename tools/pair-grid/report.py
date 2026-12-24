@@ -9,7 +9,7 @@ from run import unit_name
 
 
 # groups assigned from the grammar's shape, with no control run for the cell
-SHAPE_ONLY = ("META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
+SHAPE_ONLY = ("STRATUM", "INSERT2", "META", "META-DEL", "SUBRULES", "WINDOW-SIM", "WINDOW-IT")
 
 
 def excluded_but_realised(all_formulas, units):
@@ -53,17 +53,16 @@ def cell(formula, units, known):
     if failures:
         if not group or group.startswith("U"):
             status = "failed unexplained"
-        elif group == "STRATUM":
-            status = "failed new cause"
         elif group in SHAPE_ONLY:
             status = "failed like a known issue (by shape)"
         else:
             status = "failed known"
-    elif u["timeouts"] or u["error_configs"] or u["done"] < u["configs"]:
+    elif u["timeouts"] or u["error_configs"] or u.get("unanswered") or u["done"] < u["configs"]:
         # a grammar that crashed, timed out or never ran may hold the failing word, so this is never a pass
         status = "crashed or not run"
         group = (f"{u['done']}/{u['configs']} grammars ran; {u['timeouts']} timed out, {u['crashed']} killed the worker, "
-                 f"{u['never_run']} never run; {u['error_configs']} with engine errors")
+                 f"{u['never_run']} never run; {u['error_configs']} with engine errors, {u.get('unanswered', 0)} with a word "
+                 "PanGloss did not finish")
     elif words:
         status, group = "passed", ""
     else:
