@@ -40,6 +40,12 @@ GROUPS = [
     ("UNEXPLAINED", "not explained", "parsing", "No mechanism established.", "-", "unknown"),
 ]
 EXTRA = {
+    "B650": ("a swap rule skips a match after moving segments across morphs", "generating",
+             "HermitCrab's error, so Machine passes these cells by reading its own wrong word and PanGloss, which makes "
+             "the right one, does not read it: the swap leaves overlapping morph annotations and passes over its own "
+             "later match. Filed from crosscheck.py: the last rule alone on the recorded intermediate shape gives "
+             "another surface.", "not read from the code here; see the issue comment",
+             "machine#650, confirmed: https://github.com/sillsdev/machine/issues/650#issuecomment-8026004209"),
     "K679": ("restoring deleted segments is capped", "parsing",
              "Analysis restores deleted segments only DeletionReapplications times; every failure here parses at 4.",
              HC + "AnalysisRewriteRule.cs:172-184", "machine#679"),
@@ -107,6 +113,14 @@ def main():
         cells[f["id"]] = "U unexplained" if group == "UNEXPLAINED" else group
         members[group].append((f["id"], record, pg.get(unit, {}).get("failed", {}).get(key, 0)))
         assigned[(unit, key)] = group
+    with open(os.path.join(args.out, "crosscheck.json")) as f:
+        wrong = {(r["unit"], r["key"]): r for r in json.load(f) if r["wrong_generation"]}
+    for f in formulas():
+        if f["not_writable"] or cell_key(f) not in wrong:
+            continue
+        r, (unit, key) = wrong[cell_key(f)], cell_key(f)
+        cells[f["id"]] = "B650"
+        members["B650"].append((f["id"], None, pg[unit]["failed"][key]))
     with open(os.path.join(args.out, "cell-groups.json"), "w") as f:
         json.dump(cells, f)
 
@@ -125,6 +139,7 @@ def main():
             continue
         reads = sum(not n for _, _, n in m)
         lines.append(f"| {key}: {title} | {where} | {len(m)} | {reads} | {len(m) - reads} | {issue} |")
+    lines += ["", "In B650 HermitCrab is the wrong one, so a PanGloss miss there is the right answer."]
     for key, title, where, mechanism, code, issue in table:
         lines += ["", f"## {key}: {title}", "", f"- Goes wrong: {where}.", f"- Mechanism: {mechanism}",
                   f"- Code: {code}", f"- Issue: {issue}"]
@@ -145,6 +160,10 @@ def main():
         if not m:
             lines.append("- No cells.")
             continue
+        if key == "B650":
+            r = min(wrong.values(), key=lambda r: (len(r["shape"]), r["unit"]))
+            lines.append(f"- Smallest case: unit {r['unit']}: the last rule gets `{r['shape']}` and records "
+                         f"`{r['recorded']}`; alone on the root `{r['shape']}` it gives `{', '.join(r['alone'])}`.")
         records_here = [r for _, r, _ in m if r]
         if records_here:
             r = min(records_here, key=lambda r: (len(r["config"]["phon"]) + len(r["config"]["morph"]), len(r["grammar"]), len(r["word"])))
@@ -166,11 +185,10 @@ def main():
             continue
         unit, key = cell_key(f)
         n = pg.get(unit, {}).get("failed", {}).get(key, 0)
-        if n and not units.get(unit, {}).get("failed", {}).get(key):
+        if n and not units.get(unit, {}).get("failed", {}).get(key) and (unit, key) not in wrong:
             pg_only.append(f"{f['id']} [{n}]")
     lines += ["", "## Cells Machine passes and PanGloss misses", "", ", ".join(pg_only) or "None.", "",
-              "Read by hand from one case each: IR SL and IM SL (word babaab, root bbb) are real PanGloss misses, no "
-              "reading at all. K- K- is this harness: it allows Machine three stems, and `pangloss batch` has no such "
+              "Read by hand from one case each: K- K- is this harness: it allows Machine three stems, and `pangloss batch` has no such "
               "option. A- SR is an order difference: PanGloss reads root b then M1, Machine M1 then root b, after the swap "
               "moved the prefix."]
     with open(os.path.join(args.out, "groups.md"), "w") as f:

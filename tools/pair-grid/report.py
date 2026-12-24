@@ -26,6 +26,8 @@ def cell(formula, units, known):
     key = f"{formula['first']} {formula['second']} {formula['place']}"
     words, failures = u["realised"].get(key, 0), u["failed"].get(key, 0)
     group = known.get(formula["id"], "")
+    if group == "B650":  # the engines disagree and Machine is the one that is wrong
+        return dict(status="failed known", words=words, failures=failures, group=group)
     if failures and not u.get("hard", {}).get(key, 0) and not group:
         group = "K679"
     if failures:
