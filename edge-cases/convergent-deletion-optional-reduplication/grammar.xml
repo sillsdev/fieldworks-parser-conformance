@@ -46,6 +46,9 @@
       <PartOfSpeech id="pos_wedge">
         <Name>n_wedge</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_copy">
+        <Name>n_copy</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -127,6 +130,7 @@
           <Symbol id="cell_inf">cell inf</Symbol>
           <Symbol id="cell_rd">cell rd</Symbol>
           <Symbol id="cell_wedge">cell wedge</Symbol>
+          <Symbol id="cell_copy">cell copy</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -314,6 +318,13 @@
           <Symbol id="vn_wedge">n</Symbol>
           <Symbol id="va_wedge">a</Symbol>
           <Symbol id="vt_wedge">t</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_copy">
+        <Name>id_copy</Name>
+        <Symbols>
+          <Symbol id="va_copy">a</Symbol>
+          <Symbol id="vt_copy">t</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -827,6 +838,20 @@
           <FeatureValue feature="id_wedge" symbolValues="vt_wedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wedge"/>
         </SegmentDefinition>
+        <SegmentDefinition id="a_copy">
+          <Representations>
+            <Representation>ⴰ</Representation>
+          </Representations>
+          <FeatureValue feature="id_copy" symbolValues="va_copy"/>
+          <FeatureValue feature="cell" symbolValues="cell_copy"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="t_copy">
+          <Representations>
+            <Representation>ⵜ</Representation>
+          </Representations>
+          <FeatureValue feature="id_copy" symbolValues="vt_copy"/>
+          <FeatureValue feature="cell" symbolValues="cell_copy"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -935,6 +960,15 @@
         <Name>Any_wedge</Name>
         <FeatureValue feature="cell" symbolValues="cell_wedge"/>
       </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncAT_copy">
+        <Name>ncAT_copy</Name>
+        <Segment segment="a_copy"/>
+        <Segment segment="t_copy"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncT_copy">
+        <Name>ncT_copy</Name>
+        <Segment segment="t_copy"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -1363,9 +1397,25 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="delT_copy" multipleApplicationOrder="leftToRightIterative">
+        <Name>delT_copy</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="t_copy"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncAT_copy"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -1797,6 +1847,25 @@
             </MorphologicalSubrules>
             <MorphemeId>RED_wedge</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="aff_copy" requiredPartsOfSpeech="pos_copy">
+            <Name>aff_copy</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="aff_s_copy">
+                <MorphologicalInput>
+                  <PhoneticSequence id="x_copy"><SimpleContext naturalClass="ncAT_copy"/></PhoneticSequence>
+                  <PhoneticSequence id="y_copy"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncT_copy"/></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="z_copy"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncT_copy"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="x_copy"/>
+                  <CopyFromInput index="x_copy"/>
+                  <CopyFromInput index="y_copy"/>
+                  <CopyFromInput index="z_copy"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>AFF_copy</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKahta" partOfSpeech="n">
@@ -2164,6 +2233,30 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>NAN_wedge</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_T_copy" partOfSpeech="pos_copy">
+            <Allomorphs>
+              <Allomorph id="a_T_copy">
+                <PhoneticShape>ⵜ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>T_copy</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_TT_copy" partOfSpeech="pos_copy">
+            <Allomorphs>
+              <Allomorph id="a_TT_copy">
+                <PhoneticShape>ⵜⵜ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TT_copy</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_TTT_copy" partOfSpeech="pos_copy">
+            <Allomorphs>
+              <Allomorph id="a_TTT_copy">
+                <PhoneticShape>ⵜⵜⵜ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>TTT_copy</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

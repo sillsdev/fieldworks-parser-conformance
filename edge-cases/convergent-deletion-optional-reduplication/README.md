@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 12 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 13 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -33,6 +33,7 @@ This test case holds 12 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `cmpl` | fpc#265, sillsdev/PanGloss#1247 | control: a compound whose first member begins at a deleted segment (word-initial deletion) | new: `ፐ`, `አ`, `ተ`, `ኢ` |
 | `inf` | fpc#231, sillsdev/PanGloss#1247 | an infix whose inserted segment and right part are both deleted at one place | new: `π`, `α`, `τ`, `ι` |
 | `wedge` | fpc#286 | a whole-root copy read across a segment deleted at a word edge (own section below) | new: `ⲛ`, `ⲁ`, `ⲧ` |
+| `copy` | fpc#286 | a suffix that copies its input around two unbounded runs of a deleted segment (own section below) | new: `ⴰ`, `ⵜ` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
@@ -92,6 +93,29 @@ Mutation (`hc-conformance --propose` at `reference.commit`, one rule dropped fro
 | `delNi_wedge` | `ⲁⲧⲁ`, `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲁ`, `ⲁⲛⲛⲁ`, `ⲛⲁⲧⲁⲛⲁⲧⲁ` | `ⲧⲁⲧⲁ`, `ⲧⲁⲛⲧⲁ` |
 | `delNf_wedge` | `ⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁ`, `ⲁⲛⲛⲁ`, `ⲧⲁⲛⲧⲁⲛ` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ` |
 | `red_wedge` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁⲛⲛⲁ` | `ⲁⲧⲁ`, `ⲧⲁ`, `ⲁ` |
+
+## Cell `copy`: an unbounded run that only re-reads a restored segment (fpc#286)
+
+Admission: rung 3. No suffix here copied its input around two unbounded runs of a segment that a rule deletes. Every earlier word replays unchanged. Need: analysis restores a deleted `ⵜ` and the suffix pattern can read it over and over (sillsdev/PanGloss#1654).
+
+`delT_copy` (`ⵜ -> 0 / [ⴰ ⵜ] _`) follows the suffix `aff_copy`, which takes the stem as X Y Z (Y and Z runs of `ⵜ`) and writes X X Y Z. Roots `ⵜ`, `ⵜⵜ`, `ⵜⵜⵜ`.
+
+Producibility: the suffix is an affix process (`LoadAffixProcessAllomorph`, `HCLoader.cs`); the deletion is `LoadRewriteRule`.
+
+| Word | Label | Reference | `intended` (status.yaml) |
+|---|---|---|---|
+| `ⵜ` | detecting | `TT`, `T` | adds `TTT`, `TTT+AFF` |
+| `ⵜⵜ` | control | no parse | the same |
+
+`tools/generation-truth --max-roots 1 --max-affixes 1` on this grammar gives exactly the `intended` readings, and its round trip finds all four at `DelReapps` 1, 2 and 3. The reference reads no word through `aff_copy` at the default run, so it is listed in `dead-rules-allowed.tsv`. A `DelReapps` 1 variant was not added: a replay of the whole case with it had not finished after 17 CPU minutes.
+
+Mutation (`hc-conformance` at `reference.commit`, this grammar with only the two words, one rule dropped from its stratum list):
+
+| Rule dropped | Setting | Words that change | Words that do not |
+|---|---|---|---|
+| `delT_copy` | default and `DelReapps` 1 | `ⵜ` (loses `TT`), `ⵜⵜ` (parses as `TT`) | none of the cell |
+| `aff_copy` | default | none | `ⵜ`, `ⵜⵜ` |
+| `aff_copy` | `DelReapps` 1 | `ⵜ` (four readings to three, `TTT+AFF` lost) | `ⵜⵜ` |
 
 ## Cells `cmp` and `inf`: parts that read one deletion site
 
