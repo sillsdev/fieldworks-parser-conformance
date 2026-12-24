@@ -47,7 +47,6 @@ Each row is one change to the grammar, checked with PanGloss 0.50.0 (cde13784), 
 | required allomorph: u not optional | `rvr` |
 | earlier allomorph: u not optional | `wxw`, `wxy` |
 | drop `prIK_widen` | `KKXK` |
-
 | drop `prDelz_left` (`DelReapps` 1) | `i` |
 
 Dropping `prDelz_left` changes only `i`: `ol` keeps its answer in a correct engine. Keep the rule for `ol` too: PanGloss before cdc1413d7 lost it only because the rule was there.

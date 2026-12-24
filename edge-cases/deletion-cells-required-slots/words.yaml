@@ -1,4 +1,4 @@
-# What this pins: readings that need a deleted segment restored beside required or optional affix slots, an empty environment or a changed trigger (fpc#293).
+# What this pins: readings that need a deleted segment restored, or a rewrite undone, beside affix slots, an optional segment or a changed trigger (fpc#293).
 #
 # Ten parts of speech share six rules, four of them deletion rules. A further deletion rule makes a replay take more than five minutes.
 language: DeletionCellsRequiredSlots
@@ -10,22 +10,22 @@ sources:
 requires: [phonology, morpher-settings]
 words:
 - word: 'AA'
-  note: '[cell after-vowel] Detector. Both required suffixes lose a trigger after the root vowel, so two deletions meet; DelReapps 1 restores both.'
+  note: '[cell deleted-inside] Detector. Each required suffix loses a segment, side by side between the two vowels, so two deletions meet; DelReapps 1 restores both.'
   expect_fail: true
   exercises:
   - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
 - word: 'A'
-  note: '[cell after-vowel] Control. The bare root, with both slots required.'
+  note: '[cell deleted-inside] Control. The bare root, with both slots required.'
   expect_fail: true
   exercises:
   - 'Affix template slots (obligatory/disjunctive/ordering)'
 - word: 'CI'
-  note: '[cell between-vowels] Detector. As cell after-vowel, with the suffix vowel between the two deleted triggers.'
+  note: '[cell deleted-at-end] Detector. As cell deleted-inside, with both deleted segments at the end of the word, after I.'
   expect_fail: true
   exercises:
   - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
 - word: 'C'
-  note: '[cell between-vowels] Control. The bare root.'
+  note: '[cell deleted-at-end] Control. The bare root.'
   expect_fail: true
   exercises:
   - 'Affix template slots (obligatory/disjunctive/ordering)'
@@ -77,12 +77,12 @@ words:
     rules:
     - prSX
   exercises:
-  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
 - word: 'es'
   note: '[cell rewrite-bare-root] Control. The unrewritten root.'
   expect_fail: true
   exercises:
-  - 'Affix template slots (obligatory/disjunctive/ordering)'
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form'
 - word: 'VV'
   note: '[cell delete-bare-root] Detector. E deletes before V after an optional j, so the root VEV surfaces as VV.'
   parses:
@@ -90,12 +90,12 @@ words:
     rules:
     - prDelE_rtl
   exercises:
-  - 'Affix template slots (obligatory/disjunctive/ordering) > deleted trigger recovered across slots'
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
 - word: 'VEV'
   note: '[cell delete-bare-root] Control. The form with no deletion.'
   expect_fail: true
   exercises:
-  - 'Affix template slots (obligatory/disjunctive/ordering)'
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form'
 - word: 'T'
   note: '[cell class-rule-root] Detector. One class rule deletes the root b and the suffix O.'
   expect_fail: true
@@ -132,7 +132,7 @@ variants:
     DelReapps: 1
   words:
   - word: 'AA'
-    note: '[cell after-vowel] Detector. Both required suffixes lose a trigger after the root vowel, so two deletions meet; DelReapps 1 restores both.'
+    note: '[cell deleted-inside] Detector. Each required suffix loses a segment, side by side between the two vowels, so two deletions meet; DelReapps 1 restores both.'
     parses:
     - signature: 'ROOT_q+INNER_q+OUTER_q|A+?+?A'
       rules:
@@ -140,10 +140,10 @@ variants:
       - mOUTER_q
       - prDelXY
   - word: 'A'
-    note: '[cell after-vowel] Control. The bare root, with both slots required.'
+    note: '[cell deleted-inside] Control. The bare root, with both slots required.'
     expect_fail: true
   - word: 'CI'
-    note: '[cell between-vowels] Detector. As cell after-vowel, with the suffix vowel between the two deleted triggers.'
+    note: '[cell deleted-at-end] Detector. As cell deleted-inside, with both deleted segments at the end of the word, after I.'
     parses:
     - signature: 'ROOT_s+INNER_s+OUTER_s|C+?I+?'
       rules:
@@ -151,7 +151,7 @@ variants:
       - mOUTER_s
       - prDelXY
   - word: 'C'
-    note: '[cell between-vowels] Control. The bare root.'
+    note: '[cell deleted-at-end] Control. The bare root.'
     expect_fail: true
   - word: 'd'
     note: '[cell two-slots] Detector. o deletes before j, or before one o and j, and then j deletes.'

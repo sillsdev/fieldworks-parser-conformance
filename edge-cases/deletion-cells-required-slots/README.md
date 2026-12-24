@@ -1,6 +1,6 @@
 # deletion-cells-required-slots
 
-Readings that need a deleted segment restored, which a PanGloss engine or speed filter lost or could lose (fpc#293, sillsdev/PanGloss#1556). All forms are invented.
+Readings that need a deleted segment restored, or a rewrite undone, beside an optional segment or an affix slot. A PanGloss engine or speed filter lost them or could lose them (fpc#293, sillsdev/PanGloss#1556). All forms are invented.
 
 ## Admission (rung 4, cost)
 
@@ -16,8 +16,8 @@ Each cell has its own part of speech. Rules, in order: `K -> j / _ j`; `s -> x /
 
 | Cell | What it needs | Detector | Control |
 |---|---|---|---|
-| `after-vowel` | two required suffixes lose a trigger after the root vowel | `AA` | `A` |
-| `between-vowels` | the same with the suffix vowel between the triggers | `CI` | `C` |
+| `deleted-inside` | two required suffixes each lose a segment, side by side between two vowels | `AA` | `A` |
+| `deleted-at-end` | the same with both lost segments at the end of the word | `CI` | `C` |
 | `two-slots` | two required suffixes, three deletions | `d`, `do` | `dooj` |
 | `right-to-left` | the same with a right-to-left rule, two roots | `D` | `DEEj` |
 | `changed-trigger` | a segment changes into the deleted trigger | `U` | `Uj` |
@@ -48,4 +48,4 @@ Each row drops one rule from the grammar. The first was checked with the referen
 
 ## Producibility
 
-Suffixes are `+form` affix rules used only in template slots (`LoadFormAffixProcessAllomorph`, `LoadAffixTemplate`); a required slot is a slot that is not optional (`LoadAffixTemplate`); the rules are ordinary rewrite and deletion rules (`LoadRewriteRule`), with segment classes and an optional segment as an iteration context (`LoadPatternNode`). There is no witness.
+Suffixes are `+form` affix rules used only in template slots (`LoadFormAffixProcessAllomorph`, `LoadAffixTemplate`); a required slot is a slot that is not optional (`LoadAffixTemplate`); the rules are ordinary rewrite and deletion rules (`LoadRewriteRule`), with segment classes and an optional segment as an iteration context (`LoadPatternNode`). There is no witness: FieldWorks can write the grammar, but the older HermitCrab in FieldWorks 9.3.10 gives other counts on `AA`, `CI`, `d` and `ex` (`fieldworks-witness-refusals.tsv`).
