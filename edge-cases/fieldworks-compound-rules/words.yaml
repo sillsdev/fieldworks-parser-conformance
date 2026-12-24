@@ -488,7 +488,18 @@ words:
     expect_fail: true
     exercises:
       - "CompoundingRule > recursion"
-
+  - word: ruda
+    note: 'Control: the head root alone.'
+    parses:
+    - signature: "LATEH|ruda"
+      rules: []
+    exercises:
+    - "CompoundingRule"
+  - word: foberuda
+    note: 'Detector: the compound rule is in stratum Late, its roots in the first stratum.'
+    expect_fail: true
+    exercises:
+    - "CompoundingRule > compound rule in a later stratum than its roots"
 variants:
 - name: three-roots
   morpher:
@@ -779,5 +790,13 @@ variants:
     note: C# reference at MaxRoots = 3.
     expect_fail: true
   - word: tabedisibagobago
+    note: C# reference at MaxRoots = 3.
+    expect_fail: true
+  - word: ruda
+    note: C# reference at MaxRoots = 3.
+    parses:
+    - signature: "LATEH|ruda"
+      rules: []
+  - word: foberuda
     note: C# reference at MaxRoots = 3.
     expect_fail: true

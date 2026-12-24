@@ -1616,3 +1616,20 @@ exceptions:
     affects: engine
     reason: "Cell skip, derived by applying the rules by hand, not from generation: pe_skip puts i before each m of root mmm (imimim) and pm_skip swaps each i m, giving mimimi. The reference rebuilds overlapping morph ranges after a swap, so its swap skips the last i m and gives mimiim (sillsdev/machine#650); tools/generation-truth runs the same synthesis code and repeats that. PanGloss 0.50.0 gives these intended answers. The reference reads mimiim as R2_skip. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
     intended: "no parse"
+  - case: edge-cases/fieldworks-compound-rules
+    word: "foberuda"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compound rule crLate is in stratum Late and both roots are in the first stratum: synthesis builds fobe+ruda (tools/generation-truth on a copy cut to the rule and its two roots), and the reference gives no parse. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "LATEN+LATEH|fobe+?ruda"
+  - case: edge-cases/fieldworks-compound-rules
+    word: "foberuda"
+    variant: three-roots
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "The same miss at MaxRoots 3. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "LATEN+LATEH|fobe+?ruda"

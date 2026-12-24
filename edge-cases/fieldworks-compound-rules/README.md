@@ -59,3 +59,14 @@ Mutations, each run with the reference at f444ec0d:
 The rows of this section are from the reference at f444ec0d. `tools/generation-truth` (`--max-roots 3 --max-affixes 2`, a
 copy of the grammar cut to the stems and rules of the three words) generates `tabedisibago` and `tabedisibagohu`. It never
 places an affix between two joins, so it cannot check `tabedisifubago`; the other three-root words were not run.
+
+## A compound rule in a later stratum than its roots (fpc#299, sillsdev/machine#738)
+
+Admission: rung 3. `crLate` is in stratum `Late`; its non-head `fobe` (category LN) and head `ruda` (category LH) are entries of the first stratum (`HCLoader.LoadEndoCompoundingRule`, `CreateStrata`).
+
+| Word | Role | Reference, both runs | `intended` |
+|---|---|---|---|
+| `ruda` | control: the head root alone | `LATEH` | |
+| `foberuda` | detector | no parse | `LATEN+LATEH` |
+
+Mutation, run in the reference (hc-conformance at f444ec0d), words.yaml cut to the detector, while the word was placed: moving `crLate` to the first stratum makes `foberuda` parse. PanGloss 0.50.0, on the same change, keeps the parse of `ruda`.
