@@ -1,0 +1,182 @@
+"""groups.py --out DIR: sorts diagnosis.json by mechanism; writes cell-groups.json (read by report.py) and groups.md."""
+import argparse
+import collections
+import json
+import os
+
+from formulas import formulas
+from run import unit_name
+
+HC = "PhonologicalRules/"
+
+# key, title, where it goes wrong, mechanism, code at f444ec0d, known issue; the first matching predicate wins
+GROUPS = [
+    ("B691", "a rule rewrites a deleted segment", "generating",
+     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it.",
+     HC + "FeatureSynthesisRewriteSubruleSpec.cs:30-37", "machine#691"),
+    ("STRATUM", "compounding rule in a later stratum than the roots", "parsing",
+     "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
+     "compounds roots from an earlier stratum. FieldWorks writes this with the Strata parser parameter (HCLoader.cs:453).",
+     "MorphologicalRules/AnalysisCompoundingRule.cs:69, Morpher.cs:541-550", "new cause (no known issue)"),
+    ("META-DEL", "metathesis with a deletion", "parsing",
+     "Unapplying the swap edits one window in place, and with restored optional segments it is not the window synthesis swapped.",
+     HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#649"),
+    ("META", "metathesis with another swap, change or insertion", "parsing",
+     "Unapplying a swap tries one window and keeps only that result, so when underspecified or optional segments let "
+     "several windows match it can undo the wrong one (or one that synthesis never swapped).",
+     HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39",
+     "same code as machine#649; the trigger without a deletion is not in that issue as far as checked"),
+    ("SUBRULES", "several subrules of one rule", "parsing",
+     "Each subrule is unapplied once, in listed order, so an environment or target that another subrule changed is "
+     "still changed when it is checked.",
+     HC + "AnalysisRewriteRule.cs:146", "machine#701 (mutual deletions); changes and one-way order are wider than it"),
+    ("WINDOW-SIM", "two-segment change, simultaneous", "parsing",
+     "Simultaneous synthesis changes overlapping windows, but analysis of a change unapplies one window at a time and "
+     "skips past it. Control: aa>dd reads dd from aa and dddd from aaaa, not ddd from aaa.", HC + "AnalysisRewriteRule.cs:47, IterativePhonologicalPatternRule.cs:29", "machine#727"),
+    ("WINDOW-IT", "two-segment change, left-to-right or right-to-left", "parsing",
+     "When the output offers two overlapping places where the change could have applied, analysis commits to one and "
+     "never tries the other. Control: aa>bb left-to-right reads bbb from baa, not from aab; right-to-left the reverse.", HC + "AnalysisRewriteRule.cs:47, IterativePhonologicalPatternRule.cs:29",
+     "same code as machine#727, which names simultaneous rules only"),
+    ("UNEXPLAINED", "not explained", "parsing", "No mechanism established.", "-", "unknown"),
+]
+EXTRA = {
+    "K679": ("restoring deleted segments is capped", "parsing",
+             "Analysis restores deleted segments only DeletionReapplications times; every failure here parses at 4.",
+             HC + "AnalysisRewriteRule.cs:172-184", "machine#679"),
+    "CRASH": ("iterative epenthesis loops or throws", "generating",
+              "Synthesis of an insertion rule whose environment the inserted segment satisfies never stops, or throws.",
+              HC + "EpenthesisSynthesisRewriteSubruleSpec.cs:86-92", "not checked against the issue list"),
+}
+
+
+def classify(r):
+    phon = r["config"]["phon"]
+    meta = any(p["kind"] == "metathesis" for p in phon)
+    subs = [s for p in phon for s in [p] if len(p.get("subs", ())) > 1]
+    wide = [p for p in phon if p["kind"] != "metathesis" and len(p["lhs"]) == 2 and len(p["subs"][0][0]) == 2]
+    if r.get("writes_deleted"):
+        return "B691"
+    if r["config"]["rule_first"] and any(s.startswith("cmp") for _, s in r["config"]["morph"]):
+        return "STRATUM"
+    if meta:
+        deletes = any(not x[0] for p in phon if p["kind"] != "metathesis" for x in p["subs"])
+        return "META-DEL" if deletes else "META"
+    if subs:
+        swapped = [v for label, v in r.get("changes", []) if "other order" in label]
+        both_wide = all(len(p["lhs"]) == 2 for p in subs)
+        return "UNEXPLAINED" if both_wide and swapped != ["parses"] else "SUBRULES"
+    if wide:
+        return "WINDOW-SIM" if any(p["dir"] == "M" for p in wide) else "WINDOW-IT"
+    return "UNEXPLAINED"
+
+
+def cell_key(f):
+    return unit_name(tuple(f["unit"])), f"{f['first']} {f['second']} {f['place']}"
+
+
+def load(out, sub):
+    d = os.path.join(out, sub)
+    got = {}
+    for name in os.listdir(d):
+        if name.endswith(".json"):
+            with open(os.path.join(d, name)) as f:
+                got[name[:-5]] = json.load(f)
+    return got
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", required=True)
+    args = p.parse_args()
+    with open(os.path.join(args.out, "diagnosis.json")) as f:
+        records = json.load(f)
+    units, pg = load(args.out, "units"), load(args.out, "pg")
+    by_cell = {(r["unit"], r["key"]): (classify(r), r) for r in records}
+    cells, members, assigned = {}, collections.defaultdict(list), {}
+    for f in formulas():
+        if f["not_writable"]:
+            continue
+        unit, key = cell_key(f)
+        u = units.get(unit)
+        if not u or not u["failed"].get(key):
+            continue
+        if not u["hard"].get(key):
+            group, record = "K679", None
+        else:
+            group, record = by_cell[(unit, key)]
+        cells[f["id"]] = "U unexplained" if group == "UNEXPLAINED" else group
+        members[group].append((f["id"], record, pg.get(unit, {}).get("failed", {}).get(key, 0)))
+        assigned[(unit, key)] = group
+    with open(os.path.join(args.out, "cell-groups.json"), "w") as f:
+        json.dump(cells, f)
+
+    lines = ["# Failure groups", "",
+             "Machine f444ec0d. A cell is one formula; it is filed under the mechanism of its smallest failing word, so a "
+             "cell can hide a second mechanism (machine#628, the expansion aa -> ddd, is inside the C C cells of the "
+             "window groups). Not found by this grid: machine#650 and #630, where synthesis and analysis make the same "
+             "mistake. Mechanisms come from reading the named code plus the changes listed with "
+             "each smallest case; none was confirmed by patching Machine. PanGloss columns: the same words on the same "
+             "grammars.", "",
+             "| group | where | cells | PanGloss reads all | PanGloss misses some | known issue |", "|---|---|---|---|---|---|"]
+    table = [(g[0], g[1], g[2], g[3], g[4], g[5]) for g in GROUPS] + [(k, *v) for k, v in EXTRA.items()]
+    for key, title, where, _, _, issue in table:
+        m = members.get(key, [])
+        if key == "CRASH":
+            continue
+        reads = sum(not n for _, _, n in m)
+        lines.append(f"| {key}: {title} | {where} | {len(m)} | {reads} | {len(m) - reads} | {issue} |")
+    for key, title, where, mechanism, code, issue in table:
+        lines += ["", f"## {key}: {title}", "", f"- Goes wrong: {where}.", f"- Mechanism: {mechanism}",
+                  f"- Code: {code}", f"- Issue: {issue}"]
+        if key == "CRASH":
+            bad = {n: u for n, u in units.items() if u["error_configs"]}
+            lines.append("- Units with errors: " + "; ".join(
+                f"{n} ({u['error_configs']} grammars, e.g. {u['errors'][0][1][0]})" for n, u in sorted(bad.items())))
+            lines.append("- Probe (roots ab, ba, b; rule 0 -> a), outside the grid: left-to-right loops with no "
+                         "environment, _#, _b, a_, _a; right-to-left loops with #_, a_, _a and throws ArgumentException "
+                         "with none, NullReferenceException with b_. Simultaneous always works. The grid uses only "
+                         "environments that work, so these are not cells.")
+            continue
+        m = members.get(key, [])
+        if key == "UNEXPLAINED":
+            loose = {r["grammar"] + " | " + r["word"]: r for r in records if r["key"] == "no meeting" and classify(r) == key}
+            lines += [f"- Not in a cell: `{r['grammar']}`, word `{r['word']}`, sig `{r['sig']}`, PanGloss {r['pangloss']}."
+                      for r in loose.values()]
+        if not m:
+            lines.append("- No cells.")
+            continue
+        records_here = [r for _, r, _ in m if r]
+        if records_here:
+            r = min(records_here, key=lambda r: (len(r["config"]["phon"]) + len(r["config"]["morph"]), len(r["grammar"]), len(r["word"])))
+            lines.append(f"- Smallest case: `{r['grammar']}`, root(s) from `{r['sig']}`, word `{r['word']}`; rule trace "
+                         + ", ".join(f"{n}: {a}>{b}" for n, a, b in r["steps"]) + " (~ marks a deleted segment).")
+            if r["changes"]:
+                lines.append("- With one thing changed: " + "; ".join(f"{a}: {b}" for a, b in r["changes"]) + ".")
+            lines.append(f"- PanGloss on this case: {r['pangloss']}.")
+        lines.append("- Cells (PanGloss misses in brackets): "
+                     + ", ".join(i + (f" [{n}]" if n else "") for i, _, n in m))
+    nomeet = collections.Counter(classify(r) for r in records if r["key"] == "no meeting")
+    lines += ["", "## Failures outside any cell", "",
+              "Words that failed although the unit's two steps did not meet in them (`no meeting`) are in no cell. "
+              "Their smallest cases, one per unit, by the same rules: "
+              + ", ".join(f"{k} {v}" for k, v in nomeet.most_common()) + "."]
+    pg_only = []
+    for f in formulas():
+        if f["not_writable"]:
+            continue
+        unit, key = cell_key(f)
+        n = pg.get(unit, {}).get("failed", {}).get(key, 0)
+        if n and not units.get(unit, {}).get("failed", {}).get(key):
+            pg_only.append(f"{f['id']} [{n}]")
+    lines += ["", "## Cells Machine passes and PanGloss misses", "", ", ".join(pg_only) or "None.", "",
+              "Read by hand from one case each: IR SL and IM SL (word babaab, root bbb) are real PanGloss misses, no "
+              "reading at all. K- K- is this harness: it allows Machine three stems, and `pangloss batch` has no such "
+              "option. A- SR is an order difference: PanGloss reads root b then M1, Machine M1 then root b, after the swap "
+              "moved the prefix."]
+    with open(os.path.join(args.out, "groups.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print({k: len(v) for k, v in members.items()}, "pg-only", len(pg_only), "no-meeting", dict(nomeet))
+
+
+if __name__ == "__main__":
+    main()
