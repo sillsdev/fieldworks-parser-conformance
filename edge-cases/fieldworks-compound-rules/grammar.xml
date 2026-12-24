@@ -38,6 +38,8 @@
       <PartOfSpeech id="posP"><Name>rightP</Name></PartOfSpeech>
       <PartOfSpeech id="posT"><Name>sameShapeT</Name></PartOfSpeech>
       <PartOfSpeech id="posU"><Name>sameShapeU</Name></PartOfSpeech>
+    <PartOfSpeech id="posLN"><Name>LN</Name></PartOfSpeech>
+    <PartOfSpeech id="posLH"><Name>LH</Name></PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
@@ -481,11 +483,31 @@
             <MorphemeId>HADO</MorphemeId>
             <Gloss>hado</Gloss>
           </LexicalEntry>
+        <LexicalEntry id="eLATEN" partOfSpeech="posLN"><Allomorphs><Allomorph id="aLATEN"><PhoneticShape>fobe</PhoneticShape></Allomorph></Allomorphs><MorphemeId>LATEN</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eLATEH" partOfSpeech="posLH"><Allomorphs><Allomorph id="aLATEH"><PhoneticShape>ruda</PhoneticShape></Allomorph></Allomorphs><MorphemeId>LATEH</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="sufT">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="sufT crLate">
         <Name>Late</Name>
         <MorphologicalRuleDefinitions>
+        <CompoundingRule id="crLate" headPartsOfSpeech="posLH" nonHeadPartsOfSpeech="posLN">
+            <Name>LateStratum</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="crLateh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="crLaten"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="crLaten" />
+                  <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="crLateh" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
           <MorphologicalRule id="sufT" requiredPartsOfSpeech="posT" outputPartOfSpeech="posT">
             <Name>sufT</Name>
             <MorphologicalSubrules>

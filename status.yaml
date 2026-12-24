@@ -294,6 +294,14 @@ exceptions:
     affects: engine
     reason: "Cell feed, hand-derived. The reference differs because of the overlapping morph ranges of sillsdev/machine#650. Root ħyā: underlying ħ y ā; pm_feed gives y ħ ā; pt_feed (ħ -> ŧ at the word end) does not apply because ā follows ħ, giving y ħ ā. Prefix ħ+ on root yā: underlying ħ+y ā; after the swap y+ħ ā; pt_feed does not apply, giving y+ħ ā. No other root or prefix combination gives yħā: where pg_feed deletes a prefix đ+ the result is ħyā, not yħā. The reference reads only the root, because its overlapping ranges make ħ look word-final in the prefixed derivation. tools/generation-truth repeats the reference's answer because it runs the same synthesis code, so intended is derived by hand from the rules in surface order and not generated; PanGloss 0.49.0 gives the same. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
     intended: "HYA_feed|yħā; YA_feed+H_feed|y+?ħā"
+  - case: edge-cases/metathesis-swap-then-gap
+    word: "ɓɗɗ"
+    kind: reference-defect
+    ref: "sillsdev/machine#740"
+    ref_type: issue
+    affects: engine
+    reason: "Cell swapchange: pm_swapchange swaps ɛɓ in root ɛɓɛ (ɓɛɛ), pr_swapchange turns both ɛ into ɗ (ɓɗɗ), and the reference gives no parse. Likely cause (see sillsdev/machine#740, not traced here): undoing the change leaves sounds that could be ɛ or ɓ, and the swap is undone on the wrong pair. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_swapchange|ɓɗɗ"
   - case: edge-cases/metathesis-boundary-null-prefix
     word: "ljk"
     kind: reference-defect
@@ -1496,6 +1504,30 @@ exceptions:
     affects: engine
     reason: "Cell lenv. The reference gives no parse for this word, a run of three after a left environment whose overlapping matches disagree about a segment. Forward: in the root эффф the rule фф -> вф / [э ф] _ matches at the first and second ф (after э) and at the second and third (after the first ф); applied together they give эввф, and analysis rejects it (sillsdev/machine#727, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth prints for эввф at reference.commit f444ec0d, the same grammar. Owner ruling: https://github.com/sillsdev/machine/issues/727#issuecomment-7913683667"
     intended: "R2_lenv|эввф"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "γγγ"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell ltrpair: leftToRightIterative pr_ltrpair (κκ -> γγ) turns root κκγ into γγγ, and the reference gives no parse. The shape is wider than the issue's title, which names simultaneous rules: this rule is iterative. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_ltrpair|γγγ"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "μμμ"
+    kind: reference-defect
+    ref: "sillsdev/machine#727"
+    ref_type: issue
+    affects: engine
+    reason: "Cell rtlpair: rightToLeftIterative pr_rtlpair (λλ -> μμ) turns root μλλ into μμμ, and the reference gives no parse. The shape is wider than the issue's title, which names simultaneous rules: this rule is iterative. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_rtlpair|μμμ"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "зи"
+    kind: reference-defect
+    ref: "sillsdev/machine#701"
+    ref_type: issue
+    affects: engine
+    reason: "Cell order: iterative pr_order rewrites ж to з before ж and ж to и elsewhere, so root жж surfaces as зи, and the reference gives no parse. The shape is wider than the issue's title, which names a root deleted by a simultaneous rule: this rule is iterative and deletes nothing. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2_order|зи"
   - case: edge-cases/deletion-cells-required-slots
     word: "AA"
     kind: reference-defect
@@ -1568,3 +1600,44 @@ exceptions:
     affects: engine
     reason: "The reference (f444ec0d) gives no parse at DelReapps 0: prDelz_left deletes the root z and the suffix z at one place. Generation (tools/generation-truth, built against f444ec0d) gives exactly the intended readings, and the reference gives them at DelReapps 1 (variant del-reapps-one). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "J4+IT4|i"
+  - case: edge-cases/epenthesis-then-swap-with-root-keeps-its-edge
+    word: "mimimi"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell skip, derived by applying the rules by hand, not from generation: pe_skip puts i before each m of root mmm (imimim) and pm_skip swaps each i m, giving mimimi. The reference rebuilds overlapping morph ranges after a swap, so its swap skips the last i m and gives mimiim (sillsdev/machine#650); tools/generation-truth runs the same synthesis code and repeats that. PanGloss 0.50.0 gives these intended answers. The reference gives no parse. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "R2_skip|mimimi"
+  - case: edge-cases/epenthesis-then-swap-with-root-keeps-its-edge
+    word: "mimiim"
+    kind: reference-defect
+    ref: "sillsdev/machine#650"
+    ref_type: issue
+    affects: engine
+    reason: "Cell skip, derived by applying the rules by hand, not from generation: pe_skip puts i before each m of root mmm (imimim) and pm_skip swaps each i m, giving mimimi. The reference rebuilds overlapping morph ranges after a swap, so its swap skips the last i m and gives mimiim (sillsdev/machine#650); tools/generation-truth runs the same synthesis code and repeats that. PanGloss 0.50.0 gives these intended answers. The reference reads mimiim as R2_skip. Owner ruling: https://github.com/sillsdev/machine/issues/650#issuecomment-8000515195"
+    intended: "no parse"
+  - case: edge-cases/fieldworks-compound-rules
+    word: "foberuda"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compound rule crLate is in stratum Late and both roots are in the first stratum: synthesis builds fobe+ruda (tools/generation-truth on a copy cut to the rule and its two roots), and the reference gives no parse. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "LATEN+LATEH|fobe+?ruda"
+  - case: edge-cases/fieldworks-compound-rules
+    word: "foberuda"
+    variant: three-roots
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "The same miss at MaxRoots 3. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "LATEN+LATEH|fobe+?ruda"
+  - case: edge-cases/iterative-epenthesis-cascade
+    word: "kss"
+    kind: reference-defect
+    ref: "sillsdev/machine#739"
+    ref_type: issue
+    affects: engine
+    reason: "prTwo inserts ss after the k of root k, and prDrop (x deleted after s) finds no x, yet the reference gives no parse. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "TWO|kss"

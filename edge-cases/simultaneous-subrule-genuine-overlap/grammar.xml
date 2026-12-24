@@ -95,6 +95,9 @@
       <PartOfSpeech id="posN_lenv">
         <Name>N_lenv</Name>
       </PartOfSpeech>
+    <PartOfSpeech id="posN_ltrpair"><Name>N_ltrpair</Name></PartOfSpeech>
+    <PartOfSpeech id="posN_rtlpair"><Name>N_rtlpair</Name></PartOfSpeech>
+    <PartOfSpeech id="posN_order"><Name>N_order</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="featVoice">
@@ -217,6 +220,17 @@
           <Symbol id="symY_tri">ÿ</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="featSeg_ltrpair"><Name>segment_ltrpair</Name><Symbols>
+      <Symbol id="symK_ltrpair">κ</Symbol>
+      <Symbol id="symG_ltrpair">γ</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featSeg_rtlpair"><Name>segment_rtlpair</Name><Symbols>
+      <Symbol id="symL_rtlpair">λ</Symbol>
+      <Symbol id="symM_rtlpair">μ</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featSeg_order"><Name>segment_order</Name><Symbols>
+      <Symbol id="symA_order">ж</Symbol>
+      <Symbol id="symC_order">з</Symbol>
+      <Symbol id="symB_order">и</Symbol>
+      </Symbols></SymbolicFeature>
       <SymbolicFeature id="cell">
         <Name>cell</Name>
         <Symbols>
@@ -237,6 +251,9 @@
           <Symbol id="cell_alphacont">cell alphacont</Symbol>
           <Symbol id="cell_alpha">cell alpha</Symbol>
           <Symbol id="cell_feeding">cell feeding</Symbol>
+        <Symbol id="cell_ltrpair">cell ltrpair</Symbol>
+        <Symbol id="cell_rtlpair">cell rtlpair</Symbol>
+        <Symbol id="cell_order">cell order</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featCons_feeding">
@@ -973,6 +990,13 @@
           <FeatureValue feature="featVoi_lenv" symbolValues="voiP_lenv"/>
           <FeatureValue feature="cell" symbolValues="cell_lenv"/>
         </SegmentDefinition>
+      <SegmentDefinition id="cK_ltrpair"><Representations><Representation>κ</Representation></Representations><FeatureValue feature="featSeg_ltrpair" symbolValues="symK_ltrpair"/><FeatureValue feature="cell" symbolValues="cell_ltrpair"/></SegmentDefinition>
+      <SegmentDefinition id="cG_ltrpair"><Representations><Representation>γ</Representation></Representations><FeatureValue feature="featSeg_ltrpair" symbolValues="symG_ltrpair"/><FeatureValue feature="cell" symbolValues="cell_ltrpair"/></SegmentDefinition>
+      <SegmentDefinition id="cL_rtlpair"><Representations><Representation>λ</Representation></Representations><FeatureValue feature="featSeg_rtlpair" symbolValues="symL_rtlpair"/><FeatureValue feature="cell" symbolValues="cell_rtlpair"/></SegmentDefinition>
+      <SegmentDefinition id="cM_rtlpair"><Representations><Representation>μ</Representation></Representations><FeatureValue feature="featSeg_rtlpair" symbolValues="symM_rtlpair"/><FeatureValue feature="cell" symbolValues="cell_rtlpair"/></SegmentDefinition>
+      <SegmentDefinition id="cA_order"><Representations><Representation>ж</Representation></Representations><FeatureValue feature="featSeg_order" symbolValues="symA_order"/><FeatureValue feature="cell" symbolValues="cell_order"/></SegmentDefinition>
+      <SegmentDefinition id="cC_order"><Representations><Representation>з</Representation></Representations><FeatureValue feature="featSeg_order" symbolValues="symC_order"/><FeatureValue feature="cell" symbolValues="cell_order"/></SegmentDefinition>
+      <SegmentDefinition id="cB_order"><Representations><Representation>и</Representation></Representations><FeatureValue feature="featSeg_order" symbolValues="symB_order"/><FeatureValue feature="cell" symbolValues="cell_order"/></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -1848,9 +1872,12 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+    <PhonologicalRule id="pr_ltrpair" multipleApplicationOrder="leftToRightIterative"><Name>pr_ltrpair</Name><PhoneticInput><PhoneticSequence><Segment segment="cK_ltrpair"/><Segment segment="cK_ltrpair"/></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cG_ltrpair"/><Segment segment="cG_ltrpair"/></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+    <PhonologicalRule id="pr_rtlpair" multipleApplicationOrder="rightToLeftIterative"><Name>pr_rtlpair</Name><PhoneticInput><PhoneticSequence><Segment segment="cL_rtlpair"/><Segment segment="cL_rtlpair"/></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cM_rtlpair"/><Segment segment="cM_rtlpair"/></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
+    <PhonologicalRule id="pr_order" multipleApplicationOrder="leftToRightIterative"><Name>pr_order</Name><PhoneticInput><PhoneticSequence><Segment segment="cA_order"/></PhoneticSequence></PhoneticInput><PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cC_order"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cA_order"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cB_order"/></PhoneticSequence></PhoneticOutput></PhonologicalSubrule></PhonologicalSubrules></PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri prSame_alpha prSpirant_alphacont prReuse_reuse prSplit_disagree prSplit_lenv">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrSuf_selfov" phonologicalRules="prOverlapDemo prVoice_opaque prX_insert prX_features prExpand_expansion prFeed_feeding prFocus_feeding prFeed_iterative_feeding prSelf_selfov prSelf_edge prSelf_split prFeed_inter prSelf_inter prLate_inter prPair_ctrl prTri_tri prSame_alpha prSpirant_alphacont prReuse_reuse prSplit_disagree prSplit_lenv pr_ltrpair pr_rtlpair pr_order">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSuf_selfov" requiredPartsOfSpeech="posN_selfov" outputPartOfSpeech="posN_selfov">
@@ -2514,6 +2541,12 @@
             </Allomorphs>
             <MorphemeId>R2_lenv</MorphemeId>
           </LexicalEntry>
+        <LexicalEntry id="eR1_ltrpair" partOfSpeech="posN_ltrpair"><Allomorphs><Allomorph id="aR1_ltrpair"><PhoneticShape>κκ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1_ltrpair</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR2_ltrpair" partOfSpeech="posN_ltrpair"><Allomorphs><Allomorph id="aR2_ltrpair"><PhoneticShape>κκγ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2_ltrpair</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR1_rtlpair" partOfSpeech="posN_rtlpair"><Allomorphs><Allomorph id="aR1_rtlpair"><PhoneticShape>λλ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1_rtlpair</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR2_rtlpair" partOfSpeech="posN_rtlpair"><Allomorphs><Allomorph id="aR2_rtlpair"><PhoneticShape>μλλ</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2_rtlpair</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR1_order" partOfSpeech="posN_order"><Allomorphs><Allomorph id="aR1_order"><PhoneticShape>ж</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R1_order</MorphemeId></LexicalEntry>
+        <LexicalEntry id="eR2_order" partOfSpeech="posN_order"><Allomorphs><Allomorph id="aR2_order"><PhoneticShape>жж</PhoneticShape></Allomorph></Allomorphs><MorphemeId>R2_order</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>
