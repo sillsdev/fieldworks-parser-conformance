@@ -11,7 +11,7 @@ import re
 import subprocess
 import tempfile
 
-from formulas import configs, units
+from formulas import KINDS, configs, grammar_kind, units
 from meet import meetings
 from raw import Raw, engine_id
 from run import GRAMMAR_SECONDS, UNIT_SECONDS, Worker, unit_name, watch
@@ -46,8 +46,9 @@ def run_unit(unit, worker, out, binary, replay=False):
               engine_id(getattr(worker, "dll", None), binary), replay)
     spent = 0.0
     cfgs = configs(unit)
-    failed, examples, errors = {}, {}, []
-    done = unfinished = error_configs = 0
+    kinds = {k: dict(configs=0, done=0, unfinished=0, error_configs=0, errors=[], failed={}, examples={}) for k in KINDS}
+    for cfg in cfgs:
+        kinds[grammar_kind(cfg)]["configs"] += 1
     with tempfile.TemporaryDirectory() as t:
         tmp = os.path.join(t, "g")
         for index, cfg in enumerate(cfgs):
@@ -73,25 +74,27 @@ def run_unit(unit, worker, out, binary, replay=False):
                 continue
             spent += record["s"]
             value = record["value"]
+            b = kinds[grammar_kind(cfg)]
+            failed, examples, errors = b["failed"], b["examples"], b["errors"]
             if value is None:
-                unfinished += 1
+                b["unfinished"] += 1
                 continue
             if value["errors"]:  # generation was partial, so what follows is not the whole grammar
-                error_configs += 1
+                b["error_configs"] += 1
                 if len(errors) < 5:
                     errors.append([index, value["errors"][:3]])
             readings, got = value["gen"], value["got"]
             if isinstance(got, str):
-                error_configs += 1
+                b["error_configs"] += 1
                 if len(errors) < 5:
                     errors.append([index, got])
                 continue
-            done += 1
+            b["done"] += 1
             slow = watch(unit, index)
             for reading in readings:
                 parsed = got.get(reading["surface"])
                 if parsed is None:  # capped, timed out or no row at all: neither read nor missed
-                    unfinished += 1
+                    b["unfinished"] += 1
                     continue
                 if reading["sig"] in parsed:
                     continue
@@ -103,10 +106,10 @@ def run_unit(unit, worker, out, binary, replay=False):
                     examples.setdefault(key, []).append([size, item])
                     examples[key] = sorted(examples[key], key=lambda x: x[0])[:3]
             slow.cancel()
+    for b in kinds.values():
+        b["examples"] = {k: [i for _, i in v] for k, v in b["examples"].items()}
     with open(path + ".tmp", "w") as f:
-        json.dump(dict(unit=unit, configs=len(cfgs), done=done, unfinished=unfinished, error_configs=error_configs,
-                       errors=errors, failed=failed, seconds=round(spent, 1),
-                       examples={k: [i for _, i in v] for k, v in examples.items()}), f)
+        json.dump(dict(kinds, unit=unit, seconds=round(spent, 1)), f)
     os.replace(path + ".tmp", path)
 
 

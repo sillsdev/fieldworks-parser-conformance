@@ -196,7 +196,7 @@ def insert_subrule(rule, tin, tout, j, before):
     """(index of the subrule that inserted tout[j] before tin[before], whether its environment holds there)."""
     fits = [k for k, (rhs, _, _) in enumerate(rule["subs"]) if tout[j] in rhs]
     for k in fits:
-        if _holds(rule["subs"][k], tin, [before, before - 1]) or _holds(rule["subs"][k], tout, [j]):
+        if _holds_between(rule["subs"][k], tin, before, before - 1) or _holds(rule["subs"][k], tout, [j]):
             return k, True
     return (fits[0] if fits else None), False
 
@@ -277,8 +277,13 @@ def relations(trace, one, two, letters):
 
 
 def _holds(sub, tokens, block):
+    return _holds_between(sub, tokens, min(block), max(block))
+
+
+def _holds_between(sub, tokens, first, last):
+    """Whether the environment holds left of `first` and right of `last`; a gap before i is (i, i - 1)."""
     _, left, right = sub
-    l, r = neighbours(tokens, min(block), max(block))
+    l, r = neighbours(tokens, first, last)
     ok_left = left is None or (l is None if left == "#" else l is not None and base(tokens[l]) == left)
     ok_right = right is None or (r is None if right == "#" else r is not None and base(tokens[r]) == right)
     return ok_left and ok_right

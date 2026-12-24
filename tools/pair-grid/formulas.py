@@ -95,6 +95,17 @@ def verdict(a, b, db, da, group, place):
     return None
 
 
+KINDS = ("one", "c2", "j")  # grammars are counted apart by the most sounds one rule changes or inserts
+
+
+def grammar_kind(cfg):
+    """"j": a rule inserts two sounds (won't fix, machine#727 comment 8035406800); "c2": a rule changes two or more (on
+    hold, real grammars use them); "one": neither."""
+    wide = {"c2" if r["lhs"] else "j" for r in cfg["phon"] if r["kind"] == "rewrite"
+            for rhs, _, _ in r["subs"] if len(rhs) >= 2}
+    return "j" if "j" in wide else "c2" if wide else "one"
+
+
 def formulas():
     out = []
 

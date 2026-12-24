@@ -123,6 +123,47 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(report.excluded_but_realised([f], units), [("SL_SR_two", "S S beside")])
 
 
+def wide(lhs, rhs):
+    return dict(phon=[rewrite("P1", lhs, rhs)])
+
+
+class GrammarKinds(unittest.TestCase):
+    formula = dict(id="x", first="C", second="C", place="beside", unit=("C", "L", "C", "L", "two"),
+                   not_writable=None, verdict=None, group="two")
+
+    def test_a_grammar_is_counted_by_its_widest_rule(self):
+        for cfg, expected in [(wide("a", "d"), "one"), (wide("aa", ""), "one"), (wide("aa", "dd"), "c2"),
+                              (wide("aa", "ddd"), "c2"), (wide("", "aa"), "j")]:
+            self.assertEqual(formulas.grammar_kind(cfg), expected, cfg)
+
+    def unit(self, **buckets):
+        empty = dict(configs=0, done=0, timeouts=0, crashed=0, never_run=0, error_configs=0, errors=[], realised={},
+                     failed={}, hard={}, extras={}, examples={})
+        u = dict(unit=list(self.formula["unit"]), seconds=1.0)
+        for name in formulas.KINDS:
+            u[name] = dict(empty, **buckets.get(name, {}))
+        return u
+
+    def cell(self, u, kinds):
+        name = "CL_CL_two"
+        return report.cell(self.formula, {name: report.merge(u, kinds)}, {}, {name: report.merge(u, formulas.KINDS)})["status"]
+
+    def test_a_meeting_only_a_width_two_change_makes_is_not_a_one_sound_result(self):
+        u = self.unit(one=dict(configs=2, done=2), c2=dict(configs=1, done=1, realised={"C C beside": 4}))
+        self.assertEqual(self.cell(u, ("one", "c2")), "passed")
+        self.assertEqual(self.cell(u, ("one",)), "only with a two-sound change")
+
+    def test_a_step_only_two_sound_insertion_has_is_wont_fix(self):
+        u = self.unit(j=dict(configs=3, done=3, realised={"C C beside": 4}))
+        self.assertEqual(self.cell(u, ("one", "c2")), "won't fix")
+
+
+class InsertionEnvironment(unittest.TestCase):
+    def test_the_environment_is_read_beside_the_gap(self):
+        rule = dict(kind="rewrite", name="P1", dir="L", lhs=[], subs=[(["a", "a"], "b", None)])
+        self.assertEqual(meet.inserted_positions(rule, list("ba"), list("baaa")), {1, 2})
+
+
 class SubrulesOfOneRule(unittest.TestCase):
     def overlaps(self, before, after, direction):
         rule = dict(kind="rewrite", name="P1", dir=direction, lhs=["a", "a"],
