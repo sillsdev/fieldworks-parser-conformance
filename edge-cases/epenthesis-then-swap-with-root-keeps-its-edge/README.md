@@ -28,4 +28,4 @@ Admission: rung 3. Letters `i`, `m`; roots `m` and `mmm`. `pe_skip` is `0 -> i /
 
 `intended` comes from applying the rules by hand, not from generation: `tools/generation-truth` runs the reference's synthesis and gives the wrong form.
 
-Mutation, run in the reference (hc-conformance at f444ec0d), words.yaml cut to the detector, while the word was placed: dropping `pe_skip` from the stratum and spelling root `mmm` as `imimim` makes `mimimi` parse. PanGloss 0.50.0, on the same change, loses `mi`, which needs the insertion.
+Mutation: drop `pe_skip` from the stratum and spell root `m` as `im` and root `mmm` as `imimim`. In the reference (hc-conformance at f444ec0d) `mi` keeps its parse and `mimimi` gains `R2_skip`. PanGloss 0.50.0 reads both words before and after, since it already gives `mimimi` the right answer.

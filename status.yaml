@@ -297,10 +297,10 @@ exceptions:
   - case: edge-cases/metathesis-swap-then-gap
     word: "ɓɗɗ"
     kind: reference-defect
-    ref: "sillsdev/machine#649"
+    ref: "sillsdev/machine#740"
     ref_type: issue
     affects: engine
-    reason: "Cell swapchange: pm_swapchange swaps ɛɓ in root ɛɓɛ (ɓɛɛ), pr_swapchange turns both ɛ into ɗ (ɓɗɗ), and the reference gives no parse. The shape is wider than the issue's title, which names a node a deletion restored: this grammar deletes nothing. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    reason: "Cell swapchange: pm_swapchange swaps ɛɓ in root ɛɓɛ (ɓɛɛ), pr_swapchange turns both ɛ into ɗ (ɓɗɗ), and the reference gives no parse. Likely cause (see sillsdev/machine#740, not traced here): undoing the change leaves sounds that could be ɛ or ɓ, and the swap is undone on the wrong pair. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "R2_swapchange|ɓɗɗ"
   - case: edge-cases/metathesis-boundary-null-prefix
     word: "ljk"

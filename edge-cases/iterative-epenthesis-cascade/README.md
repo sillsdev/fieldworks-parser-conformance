@@ -1,10 +1,10 @@
 # iterative-epenthesis-cascade
 
-Two iterative epentheses with empty targets that feed each other (`prRule1`, `prRule2`), and a two-segment insertion beside a deletion rule.
+Two iterative epentheses with empty targets, where the first can feed the second (`prRule1`, `prRule2`), and a two-segment insertion beside a deletion rule.
 
 ## A two-segment insertion beside a deletion rule (fpc#299, sillsdev/machine#739)
 
-Admission: rung 3. Letters `k`, `s`, `x`, `g`, `h`, each with its own `place` value, so the vowel classes of the older rules skip them (`HCLoader.LoadRewriteRule`).
+Admission: rung 3. Letters `k`, `s`, `x`, `g`, `h`, each with its own `place` value. The vowel classes of the older rules skip them because they are `cons` + and `voc` - (`HCLoader.LoadRewriteRule`).
 
 | Rule | Change |
 |---|---|
@@ -13,6 +13,8 @@ Admission: rung 3. Letters `k`, `s`, `x`, `g`, `h`, each with its own `place` va
 | `prDrop` | `x -> 0 / s _` |
 
 No root contains `x`.
+
+`gh` differs from `kss` in two ways: `prOne` inserts one segment rather than two, and what it inserts is not the `s` that `prDrop` names as its environment. So the control does not isolate either one.
 
 | Word | Role | Reference | `intended` |
 |---|---|---|---|
