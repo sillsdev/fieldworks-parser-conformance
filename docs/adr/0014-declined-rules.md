@@ -4,8 +4,8 @@ Status: accepted (owner, 2026-12-24); amends [ADR 0009](0009-repo-commits-author
 
 ## Context
 
-The reference cannot undo a phonological rule that inserts two or more sounds at once: it generates the word and then gives no parse
-(sillsdev/machine#739). Splitting the rule into one-sound rules avoids the miss on most words. The owner ruled it
+The reference cannot always undo a phonological rule that inserts two or more sounds at once: it generates the word and can give
+no parse for it (sillsdev/machine#739). Splitting the rule into one-sound rules avoids the miss on most words. The owner ruled it
 [won't fix for now](https://github.com/sillsdev/machine/issues/739#issuecomment-8035407438): "a known, intentional breaking
 thing", to which a parser should answer "I can't represent these - do it like this instead".
 
@@ -19,7 +19,7 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 
 - A sound is a segment or a natural class, with or without an alpha variable. A boundary marker is not a sound. An input that
   holds only a boundary marker is not empty.
-- Only an active rule with an active subrule counts. HCLoader writes a rule's input and outputs as segments, natural classes
+- Only an active rule that a stratum names, with an active subrule, counts. HCLoader writes a rule's input and outputs as segments, natural classes
   and boundary markers (`HCLoader.LoadRewriteRule`), so optional and repeated groups do not arise there and are not counted.
 - **Not declined:** a one-sound rule; one sound becoming two or more; a rule that changes two or more sounds at once (on hold,
   below); two sounds merging into one (`ai > e`); deleting two sounds; metathesis; affixes of any length.
@@ -34,12 +34,24 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
   `.github/ISSUE_TEMPLATE/declined-rule.yml`.
 - A consumer reports each listed rule with severity warning or error, naming the rule and the shape, with that message and
   the request URL in it, reports no other rule, and still loads the grammar and parses (PROTOCOL.md section 15).
+- There will be no fix for the declined shape for now.
 
 ## What stays open
 
-The owner has decided there will be no fix. Rules that change two or more sounds at once (sillsdev/machine#727 and #691) may
-join later with an exact boundary, under which a rule is listed only if a reading can really be lost. Until that boundary is
-settled they are not listed.
+Rules that change two or more sounds at once (sillsdev/machine#727 and #691) can lose a reading too. They are **not listed**,
+pending the owner's answer, and `SHAPES` has no row for them.
+
+- **The agreed boundary** for a warning, read from the rule alone: its output can overlap itself (for some non-zero shift shorter than
+  the rule, each output sound can be the same as the one it lands on, as in `bb > pp` or `ab > dd`), or the rule is
+  simultaneous and its input can (`aa > db`).
+- **A known gap, with no warning.** A rule that cannot overlap itself can still lose a reading when a later rule changes,
+  deletes or inserts a sound in its output (`ab > dc`, then `c > b / d _`).
+- **What was measured** (HermitCrab f444ec0d with deletion limit up to 4 and PanGloss 0.50.0, 2026-12-24; one `ab > xy` rule
+  with one other one-sound rule or an affix; 4143 of 4368 grammars ran, the other 225 timed out or had an engine error):
+  without overlap and with no later rule, neither engine lost a reading in 2121 grammars; with a later rule, HermitCrab lost
+  one in 107 of 2022 and PanGloss in 50.
+- **Limits.** Only single sounds and rules of two sounds were tested. Natural classes, alpha variables and three sounds follow
+  from the reasoning and are untested.
 
 ## Consequences
 

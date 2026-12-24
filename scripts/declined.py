@@ -32,7 +32,7 @@ SHAPES = (
     # A boundary-only input has elements, so it is not an empty input.
     Shape("insert-many", lambda elements, before, after: elements == 0 and after >= 2,
           "An empty input and two or more sounds in an output: 0 > dd / # _",
-          "C# HermitCrab generates the word and then gives no parse (sillsdev/machine#739).",
+          "C# HermitCrab generates the word and can give no parse for it (sillsdev/machine#739).",
           "Insert one sound per rule: 0 > dd / # _ becomes 0 > d / # _, then 0 > d / # _ d."),
 )
 
@@ -72,7 +72,8 @@ def _sequence(parent, tag: str) -> list:
 
 
 def rule_shapes(root) -> list:
-    """[(rule id, shape name)] of one parsed grammar. Inactive rules and subrules are not loaded and are not judged."""
+    """[(rule id, shape name)] of one parsed grammar. A rule that no stratum names, and an inactive rule or subrule, is
+    not loaded and is not judged."""
     segments, boundaries = _segment_spellings(root), _boundary_spellings(root)
     every = sorted((s for spellings in segments.values() for s in spellings), key=len, reverse=True)
 
@@ -86,9 +87,10 @@ def rule_shapes(root) -> list:
                 total += _count_shape(element.findtext("PhoneticShape") or "", table, boundaries)
         return total
 
+    on_a_stratum = {i for stratum in root.iter("Stratum") for i in (stratum.get("phonologicalRules") or "").split()}
     found = []
     for rule in root.iter("PhonologicalRule"):
-        if rule.get("isActive") == "no":
+        if rule.get("isActive") == "no" or rule.get("id") not in on_a_stratum:
             continue
         before = _sequence(rule, "PhoneticInput")
         outputs = [_sequence(s, "PhoneticOutput") for s in rule.iter("PhonologicalSubrule") if s.get("isActive") != "no"]
