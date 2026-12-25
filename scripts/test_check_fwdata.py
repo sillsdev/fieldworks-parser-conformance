@@ -147,3 +147,59 @@ class Refusals(unittest.TestCase):
         row = "edge-cases/a\tauthor\tx\nedge-cases/b\tZZ\tauthor\tx\n"
         problems = check_fwdata.refusal_problems(self.table(row), {"edge-cases/a", "edge-cases/b"}, set())
         self.assertTrue(any("4 non-empty" in p for p in problems) and any("sha" in p for p in problems))
+
+
+def _grammar_xml(output_xml, *, boundary_plus=True, segment_plus=False, active=True):
+    bd = '<BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>' if boundary_plus else ""
+    seg = '<SegmentDefinition id="cPlus"><Representations><Representation>+</Representation></Representations></SegmentDefinition>' if segment_plus else ""
+    is_active = "" if active else ' isActive="no"'
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>'
+        '<HermitCrabInput><Language><Name>T</Name>'
+        f'<CharacterDefinitionTable id="t1"><Name>Main</Name><SegmentDefinitions>{seg}</SegmentDefinitions>{bd}</CharacterDefinitionTable>'
+        '<Strata><Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered"><Name>Main</Name>'
+        f'<MorphologicalRuleDefinitions><MorphologicalRule id="r1"{is_active}><Name>r1</Name>'
+        f'<MorphologicalSubrules><MorphologicalSubrule id="s1"><MorphologicalInput/><MorphologicalOutput>{output_xml}</MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules>'
+        '</MorphologicalRule></MorphologicalRuleDefinitions></Stratum></Strata></Language></HermitCrabInput>'
+    )
+
+
+class AffixBoundary(unittest.TestCase):
+    def check(self, output_xml, **kwargs):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "grammar.xml"
+            path.write_text(_grammar_xml(output_xml, **kwargs), encoding="utf-8")
+            return check_fwdata.affix_boundary_problems("edge-cases/t", path)
+
+    def test_valid_affix_shapes_pass(self):
+        self.assertEqual([], self.check('<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'))
+        self.assertEqual([], self.check('<InsertSegments><PhoneticShape>^0+</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'))
+        self.assertEqual([], self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments>'))
+        self.assertEqual([], self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>+^0</PhoneticShape></InsertSegments>'))
+        self.assertEqual([], self.check('<CopyFromInput index="l"/><InsertSegments><PhoneticShape>+ta+</PhoneticShape></InsertSegments><CopyFromInput index="r"/>'))
+        self.assertEqual([], self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'))
+        self.assertEqual([], self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/><InsertSegments><PhoneticShape>na</PhoneticShape></InsertSegments>'))
+        self.assertEqual([], self.check('<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/><InsertSegments><PhoneticShape>+na</PhoneticShape></InsertSegments>'))
+
+    def test_missing_plus_fails_for_every_shape(self):
+        self.assertTrue(any("trailing '+'" in p for p in self.check('<InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>')))
+        self.assertTrue(any("leading '+'" in p for p in self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments>')))
+        self.assertTrue(any("both sides" in p for p in self.check('<CopyFromInput index="l"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments><CopyFromInput index="r"/>')))
+        self.assertTrue(any("leading '+'" in p for p in self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>')))
+        self.assertTrue(any("circumfix" in p for p in self.check('<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/><InsertSegments><PhoneticShape>na</PhoneticShape></InsertSegments>')))
+        self.assertTrue(any("copy-only" in p for p in self.check('<CopyFromInput index="st"/>')))
+
+    def test_plus_declaration_checked(self):
+        prefix = '<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'
+        self.assertTrue(any("lacks a BoundaryDefinition" in p for p in self.check(prefix, boundary_plus=False)))
+        self.assertTrue(any("SegmentDefinition" in p for p in self.check(prefix, segment_plus=True)))
+
+    def test_inactive_rule_is_skipped(self):
+        self.assertEqual([], self.check('<InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>', active=False))
+
+    def test_all_committed_witnesses_pass(self):
+        from suite import STRESS_GROUP, fixture_dirs, fixture_id
+        witnessed = [d for d in fixture_dirs(ROOT) + fixture_dirs(ROOT, groups=(STRESS_GROUP,)) if (d / "fieldworks").is_dir()]
+        self.assertEqual(52, len(witnessed))
+        for d in witnessed:
+            self.assertEqual([], check_fwdata.affix_boundary_problems(fixture_id(d), d / "grammar.xml"))
