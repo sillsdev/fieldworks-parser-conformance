@@ -12,9 +12,10 @@
     <LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <NoWarn>$(NoWarn);NU1701;CS8981;NU1902;NU1903</NoWarn>
-    <!-- The pin set: LCModel and Machine as FieldWorks 9.3.10 ships them (SilVersions.props at release/9.3.10 pins Machine 3.8.2). -->
+    <!-- FieldWorks 9.3.14 (matching vendor/fieldworks/PROVENANCE) pins Machine 3.9.6 in Build/SilVersions.props,
+         which adds AffixProcessRule.IsCliticRule. LcmVersion stays at 11.0.0-beta0182 (9.3.14 pins 11.0.0-beta0180). -->
     <LcmVersion Condition="'$(LcmVersion)' == ''">11.0.0-beta0182</LcmVersion>
-    <MachineVersion Condition="'$(MachineVersion)' == ''">3.8.2</MachineVersion>
+    <MachineVersion Condition="'$(MachineVersion)' == ''">3.9.6</MachineVersion>
     <IcuStageDir Condition="'$(IcuStageDir)' == ''">$(SIL_ICU_DIR)</IcuStageDir>
     <IcuStageDir Condition="'$(IcuStageDir)' == ''">$(HOME)/.local/share/motif/sil-icu/linux-x64</IcuStageDir>
   </PropertyGroup>
