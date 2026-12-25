@@ -188,14 +188,44 @@ def refusal_problems(path, unwitnessed, witnessed):
     return problems
 
 
-def affix_boundary_problems(fixture, grammar_path):
+def affix_process_info(project_path):
+    """(has_affix_process, owner_glosses) for MoAffixProcess objects in project.fwdata.
+
+    LoadAffixProcessAllomorph (HCLoader.cs 1384-1473) writes OutputOS verbatim without inserting '+', so rules backed by a
+    MoAffixProcess are exempt from the '+' boundary check.
+    """
+    if not project_path:
+        return False, set()
+    root = ET.parse(project_path).getroot()
+    by_guid = {rt.get("guid"): rt for rt in root.findall("rt") if rt.get("guid")}
+    owners = {rt.get("ownerguid") for rt in root.findall("rt") if rt.get("class") == "MoAffixProcess" and rt.get("ownerguid")}
+    if not owners:
+        return False, set()
+    labels = set()
+    for owner in owners:
+        entry = by_guid.get(owner)
+        if entry is None:
+            continue
+        for sur in entry.findall("./SensesOS/objsur"):
+            sense = by_guid.get(sur.get("guid"))
+            if sense is not None:
+                for gloss in sense.findall("./Gloss/AUni"):
+                    if gloss.text and gloss.text.strip():
+                        labels.add(gloss.text.strip())
+    return True, labels
+
+
+def affix_boundary_problems(fixture, grammar_path, project_path=None):
     """Problems when an active morphological subrule of a witnessed grammar lacks FieldWorks' '+' boundary (fpc#284, fpc#289).
 
-    HCLoader.cs always writes '+' on the stem side of every affix it loads: trailing '+' on prefixes/proclitics (line 1650),
-    leading '+' on suffixes/enclitics (line 1623), both sides on infixes (line 1599), and both halves on circumfixes
-    (lines 1359-1361). Zero affixes keep '+' beside their null symbol ('^0+' or '+^0'). The table owning the stratum must
-    declare '+' as a BoundaryDefinition, never as a SegmentDefinition.
+    For MoAffixAllomorph entries, HCLoader.cs always writes '+' on the stem side of every affix it loads: trailing '+' on
+    prefixes/proclitics (line 1650), leading '+' on suffixes/enclitics (line 1624), both sides on infixes (line 1598), and
+    both halves on circumfixes (lines 1359-1361). Zero affixes keep '+' beside their null symbol ('^0+' or '+^0').
+    MoAffixProcess entries go through LoadAffixProcessAllomorph (lines 1384-1473), which writes OutputOS verbatim without
+    auto-adding '+', and are exempted when project_path is supplied. The table owning the stratum must declare '+' as a
+    BoundaryDefinition, never as a SegmentDefinition.
     """
+    has_affix_process, exempt_labels = affix_process_info(project_path)
     root = ET.parse(grammar_path).getroot()
     tables = {}
     for table in root.iter("CharacterDefinitionTable"):
@@ -213,6 +243,13 @@ def affix_boundary_problems(fixture, grammar_path):
         for mr in stratum.findall("./MorphologicalRuleDefinitions/MorphologicalRule"):
             if mr.get("isActive") == "no":
                 continue
+            rule_labels = {
+                (v or "").strip()
+                for v in (mr.findtext("Gloss"), mr.findtext("MorphemeId"), mr.findtext("Name"))
+                if v and v.strip()
+            }
+            if rule_labels & exempt_labels:
+                continue
             mid = mr.get("id") or mr.findtext("Name") or "?"
             for sr in mr.findall("./MorphologicalSubrules/MorphologicalSubrule"):
                 sid = sr.get("id") or "?"
@@ -221,6 +258,8 @@ def affix_boundary_problems(fixture, grammar_path):
                     continue
                 children = list(out)
                 tags = [c.tag for c in children]
+                if has_affix_process and any(t in {"ModifyFromInput", "InsertSimpleContext"} for t in tags):
+                    continue
                 inserts = [(c.findtext("PhoneticShape") or "") for c in children if c.tag == "InsertSegments"]
                 issue = None
                 if tags == ["InsertSegments", "CopyFromInput"]:
@@ -232,19 +271,24 @@ def affix_boundary_problems(fixture, grammar_path):
                 elif tags == ["CopyFromInput", "InsertSegments", "CopyFromInput"]:
                     copies = [c.get("index") for c in children if c.tag == "CopyFromInput"]
                     if copies[0] == copies[1]:
-                        # [...]-style reduplication: stem + before + stem (HCLoader.cs 1504-1506).
+                        # [...]-style reduplication: stem + before + stem (HCLoader.cs 1504, 1507-1508).
                         if not inserts[0].startswith("+"):
                             issue = f"reduplication inserts {inserts[0]!r} without leading '+'"
                     else:
-                        # Infix: left + form + right (HCLoader.cs 1598-1600).
+                        # Infix: left + form + right (HCLoader.cs 1597-1599).
                         if not (inserts[0].startswith("+") and inserts[0].endswith("+")):
                             issue = f"infix inserts {inserts[0]!r} without '+' on both sides"
                 elif tags == ["InsertSegments", "CopyFromInput", "InsertSegments"]:
                     if not (inserts[0].endswith("+") and inserts[1].startswith("+")):
                         issue = f"circumfix inserts {inserts!r} without '+' on both sides of the stem"
                 elif tags == ["CopyFromInput", "InsertSegments", "CopyFromInput", "InsertSegments"]:
-                    if not inserts[0].startswith("+"):
-                        issue = f"reduplication inserts {inserts!r} without leading '+' after first stem copy"
+                    copies = [c.get("index") for c in children if c.tag == "CopyFromInput"]
+                    if copies[0] == copies[1]:
+                        # [...]-style reduplication with trailing text (HCLoader.cs 1504, 1507-1512).
+                        if not inserts[0].startswith("+"):
+                            issue = f"reduplication inserts {inserts!r} without leading '+' after first stem copy"
+                    elif not (inserts[0].startswith("+") and inserts[0].endswith("+") and inserts[1].startswith("+")):
+                        issue = f"output {tags} inserts {inserts!r} without '+' on stem boundaries"
                 elif tags == ["CopyFromInput"]:
                     issue = "copy-only output has no '+' boundary"
                 elif "InsertSegments" in tags and not any("+" in s for s in inserts):
@@ -322,7 +366,7 @@ def main() -> int:
         if fixture in minimums:
             entity_seen.add(fixture)
             problems.extend(entity_problems(fixture, project, minimums[fixture]))
-        problems.extend(affix_boundary_problems(fixture, directory / "grammar.xml"))
+        problems.extend(affix_boundary_problems(fixture, directory / "grammar.xml", project))
         recorded = hashes.get(fixture)
         if recorded:
             current = sha256_text(directory / "grammar.xml")

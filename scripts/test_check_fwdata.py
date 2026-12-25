@@ -165,11 +165,15 @@ def _grammar_xml(output_xml, *, boundary_plus=True, segment_plus=False, active=T
 
 
 class AffixBoundary(unittest.TestCase):
-    def check(self, output_xml, **kwargs):
+    def check(self, output_xml, project_xml=None, **kwargs):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "grammar.xml"
             path.write_text(_grammar_xml(output_xml, **kwargs), encoding="utf-8")
-            return check_fwdata.affix_boundary_problems("edge-cases/t", path)
+            project_path = None
+            if project_xml is not None:
+                project_path = Path(tmp) / "project.fwdata"
+                project_path.write_text(project_xml, encoding="utf-8")
+            return check_fwdata.affix_boundary_problems("edge-cases/t", path, project_path)
 
     def test_valid_affix_shapes_pass(self):
         self.assertEqual([], self.check('<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'))
@@ -186,8 +190,31 @@ class AffixBoundary(unittest.TestCase):
         self.assertTrue(any("leading '+'" in p for p in self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments>')))
         self.assertTrue(any("both sides" in p for p in self.check('<CopyFromInput index="l"/><InsertSegments><PhoneticShape>+ta</PhoneticShape></InsertSegments><CopyFromInput index="r"/>')))
         self.assertTrue(any("leading '+'" in p for p in self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>')))
+        self.assertTrue(any("leading '+'" in p for p in self.check('<CopyFromInput index="st"/><InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/><InsertSegments><PhoneticShape>na</PhoneticShape></InsertSegments>')))
+        self.assertTrue(any("stem boundaries" in p for p in self.check('<CopyFromInput index="l"/><InsertSegments><PhoneticShape>+x</PhoneticShape></InsertSegments><CopyFromInput index="r"/><InsertSegments><PhoneticShape>y</PhoneticShape></InsertSegments>')))
         self.assertTrue(any("circumfix" in p for p in self.check('<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/><InsertSegments><PhoneticShape>na</PhoneticShape></InsertSegments>')))
         self.assertTrue(any("copy-only" in p for p in self.check('<CopyFromInput index="st"/>')))
+
+    def test_affix_process_exempts_only_its_rule_and_actions(self):
+        fwdata = (
+            '<?xml version="1.0" encoding="utf-8"?><languageproject>'
+            '<rt class="LexEntry" guid="e1"><SensesOS><objsur guid="s1" t="o"/></SensesOS></rt>'
+            '<rt class="LexSense" guid="s1" ownerguid="e1"><Gloss><AUni ws="en">r1</AUni></Gloss></rt>'
+            '<rt class="MoAffixProcess" guid="p1" ownerguid="e1"/>'
+            '</languageproject>'
+        )
+        # Matching sense gloss exempts the rule from requiring '+'.
+        self.assertEqual([], self.check('<CopyFromInput index="st"/>', project_xml=fwdata))
+        # Without the MoAffixProcess in project.fwdata, the same copy-only rule fails.
+        self.assertTrue(any("copy-only" in p for p in self.check('<CopyFromInput index="st"/>')))
+        # A ModifyFromInput action is also exempt when project.fwdata has a MoAffixProcess (even under a different rule name).
+        fwdata_other_gloss = fwdata.replace(">r1<", ">OTHER<")
+        self.assertEqual([], self.check('<ModifyFromInput index="st"/>', project_xml=fwdata_other_gloss))
+        # A plain MoAffixAllomorph-shaped rule with a different gloss is still checked.
+        self.assertTrue(any("trailing '+'" in p for p in self.check(
+            '<InsertSegments><PhoneticShape>ta</PhoneticShape></InsertSegments><CopyFromInput index="st"/>',
+            project_xml=fwdata_other_gloss,
+        )))
 
     def test_plus_declaration_checked(self):
         prefix = '<InsertSegments><PhoneticShape>ta+</PhoneticShape></InsertSegments><CopyFromInput index="st"/>'
@@ -202,4 +229,4 @@ class AffixBoundary(unittest.TestCase):
         witnessed = [d for d in fixture_dirs(ROOT) + fixture_dirs(ROOT, groups=(STRESS_GROUP,)) if (d / "fieldworks").is_dir()]
         self.assertEqual(52, len(witnessed))
         for d in witnessed:
-            self.assertEqual([], check_fwdata.affix_boundary_problems(fixture_id(d), d / "grammar.xml"))
+            self.assertEqual([], check_fwdata.affix_boundary_problems(fixture_id(d), d / "grammar.xml", d / "fieldworks" / "project.fwdata"))
