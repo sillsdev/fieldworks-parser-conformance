@@ -89,15 +89,31 @@ def verdict(a, b, db, da, group, place):
         if group == "two" and a in ("C", "S") and b in ("C", "D"):
             return gone, ("for equal-length rules in this grid, the first step's two sounds are neighbours and the "
                           "second adds no sound that could come between (unlike a 1->2 expansion E)")
-        if group == "two" and a == "D" and b == "C":
+        if group == "two" and a == "D" and b == "E":
+            return gone, "neither step has two input or output parts that the other can sit between"
+        if group == "two" and a == "E" and b == "D":
+            return gone, "a width-1 expansion produces two adjacent sounds with nothing between them for a deletion"
+        if group == "two" and a == "M" and b in ("D", "E", "I"):
+            return gone, "a merge deletes both input sounds before inserting its output, so a width-1 step cannot act between them"
+        if group == "two" and a == "I" and b in ("E", "M"):
+            return gone, "an insertion adds one live sound, which cannot sit inside a width-1 expansion or span a merge's target"
+        if group == "two" and a == "A" and b in ("E", "M"):
+            return gone, "an affix attaches at the word edge with a boundary, which a width-1 expansion or merge does not span"
+        if group == "two" and b == "A" and a in ("E", "M"):
+            return gone, "a prefix or suffix applied later attaches at the word edge, outside the expansion or merge"
+        if group == "two" and a in ("D", "E", "M") and b == "C":
             return "hidden by machine#691", ("the change pairs its output with the deleted sound and leaves its own "
                                              "second sound alone, so the meeting comes out as @overlap")
     if place == "overlap":
-        if group == "two" and a == "D" and b in ("D", "S"):
-            return gone, "a deleted sound is not matched, deleted again or moved by a swap"
-        if group == "self" and a in ("C", "S") and da != "M":
-            return gone, "an iterative rule never matches again a sound it has already changed or swapped"
-        if group == "one" and "C" in (a, b) and da != "M":
+        if group == "two" and a == "D" and b in ("D", "S", "E", "M"):
+            return gone, "a deleted sound is not matched, deleted again, expanded, merged, or moved by a swap"
+        if group == "self" and a == "E":
+            return gone, "a width-1 expansion rule's matches never share an input sound"
+        if group == "self" and a in ("C", "S", "M") and da != "M":
+            return gone, "an iterative rule never matches again a sound it has already changed, swapped, or merged"
+        if group == "one" and (a, b) in (("D", "E"), ("E", "D"), ("E", "E"), ("C", "E"), ("E", "C")):
+            return gone, "subrules with a shared width-1 LHS are disjunctive, so only one applies at a position"
+        if group == "one" and ("C" in (a, b) or (a, b) == ("M", "M")) and da != "M":
             return gone, "an iterative rule's matches (including width-1 matches such as E) never share an input sound"
     return None
 
@@ -441,6 +457,34 @@ def configs(unit):
             for w1 in sa["widths"]:
                 for w2 in sb["widths"]:
                     add([rewrite("P1", da, a, t1, o1, l1, r1, w1), rewrite("P2", db, b, t2, o2, l2, r2, w2)], steps=["P1", "P2"])
+    # Stage 5 probe-gap configs (appended so existing config XMLs keep 100% raw cache hits)
+    if group == "self" and a == "M" and da in ("L", "R"):
+        add([rewrite("P1", da, "M", "aa", "d", None if da == "L" else "a", "a" if da == "L" else None)],
+            roots=["aaaaa"], steps=["P1"])
+    elif group == "two":
+        if (a, b) == ("D", "E"):
+            add([rewrite("P1", da, "D", "a", None, None, "b"), rewrite("P2", db, "E", "b", "dd")], steps=["P1", "P2"])
+        elif (a, b) == ("C", "E"):
+            add([rewrite("P1", da, "C", "a", "d"), rewrite("P2", db, "E", "b", "cc", "d")], steps=["P1", "P2"])
+        elif (a, b) == ("E", "E"):
+            add([rewrite("P1", da, "E", "a", "dd"), rewrite("P2", db, "E", "b", "cc", "d")], steps=["P1", "P2"])
+        elif (a, b) == ("M", "E"):
+            add([rewrite("P1", da, "M", "aa", "d"), rewrite("P2", db, "E", "b", "cc", "d")], steps=["P1", "P2"])
+        elif (a, b) == ("M", "S"):
+            add([rewrite("P1", da, "M", "aa", "d"), swap("P2", db, ("d", "b"))], steps=["P1", "P2"])
+            add([rewrite("P1", da, "M", "aa", "d"), swap("P2", db, ("c", "d"))], steps=["P1", "P2"])
+        elif (a, b) == ("E", "M"):
+            add([rewrite("P1", da, "E", "a", "dd"), rewrite("P2", db, "M", "cd", "b")], steps=["P1", "P2"])
+        elif (a, b) == ("M", "M"):
+            add([rewrite("P1", da, "M", "aa", "d"), rewrite("P2", db, "M", "cd", "b")], steps=["P1", "P2"])
+        elif (a, b) == ("M", "C"):
+            add([rewrite("P1", da, "M", "aa", "d"),
+                 dict(kind="rewrite", name="P2", dir=db, lhs=["c", "d"], subs=[(["b", "b"], None, None)])],
+                steps=["P1", "P2"])
+        elif (a, b) == ("E", "C"):
+            add([rewrite("P1", da, "E", "a", "dd"),
+                 dict(kind="rewrite", name="P2", dir=db, lhs=["c", "d"], subs=[(["b", "b"], None, None)])],
+                steps=["P1", "P2"])
     return out
 
 

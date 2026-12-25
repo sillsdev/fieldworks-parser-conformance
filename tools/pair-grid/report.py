@@ -161,8 +161,9 @@ def main():
     counts = {name: collections.Counter() for name in VIEWS}
     pg_counts = {name: collections.Counter() for name in VIEWS}
     j_counts = collections.Counter()
-    head = ["formula", "status (without J)", "words", "failures", "issue or group", "PanGloss reads what was generated",
-            "status (one-sound only)", "words", "failures", "issue or group", "PanGloss", "two-sound insertion (won't fix)"]
+    head = ["formula", "status (without J)", "words (without J)", "failures (without J)", "issue or group (without J)",
+            "PanGloss reads what was generated", "status (one-sound only)", "words (one-sound only)",
+            "failures (one-sound only)", "issue or group (one-sound only)", "PanGloss", "two-sound insertion (won't fix)"]
     with open(os.path.join(args.out, "grid.tsv"), "w") as f:
         f.write("\t".join(head) + "\n")
         for formula in formulas():

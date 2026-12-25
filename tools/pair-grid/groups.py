@@ -14,9 +14,13 @@ HC = "PhonologicalRules/"
 # key, title, where it goes wrong, mechanism, code at f444ec0d, known issue; the first matching predicate wins
 GROUPS = [
     ("B691", "a rule rewrites a deleted segment", "generating",
-     "A later rule's target range includes a segment an earlier rule deleted, and synthesis changes it. HermitCrab "
-     "generates the wrong word here, so PanGloss is right not to read it.",
+     "A later rule's target range includes a segment an earlier rule or subrule deleted, and synthesis changes it. "
+     "HermitCrab generates the wrong word here, so PanGloss is right not to read it.",
      HC + "FeatureSynthesisRewriteSubruleSpec.cs:30-37", "machine#691"),
+    ("B742", "overlapping simultaneous narrow rewrite deletes an earlier match's output", "generating",
+     "In a simultaneous 2->1 merge rule, a later overlapping match deletes the output segment inserted by an earlier "
+     "match because NarrowSynthesisRewriteSubruleSpec skips already-deleted nodes but not newly inserted nodes.",
+     HC + "NarrowSynthesisRewriteSubruleSpec.cs:44-53", "machine#742"),
     ("STRATUM", "compounding rule in a later stratum than the roots", "parsing",
      "Analysis looks for the non-head root only among the compounding rule's own stratum's entries, while synthesis "
      "compounds roots from an earlier stratum. FieldWorks writes this with the Strata parser parameter (HCLoader.cs:453).",
@@ -71,12 +75,74 @@ EXTRA = {
 }
 
 
+def _trace_tokens(s):
+    out, i = [], 0
+    while i < len(s):
+        if s[i] == "~" and i + 1 < len(s):
+            out.append(s[i:i + 2])
+            i += 2
+        else:
+            out.append(s[i])
+            i += 1
+    return out
+
+
+def _subrule_writes_deleted(phon, steps):
+    """True when a simultaneous width-2 multi-subrule rule's 2->2 subrule overwrites a node deleted by another subrule
+    (e.g. CM_MM_one aaa -> ~a~bba, CM_DM_one aaa -> ~a~dd; machine#691)."""
+    by_name = {p["name"]: p for p in phon if p["kind"] != "metathesis"}
+    for name, _, out in steps or ():
+        p = by_name.get(name)
+        if not p or p["dir"] != "M" or len(p["lhs"]) != 2 or len(p["subs"]) < 2:
+            continue
+        lhs = set(p["lhs"])
+        chg_rhs = {c for rhs, _, _ in p["subs"] if len(rhs) == 2 for c in rhs if c not in lhs}
+        has_short = any(len(rhs) < 2 for rhs, _, _ in p["subs"])
+        if not (chg_rhs and has_short):
+            continue
+        toks = _trace_tokens(out)
+        if any(toks[i].startswith("~") and toks[i][1:] in chg_rhs and i + 1 < len(toks) and toks[i + 1] in chg_rhs
+               for i in range(len(toks))):
+            return True
+    return False
+
+
+def _narrow_deletes_inserted(phon, steps):
+    """True when a simultaneous width-2 narrow/merge rule deletes an earlier match's newly inserted output segment
+    (e.g. MM_MM_one aaa -> ~a~a~c~ad, MM_CM_one aaaa -> b~b~a~d~ad; machine#742)."""
+    by_name = {p["name"]: p for p in phon if p["kind"] != "metathesis"}
+    for name, _, out in steps or ():
+        p = by_name.get(name)
+        if not p or p["dir"] != "M" or len(p["lhs"]) != 2:
+            continue
+        lhs = set(p["lhs"])
+        narrow_rhs = {c for rhs, _, _ in p["subs"] if 0 < len(rhs) < len(p["lhs"]) for c in rhs if c not in lhs}
+        if not narrow_rhs:
+            continue
+        if any(t.startswith("~") and t[1:] in narrow_rhs for t in _trace_tokens(out)):
+            return True
+    return False
+
+
+def _expand_hits_del_cap(phon, steps):
+    """True when a 1->2 expansion rule applied more than 4 times (exceeding DeletionReapplications=4; machine#679)."""
+    by_name = {p["name"]: p for p in phon if p["kind"] != "metathesis"}
+    for name, tin, tout in steps or ():
+        p = by_name.get(name)
+        if not p or len(p["lhs"]) != 1 or not any(len(rhs) == 2 for rhs, _, _ in p["subs"]):
+            continue
+        if tout.count("~") - tin.count("~") > 4:
+            return True
+    return False
+
+
 def classify(r):
     phon = r["config"]["phon"]
+    steps = r.get("steps", ())
     meta = any(p["kind"] == "metathesis" for p in phon)
     subs = [s for p in phon for s in [p] if len(p.get("subs", ())) > 1]
     wide = [p for p in phon if p["kind"] != "metathesis" and len(p["lhs"]) == 2 and len(p["subs"][0][0]) == 2]
-    if r.get("writes_deleted"):
+    if r.get("writes_deleted") or _subrule_writes_deleted(phon, steps):
         return "B691"
     if r["config"]["rule_first"] and any(s.startswith("cmp") for _, s in r["config"]["morph"]):
         return "STRATUM"
@@ -90,12 +156,22 @@ def classify(r):
         changes = any(p["kind"] != "metathesis" and p["lhs"] and any(len(x[0]) == len(p["lhs"]) for x in p["subs"])
                       for p in phon)
         return "META-CHG" if changes else "META"
+    if _narrow_deletes_inserted(phon, steps):
+        return "B742"
     if subs:
         swapped = [v for label, v in r.get("changes", []) if "other order" in label]
         both_wide = all(len(p["lhs"]) == 2 and p["dir"] == "M" for p in subs)
-        return "UNEXPLAINED" if both_wide and swapped != ["parses"] else "SUBRULES"
+        if both_wide and swapped != ["parses"]:
+            if all(len(rhs) == len(p["lhs"]) for p in subs for rhs, _, _ in p["subs"]):
+                return "WINDOW-SIM"
+            if any(len(rhs) == len(p["lhs"]) for p in subs for rhs, _, _ in p["subs"]):
+                return "SUBRULES"
+            return "UNEXPLAINED"
+        return "SUBRULES"
     if wide:
         return "WINDOW-SIM" if any(p["dir"] == "M" for p in wide) else "WINDOW-IT"
+    if _expand_hits_del_cap(phon, steps):
+        return "K679"
     return "UNEXPLAINED"
 
 
