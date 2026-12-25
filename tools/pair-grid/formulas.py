@@ -72,8 +72,9 @@ def verdict(a, b, db, da, group, place):
         return gone, "an iterative insertion that inserts twice in one gap runs for ever"
     if place == "inside":
         if group == "one":
-            return gone, ("a match's two sounds are neighbours when it is made: a simultaneous rule matches before "
-                          "it deletes, and an iterative one has passed its own deletions")
+            return gone, ("a rule's subrules cannot place one match between the sounds of another: a width-1 match "
+                          "(such as E 1->2) has nothing between its input sounds, a simultaneous rule matches before "
+                          "it deletes or inserts, and an iterative one has passed its own earlier matches")
         if group == "two" and b == "A" and a in ("C", "S", "X", "R", "K"):
             return gone, "a prefix or suffix applied later attaches at the word's edge, outside what is already there"
         if group == "two" and b == "C" and (a == "A" or inserts(a)):
@@ -97,7 +98,7 @@ def verdict(a, b, db, da, group, place):
         if group == "self" and a in ("C", "S") and da != "M":
             return gone, "an iterative rule never matches again a sound it has already changed or swapped"
         if group == "one" and "C" in (a, b) and da != "M":
-            return gone, "an iterative rule's matches never share a sound"
+            return gone, "an iterative rule's matches (including width-1 matches such as E) never share an input sound"
     return None
 
 

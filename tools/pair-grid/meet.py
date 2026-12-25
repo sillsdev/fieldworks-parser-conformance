@@ -179,19 +179,29 @@ def align_narrow(rule, tin, tout):
                         c = dp[i + 1, j + 1, False][0]
                         if c < best[0]:
                             best = (c, "keep")
-                    if alive(ti) and tj == "~" + ti and ti in lhs_set and (i + 1, j + 1, True) in dp:
-                        c = dp[i + 1, j + 1, True][0] + 1
+                    if alive(ti) and ti in lhs_set and tj.startswith("~") and (i + 1, j + 1, True) in dp:
+                        b = base(tj)
+                        if b == ti or b in same_rhs:
+                            c = dp[i + 1, j + 1, True][0] + 1
+                            if c < best[0]:
+                                best = (c, "del")
+                if can_ins and j < m and (i, j + 1, True) in dp:
+                    tj = tout[j]
+                    if base(tj) in narrow_rhs:
+                        c = dp[i, j + 1, True][0] + 2
                         if c < best[0]:
-                            best = (c, "del")
+                            best = (c, "ins")
+                    elif not tj.startswith("~") and tj in same_rhs:
+                        c = dp[i, j + 1, True][0] + 3
+                        if c < best[0]:
+                            best = (c, "ins")
+                if i < n and j < m:
+                    ti, tj = tin[i], tout[j]
                     if (alive(ti) and not tj.startswith("~") and tj != "+" and tj != ti
                             and ti in lhs_set and tj in same_rhs and (i + 1, j + 1, False) in dp):
                         c = dp[i + 1, j + 1, False][0] + 1
                         if c < best[0]:
                             best = (c, "chg")
-                if can_ins and j < m and base(tout[j]) in narrow_rhs and (i, j + 1, True) in dp:
-                    c = dp[i, j + 1, True][0] + 2
-                    if c < best[0]:
-                        best = (c, "ins")
                 if best[1] is not None:
                     dp[i, j, can_ins] = best
     if (0, 0, False) not in dp:
@@ -221,7 +231,6 @@ def narrow_blocks(rule, tin, tout, in_to_out, inserted, deleted, changed):
     """Split a narrow rule's input actions into blocks, and pair each deleted block with any inserted RHS run
     immediately after it. Returns (in_blocks, narrow_rhs_by_block_start, ins_runs)."""
     width = len(rule["lhs"])
-    ins_set = set(inserted)
     out_to_in = {j: i for i, j in enumerate(in_to_out)}
     # contiguous runs of inserted positions in tout
     ins_runs = []
@@ -239,16 +248,24 @@ def narrow_blocks(rule, tin, tout, in_to_out, inserted, deleted, changed):
     del_set, chg_set = set(deleted), set(changed)
     live = [i for i, t in enumerate(tin) if alive(t)]
     in_blocks, narrow_rhs = [], {}
+
+    def no_plus(a, b):
+        return all(tin[x] != "+" for x in range(a + 1, b))
+
     k = 0
     while k < len(live):
         i = live[k]
         if i in chg_set:
             blk = live[k:k + width]
-            in_blocks.append(blk)
-            k += width
+            if len(blk) == width and all(x in chg_set for x in blk) and no_plus(blk[0], blk[-1]):
+                in_blocks.append(blk)
+                k += width
+            else:
+                in_blocks.append([i])
+                k += 1
         elif i in del_set:
             blk = live[k:k + width]
-            if len(blk) == width and all(x in del_set for x in blk):
+            if len(blk) == width and all(x in del_set for x in blk) and no_plus(blk[0], blk[-1]):
                 in_blocks.append(blk)
                 if blk[-1] in run_after:
                     narrow_rhs[blk[0]] = [base(tout[j]) for j in run_after[blk[-1]]]
@@ -261,21 +278,46 @@ def narrow_blocks(rule, tin, tout, in_to_out, inserted, deleted, changed):
                 k += 1
         else:
             k += 1
-    # if overlapping deleted nodes exist and we had a width-2 rule, build overlapping lhs-matching blocks
-    if width == 2 and any(len(b) == 1 for b in in_blocks):
-        ov_blocks, ov_rhs = [], {}
-        for idx, i in enumerate(deleted):
-            if idx + 1 < len(deleted):
-                nxt = deleted[idx + 1]
-                if (all(not alive(tin[x]) for x in range(i + 1, nxt))
-                        and [base(tin[i]), base(tin[nxt])] == rule["lhs"]):
-                    ov_blocks.append([i, nxt])
-                    if nxt in run_after:
-                        ov_rhs[i] = [base(tout[j]) for j in run_after[nxt]]
-        if ov_blocks:
-            seen_blk = {tuple(b) for b in in_blocks if len(b) == 2}
-            in_blocks = [b for b in in_blocks if len(b) == 2] + [b for b in ov_blocks if tuple(b) not in seen_blk]
-            narrow_rhs.update(ov_rhs)
+    # build overlapping lhs-matching blocks for simultaneous width-2 runs (deleted or changed)
+    if width == 2:
+        del_ends = {b[-1] for b in in_blocks if len(b) == 2 and all(x in del_set for x in b)}
+        need_del_ov = (any(len(b) == 1 and b[0] in del_set for b in in_blocks)
+                       or any(d in run_after for d in deleted if d not in del_ends))
+        if need_del_ov:
+            ov_blocks, ov_rhs = [], {}
+            for idx, i in enumerate(deleted):
+                if idx + 1 < len(deleted):
+                    nxt = deleted[idx + 1]
+                    if (all(tin[x].startswith("~") for x in range(i + 1, nxt))
+                            and [base(tin[i]), base(tin[nxt])] == rule["lhs"]):
+                        ov_blocks.append([i, nxt])
+                        if nxt in run_after:
+                            ov_rhs[i] = [base(tout[j]) for j in run_after[nxt]]
+            if ov_blocks:
+                seen_blk = {tuple(b) for b in in_blocks if len(b) == 2}
+                in_blocks = ([b for b in in_blocks if not (len(b) == 1 and b[0] in del_set)]
+                             + [b for b in ov_blocks if tuple(b) not in seen_blk])
+                narrow_rhs.update(ov_rhs)
+        ov_del = {i for i in deleted if base(tout[in_to_out[i]]) != base(tin[i])}
+        if ov_del or any(len(b) == 1 and b[0] in chg_set for b in in_blocks):
+            # Include deleted nodes overwritten by an overlapping C subrule (a -> ~b), and a shifted-over neighbour.
+            chg_and_ov = sorted(chg_set | ov_del)
+            ov_blocks = []
+            for idx, i in enumerate(chg_and_ov):
+                if idx + 1 < len(chg_and_ov):
+                    nxt = chg_and_ov[idx + 1]
+                    if (all(tin[x].startswith("~") for x in range(i + 1, nxt))
+                            and [base(tin[i]), base(tin[nxt])] == rule["lhs"]):
+                        ov_blocks.append([i, nxt])
+            if not any(i in b for i in ov_del for b in ov_blocks) or any(
+                    not any(i in b for b in ov_blocks) for i in ov_del):
+                for i in ov_del:
+                    if i + 1 < len(tin) and alive(tin[i + 1]) and [base(tin[i]), base(tin[i + 1])] == rule["lhs"]:
+                        ov_blocks.append([i, i + 1])
+            if ov_blocks:
+                seen_blk = {tuple(b) for b in in_blocks if len(b) == 2}
+                in_blocks = ([b for b in in_blocks if not (len(b) == 1 and b[0] in chg_set)]
+                             + [b for b in ov_blocks if tuple(b) not in seen_blk])
     return sorted(in_blocks, key=lambda b: b[0]), narrow_rhs, ins_runs
 
 
@@ -368,9 +410,13 @@ def subrule_of(rule, app, block):
         else:
             rhs = app["narrow_rhs"].get(block[0], [])
             fits = [k for k, sub in enumerate(rule["subs"]) if sub[0] == rhs]
-        return next((k for k in fits if _holds(rule["subs"][k], app["tin"], block)
-                     or _holds(rule["subs"][k], app["tout"], [app["in_to_out"][i] for i in block])),
-                    fits[0] if fits else None)
+        if fits:
+            return next((k for k in fits if _holds(rule["subs"][k], app["tin"], block)
+                         or _holds(rule["subs"][k], app["tout"], [app["in_to_out"][i] for i in block])),
+                        fits[0])
+        if rule["dir"] == "M" and [base(app["tin"][i]) for i in block] == rule["lhs"]:
+            return next((k for k, sub in enumerate(rule["subs"]) if _holds(sub, app["tin"], block)), None)
+        return None
     deleted = app["tout"][block[0]].startswith("~")
     fits = [k for k, sub in enumerate(rule["subs"]) if (not sub[0]) == deleted
             and (deleted or sub[0][0] == base(app["tout"][block[0]]))]
@@ -477,11 +523,11 @@ def meetings(reading, config, unit):
                 if any(not any(alive(t) for t in app["tin"][x[1] + 1:y[0]]) for x, y in zip(ends, ends[1:])):
                     found.add((a, a, "beside"))
                 continue
-            n = max(1, len(rule["subs"][0][0])) if not rule["lhs"] else 1  # the sounds one insertion adds
-            blocks = trace.targets(app) or [app["inserted"][i:i + n] for i in range(0, len(app["inserted"]), n)]
+            ins = not rule["lhs"]
+            n = max(1, len(rule["subs"][0][0])) if ins else 1  # the sounds one insertion adds
+            blocks = trace.targets(app) or ([app["inserted"][i:i + n] for i in range(0, len(app["inserted"]), n)] if ins else [])
             steps = []
             for block in blocks:
-                ins = not rule["lhs"]
                 touched = {app["out"][i] for i in block} if ins else {app["iin"][i] for i in block}
                 env = set().union(*(insert_env(trace, app, i) for i in block)) if ins else trace.env_nodes(app, block)
                 steps.append(dict(letter=a, touched=touched, env=env, parts=None))

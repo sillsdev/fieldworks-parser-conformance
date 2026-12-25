@@ -140,12 +140,15 @@ class Detection(unittest.TestCase):
                                features=features, extra_segs=extra, classes=classes), [])
 
     def test_change_many_overlap_alpha_variables(self):
-        features = "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+        features = (
+            "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+            "<SymbolicFeature id='fLab'><Symbols><Symbol id='lP'>+</Symbol><Symbol id='lM'>-</Symbol></Symbols></SymbolicFeature>"
+        )
         extra = (
             "<SegmentDefinition id='sp'><Representations><Representation>P</Representation></Representations>"
-            "<FeatureValue feature='fVoi' symbolValues='vM'/></SegmentDefinition>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/><FeatureValue feature='fLab' symbolValues='lM'/></SegmentDefinition>"
             "<SegmentDefinition id='sb'><Representations><Representation>B</Representation></Representations>"
-            "<FeatureValue feature='fVoi' symbolValues='vP'/></SegmentDefinition>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fLab' symbolValues='lP'/></SegmentDefinition>"
         )
         classes = (
             "<SegmentNaturalClass id='ncPB'><Name>pb</Name><Segment segment='sp'/><Segment segment='sb'/></SegmentNaturalClass>"
@@ -155,7 +158,7 @@ class Detection(unittest.TestCase):
         # {P,B}+α {P,B}-α: app1 with α=+ gives BP, app2 with α=- gives PB -> overlaps on P (and B)
         self.assertEqual(found(nc("ncPB") + nc("ncPB"), nc("ncPB", ("vVoi", "plus")) + nc("ncPB", ("vVoi", "minus")),
                                features=features, extra_segs=extra, classes=classes, var_feats=vf), self.OVERLAP)
-        # {B}+α {P,B}-α: slot0 forces α=+, so slot1 must be P -> output is always BP, no overlap
+        # {B}+α {P,B}-α: fLab=+ keeps slot0 restricted to B after α overrides fVoi, forcing α=+ and output BP (no overlap)
         self.assertEqual(found(nc("ncPB") + nc("ncPB"), nc("ncB", ("vVoi", "plus")) + nc("ncPB", ("vVoi", "minus")),
                                features=features, extra_segs=extra, classes=classes, var_feats=vf), [])
 
@@ -179,6 +182,108 @@ class Detection(unittest.TestCase):
         self.assertEqual(found("", SEG + SEG, sub_attrs="isActive='no'"), [])
         self.assertEqual(found(seg("b") + seg("b"), seg("p") + seg("p"), attrs="isActive='no'"), [])
         self.assertEqual(found(seg("b") + seg("b"), seg("p") + seg("p"), sub_attrs="isActive='no'"), [])
+
+    def test_segment_natural_class_uses_feature_struct_union(self):
+        features = (
+            "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+            "<SymbolicFeature id='fPlace'><Symbols><Symbol id='lab'>L</Symbol><Symbol id='cor'>C</Symbol></Symbols></SymbolicFeature>"
+        )
+        extra = (
+            "<SegmentDefinition id='sp'><Representations><Representation>P</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/><FeatureValue feature='fPlace' symbolValues='lab'/></SegmentDefinition>"
+            "<SegmentDefinition id='sb'><Representations><Representation>B</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fPlace' symbolValues='lab'/></SegmentDefinition>"
+            "<SegmentDefinition id='st'><Representations><Representation>T</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/><FeatureValue feature='fPlace' symbolValues='cor'/></SegmentDefinition>"
+            "<SegmentDefinition id='sd'><Representations><Representation>D</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fPlace' symbolValues='cor'/></SegmentDefinition>"
+        )
+        # Union of {sp (-voi, lab), sd (+voi, cor)} is empty (matches every segment including unlisted st, sb).
+        classes = (
+            "<SegmentNaturalClass id='ncPD'><Name>pd</Name><Segment segment='sp'/><Segment segment='sd'/></SegmentNaturalClass>"
+            "<SegmentNaturalClass id='ncT'><Name>t</Name><Segment segment='st'/></SegmentNaturalClass>"
+        )
+        self.assertEqual(found(seg("a") + seg("b"), nc("ncPD") + nc("ncT"),
+                               features=features, extra_segs=extra, classes=classes), self.OVERLAP)
+
+    def test_alpha_variable_overrides_class_feature_pc_pattern(self):
+        features = (
+            "<SymbolicFeature id='fBack'><Symbols><Symbol id='bkM'>-</Symbol><Symbol id='bkP'>+</Symbol></Symbols></SymbolicFeature>"
+            "<SymbolicFeature id='fRound'><Symbols><Symbol id='rdM'>-</Symbol><Symbol id='rdP'>+</Symbol></Symbols></SymbolicFeature>"
+        )
+        extra = (
+            "<SegmentDefinition id='cI'><Representations><Representation>I</Representation></Representations>"
+            "<FeatureValue feature='fBack' symbolValues='bkM'/><FeatureValue feature='fRound' symbolValues='rdM'/></SegmentDefinition>"
+            "<SegmentDefinition id='cY'><Representations><Representation>Y</Representation></Representations>"
+            "<FeatureValue feature='fBack' symbolValues='bkM'/><FeatureValue feature='fRound' symbolValues='rdP'/></SegmentDefinition>"
+            "<SegmentDefinition id='cA'><Representations><Representation>A</Representation></Representations>"
+            "<FeatureValue feature='fBack' symbolValues='bkP'/><FeatureValue feature='fRound' symbolValues='rdM'/></SegmentDefinition>"
+            "<SegmentDefinition id='cU'><Representations><Representation>U</Representation></Representations>"
+            "<FeatureValue feature='fBack' symbolValues='bkP'/><FeatureValue feature='fRound' symbolValues='rdP'/></SegmentDefinition>"
+        )
+        # ncV lists only {cI, cA} (-round); alpha on fRound overrides that restriction so cY, cU match too.
+        classes = "<SegmentNaturalClass id='ncV'><Name>v</Name><Segment segment='cI'/><Segment segment='cA'/></SegmentNaturalClass>"
+        vf = ("<VariableFeature id='vB' name='α' phonologicalFeature='fBack'/>"
+              "<VariableFeature id='vR' name='β' phonologicalFeature='fRound'/>")
+        self.assertEqual(found(
+            nc("ncV", ("vB", "plus")) + nc("ncV", ("vR", "plus")),
+            nc("ncV", ("vB", "minus")) + nc("ncV", ("vR", "minus")),
+            features=features, extra_segs=extra, classes=classes, var_feats=vf,
+        ), self.OVERLAP)
+
+    def test_joint_input_output_alpha_binding_rejects_impossible_overlap(self):
+        features = (
+            "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol><Symbol id='vM'>-</Symbol></Symbols></SymbolicFeature>"
+            "<SymbolicFeature id='fLab'><Symbols><Symbol id='lP'>+</Symbol><Symbol id='lM'>-</Symbol></Symbols></SymbolicFeature>"
+        )
+        extra = (
+            "<SegmentDefinition id='sp'><Representations><Representation>P</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vM'/><FeatureValue feature='fLab' symbolValues='lP'/></SegmentDefinition>"
+            "<SegmentDefinition id='sb'><Representations><Representation>B</Representation></Representations>"
+            "<FeatureValue feature='fVoi' symbolValues='vP'/><FeatureValue feature='fLab' symbolValues='lM'/></SegmentDefinition>"
+        )
+        # ncLabP keeps fLab=+ when α overrides fVoi, so input slot 0 still allows only sp (fVoi=-), pinning α=-.
+        classes = (
+            "<SegmentNaturalClass id='ncLabP'><Name>labP</Name><Segment segment='sp'/></SegmentNaturalClass>"
+            "<SegmentNaturalClass id='ncPB'><Name>pb</Name><Segment segment='sp'/><Segment segment='sb'/></SegmentNaturalClass>"
+        )
+        vf = "<VariableFeature id='vV' name='α' phonologicalFeature='fVoi'/>"
+        # With α=- pinned by input, output (+α, -α) is forced to (sp, sb) and cannot overlap itself.
+        self.assertEqual(found(
+            nc("ncLabP", ("vV", "plus")) + nc("ncPB"),
+            nc("ncPB", ("vV", "plus")) + nc("ncPB", ("vV", "minus")),
+            features=features, extra_segs=extra, classes=classes, var_feats=vf,
+        ), [])
+
+    def test_inactive_segment_definition_skipped_in_spellings(self):
+        root = ET.fromstring(
+            "<HermitCrabInput><CharacterDefinitionTable id='t'><SegmentDefinitions>"
+            "<SegmentDefinition id='s1'><Representations><Representation>ab</Representation></Representations></SegmentDefinition>"
+            "<SegmentDefinition id='s2' isActive='no'><Representations><Representation>cd</Representation></Representations></SegmentDefinition>"
+            "</SegmentDefinitions></CharacterDefinitionTable></HermitCrabInput>"
+        )
+        self.assertEqual(declined._segment_spellings(root), {"t": ["ab"]})
+
+    def test_segments_without_table_uses_stratum_table(self):
+        root = ET.fromstring(
+            "<HermitCrabInput>"
+            "<CharacterDefinitionTable id='t1'><SegmentDefinitions>"
+            "<SegmentDefinition id='sa'><Representations><Representation>a</Representation></Representations></SegmentDefinition>"
+            "<SegmentDefinition id='sb'><Representations><Representation>b</Representation></Representations></SegmentDefinition>"
+            "</SegmentDefinitions></CharacterDefinitionTable>"
+            "<CharacterDefinitionTable id='t2'><SegmentDefinitions>"
+            "<SegmentDefinition id='sab'><Representations><Representation>ab</Representation></Representations></SegmentDefinition>"
+            "</SegmentDefinitions></CharacterDefinitionTable>"
+            "<Stratum characterDefinitionTable='t1' phonologicalRules='r'/>"
+            "<PhonologicalRule id='r'><PhoneticInput/><PhonologicalSubrules>"
+            "<PhonologicalSubrule><PhoneticOutput><PhoneticSequence>"
+            "<Segments><PhoneticShape>ab</PhoneticShape></Segments>"
+            "</PhoneticSequence></PhoneticOutput></PhonologicalSubrule>"
+            "</PhonologicalSubrules></PhonologicalRule>"
+            "</HermitCrabInput>"
+        )
+        # Under t1, 'ab' is two sounds (a + b), not one sound ('ab' from t2).
+        self.assertEqual(declined.rule_shapes(root), [("r", "insert-many")])
 
 
 class Run(unittest.TestCase):

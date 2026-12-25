@@ -36,7 +36,7 @@ GROUPS = [
      "Unapplying the change leaves sounds that could match either side of the swap, and analysis undoes the swap on "
      "the wrong window (or one synthesis never swapped).",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39", "machine#740"),
-    ("META", "metathesis with another swap or insertion", "parsing",
+    ("META", "metathesis with a swap, insertion, expansion, or merge", "parsing",
      "Unapplying a swap tries one window and keeps only that result, so when underspecified or optional segments let "
      "several windows match it can undo the wrong one (or one that synthesis never swapped).",
      HC + "AnalysisMetathesisRule.cs:35, IterativePhonologicalPatternRule.cs:20-39",
@@ -230,7 +230,7 @@ def view_groups(out, name, kinds, diagnosed):
     lines += ["", "## Cells Machine passes and PanGloss misses", "", ", ".join(pg_only) or "None.", "",
               "Read by hand from one case each: K- K- is this harness: it allows Machine three stems, and `pangloss batch` has no such "
               "option. A- SR is an order difference: PanGloss reads root b then M1, Machine M1 then root b, after the swap "
-              "moved the prefix."]
+              "moved the prefix. ML R- @overlap and MR R- @overlap are two PanGloss-only misses not yet diagnosed by hand."]
     with open(os.path.join(out, "groups.md" if name == "without_j" else "groups-one-sound.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(name, {k: len(v) for k, v in members.items()}, "pg-only", len(pg_only), "no-meeting", dict(nomeet),
