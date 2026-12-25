@@ -15,8 +15,9 @@ What it is made of:
   `tools/hc-project/HCParserConsts.cs` is a hand copy of the constant block of `HCParser.cs` (lines 35-48 at the pinned commit);
   compare it by eye when you move the pin, because a changed value, unlike a new name, does not break the build.
 - `tools/hc-project/`: a net8 console that compiles those files together with three small stubs of its own, against the
-  NuGet packages LibLCM `SIL.LCModel` 11.0.0-beta0182 and Machine `SIL.Machine.Morphology.HermitCrab` 3.8.2 (the version
-  FieldWorks 9.3.10 pins). It adds `SlotOrder.cs`, explained below.
+  NuGet packages LibLCM `SIL.LCModel` 11.0.0-beta0182 (FieldWorks 9.3.14 pins 11.0.0-beta0180) and Machine
+  `SIL.Machine.Morphology.HermitCrab` 3.9.6 (the version FieldWorks 9.3.14 pins in `Build/SilVersions.props`, which adds
+  `AffixProcessRule.IsCliticRule`). It adds `SlotOrder.cs`, explained below.
 
 ## Build and run
 
@@ -38,10 +39,15 @@ is the file name without extension (`project`).
 
 ## Reading the output
 
-The XML of each of the 10 witnesses that have a FieldWorks 9.3.10 Windows reference was compared with it, ignoring line
-endings (Windows writes CRLF, this tool LF) and the language `<Name>`: 8 are identical and 2 differ only in the order of the
-rules of an affix-template slot (and so in the `mrule` ids that number them; see below). All 48 witnesses project with no loader
-diagnostics. LibLCM's hvo numbers appear as `ID` properties and are stable for one project file.
+With the FieldWorks 9.3.14 loader and Machine 3.9.6, all 52 witnesses project with exit status 0 and no loader diagnostics,
+and `edge-cases/adhoc-prohibition-variant-enclitic-first` emits `isCliticRule="true"` on its four morphological rules.
+All 52 match their `grammar.xml` counts for morphological rules, phonological rules, and lexical entries; each projected
+file carries FieldWorks' three strata (`Morphology`, `Clitics`, `Surface`), and `edge-cases/empty-required-template-slot`
+matches `grammar.xml` apart from `<Name>` and the trailing newline. Under the earlier FieldWorks 9.3.10 pin (Machine 3.8.2),
+the XML of each of the 10 witnesses that had a FieldWorks 9.3.10 Windows reference was compared with it, ignoring line
+endings (Windows writes CRLF, this tool LF) and the language `<Name>`: 8 were identical and 2 differed only in the order of
+the rules of an affix-template slot (and so in the `mrule` ids that number them; see below). LibLCM's hvo numbers appear as
+`ID` properties and are stable for one project file.
 
 ### Order of rules in an affix-template slot
 
