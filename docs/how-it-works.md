@@ -107,7 +107,7 @@ This repository keeps three kinds of limitation separate so contributors and eng
 | Declined rule shapes | [ADR 0014](adr/0014-declined-rules.md), `declined-shapes.tsv`, `declined-rules.tsv`, `.github/ISSUE_TEMPLATE/declined-rule.yml` | Writable by FieldWorks, ruled won't fix for now. Has two shapes: `insert-many` (`0 > dd`) and `change-many-overlap` (`bb > pp`, `ab > dd`, simultaneous `aa > db`), each with a one-sound split workaround. Parsers report them and still load the grammar. |
 | Tracked engine defects | `status.yaml`, [tools/pair-grid/README.md](../tools/pair-grid/README.md) | Writable and in scope, where the reference engine produces the wrong result or misses a parse. `tools/pair-grid` maps 2,580 rule-pair combinations (`fpc#295`): 1,747 writable and 833 not writable. |
 
-In the 2026-12-24 pair-grid run (656 units, 25,265 planned grammars), dropping the 348 `insert-many` cells leaves 987 tested writable cells: 347 pass, 317 match a known issue, 304 match a known issue by shape, and 19 are unexplained (mostly `DelReapps=4` cap exhaustion on 1-to-2 expansions and simultaneous width-2 merge overlaps).
+In the 2026-12-24 pair-grid run (656 units, 25,351 planned grammars), dropping the 348 `insert-many` cells leaves 1,054 tested writable cells (0 not exercised, 0 unexplained): 402 pass, 350 match a known issue, and 302 match a known issue by shape, alongside 314 impossible, 27 hidden by `sillsdev/machine#691`, and 4 crashed or not run.
 
 ## How XAmple, HermitCrab, and PanGloss compare
 

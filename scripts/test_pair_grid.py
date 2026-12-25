@@ -488,7 +488,125 @@ class ExpandAndMerge(unittest.TestCase):
         self.assertIn("expansion", meta[1])
         self.assertIn("merge", meta[1])
         self.assertIn("E 1->2", formula_named("EL DL @inside [one rule]")["verdict"][1])
-        self.assertIn("E", formula_named("CL EL @overlap [one rule]")["verdict"][1])
+        self.assertIn("E", formula_named("CL CL @overlap [one rule]")["verdict"][1])
+
+
+class Stage5(unittest.TestCase):
+    def test_em_impossible_verdicts_and_c2_exclusions(self):
+        impossible = [
+            "DL EL @overlap [one rule]", "ER DR @overlap [one rule]", "EM EM @overlap [one rule]",
+            "CM EM @overlap [one rule]", "EM CM @overlap [one rule]",
+            "ML ML @overlap [one rule]", "MR MR @overlap [one rule]",
+            "ML ML @overlap [self rule]", "MR MR @overlap [self rule]",
+            "EL EL @overlap [self rule]", "ER ER @overlap [self rule]", "EM EM @overlap [self rule]",
+            "DL EL @inside", "DL EL @overlap", "DL ML @overlap", "EL DL @inside",
+            "ML DL @inside", "ML EL @inside", "IL EL @inside", "IL ML @inside", "ML IL @inside",
+            "A- EL @inside", "EL A- @inside", "A- ML @inside", "ML A- @inside",
+        ]
+        for name in impossible:
+            f = formula_named(name)
+            self.assertIsNotNone(f["verdict"], name)
+            self.assertEqual(f["verdict"][0], "impossible", name)
+        # Simultaneous M overlap must stay live
+        for name in ("MM MM @overlap [one rule]", "MM MM @overlap [self rule]"):
+            self.assertIsNone(formula_named(name)["verdict"], name)
+        # E/M + C @inside are hidden by machine#691 (like D + C @inside): c~add -> b~bdd, c~a~ad -> b~b~ad
+        for name in ("EL CL @inside", "ML CL @inside", "EM CM @inside", "MM CM @inside"):
+            self.assertEqual(formula_named(name)["verdict"][0], "hidden by machine#691", name)
+
+    def test_stage5_group_classifications(self):
+        mm_mm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[(["d"], "a", None), (["c"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=mm_mm, steps=[["P1", "aaa", "~a~a~c~ad"]])), "B742")
+
+        cm_mm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[(["b", "b"], "a", None), (["c"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=cm_mm, steps=[["P1", "aaa", "~a~bba"]])), "B691")
+
+        cm_dm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[(["d", "d"], "a", None), ([], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=cm_dm, steps=[["P1", "aaa", "~a~dd"]])), "B691")
+
+        mm_cm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[(["d"], "a", None), (["b", "b"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=mm_cm, steps=[["P1", "aaa", "b~b~ad"]])), "SUBRULES")
+        self.assertEqual(groups.classify(dict(config=mm_cm, steps=[["P1", "aaaa", "b~b~a~d~ad"]])), "B742")
+
+        dm_cm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[([], "a", None), (["b", "b"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=dm_cm, steps=[["P1", "aaa", "b~b~a"]])), "SUBRULES")
+
+        cm_cm = dict(phon=[dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                                subs=[(["d", "d"], "a", None), (["b", "b"], None, "a")])], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=cm_cm, steps=[["P1", "aaa", "bdd"]])), "WINDOW-SIM")
+
+        im_el = dict(phon=[rewrite("P1", "", "a", "M"), rewrite("P2", "a", "dd", "L")], morph=[], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=im_el, steps=[["P1", "aaa", "aaaaaaa"], ["P2", "aaaaaaa", "~add~add~add~add~add~adda"]])), "K679")
+        r_el = dict(phon=[rewrite("P1", "a", "dd", "L")], morph=[("M1", "red:full")], rule_first=False)
+        self.assertEqual(groups.classify(dict(config=r_el, steps=[["M1", "aaaa", "aaaa+aaaa"], ["P1", "aaaa+aaaa", "~add~add~add~add+~add~add~adda"]])), "K679")
+        # 4 or fewer expansion apps are not flagged as DelReapps cap exhaustion
+        self.assertEqual(groups.classify(dict(config=r_el, steps=[["P1", "aaaa", "~add~add~add~add"]])), "UNEXPLAINED")
+
+    def test_inherited_deleted_tokens_do_not_trigger_b691_or_b742(self):
+        # P1 already deleted b before P2 ran; ~b before b in P2's output is inherited, not B691
+        cm_mm_inherited = dict(phon=[
+            rewrite("P1", "b", "", "L"),
+            dict(kind="rewrite", name="P2", dir="M", lhs=["a", "a"],
+                 subs=[(["b", "b"], "a", None), (["c"], None, "a")]),
+        ], morph=[], rule_first=False)
+        self.assertNotEqual(
+            groups.classify(dict(config=cm_mm_inherited, steps=[["P1", "baa", "~baa"], ["P2", "~baa", "~bbb"]])),
+            "B691",
+        )
+        # P1 already deleted d before P2 ran; ~d in P2's output is inherited, not B742
+        mm_inherited = dict(phon=[
+            rewrite("P1", "d", "", "L"),
+            rewrite("P2", "aa", "d", "M"),
+        ], morph=[], rule_first=False)
+        self.assertNotEqual(
+            groups.classify(dict(config=mm_inherited, steps=[["P1", "daa", "~daa"], ["P2", "~daa", "~d~a~ad"]])),
+            "B742",
+        )
+
+    def test_stage5_probe_configs_present(self):
+        self.assertTrue(any(c["roots"] == ["aaaaa"] for c in formulas.configs(("M", "L", "M", "L", "self"))))
+        self.assertTrue(any(c["roots"] == ["aaaaa"] for c in formulas.configs(("M", "R", "M", "R", "self"))))
+        self.assertTrue(any(c["phon"][1]["kind"] == "metathesis" and c["phon"][1]["pair"] == ("d", "b")
+                            for c in formulas.configs(("M", "L", "S", "L", "two"))))
+        self.assertTrue(any(c["phon"][1]["kind"] == "metathesis" and c["phon"][1]["pair"] == ("c", "d")
+                            for c in formulas.configs(("M", "L", "S", "L", "two"))))
+        self.assertTrue(any(c["phon"][1]["lhs"] == ["c", "d"] and c["phon"][1]["subs"][0][0] == ["b", "b"]
+                            for c in formulas.configs(("E", "L", "C", "L", "two"))))
+        self.assertTrue(any(c["phon"][1]["lhs"] == ["c", "d"] and c["phon"][1]["subs"][0][0] == ["b", "b"]
+                            for c in formulas.configs(("M", "L", "C", "L", "two"))))
+        self.assertTrue(any(c["phon"][1]["lhs"] == ["c", "d"] and c["phon"][1]["subs"][0][0] == ["b"]
+                            for c in formulas.configs(("E", "L", "M", "L", "two"))))
+        self.assertTrue(any(c["phon"][1]["lhs"] == ["c", "d"] and c["phon"][1]["subs"][0][0] == ["b"]
+                            for c in formulas.configs(("M", "L", "M", "L", "two"))))
+        self.assertTrue(any(c["phon"][0]["lhs"] == ["a"] and c["phon"][0]["subs"][0] == ([], None, "b")
+                            and c["phon"][1]["lhs"] == ["b"] and c["phon"][1]["subs"][0][0] == ["d", "d"]
+                            for c in formulas.configs(("D", "L", "E", "L", "two"))))
+        for first in ("C", "E", "M"):
+            self.assertTrue(any(c["phon"][1]["lhs"] == ["b"] and c["phon"][1]["subs"][0] == (["c", "c"], "d", None)
+                                for c in formulas.configs((first, "L", "E", "L", "two"))), first)
+
+    def test_grid_tsv_headers_are_distinct(self):
+        with tempfile.TemporaryDirectory() as out:
+            os.makedirs(os.path.join(out, "units"))
+            os.makedirs(os.path.join(out, "pg"))
+            # Run report.main via argv patch
+            import csv
+            argv = sys.argv
+            sys.argv = ["report.py", "--out", out]
+            try:
+                report.main()
+            finally:
+                sys.argv = argv
+            with open(os.path.join(out, "grid.tsv")) as f:
+                header = next(csv.reader(f, delimiter="\t"))
+            self.assertEqual(len(header), len(set(header)), header)
+            self.assertIn("words (without J)", header)
+            self.assertIn("words (one-sound only)", header)
 
 
 if __name__ == "__main__":
