@@ -91,7 +91,7 @@ def _subrule_writes_deleted(phon, steps):
     """True when a simultaneous width-2 multi-subrule rule's 2->2 subrule overwrites a node deleted by another subrule
     (e.g. CM_MM_one aaa -> ~a~bba, CM_DM_one aaa -> ~a~dd; machine#691)."""
     by_name = {p["name"]: p for p in phon if p["kind"] != "metathesis"}
-    for name, _, out in steps or ():
+    for name, tin, out in steps or ():
         p = by_name.get(name)
         if not p or p["dir"] != "M" or len(p["lhs"]) != 2 or len(p["subs"]) < 2:
             continue
@@ -100,8 +100,11 @@ def _subrule_writes_deleted(phon, steps):
         has_short = any(len(rhs) < 2 for rhs, _, _ in p["subs"])
         if not (chg_rhs and has_short):
             continue
+        in_del = collections.Counter(t for t in _trace_tokens(tin) if t.startswith("~"))
         toks = _trace_tokens(out)
+        out_del = collections.Counter(t for t in toks if t.startswith("~"))
         if any(toks[i].startswith("~") and toks[i][1:] in chg_rhs and i + 1 < len(toks) and toks[i + 1] in chg_rhs
+               and out_del[toks[i]] > in_del[toks[i]]
                for i in range(len(toks))):
             return True
     return False
@@ -111,7 +114,7 @@ def _narrow_deletes_inserted(phon, steps):
     """True when a simultaneous width-2 narrow/merge rule deletes an earlier match's newly inserted output segment
     (e.g. MM_MM_one aaa -> ~a~a~c~ad, MM_CM_one aaaa -> b~b~a~d~ad; machine#742)."""
     by_name = {p["name"]: p for p in phon if p["kind"] != "metathesis"}
-    for name, _, out in steps or ():
+    for name, tin, out in steps or ():
         p = by_name.get(name)
         if not p or p["dir"] != "M" or len(p["lhs"]) != 2:
             continue
@@ -119,7 +122,9 @@ def _narrow_deletes_inserted(phon, steps):
         narrow_rhs = {c for rhs, _, _ in p["subs"] if 0 < len(rhs) < len(p["lhs"]) for c in rhs if c not in lhs}
         if not narrow_rhs:
             continue
-        if any(t.startswith("~") and t[1:] in narrow_rhs for t in _trace_tokens(out)):
+        in_del = collections.Counter(t for t in _trace_tokens(tin) if t.startswith("~"))
+        out_del = collections.Counter(t for t in _trace_tokens(out) if t.startswith("~"))
+        if any(out_del["~" + c] > in_del["~" + c] for c in narrow_rhs):
             return True
     return False
 
@@ -246,7 +251,7 @@ def view_groups(out, name, kinds, diagnosed):
             continue
         reads = sum(not n for _, _, n in m)
         lines.append(f"| {key}: {title} | {where} | {len(m)} | {reads} | {len(m) - reads} | {issue} |")
-    lines += ["", "In B691 and B650 HermitCrab generates the wrong word, so a PanGloss miss there is the right answer."]
+    lines += ["", "In B691, B650, and B742 HermitCrab generates the wrong word, so a PanGloss miss there is the right answer."]
     for key, title, where, mechanism, code, issue in table:
         lines += ["", f"## {key}: {title}", "", f"- Goes wrong: {where}.", f"- Mechanism: {mechanism}",
                   f"- Code: {code}", f"- Issue: {issue}"]

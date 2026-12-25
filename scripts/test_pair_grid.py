@@ -547,6 +547,27 @@ class Stage5(unittest.TestCase):
         # 4 or fewer expansion apps are not flagged as DelReapps cap exhaustion
         self.assertEqual(groups.classify(dict(config=r_el, steps=[["P1", "aaaa", "~add~add~add~add"]])), "UNEXPLAINED")
 
+    def test_inherited_deleted_tokens_do_not_trigger_b691_or_b742(self):
+        # P1 already deleted b before P2 ran; ~b before b in P2's output is inherited, not B691
+        cm_mm_inherited = dict(phon=[
+            rewrite("P1", "b", "", "L"),
+            dict(kind="rewrite", name="P2", dir="M", lhs=["a", "a"],
+                 subs=[(["b", "b"], "a", None), (["c"], None, "a")]),
+        ], morph=[], rule_first=False)
+        self.assertNotEqual(
+            groups.classify(dict(config=cm_mm_inherited, steps=[["P1", "baa", "~baa"], ["P2", "~baa", "~bbb"]])),
+            "B691",
+        )
+        # P1 already deleted d before P2 ran; ~d in P2's output is inherited, not B742
+        mm_inherited = dict(phon=[
+            rewrite("P1", "d", "", "L"),
+            rewrite("P2", "aa", "d", "M"),
+        ], morph=[], rule_first=False)
+        self.assertNotEqual(
+            groups.classify(dict(config=mm_inherited, steps=[["P1", "daa", "~daa"], ["P2", "~daa", "~d~a~ad"]])),
+            "B742",
+        )
+
     def test_stage5_probe_configs_present(self):
         self.assertTrue(any(c["roots"] == ["aaaaa"] for c in formulas.configs(("M", "L", "M", "L", "self"))))
         self.assertTrue(any(c["roots"] == ["aaaaa"] for c in formulas.configs(("M", "R", "M", "R", "self"))))
