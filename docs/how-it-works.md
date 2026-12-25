@@ -124,11 +124,11 @@ FieldWorks ships XAmple alongside HermitCrab, and PanGloss is a Rust port of Her
 
 ## PanGloss divergences from C# HermitCrab
 
-PanGloss tracks its recorded differences from C# HermitCrab and related non-divergence notes in [PanGloss `docs/divergences/README.md`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md), which lists 40 active entries (including XAmple-only `070`, harness-only `028`, and entries documenting no parse difference: `077`, `086`, `089`, `121`).
+PanGloss tracks its recorded differences from C# HermitCrab and related non-divergence notes in [PanGloss `docs/divergences/README.md`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md), which lists 41 active entries (including XAmple-only `070`, harness-only `028`, and entries documenting no parse difference: `077`, `086`, `089`, `121`).
 
 ### Reference-defect and upstream-pending entries
 
-These 15 entries cover differences tracked in upstream Machine or FieldWorks issues and PRs, including confirmed reference defects where PanGloss follows the intended answer.
+These 16 entries cover differences tracked in upstream Machine or FieldWorks issues and PRs, including confirmed reference defects where PanGloss follows the intended answer.
 
 | Entry | Upstream | What differs |
 |---|---|---|
@@ -147,6 +147,7 @@ These 15 entries cover differences tracked in upstream Machine or FieldWorks iss
 | [`146`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/146-swap-unapplied-at-every-place.md) swap unapplied at every place | `sillsdev/machine#649`, `#740` | Unapplies a swap rule at every matching site in analysis |
 | [`147`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/147-subrule-rounds.md) rewrite subrule rounds | `sillsdev/machine#701` | Undoes the subrules of a rewrite rule in rounds |
 | [`148`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/148-generate-from-analysis-affix-order.md) generate affix order | `sillsdev/machine#736` | Also applies affixes outermost first in generation from an analysis and keeps forms that parse back |
+| [`149`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/149-compound-non-head-earlier-stratum.md) earlier-stratum compound non-head | `sillsdev/machine#738` (`PanGloss#1701`) | Searches strata `0..=k` for non-head roots when analyzing a compounding rule in stratum `k`, excluding later strata `j > k` |
 
 ### Permanent, XAmple, partial-feature, loader, and runtime entries
 
