@@ -420,6 +420,76 @@ class ExpandAndMerge(unittest.TestCase):
         self.assertEqual(groups.classify({"config": it_cfg}), "SUBRULES")
         self.assertEqual(groups.classify({"config": sim_cfg}), "UNEXPLAINED")
 
+    def test_p2_1_align_narrow_simultaneous_mc_and_cm_overlap(self):
+        mm_cm = dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                     subs=[(["d"], "a", None), (["b", "b"], None, "a")])
+        self.assertEqual(meet.align_narrow(mm_cm, list("aaa"), ["b", "~b", "~a", "d"]),
+                         ([0, 1, 2], [3], [1, 2], [0]))
+        got_mc = realised([mm_cm], [step("P1", list("aaa"), ["b", "~b", "~a", "d"])], ("M", "M", "C", "M", "one"))
+        self.assertIn(("M", "C", "overlap"), got_mc)
+        self.assertIn(("M", "C", "beside"), got_mc)
+
+        cm_mm = dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                     subs=[(["b", "b"], "a", None), (["c"], None, "a")])
+        self.assertEqual(meet.align_narrow(cm_mm, list("aaa"), ["~a", "~b", "b", "a"]),
+                         ([0, 1, 3], [2], [0, 1], []))
+        got_cm = realised([cm_mm], [step("P1", list("aaa"), ["~a", "~b", "b", "a"])], ("C", "M", "M", "M", "one"))
+        self.assertIn(("C", "M", "overlap"), got_cm)
+        self.assertIn(("C", "M", "beside"), got_cm)
+
+    def test_p2_2_narrow_blocks_never_bridges_morpheme_boundary(self):
+        m_rule = rewrite("P1", "aa", "d", "M")
+        tin = ["a", "a", "a", "+", "a", "a", "a"]
+        tout = ["~a", "~a", "~d", "~a", "d", "+", "~a", "~a", "~d", "~a", "d"]
+        tr = meet.Trace({"steps": [step("P1", tin, tout)]}, dict(phon=[m_rule], morph=[], steps=["P1"]))
+        blocks = tr.apps[0]["in_blocks"]
+        self.assertEqual(blocks, [[0, 1], [1, 2], [4, 5], [5, 6]])
+        for blk in blocks:
+            self.assertNotIn("+", tin[min(blk):max(blk) + 1])
+            self.assertIsNotNone(meet.subrule_of(m_rule, tr.apps[0], blk))
+
+    def test_p2_2_even_length_overlapping_simultaneous_merge(self):
+        m_rule = rewrite("P1", "aa", "d", "M")
+        tin = list("aaaa")
+        tout = ["~a", "~a", "~d", "~a", "~d", "~a", "d"]
+        tr = meet.Trace({"steps": [step("P1", tin, tout)]}, dict(phon=[m_rule], morph=[], steps=["P1"]))
+        self.assertEqual(tr.apps[0]["in_blocks"], [[0, 1], [1, 2], [2, 3]])
+        rules = [rewrite("P1", "c", "", "L"), rewrite("P2", "aa", "d", "M")]
+        steps = [
+            step("P1", list("aacaa"), ["a", "a", "~c", "a", "a"]),
+            step("P2", ["a", "a", "~c", "a", "a"], ["~a", "~a", "~d", "~c", "~a", "~d", "~a", "d"]),
+        ]
+        self.assertEqual(realised(rules, steps, ("D", "L", "M", "M", "two")), {("D", "M", "inside")})
+
+    def test_p2_2_overlapping_change_run_in_mixed_mc_rule(self):
+        mm_cm = dict(kind="rewrite", name="P1", dir="M", lhs=["a", "a"],
+                     subs=[(["d"], "b", None), (["b", "b"], "a", None)])
+        tr = meet.Trace({"steps": [step("P1", list("aaaa"), list("abbb"))]},
+                        dict(phon=[mm_cm], morph=[], steps=["P1"]))
+        self.assertEqual(tr.apps[0]["in_blocks"], [[1, 2], [2, 3]])
+        for blk in tr.apps[0]["in_blocks"]:
+            self.assertEqual(meet.subrule_of(mm_cm, tr.apps[0], blk), 1)
+
+    def test_p2_3_align_narrow_tie_break_prefers_expand_rhs(self):
+        rule = dict(kind="rewrite", name="P1", dir="L", lhs=["a"],
+                    subs=[(["d"], None, "#"), (["d", "b"], None, None)])
+        tin = list("aaba")
+        tout = ["~a", "d", "b", "~a", "d", "b", "b", "d"]
+        self.assertEqual(meet.align_narrow(rule, tin, tout), ([0, 3, 6, 7], [1, 2, 4, 5], [0, 1], [3]))
+        tr = meet.Trace({"steps": [step("P1", tin, tout)]}, dict(phon=[rule], morph=[], steps=["P1"]))
+        app = tr.apps[0]
+        self.assertEqual(app["in_blocks"], [[0], [1], [3]])
+        self.assertEqual(app["narrow_rhs"], {0: ["d", "b"], 1: ["d", "b"]})
+        self.assertEqual([meet.subrule_of(rule, app, b) for b in app["in_blocks"]], [1, 1, 0])
+        self.assertTrue(all(len(m) == 2 for m in app["matches"]))
+
+    def test_p3_group_and_verdict_texts_updated(self):
+        meta = next(g for g in groups.GROUPS if g[0] == "META")
+        self.assertIn("expansion", meta[1])
+        self.assertIn("merge", meta[1])
+        self.assertIn("E 1->2", formula_named("EL DL @inside [one rule]")["verdict"][1])
+        self.assertIn("E", formula_named("CL EL @overlap [one rule]")["verdict"][1])
+
 
 if __name__ == "__main__":
     unittest.main()
