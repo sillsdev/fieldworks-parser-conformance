@@ -1,6 +1,6 @@
 # partial-inherited-output-target
 
-Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds all 4 as cells, so it keeps the id of its first member; the other members' ids are in `docs/renames.tsv`.
+Four cells are former test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. `alpha` and `alphapair` were added later (below). The test case keeps the id of the family's first member; the other members' ids are in `docs/renames.tsv`.
 
 ## Cells
 
@@ -14,8 +14,24 @@ The grammar declares a shared symbolic feature `cell`, every segment carries its
 | `feature` | `edge-cases/partial-inherited-output-feature` | intervocalic lenition in a grammar whose symbolic feature covers only some segments, with the target class written as a feature class: both output spellings parse and the unchanged root does not. | `a`→`h`, `i`→`j`, `k`→`l`, `s`→`m`, `t`→`n`, `z`→`q` |
 | `minus-env` | `edge-cases/unspecified-feature-minus-environment` (never on main; fpc#181, PR #35) | a segment with no value for `nasal` meets an environment `[nasal:-]`: the rule does not fire on it. | `N`→`H`, `a`→`d`, `m`→`n`, `p`→`r`, `t`→`v` |
 | `minus-target` | `edge-cases/unspecified-feature-minus-target` (never on main; fpc#181, PR #35) | a segment with no value for `nasal` meets a target `[nasal:-]`: the rule does not delete it. | `a`→`w`, `p`→`á`, `t`→`â` |
+| `alpha` | new (sillsdev/machine#744) | one rule, `[T/D αvoice][T/D αvoice] > M`: a root where it merges twice with different voices. | new: `A`, `O`, `T`, `D`, `M` |
+| `alphapair` | new (sillsdev/machine#744) | two rules of the same form, each naming its variable α, merging once each in one root. | new: `E`, `I`, `P`, `B`, `W`, `K`, `G`, `Y` |
 
-Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-6). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`).
+Replay: every former word, mapped by its cell's letters and ids, returns the reference's result unchanged, and no word of one cell parses in another (`hc-conformance --propose` prints no patch). Former ids are in `docs/renames.tsv` (wave-2026-11-27-6). The expected rows are what C# HermitCrab returned on a fresh `hc-conformance --propose` run over the merged grammar and the cell-mapped word list (sillsdev/machine `d492d1005e18358f35d8b7b9527d01e1dac9e644`). The rows of `alpha` and `alphapair` are from f444ec0d.
+
+## Cells `alpha` and `alphapair`: alpha variables left by two merges
+
+Undoing `[C αvoice][C αvoice] > M` restores two sounds whose voice is the rule's variable. The reference keeps the
+variable's name in the restored root and looks the root up with one set of bindings, so two restored pairs in one root
+must have the same voice, whether one rule or two made them (sillsdev/machine#744). Generation gives the words; the
+reference gives no parse for `OMAMA` (one rule twice) or `IWEYE` (two rules once each). Their `status.yaml` rows hold
+the intended readings. Controls: one merge (`AMA`, `EWE`, `EYE`) and two merges with the same voice (`AMAMA`, `EWEYE`).
+FieldWorks names each rule's first variable α (`HCLoader.LoadRewriteRule`), so two rules with different names are not a
+control here.
+
+Mutation, run with `--propose` at f444ec0d: taking the variable out of the `alpha` rule, and renaming the second
+`alphapair` rule's variable to β, makes `OMAMA` and `IWEYE` parse with the intended readings; no other word changes. Taking the variables out of all
+three rules makes the same two words parse with the same readings.
 
 ## Former READMEs
 
