@@ -19,6 +19,12 @@
       <PartOfSpeech id="posN_minus-target">
         <Name>N_minus-target</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_alpha">
+        <Name>n_alpha</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_alphapair">
+        <Name>n_alphapair</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="f0_literal_target">
@@ -85,6 +91,8 @@
           <Symbol id="outercell_feature">outercell feature</Symbol>
           <Symbol id="outercell_minus-env">outercell minus-env</Symbol>
           <Symbol id="outercell_minus-target">outercell minus-target</Symbol>
+          <Symbol id="outercell_alpha">outercell alpha</Symbol>
+          <Symbol id="outercell_alphapair">outercell alphapair</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="featNas_minus-env">
@@ -127,6 +135,43 @@
         <Symbols>
           <Symbol id="sylPlus_minus-target">+</Symbol>
           <Symbol id="sylMinus_minus-target">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="seg_alpha">
+        <Name>segment_alpha</Name>
+        <Symbols>
+          <Symbol id="A_alpha">A</Symbol>
+          <Symbol id="O_alpha">O</Symbol>
+          <Symbol id="T_alpha">T</Symbol>
+          <Symbol id="D_alpha">D</Symbol>
+          <Symbol id="M_alpha">M</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="voice_alpha">
+        <Name>voice_alpha</Name>
+        <Symbols>
+          <Symbol id="voiceplus_alpha">plus</Symbol>
+          <Symbol id="voiceminus_alpha">minus</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="seg_alphapair">
+        <Name>segment_alphapair</Name>
+        <Symbols>
+          <Symbol id="E_alphapair">E</Symbol>
+          <Symbol id="I_alphapair">I</Symbol>
+          <Symbol id="P_alphapair">P</Symbol>
+          <Symbol id="B_alphapair">B</Symbol>
+          <Symbol id="W_alphapair">W</Symbol>
+          <Symbol id="K_alphapair">K</Symbol>
+          <Symbol id="G_alphapair">G</Symbol>
+          <Symbol id="Y_alphapair">Y</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="voice_alphapair">
+        <Name>voice_alphapair</Name>
+        <Symbols>
+          <Symbol id="voiceplus_alphapair">plus</Symbol>
+          <Symbol id="voiceminus_alphapair">minus</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -347,6 +392,103 @@
           <FeatureValue feature="featSyl_minus-target" symbolValues="sylPlus_minus-target"/>
           <FeatureValue feature="outercell" symbolValues="outercell_minus-target"/>
         </SegmentDefinition>
+        <SegmentDefinition id="cA_alpha">
+          <Representations>
+            <Representation>A</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alpha" symbolValues="A_alpha"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cO_alpha">
+          <Representations>
+            <Representation>O</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alpha" symbolValues="O_alpha"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cT_alpha">
+          <Representations>
+            <Representation>T</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alpha" symbolValues="T_alpha"/>
+          <FeatureValue feature="voice_alpha" symbolValues="voiceminus_alpha"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cD_alpha">
+          <Representations>
+            <Representation>D</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alpha" symbolValues="D_alpha"/>
+          <FeatureValue feature="voice_alpha" symbolValues="voiceplus_alpha"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cM_alpha">
+          <Representations>
+            <Representation>M</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alpha" symbolValues="M_alpha"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alpha"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_alphapair">
+          <Representations>
+            <Representation>E</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="E_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_alphapair">
+          <Representations>
+            <Representation>I</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="I_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cP_alphapair">
+          <Representations>
+            <Representation>P</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="P_alphapair"/>
+          <FeatureValue feature="voice_alphapair" symbolValues="voiceminus_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cB_alphapair">
+          <Representations>
+            <Representation>B</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="B_alphapair"/>
+          <FeatureValue feature="voice_alphapair" symbolValues="voiceplus_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cW_alphapair">
+          <Representations>
+            <Representation>W</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="W_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cK_alphapair">
+          <Representations>
+            <Representation>K</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="K_alphapair"/>
+          <FeatureValue feature="voice_alphapair" symbolValues="voiceminus_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cG_alphapair">
+          <Representations>
+            <Representation>G</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="G_alphapair"/>
+          <FeatureValue feature="voice_alphapair" symbolValues="voiceplus_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_alphapair">
+          <Representations>
+            <Representation>Y</Representation>
+          </Representations>
+          <FeatureValue feature="seg_alphapair" symbolValues="Y_alphapair"/>
+          <FeatureValue feature="outercell" symbolValues="outercell_alphapair"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -426,6 +568,21 @@
         <FeatureValue feature="featNas_minus-target" symbolValues="nasMinus_minus-target"/>
         <FeatureValue feature="outercell" symbolValues="outercell_minus-target"/>
       </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncTD_alpha">
+        <Name>TD_alpha</Name>
+        <Segment segment="cT_alpha"/>
+        <Segment segment="cD_alpha"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncPB_alphapair">
+        <Name>PB_alphapair</Name>
+        <Segment segment="cP_alphapair"/>
+        <Segment segment="cB_alphapair"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncKG_alphapair">
+        <Name>KG_alphapair</Name>
+        <Segment segment="cK_alphapair"/>
+        <Segment segment="cG_alphapair"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prLen_literal_target">
@@ -633,9 +790,96 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prMerge_alpha">
+        <Name>coalescence_alpha</Name>
+        <VariableFeatures>
+          <VariableFeature id="var_prMerge_alpha" name="α" phonologicalFeature="voice_alpha"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncTD_alpha">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMerge_alpha"/>
+              </AlphaVariables>
+            </SimpleContext>
+            <SimpleContext naturalClass="ncTD_alpha">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMerge_alpha"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cM_alpha"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prMergeLab_alphapair">
+        <Name>labialCoalescence_alphapair</Name>
+        <VariableFeatures>
+          <VariableFeature id="var_prMergeLab_alphapair" name="α" phonologicalFeature="voice_alphapair"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncPB_alphapair">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMergeLab_alphapair"/>
+              </AlphaVariables>
+            </SimpleContext>
+            <SimpleContext naturalClass="ncPB_alphapair">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMergeLab_alphapair"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cW_alphapair"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prMergeDor_alphapair">
+        <Name>dorsalCoalescence_alphapair</Name>
+        <VariableFeatures>
+          <VariableFeature id="var_prMergeDor_alphapair" name="α" phonologicalFeature="voice_alphapair"/>
+        </VariableFeatures>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <SimpleContext naturalClass="ncKG_alphapair">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMergeDor_alphapair"/>
+              </AlphaVariables>
+            </SimpleContext>
+            <SimpleContext naturalClass="ncKG_alphapair">
+              <AlphaVariables>
+                <AlphaVariable variableFeature="var_prMergeDor_alphapair"/>
+              </AlphaVariables>
+            </SimpleContext>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cY_alphapair"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl_literal_target" morphologicalRuleOrder="unordered" phonologicalRules="prLen_literal_target prSibVoiceless_literal_target prSibVoiced_literal_target prLen_singleton_target prLen_feature prNas_minus-env prDel_minus-target" morphologicalRules="mrN_minus-env">
+      <Stratum characterDefinitionTable="tbl_literal_target" morphologicalRuleOrder="unordered" phonologicalRules="prLen_literal_target prSibVoiceless_literal_target prSibVoiced_literal_target prLen_singleton_target prLen_feature prNas_minus-env prDel_minus-target prMerge_alpha prMergeLab_alphapair prMergeDor_alphapair" morphologicalRules="mrN_minus-env">
         <Name>Main_literal_target</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrN_minus-env" requiredPartsOfSpeech="posN_minus-env" outputPartOfSpeech="posN_minus-env">
@@ -741,6 +985,114 @@
             </Allomorphs>
             <MorphemeId>ATA_minus-target</MorphemeId>
             <Gloss>ata</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eATTA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aATTA_alpha">
+                <PhoneticShape>ATTA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ATTA_alpha</MorphemeId>
+            <Gloss>ATTA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eADDA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aADDA_alpha">
+                <PhoneticShape>ADDA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ADDA_alpha</MorphemeId>
+            <Gloss>ADDA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eATTATTA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aATTATTA_alpha">
+                <PhoneticShape>ATTATTA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ATTATTA_alpha</MorphemeId>
+            <Gloss>ATTATTA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eADDADDA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aADDADDA_alpha">
+                <PhoneticShape>ADDADDA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ADDADDA_alpha</MorphemeId>
+            <Gloss>ADDADDA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eOTTADDA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aOTTADDA_alpha">
+                <PhoneticShape>OTTADDA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>OTTADDA_alpha</MorphemeId>
+            <Gloss>OTTADDA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eODDATTA_alpha" partOfSpeech="posN_alpha">
+            <Allomorphs>
+              <Allomorph id="aODDATTA_alpha">
+                <PhoneticShape>ODDATTA</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>ODDATTA_alpha</MorphemeId>
+            <Gloss>ODDATTA</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eEPPE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aEPPE_alphapair">
+                <PhoneticShape>EPPE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPPE_alphapair</MorphemeId>
+            <Gloss>EPPE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eEKKE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aEKKE_alphapair">
+                <PhoneticShape>EKKE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EKKE_alphapair</MorphemeId>
+            <Gloss>EKKE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eEPPEKKE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aEPPEKKE_alphapair">
+                <PhoneticShape>EPPEKKE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EPPEKKE_alphapair</MorphemeId>
+            <Gloss>EPPEKKE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eEBBEGGE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aEBBEGGE_alphapair">
+                <PhoneticShape>EBBEGGE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>EBBEGGE_alphapair</MorphemeId>
+            <Gloss>EBBEGGE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eIPPEGGE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aIPPEGGE_alphapair">
+                <PhoneticShape>IPPEGGE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>IPPEGGE_alphapair</MorphemeId>
+            <Gloss>IPPEGGE</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eIBBEKKE_alphapair" partOfSpeech="posN_alphapair">
+            <Allomorphs>
+              <Allomorph id="aIBBEKKE_alphapair">
+                <PhoneticShape>IBBEKKE</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>IBBEKKE_alphapair</MorphemeId>
+            <Gloss>IBBEKKE</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

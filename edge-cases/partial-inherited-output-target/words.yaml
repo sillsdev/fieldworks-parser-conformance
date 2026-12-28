@@ -1,11 +1,13 @@
 language: PartialInheritedOutputTarget
 requires:
   - phonology
-fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed. | The minus-env and minus-target cells write a segment with no nasal value (LoadFeatureStruct, LoadNaturalClass) and a rewrite rule over a [nasal:-] environment or target (LoadRewriteRule); no fwdata witness is claimed.
+fieldworks_producible_notes: Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. The rules for isi and izi write a PhRegularRule structural change that is a natural-class context over the segments s and z, which HCLoader reads through LoadPatternNode and TryLoadSimpleContext; p and b carry a voice value and k does not. No fwdata round-trip witness is claimed. | Single-valued feature structures and an omitted segment feature, as emitted by HCLoader LoadFeatureStruct and LoadNaturalClass. No multi-valued feature specification is used. No fwdata round-trip witness is claimed. | The minus-env and minus-target cells write a segment with no nasal value (LoadFeatureStruct, LoadNaturalClass) and a rewrite rule over a [nasal:-] environment or target (LoadRewriteRule); no fwdata witness is claimed. | The alpha and alphapair cells write rewrite rules whose two input contexts carry one feature constraint and whose output is one segment (LoadRewriteRule, which names each rule's first variable α), over segment classes (LoadNaturalClass); no fwdata witness is claimed.
 inspired_by:
+  - synthetic coalescence of two consonants that agree in voice (not modeling any real language)
   - synthetic nasal-place archiphoneme assimilation (not modeling any real language)
   - synthetic obligatory consonant deletion (not modeling any real language)
 sources:
+  - sillsdev/machine#744
   - src/SIL.Machine/FeatureModel/FeatureStruct.cs
   - src/SIL.Machine/FiniteState/Input.cs
 words:
@@ -165,3 +167,64 @@ words:
     expect_fail: true
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: AMA
+    note: '[cell alpha] Control: one merge in a root, from TT (ATTA) or DD (ADDA).'
+    parses:
+      - signature: ADDA_alpha|AMA
+        rules:
+          - prMerge_alpha
+      - signature: ATTA_alpha|AMA
+        rules:
+          - prMerge_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: AMAMA
+    note: '[cell alpha] Control: the rule merges twice in one root and both merges have the same voice.'
+    parses:
+      - signature: ADDADDA_alpha|AMAMA
+        rules:
+          - prMerge_alpha
+      - signature: ATTATTA_alpha|AMAMA
+        rules:
+          - prMerge_alpha
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: OMAMA
+    note: '[cell alpha] The rule merges twice in one root, once TT and once DD (OTTADDA, ODDATTA). Generation gives both readings and the reference gives none (sillsdev/machine#744).'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: EWE
+    note: '[cell alphapair] Control: the labial rule alone, one merge.'
+    parses:
+      - signature: EPPE_alphapair|EWE
+        rules:
+          - prMergeLab_alphapair
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: EYE
+    note: '[cell alphapair] Control: the dorsal rule alone, one merge.'
+    parses:
+      - signature: EKKE_alphapair|EYE
+        rules:
+          - prMergeDor_alphapair
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: EWEYE
+    note: '[cell alphapair] Control: the two rules merge once each in one root, both pairs with the same voice.'
+    parses:
+      - signature: EBBEGGE_alphapair|EWEYE
+        rules:
+          - prMergeLab_alphapair
+          - prMergeDor_alphapair
+      - signature: EPPEKKE_alphapair|EWEYE
+        rules:
+          - prMergeLab_alphapair
+          - prMergeDor_alphapair
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+  - word: IWEYE
+    note: '[cell alphapair] The two rules, each naming its variable α, merge once each in one root with different voices (IPPEGGE, IBBEKKE). Generation gives both readings and the reference gives none (sillsdev/machine#744).'
+    expect_fail: true
+    exercises:
+      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
