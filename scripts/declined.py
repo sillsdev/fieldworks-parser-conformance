@@ -202,9 +202,16 @@ def _inventory(root) -> tuple:
         for sf in root.iter("SymbolicFeature")
         if sf.get("isActive") != "no"
     }
+    has_features = any(sf.get("isActive") != "no" for system in root.iter("PhonologicalFeatureSystem")
+                       if system.get("isActive") != "no" for sf in system if sf.tag.endswith("Feature"))
     segments = {}
     for sd in root.iter("SegmentDefinition"):
         if sd.get("isActive") == "no":
+            continue
+        if not has_features:
+            # HermitCrab CharacterDefinitionTable.cs:100-107: in a grammar without phonological features a segment's
+            # only feature is its spelling, so a SegmentNaturalClass matches just the segments it lists.
+            segments[sd.get("id")] = {"strRep": frozenset(_nfd(r.text or "") for r in sd.iter("Representation"))}
             continue
         feats = {}
         for fv in sd.findall("FeatureValue"):
