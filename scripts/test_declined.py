@@ -223,6 +223,22 @@ class Detection(unittest.TestCase):
         self.assertEqual(found(seg("a") + seg("b"), nc("ncPD") + nc("ncT"),
                                features=features, extra_segs=extra, classes=classes), self.OVERLAP)
 
+    def test_segment_natural_class_without_features_matches_only_its_members(self):
+        classes = ("<SegmentNaturalClass id='ncAE'><Name>ae</Name><Segment segment='a'/><Segment segment='e'/></SegmentNaturalClass>"
+                   "<SegmentNaturalClass id='ncEI'><Name>ei</Name><Segment segment='e'/><Segment segment='i'/></SegmentNaturalClass>"
+                   "<SegmentNaturalClass id='ncBP'><Name>bp</Name><Segment segment='b'/><Segment segment='p'/></SegmentNaturalClass>"
+                   "<FeatureNaturalClass id='ncAny'><Name>any</Name></FeatureNaturalClass>")
+        ab = seg("a") + seg("b")
+        self.assertEqual(found(ab, nc("ncAE") + nc("ncBP"), classes=classes), [])
+        self.assertEqual(found(ab, nc("ncAE") + nc("ncEI"), classes=classes), self.OVERLAP)
+        self.assertEqual(found(ab, nc("ncAny") + nc("ncBP"), classes=classes), self.OVERLAP)
+        # With a feature system, segments that have no values still match every class, listed or not.
+        features = "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol></Symbols></SymbolicFeature>"
+        self.assertEqual(found(ab, nc("ncAE") + nc("ncBP"), features=features, classes=classes), self.OVERLAP)
+        # An inactive feature is not loaded, so it does not count.
+        inactive = features.replace("id='fVoi'", "id='fVoi' isActive='no'")
+        self.assertEqual(found(ab, nc("ncAE") + nc("ncBP"), features=inactive, classes=classes), [])
+
     def test_alpha_variable_overrides_class_feature_pc_pattern(self):
         features = (
             "<SymbolicFeature id='fBack'><Symbols><Symbol id='bkM'>-</Symbol><Symbol id='bkP'>+</Symbol></Symbols></SymbolicFeature>"
