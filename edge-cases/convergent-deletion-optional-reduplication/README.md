@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 13 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 14 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -34,6 +34,7 @@ This test case holds 13 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `inf` | fpc#231, sillsdev/PanGloss#1247 | an infix whose inserted segment and right part are both deleted at one place | new: `π`, `α`, `τ`, `ι` |
 | `wedge` | fpc#286 | a whole-root copy read across a segment deleted at a word edge (own section below) | new: `ⲛ`, `ⲁ`, `ⲧ` |
 | `copy` | fpc#286 | a suffix that copies its input around two unbounded runs of a deleted segment (own section below) | new: `ⴰ`, `ⵜ` |
+| `pair` | sillsdev/PanGloss#1732 | suffix parts that re-read a restored segment and then take the next restored one (own section below) | new: `ⱅ`, `ⱂ`, `ⰽ` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
@@ -170,3 +171,26 @@ Mutation (`hc-conformance --propose` on each cell alone at `reference.commit`):
 | `cr3_cmpl`, or `cr4_cmpl` | `አፐ` (loses one route) | `ፐኢ` |
 
 At `DelReapps` 1, 2 and 3 the reference gives exactly the `intended` readings of `პა` (run by hand on the cell alone). `tools/generation-truth --max-roots 2 --max-affixes 0` on each cell alone lists no other reading of these words.
+
+## Cell `pair`: a part that re-reads one deleted segment and takes the next one
+
+Admission: rung 3. Cell `copy` re-reads one segment deleted by one rule; no word had a stem part that reads a restored segment again and then a second, different restored segment. Every earlier word replays unchanged. Need: a consumer that keeps only the segment after the re-read loses the reading (sillsdev/PanGloss#1732).
+
+`delT_pair` (`ⱅ -> 0 / ⱅ _`) and `delP_pair` (`ⱂ -> 0 / _ #`) follow two suffixes that take the stem as X Y Z and write X X Y Z: `affB_pair` with Y `ⱅ` and Z `ⱂ`, `affU_pair` with Y and Z runs of them. Roots `ⱅⱅⱂ` (`TTP`) and `ⰽⱅⱂ` (`KTP`).
+
+Producibility: each suffix is an affix process with one input context per part, a run being an iteration context (`LoadAffixProcessAllomorph`, `HCLoader.cs` 1384-1489, and `LoadPatternNode`); it changes the category (`LoadDerivAffixProcessRule`, 975-993), so the two do not stack; the deletions are `LoadRewriteRule` (2052). A compound member with the parts `ⱅ+ ⱂ+` is not here: `LoadEndoCompoundingRule` gives each member one any-segment part.
+
+| Word | Label | Reference | `intended` (status.yaml) |
+|---|---|---|---|
+| `ⱅ` | detecting | `TTP` | adds `AFFB+TTP`, `AFFU+TTP` |
+| `ⰽⰽⱅ` | control: nothing is read twice | `AFFB+KTP`, `AFFU+KTP` | the same |
+
+`tools/generation-truth --max-roots 1 --max-affixes 1` on the cell alone gives exactly the `intended` readings, and the reference gives them at `DelReapps` 1, 2 and 3. PanGloss 0.50.0, built before the fix, gives only `TTP` for `ⱅ`.
+
+Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
+
+| Rule dropped | Words that change | Words that do not |
+|---|---|---|
+| `delT_pair` | `ⱅ` (to no parse) | `ⰽⰽⱅ` |
+| `delP_pair` | `ⱅ`, `ⰽⰽⱅ` (to no parse) | none of the cell |
+| `affB_pair`, or `affU_pair` | `ⰽⰽⱅ` (loses that suffix's reading) | `ⱅ` (the reference row) |

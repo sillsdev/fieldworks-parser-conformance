@@ -908,6 +908,14 @@ exceptions:
     affects: engine
     reason: "Cell copy. The reference (f444ec0d) misses the roots TTT, bare and with the suffix: the suffix copies ⵜⵜⵜ to ⵜⵜⵜⵜ and every ⵜ after a ⵜ deletes, so both surface as ⵜ, and analysis at DelReapps 0 does not restore enough of them. Generation (tools/generation-truth, built against f444ec0d, run with --max-roots 1 --max-affixes 1 --words and --roundtrip on this grammar) gives exactly the intended readings and reports TTT and AFF+TTT MISSING at DelReapps 0 and none at 1, 2 and 3. The row states the default run (DelReapps 0); this test case has no variants. `intended` is the synthesis' readings, derived and not observed on a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "AFF_copy+TTT_copy|ⵜ; TTT_copy|ⵜ; TT_copy|ⵜ; T_copy|ⵜ"
+  - case: edge-cases/convergent-deletion-optional-reduplication
+    word: "ⱅ"
+    kind: reference-defect
+    ref: "sillsdev/machine#679"
+    ref_type: issue
+    affects: engine
+    reason: "Cell pair (sillsdev/PanGloss#1732). The reference (f444ec0d) misses the root TTP with either suffix: the root surfaces as ⱅ and the suffixes copy ⱅⱅⱂ to ⱅⱅⱅⱂ, where every ⱅ after a ⱅ and the final ⱂ delete, and analysis at DelReapps 0 does not restore enough of them. Generation (tools/generation-truth, built against f444ec0d, run with --max-roots 1 --max-affixes 1 --words and --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports AFFB+TTP and AFFU+TTP MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
+    intended: "AFFB_pair+TTP_pair|ⱅ; AFFU_pair+TTP_pair|ⱅ; TTP_pair|ⱅ"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream
     ref: "sillsdev/machine#670"

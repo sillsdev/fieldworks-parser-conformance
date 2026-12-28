@@ -1311,3 +1311,25 @@ words:
     expect_fail: true
     exercises:
       - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⱅ
+    note: '[cell pair] Detecting. The root ⱅⱅⱂ surfaces as ⱅ (ⱅ after ⱅ deletes, final ⱂ deletes). Both suffixes (two parts ⱅ ⱂ, and two runs) read the restored ⱅ again and then take ⱂ; the reference reads only the bare root (status.yaml).'
+    parses:
+      - signature: 'TTP_pair|ⱅ'
+        rules:
+          - delT_pair
+          - delP_pair
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ⰽⰽⱅ
+    note: '[cell pair] Control. The same suffixes read without reading a restored segment twice: only the final ⱂ is restored.'
+    parses:
+      - signature: 'AFFB_pair+KTP_pair|ⰽⰽⱅ'
+        rules:
+          - affB_pair
+          - delP_pair
+      - signature: 'AFFU_pair+KTP_pair|ⰽⰽⱅ'
+        rules:
+          - affU_pair
+          - delP_pair
+    exercises:
+      - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
