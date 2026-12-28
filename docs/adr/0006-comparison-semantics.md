@@ -15,6 +15,7 @@ and #556 fixes the multiset.
 - The reference run is single-threaded and deterministic.
 - A duplicate caused by a C# bug is recorded as an exception ([ADR 0007](0007-exceptions-live-in-status-yaml.md)),
   never silently deduplicated.
+- 2026-12-28 (owner): an app may show equal readings once; the engine, batch output and this suite keep every copy.
 
 ## Consequences
 
