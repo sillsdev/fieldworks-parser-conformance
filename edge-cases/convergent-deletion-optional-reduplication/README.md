@@ -201,7 +201,7 @@ Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
 
 Admission: rung 3 for two shapes no word had: a right-to-left deletion beside a doubling that splits the stem, and a word made only of segments the deletion can restore. Every earlier word replays unchanged. The issue's other shapes already have words: a word really doubled across a restored segment (`tptpa` in `edge-cases/syncope-redup-optional-vowel-lattice`, `ⲁⲧⲁⲛⲁⲧⲁ` in cell `wedge`) and a nullable copied part (`edge-cases/nullable-copy-partition-ltr` and `-rtl`).
 
-These words guard against a parser that prunes too much: the fix for sillsdev/PanGloss#1588 saves work and changes no reading, so no word here detects the old wasted work, and PanGloss 0.50.0, built before the fix, reads them as the reference does.
+These words are meant to catch a parser that refuses a real copy because it was read from a restored segment. That is reasoned from the shapes; no such parser was run. The fix for sillsdev/PanGloss#1588 saves work and changes no reading, so no word here detects the old wasted work, and PanGloss 0.50.0, built before the fix, reads them as the reference does.
 
 `delN_edge` (`ᓂ -> 0 / # _` before `ᑎ ᐊ` or before `ᓂ`, right to left) follows `red3_edge`, which takes the stem as three segments and a rest, possibly empty, and writes all four twice. Roots `ᓂᑎᐊᐊ` (`NTAA`) and `ᓂᓂᓂ` (`NNN`).
 
@@ -222,7 +222,7 @@ Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
 
 ## Cell `mrg`: morph order after a whole root is replaced (sillsdev/PanGloss#1735)
 
-Admission: rung 3. No test case had a reduplication beside a rule that changes the number of segments. Every earlier word replays unchanged.
+Admission: rung 3. No test case had a reduplication beside a rule that merges two segments into one or expands one into two. Every earlier word replays unchanged.
 
 `merge_mrg` (`ᚨ ᚨ -> ᛞ / # _`) and `expand_mrg` (`ᛖ -> ᚷ ᚷ / # _`) sit in `Morphology`; `redPre_mrg`, a proclitic that copies the first segment (`X Y` to `X + X Y`), sits in `Clitics`. Roots `ᚨᚨ`, `ᚨᚨᚨ`, `ᛖ`.
 
