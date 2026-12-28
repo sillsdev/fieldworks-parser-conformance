@@ -34,7 +34,7 @@ Each test case in `languages/` or `edge-cases/` holds two authored files: `gramm
 - `reference.commit` names the single C# HermitCrab build that generates expected parses ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md), [ADR 0003](adr/0003-reference-commit-may-be-unmerged.md)).
 - `status.yaml` records every tracked departure from the reference: `reference-defect` rows give the `intended` answer that consumers must match ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)), `pending-upstream` rows wait on an upstream FieldWorks or Machine change, and `Won't fix:` reasons mark declined-rule rows where consumers are not graded on `intended` (while still required to emit the declined-rule diagnostic; [ADR 0014](adr/0014-declined-rules.md)).
 - `fieldworks/` witness directories store real `.fwdata` projects (52 test cases total, including 12 stress grammars) that prove `HCLoader.cs` can produce those grammars ([witnesses.md](witnesses.md)).
-- `declined-rules.tsv` and `declined-shapes.tsv` list every rule shape the owner has declined for now, along with the alternative and request link ([ADR 0014](adr/0014-declined-rules.md)).
+- `declined-rules.tsv` and `declined-shapes.tsv` list every rule shape declined for now, along with the alternative and request link ([ADR 0014](adr/0014-declined-rules.md)).
 - `tools/pair-grid/` systematically pairs rule steps in tiny generated grammars to find places where analysis fails to parse back a word that synthesis generated ([tools/pair-grid/README.md](../tools/pair-grid/README.md)).
 
 For what to do with a grammar, word or parser difference, see [deciding.md](deciding.md).

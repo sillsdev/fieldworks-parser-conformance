@@ -55,7 +55,10 @@ A **declined rule** is a phonological rule of a declined shape: one that parsers
 
 There are two routes (owner, 2026-12-28). When in doubt, do not decline.
 
-A feature combination may be declined, not only a single rule, but only if it is visible from the grammar alone.
+A feature combination may be declined, not only a single rule, but only if it is visible from the grammar alone. None is
+declined yet, and every declined shape has a replacement. The first combination, or the first shape without a replacement,
+also needs PROTOCOL.md section 15 changed, and a combination needs `scripts/declined.py` and `scripts/compare_declined.py`
+changed.
 
 ### Synthetic only
 
@@ -76,7 +79,8 @@ A last resort, for a handful of edge cases. All of these must hold:
 - the owner says yes to that case.
 
 This route is not available where HermitCrab is right. The 2026-12-24 decision on `change-many-overlap`, a shape a North Sámi
-grammar uses ([sillsdev/machine#727](https://github.com/sillsdev/machine/issues/727#issuecomment-8039296275)), stands under it.
+grammar uses ([sillsdev/machine#727](https://github.com/sillsdev/machine/issues/727#issuecomment-8039296275)), was made before
+these conditions were written and stands under this route.
 
 ### A right word with a declined shape
 
