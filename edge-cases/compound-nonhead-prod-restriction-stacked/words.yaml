@@ -2,13 +2,19 @@ language: CompoundNonheadProdRestrictionStacked
 inspired_by:
   - Tamil N+V compound rule with a non-head exception feature, as in sillsdev/PanGloss#890 (synthetic, not modeling the language)
   - synthetic compound first-member search probe (not modeling any real language)
+  - synthetic compound head exception-feature probe, as in sillsdev/PanGloss#1812 (not modeling any language)
 sources:
   - SIL.Machine HermitCrab AnalysisCompoundingRule (NonHeadProdRestrictMprFeatures, checked against each first-member root allomorph)
   - sillsdev/PanGloss#890
   - src/SIL.Machine.Morphology.HermitCrab/CompoundingRule/AnalysisCompoundingRule.cs
   - src/SIL.Machine.Morphology.HermitCrab/RootAllomorphTrie.cs
-requires: []
-fieldworks_producible_notes: Read from HCLoader.cs, not witnessed by a project. LoadEndoCompoundingRule writes a head-last compound rule with headPartsOfSpeech and nonHeadPartsOfSpeech from the rule's two MSAs and nonHeadProdRestrictionsMprFeatures from the non-head MSA's exception features; the root's exception features become its ruleFeatures; the suffixes are plain affix rules on the verb category.
+  - SIL.Machine HermitCrab SynthesisCompoundingRule (HeadProdRestrictMprFeatures)
+  - sillsdev/PanGloss#1812
+  - sillsdev/machine#743
+requires: [morpher-settings]
+fieldworks_producible_notes: Read from HCLoader.cs, not witnessed by a project. LoadEndoCompoundingRule writes a head-last compound rule with headPartsOfSpeech and nonHeadPartsOfSpeech from the rule's two MSAs and nonHeadProdRestrictionsMprFeatures from the non-head MSA's exception features; the root's exception features become its ruleFeatures; the suffixes are plain affix rules on the verb category. In the head cells LoadEndoCompoundingRule also writes headProdRestrictionsMprFeatures from the head MSA, the head-first or head-last output, outputPartOfSpeech from the OverridingMsa and multipleApplication from the parser parameters; the output exception feature of the suffix (ToProdRestrictRC) and the prefix are LoadDerivAffixProcessRule, the prefix with LoadFormAffixProcessAllomorph; the truncating affix is an affix process (LoadAffixProcessAllomorph); the slot prefix is LoadInflAffixProcessRule in a non-final template (LoadAffixTemplate).
+morpher:
+  MaxRoots: 3
 words:
   - word: belsum
     note: '[cell stacked] Control. BEL carries the non-head exception feature mprC, so it may be the first member of the compound with the verb SUM.'
@@ -132,3 +138,143 @@ words:
     expect_fail: true
     exercises:
       - CompoundingRule
+  - word: gis
+    note: '[cell compound head] A listed root alone.'
+    parses:
+      - signature: "CGIS|gis"
+        rules: []
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: kulgis
+    note: '[cell compound head] Control: the listed head GIS has the feature.'
+    parses:
+      - signature: "CKUL+CGIS|kul+?gis"
+        rules: [crCmp]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: kultob
+    note: '[cell compound head] Control: the head TOB lacks the feature.'
+    expect_fail: true
+    blocked_by: [crCmp]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: tobkulgis
+    note: '[cell compound head] The head is the compound KUL+GIS, which begins with KUL (no feature) and takes the feature from GIS.'
+    parses:
+      - signature: "CTOB+CKUL+CGIS|tob+?kul+?gis"
+        rules: [crCmp, crCmp]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: kulgistob
+    note: '[cell compound head] Control: the outer head TOB lacks the feature.'
+    expect_fail: true
+    blocked_by: [crCmp]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: panmip
+    note: '[cell prefix] Control: the listed head MIR has the feature.'
+    parses:
+      - signature: "PPAN+PMIR|pan+?mip"
+        rules: [crPre]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: panamip
+    note: '[cell prefix] The head begins with the prefix, not with its root.'
+    parses:
+      - signature: "PPAN+APREF+PMIR|pan+?a+?mip"
+        rules: [pfxA, crPre]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: panalep
+    note: '[cell prefix] Control: the prefixed head LEP lacks the feature.'
+    expect_fail: true
+    blocked_by: [crPre]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lukgom
+    note: '[cell truncation] Control: the listed head GOM has the feature.'
+    parses:
+      - signature: "TLUK+TGOM|luk+?gom"
+        rules: [crCut]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lukome
+    note: '[cell truncation] The affix drops the first sound of the head root and adds e.'
+    parses:
+      - signature: "TLUK+TGOM+CUT|luk+?ome"
+        rules: [cutHead, crCut]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lukate
+    note: '[cell truncation] Control: the truncated head SAT lacks the feature.'
+    expect_fail: true
+    blocked_by: [crCut]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: nablum
+    note: '[cell head first] Control: the listed first member NAB is the head and has the feature.'
+    parses:
+      - signature: "LNAB+LLUM|nab+?lum"
+        rules: [crLeft]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lumnab
+    note: '[cell head first] Control: the head LUM lacks the feature.'
+    expect_fail: true
+    blocked_by: [crLeft]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: nablumsot
+    note: '[cell head first] The head is the compound NAB+LUM, which takes the feature from NAB.'
+    parses:
+      - signature: "LNAB+LLUM+LSOT|nab+?lum+?sot"
+        rules: [crLeft, crLeft]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: binpek
+    note: '[cell slot] Control: the listed head PEK has the feature.'
+    parses:
+      - signature: "SBIN+SPEK|bin+?pek"
+        rules: [crSlot]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: binopek
+    note: '[cell slot] A template prefix slot puts a sound before the head root.'
+    parses:
+      - signature: "SBIN+OPREF+SPEK|bin+?o+?pek"
+        rules: [slotO, crSlot]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: pekobin
+    note: '[cell slot] Control: the prefixed head BIN lacks the feature.'
+    expect_fail: true
+    blocked_by: [crSlot]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: sat
+    note: '[cell truncation] A listed root alone.'
+    parses:
+      - signature: "TSAT|sat"
+        rules: []
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lubbis
+    note: '[cell suffix] Control: the listed head BIS has the feature.'
+    parses:
+      - signature: "ULUB+UBIS|lub+?bis"
+        rules: [crSuf]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lubdot
+    note: '[cell suffix] Control: the head DOT lacks the feature.'
+    expect_fail: true
+    blocked_by: [crSuf]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: lubdotum
+    note: '[cell suffix] The head DOT gets the feature only from the suffix.'
+    parses:
+      - signature: "ULUB+UDOT+UM|lub+?dotum"
+        rules: [sufUm, crSuf]
+    exercises:
+      - "CompoundingRule > MPR on the compound"

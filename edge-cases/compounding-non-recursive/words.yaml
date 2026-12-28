@@ -6,7 +6,7 @@ language: CompoundingNonRecursive
 inspired_by: ["synthetic compounding-construct probe (not modeling any real language)"]
 sources:
   - "openspec/changes/cover-compounding/design.md (D2/D3/D4)"
-requires: []
+requires: [phonology]
 fieldworks_producible_notes: >-
   The shape HCLoader emits for a compound rule: headProdRestrictionsMprFeatures from the head MSA's
   productivity restrictions (HCLoader.cs:1904-1907,1938), nonHeadPartsOfSpeech from the non-head
@@ -16,7 +16,8 @@ fieldworks_producible_notes: >-
   either compounding loader, HCLoader.cs:1948-1960/2009-2048; it was pinned upstream by
   languages/fusional-realizational-morphology, since removed), the custom append-policy groups (they
   were pinned by edge-cases/mpr-overwrite-order-dependence, since removed), and
-  morphologicalRuleOrder="linear".
+  morphologicalRuleOrder="linear". The first two strata are CreateStrata's for the Strata parser parameter
+  "Clitics, Phonology, Morphology"; the heads there are particles (LoadLexEntries into the clitic stratum).
 words:
   - word: fasu
     note: headA bare root, no compounding -- a plain control.
@@ -107,3 +108,42 @@ words:
     provenance: "openspec/changes/cover-compounding: rule-level headProdRestrictionsMprFeatures gate"
     expect_fail: true
     blocked_by: [cr1]
+
+  - word: kis
+    exercises: ["CompoundingRule"]
+    note: 'The root gis alone, after the initial g has become k.'
+    parses:
+      - signature: "GIS|kis"
+        rules: [prK]
+
+  - word: kan
+    exercises: ["CompoundingRule"]
+    note: 'The root gan, without the feature, alone.'
+    parses:
+      - signature: "GAN|kan"
+        rules: [prK]
+
+  - word: kisbel
+    exercises: ["CompoundingRule"]
+    note: 'The head GIS has the feature but now begins with k, so no listed shape starts it.'
+    parses:
+      - signature: "GIS+NONHEADOK|kis+?bel"
+        rules: [prK, cr1]
+
+  - word: kanbel
+    exercises: ["CompoundingRule"]
+    note: 'Control: the head GAN lacks the feature.'
+    expect_fail: true
+    blocked_by: [cr1]
+
+  - word: dapbel
+    exercises: ["CompoundingRule"]
+    note: 'Control: the head DAP has the feature and its first sound is unchanged.'
+    parses:
+      - signature: "DAP+NONHEADOK|dap+?bel"
+        rules: [cr1]
+
+  - word: gisbel
+    exercises: ["CompoundingRule"]
+    note: 'Control: the Phonology stratum always turns the initial g into k.'
+    expect_fail: true
