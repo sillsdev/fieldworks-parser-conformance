@@ -3,22 +3,30 @@
 <HermitCrabInput>
   <Language>
     <Name>CompoundNonheadStemName</Name>
-    <!-- Synthetic. One noun category, one head feature (case: nom, ill), one stem name snIll whose single region is case=ill.
+    <!-- Synthetic. One noun category, one head feature (case: ill, nom), a stem name snIll whose single region is case=ill, and snIllNom with the two regions case=ill and case=nom.
          crN is an endocentric head-last compound rule (HCLoader.cs LoadEndoCompoundingRule). Entry LST has a default allomorph dan and a
          stem-named allomorph da (stemName snIll). Entry KOR has no stem names (control). ILL assigns case=ill; PX assigns nothing (a possessive that carries no features).
          The question: is the non-head member's stem name checked against the whole word (head's case included)?
-         MON is a head-side control with the same two allomorphs as LST (mon, and mo with snIll). TAV and PEM mirror a language whose compound first members take an oblique stem: TAV has a default tavlu and an oblique stem tavllu (stemName snIll) and is the left member of PEM. -->
+         MON is a head-side control with the same two allomorphs as LST (mon, and mo with snIll). TAV and PEM mirror a language whose compound first members take an oblique stem: TAV has a default tavlu and an oblique stem tavllu (stemName snIll) and is the left member of PEM.
+         SAF, BUR, GOD, NOD and ROD are compound first members for the check of the used allomorph against the earlier ones (README). An S allomorph has a stem name, D has none, C has a required environment: SAF is sof(S) sof(C /_n) saf(D); BUR is bur(D) bor(C /_n) bir(S); GOD is bad(S /_p) bid(S) bud(D); NOD is nad(D /_p) nid(S) nud(D); ROD is rad(S) rod(C /_n) rid(S snIllNom) rud(D). PEM states no case, PUL is case=ill, POL is case=nom. -->
     <PartsOfSpeech>
       <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
     </PartsOfSpeech>
     <HeadFeatures>
-      <SymbolicFeature id="featCase"><Name>case</Name><Symbols><Symbol id="symIll">ill</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="featCase"><Name>case</Name><Symbols><Symbol id="symIll">ill</Symbol><Symbol id="symNom">nom</Symbol></Symbols></SymbolicFeature>
     </HeadFeatures>
     <StemNames>
       <StemName id="snIll" partsOfSpeech="posN">
         <Name>IllRegion</Name>
         <Regions>
           <Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></AssignedHeadFeatures></Region>
+        </Regions>
+      </StemName>
+      <StemName id="snIllNom" partsOfSpeech="posN">
+        <Name>IllNomRegions</Name>
+        <Regions>
+          <Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></AssignedHeadFeatures></Region>
+          <Region><AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symNom" /></AssignedHeadFeatures></Region>
         </Regions>
       </StemName>
     </StemNames>
@@ -40,6 +48,9 @@
         <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="ct"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cf"><Representations><Representation>f</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cs"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
     <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
@@ -114,6 +125,43 @@
             <Allomorphs><Allomorph id="aH"><PhoneticShape>gil</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>GIL</MorphemeId>
             <Gloss>gil</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eSAF" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="safS" stemName="snIll"><PhoneticShape>sof</PhoneticShape></Allomorph><Allomorph id="safC"><PhoneticShape>sof</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segments><PhoneticShape>n</PhoneticShape></Segments></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="safD"><PhoneticShape>saf</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SAF</MorphemeId>
+            <Gloss>saf</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eBUR" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="burD"><PhoneticShape>bur</PhoneticShape></Allomorph><Allomorph id="burC"><PhoneticShape>bor</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segments><PhoneticShape>n</PhoneticShape></Segments></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="burS" stemName="snIll"><PhoneticShape>bir</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BUR</MorphemeId>
+            <Gloss>bur</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eGOD" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="godP" stemName="snIll"><PhoneticShape>bad</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segments><PhoneticShape>p</PhoneticShape></Segments></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="godS" stemName="snIll"><PhoneticShape>bid</PhoneticShape></Allomorph><Allomorph id="godD"><PhoneticShape>bud</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>GOD</MorphemeId>
+            <Gloss>god</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eNOD" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="nodP"><PhoneticShape>nad</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segments><PhoneticShape>p</PhoneticShape></Segments></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="nodS" stemName="snIll"><PhoneticShape>nid</PhoneticShape></Allomorph><Allomorph id="nodD"><PhoneticShape>nud</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>NOD</MorphemeId>
+            <Gloss>nod</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eROD" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="rodS" stemName="snIll"><PhoneticShape>rad</PhoneticShape></Allomorph><Allomorph id="rodC"><PhoneticShape>rod</PhoneticShape><RequiredEnvironments><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><Segments><PhoneticShape>n</PhoneticShape></Segments></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="rodY" stemName="snIllNom"><PhoneticShape>rid</PhoneticShape></Allomorph><Allomorph id="rodD"><PhoneticShape>rud</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>ROD</MorphemeId>
+            <Gloss>rod</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePUL" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="pulD"><PhoneticShape>pul</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symIll" /></AssignedHeadFeatures>
+            <MorphemeId>PUL</MorphemeId>
+            <Gloss>pul</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="ePOL" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="polD"><PhoneticShape>pol</PhoneticShape></Allomorph></Allomorphs>
+            <AssignedHeadFeatures><FeatureValue feature="featCase" symbolValues="symNom" /></AssignedHeadFeatures>
+            <MorphemeId>POL</MorphemeId>
+            <Gloss>pol</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

@@ -4,7 +4,7 @@ sources:
   - "SIL.Machine HermitCrab RootAllomorph.CheckAllomorphConstraints, called for every allomorph of the final word from Morpher.IsWordValid"
 requires: []
 fieldworks_producible_notes: >-
-  Read from HCLoader.cs, not witnessed by a project. Stem names come from the stem-name loop (m_stemNames, regions of a part of speech), the root allomorph's StemNameRA becomes Allomorph.StemName, the compound rule is what LoadEndoCompoundingRule writes, and the suffixes are derivational affix rules with an output head feature.
+  Read from HCLoader.cs, not witnessed by a project. Stem names come from the stem-name loop (m_stemNames, regions of a part of speech), the root allomorph's StemNameRA becomes Allomorph.StemName, LoadLexEntry writes a root's allomorphs in order with their required environments, the compound rule is what LoadEndoCompoundingRule writes, and the suffixes are derivational affix rules with an output head feature.
 words:
   - word: dangilii
     note: >-
@@ -126,3 +126,199 @@ words:
         rules: ["crN", "sufPx"]
         exercises:
           - "Stem names > compound non-head member"
+  - word: safpemra
+    note: >-
+      SAF (sof(stem name snIll) sof(/_n) saf): saf before PEM, which states no case. Detecting: a parser that lets the earlier stem-named sof rule out saf, though the bare member does not lie in snIll, loses this reading (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "SAF+PEM|saf+?pemra"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: safpul
+    note: >-
+      SAF (sof(stem name snIll) sof(/_n) saf): saf before PUL, which is case=ill. Detecting: a parser that lets the earlier stem-named sof rule out saf, though the bare member does not lie in snIll, loses this reading (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: sofpemra
+    note: >-
+      SAF (sof(stem name snIll) sof(/_n) saf): sof before PEM, which states no case. Control: sof is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: sofpul
+    note: >-
+      SAF (sof(stem name snIll) sof(/_n) saf): sof before PUL, which is case=ill. Control: sof is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "SAF+PUL|sof+?pul"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: burpemra
+    note: >-
+      BUR (bur bor(/_n) bir(snIll)): bur before PEM, which states no case. Control: bur is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "BUR+PEM|bur+?pemra"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: burpul
+    note: >-
+      BUR (bur bor(/_n) bir(snIll)): bur before PUL, which is case=ill. Control: bur is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: birpemra
+    note: >-
+      BUR (bur bor(/_n) bir(snIll)): bir before PEM, which states no case. Detecting: a parser that lets the earlier unnamed bur rule out bir loses this reading (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: birpul
+    note: >-
+      BUR (bur bor(/_n) bir(snIll)): bir before PUL, which is case=ill. Detecting: a parser that lets the earlier unnamed bur rule out bir loses this reading (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "BUR+PUL|bir+?pul"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: badpemra
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bad before PEM, which states no case. Control: bad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: badpul
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bad before PUL, which is case=ill. Control: bad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "GOD+PUL|bad+?pul"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: bidpemra
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bid before PEM, which states no case. Detecting: bad has the same stem name and its environment holds, so it rules out bid. A parser that asks the earlier allomorph's region to contain the member's features parses this word. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: bidpul
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bid before PUL, which is case=ill. Detecting: bad has the same stem name and its environment holds, so it rules out bid. A parser that asks the earlier allomorph's region to contain the member's features parses this word. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: budpemra
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PEM, which states no case. Neither earlier stem-named allomorph rules out bud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "GOD+PEM|bud+?pemra"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: budpul
+    note: >-
+      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PUL, which is case=ill. Neither earlier stem-named allomorph rules out bud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: nadpemra
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nad before PEM, which states no case. Control: nad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "NOD+PEM|nad+?pemra"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: nadpul
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nad before PUL, which is case=ill. Control: nad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: nidpemra
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nid before PEM, which states no case. The unnamed nad never rules out the stem-named nid. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: nidpul
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nid before PUL, which is case=ill. The unnamed nad never rules out the stem-named nid. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "NOD+PUL|nid+?pul"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: nudpemra
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nud before PEM, which states no case. Control: nad and nud have no stem name and nad's environment holds, so nud never parses. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: nudpul
+    note: >-
+      NOD (nad(/_p) nid(snIll) nud): nud before PUL, which is case=ill. Control: nad and nud have no stem name and nad's environment holds, so nud never parses. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: radpemra
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rad before PEM, which states no case. Control: rad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: radpul
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rad before PUL, which is case=ill. Control: rad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "ROD+PUL|rad+?pul"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: radpol
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rad before POL, which is case=nom. Control: rad is listed first, so only its own check decides. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: ridpemra
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PEM, which states no case. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: ridpul
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PUL, which is case=ill. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: ridpol
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before POL, which is case=nom. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "ROD+POL|rid+?pol"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: rudpemra
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PEM, which states no case. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+    parses:
+      - signature: "ROD+PEM|rud+?pemra"
+        rules: ["crN"]
+        exercises:
+          - "Stem names > compound non-head member"
+  - word: rudpul
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PUL, which is case=ill. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
+  - word: rudpol
+    note: >-
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before POL, which is case=nom. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+    expect_fail: true
+    exercises:
+      - "Stem names > compound non-head member"
