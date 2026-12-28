@@ -10,7 +10,7 @@ The preferred order:
 
 1. Add a word: one `words.yaml` entry (word + `note` + `parses` + `provenance`) in the language whose grammar already covers the territory, with no grammar changes.
 2. Extend a grammar when no existing language's grammar can express the trigger, provided the phenomenon is typologically plausible for one of the six (for example, a new evidential-chain interaction belongs in `suffixing-evidential-adjacency-chain`).
-3. Add an edge case when the pin is too specific to embed naturalistically (an XML-loader quirk, a crash, or an unusual rule shape). It must still be a grammar FieldWorks can produce. A pin that needs a construct in [what FieldWorks cannot produce](docs/fieldworks-cannot-say.md#what-the-xml-can-say-but-fieldworks-cannot-so-we-do-not-test-it) belongs outside this suite after it gets a [verdict](docs/fieldworks-cannot-say.md#verdicts). A declined rule shape (`insert-many` or `change-many-overlap`) follows [ADR 0014](docs/adr/0014-declined-rules.md).
+3. Add an edge case when the pin is too specific to embed naturalistically (an XML-loader quirk, a crash, or an unusual rule shape). It must still be a grammar FieldWorks can produce. A pin that needs a construct in [what FieldWorks cannot produce](docs/fieldworks-cannot-say.md#what-the-xml-can-say-but-fieldworks-cannot-so-we-do-not-test-it) belongs outside this suite after it gets a [verdict](docs/fieldworks-cannot-say.md#verdicts). A declined rule shape (`insert-many`, `change-many-overlap` or `merge-overlap`) follows [ADR 0014](docs/adr/0014-declined-rules.md).
 4. Add a new `languages/` member only for new typological territory that none of the six covers.
 
 Then follow [AGENTS.md](AGENTS.md).

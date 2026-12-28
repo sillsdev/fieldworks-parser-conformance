@@ -900,9 +900,10 @@ so no consumer needs to accept a new key.
 ## 15. Declined rules: `declined-rules.tsv`
 
 A declined rule is a phonological rule of a shape parsers need not support ([ADR 0014](docs/adr/0014-declined-rules.md)).
-The shapes are `insert-many` (an empty input and two or more sounds in an output) and `change-many-overlap` (two or more
-sounds changed to two or more sounds that can overlap themselves in the output, or in the input when simultaneous). A rule
-that changes two or more sounds without self-overlap is not declined.
+The shapes are `insert-many` (an empty input and two or more sounds in an output), `change-many-overlap` (two or more
+sounds changed to two or more sounds that can overlap themselves in the output, or in the input when simultaneous) and
+`merge-overlap` (a simultaneous rule that changes two or more sounds to one, with an input that can overlap itself). Any
+other rule that changes two or more sounds is not declined.
 
 `declined-rules.tsv`, at the suite root, lists every declined rule of every conformance and stress grammar. Its first line
 is a header, then one tab-separated line per rule: `case`, `rule` (the `id` of the `PhonologicalRule` in `grammar.xml`),

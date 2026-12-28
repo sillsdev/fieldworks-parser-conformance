@@ -162,6 +162,23 @@ class Detection(unittest.TestCase):
         self.assertEqual(found(nc("ncPB") + nc("ncPB"), nc("ncB", ("vVoi", "plus")) + nc("ncPB", ("vVoi", "minus")),
                                features=features, extra_segs=extra, classes=classes, var_feats=vf), [])
 
+    def test_merge_overlap(self):
+        sim, ltr = "multipleApplicationOrder='simultaneous'", "multipleApplicationOrder='leftToRightIterative'"
+        features = "<SymbolicFeature id='fVoi'><Symbols><Symbol id='vP'>+</Symbol></Symbols></SymbolicFeature>"
+        classes = ("<SegmentNaturalClass id='ncAE'><Name>ae</Name><Segment segment='a'/><Segment segment='e'/></SegmentNaturalClass>"
+                   "<SegmentNaturalClass id='ncEI'><Name>ei</Name><Segment segment='e'/><Segment segment='i'/></SegmentNaturalClass>")
+        aa = seg("a") + seg("a")
+        declined_rule = [("r", "merge-overlap")]
+        self.assertEqual(found(aa, SEG, attrs=sim), declined_rule)
+        self.assertEqual(found(aa + seg("a"), SEG, attrs=sim), declined_rule)
+        self.assertEqual(found(aa, BDRY + SEG, attrs=sim), declined_rule)
+        self.assertEqual(found(nc("ncAE") + nc("ncEI"), SEG, attrs=sim, features=features, classes=classes), declined_rule)
+        self.assertEqual(found(aa, SEG, attrs=ltr), [])
+        self.assertEqual(found(aa, SEG), [])
+        self.assertEqual(found(seg("a") + seg("i"), seg("e"), attrs=sim), [])
+        self.assertEqual(found(aa, "", attrs=sim), [])
+        self.assertEqual(found(aa, seg("d") + seg("b"), attrs=sim), self.OVERLAP)
+
     def test_optional_groups_are_not_counted(self):
         self.assertEqual(found("", f"<OptionalSegmentSequence>{SEG}{SEG}</OptionalSegmentSequence>"), [])
 

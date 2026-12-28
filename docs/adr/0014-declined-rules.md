@@ -11,25 +11,31 @@ thing", to which a parser should answer "I can't represent these - do it like th
 
 ## Decision
 
-A **declined rule** is a phonological rule of a shape the owner has decided parsers need not support. There are two shapes:
+A **declined rule** is a phonological rule of a shape the owner has decided parsers need not support. There are three shapes:
 
 | Shape | The rule | Instead |
 |---|---|---|
 | `insert-many` | has an empty input and two or more sounds in an output | one insertion rule per sound: `0 > dd / # _` becomes `0 > d / # _`, then `0 > d / # _ d` |
 | `change-many-overlap` | changes two or more sounds to two or more sounds that can overlap themselves (in the output, or in the input when simultaneous) | split into one rule per sound in order, each with context (for example, `bb > pp` becomes `b > p / _ b`, then `b > p / p _`) |
+| `merge-overlap` | is `simultaneous`, changes two or more sounds to one, and its input can overlap itself (`aa > d`) | make it iterative (see below) |
 
 - For `change-many-overlap`, self-overlap is read from the rule alone (owner decision, 2026-12-24:
   [sillsdev/machine#727](https://github.com/sillsdev/machine/issues/727#issuecomment-8039296275),
   [sillsdev/machine#691](https://github.com/sillsdev/machine/issues/691#issuecomment-8039296845)): for some shift `1 <= k < m`, every
   pair `o[i]` and `o[i+k]` in a subrule's output can match a common phoneme in the grammar's inventory (as in `bb > pp` or
   `ab > dd`), or the rule is `simultaneous` and the same holds for its input (`aa > db`).
+- `merge-overlap` is read from the rule alone too (owner decision, 2026-12-28, won't fix for now:
+  [sillsdev/machine#742](https://github.com/sillsdev/machine/issues/742#issuecomment-8150231698)): for some shift
+  `1 <= k < m`, each input sound `i` can match the same phoneme as input sound `i+k`. Where two matches overlap, C# HermitCrab
+  writes a wrong word and, at its default setting (`DeletionReapplications` 0), can give no parse for it. A census of 14
+  FieldWorks projects on 2026-12-28 found no rule of this shape.
 - A sound is a segment or a natural class, with or without an alpha variable. A boundary marker is not a sound. An input that
   holds only a boundary marker is not empty.
 - Only an active rule that an active stratum names, with an active subrule, counts. HCLoader writes a rule's input and outputs as segments, natural classes
   and boundary markers (`HCLoader.LoadRewriteRule`), so optional and repeated groups do not arise there and are not counted.
 - Not declined: a one-sound rule; one sound becoming two or more; a rule that changes two or more sounds without
-  self-overlap (`ab > cd`, or iterative `aa > db`); two sounds merging into one (`ai > e`); deleting two sounds; metathesis;
-  affixes of any length.
+  self-overlap (`ab > cd`, or iterative `aa > db`); two sounds merging into one, unless the rule is `simultaneous` and its
+  input can overlap itself (`ai > e`, or iterative `aa > d`); deleting two sounds; metathesis; affixes of any length.
 - A reference-defect row in `status.yaml` that exists only because of a declined shape says so in `reason` as the exact text
   `Won't fix: <URL of the decision comment>`, in the form and with the checks of ADR 0012's `Owner ruling:`. No key is added.
   The row and its word stay. A consumer is not graded on `intended` for such a row.
@@ -42,6 +48,19 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 - A consumer reports each listed rule with severity warning or error, naming the rule and the shape, with that message and
   the request URL in it, reports no other rule, and still loads the grammar and parses (PROTOCOL.md section 15).
 - There will be no fix for the declined shapes for now.
+
+## The alternative for `merge-overlap`
+
+Make the rule iterative: left to right, or right to left if its right environment can match an input sound (if both
+environments can, try both). If the input uses an alpha variable, first write one rule per value of the feature. FieldWorks
+writes all of these (`HCLoader.LoadRewriteRule`). The words change: simultaneous `aa > d` makes `d` from `aaa`, left to
+right makes `da`, right to left makes `ad`.
+
+Tested on 2026-12-28 with HermitCrab f444ec0d at `DeletionReapplications` 0: one rule with two or three input sounds
+(segments or natural classes), environments of at most one sound a side, and one suffix. Every generated word parsed back
+in at least one direction, and in the named direction when at most one environment matches an input sound. An alpha variable
+left in the input lost readings in both directions; split by value, it lost none in at least one direction. Longer
+environments and a second rule are untested.
 
 ## What stays open
 
@@ -59,7 +78,7 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 - C# HermitCrab gives no declined-rule message. That is its known state and no gate fails on it.
 - `declined-rules.tsv` and `declined-shapes.tsv` are derived files that are committed, unlike those of ADR 0009: a consumer
   reads them from its pinned clone, and a change is reviewed. They are in neither manifest.
-- A second shape is one more row in `scripts/declined.py`'s `SHAPES`, with its ADR change.
+- A new shape is one more row in `scripts/declined.py`'s `SHAPES`, with its ADR change.
 
 ## Alternatives considered
 

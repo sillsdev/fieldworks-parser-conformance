@@ -133,6 +133,12 @@ def _change_many_overlap(info: SubruleInfo) -> bool:
     return _can_overlap(info.before_slots, info.after_slots, info.simultaneous, info.segments, info.feat_syms)
 
 
+def _merge_overlap(info: SubruleInfo) -> bool:
+    if not info.simultaneous or info.before_count < 2 or info.after_count != 1:
+        return False
+    return _can_overlap(info.before_slots, info.after_slots, info.simultaneous, info.segments, info.feat_syms)
+
+
 SHAPES = (
     # A boundary-only input has elements, so it is not an empty input.
     Shape("insert-many", lambda info: info.input_elements == 0 and info.after_count >= 2,
@@ -145,6 +151,14 @@ SHAPES = (
           "C# HermitCrab generates the word and can give no parse for it (sillsdev/machine#727, sillsdev/machine#691).",
           "Split into one rule per sound in order, each with context "
           "(for example, bb > pp becomes b > p / _ b, then b > p / p _)."),
+    Shape("merge-overlap", _merge_overlap,
+          "A simultaneous rule that merges two or more sounds into one and whose input can overlap itself: "
+          "simultaneous aa > d",
+          "C# HermitCrab writes a wrong word where two matches overlap and, at its default setting, can give no parse "
+          "for it (sillsdev/machine#742).",
+          "Make the rule iterative: left to right, or right to left if its right environment can match an input sound "
+          "(try both if both environments can). If the input uses an alpha variable, first write one rule per value of "
+          "the feature. The words change: aaa becomes da (left to right) or ad."),
 )
 
 
