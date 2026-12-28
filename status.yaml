@@ -1767,7 +1767,7 @@ exceptions:
     ref: "sillsdev/machine#744"
     ref_type: issue
     affects: engine
-    reason: "Cell alpha. The reference (f444ec0d) generates the word and gives no parse for it: one rule merges twice in one root (TT and DD) and each merge binds its variable to a different value, and analysis looks up the root with one set of variable bindings (sillsdev/machine#744, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth, built against f444ec0d, prints for OMAMA on this grammar (its --roundtrip reports each MISSING at DelReapps 0)."
+    reason: "Cell alpha. The reference (f444ec0d) generates the word and gives no parse for it: one rule merges twice in one root (TT and DD) and each merge binds its variable to a different value, and analysis looks up the root with one set of variable bindings (sillsdev/machine#744, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth, built against f444ec0d, prints for OMAMA on this grammar (its --roundtrip reports each MISSING at DelReapps 0). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "ODDATTA_alpha|OMAMA; OTTADDA_alpha|OMAMA"
   - case: edge-cases/partial-inherited-output-target
     word: "IWEYE"
@@ -1775,5 +1775,5 @@ exceptions:
     ref: "sillsdev/machine#744"
     ref_type: issue
     affects: engine
-    reason: "Cell alphapair. The reference (f444ec0d) generates the word and gives no parse for it: two rules that each name their variable α merge once each in one root with different voices, and analysis looks up the root with one set of variable bindings (sillsdev/machine#744, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth, built against f444ec0d, prints for IWEYE on this grammar (its --roundtrip reports each MISSING at DelReapps 0)."
+    reason: "Cell alphapair. The reference (f444ec0d) generates the word and gives no parse for it: two rules that each name their variable α merge once each in one root with different voices, and analysis looks up the root with one set of variable bindings (sillsdev/machine#744, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth, built against f444ec0d, prints for IWEYE on this grammar (its --roundtrip reports each MISSING at DelReapps 0). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "IBBEKKE_alphapair|IWEYE; IPPEGGE_alphapair|IWEYE"
