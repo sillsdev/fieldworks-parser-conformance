@@ -34,7 +34,7 @@ Rule, for non-heads only. An earlier allomorph A still has to be out of free flu
 
 1. B has no stem name, A has one: A rules out B only if a region of A contains the member's features.
 2. B has a stem name, A has none: A never rules out B.
-3. Both have one: A rules out B only if every region of B that is compatible with the member's features, taken with those features, lies inside a region of A. The same stem name therefore always rules out, and only the environment can separate the two.
+3. Both have one: A rules out B only if every region of B that is compatible with the member's features, taken with those features, lies inside a region of A. The same stem name therefore always rules out, and only the environment can separate the two. This also holds when A's region contains B's (A plural, B plural and first person): once the features are settled, A's stem name excludes B wherever B's own region is met, so B passes in no settled form (checked on the reference at f444ec0d; no word here).
 4. Neither has one: unchanged.
 
 B's own check, heads and plain words are unchanged.

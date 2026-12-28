@@ -6,7 +6,10 @@
     <!-- Synthetic, shaped like the Tamil N+V compound (sillsdev/PanGloss#890). One endocentric head-last compound rule crNV in the shape
          HCLoader.LoadEndoCompoundingRule writes: nonHeadPartsOfSpeech posN, headPartsOfSpeech posV, and nonHeadProdRestrictionsMprFeatures mprC from the
          non-head MSA's exception features. Noun BEL carries mprC and may be a first member; KOT carries no exception feature and may not. Three verbal
-         suffixes (TA, NE, LO) stack on the head in any order, so analysis meets the compound rule once per partly stripped word. -->
+         suffixes (TA, NE, LO) stack on the head in any order, so analysis meets the compound rule once per partly stripped word.
+         Six further cells (rules crCmp, crPre, crCut, crLeft, crSlot, crSuf), each with its own part of speech, exception feature and roots, restrict the
+         compound HEAD (headProdRestrictionsMprFeatures, sillsdev/PanGloss#1812): the head is a compound, carries a prefix, is truncated by an
+         affix, is the first member, or takes a prefix from a non-final template slot, or gets the feature from a suffix. -->
     <PartsOfSpeech>
       <PartOfSpeech id="posN">
         <Name>n</Name>
@@ -20,11 +23,38 @@
       <PartOfSpeech id="posV_firstmember">
         <Name>v_firstmember</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posCmp">
+        <Name>n_compoundhead</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posPre">
+        <Name>n_prefixhead</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posCut">
+        <Name>n_truncatedhead</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posLeft">
+        <Name>n_headfirst</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posSlot">
+        <Name>n_slothead</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posSlotWord">
+        <Name>n_slotheadcompound</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posSuf">
+        <Name>n_suffixhead</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="mprC">C</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="mprFirst_firstmember">first_firstmember</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC mprFirst_firstmember">
+      <MorphologicalPhonologicalRuleFeature id="mprCmp">Cmp</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprPre">Pre</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprCut">Cut</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprLeft">Left</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprSlot">Slot</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprSuf">Suf</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC mprFirst_firstmember mprCmp mprPre mprCut mprLeft mprSlot mprSuf">
         <Name>exceptionFeatures</Name>
       </MorphologicalPhonologicalRuleFeatureGroup>
     </MorphologicalPhonologicalRuleFeatures>
@@ -131,6 +161,8 @@
             <Representation>d</Representation>
           </Representations>
         </SegmentDefinition>
+        <SegmentDefinition id="ci_hd"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cp_hd"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
@@ -143,7 +175,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo crNoun_firstmember">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo crNoun_firstmember crCmp crPre pfxA crCut cutHead crLeft crSlot crSuf sufUm">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crNV" headPartsOfSpeech="posV" nonHeadPartsOfSpeech="posN" nonHeadProdRestrictionsMprFeatures="mprC">
@@ -264,7 +296,113 @@
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
+          <CompoundingRule id="crCmp" headPartsOfSpeech="posCmp" nonHeadPartsOfSpeech="posCmp" headProdRestrictionsMprFeatures="mprCmp" multipleApplication="2">
+            <Name>nounNoun_compoundhead</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crCmph"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crCmpn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crCmpn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crCmph"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crPre" headPartsOfSpeech="posPre" nonHeadPartsOfSpeech="posPre" headProdRestrictionsMprFeatures="mprPre">
+            <Name>nounNoun_prefixhead</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crPreh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crPren"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crPren"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crPreh"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="pfxA" requiredPartsOfSpeech="posPre" outputPartOfSpeech="posPre">
+            <Name>pfxA</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="pfxA0">
+                <MorphologicalInput><PhoneticSequence id="pfxAs"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>a+</PhoneticShape></InsertSegments><CopyFromInput index="pfxAs"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>APREF</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="crCut" headPartsOfSpeech="posCut" nonHeadPartsOfSpeech="posCut" headProdRestrictionsMprFeatures="mprCut">
+            <Name>nounNoun_truncatedhead</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crCuth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crCutn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crCutn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crCuth"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="cutHead" requiredPartsOfSpeech="posCut" outputPartOfSpeech="posCut">
+            <Name>cutHead</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="cutHead0">
+                <MorphologicalInput><PhoneticSequence id="cutHeadf"><SimpleContext naturalClass="ncAny"/></PhoneticSequence><PhoneticSequence id="cutHeadr"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="cutHeadr"/><InsertSegments><PhoneticShape>e</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>CUT</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="crLeft" headPartsOfSpeech="posLeft" nonHeadPartsOfSpeech="posLeft" headProdRestrictionsMprFeatures="mprLeft" multipleApplication="2">
+            <Name>nounNoun_headfirst</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crLefth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crLeftn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crLefth"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crLeftn"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crSlot" headPartsOfSpeech="posSlot" nonHeadPartsOfSpeech="posSlot" outputPartOfSpeech="posSlotWord" headProdRestrictionsMprFeatures="mprSlot">
+            <Name>nounNoun_slothead</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crSloth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crSlotn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crSlotn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crSloth"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="slotO" requiredPartsOfSpeech="posSlot">
+            <Name>slotO</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="slotO0">
+                <MorphologicalInput><PhoneticSequence id="slotOs"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>o+</PhoneticShape></InsertSegments><CopyFromInput index="slotOs"/></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>OPREF</MorphemeId>
+          </MorphologicalRule>
+          <CompoundingRule id="crSuf" headPartsOfSpeech="posSuf" nonHeadPartsOfSpeech="posSuf" headProdRestrictionsMprFeatures="mprSuf">
+            <Name>nounNoun_suffixhead</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crSufh"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crSufn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crSufn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crSufh"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="sufUm" requiredPartsOfSpeech="posSuf" outputPartOfSpeech="posSuf">
+            <Name>sufUm</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sufUm0">
+                <MorphologicalInput><PhoneticSequence id="sufUms"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput MPRFeatures="mprSuf"><CopyFromInput index="sufUms"/><InsertSegments><PhoneticShape>um</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>UM</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posSlot" final="false">
+            <Name>slothead_template</Name>
+            <Slot optional="true" morphologicalRules="slotO"><Name>prefix</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
         <LexicalEntries>
           <LexicalEntry id="eBEL" partOfSpeech="posN" ruleFeatures="mprC">
             <Allomorphs>
@@ -364,6 +502,74 @@
             </Allomorphs>
             <MorphemeId>SIPALUMI_firstmember</MorphemeId>
             <Gloss>sipalumi</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eCGIS" partOfSpeech="posCmp" ruleFeatures="mprCmp">
+            <Allomorphs><Allomorph id="aCGIS"><PhoneticShape>gis</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>CGIS</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eCKUL" partOfSpeech="posCmp">
+            <Allomorphs><Allomorph id="aCKUL"><PhoneticShape>kul</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>CKUL</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eCTOB" partOfSpeech="posCmp">
+            <Allomorphs><Allomorph id="aCTOB"><PhoneticShape>tob</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>CTOB</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="ePMIR" partOfSpeech="posPre" ruleFeatures="mprPre">
+            <Allomorphs><Allomorph id="aPMIR"><PhoneticShape>mip</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PMIR</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="ePPAN" partOfSpeech="posPre">
+            <Allomorphs><Allomorph id="aPPAN"><PhoneticShape>pan</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PPAN</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="ePLEP" partOfSpeech="posPre">
+            <Allomorphs><Allomorph id="aPLEP"><PhoneticShape>lep</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PLEP</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eTGOM" partOfSpeech="posCut" ruleFeatures="mprCut">
+            <Allomorphs><Allomorph id="aTGOM"><PhoneticShape>gom</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TGOM</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eTLUK" partOfSpeech="posCut">
+            <Allomorphs><Allomorph id="aTLUK"><PhoneticShape>luk</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TLUK</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eTSAT" partOfSpeech="posCut">
+            <Allomorphs><Allomorph id="aTSAT"><PhoneticShape>sat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TSAT</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eLNAB" partOfSpeech="posLeft" ruleFeatures="mprLeft">
+            <Allomorphs><Allomorph id="aLNAB"><PhoneticShape>nab</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>LNAB</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eLLUM" partOfSpeech="posLeft">
+            <Allomorphs><Allomorph id="aLLUM"><PhoneticShape>lum</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>LLUM</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eLSOT" partOfSpeech="posLeft">
+            <Allomorphs><Allomorph id="aLSOT"><PhoneticShape>sot</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>LSOT</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eSPEK" partOfSpeech="posSlot" ruleFeatures="mprSlot">
+            <Allomorphs><Allomorph id="aSPEK"><PhoneticShape>pek</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SPEK</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eSBIN" partOfSpeech="posSlot">
+            <Allomorphs><Allomorph id="aSBIN"><PhoneticShape>bin</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SBIN</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eUDOT" partOfSpeech="posSuf">
+            <Allomorphs><Allomorph id="aUDOT"><PhoneticShape>dot</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>UDOT</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eUBIS" partOfSpeech="posSuf" ruleFeatures="mprSuf">
+            <Allomorphs><Allomorph id="aUBIS"><PhoneticShape>bis</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>UBIS</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eULUB" partOfSpeech="posSuf">
+            <Allomorphs><Allomorph id="aULUB"><PhoneticShape>lub</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>ULUB</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

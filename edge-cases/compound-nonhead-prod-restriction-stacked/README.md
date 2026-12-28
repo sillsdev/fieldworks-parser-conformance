@@ -27,3 +27,27 @@ Run on reference.commit with `hc-conformance --propose`, changing one thing in t
 - Make the verbs `sipalumi` and `tamukalu` nouns with the first-member feature: `sipalumitamu` and `tamukalusipa` flip from no parse to a parse; the other words do not move.
 
 The controls (`tamusipa`, `tamukasipalu`, `tamukasimu`) parse in the reference and stay parsed under both mutations. The branch's claim that an engine which skips a split by its first member's leading letters must keep every row is carried by these two no-parse pins; no PanGloss build with #437's optimisation was run here.
+
+## Head cells: a required exception feature the head gets or holds indirectly (sillsdev/PanGloss#1812, sillsdev/machine#743)
+
+Admission: rung 3. Six cells added to this grammar, each with its own compound rule (`headProdRestrictionsMprFeatures`), part of speech, exception feature and roots; the earlier words replay unchanged (`MaxRoots` is 3 for the three-root words). A parser may drop a compound split early when no root with the feature can start the head that is left. These words fail if it drops too much. They parse in the reference; the controls say which heads do not.
+
+| Cell (rule) | Detecting word | Head that is left, and why no listed root starts it | Controls |
+|---|---|---|---|
+| compound head (`crCmp`, applies twice) | tobkulgis | kul+gis: KUL lacks the feature, GIS gives it | kulgis parses; kultob, kulgistob do not |
+| prefix (`crPre`) | panamip | a+mip | panmip parses; panalep does not |
+| truncation (`crCut`) | lukome | ome, from gom without its first sound | lukgom parses; lukate does not |
+| suffix (`crSuf`, head first) | lubdotum | DOT gets the feature from the suffix um | lubbis parses; lubdot does not |
+| head first (`crLeft`, applies twice) | nablumsot | nab+lum: the root with the feature is at the left edge, not the right | nablum parses; lumnab does not |
+| template slot (`crSlot`) | binopek | o+pek, the prefix from a non-final template | binpek parses; pekobin does not |
+
+The head-first word is the other direction: a head-first compound keeps its root at the left edge, so a parser that drops splits must keep this one, and one that looks for the root at the right edge loses it.
+
+The six cells share one stratum, so a parser that turns its shortcut off for the whole grammar when one of them applies can be missing the check for another without failing here; a parser with no checks at all fails tobkulgis, panamip, lukome, binopek and lubdotum. Phonology in an earlier stratum is in `edge-cases/compounding-non-recursive`.
+
+A compound's output cannot add the feature: `LoadEndoCompoundingRule` and `LoadExoCompoundingRule` write only an inflection class to the output (docs/fieldworks-cannot-say.md row 10, verdict FieldWorks bug, LT-22793 and LT-22824), so no word covers it.
+
+The template is non-final, so a compound whose head took the prefix needs another part of speech than the head (`outputPartOfSpeech`), or the template would apply again and the word would be refused.
+
+Mutations (reference at f444ec0d, `--propose`): making the truncating affix copy the first sound too makes `lukome` fail; removing the suffix's output feature makes `lubdotum` fail. No other word moves in either.
+

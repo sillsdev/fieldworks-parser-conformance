@@ -16,7 +16,7 @@ The list has 146 test cases: 6 languages and 140 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-119 core, 11 regression, 16 extended.
+120 core, 10 regression, 16 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/compound-member-stated-plural` | core | carries CompoundingRule > member states inflection features |
 | `edge-cases/compound-member-stated-plural-head-first` | core | carries CompoundingRule > member states inflection features |
 | `edge-cases/compound-metathesis-root-drop` | core | carries AffixProcessRule: prefix/suffix/circumfix/infix, CompoundingRule, MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
-| `edge-cases/compound-nonhead-prod-restriction-stacked` | regression | only test case citing pangloss#437 |
+| `edge-cases/compound-nonhead-prod-restriction-stacked` | core | carries CompoundingRule > MPR on the compound |
 | `edge-cases/compound-nonhead-stem-name` | core | carries Stem names > compound head member, Stem names > compound non-head member |
 | `edge-cases/compound-output-inflection-class` | core | carries CompoundingRule > output inflection class gates an affix |
 | `edge-cases/compounding-breadth` | core | carries CompoundingRule, CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features), Element deactivation (isActive) across loader collections |
@@ -180,9 +180,9 @@ All 146 conformance and 18 stress grammars are Hermit Crab grammars, and PanGlos
 
 ### The XAmple subset
 
-A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **58 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
+A grammar is in the XAmple subset when it has no phonological features and no phonological rules (`PhonologicalRule` or `MetathesisRule`). A grammar with rules but no features is not in it, because XAmple would ignore its rules. The subset is **57 conformance grammars and 6 stress grammars**. Each of their test case lines on this page carries the tag `[XAmple]`. `scripts/check_grammars_md.py` recomputes the subset from every `grammar.xml` and fails if this page or the README table disagrees.
 
-`requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Four grammars in the subset need `morpher-settings`; they are marked below.
+`requires: []` is not the XAmple subset. It means no phonological rules, as [PROTOCOL.md](../PROTOCOL.md) section 5 defines it, so some `requires: []` grammars still have phonological features, and some subset grammars carry `requires: [morpher-settings]` because their `words.yaml` sets a `morpher:` block. Five grammars in the subset need `morpher-settings`; they are marked below.
 
 #### Conformance subset
 
@@ -204,7 +204,6 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/compound-affixed-nonhead`
 - `edge-cases/compound-max-applications` (needs `morpher-settings`)
 - `edge-cases/compounding-breadth` (needs `morpher-settings`)
-- `edge-cases/compounding-non-recursive`
 - `edge-cases/convergent-affix-multiple-application`
 - `edge-cases/convergent-clitic-stratum-homophonous`
 - `edge-cases/convergent-stemname-mpr-homophones`
@@ -215,7 +214,7 @@ All under [`languages/`](../languages/) and [`edge-cases/`](../edge-cases/).
 - `edge-cases/empty-required-template-slot`
 - `edge-cases/feature-gating-breadth`
 - `edge-cases/compound-head-excluded-exception-feature`
-- `edge-cases/compound-nonhead-prod-restriction-stacked`
+- `edge-cases/compound-nonhead-prod-restriction-stacked` (needs `morpher-settings`)
 - `edge-cases/compound-member-stated-plural` (needs `morpher-settings`)
 - `edge-cases/compound-member-stated-plural-head-first`
 - `edge-cases/compound-nonhead-stem-name`
@@ -361,14 +360,14 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 - `edge-cases/compounding-breadth`: [XAmple] head and non-head feature requirements, a compound output part of speech that a suffix rejects, and a switched-off compounding rule (7 words, replayed under two settings variants).
 - `edge-cases/compound-max-applications`: [XAmple] a recursive compounding rule capped at two applications, with the root limit raised to four (7 words).
-- `edge-cases/compounding-non-recursive`: [XAmple] one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features.
+- `edge-cases/compounding-non-recursive`: one non-recursive compounding rule with head and non-head lexicon subsets chosen by licence features, and a head whose first sound an earlier stratum changes (sillsdev/PanGloss#1812).
 - `edge-cases/fieldworks-compound-rules`: [XAmple] the compound rules FieldWorks writes, endocentric with the head last or first and with or without an overriding part of speech, and exocentric, a second compound built on the first one's output category, plus a category mismatch and a disabled rule, and a compound rule in a later stratum than its roots (sillsdev/machine#738) (69 words).
 - `edge-cases/fieldworks-default-compounding`: [XAmple] a project with no compound rule gets the loader's two default compounding rules, so any two stems compound in either order (5 words; FieldWorks HCLoader.cs lines 248 and 1858; fpc#119); `fieldworks-compound-rules` is the other side.
 - `edge-cases/compound-affixed-nonhead`: [XAmple] a compound whose non-head carries a class prefix has no parse in the reference, which keeps only bare-root non-heads; the bare and prefixed-head controls parse; a bound root fails alone and parses as head and as non-head of a compound (14 words; FieldWorks LT-22721; fpc#239).
 - `edge-cases/compound-nonhead-stem-name`: [XAmple] a compound non-head's stem name is checked against the whole word's features (the head's case): the default allomorph is excluded and the stem-named one is required to match the head's case; head-side controls and oblique-stem controls (an oblique stem as a compound's first member); and the check of a bare first member's allomorphs against earlier ones, stem-named, unnamed and environment-bound, in both orders (42 words). 18 words have an intended answer other than the reference's (status.yaml, sillsdev/machine#663).
 - `edge-cases/compound-member-stated-plural`: [XAmple] a compound rule states its non-head member's form (plural); the member's stem name answers to it. Eight cells: `pl` the plural, and, folded in by wave-2026-12-10-2, `sg` the singular, `gs` a gender and singular, `go` a gender alone, plus `po` a stated genitive plural against a stem name whose region is genitive singular, so the region only partly overlaps the stated features, and `tm` three members, the rule applied twice (`MaxRoots` 3), each non-head answering to the singular the rule states, and `ns` a North Sami-style first member whose stated form (genitive singular or genitive plural) is chosen by an exception feature, one rule each, and `sr` one root in both non-head slots under two rules that state different forms (65 words).
 - `edge-cases/compound-member-stated-plural-head-first`: [XAmple] a compound rule states its non-head member's form (plural, head first); the member's stem name answers to it (6 words).
-- `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] 2 cells in one grammar. `stacked`: a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890); a second cell, `firstmember`, adds a head-last N+N rule over first-member candidates that share long prefixes with verb roots (6 words; sillsdev/PanGloss#437).
+- `edge-cases/compound-nonhead-prod-restriction-stacked`: [XAmple] 2 cells in one grammar. `stacked`: a head-last N+V compound rule whose non-head needs an exception feature: a noun without it is refused as first member however many suffixes stack on the head (7 words; sillsdev/PanGloss#890); a second cell, `firstmember`, adds a head-last N+N rule over first-member candidates that share long prefixes with verb roots (6 words; sillsdev/PanGloss#437). Six head cells add a required exception feature on the compound head that it holds through a compound, a prefix, a suffix, a truncating affix, a head-first order or a template slot (21 words; sillsdev/PanGloss#1812).
 - `edge-cases/compound-head-excluded-exception-feature`: [XAmple] a compound rule whose head input excludes an exception feature (aspirational: Jira LT-22941, HCLoader cannot write it yet): a barred root cannot head the compound, may be its first member, and parses alone (7 words).
 - `edge-cases/compound-output-inflection-class`: [XAmple] the inflection class a compound rule gives its output decides which class-restricted suffix applies to the compound; a root with no class gets neither (6 words).
 - `edge-cases/head-ambiguous-compounding`: [XAmple] compounds in which either root could be the head.

@@ -73,3 +73,13 @@ every word's signature and traced `rules:` list matched. The test case was first
 load-bearing scenarios are independently proven propose-vs-confirm in
 `rust/crates/pg-foma/tests/cover_compounding.rs`, which keeps its own copy of the PRE-conversion
 grammar (with the subrule gate) because it tests the engine's group-aware subrule path directly.
+
+## A head whose first sound an earlier stratum changes (sillsdev/PanGloss#1812)
+
+`cr1` requires an exception feature on its head. A parser may drop a split early when no root with the feature can start the head that is left. GIS has the feature, but the Phonology stratum turns its initial g into k before `cr1` sees it, so no listed shape starts `kis`. `kisbel` fails if a parser drops it. `dapbel` parses (first sound unchanged); `kanbel` and `gisbel` do not.
+
+Admission: rung 3. Two strata were added before the old one; every earlier word replays unchanged under `--propose`. Nothing else in this grammar gives a parser a reason to keep the split (one head-first rule, no affix rule), so a parser that does not check earlier phonology fails here. The heads are particles of the first stratum because the reference looks up a non-head only among the entries of the rule's own stratum (sillsdev/machine#738).
+
+The new phonological rule takes this case out of the XAmple subset. The other head cells are in `edge-cases/compound-nonhead-prod-restriction-stacked`.
+
+Mutation (reference at f444ec0d, `--propose`): removing the rule from the Phonology stratum makes `kis`, `kan` and `kisbel` fail and `gisbel` parse; `dapbel` does not move.
