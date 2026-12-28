@@ -1359,3 +1359,30 @@ words:
           - delN_edge
     exercises:
       - 'RewriteRule direction (Dir): right-to-left'
+  - word: ᛞᛞ
+    note: '[cell mrg] Detecting. The merge replaces every segment of the root ᚨᚨ before the reduplicating proclitic copies the first one, and the root is listed first.'
+    parses:
+      - signature: 'AA_mrg+RED_mrg|ᛞ+?ᛞ'
+        rules:
+          - merge_mrg
+          - redPre_mrg
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ᚷᚷᚷ
+    note: '[cell mrg] Detecting. The same with an expansion: ᛖ becomes ᚷᚷ, and the root is listed first.'
+    parses:
+      - signature: 'E_mrg+RED_mrg|ᚷ+?ᚷᚷ'
+        rules:
+          - expand_mrg
+          - redPre_mrg
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ᛞᛞᚨ
+    note: '[cell mrg] Control. One segment of the root ᚨᚨᚨ survives the merge, and the proclitic is listed first.'
+    parses:
+      - signature: 'RED_mrg+AAA_mrg|ᛞ+?ᛞᚨ'
+        rules:
+          - merge_mrg
+          - redPre_mrg
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'

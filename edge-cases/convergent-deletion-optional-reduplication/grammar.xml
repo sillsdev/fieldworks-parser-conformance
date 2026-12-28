@@ -58,6 +58,9 @@
       <PartOfSpeech id="pos_edge">
         <Name>pos_edge</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_mrg">
+        <Name>pos_mrg</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -142,6 +145,7 @@
           <Symbol id="cell_copy">cell copy</Symbol>
           <Symbol id="cell_pair">cell pair</Symbol>
           <Symbol id="cell_edge">cell edge</Symbol>
+          <Symbol id="cell_mrg">cell mrg</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -352,6 +356,15 @@
           <Symbol id="vt_edge">t</Symbol>
           <Symbol id="vn_edge">n</Symbol>
           <Symbol id="va_edge">a</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_mrg">
+        <Name>id_mrg</Name>
+        <Symbols>
+          <Symbol id="va_mrg">a</Symbol>
+          <Symbol id="vd_mrg">d</Symbol>
+          <Symbol id="ve_mrg">e</Symbol>
+          <Symbol id="vg_mrg">g</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -921,6 +934,34 @@
           <FeatureValue feature="id_edge" symbolValues="va_edge"/>
           <FeatureValue feature="cell" symbolValues="cell_edge"/>
         </SegmentDefinition>
+        <SegmentDefinition id="a_mrg">
+          <Representations>
+            <Representation>ᚨ</Representation>
+          </Representations>
+          <FeatureValue feature="id_mrg" symbolValues="va_mrg"/>
+          <FeatureValue feature="cell" symbolValues="cell_mrg"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="d_mrg">
+          <Representations>
+            <Representation>ᛞ</Representation>
+          </Representations>
+          <FeatureValue feature="id_mrg" symbolValues="vd_mrg"/>
+          <FeatureValue feature="cell" symbolValues="cell_mrg"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="e_mrg">
+          <Representations>
+            <Representation>ᛖ</Representation>
+          </Representations>
+          <FeatureValue feature="id_mrg" symbolValues="ve_mrg"/>
+          <FeatureValue feature="cell" symbolValues="cell_mrg"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="g_mrg">
+          <Representations>
+            <Representation>ᚷ</Representation>
+          </Representations>
+          <FeatureValue feature="id_mrg" symbolValues="vg_mrg"/>
+          <FeatureValue feature="cell" symbolValues="cell_mrg"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -1058,6 +1099,10 @@
         <Name>ncN_edge</Name>
         <Segment segment="n_edge"/>
       </SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_mrg">
+        <Name>Any_mrg</Name>
+        <FeatureValue feature="cell" symbolValues="cell_mrg"/>
+      </FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -1564,9 +1609,45 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="merge_mrg" multipleApplicationOrder="leftToRightIterative">
+        <Name>merge_mrg</Name>
+        <PhoneticInput>
+          <PhoneticSequence><Segment segment="a_mrg"/><Segment segment="a_mrg"/></PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence><Segment segment="d_mrg"/></PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="expand_mrg" multipleApplicationOrder="leftToRightIterative">
+        <Name>expand_mrg</Name>
+        <PhoneticInput>
+          <PhoneticSequence><Segment segment="e_mrg"/></PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence><Segment segment="g_mrg"/><Segment segment="g_mrg"/></PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy affB_pair affU_pair red3_edge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy delT_pair delP_pair delN_edge">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy affB_pair affU_pair red3_edge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy delT_pair delP_pair delN_edge merge_mrg expand_mrg">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -2503,9 +2584,33 @@
             </Allomorphs>
             <MorphemeId>NNN_edge</MorphemeId>
           </LexicalEntry>
+          <LexicalEntry id="e_AA_mrg" partOfSpeech="pos_mrg">
+            <Allomorphs>
+              <Allomorph id="a_AA_mrg">
+                <PhoneticShape>ᚨᚨ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AA_mrg</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_AAA_mrg" partOfSpeech="pos_mrg">
+            <Allomorphs>
+              <Allomorph id="a_AAA_mrg">
+                <PhoneticShape>ᚨᚨᚨ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>AAA_mrg</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_E_mrg" partOfSpeech="pos_mrg">
+            <Allomorphs>
+              <Allomorph id="a_E_mrg">
+                <PhoneticShape>ᛖ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>E_mrg</MorphemeId>
+          </LexicalEntry>
         </LexicalEntries>
       </Stratum>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="redCl_rd">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="redCl_rd redPre_mrg">
         <Name>Clitics</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="redCl_rd" requiredPartsOfSpeech="pos_rd" isCliticRule="true">
@@ -2525,6 +2630,26 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>RED_rd</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="redPre_mrg" requiredPartsOfSpeech="pos_mrg" isCliticRule="true">
+            <Name>reduplicating proclitic</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="redPre_s_mrg">
+                <MorphologicalInput>
+                  <PhoneticSequence id="p_mrg"><SimpleContext naturalClass="ncAny_mrg"/></PhoneticSequence>
+                  <PhoneticSequence id="q_mrg"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny_mrg"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="p_mrg"/>
+                  <InsertSegments>
+                    <PhoneticShape>+</PhoneticShape>
+                  </InsertSegments>
+                  <CopyFromInput index="p_mrg"/>
+                  <CopyFromInput index="q_mrg"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RED_mrg</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
       </Stratum>

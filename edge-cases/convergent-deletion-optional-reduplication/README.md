@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 15 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 16 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -36,6 +36,7 @@ This test case holds 15 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `copy` | fpc#286 | a suffix that copies its input around two unbounded runs of a deleted segment (own section below) | new: `ⴰ`, `ⵜ` |
 | `pair` | sillsdev/PanGloss#1732 | suffix parts that re-read a restored segment and then take the next restored one (own section below) | new: `ⱅ`, `ⱂ`, `ⰽ` |
 | `edge` | sillsdev/PanGloss#1588 | a split-stem doubling beside a right-to-left word-initial deletion (own section below) | new: `ᑎ`, `ᓂ`, `ᐊ` |
+| `mrg` | sillsdev/PanGloss#1735 | morph order after a merge or expansion replaces a whole root and a proclitic then reduplicates (own section below) | new: `ᚨ`, `ᛞ`, `ᛖ`, `ᚷ` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
@@ -218,3 +219,29 @@ Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
 |---|---|---|
 | `delN_edge` | all three (to no parse) | none of the cell |
 | `red3_edge` | `ᑎᐊᐊᓂᑎᐊᐊ`, `ᓂᓂᓂᓂᓂ` (to no parse) | `ᑎᐊᐊ` |
+
+## Cell `mrg`: morph order after a whole root is replaced (sillsdev/PanGloss#1735)
+
+Admission: rung 3. No test case had a reduplication beside a rule that changes the number of segments. Every earlier word replays unchanged.
+
+`merge_mrg` (`ᚨ ᚨ -> ᛞ / # _`) and `expand_mrg` (`ᛖ -> ᚷ ᚷ / # _`) sit in `Morphology`; `redPre_mrg`, a proclitic that copies the first segment (`X Y` to `X + X Y`), sits in `Clitics`. Roots `ᚨᚨ`, `ᚨᚨᚨ`, `ᛖ`.
+
+The order comes from HermitCrab's handling of replaced nodes, not from how a linguist would write the word: when no segment of the root survives, the reference lists the root before the proclitic that stands before it. These rows record the reference; a consumer matches them.
+
+Producibility: both rules are `LoadRewriteRule` (`HCLoader.cs` 2052); the proclitic is a `[C^1]` form, which `LoadFormAffixProcessAllomorph` writes without a reduplication hint (its proclitic branch), as a clitic rule (`LoadCliticAffixProcessRule`, 1079-1093).
+
+| Word | Label | Reference |
+|---|---|---|
+| `ᛞᛞ` | detecting: merge | `AA+RED` |
+| `ᚷᚷᚷ` | detecting: expansion | `E+RED` |
+| `ᛞᛞᚨ` | control: one root segment survives | `RED+AAA` |
+
+PanGloss 0.50.0, built before the fix, lists `RED` first for `ᛞᛞ` and `ᚷᚷᚷ`.
+
+Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
+
+| Rule dropped | Words that change | Words that do not |
+|---|---|---|
+| `merge_mrg` | `ᛞᛞ`, `ᛞᛞᚨ` (to no parse) | `ᚷᚷᚷ` |
+| `expand_mrg` | `ᚷᚷᚷ` (to no parse) | `ᛞᛞ`, `ᛞᛞᚨ` |
+| `redPre_mrg` | all three (to no parse) | none of the cell |
