@@ -81,6 +81,7 @@ manifest. Rules for changing it are in [calibration/README.md](calibration/READM
 
 | Topic | Read |
 |---|---|
+| What to do with a grammar, word or parser difference | [docs/deciding.md](docs/deciding.md) |
 | Whether and where to add a case, building it, exceptions, changed results | [building-grammars](.claude/skills/building-grammars/SKILL.md) |
 | Merge, retire, rename, remove a word, periodic review, measuring what a case detects | [maintaining.md](.claude/skills/building-grammars/maintaining.md) |
 | PR order, pins, reproducing a bug, checks per PR, releases | [land-a-conformance-change](.claude/skills/land-a-conformance-change/SKILL.md) |

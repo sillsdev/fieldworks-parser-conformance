@@ -11,6 +11,7 @@ The suite holds only what a real FieldWorks project can produce. The rule and th
 | | |
 |---|---|
 | [../README.md](../README.md) | front page: what the suite is, the three projects, and a quick start |
+| [deciding.md](deciding.md) | what to do with a grammar, word or parser difference |
 | [how-it-works.md](how-it-works.md) | how FieldWorks projects into HermitCrab, how parsing runs, real-project usage, and repo boundaries |
 | [what-it-is.md](what-it-is.md) | the suite, the test case contract, and the two-file format |
 | [../GLOSSARY.md](../GLOSSARY.md) | canonical terms used in the suite |

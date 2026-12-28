@@ -37,6 +37,8 @@ Each test case in `languages/` or `edge-cases/` holds two authored files: `gramm
 - `declined-rules.tsv` and `declined-shapes.tsv` list every rule shape the owner has declined for now, along with the alternative and request link ([ADR 0014](adr/0014-declined-rules.md)).
 - `tools/pair-grid/` systematically pairs rule steps in tiny generated grammars to find places where analysis fails to parse back a word that synthesis generated ([tools/pair-grid/README.md](../tools/pair-grid/README.md)).
 
+For what to do with a grammar, word or parser difference, see [deciding.md](deciding.md).
+
 ## What the framework can express
 
 Phonology:
