@@ -1333,3 +1333,29 @@ words:
           - delP_pair
     exercises:
       - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+  - word: ᑎᐊᐊᓂᑎᐊᐊ
+    note: '[cell edge] Detecting. The root ᓂᑎᐊᐊ is doubled and loses its first ᓂ only, so the first segment of the first copy is read from a restored segment alone.'
+    parses:
+      - signature: 'NTAA_edge+RED_edge|ᑎᐊᐊᓂᑎᐊᐊ'
+        rules:
+          - red3_edge
+          - delN_edge
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ᓂᓂᓂᓂᓂ
+    note: '[cell edge] Detecting. A word of restorable segments only: the root ᓂᓂᓂ doubled, one ᓂ deleted.'
+    parses:
+      - signature: 'NNN_edge+RED_edge|ᓂᓂᓂᓂᓂ'
+        rules:
+          - red3_edge
+          - delN_edge
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'
+  - word: ᑎᐊᐊ
+    note: '[cell edge] Control: the bare root ᓂᑎᐊᐊ. Restoring the deleted ᓂ gives the doubling rule three segments to read, and nothing is doubled.'
+    parses:
+      - signature: 'NTAA_edge|ᑎᐊᐊ'
+        rules:
+          - delN_edge
+    exercises:
+      - 'RewriteRule direction (Dir): right-to-left'

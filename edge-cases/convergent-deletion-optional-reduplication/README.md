@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 14 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 15 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -35,6 +35,7 @@ This test case holds 14 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `wedge` | fpc#286 | a whole-root copy read across a segment deleted at a word edge (own section below) | new: `ⲛ`, `ⲁ`, `ⲧ` |
 | `copy` | fpc#286 | a suffix that copies its input around two unbounded runs of a deleted segment (own section below) | new: `ⴰ`, `ⵜ` |
 | `pair` | sillsdev/PanGloss#1732 | suffix parts that re-read a restored segment and then take the next restored one (own section below) | new: `ⱅ`, `ⱂ`, `ⰽ` |
+| `edge` | sillsdev/PanGloss#1588 | a split-stem doubling beside a right-to-left word-initial deletion (own section below) | new: `ᑎ`, `ᓂ`, `ᐊ` |
 
 Rules of `sites`: `prDelB` (`b -> 0 / C _ C`), `prSimP` (simultaneous, `p -> 0 / V _` and `/ C _`), `prDelI` (`i -> 0 / n _ V`, two i's in a row both delete) and `prTrig` (`X -> 0`, last), with suffixes `sufX` (`Xi`) and `sufB` (`btik`). All lexemes are synthetic; the rows are the reference's (`hc-conformance --propose` at `reference.commit`). The key word is `kana` (here `jdld`): the grammar generates it from roots `kaniia` and `kania`, and the reference finds only `kania`, so it carries a `reference-defect` row (sillsdev/machine#679). `kantaitik` and `kanbta` are `expect_fail` controls.
 
@@ -194,3 +195,26 @@ Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
 | `delT_pair` | `ⱅ` (to no parse) | `ⰽⰽⱅ` |
 | `delP_pair` | `ⱅ`, `ⰽⰽⱅ` (to no parse) | none of the cell |
 | `affB_pair`, or `affU_pair` | `ⰽⰽⱅ` (loses that suffix's reading) | `ⱅ` (the reference row) |
+
+## Cell `edge`: a copy read only from a restored segment (sillsdev/PanGloss#1588)
+
+Admission: rung 3 for two shapes no word had: a right-to-left deletion beside a doubling that splits the stem, and a word made only of segments the deletion can restore. Every earlier word replays unchanged. The issue's other shapes already have words: a word really doubled across a restored segment (`tptpa` in `edge-cases/syncope-redup-optional-vowel-lattice`, `ⲁⲧⲁⲛⲁⲧⲁ` in cell `wedge`) and a nullable copied part (`edge-cases/nullable-copy-partition-ltr` and `-rtl`).
+
+These words guard against a parser that prunes too much: the fix for sillsdev/PanGloss#1588 saves work and changes no reading, so no word here detects the old wasted work, and PanGloss 0.50.0, built before the fix, reads them as the reference does.
+
+`delN_edge` (`ᓂ -> 0 / # _` before `ᑎ ᐊ` or before `ᓂ`, right to left) follows `red3_edge`, which takes the stem as three segments and a rest, possibly empty, and writes all four twice. Roots `ᓂᑎᐊᐊ` (`NTAA`) and `ᓂᓂᓂ` (`NNN`).
+
+Producibility: the suffix is an affix process with three one-segment contexts and a variable (`LoadAffixProcessAllomorph`, `HCLoader.cs` 1384-1489); the deletion is `LoadRewriteRule`, which writes right to left from the rule's direction (2064-2074).
+
+| Word | Label | Reference |
+|---|---|---|
+| `ᑎᐊᐊᓂᑎᐊᐊ` | detecting: the first segment of the first copy is restored | `NTAA+RED` |
+| `ᓂᓂᓂᓂᓂ` | detecting: a word of restorable segments only | `NNN+RED` |
+| `ᑎᐊᐊ` | control: nothing is doubled | `NTAA` |
+
+Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
+
+| Rule dropped | Words that change | Words that do not |
+|---|---|---|
+| `delN_edge` | all three (to no parse) | none of the cell |
+| `red3_edge` | `ᑎᐊᐊᓂᑎᐊᐊ`, `ᓂᓂᓂᓂᓂ` (to no parse) | `ᑎᐊᐊ` |

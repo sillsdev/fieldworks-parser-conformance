@@ -55,6 +55,9 @@
       <PartOfSpeech id="posD_pair">
         <Name>posD_pair</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="pos_edge">
+        <Name>pos_edge</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fCons">
@@ -138,6 +141,7 @@
           <Symbol id="cell_wedge">cell wedge</Symbol>
           <Symbol id="cell_copy">cell copy</Symbol>
           <Symbol id="cell_pair">cell pair</Symbol>
+          <Symbol id="cell_edge">cell edge</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="fCons_alpha">
@@ -340,6 +344,14 @@
           <Symbol id="vp_pair">p</Symbol>
           <Symbol id="vt_pair">t</Symbol>
           <Symbol id="vk_pair">k</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="id_edge">
+        <Name>id_edge</Name>
+        <Symbols>
+          <Symbol id="vt_edge">t</Symbol>
+          <Symbol id="vn_edge">n</Symbol>
+          <Symbol id="va_edge">a</Symbol>
         </Symbols>
       </SymbolicFeature>
     </PhonologicalFeatureSystem>
@@ -888,6 +900,27 @@
           <FeatureValue feature="id_pair" symbolValues="vk_pair"/>
           <FeatureValue feature="cell" symbolValues="cell_pair"/>
         </SegmentDefinition>
+        <SegmentDefinition id="t_edge">
+          <Representations>
+            <Representation>ᑎ</Representation>
+          </Representations>
+          <FeatureValue feature="id_edge" symbolValues="vt_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="n_edge">
+          <Representations>
+            <Representation>ᓂ</Representation>
+          </Representations>
+          <FeatureValue feature="id_edge" symbolValues="vn_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
+        <SegmentDefinition id="a_edge">
+          <Representations>
+            <Representation>ᐊ</Representation>
+          </Representations>
+          <FeatureValue feature="id_edge" symbolValues="va_edge"/>
+          <FeatureValue feature="cell" symbolValues="cell_edge"/>
+        </SegmentDefinition>
       </SegmentDefinitions>
       <BoundaryDefinitions>
         <BoundaryDefinition id="bPlus">
@@ -1009,6 +1042,22 @@
         <Name>Any_pair</Name>
         <FeatureValue feature="cell" symbolValues="cell_pair"/>
       </FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_edge">
+        <Name>Any_edge</Name>
+        <FeatureValue feature="cell" symbolValues="cell_edge"/>
+      </FeatureNaturalClass>
+      <SegmentNaturalClass id="ncVcl_edge">
+        <Name>ncVcl_edge</Name>
+        <Segment segment="t_edge"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncV_edge">
+        <Name>ncV_edge</Name>
+        <Segment segment="a_edge"/>
+      </SegmentNaturalClass>
+      <SegmentNaturalClass id="ncN_edge">
+        <Name>ncN_edge</Name>
+        <Segment segment="n_edge"/>
+      </SegmentNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prHDel">
@@ -1485,9 +1534,39 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="delN_edge" multipleApplicationOrder="rightToLeftIterative">
+        <Name>delN_edge</Name>
+        <PhoneticInput>
+          <PhoneticSequence><Segment segment="n_edge"/></PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncVcl_edge"/><SimpleContext naturalClass="ncV_edge"/></PhoneticSequence></PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+          <PhonologicalSubrule>
+            <PhoneticOutput/>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncN_edge"/></PhoneticSequence></PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy affB_pair affU_pair" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy delT_pair delP_pair">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy affB_pair affU_pair red3_edge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy delT_pair delP_pair delN_edge">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -1976,6 +2055,30 @@
             </MorphologicalSubrules>
             <MorphemeId>AFFU_pair</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="red3_edge" requiredPartsOfSpeech="pos_edge">
+            <Name>reduplicating suffix of three segments and a rest</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="red3_s_edge">
+                <MorphologicalInput>
+                  <PhoneticSequence id="s1_edge"><SimpleContext naturalClass="ncAny_edge"/></PhoneticSequence>
+                  <PhoneticSequence id="s2_edge"><SimpleContext naturalClass="ncAny_edge"/></PhoneticSequence>
+                  <PhoneticSequence id="s3_edge"><SimpleContext naturalClass="ncAny_edge"/></PhoneticSequence>
+                  <PhoneticSequence id="rest_edge"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny_edge"/></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput redupMorphType="suffix">
+                  <CopyFromInput index="s1_edge"/>
+                  <CopyFromInput index="s2_edge"/>
+                  <CopyFromInput index="s3_edge"/>
+                  <CopyFromInput index="rest_edge"/>
+                  <CopyFromInput index="s1_edge"/>
+                  <CopyFromInput index="s2_edge"/>
+                  <CopyFromInput index="s3_edge"/>
+                  <CopyFromInput index="rest_edge"/>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RED_edge</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eKahta" partOfSpeech="n">
@@ -2383,6 +2486,22 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>KTP_pair</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_NTAA_edge" partOfSpeech="pos_edge">
+            <Allomorphs>
+              <Allomorph id="a_NTAA_edge">
+                <PhoneticShape>ᓂᑎᐊᐊ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NTAA_edge</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="e_NNN_edge" partOfSpeech="pos_edge">
+            <Allomorphs>
+              <Allomorph id="a_NNN_edge">
+                <PhoneticShape>ᓂᓂᓂ</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>NNN_edge</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
