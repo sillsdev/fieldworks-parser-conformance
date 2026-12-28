@@ -51,16 +51,22 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 
 ## The alternative for `merge-overlap`
 
-Make the rule iterative: left to right, or right to left if its right environment can match an input sound (if both
-environments can, try both). If the input uses an alpha variable, first write one rule per value of the feature. FieldWorks
-writes all of these (`HCLoader.LoadRewriteRule`). The words change: simultaneous `aa > d` makes `d` from `aaa`, left to
-right makes `da`, right to left makes `ad`.
+First write one rule per environment, and one rule per value of the feature if the input uses an alpha variable. Then make
+each rule iterative: left to right, or right to left if its right environment can match an input sound (if both sides of
+the environment can, try both). Choose the direction for each rule separately. FieldWorks writes all of these
+(`HCLoader.LoadRewriteRule`). The words change: simultaneous `aa > d` makes `d` from `aaa`, left to right makes `da`, right
+to left makes `ad`.
 
-Tested on 2026-12-28 with HermitCrab f444ec0d at `DeletionReapplications` 0: one rule with two or three input sounds
-(segments or natural classes), environments of at most one sound a side, and one suffix. Every generated word parsed back
-in at least one direction, and in the named direction when at most one environment matches an input sound. An alpha variable
-left in the input lost readings in both directions; split by value, it lost none in at least one direction. Longer
-environments and a second rule are untested.
+Tested on 2026-12-28 with HermitCrab f444ec0d at `DeletionReapplications` 0, with environments of at most one sound a side:
+
+- One rule with one environment and two or three input sounds (segments or natural classes): every generated word parsed
+  back in at least one direction, and in the named direction when at most one side of the environment matches an input sound.
+- An alpha variable left in the input lost readings in both directions. Split by value, it lost none in at least one direction.
+- Two environments left in one rule (192 rules with input `aa`): 6 lost readings in both directions, for example
+  `aa > d / a _` with `aa > d / _ a`, which makes `dda` or `add` from `aaaaa` and cannot parse it. Split into one rule per
+  environment, with the direction chosen for each, all 192 lost none, in either rule order.
+
+Longer environments, and a second rule other than these splits, are untested.
 
 ## What stays open
 
