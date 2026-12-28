@@ -51,7 +51,8 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
 
 ## The alternative for `merge-overlap`
 
-First write one rule per environment, and one rule per value of the feature if the input uses an alpha variable. Then make
+First write one rule per environment, in the same order (another order can write different words), and one rule per value
+of the feature if the input uses an alpha variable. Then make
 each rule iterative: left to right, or right to left if its right environment can match an input sound (if both sides of
 the environment can, try both). Choose the direction for each rule separately. FieldWorks writes all of these
 (`HCLoader.LoadRewriteRule`). The words change: simultaneous `aa > d` makes `d` from `aaa`, left to right makes `da`, right
@@ -64,9 +65,10 @@ Tested on 2026-12-28 with HermitCrab f444ec0d at `DeletionReapplications` 0, wit
 - An alpha variable left in the input lost readings in both directions. Split by value, it lost none in at least one direction.
 - Two environments left in one rule (192 rules with input `aa`): 6 lost readings in both directions, for example
   `aa > d / a _` with `aa > d / _ a`, which makes `dda` or `add` from `aaaaa` and cannot parse it. Split into one rule per
-  environment, with the direction chosen for each, all 192 lost none, in either rule order.
+  environment, with the direction chosen for each, all 192 lost none, in either rule order. Nor did 32 rules with two
+  environments and an alpha variable, split both ways.
 
-Longer environments, and a second rule other than these splits, are untested.
+Longer environments, three or more environments in one rule, and a second rule other than these splits, are untested.
 
 ## What stays open
 

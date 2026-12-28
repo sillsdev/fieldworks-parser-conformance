@@ -156,9 +156,9 @@ SHAPES = (
           "simultaneous aa > d",
           "C# HermitCrab writes a wrong word where two matches overlap and, at its default setting, can give no parse "
           "for it (sillsdev/machine#742).",
-          "Write one rule per environment, and one per value of the feature if the input uses an alpha variable. Make "
-          "each rule iterative: left to right, or right to left if its right environment can match an input sound (try "
-          "both if both sides can). The words change: aaa becomes da (left to right) or ad."),
+          "Write one rule per environment, in the same order, and one per value of the feature if the input uses an "
+          "alpha variable. Make each rule iterative: left to right, or right to left if its right environment can match "
+          "an input sound (try both if both its left and right environments can). The words change: aaa becomes da (left to right) or ad."),
 )
 
 
