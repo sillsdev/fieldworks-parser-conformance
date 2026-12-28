@@ -128,7 +128,7 @@ words:
           - "Stem names > compound non-head member"
   - word: safpemra
     note: >-
-      SAF (sof(stem name snIll) sof(/_n) saf): saf before PEM, which states no case. Detecting: a parser that lets the earlier stem-named sof rule out saf, though the bare member does not lie in snIll, loses this reading (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
+      SAF (sof(stem name snIll) sof(/_n) saf): saf before PEM, which states no case. Detecting: the bare member does not lie in snIll, so the intended answer does not let the earlier stem-named sof rule out saf; a parser that does gives no parse (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "SAF+PEM|saf+?pemra"
         rules: ["crN"]
@@ -136,7 +136,7 @@ words:
           - "Stem names > compound non-head member"
   - word: safpul
     note: >-
-      SAF (sof(stem name snIll) sof(/_n) saf): saf before PUL, which is case=ill. Detecting: a parser that lets the earlier stem-named sof rule out saf, though the bare member does not lie in snIll, loses this reading (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
+      SAF (sof(stem name snIll) sof(/_n) saf): saf before PUL, which is case=ill. Detecting: the bare member does not lie in snIll, so the intended answer does not let the earlier stem-named sof rule out saf; a parser that does gives no parse (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
@@ -170,13 +170,13 @@ words:
       - "Stem names > compound non-head member"
   - word: birpemra
     note: >-
-      BUR (bur bor(/_n) bir(snIll)): bir before PEM, which states no case. Detecting: a parser that lets the earlier unnamed bur rule out bir loses this reading (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
+      BUR (bur bor(/_n) bir(snIll)): bir before PEM, which states no case. Detecting: the intended answer does not let the earlier unnamed bur rule out bir; a parser that does gives no parse (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
   - word: birpul
     note: >-
-      BUR (bur bor(/_n) bir(snIll)): bir before PUL, which is case=ill. Detecting: a parser that lets the earlier unnamed bur rule out bir loses this reading (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
+      BUR (bur bor(/_n) bir(snIll)): bir before PUL, which is case=ill. Detecting: the intended answer does not let the earlier unnamed bur rule out bir; a parser that does gives no parse (PanGloss#1819, the other allomorph order). Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "BUR+PUL|bir+?pul"
         rules: ["crN"]
@@ -210,7 +210,7 @@ words:
       - "Stem names > compound non-head member"
   - word: budpemra
     note: >-
-      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PEM, which states no case. Neither earlier stem-named allomorph rules out bud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PEM, which states no case. Detecting: the intended answer does not let the earlier stem-named bad rule out bud (PanGloss#1819). bid and bud are in free fluctuation, so that pair is not tested. Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "GOD+PEM|bud+?pemra"
         rules: ["crN"]
@@ -218,7 +218,7 @@ words:
           - "Stem names > compound non-head member"
   - word: budpul
     note: >-
-      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PUL, which is case=ill. Neither earlier stem-named allomorph rules out bud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+      GOD (bad(snIll, /_p) bid(snIll) bud): bud before PUL, which is case=ill. Detecting: the intended answer does not let the earlier stem-named bad rule out bud (PanGloss#1819). bid and bud are in free fluctuation, so that pair is not tested. Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
@@ -238,13 +238,13 @@ words:
       - "Stem names > compound non-head member"
   - word: nidpemra
     note: >-
-      NOD (nad(/_p) nid(snIll) nud): nid before PEM, which states no case. The unnamed nad never rules out the stem-named nid. Pins current behaviour (Refs sillsdev/machine#663).
+      NOD (nad(/_p) nid(snIll) nud): nid before PEM, which states no case. Detecting: the intended answer never lets the unnamed nad rule out the stem-named nid (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
   - word: nidpul
     note: >-
-      NOD (nad(/_p) nid(snIll) nud): nid before PUL, which is case=ill. The unnamed nad never rules out the stem-named nid. Pins current behaviour (Refs sillsdev/machine#663).
+      NOD (nad(/_p) nid(snIll) nud): nid before PUL, which is case=ill. Detecting: the intended answer never lets the unnamed nad rule out the stem-named nid (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "NOD+PUL|nid+?pul"
         rules: ["crN"]
@@ -284,19 +284,19 @@ words:
       - "Stem names > compound non-head member"
   - word: ridpemra
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PEM, which states no case. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PEM, which states no case. Detecting: rad does not cover case=nom, which snIllNom allows, so the intended answer does not let rad rule out rid (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
   - word: ridpul
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PUL, which is case=ill. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before PUL, which is case=ill. Detecting: rad does not cover case=nom, which snIllNom allows, so the intended answer does not let rad rule out rid (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
   - word: ridpol
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before POL, which is case=nom. rad does not cover case=nom, which snIllNom allows, so rad does not rule out rid. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rid before POL, which is case=nom. Detecting: rad does not cover case=nom, which snIllNom allows, so the intended answer does not let rad rule out rid (PanGloss#1819). Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "ROD+POL|rid+?pol"
         rules: ["crN"]
@@ -304,7 +304,7 @@ words:
           - "Stem names > compound non-head member"
   - word: rudpemra
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PEM, which states no case. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PEM, which states no case. Detecting: the intended answer does not let the earlier stem-named rad rule out rud (PanGloss#1819). rid and rud are in free fluctuation, so that pair is not tested. Pins current behaviour (Refs sillsdev/machine#663).
     parses:
       - signature: "ROD+PEM|rud+?pemra"
         rules: ["crN"]
@@ -312,13 +312,13 @@ words:
           - "Stem names > compound non-head member"
   - word: rudpul
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PUL, which is case=ill. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before PUL, which is case=ill. Detecting: the intended answer does not let the earlier stem-named rad rule out rud (PanGloss#1819). rid and rud are in free fluctuation, so that pair is not tested. Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
   - word: rudpol
     note: >-
-      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before POL, which is case=nom. Neither rad nor rid rules out rud for a bare member. Pins current behaviour (Refs sillsdev/machine#663).
+      ROD (rad(snIll) rod(/_n) rid(snIllNom) rud): rud before POL, which is case=nom. Detecting: the intended answer does not let the earlier stem-named rad rule out rud (PanGloss#1819). rid and rud are in free fluctuation, so that pair is not tested. Pins current behaviour (Refs sillsdev/machine#663).
     expect_fail: true
     exercises:
       - "Stem names > compound non-head member"
