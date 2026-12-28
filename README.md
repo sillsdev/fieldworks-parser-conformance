@@ -17,7 +17,7 @@ An engine consumes the suite by pinning a commit in `conformance.commit` and clo
 
 ## The rules
 
-Expected results come only from the reference engine, never from memory or from another engine ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)). A grammar belongs here only if a real FieldWorks project can produce it ([what FieldWorks cannot say](docs/fieldworks-cannot-say.md)). Rule shapes the owner declined for now ("won't fix") are tracked in `declined-rules.tsv` and `declined-shapes.tsv` ([ADR 0014](docs/adr/0014-declined-rules.md)).
+Expected results come only from the reference engine, never from memory or from another engine ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)). A grammar belongs here only if a real FieldWorks project can produce it ([what FieldWorks cannot say](docs/fieldworks-cannot-say.md)). Rule shapes declined for now ("won't fix") are tracked in `declined-rules.tsv` and `declined-shapes.tsv` ([ADR 0014](docs/adr/0014-declined-rules.md)).
 
 Extend before adding. If you want to add a test case, add words or extend an existing grammar instead; a new test case needs a named reason it cannot merge ([AGENTS.md](AGENTS.md)).
 

@@ -4,20 +4,24 @@ Ask these in order and stop at the first that settles it. The rules are in the l
 
 ## 1. Can FieldWorks write it?
 
-If not, it is not a test case ([ADR 0004](adr/0004-scope-fieldworks-producible-only.md), which also names the exceptions).
+If not, it is not a test case ([ADR 0004](adr/0004-scope-fieldworks-producible-only.md); exceptions there and in
+[ADR 0010](adr/0010-bad-data-cases.md)).
 The shape needs a verdict ([ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md), recorded in
 [what FieldWorks cannot say](fieldworks-cannot-say.md#verdicts)).
 
-## 2. Is it a declined shape?
+## 2. Does it come from a declined shape?
 
-If so, a parser warns, names the replacement, and still loads the grammar and parses
-([ADR 0014](adr/0014-declined-rules.md)). To decline a new shape, see
+If so, a parser warns, names the replacement or says that none is known, and still loads the grammar and parses
+([ADR 0014](adr/0014-declined-rules.md)). If HermitCrab gets the word wrong only because of the shape, its row is marked `Won't fix:`; if HermitCrab gets it
+right, see [a right word with a declined shape](adr/0014-declined-rules.md#a-right-word-with-a-declined-shape). A difference
+that only happens to be in such a grammar goes on to question 3. To decline a new shape, see
 [how a shape gets declined](adr/0014-declined-rules.md#how-a-shape-gets-declined).
 
 ## 3. Is it a repeated reading?
 
 A repeated reading has the same analysis, morphs and surface form as another. Every copy counts in the suite, the engine and
-batch output; an app may show it once ([ADR 0006](adr/0006-comparison-semantics.md)).
+batch output; an app may show it once ([ADR 0006](adr/0006-comparison-semantics.md)). A copy
+that only a HermitCrab bug makes is an exception, so go on to question 4.
 
 ## 4. Is HermitCrab right?
 

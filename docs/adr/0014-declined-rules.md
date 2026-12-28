@@ -11,8 +11,8 @@ thing", to which a parser should answer "I can't represent these - do it like th
 
 ## Decision
 
-A **declined rule** is a phonological rule of a declined shape: one that parsers need not support, decided by a route under
-[How a shape gets declined](#how-a-shape-gets-declined). There are three shapes:
+A **declined rule** is a phonological rule of a declined shape: one that parsers need not support. A new one is declined
+only by a route under [How a shape gets declined](#how-a-shape-gets-declined). There are three shapes:
 
 | Shape | The rule | Instead |
 |---|---|---|
@@ -57,8 +57,8 @@ There are two routes (owner, 2026-12-28). When in doubt, do not decline.
 
 A feature combination may be declined, not only a single rule, but only if it is visible from the grammar alone. None is
 declined yet, and every declined shape has a replacement. The first combination, or the first shape without a replacement,
-also needs PROTOCOL.md section 15 changed, and a combination needs `scripts/declined.py` and `scripts/compare_declined.py`
-changed.
+also needs PROTOCOL.md section 15 and docs/consuming.md changed, and a combination needs `scripts/declined.py` changed,
+and `scripts/compare_declined.py` if it is not reported under one rule id.
 
 ### Synthetic only
 
