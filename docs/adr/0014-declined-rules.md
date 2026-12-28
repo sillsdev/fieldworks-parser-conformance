@@ -1,6 +1,6 @@
 # Some rule shapes are declined, and a parser says so
 
-Status: accepted (owner, 2026-12-24); amends [ADR 0009](0009-repo-commits-authored-files-only.md), [ADR 0011](0011-consumers-implement-the-intended-answer.md) and [ADR 0012](0012-rulings-for-reference-defect-rows.md)
+Status: accepted (owner, 2026-12-24); amends [ADR 0009](0009-repo-commits-authored-files-only.md), [ADR 0011](0011-consumers-implement-the-intended-answer.md) and [ADR 0012](0012-rulings-for-reference-defect-rows.md); how a shape gets declined added (owner, 2026-12-28)
 
 ## Context
 
@@ -11,7 +11,8 @@ thing", to which a parser should answer "I can't represent these - do it like th
 
 ## Decision
 
-A **declined rule** is a phonological rule of a shape the owner has decided parsers need not support. There are three shapes:
+A **declined rule** is a phonological rule of a declined shape: one that parsers need not support, decided by a route under
+[How a shape gets declined](#how-a-shape-gets-declined). There are three shapes:
 
 | Shape | The rule | Instead |
 |---|---|---|
@@ -44,10 +45,43 @@ A **declined rule** is a phonological rule of a shape the owner has decided pars
   `suite.py fix` writes both and `suite.py check` fails when either is out of date.
 - The owner's message has three parts: **This is not supported. Do this instead. If you need this feature, open an issue in
   fpc and say which rule is needed for which language.** The request URL is the issue form
-  `.github/ISSUE_TEMPLATE/declined-rule.yml`.
+  `.github/ISSUE_TEMPLATE/declined-rule.yml`. If there is no tested replacement, the message says that none is known and asks
+  which language needs the rule.
 - A consumer reports each listed rule with severity warning or error, naming the rule and the shape, with that message and
   the request URL in it, reports no other rule, and still loads the grammar and parses (PROTOCOL.md section 15).
 - There will be no fix for the declined shapes for now.
+
+## How a shape gets declined
+
+There are two routes (owner, 2026-12-28). When in doubt, do not decline.
+
+A feature combination may be declined, not only a single rule, but only if it is visible from the grammar alone.
+
+### Synthetic only
+
+The shape has no use in the real projects we can check **and** no known real language needs it, so we are 99% sure that only
+invented grammars have it. "No known real language" rests on a search of published grammars and surveys, with the sources
+listed.
+
+- The conformance lead decides, posts the evidence on the issue and tells the owner afterwards.
+- Where HermitCrab is right, this route is allowed only if supporting the shape would slow real projects.
+- The decision reopens when a real language is confirmed. The warning stays until the shape is handled.
+
+### Real, with a replacement
+
+A last resort, for a handful of edge cases. All of these must hold:
+
+- a fix was tried or costed and is impractical;
+- the replacement was tested on the project that uses the shape and lost no readings;
+- the owner says yes to that case.
+
+This route is not available where HermitCrab is right. The 2026-12-24 decision on `change-many-overlap`, a shape a North Sámi
+grammar uses ([sillsdev/machine#727](https://github.com/sillsdev/machine/issues/727#issuecomment-8039296275)), stands under it.
+
+### A right word with a declined shape
+
+A word that HermitCrab gets right, in a grammar with a declined shape, gets no `status.yaml` row for a parser that differs.
+The difference is a consumer divergence, recorded in that parser's own repo ([ADR 0007](0007-exceptions-live-in-status-yaml.md)).
 
 ## The alternative for `merge-overlap`
 

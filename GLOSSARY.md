@@ -46,8 +46,16 @@ A row stating why the reference rejects a named analysis of a word that does not
 _Avoid_: diagnosis, explanation
 
 **Declined rule**:
-A phonological rule of a shape the owner has decided parsers need not support; a parser reports it with the alternative (ADR 0014).
+A phonological rule, or a feature combination visible from the grammar alone, of a shape parsers need not support; a parser reports it with the replacement, or says that none is known (ADR 0014).
 _Avoid_: unsupported rule, known limitation, unwritable shape (that is a shape FieldWorks cannot write)
+
+**Synthetic only**:
+A shape that no checkable real project uses and no known real language needs, so that only invented grammars are taken to have it (ADR 0014).
+_Avoid_: unused, theoretical
+
+**Replacement**:
+What a linguist writes in place of a declined shape (ADR 0014).
+_Avoid_: workaround
 
 **Ruling**:
 The owner's statement, posted on the upstream issue, that picks the intended answer where more than one behaviour is defensible.
