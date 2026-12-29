@@ -233,3 +233,44 @@ words:
         rules: [mrRedupFull]
         exercises:
           - "AffixProcessRule: reduplication (ReduplicationHint)"
+
+  - word: angon
+    note: >-
+      The class lists p b k. g shares their features, so the an- allomorph takes the root gon.
+    parses:
+      - signature: "LPFX+GON|angon"
+        rules: [mrListedPfx]
+    exercises:
+      - "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share"
+
+  - word: akgon
+    note: >-
+      Control. The ak- allomorph is the elsewhere case, so it cannot take gon, which begins with a class member.
+    expect_fail: true
+    exercises:
+      - "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share"
+
+  - word: anbon
+    note: >-
+      The class lists p b k. Control: a listed b.
+    parses:
+      - signature: "LPFX+BON|anbon"
+        rules: [mrListedPfx]
+    exercises:
+      - "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share"
+
+  - word: ango
+    note: >-
+      The rule a to o after n and a class member applies after the unlisted g.
+    parses:
+      - signature: "ANG+LSUF|ango"
+        rules: [mrListedSuf, prRound]
+    exercises:
+      - "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share"
+
+  - word: anga
+    note: >-
+      Control. The rule is obligatory after ng, so a cannot surface there.
+    expect_fail: true
+    exercises:
+      - "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share"

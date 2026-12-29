@@ -61,7 +61,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/convergent-affix-multiple-application` | regression | exception in status.yaml; only test case citing pangloss#1478 |
 | `edge-cases/convergent-clitic-stratum-homophonous` | extended |  |
 | `edge-cases/convergent-deletion-optional-reduplication` | core | carries CompoundingRule > junction phonology |
-| `edge-cases/convergent-stemname-mpr-homophones` | core | carries Stem names |
+| `edge-cases/convergent-stemname-mpr-homophones` | core | carries MPR features/groups, Stem names |
 | `edge-cases/copy-agreement-featureless-redup` | extended |  |
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
@@ -115,7 +115,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-skipped-optional-both-pairings` | core | carries MetathesisRule > right-to-left application |
 | `edge-cases/metathesis-swap-then-gap` | core | carries MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum, MetathesisRule > middle context between the switches |
 | `edge-cases/morphotactic-attribute-breadth` | core | carries Disjunctive allomorphs / free-fluctuation, Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
-| `edge-cases/mpr-gated-exception` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
+| `edge-cases/mpr-gated-exception` | core | carries AffixProcessRule: reduplication (ReduplicationHint), NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
 | `edge-cases/null-prefix-root-initial-deletion-later-suffix` | regression | only test case citing pangloss#405, pangloss#406; 779 words |

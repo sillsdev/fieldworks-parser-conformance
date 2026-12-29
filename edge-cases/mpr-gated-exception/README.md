@@ -12,3 +12,9 @@ was needed. The nine carried words keep the composite's behaviour labels (`MPR f
 (epenthesis/deletion/feature/expansion/merge)`); `tuliktulik` carries `AffixProcessRule: reduplication (ReduplicationHint)`.
 `mrSuf` and `mrSufAlt` sit in one slot of a posMPR-gated affix template so that `excludedMPRFeatures` is producible
 (`HCLoader.cs` `LoadAffixTemplate`).
+
+The listed-class cell (part of speech `vListedClass`, rules `mrListedPfx`, `mrListedSuf`, `prRound`) pins a segment
+natural class over featured phonemes (`HCLoader.cs` `LoadNaturalClass`, `LoadCharacterDefinitionTable`): `Listed`
+lists p b k, and its members share consonant, non-nasal and a bilabial or velar place, so it also takes g and not n.
+`angon` and `ango` are the detecting words and `anbon` the control. Mutation: with the class cut to p b, the reference
+gives no analysis for `angon` and `ango`, one for `akgon` and `anga`, and `anbon` is unchanged.
