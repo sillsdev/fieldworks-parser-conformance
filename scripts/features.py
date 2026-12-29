@@ -334,6 +334,9 @@ def main(argv=()) -> int:
         return 0
     page = markdown(data)
     if "--site" in argv and not problems:
+        if argv.index("--site") + 1 >= len(argv):
+            print("--site needs the URL of the repository's files")
+            return 2
         sys.stdout.write(site_page(page, argv[argv.index("--site") + 1]))
         return 0
     target = ROOT / PAGE

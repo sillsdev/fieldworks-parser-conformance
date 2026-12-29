@@ -42,6 +42,7 @@ class Grammar:
         for definition in self.root.iter("SegmentDefinition"):
             features = {f.get("feature"): set((f.get("symbolValues") or "").split()) for f in definition.findall(".//FeatureValue")}
             self.segments[definition.get("id")] = (self._spelling(definition), features)
+        self.cited = set()  # affix rules a template on show refers to by name
         self.boundaries = {b.get("id"): self._spelling(b) for b in self.root.iter("BoundaryDefinition")}
         self.features = {}
         self.symbols = {}
@@ -394,7 +395,8 @@ class Grammar:
             if holder is not None:
                 notes.append(f"{words} {self.feature_values(holder)}")
         name = (rule.findtext("Gloss") or rule.findtext("Name") or rule.get("id")).strip()
-        name = meaningful(name, (rule.findtext("MorphemeId") or "").strip())
+        if rule.get("id") not in self.cited:
+            name = meaningful(name, (rule.findtext("MorphemeId") or "").strip())
         head = f"Affix *{name}*" if name else "Affix"
         if notes:
             head += f" ({'; '.join(notes)})"
@@ -624,6 +626,8 @@ class Grammar:
         ids = [e.get("id") for e in unique]
         if templates:
             unique += [t for t in self.templates_using(ids) if t not in unique]
+        self.cited = {r for t in unique if t.tag == "AffixTemplate" for s in t.findall("Slot")
+                      for r in (s.get("morphologicalRules") or "").split()}
         ranks = {"LexicalEntry": 0, "MorphologicalRule": 1, "CompoundingRule": 2, "AffixTemplate": 3,
                  "PhonologicalRule": 4, "MetathesisRule": 4}
         order = list(self.root.iter())

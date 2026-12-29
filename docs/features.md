@@ -115,7 +115,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** A voiced consonant loses its voicing at the end of a word, so the root bag is pronounced bak. There is also a root bak, so bak has two analyses.
 
-**Not accepted:** `bagd`. The devoicing is obligatory, so a word never ends in this voiced consonant.
+**Not accepted:** `bagd`. The devoicing is obligatory, so the final d of bagd cannot stay voiced.
 
 ### 10. Can a sound change only where two parts join?
 
@@ -178,7 +178,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 - Stem ‘root.pa (High tone)’ (root): `pá`
 
-**How it comes out:** The high tone is a mark of its own in the alphabet, added to the letters p and a. The root pá and the root pa are different words.
+**How it comes out:** The high tone is a mark of its own in the alphabet, written after the letter a. The root pá and the root pa are different words.
 
 ### 15. Can tone alone mark a meaning?
 
@@ -199,7 +199,7 @@ The words are mostly invented and belong to no real language. An expected result
 - Sound rule (left to right): `Vow_tone → High_tone / High_tone Any_tone* _ Any_tone* High_tone`
 - Classes: High_tone = ǽ ý ǿ; Any_tone = æ ǽ y ý ø ǿ k t s m n l; Vow_tone = æ ǽ y ý ø ǿ
 
-**How it comes out:** The root begins with a high tone and the object marker puts another on the last vowel. The low vowels between the two high tones then become high.
+**How it comes out:** The root begins with a high tone and the object marker puts another on the last vowel. The low-tone vowels between the two high tones then get a high tone too.
 
 **Not accepted:** `mǿtæsæný`. The spreading is obligatory, so low vowels cannot stay between two high tones.
 
@@ -282,10 +282,10 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kaun` = KAUN + PST + REL ([grammar](../edge-cases/authored-null-affix-allomorph/grammar.xml), [words](../edge-cases/authored-null-affix-allomorph/words.yaml))
 
 - Stem (v): `kaun`
-- Affix (only on v words), the first form that fits:
+- Affix *PST* (only on v words), the first form that fits:
   - splits the stem as `[1: X* n]` and builds `1 +∅`
   - splits the stem as `[1: X* t]` and builds `1 +ta`
-- Affix (only on v words): adds nothing audible (a zero form, written `+∅`)
+- Affix *REL* (only on v words): adds nothing audible (a zero form, written `+∅`)
 - Affix template (for v): slot 1 (required): PST; slot 2 (required): REL
 - Classes: X = any sound
 
@@ -326,7 +326,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The applicative -el comes before the causative -ish here. The other order, katishel, is also a word.
 
-### 28. Can two morphemes exclude each other?
+### 28. Can one form of a stem refuse a certain suffix?
 
 **Word:** `kantay` = SING + 1SG ‘person1sg’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
@@ -633,7 +633,7 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | Clitics stratum: clitic designation by stratum name alone |  | [entry 42](#42-can-it-do-proclitics-and-enclitics) |  |  |
 | NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |  | [`mpa`](../edge-cases/archiphoneme-environment-surface-input/words.yaml) | [#687](https://github.com/sillsdev/machine/issues/687) |  |
 | Boundary markers (CharacterDefinitionTable) |  | [entry 10](#10-can-a-sound-change-only-where-two-parts-join) |  |  |
-| MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |  | [entry 28](#28-can-two-morphemes-exclude-each-other) |  |  |
+| MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |  | [entry 28](#28-can-one-form-of-a-stem-refuse-a-certain-suffix) |  |  |
 | MPR features/groups |  | [entry 13](#13-can-a-sound-rule-skip-certain-words) |  |  |
 | Guesser/LexicalGuess |  | [entry 45](#45-can-it-guess-a-root-not-in-the-dictionary) |  |  |
 | Disjunctive allomorphs / free-fluctuation |  | [entry 36](#36-can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630), [#748](https://github.com/sillsdev/machine/issues/748) |  |
