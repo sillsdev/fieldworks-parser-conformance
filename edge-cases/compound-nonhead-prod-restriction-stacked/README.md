@@ -51,3 +51,10 @@ The template is non-final, so the compound needs another part of speech than its
 
 Mutations (reference at f444ec0d, `--propose`): making the truncating affix copy the first sound too makes `lukome` fail; removing the suffix's output feature makes `lubdotum` fail. No other word moves in either.
 
+## Cell `both orders`: a head exception feature beside head-last and head-first rules (sillsdev/PanGloss#1874)
+
+Admission: rung 3. Two rules added, head-last `crMixLast` (applies twice; its first member needs `mprMixFirst`) and head-first `crMixFirst`, both requiring `mprMix` on the head, with their own part of speech and roots; the earlier words replay unchanged.
+
+A head-last compound's head starts with its first member, which needs no head feature. So a parser that drops a split when no root with the feature can start the head loses `mofmofduf` and `bafmofduf` (the outer head is mof+duf) unless it also admits the roots a head-last first member may be. `mofduf` and `dufkif` are the controls that parse, `kifduf` the one that does not.
+
+Mutations (reference at f444ec0d, `--propose`): giving MOF the head feature adds readings to `mofduf`, `mofmofduf` and `bafmofduf`; giving KIF the first-member feature makes `kifduf` parse. No other word moves in either.
