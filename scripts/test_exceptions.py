@@ -8,7 +8,7 @@ import exceptions
 
 HEAD = "a" * 40
 CASES = {"edge-cases/x": {"w1": [], "w2": ["R1|x"]}}
-VARIANTS = {"edge-cases/x": {"two": {"w1": ["R0|a"], "w2": ["R1|x"]}, "three": {"w1": [], "w2": []}}}
+VARIANTS = {"edge-cases/x": {"two": {"w1": ["R0|a"]}, "three": {"w2": []}}}
 SHAPES = {"derivational-rule/subrule/RequiredEnvironments", "check/mpr-feature-groups"}
 
 
@@ -133,6 +133,47 @@ class VariantAndShapes(unittest.TestCase):
         self.assertTrue(self.check(doc(CASE_ROW + "    variant: two\n")), "a case row has no variant")
         self.assertTrue(self.check(doc(WORD_ROW + "    variant: default\n")), "default is the unkeyed run")
         self.assertTrue(self.check(doc(WORD_ROW + "    variant: Two\n")))
+
+    def test_missing_variant_row_when_variant_matches_base_is_flagged(self):
+        cases = {"edge-cases/x": {"w1": ["R1|b[ae]t"], "w2": []}}
+        variants = {"edge-cases/x": {"v1": {"w1": ["R1|b[ea]t"], "w2": []}}}
+        w1 = WORD_ROW.replace("R0|a", "R1|bat")
+        w2 = WORD_ROW.replace("w1", "w2")
+        tmp, path = write(doc(w1, w2))
+        with tmp:
+            found = exceptions.problems(path, cases, variants, SHAPES)
+        self.assertEqual(len(found), 2)
+        for word in ("'w1'", "'w2'"):
+            self.assertTrue(
+                any("edge-cases/x" in p and word in p and "'v1'" in p and "sillsdev/machine#2" in p for p in found),
+                found,
+            )
+
+    def test_present_variant_row_when_variant_matches_base_passes(self):
+        cases = {"edge-cases/x": {"w1": ["R1|x"]}}
+        variants = {"edge-cases/x": {"v1": {"w1": ["R1|x"]}}}
+        var_row = WORD_ROW + "    variant: v1\n"
+        tmp, path = write(doc(WORD_ROW, var_row))
+        with tmp:
+            self.assertEqual(exceptions.problems(path, cases, variants, SHAPES), [])
+        tmp, path = write(doc(var_row, WORD_ROW))
+        with tmp:
+            self.assertEqual(exceptions.problems(path, cases, variants, SHAPES), [])
+
+    def test_variant_output_differing_from_base_needs_no_variant_row(self):
+        cases = {"edge-cases/x": {"w1": []}}
+        variants = {"edge-cases/x": {"v1": {"w1": ["R0|a"]}}}
+        tmp, path = write(doc(WORD_ROW))
+        with tmp:
+            self.assertEqual(exceptions.problems(path, cases, variants, SHAPES), [])
+
+    def test_machine_679_is_exempt_from_missing_variant_row(self):
+        cases = {"edge-cases/x": {"w1": ["R1|x"]}}
+        variants = {"edge-cases/x": {"v1": {"w1": ["R1|x"]}}}
+        row = WORD_ROW.replace("sillsdev/machine#2", "sillsdev/machine#679")
+        tmp, path = write(doc(row))
+        with tmp:
+            self.assertEqual(exceptions.problems(path, cases, variants, SHAPES), [])
 
     def test_shapes_name_census_rows_or_named_checks_on_a_whole_case_loader_row(self):
         listed = CASE_ROW + "    shapes:\n    - derivational-rule/subrule/RequiredEnvironments\n    - check/mpr-feature-groups\n"
