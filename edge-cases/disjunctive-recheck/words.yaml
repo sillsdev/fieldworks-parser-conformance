@@ -305,7 +305,7 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: ôóòõ
-    note: '[cell dup] negative control: allomorph 0 holds here and the two environment sets differ (s,t against s), so allomorph 1 is blocked. Zero parses.'
+    note: '[cell dup] negative control in the reference: allomorph 0 holds here and the two environment sets differ ({õ, ö} against {õ}), so the reference blocks allomorph 1. Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share / _ õ, so the intended answer is one parse.'
     expect_fail: true
     blocked_by:
       - ruleS_dup
@@ -328,7 +328,7 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: úøúα
-    note: '[cell me] Negative control, roots: eOver allomorph 0 lists {s,t}, allomorph 1 lists {t,u}. The sets overlap but differ; before -t allomorph 0 holds, so allomorph 1 is blocked.'
+    note: '[cell me] Negative control in the reference, roots: eOver allomorph 0 lists {c,α}, allomorph 1 lists {α,β}. The sets overlap but differ; before -α the reference lets allomorph 0 block allomorph 1. Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share / _ α, so the intended answer is one parse.'
     expect_fail: true
     blocked_by:
       - ruleT_me
@@ -392,7 +392,7 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation
   - word: κøδη
-    note: '[cell me] Environment order inside a form, left context: same sets as ιøδη (A {g,d}, B {d,e}) but form A lists d first (A-d A-g B-d B-e). A-g now sits between A-d and B-d, so B-d is blocked after a d-final stem.'
+    note: '[cell me] Environment order inside a form, left context: same sets as ιøδη (A {γ,δ}, B {δ,ε}) but form A lists δ first (A-δ A-γ B-δ B-ε). A-γ now sits between A-δ and B-δ; lrAd_me has no RequiredEnvironments and does not free-fluctuate with lrAg_me, so SynthesisAffixProcessRule.cs:234-242 stops before trying B-δ (and Allomorph.IsWordValid would likewise reject it). Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share after δ, so the intended answer is one parse.'
     expect_fail: true
     blocked_by:
       - rLOr_me
