@@ -1,10 +1,10 @@
 # archiphoneme-environment-surface-input
 
-Pins how an allomorph environment reads a segment an archiphoneme rule filled in: the labial left environment of a root holds only where the filled segment is labial. Five further cells pin environments that can match nothing, and a rule that widens two vowels of one word.
+Pins how an allomorph environment reads a segment an archiphoneme rule filled in: the labial left environment of a root holds only where the filled segment is labial. Five further cells pin environments that can match nothing, and a rule that widens two vowels of one word. A last cell pins a harmony rule over a vowel the rule's feature was never set on.
 
 ## Cells
 
-This test case holds 8 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the other six are under Environment cells. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol for each of the first two cells and one, `cell_environment`, shared by the other six, and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
+This test case holds 9 cells in one grammar. The first two were folded under fpc#177 and are in the table below; the next six are under Environment cells; the ninth is under Unfilled variable cell. The survivor keeps its id; the other id is in `docs/renames.tsv`. Cell `base` (the survivor) keeps its letters, ids and rule ids; the absorbed cell spells its segments with letters no other cell uses and carries `_<cell>` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label. The grammar declares a shared symbolic feature `cell` with one symbol for each of the first two cells and one, `cell_environment`, shared by the other six, and every segment and feature class carries its cell's value, because an unspecified feature matches anything.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -12,6 +12,20 @@ This test case holds 8 cells in one grammar. The first two were folded under fpc
 | `multisymbol` | `edge-cases/multisymbol-environment-containment` | a rule rewrites N as the natural class {m n}; the output's place is labial and coronal, so a root needing a labial segment on its left fails (containment, not overlap; sillsdev/PanGloss#634) | `N`→`H`, `a`→`b`, `k`→`d`, `m`→`f`, `n`→`g`, `p`→`h`, `t`→`j` |
 
 Replay: every source word, mapped by its cell's letters and ids, returns the reference's result unchanged. Detection: every source word and behaviour label is kept (3 + 3 words).
+
+## Unfilled variable cell (sillsdev/machine#746)
+
+Cell `unfilled-variable`: `prHarm` gives the suffix vowel `O` of `FO` the backness of the vowel before it (an alpha variable). `O` has no backness of its own. The reference unifies the rule's output into the segment with the variable still unfilled, so the vowel stays unspecified: `BCADF[AE]`. `prLoan` (one vowel surfaces back) makes analysis leave backness open, and synthesis then accepts either vowel. All six words are reference defects in `status.yaml`; PanGloss gives the intended answers.
+
+Admission (rung 3): this grammar already pins how a rule fills an underspecified segment, and every earlier word replays unchanged. Its letters `B C D F A E U O` are used by no other cell.
+
+| Detector | Control |
+|---|---|
+| `BCADFE`, `BCEDFA`, `CBADFA` (vowel against harmony) | `BCADFA`, `BCEDFE` (vowel with harmony), `CBADFE` (`prLoan` applies after `prHarm`) |
+
+Mutation: giving `O` a backness value of its own (the control grammar the intended answers come from) turns `BCADFE`, `BCEDFA` and `CBADFA` into no parse and spells the other three vowels in full. Removing `prLoan` turns all but `BCADFA` and `BCEDFE` into no parse. Checked with the reference.
+
+Producibility: an alpha variable in a rewrite rule is a feature constraint on its natural classes (`HCLoader.cs` `LoadRewriteRule`); a phoneme may leave a feature unset.
 
 ## Folded from
 

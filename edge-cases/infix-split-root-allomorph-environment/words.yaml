@@ -27,6 +27,7 @@
 # was closed unmerged), so it rejects the one word where it holds, and status.yaml records the intended parse.
 # Cell selfcompound (graduated from the same branch): a root whose only allomorph has the Require environment `/ _ #` (HCLoader.LoadRootAllomorph, HCLoader.cs:858-880) and a compounding rule
 # that joins two roots. Both copies of a root compounded with itself carry one MorphemeId, and each copy is tested around itself. The reference and #631 agree on every word.
+# Cell redup: root ķőţā with `/ _ #`; a reduplicating infix outputs C V ļ V rest, so the root is the pieces C V and the rest. The reference tests each piece (sillsdev/machine#630, open); status.yaml records the intended parse.
 language: InfixSplitRootAllomorphEnvironment
 inspired_by:
   - synthetic allomorph environment and infixation probe (not modeling any real language)
@@ -300,3 +301,29 @@ words:
           - crJoin_selfcompound
     exercises:
       - CompoundingRule
+  - word: ķőļőţā
+    note: '[cell redup] Detector: reduplication copies the root vowel after an inserted l, which splits the root ķőţā. Its only allomorph requires word end on the right. The reference tests each piece and rejects the first; around the whole root the environment holds.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ķőļőţāţ
+    note: '[cell redup] Control: a suffix follows, so the root is not word-final around its whole span either.'
+    expect_fail: true
+    exercises:
+      - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ţāļāķő
+    note: '[cell redup] Control: the same reduplication on a root with no environment.'
+    parses:
+      - signature: FREE_redup+RED_redup|ţāļāķő
+        rules:
+          - mrRedup_redup
+        exercises:
+          - 'AffixProcessRule: reduplication (ReduplicationHint)'
+  - word: ţāķőţ
+    note: '[cell redup] Control: the suffix that ķőļőţāţ carries, on the root with no environment.'
+    parses:
+      - signature: FREE_redup+SFX_redup|ţāķőţ
+        rules:
+          - mrSuffix_redup
+        exercises:
+          - 'AffixProcessRule: prefix/suffix/circumfix/infix'
