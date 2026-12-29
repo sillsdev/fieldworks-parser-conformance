@@ -6,7 +6,9 @@ sources: ["https://github.com/sillsdev/motif/issues/362", "FieldWorks HCLoader.L
 requires: []
 words:
   - word: kaun
-    note: The null tense allomorph (after n) and the zero relative marker both fill their required slots, so the bare stem parses with two null morphs.
+    note: >-
+      Zero affixes: after a root ending in n the past has a silent form, and the relative marker is silent too. Both
+      fill required slots of the template, so the bare root kaun parses with two zero morphemes.
     provenance: "https://github.com/sillsdev/motif/issues/362"
     parses:
       - signature: "KAUN+PST+REL|kaun+?[(^0)(*0)(&0)∅]?+?[(^0)(*0)(&0)∅]?"
@@ -36,7 +38,9 @@ words:
     exercises:
       - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
   - word: kat0
-    note: Neither tense allomorph adds a literal 0 after t, so this word does not parse either.
+    note: >-
+      A zero affix adds nothing to the spelling. No form of the past adds the character 0 after t, so this is not a
+      word.
     provenance: "https://github.com/sillsdev/motif/issues/362"
     expect_fail: true
     blocked_by: [mrPst, mrRel]

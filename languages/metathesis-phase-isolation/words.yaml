@@ -78,9 +78,8 @@ words:
 
   - word: nui
     note: >-
-      NIU ("coconut", posSimpleMeta) underlying "niu" -- mrSimpleMeta swaps the adjacent i-then-u to
-      u-then-i (leftSwitch=u, rightSwitch=i), the metathesis/simple_rule mechanism. Obligatory, so
-      the underlying "niu" never itself surfaces (see next word).
+      Two sounds change places: the root niu comes out as nui, because a swap rule exchanges i and u when they stand
+      next to each other. The swap is obligatory.
     provenance: "MetathesisRuleTests.SimpleRule"
     parses:
       - signature: "NIU|nui"
@@ -90,7 +89,8 @@ words:
           - "MetathesisRule"
 
   - word: niu
-    note: The raw, un-metathesized underlying shape -- mrSimpleMeta is obligatory wherever an i-then-u adjacency holds, so this surface form can never be a valid analysis (mirrors v1 simple_rule's own negative row).
+    note: >-
+      The unswapped root is not a word, because the swap of i and u always applies where they meet in that order.
     expect_fail: true
     blocked_by: [mrSimpleMeta]
     exercises:
@@ -155,7 +155,8 @@ words:
       - "MetathesisRule"
 
   - word: keadilan
-    note: ADIL ("just", posCircum) + NMLZ -- ke-...-an nominalizer wraps the stem, "ke"+"adil"+"an" = "keadilan".
+    note: >-
+      A circumfix: one affix puts ke- before the stem adil and -an after it.
     provenance: "W9.1 probe, AffixProcessRuleTests.CircumfixRules"
     parses:
       - signature: "NMLZ+ADIL|keadilan"
@@ -208,9 +209,8 @@ words:
 
   - word: hasaasa
     note: >-
-      HASA with full reduplication: "hasa"+"hasa" = "hasahasa", then prHDel deletes the SECOND copy's
-      "h", which now stands between vowels. The first copy keeps its word-initial "h", so the two
-      surface copies differ in length ("hasa" vs "asa").
+      The whole stem is copied, and a sound rule then changes the copy: hasa doubles to hasahasa, and the second h, now
+      between a vowel and a, is dropped. The first h stays, so the two copies no longer look alike.
     parses:
       - signature: "RDPL+HASA|hasaasa"
         gloss: RED.FULL-carry
@@ -219,7 +219,9 @@ words:
       - "AffixProcessRule: reduplication (ReduplicationHint)"
 
   - word: hasahasa
-    note: The un-deleted fully reduplicated shape. prHDel is obligatory between vowels, so synthesis of RDPL+HASA always yields "hasaasa" and this surface has no analysis.
+    note: >-
+      The copy without the sound change is not a word. Dropping h between a vowel and a is obligatory, so the doubled
+      stem always comes out as hasaasa.
     expect_fail: true
     blocked_by: [prHDel]
     exercises:
@@ -272,9 +274,7 @@ words:
 
   - word: pur
     note: >-
-      PURE ("finish", posTrunc) + INCP -- subtractive truncation deletes the literal final "e"
-      (a subtractive incomplete-phase / subtractive-perfective typological pattern, cited in
-      provenance), "pure" -> "pur".
+      An affix that takes a sound away: it removes the final e of the stem, so pure becomes pur. The affix adds nothing.
     provenance: "W9.1 probe, AffixProcessRuleTests.TruncateRules"
     parses:
       - signature: "PURE+INCP|pur"

@@ -10,7 +10,9 @@ requires:
   - phonology
 words:
   - word: mpa
-    note: '[cell base] Control. Rule prM fills the archiphoneme N of the prefix N- with m before p, and the root pa, which needs a labial segment on its left, finds it.'
+    note: >-
+      [cell base] Control. A nasal that takes its form from the next sound: the prefix is written N, a sound not yet
+      specified, and a rule makes it m before p. The root pa may only follow a labial sound, and m is one.
     parses:
       - signature: N+PA|[mN][ap][kapt]
         gloss: N-pa
@@ -20,7 +22,8 @@ words:
         exercises:
           - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision'
   - word: nta
-    note: '[cell base] Control. Rule prN fills N with n before t, which is not labial, so the root ta cannot follow.'
+    note: >-
+      [cell base] Control. Before t the prefix N becomes n, which is not labial, so the root ta cannot follow it.
     expect_fail: true
     blocked_by:
       - prN

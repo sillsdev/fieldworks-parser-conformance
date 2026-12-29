@@ -20,7 +20,8 @@ words:
 
   - word: sagds
     note: >-
-      Control: the enclitic is a clitic by stratum name and may follow the final template.
+      Control: a clitic may follow a fully inflected word. The past suffix -d completes the template, and the enclitic
+      -s is added after it. It counts as a clitic because its stratum is named Clitics.
     parses:
       - signature: "SAG+PAST+ENC|sagds"
         rules: [mrPast, mrEnc]
@@ -28,8 +29,8 @@ words:
 
   - word: sagdk
     note: >-
-      mrDeriv is non-clitic and non-partial, so NonPartialRuleProhibitedAfterFinalTemplate refuses
-      it after the final template.
+      An ordinary affix cannot follow the completed template. The suffix -k is neither a clitic nor a partial rule, so
+      the parser refuses it there (NonPartialRuleProhibitedAfterFinalTemplate).
     expect_fail: true
     blocked_by: [mrDeriv]
     exercises: ["Clitic rules (Clitics stratum) after a final template"]

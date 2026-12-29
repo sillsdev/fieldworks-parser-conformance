@@ -9,7 +9,10 @@ requires:
   - phonology
 words:
   - word: kain
-    note: '[cell category] The rule fires on the verb: the verb root kaun has u between a and n, and the rule''s one right-hand side requires Verb, so the surface form is kain. The noun root kaun has the same segments but is not a verb, so the rule does not undo into it: kain has this one parse only.'
+    note: >-
+      [cell category] A sound rule limited to verbs: u becomes i between a and n, so the verb root kaun comes out as
+      kain. A noun root with the same sounds is not a verb, so the rule is not undone for it, and kain has only the verb
+      analysis.
     parses:
       - signature: KAUN_V|kain
         rules:
@@ -39,7 +42,9 @@ words:
     exercises:
       - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'
   - word: kiin
-    note: '[cell category] The rule''s output i is not an underlying vowel of any entry, so a surface form with no root of that shape has no parse.'
+    note: >-
+      [cell category] No root is spelled kiin, and the rule only turns u into i between a and n, so there is no
+      analysis.
     expect_fail: true
     exercises:
       - 'RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level'

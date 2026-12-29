@@ -192,9 +192,8 @@ words:
 
   - word: tag
     note: >-
-      TAK ("pull", posN) bare root, whose non-initial "k" prGradation weakens to "g" in synthesis: the surface form an
-      obligatory rule leaves, the parse the next word is measured against. Delete prGradation from the grammar and this
-      word loses its parse (the rule is what unapplies "g" back to "k"), while "tak" gains one.
+      A sound change that always happens: the root tak comes out as tag, because k becomes g unless it starts the word.
+      The analysis has to undo g back to k. If the rule is deleted from the grammar, tag no longer parses and tak does.
     parses:
       - signature: "TAK|tag"
         gloss: pull
@@ -204,11 +203,9 @@ words:
 
   - word: tak
     note: >-
-      The detecting word for the gained-word truth (fpc#115): TAK's bare form as the lexicon spells it. prGradation is
-      obligatory (FieldWorks has no optional phonological rule), so synthesis weakens the "k" to "g" and the surface
-      check (Morpher.IsMatch) rejects "tak": no parse. Mutation: with prGradation deleted from the grammar (and from the
-      stratum's phonologicalRules) "tak" gains the parse TAK|tak and "tag" loses its own. This is the reference's
-      answer for a form the rule would have changed; PanGloss's screen marks such a word `maybe` for the rule.
+      The dictionary spelling of the root is not itself a word. The rule changing k to g is obligatory (FieldWorks has
+      no optional sound rules), so building the word always gives tag. If the rule is deleted, tak parses as TAK and tag
+      does not. PanGloss's screen marks a word like this `maybe` for the rule (fpc#115).
     expect_fail: true
     blocked_by: [prGradation]
     exercises:
@@ -227,7 +224,9 @@ words:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
 
   - word: guan
-    note: GAN infixed with the intensive marker "-u-" after the first segment -- the discontinuous-morph positive/success control (no RequiredEnvironments at all, always succeeds), paired with etemig/esalig's negative circumfix demonstration below.
+    note: >-
+      An infix: the intensive -u- goes inside the root gan, after its first sound, giving g-u-an. The infix has no
+      condition on where it may apply.
     parses:
       - signature: "GAN+INTS|guan"
         gloss: roam-INTS
@@ -342,10 +341,9 @@ words:
 
   - word: satun
     note: >-
-      SAT + mrAlphaSuf ("-in" underlyingly) -- the root's own last vowel "a" is back, so
-      prAlphaHighHarmony's alpha variable captures back+ from the LeftEnvironment and imposes it on
-      the suffix's high vowel, turning "i" into "u". Previously zero coverage in the whole suite:
-      no other grammar declares a PhonologicalRule's own VariableFeatures/AlphaVariables at all.
+      A vowel copies a feature from the vowel before it: the suffix -in comes out as -un after sat, because its high
+      vowel takes the backness of the last vowel of the root. After a front vowel, as in setin, it stays i. The rule
+      uses its own alpha variables.
     provenance: "G5 coverage sweep, VariableFeature/AlphaVariables (prAlphaHighHarmony)"
     parses:
       - signature: "SAT+ALPHA|satun"
@@ -422,9 +420,9 @@ words:
 
   - word: kele
     note: >-
-      Detector (fpc#108). KEL ("bend") + PRES: kel+le is a geminate ll before the vowel e, and prDegemination
-      (l -> 0 / l _ V, the alpha variables for place and voice shared by Input and left context) deletes the second l
-      before prEpenthesis can split the pair. Analysis restores a copy of the identical left consonant.
+      A doubled consonant is reduced: kel plus the present -le would give kelle, and a rule deletes the second l because
+      it agrees in place and voice with the consonant before it and a vowel follows. This happens before the rule that
+      would insert i between two consonants. Analysis restores a copy of the consonant on the left (fpc#108).
     provenance: "fpc#108, SME R14 consonant gradation"
     parses:
       - signature: "KEL+PRES|kele"
@@ -447,9 +445,8 @@ words:
 
   - word: semite
     note: >-
-      Negative, voice-only near miss. SEMIT + PAST is t+d: same place, different voice, so the alpha variable for voice
-      does not match and the d is not deleted. An analysis that restored any dental, or ignored the voice variable,
-      would accept this surface form; semitide is the only parse of SEMIT+PAST.
+      Near miss: the consonants must agree in voice as well as place. In semit plus the past -de, t and d differ in
+      voice, so d is not deleted, and semitide is the only word for this combination.
     expect_fail: true
     blocked_by: [prDegemination]
     provenance: "fpc#108"
@@ -487,9 +484,8 @@ words:
 
   - word: buta
     note: >-
-      Optional group present. BU + -ta puts "t" then "a" after the root: the group takes the "t" and the vowel
-      class takes "a", so the environment is met. An engine that read the group as absent only would reject it,
-      because "t" is not a vowel.
+      A condition that looks past an optional sound: the root bu is used only before a vowel, with an optional t in
+      between. Here the suffix -ta supplies the t and then the vowel.
     provenance: "fpc#194"
     parses:
       - signature: "BU+QT|buta"
@@ -500,9 +496,8 @@ words:
 
   - word: busa
     note: >-
-      Near miss. BU + -sa puts "s" then "a" after the root. "s" is not in the group and is not a vowel, so the
-      environment is not met whichever way the group is read. An engine that let the group stand for any consonant
-      would parse it.
+      Near miss: with the suffix -sa, an s stands between bu and the vowel. s is neither the optional t nor a vowel, so
+      this is not a word.
     expect_fail: true
     blocked_by: [mrQSSuf]
     provenance: "fpc#194"
