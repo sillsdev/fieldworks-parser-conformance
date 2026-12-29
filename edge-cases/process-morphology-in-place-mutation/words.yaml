@@ -1,12 +1,12 @@
-# Oracle: pangloss (`pg_parse::Morpher`, driven directly via a temporary probe test -- see
-# STAGING.md's "Verification" section), NOT the C# founding oracle. Signatures below are
-# transcribed verbatim from that run, not hand-derived.
+# Cell ablaut was first taken from a PanGloss run; every result replays in the C# reference.
+# Cell voicing is from the C# reference.
 
 language: ProcessMorphologyInPlaceMutation
 inspired_by: ["synthetic ablaut/mutation-as-sole-exponent probe (not modeling any real language)"]
 sources:
   - "rust/crates/pg-foma/src/capability.rs, CharacteristicKind::ProcessMorphology's own doc and ABLAUT_PROCESS_XML unit fixture"
-requires: []
+requires:
+  - phonology
 words:
   - word: i
     note: The mutable root, bare -- no tense feature assigned, mrAblaut has nothing to apply to (it requires the target segment itself, not the whole word, and this IS the whole word already in the right shape only if mrAblaut fired, which it hasn't).
@@ -49,3 +49,35 @@ words:
         exercises: []
     exercises:
       - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: dpo
+    note: "[cell voicing] Detector. The prefix d- makes the root's first consonant voiceless, and prDevoice (b > p) leaves voice open on a surface p. The reference generates dpo from M+po and cannot parse it: undoing the modification narrows the open voice to voiced, which root po does not have."
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: dbo
+    note: "[cell voicing] Control. b > p leaves no surface b, so dbo has no parse; a parser that accepts b for the root's p gives M+po."
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: dpe
+    note: "[cell voicing] Control. The same prefix on the b-initial root be, which the voiced reading of the narrowed node finds."
+    parses:
+      - signature: "M_voice+BE_voice|dpe"
+        rules: [mrPrefix_voice]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: pe
+    note: "[cell voicing] Control. The bare root be: b > p turns its b into p."
+    parses:
+      - signature: "BE_voice|pe"
+        rules: [prDevoice_voice]
+        exercises:
+          - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"

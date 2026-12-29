@@ -5,11 +5,14 @@
     <Name>ProcessMorphologyInPlaceMutation</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="posRoot"><Name>root</Name></PartOfSpeech>
+      <PartOfSpeech id="posRoot_voice"><Name>root_voice</Name></PartOfSpeech>
     </PartsOfSpeech>
-    <!-- requires: [] - zero PhonologicalRule/MetathesisRule elements; the one changing construct
+    <!-- Two cells that share no segment (the `cell` feature). Cell voicing: a prefix that devoices the
+         root's first consonant (mrPrefix_voice) under a rule b > p (prDevoice_voice). Cell ablaut, the
+         text below: no PhonologicalRule or MetathesisRule applies to it; the one changing construct
          here (mrAblaut's ModifyFromInput, tense realized purely by mutating the root's own segment,
          no affix at all) is MorphologicalRule/RootAllomorph machinery. A PhonologicalFeatureSystem is
-         still declared, fully specified (every segment a unique symbol), because self-check's
+         still declared, specified for featId (every ablaut segment a unique symbol), because self-check's
          analysis-direction reversal and Shape.ToRegexString's rendering both require the mutated
          segment's target and output to be a FeatureNaturalClass over a fully-specified system, same
          reasoning as languages/fusional-realizational-morphology's (since removed) own mrAblaut section.
@@ -32,6 +35,11 @@
           <Symbol id="fI">i</Symbol><Symbol id="fA">a</Symbol><Symbol id="fU">u</Symbol>
         </Symbols>
       </SymbolicFeature>
+      <SymbolicFeature id="cell"><Name>cell</Name><Symbols><Symbol id="cellAblaut">ablaut</Symbol><Symbol id="cellVoice">voicing</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="kind"><Name>kind</Name><Symbols><Symbol id="cons">cons</Symbol><Symbol id="vow">vow</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="voice"><Name>voice</Name><Symbols><Symbol id="vd">vd</Symbol><Symbol id="vl">vl</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="place"><Name>place</Name><Symbols><Symbol id="lab">lab</Symbol><Symbol id="cor">cor</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="height"><Name>height</Name><Symbols><Symbol id="mid">mid</Symbol><Symbol id="high">high</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <HeadFeatures>
       <SymbolicFeature id="featTense"><Name>tense</Name><Symbols><Symbol id="symPast">past</Symbol></Symbols></SymbolicFeature>
@@ -39,18 +47,33 @@
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
       <SegmentDefinitions>
-        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featId" symbolValues="fI" /></SegmentDefinition>
-        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="fA" /></SegmentDefinition>
-        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featId" symbolValues="fU" /></SegmentDefinition>
+        <SegmentDefinition id="ci"><Representations><Representation>i</Representation></Representations><FeatureValue feature="featId" symbolValues="fI" /><FeatureValue feature="cell" symbolValues="cellAblaut" /></SegmentDefinition>
+        <SegmentDefinition id="ca"><Representations><Representation>a</Representation></Representations><FeatureValue feature="featId" symbolValues="fA" /><FeatureValue feature="cell" symbolValues="cellAblaut" /></SegmentDefinition>
+        <SegmentDefinition id="cu"><Representations><Representation>u</Representation></Representations><FeatureValue feature="featId" symbolValues="fU" /><FeatureValue feature="cell" symbolValues="cellAblaut" /></SegmentDefinition>
+        <SegmentDefinition id="cp"><Representations><Representation>p</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="voice" symbolValues="vl" /><FeatureValue feature="place" symbolValues="lab" /></SegmentDefinition>
+        <SegmentDefinition id="cb"><Representations><Representation>b</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="voice" symbolValues="vd" /><FeatureValue feature="place" symbolValues="lab" /></SegmentDefinition>
+        <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="voice" symbolValues="vd" /><FeatureValue feature="place" symbolValues="cor" /></SegmentDefinition>
+        <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="height" symbolValues="mid" /></SegmentDefinition>
+        <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="height" symbolValues="high" /></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <!-- mrAblaut's target ("i") and output ("a"). -->
-      <FeatureNaturalClass id="ncAblautI"><Name>AblautI</Name><FeatureValue feature="featId" symbolValues="fI" /></FeatureNaturalClass>
-      <FeatureNaturalClass id="ncAblautA"><Name>AblautA</Name><FeatureValue feature="featId" symbolValues="fA" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAblautI"><Name>AblautI</Name><FeatureValue feature="featId" symbolValues="fI" /><FeatureValue feature="cell" symbolValues="cellAblaut" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAblautA"><Name>AblautA</Name><FeatureValue feature="featId" symbolValues="fA" /><FeatureValue feature="cell" symbolValues="cellAblaut" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_voice"><Name>Any_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncCons_voice"><Name>Cons_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVls_voice"><Name>Vls_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="voice" symbolValues="vl" /></FeatureNaturalClass>
     </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prDevoice_voice">
+        <Name>bToP_voice</Name>
+        <PhoneticInput><PhoneticSequence><Segment segment="cb" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cp" /></PhoneticSequence></PhoneticOutput><Environment /></PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrAblaut">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prDevoice_voice" morphologicalRules="mrAblaut mrPrefix_voice">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <!-- No affix at all: past tense is realized purely by mutating the root segment "i" to
@@ -67,6 +90,23 @@
             </MorphologicalSubrules>
             <OutputHeadFeatures><FeatureValue feature="featTense" symbolValues="symPast" /></OutputHeadFeatures>
             <MorphemeId>ABLAUT</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPrefix_voice" requiredPartsOfSpeech="posRoot_voice" outputPartOfSpeech="posRoot_voice">
+            <Name>prefix_voice</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPrefix_voice">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_voice"><SimpleContext naturalClass="ncCons_voice" /></PhoneticSequence>
+                  <PhoneticSequence id="rest_voice"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_voice" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments characterDefinitionTable="t1"><PhoneticShape>d</PhoneticShape></InsertSegments>
+                  <ModifyFromInput index="first_voice"><SimpleContext naturalClass="ncVls_voice" /></ModifyFromInput>
+                  <CopyFromInput index="rest_voice" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>M_voice</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
@@ -96,6 +136,16 @@
             <Allomorphs><Allomorph id="aU"><PhoneticShape>u</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>UROOT</MorphemeId>
             <Gloss>u-root</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e_po" partOfSpeech="posRoot_voice">
+            <Allomorphs><Allomorph id="a_po"><PhoneticShape>po</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>PO_voice</MorphemeId>
+            <Gloss>PO_voice</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="e_be" partOfSpeech="posRoot_voice">
+            <Allomorphs><Allomorph id="a_be"><PhoneticShape>be</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BE_voice</MorphemeId>
+            <Gloss>BE_voice</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>

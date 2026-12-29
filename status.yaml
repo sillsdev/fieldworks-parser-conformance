@@ -1849,3 +1849,11 @@ exceptions:
     affects: engine
     reason: "Cell rbnear (the class {d, t}: d and t are both defined before the 63rd). The reference gives no parse: RewriteRuleSpec.MatchSubrule keeps only the first left-environment match, which binds alpha from the restored t, and never tries d when b rejects it. Intended is what tools/generation-truth --roundtrip --del-reapps 0 generates from the finished grammar at reference.commit f444ec0d, where it prints this reading as MISSING."
     intended: "ADOB_rbnear|ადუბ"
+  - case: edge-cases/process-morphology-in-place-mutation
+    word: "dpo"
+    kind: reference-defect
+    ref: "sillsdev/machine#747"
+    ref_type: issue
+    affects: engine
+    reason: "Cell voicing. The reference generates dpo from M+po (tools/generation-truth at f444ec0d) and gives no parse: undoing b > p leaves voice open, and undoing ModifyFromInput narrows it to voiced (FeatureStruct.Add starts a missing feature empty)."
+    intended: "M_voice+PO_voice|dpo"
