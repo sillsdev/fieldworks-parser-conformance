@@ -9,7 +9,7 @@ One suite of grammars, words, and expected parses so every FieldWorks parser eng
 | Project | Role |
 |---|---|
 | [FieldWorks](https://github.com/sillsdev/FieldWorks) | The linguists' app. It does not run the suite, though it bounds it: a grammar belongs here only if a FieldWorks project can produce it. |
-| [machine](https://github.com/sillsdev/machine) (Hermit Crab, C#) | The reference engine. Its build, named in `reference.commit`, produced every expected parse, and its CI runs the whole suite. |
+| [machine](https://github.com/sillsdev/machine) (Hermit Crab, C#) | The reference engine. Its build, named in `reference.commit`, produced every expected parse, and this repository's CI runs the whole suite against it. Running the suite in machine's own CI is [sillsdev/machine#615](https://github.com/sillsdev/machine/pull/615), not yet merged. |
 | [PanGloss](https://github.com/sillsdev/PanGloss) | A Rust parser ported from Hermit Crab. It runs the same test cases; intentional and temporary differences are listed in [PanGloss's divergences](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md). |
 | XAmple | FieldWorks's legacy item-and-arrangement parser. It does not run this suite; the 58 conformance and 6 stress grammars with no phonological features or rules are a descriptive subset only ([comparison](docs/how-it-works.md#how-xample-hermitcrab-and-pangloss-compare), [subset](docs/grammars.md#which-engines-run-which-grammars), [ADR 0004](docs/adr/0004-scope-fieldworks-producible-only.md)). |
 
