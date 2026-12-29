@@ -256,7 +256,9 @@ def computed(root: Path = ROOT) -> dict:
         texts[declined.TSV] = declined.render(found)
         texts[declined.SHAPES_TSV] = declined.render_shapes()
     if (root / features.PICKS).is_file():
-        texts[features.PAGE] = features.render(root)
+        data, found = features.build(root)
+        texts[features.PAGE] = features.markdown(data)
+        problems += found
     texts["__problems__"] = problems
     return texts
 

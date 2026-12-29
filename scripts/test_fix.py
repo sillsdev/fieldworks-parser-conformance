@@ -223,6 +223,20 @@ class MadeUpTree(unittest.TestCase):
         self.assertEqual(self.pages(), CURRENT)
 
 
+class FeaturePageProblems(unittest.TestCase):
+    def test_a_broken_pick_is_reported_and_the_page_is_not_written(self):
+        import features
+
+        built = features.build
+        with mock.patch.object(features, "build", lambda root=ROOT: (built(root)[0], ["docs/feature-picks.tsv: broken"])):
+            self.assertIn("docs/feature-picks.tsv: broken", fix.stale())
+            with mock.patch.object(Path, "write_text", side_effect=AssertionError("wrote")), mock.patch("builtins.print") as shown:
+                with self.assertRaises(SystemExit) as refused:
+                    fix.write()
+        self.assertTrue(refused.exception.code)
+        shown.assert_any_call("docs/feature-picks.tsv: broken")
+
+
 class CommandLine(unittest.TestCase):
     def test_check_fails_with_the_hint_when_something_is_stale(self):
         with mock.patch.object(fix, "stale", return_value=["README.md has stale generated content; " + fix.HINT]):

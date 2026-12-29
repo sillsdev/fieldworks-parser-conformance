@@ -326,10 +326,6 @@ def site_page(page: str, base: str) -> str:
     return "---\ntitle: What the parser can do, by example\n---\n\n" + re.sub(r"\]\((?!#|https?:)([^)\s]+)\)", absolute, page)
 
 
-def render(root: Path = ROOT) -> str:
-    return markdown(build(root)[0])
-
-
 def main(argv=()) -> int:
     data, problems = build()
     if "--json" in argv and not problems:
