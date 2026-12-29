@@ -93,7 +93,11 @@ words:
       - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
 
   - word: kytæsǿ
-    note: "[cell tone] Object marker alone. High tone on the final vowel (ø to ǿ) via ModifyFromInput is the only exponent of OBJ; there is only one high tone, so plateauing does not apply."
+    note: >-
+      [cell tone] Object is marked only by a high tone on the last vowel: kytæsø becomes kytæsǿ. No sound is added.
+
+      Object marker alone. High tone on the final vowel (ø to ǿ) via ModifyFromInput is the only exponent of OBJ; there
+      is only one high tone, so plateauing does not apply.
     parses:
       - signature: "BOOK_tone+OBJ_tone|kytæsǿ"
         rules: [mrObj_tone]
@@ -123,7 +127,12 @@ words:
       - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
 
   - word: mǿtǽsǽný
-    note: "[cell tone] Detector. Initial-high root + OBJ. ModifyFromInput raises the final vowel (y to ý), and plateauing raises both intervening low vowels (tæ, sæ to tǽ, sǽ) between ǿ and ý."
+    note: >-
+      [cell tone] The root begins with a high tone and the object marker puts another on the last vowel. The low vowels
+      between the two high tones then become high.
+
+      Detector. Initial-high root + OBJ. ModifyFromInput raises the final vowel (y to ý), and plateauing raises both
+      intervening low vowels (tæ, sæ to tǽ, sǽ) between ǿ and ý.
     parses:
       - signature: "SON_tone+OBJ_tone|mǿtǽsǽný"
         rules: [mrObj_tone, prPlat_tone]
@@ -155,7 +164,11 @@ words:
       - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
 
   - word: mǿtæsæný
-    note: "[cell tone] Control (refused). Unplateaued form of mǿtæsæny + OBJ: two low vowels stay between high ǿ and high ý, so obligatory plateauing rejects it."
+    note: >-
+      [cell tone] The spreading is obligatory, so low vowels cannot stay between two high tones.
+
+      Control (refused). Unplateaued form of mǿtæsæny + OBJ: two low vowels stay between high ǿ and high ý, so
+      obligatory plateauing rejects it.
     expect_fail: true
     exercises:
       - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"

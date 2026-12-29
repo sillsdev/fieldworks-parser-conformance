@@ -80,9 +80,11 @@ words:
 
   - word: nunaliqvuq
     note: >-
-      Derivation comes first and inflection second: the suffix -liq turns the noun nuna into a verb, and the verb ending
-      -vuq is added to that verb. The two suffixes belong to different strata, Derivation and then Inflection, so this
-      word needs the output of the earlier stratum to feed the later one.
+      The suffix -liq turns the noun nuna into a verb, and the verb ending -vuq is then added.
+
+      NUNA + DERIV + INFL -- the derivational "-liq" applies in the deep Derivation stratum (posN-> posV), then the
+      derived verb stem feeds the inflectional "-vuq" (3sg indicative) in the shallower Inflection stratum: recursion
+      across strata, the stratum-ordering headline construct.
     parses:
       - signature: "NUNA+DERIV+INFL|nunaliqvuq"
         gloss: land-VBLZ-3SG.IND
@@ -92,7 +94,10 @@ words:
 
   - word: nunavuq
     note: >-
-      The verb ending -vuq cannot go straight on the noun nuna. Nothing has made it a verb, so there is no analysis.
+      The verb ending cannot go straight on the noun.
+
+      INFL attempted directly on the bare noun "nuna" -- mrInfl requires a posV stem, but nothing verbalized "nuna"
+      (posN), so inflection can never attach. Zero parses (inflection presupposes the derivation stratum ran).
     expect_fail: true
     blocked_by: [mrInfl]
     exercises:
@@ -136,7 +141,11 @@ words:
       - "Boundary markers (CharacterDefinitionTable)"
 
   - word: pitat
-    note: TAT's verb reading (TATV, posV1) with the pi- prefix, standalone (no compounding) -- proves mrPrefixPi1 works in isolation, so akupitat's rejection below is specifically the non-head-must-be-a-root constraint.
+    note: >-
+      The prefix pi- is added before the verb tat.
+
+      TAT's verb reading (TATV, posV1) with the pi- prefix, standalone (no compounding) -- proves mrPrefixPi1 works in
+      isolation, so akupitat's rejection below is specifically the non-head-must-be-a-root constraint.
     parses:
       - signature: "PIPFX1+TATV|pitat"
         gloss: PFX-tie
@@ -220,11 +229,17 @@ words:
 
   - word: takuvuq
     note: >-
-      Guessing an unknown root: taku is not in the dictionary, and with guessing switched on the parser proposes it as a
-      verb root and takes off the ending -vuq. It also offers the whole word as a bare root. A guessed root is written
-      in the signature as the guessed letters. Each of the two analyses is listed twice, because the parser reaches it
-      at more than one stratum (PROTOCOL.md section 3). Self-check only: the batch command cannot guess, so this word is
-      left out in adapter mode.
+      taku is not in the dictionary. With guessing switched on, the parser proposes it as a verb root before the ending
+      -vuq, and also offers the whole word as a root.
+
+      Guesser/LexicalGuess: "taku" (see) is deliberately absent from the lexicon, so a normal parse finds nothing; with
+      root-guessing on, the "[Any]*" lexical pattern guesses a posV root, which the inflection "-vuq" then attaches to.
+      Two distinct guesses per PROTOCOL.md's pinned rendering ("taku"+INFL, and the whole surface as a bare unaffixed
+      root); a guessed root's morph-chain component is the literal guessed substring itself, with no distinguishing
+      marker. Each distinct guess appears TWICE because this three-stratum grammar's analysis reaches the same guessable
+      shape at more than one stratum level (the guesser runs per analysis candidate, and the signature multiset does not
+      dedupe -- PROTOCOL.md section 3), so the honest multiset is 2x2. Self-check only -- BatchCommand cannot guess, see
+      PROTOCOL.md; the harness omits this word from adapter-mode materialization.
     parses:
       - signature: "taku+INFL|takuvuq"
         gloss: see-3SG.IND

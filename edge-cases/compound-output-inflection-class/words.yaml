@@ -16,8 +16,10 @@ words:
       - "CompoundingRule > output inflection class gates an affix"
   - word: bagam
     note: >-
-      A compound gets its own inflection class: the compound rule puts its result in class A, so the class A suffix -m
-      can follow ba plus ga. Neither root has a class.
+      The compound ba plus ga is put in class A, so the class A suffix -m can follow it. Neither root has a class.
+
+      The compound with the suffix restricted to classA. The compound rule gives its output classA, and neither root
+      carries a class.
     parses:
       - signature: "BA+GA+SUFM|ba+?gam"
         rules: ["crN", "sufM"]
@@ -25,7 +27,10 @@ words:
       - "CompoundingRule > output inflection class gates an affix"
   - word: bagan
     note: >-
-      The suffix -n is for class B, and the compound is in class A, so there is no analysis.
+      The suffix -n is for class B.
+
+      The compound with the suffix restricted to classB. The compound's class is classA, so the suffix does not apply.
+      Zero parses.
     expect_fail: true
     exercises:
       - "CompoundingRule > output inflection class gates an affix"

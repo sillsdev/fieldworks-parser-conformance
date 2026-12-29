@@ -7,8 +7,11 @@ requires: []
 words:
   - word: kaun
     note: >-
-      Zero affixes: after a root ending in n the past has a silent form, and the relative marker is silent too. Both
-      fill required slots of the template, so the bare root kaun parses with two zero morphemes.
+      After a root ending in n the past has a silent form, and the relative marker is silent too. Both fill required
+      slots, so the bare root kaun is analysed with two zero affixes.
+
+      The null tense allomorph (after n) and the zero relative marker both fill their required slots, so the bare stem
+      parses with two null morphs.
     provenance: "https://github.com/sillsdev/motif/issues/362"
     parses:
       - signature: "KAUN+PST+REL|kaun+?[(^0)(*0)(&0)∅]?+?[(^0)(*0)(&0)∅]?"
@@ -39,8 +42,7 @@ words:
       - "AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph"
   - word: kat0
     note: >-
-      A zero affix adds nothing to the spelling. No form of the past adds the character 0 after t, so this is not a
-      word.
+      A zero affix adds nothing to the spelling, so no written 0 appears.
     provenance: "https://github.com/sillsdev/motif/issues/362"
     expect_fail: true
     blocked_by: [mrPst, mrRel]

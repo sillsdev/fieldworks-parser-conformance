@@ -67,9 +67,10 @@ words:
 
   - word: katabit
     note: >-
-      KTB + P1SG ("-t"): underlying "katab"+"t" = "katabt" has one C_C seam (b-t), obligatorily
-      broken by Simultaneous-mode epenthesis -- the raw unepenthesized concatenation never itself
-      surfaces (see "katabt" below).
+      The suffix -t after katab would leave the cluster bt. A rule puts i between the two consonants, giving katabit.
+
+      KTB + P1SG ("-t"): underlying "katab"+"t" = "katabt" has one C_C seam (b-t), obligatorily broken by
+      Simultaneous-mode epenthesis -- the raw unepenthesized concatenation never itself surfaces (see "katabt" below).
     provenance: "P13 synthetic oracle: Simultaneous epenthesis; confirmed live-oracle bug on row 0 (see README)"
     parses:
       - signature: "KTB+P1SG|katabit"
@@ -79,7 +80,11 @@ words:
       - "MorphologicalOutputAction: CopyFromInput/InsertSegments"
 
   - word: katabt
-    note: The raw, unepenthesized concatenation of katab+"-t" -- prEpenthesis is obligatory wherever its C_C environment holds, so this surface form can never itself be a valid analysis (see katabit).
+    note: >-
+      Adding the i is obligatory, so the cluster bt never appears.
+
+      The raw, unepenthesized concatenation of katab+"-t" -- prEpenthesis is obligatory wherever its C_C environment
+      holds, so this surface form can never itself be a valid analysis (see katabit).
     expect_fail: true
     blocked_by: [prEpenthesis]
     exercises:
@@ -174,16 +179,18 @@ words:
 
   - word: halaku
     note: >-
-      The plain stem halak cannot take an aspect ending. The two special stem forms between them cover every aspect, so
-      once a word has one, the plain stem is excluded.
+      Once a word has an aspect, the plain stem halak cannot be used.
+
+      HLK default allomorph + IMPF ("-u") -- once ANY aspect feature is assigned, snImpfPerf/snPerfJuss's regions
+      jointly exhaust {impf,perf,juss}, so the region-less default allomorph can never combine with an aspect suffix at
+      all.
     expect_fail: true
     exercises:
       - "Stem names"
 
   - word: hilaku
     note: >-
-      A root with a special stem for some inflections: before the imperfective -u the root for go takes the form hilak.
-      That stem form is used for imperfective or perfective aspect.
+      Before the imperfective -u the root for go takes the special form hilak.
     parses:
       - signature: "HLK+IMPF|hilaku"
         gloss: go-IMPF
@@ -297,9 +304,11 @@ words:
 
   - word: radda
     note: >-
-      RAD ("kindle", posGeminate) bare root "rada" -- prGeminate unconditionally expands its single
-      "d" into two identical segments (1 segment -> 2 segments, no Environment at all), modeling
-      gemination as spreading. The raw unexpanded "rada" can never itself surface (see rada below).
+      In one class of words a single d is doubled, so the root rada is pronounced radda.
+
+      RAD ("kindle", posGeminate) bare root "rada" -- prGeminate unconditionally expands its single "d" into two
+      identical segments (1 segment -> 2 segments, no Environment at all), modeling gemination as spreading. The raw
+      unexpanded "rada" can never itself surface (see rada below).
     provenance: "W9.2 probe, RewriteRuleTests.ExpandRules"
     parses:
       - signature: "RAD|radda"
@@ -309,7 +318,11 @@ words:
           - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: rada
-    note: The raw, un-geminated underlying shape -- prGeminate is unconditional (obligatory wherever "d" appears), so this surface form can never itself be a valid analysis.
+    note: >-
+      The doubling is obligatory, so the single d never appears.
+
+      The raw, un-geminated underlying shape -- prGeminate is unconditional (obligatory wherever "d" appears), so this
+      surface form can never itself be a valid analysis.
     expect_fail: true
     blocked_by: [prGeminate]
     exercises:
@@ -327,8 +340,10 @@ words:
 
   - word: kib
     note: >-
-      An affix that changes a vowel inside the root: the root kab becomes kib. It fills a slot of the affix template and
-      adds no sounds. FieldWorks writes such a slot affix as an affix process.
+      The only mark is a change of vowel inside the root: kab becomes kib. Nothing is added.
+
+      KAB + mrSlotMod, a slot rule whose form is an affix process (ModifyFromInput, HCLoader.LoadInflAffixProcessRule
+      lines 1025-1055 with the output actions of LoadAffixProcessAllomorph): the one low vowel of the root becomes i.
     parses:
       - signature: "KAB+SLOTMOD|kib"
         gloss: bear-SLOTMOD
@@ -338,7 +353,7 @@ words:
 
   - word: kub
     note: >-
-      The affix changes the low vowel a to i, never to u, so kub is not a word.
+      The affix changes a to i and to no other vowel.
     expect_fail: true
     exercises:
       - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"

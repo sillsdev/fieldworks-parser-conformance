@@ -284,14 +284,23 @@ words:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"
 
   - word: duii
-    note: The DUII lexical entry's own underlying shape, fed back in as a literal surface string -- it can never surface as itself, since prVowelMerge obligatorily collapses "u"+"i"+"i" to "u"+"y" (see duy below) whenever the environment matches, which it always does here.
+    note: >-
+      The merger is obligatory, so the unmerged root is not a word.
+
+      The DUII lexical entry's own underlying shape, fed back in as a literal surface string -- it can never surface as
+      itself, since prVowelMerge obligatorily collapses "u"+"i"+"i" to "u"+"y" (see duy below) whenever the environment
+      matches, which it always does here.
     expect_fail: true
     blocked_by: [prVowelMerge]
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: duy
-    note: DUII's actual surface realization -- two adjacent "i" segments preceded by "u" coalesce to the glide "y" (vowel coalescence at an agglutination-plausible seam; history row 1 provenance).
+    note: >-
+      The root duii is pronounced duy: after u, the two i sounds become the single glide y.
+
+      DUII's actual surface realization -- two adjacent "i" segments preceded by "u" coalesce to the glide "y" (vowel
+      coalescence at an agglutination-plausible seam; history row 1 provenance).
     provenance: "W9.2 probe, RewriteRuleTests.MergeRules; history row 1 (812aa48e/#403)"
     parses:
       - signature: "DUII|duy"
@@ -341,9 +350,13 @@ words:
 
   - word: satun
     note: >-
-      A vowel copies a feature from the vowel before it: the suffix -in comes out as -un after sat, because its high
-      vowel takes the backness of the last vowel of the root. After a front vowel, as in setin, it stays i. The rule
-      uses its own alpha variables.
+      The suffix -in comes out as -un after sat, because its high vowel takes the backness of the root vowel. After a
+      front vowel, as in setin, it stays i.
+
+      SAT + mrAlphaSuf ("-in" underlyingly) -- the root's own last vowel "a" is back, so prAlphaHighHarmony's alpha
+      variable captures back+ from the LeftEnvironment and imposes it on the suffix's high vowel, turning "i" into "u".
+      Previously zero coverage in the whole suite: no other grammar declares a PhonologicalRule's own
+      VariableFeatures/AlphaVariables at all.
     provenance: "G5 coverage sweep, VariableFeature/AlphaVariables (prAlphaHighHarmony)"
     parses:
       - signature: "SAT+ALPHA|satun"
@@ -420,9 +433,12 @@ words:
 
   - word: kele
     note: >-
-      A doubled consonant is reduced: kel plus the present -le would give kelle, and a rule deletes the second l because
-      it agrees in place and voice with the consonant before it and a vowel follows. This happens before the rule that
-      would insert i between two consonants. Analysis restores a copy of the consonant on the left (fpc#108).
+      The root kel plus the present -le would give kelle. A rule deletes the second l, because it matches the first in
+      place and voice and a vowel follows.
+
+      Detector (fpc#108). KEL ("bend") + PRES: kel+le is a geminate ll before the vowel e, and prDegemination (l -> 0 /
+      l _ V, the alpha variables for place and voice shared by Input and left context) deletes the second l before
+      prEpenthesis can split the pair. Analysis restores a copy of the identical left consonant.
     provenance: "fpc#108, SME R14 consonant gradation"
     parses:
       - signature: "KEL+PRES|kele"
@@ -445,8 +461,11 @@ words:
 
   - word: semite
     note: >-
-      Near miss: the consonants must agree in voice as well as place. In semit plus the past -de, t and d differ in
-      voice, so d is not deleted, and semitide is the only word for this combination.
+      In semit plus -de the t and d differ in voice, so the d stays and this shorter form is not a word.
+
+      Negative, voice-only near miss. SEMIT + PAST is t+d: same place, different voice, so the alpha variable for voice
+      does not match and the d is not deleted. An analysis that restored any dental, or ignored the voice variable,
+      would accept this surface form; semitide is the only parse of SEMIT+PAST.
     expect_fail: true
     blocked_by: [prDegemination]
     provenance: "fpc#108"

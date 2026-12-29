@@ -449,15 +449,21 @@ words:
 
   - word: andik
     note: >-
-      The bare root is not a word, because the final-vowel slot of the template is required.
+      The final vowel slot is required.
+
+      AND bare, no Final Vowel at all -- slot 3 (finalVowel) is obligatory and unfilled, so the AffixTemplate can never
+      produce this output (mirrors suffixing-vowel-harmony's kutak / suffixing-evidential-adjacency-chain's walakchik).
     expect_fail: true
     exercises:
       - "Affix template slots (obligatory/disjunctive/ordering)"
 
   - word: andikisha
     note: >-
-      Affixes fill the slots of a template in order: the root andik takes the causative -ish and then the final vowel
-      -a. The applicative slot between them is optional and left empty.
+      The root takes the causative -ish and then the final vowel -a, each in its own slot. The applicative slot between
+      them is optional and left empty.
+
+      AND + CAUS (slot 1, "-ish") + FV (slot 3, "-a") -- the optional applicative slot (slot 2) skipped, proving slot 1
+      and slot 3 compose independently of slot 2.
     provenance: "plan item 2 (wave-3), requiredPartsOfSpeech on a phonological subrule"
     parses:
       - signature: "AND+CAUS+FV|andikisha"
@@ -550,9 +556,11 @@ words:
 
   - word: kesez
     note: >-
-      KES + mrAgr ("-ez") -- KES's own AssignedHeadFeatures (featNum=sg) genuinely CONFLICTS with
-      mrAgr's RequiredHeadFeatures (featNum=pl): unification fails, so this analysis has zero parses
-      -- the real rejection dabez (above) does NOT demonstrate.
+      Without the plural the root is singular, which clashes with the ending.
+
+      KES + mrAgr ("-ez") -- KES's own AssignedHeadFeatures (featNum=sg) genuinely CONFLICTS with mrAgr's
+      RequiredHeadFeatures (featNum=pl): unification fails, so this analysis has zero parses -- the real rejection dabez
+      (above) does NOT demonstrate.
     provenance: "G5 coverage sweep, LexicalEntry.AssignedHeadFeatures"
     expect_fail: true
     blocked_by: [mrAgr]
@@ -561,10 +569,12 @@ words:
 
   - word: kesepez
     note: >-
-      KES + mrNumPl ("-ep") + mrAgr ("-ez") -- unlike kesez above, mrNumPl runs FIRST, and its own
-      OutputHeadFeatures overwrite KES's raw AssignedHeadFeatures (sg) with pl before mrAgr ever
-      reads the word's SyntacticFeatureStruct -- so the same root whose direct AGR attachment is
-      impossible (kesez) succeeds once NUMPL has run first.
+      The plural -ep makes the word plural, and only then can the agreement ending -ez follow. The singular of the root
+      kes is overridden by the plural.
+
+      KES + mrNumPl ("-ep") + mrAgr ("-ez") -- unlike kesez above, mrNumPl runs FIRST, and its own OutputHeadFeatures
+      overwrite KES's raw AssignedHeadFeatures (sg) with pl before mrAgr ever reads the word's SyntacticFeatureStruct --
+      so the same root whose direct AGR attachment is impossible (kesez) succeeds once NUMPL has run first.
     parses:
       - signature: "KES+NUMPL+AGR|kesepez"
         gloss: sing-PL-AGR
@@ -761,8 +771,10 @@ words:
 
   - word: wamwa
     note: >-
-      An affix that agrees with the root: its form -wa requires a singular word and its form -wi a plural one. The root
-      wam is singular, so -wa is used.
+      The suffix is -wa with a singular word and -wi with a plural one. wam is singular.
+
+      WAM (num=sg) + mrFormAgree. The rule has two forms, -wa requiring num=sg and -wi requiring num=pl on the subrule
+      itself (HCLoader.LoadAffixProcessAllomorphs, lines 1174-1175); -wa applies.
     parses:
       - signature: "WAM+FORMAGREE|wamwa"
         gloss: wam-FORMAGREE
@@ -772,7 +784,7 @@ words:
 
   - word: wamwi
     note: >-
-      The form -wi requires a plural word and wam is singular, so this is not a word.
+      The form -wi needs a plural word.
     expect_fail: true
     exercises:
       - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
