@@ -56,6 +56,9 @@ def case_variants() -> dict:
 
 # Checks no census row refines (the names the machine gate's `check/<name>` offences carry).
 NAMED_CHECKS = frozenset({"check/language-foot-features", "check/mpr-feature-groups"})
+# Base reference-defect refs exempt from requiring variant rows when a variant repeats the base output:
+# deletion-cells-affix `pa` at del-reapps-two/three keeps base output under #679 without variant rows.
+VARIANT_EXEMPT_REFS = frozenset({"sillsdev/machine#679"})
 SHAPES = ROOT / "fieldworks-writable-shapes.tsv"
 
 
@@ -160,6 +163,22 @@ def problems(path=STATUS, cases=None, variants=None, shapes=None) -> list:
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")
         seen.add(key)
+    for row in data["exceptions"]:
+        if (row["kind"] != "reference-defect" or "word" not in row or "variant" in row
+                or row["ref"] in VARIANT_EXEMPT_REFS or row["case"] not in cases
+                or row["word"] not in cases[row["case"]]):
+            continue
+        base_expected = [_set_classes(s) for s in cases[row["case"]][row["word"]]]
+        for variant_name, variant_words in sorted(variants.get(row["case"], {}).items()):
+            if row["word"] not in variant_words:
+                continue
+            if [_set_classes(s) for s in variant_words[row["word"]]] != base_expected:
+                continue
+            if (row["case"], row["word"], variant_name, row["ref"]) not in seen:
+                found.append(
+                    f"status.yaml: {row['case']} word {row['word']!r}: base reference-defect {row['ref']} "
+                    f"has identical expected output in variant {variant_name!r}; add a matching variant row"
+                )
     return found
 
 
