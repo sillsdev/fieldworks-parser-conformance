@@ -78,9 +78,11 @@ words:
 
   - word: nui
     note: >-
-      NIU ("coconut", posSimpleMeta) underlying "niu" -- mrSimpleMeta swaps the adjacent i-then-u to
-      u-then-i (leftSwitch=u, rightSwitch=i), the metathesis/simple_rule mechanism. Obligatory, so
-      the underlying "niu" never itself surfaces (see next word).
+      The root niu is pronounced nui: a rule swaps i and u when they stand next to each other.
+
+      NIU ("coconut", posSimpleMeta) underlying "niu" -- mrSimpleMeta swaps the adjacent i-then-u to u-then-i
+      (leftSwitch=u, rightSwitch=i), the metathesis/simple_rule mechanism. Obligatory, so the underlying "niu" never
+      itself surfaces (see next word).
     provenance: "MetathesisRuleTests.SimpleRule"
     parses:
       - signature: "NIU|nui"
@@ -90,7 +92,11 @@ words:
           - "MetathesisRule"
 
   - word: niu
-    note: The raw, un-metathesized underlying shape -- mrSimpleMeta is obligatory wherever an i-then-u adjacency holds, so this surface form can never be a valid analysis (mirrors v1 simple_rule's own negative row).
+    note: >-
+      The swap is obligatory, so the unswapped root is not a word.
+
+      The raw, un-metathesized underlying shape -- mrSimpleMeta is obligatory wherever an i-then-u adjacency holds, so
+      this surface form can never be a valid analysis (mirrors v1 simple_rule's own negative row).
     expect_fail: true
     blocked_by: [mrSimpleMeta]
     exercises:
@@ -135,7 +141,10 @@ words:
           - "AffixProcessRule: prefix/suffix/circumfix/infix"
 
   - word: sumulat
-    note: SULAT ("write", posInfix) + AV -- actor-voice -um- infixed after the first consonant, "s"+"um"+"ulat" = "sumulat".
+    note: >-
+      The affix -um- goes after the first consonant of sulat, giving s-um-ulat.
+
+      SULAT ("write", posInfix) + AV -- actor-voice -um- infixed after the first consonant, "s"+"um"+"ulat" = "sumulat".
     provenance: "W9.1 probe, AffixProcessRuleTests.InfixRules"
     parses:
       - signature: "SULAT+AV|sumulat"
@@ -155,7 +164,8 @@ words:
       - "MetathesisRule"
 
   - word: keadilan
-    note: ADIL ("just", posCircum) + NMLZ -- ke-...-an nominalizer wraps the stem, "ke"+"adil"+"an" = "keadilan".
+    note: >-
+      One affix puts ke- before the stem adil and -an after it.
     provenance: "W9.1 probe, AffixProcessRuleTests.CircumfixRules"
     parses:
       - signature: "NMLZ+ADIL|keadilan"
@@ -187,8 +197,10 @@ words:
 
   - word: tulatula
     note: >-
-      TULA with full reduplication (ReduplicationHint prefix): the whole stem is copied twice,
-      "tula"+"tula" = "tulatula".
+      The whole stem tula is copied.
+
+      TULA with full reduplication (ReduplicationHint prefix): the whole stem is copied twice, "tula"+"tula" =
+      "tulatula".
     parses:
       - signature: "RDPL+TULA|tulatula"
         gloss: RED.FULL-help
@@ -208,9 +220,12 @@ words:
 
   - word: hasaasa
     note: >-
-      HASA with full reduplication: "hasa"+"hasa" = "hasahasa", then prHDel deletes the SECOND copy's
-      "h", which now stands between vowels. The first copy keeps its word-initial "h", so the two
-      surface copies differ in length ("hasa" vs "asa").
+      The stem hasa is doubled, and the second h, now between a vowel and a, is dropped. The two copies no longer look
+      alike.
+
+      HASA with full reduplication: "hasa"+"hasa" = "hasahasa", then prHDel deletes the SECOND copy's "h", which now
+      stands between vowels. The first copy keeps its word-initial "h", so the two surface copies differ in length
+      ("hasa" vs "asa").
     parses:
       - signature: "RDPL+HASA|hasaasa"
         gloss: RED.FULL-carry
@@ -219,7 +234,11 @@ words:
       - "AffixProcessRule: reduplication (ReduplicationHint)"
 
   - word: hasahasa
-    note: The un-deleted fully reduplicated shape. prHDel is obligatory between vowels, so synthesis of RDPL+HASA always yields "hasaasa" and this surface has no analysis.
+    note: >-
+      Dropping the h is obligatory, so the plain double is not a word.
+
+      The un-deleted fully reduplicated shape. prHDel is obligatory between vowels, so synthesis of RDPL+HASA always
+      yields "hasaasa" and this surface has no analysis.
     expect_fail: true
     blocked_by: [prHDel]
     exercises:
@@ -238,9 +257,10 @@ words:
 
   - word: titula
     note: >-
-      TULA with fixed-"i" CV- reduplication: mrRedupHi copies "t" and "u" twice and overwrites the
-      reduplicant's vowel with "i" (ModifyFromInput), "t"+"i"+"t"+"u"+"la" = "titula". The copied
-      vowel pair differs by design.
+      The first consonant and vowel of tula are copied in front, and the vowel of the copy is always i.
+
+      TULA with fixed-"i" CV- reduplication: mrRedupHi copies "t" and "u" twice and overwrites the reduplicant's vowel
+      with "i" (ModifyFromInput), "t"+"i"+"t"+"u"+"la" = "titula". The copied vowel pair differs by design.
     parses:
       - signature: "RDPI+TULA|titula"
         gloss: RED.I-help
@@ -272,9 +292,10 @@ words:
 
   - word: pur
     note: >-
-      PURE ("finish", posTrunc) + INCP -- subtractive truncation deletes the literal final "e"
-      (a subtractive incomplete-phase / subtractive-perfective typological pattern, cited in
-      provenance), "pure" -> "pur".
+      The affix removes the final e of the stem and adds nothing, so pure becomes pur.
+
+      PURE ("finish", posTrunc) + INCP -- subtractive truncation deletes the literal final "e" (a subtractive
+      incomplete-phase / subtractive-perfective typological pattern, cited in provenance), "pure" -> "pur".
     provenance: "W9.1 probe, AffixProcessRuleTests.TruncateRules"
     parses:
       - signature: "PURE+INCP|pur"
@@ -295,9 +316,10 @@ words:
 
   - word: bahain
     note: >-
-      BAHA ("flood", posLnk) + LNK -- the isolated CopyFromInput/InsertSegments demo: a plain linker
-      suffix "-in" with no phonology and no infixation, so the two output actions are exercised on
-      their own, "baha"+"in" = "bahain".
+      The suffix -in is added after the root baha.
+
+      BAHA ("flood", posLnk) + LNK -- the isolated CopyFromInput/InsertSegments demo: a plain linker suffix "-in" with
+      no phonology and no infixation, so the two output actions are exercised on their own, "baha"+"in" = "bahain".
     parses:
       - signature: "BAHA+LNK|bahain"
         gloss: flood-LNK
@@ -317,10 +339,12 @@ words:
 
   - word: katibɯd
     note: >-
-      KTB ("arrange", posNonContig) + PERF -- the triconsonantal root gets an "a" inserted after C1
-      and C2 plus a trailing "ɯd" (k+a+t+a+b+ɯd = katabɯd), then prNonContig raises the "a" before the
-      voiced "b" to "i" -> "katibɯd" (the first "a", before voiceless "t", is left unchanged). The
-      noncontiguous affix + allophonic-rewrite interplay.
+      The root is three consonants, ktb. The affix fits vowels between them and adds an ending, and a sound rule then
+      changes one vowel before b.
+
+      KTB ("arrange", posNonContig) + PERF -- the triconsonantal root gets an "a" inserted after C1 and C2 plus a
+      trailing "ɯd" (k+a+t+a+b+ɯd = katabɯd), then prNonContig raises the "a" before the voiced "b" to "i" -> "katibɯd"
+      (the first "a", before voiceless "t", is left unchanged). The noncontiguous affix + allophonic-rewrite interplay.
     provenance: "W9.1 probe, AffixProcessRuleTests.NonContiguousRules"
     parses:
       - signature: "KTB+PERF|katibɯd"

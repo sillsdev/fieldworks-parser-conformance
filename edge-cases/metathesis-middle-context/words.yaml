@@ -13,8 +13,9 @@ requires: [phonology]
 words:
   - word: kita
     note: >-
-      Roots KITA and TIKA both surface as kita (TIKA by the rule, KITA unchanged). The reference gives both analyses (observed);
-      before sillsdev/machine#620 fixed #619 it gave only KITA.
+      Two sounds change places across a third: a rule swaps t and k around i, so the root tika comes out as kita. There
+      is also a root kita, so the word has both analyses (before sillsdev/machine#620 fixed #619 the reference gave only
+      KITA).
     parses:
       - signature: "KITA|kita"
         rules: [mt]
@@ -24,7 +25,7 @@ words:
         exercises: ["MetathesisRule > middle context between the switches"]
   - word: tika
     note: >-
-      Control: root TIKA always has its t and k swapped, so tika is not a word. The reference agrees.
+      Control: the swap always applies to the root tika, so tika is not a word.
     expect_fail: true
     exercises:
       - "MetathesisRule > middle context between the switches"

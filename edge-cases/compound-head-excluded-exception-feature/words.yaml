@@ -22,14 +22,17 @@ words:
         exercises:
           - "CompoundingRule > head excluded exception feature"
   - word: tabkul
-    note: "An allowed head: neither member carries mprBar, so the compound parses."
+    note: >-
+      A compound whose head is allowed: the rule refuses a head marked Bar, and the head kul is not marked.
     parses:
       - signature: "OKB+OKA|tab+?kul"
         rules: ["crNN"]
         exercises:
           - "CompoundingRule > head excluded exception feature"
   - word: tabbor
-    note: "The head BOR carries mprBar, which the head input excludes. Zero parses (an engine that ignores the exclusion parses it)."
+    note: >-
+      The head bor is marked Bar, which the compound rule refuses in a head, so there is no analysis. An engine that
+      ignores the exclusion parses it.
     expect_fail: true
     exercises:
       - "CompoundingRule > head excluded exception feature"

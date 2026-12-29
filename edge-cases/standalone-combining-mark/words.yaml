@@ -41,15 +41,17 @@ words:
 
   - word: "pá"
     note: >-
-      THE boundary case: PAH root, authored as PhoneticShape "pá" -- three char-defs'
-      worth of segments concatenated (cP "p", cA "a", cHigh U+0301 COMBINING ACUTE ACCENT as its
-      OWN standalone char-def, not folded into "a"'s own representation the way an ordinary
-      accented-letter grammar like g_dia.xml's e/i/n/o-with-diacritic authors it). cA's surface
-      text "a" sits immediately before cHigh's surface text "́" in this root's own emitted
-      lexc entry -- exactly the char-def BOUNDARY vendor/foma's apply-time tokenizer would merge
-      into one token absent `boundary_combining_run_symbols`' declaration, silently forcing
-      IDENTITY and a zero-parse. Same segmental root as "pa" plus the standalone tone-mark
-      segment; distinguished only by MorphemeId (PA vs PAH), not by any additional plain segment.
+      The high tone is a mark of its own in the alphabet, written after the letter a. The root pá and the root pa are
+      different words.
+
+      THE boundary case: PAH root, authored as PhoneticShape "pá" -- three char-defs' worth of segments concatenated
+      (cP "p", cA "a", cHigh U+0301 COMBINING ACUTE ACCENT as its OWN standalone char-def, not folded into "a"'s own
+      representation the way an ordinary accented-letter grammar like g_dia.xml's e/i/n/o-with-diacritic authors it).
+      cA's surface text "a" sits immediately before cHigh's surface text "́" in this root's own emitted lexc entry --
+      exactly the char-def BOUNDARY vendor/foma's apply-time tokenizer would merge into one token absent
+      `boundary_combining_run_symbols`' declaration, silently forcing IDENTITY and a zero-parse. Same segmental root as
+      "pa" plus the standalone tone-mark segment; distinguished only by MorphemeId (PA vs PAH), not by any additional
+      plain segment.
     parses:
       - signature: "PAH|pá"
         rules: []

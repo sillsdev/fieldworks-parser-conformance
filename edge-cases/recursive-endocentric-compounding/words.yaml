@@ -55,7 +55,8 @@ words:
       - "CompoundingRule > recursion"
 
   - word: maflisra
-    note: ROOT2(head)+ROOT3(nonhead) via one application of cr1 -- a second depth-1 positive control (different root pair, same shape as tevimafl).
+    note: >-
+      A compound of two roots, mafl and isra, made by one use of the compound rule.
     provenance: "docs/conformance/representative-typology-basis.md S1.2.1"
     parses:
       - signature: "ROOT2+ROOT3|mafl+?isra"
@@ -65,17 +66,11 @@ words:
 
   - word: tevimaflisra
     note: >-
-      THE recursive/self-feeding witness: ROOT1+ROOT2 (cr1's own first application, forming a
-      posRoot-headed compound) then re-entering cr1's own head/non-head search a SECOND time with
-      ROOT3 -- (ROOT1+ROOT2)+ROOT3, the "compound's own output PoS re-enters its own input PoS" shape.
-      cr1's multipleApplication="9" would allow it, but the word has zero analyses because the default
-      stem-count limit (MaxStemCount, 2) is a separate resource ceiling: at most one non-head may be split
-      off, so a word is de-compounded once and never recursively re-compounded. The refusal is therefore
-      attributed to that limit, not to cr1's application cap (compound-max-applications pins the cap).
-      It is the fixture's load-bearing REFUSAL pin of the current behaviour, not a design goal.
-      The refusal belongs to a morpher setting, not to a rule, so the word names no blocked_by rule. The
-      variant three-roots below raises MaxRoots to 3 and the same word parses with cr1 applied twice, which
-      cr1's cap of 9 allows (fieldworks-parser-conformance#8).
+      Three roots cannot be compounded here, although the compound rule may apply up to 9 times. The parser setting for
+      the most roots in a word is 2 by default, which allows one non-head to be split off, so a compound is never
+      compounded again. The refusal comes from that setting and not from a rule, so the word names no blocked_by rule.
+      With the setting raised to 3 (the variant three-roots) the word parses, with the rule used twice. This records
+      what the parser does now; it is not a design goal (fieldworks-parser-conformance#8).
     provenance: "stem-count limit (MaxStemCount default 2), PROTOCOL.md section 8"
     expect_fail: true
     exercises:

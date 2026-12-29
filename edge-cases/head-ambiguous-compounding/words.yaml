@@ -31,16 +31,9 @@ words:
 
   - word: dakimo
     note: >-
-      THE headedness-ambiguity witness. "dakimo" has exactly one morpheme split (DAK's lexical entry
-      is the only 3-character prefix in the lexicon, IMO's the only matching remainder; see
-      STAGING.md's "single-segmentation verification" for the explicit by-construction argument), so
-      the ONLY remaining ambiguity is which morpheme is the compound's head/root. crLeftHead
-      (head=posH=DAK, nonhead=posN=IMO, output copies head-then-nonhead) and crRightHead
-      (head=posN=IMO, nonhead=posH=DAK, output copies nonhead-then-head) both instantiate to the same
-      surface "dakimo" and the same output category posH, but crLeftHead's derivation has DAK as the
-      head/root (root_index 0) and crRightHead's has IMO as the head/root (root_index 1). Both
-      analyses render to the identical flat signature "DAK+IMO|dakimo" -- see this file's header note
-      and STAGING.md for why the real assertion is a dedicated Rust test, not this signature string.
+      Either root may be the head: one compound rule takes dak as head and another takes imo, and both give dakimo. The
+      two analyses are both written DAK+IMO, so the expected result lists that signature twice; which root is the head
+      has to be checked apart from the signature.
     provenance: "rust/crates/pg-parse/src/identity.rs AnalysisIdentity::root_index"
     parses:
       - signature: "DAK+IMO|dak+?imo"
@@ -52,11 +45,7 @@ words:
 
   - word: imodak
     note: >-
-      Negative control: the mirror-order concatenation. Both compounding rules here always copy
-      material in an order that yields "dakimo" (crLeftHead: head-then-nonhead = DAK-then-IMO;
-      crRightHead: nonhead-then-head = DAK-then-IMO), so neither rule -- nor any other combination of
-      the two lexical entries -- ever produces "imodak". Proves the two mirrored rules do not also
-      license the reverse surface order, keeping the fixture's ambiguity confined to headedness alone.
+      The reverse order is not a word: both compound rules put dak first.
     provenance: "rust/crates/pg-parse/src/identity.rs AnalysisIdentity::root_index"
     expect_fail: true
     blocked_by: [crLeftHead, crRightHead]

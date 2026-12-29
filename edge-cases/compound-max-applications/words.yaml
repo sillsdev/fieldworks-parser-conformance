@@ -67,9 +67,9 @@ words:
 
   - word: katumi
     note: >-
-      Three roots, so crJoin applies twice, which the cap of 2 allows. The analysis takes a root as
-      the non-head each time, so there is one bracketing, (ka tu) mi, with the first compound as the
-      head of the second. With the cap at 1 there is no analysis.
+      A compound of three roots: the compound rule applies twice, which its limit of 2 allows. It takes one root as the
+      non-head each time, so the only bracketing is (ka tu) mi, the first compound being the head of the second. With a
+      limit of 1 there is no analysis.
     parses:
       - signature: "KA+TU+MI|ka+?tu+?mi"
         rules: [crJoin, crJoin]
@@ -78,9 +78,8 @@ words:
 
   - word: katumiro
     note: >-
-      Four roots need three applications of crJoin whatever the bracketing, and the cap is 2, so
-      there is no parse although MaxRoots (4) allows four stems. With the cap at 3 this word has
-      one analysis, KA+TU+MI+RO.
+      Four roots would need the rule three times and its limit is 2, so there is no analysis, although the setting
+      MaxRoots (4) allows four. With a limit of 3 the word has one analysis, KA+TU+MI+RO.
     expect_fail: true
     blocked_by: [crJoin]
     exercises:

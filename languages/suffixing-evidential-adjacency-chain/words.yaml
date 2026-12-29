@@ -149,11 +149,12 @@ words:
 
   - word: walaky
     note: >-
-      Root WALAK ends in consonant "k", so mrPerson1's post-VOWEL allomorph "-y" (subPerson1PostV,
-      gated by a stem pattern that must end in a vowel) can never attach to it --
-      only the post-consonant "-ni" allomorph (walakni above) is licensed for this root. Distinct
-      from walakni: that word shows the post-consonant environment being SATISFIED; this one shows
-      the post-vowel stem pattern failing to match, the negative half of the same lexical
+      walak ends in a consonant, so it cannot take -y.
+
+      Root WALAK ends in consonant "k", so mrPerson1's post-VOWEL allomorph "-y" (subPerson1PostV, gated by a stem
+      pattern that must end in a vowel) can never attach to it -- only the post-consonant "-ni" allomorph (walakni
+      above) is licensed for this root. Distinct from walakni: that word shows the post-consonant environment being
+      SATISFIED; this one shows the post-vowel stem pattern failing to match, the negative half of the same lexical
       allomorph-selection gate.
     provenance: "fold-in: dtd:element/RequiredEnvironments, PresentInLanguageGrammarAlready per conformance/fold-in-candidates.tsv -- walakni/tupay/sipuy alone never flip when RequiredEnvironments is severed, since each already satisfies its own subrule's environment; this word is the one whose current failure the gate is solely responsible for"
     expect_fail: true
@@ -198,7 +199,12 @@ words:
           - "Affix template slots (obligatory/disjunctive/ordering)"
 
   - word: walaknkisi
-    note: Root WALAK + 2SG + REP evidential, allomorph A ("-si"). Pairs with walaknkishi to demonstrate free-fluctuation -- neither allomorph is rejected in favor of the other (Allomorph.FreeFluctuatesWith), they are simply two independently valid surface realizations of REP.
+    note: >-
+      The reportative suffix may be -si or -shi, and neither is preferred. walaknkishi is equally good.
+
+      Root WALAK + 2SG + REP evidential, allomorph A ("-si"). Pairs with walaknkishi to demonstrate free-fluctuation --
+      neither allomorph is rejected in favor of the other (Allomorph.FreeFluctuatesWith), they are simply two
+      independently valid surface realizations of REP.
     parses:
       - signature: "WALAK+2SG+REP|walak+?nki+?si"
         gloss: carry.about-2SG-REP
@@ -230,10 +236,12 @@ words:
 
   - word: takiy
     note: >-
-      SING(aTaki, "taki")+1SG: root-final vowel "i" selects mrPerson1's post-vowel allomorph "-y",
-      same mechanism as sipuy/tupay. eTaki is a new morpheme with two free-variation allomorphs
-      (aTaki/aKanta, a native/Spanish-contact-loan doublet); this word uses the allomorph that
-      carries NO AllomorphCoOccurrenceRule at all.
+      The first person ending is -y after a vowel and -ni after a consonant. taki ends in a vowel, so it takes -y.
+
+      SING(aTaki, "taki")+1SG: root-final vowel "i" selects mrPerson1's post-vowel allomorph "-y", same mechanism as
+      sipuy/tupay. eTaki is a new morpheme with two free-variation allomorphs (aTaki/aKanta, a
+      native/Spanish-contact-loan doublet); this word uses the allomorph that carries NO AllomorphCoOccurrenceRule at
+      all.
     parses:
       - signature: "SING+1SG|taki+?y"
         gloss: sing-1SG
@@ -243,9 +251,12 @@ words:
 
   - word: kantay
     note: >-
-      SING(aKanta, "kanta")+1SG, the free-variation partner of takiy: aKanta carries an
-      AllomorphCoOccurrenceRule excluding co-occurrence with CONJ's subrule (subEvidConj), but CONJ
-      is absent here, so the rule is vacuously satisfied and the word is valid.
+      The form kanta of the root for sing may not occur with the suffix -cha. There is no -cha here, so kanta takes the
+      ending -y.
+
+      SING(aKanta, "kanta")+1SG, the free-variation partner of takiy: aKanta carries an AllomorphCoOccurrenceRule
+      excluding co-occurrence with CONJ's subrule (subEvidConj), but CONJ is absent here, so the rule is vacuously
+      satisfied and the word is valid.
     parses:
       - signature: "SING+1SG|kanta+?y"
         gloss: sing-1SG
@@ -268,10 +279,11 @@ words:
 
   - word: kantancha
     note: >-
-      SING(aKanta)+3SG+CONJ: aKanta's AllomorphCoOccurrenceRule (excludes subEvidConj, anywhere)
-      fires because CONJ is present -- zero parses. Contrast with takincha above, which uses the
-      SAME morpheme's sibling allomorph and succeeds: the rule is allomorph-scoped, not
-      morpheme-scoped.
+      The form kanta cannot occur with -cha, although the other form of the root, taki, can.
+
+      SING(aKanta)+3SG+CONJ: aKanta's AllomorphCoOccurrenceRule (excludes subEvidConj, anywhere) fires because CONJ is
+      present -- zero parses. Contrast with takincha above, which uses the SAME morpheme's sibling allomorph and
+      succeeds: the rule is allomorph-scoped, not morpheme-scoped.
     provenance: "W6, AllomorphCoOccurrenceRule granularity"
     expect_fail: true
     blocked_by: [aKanta]

@@ -16,7 +16,8 @@ fieldworks_producible_notes: 'Read from HCLoader.cs, not witnessed by a project.
   | Read from HCLoader.cs, not witnessed by a project. The affix allomorph is restricted to a parent inflection class P; LoadAllInflClasses expands P into its subclasses, so the XML lists clsA and clsB. clsX is a separate top-level class. LoadLexEntry adds the stem''s inflection class feature through GetInflClass, which falls back to the part of speech''s default class (walking parent categories) and returns nothing when there is none: a stem with no class and no default carries no class feature (nU). With a default class A on the category, FieldWorks writes clsA onto the otherwise unclassed stem, which is the shape of nD.'
 words:
   - word: katra
-    note: '[cell bc] Class A stem. The A allomorph of ra applies; the B allomorph does not.'
+    note: >-
+      [cell bc] The suffix has one form for class A and one for class B, here both spelled -ra. kat is in class A.
     parses:
       - signature: KAT+RA|katra
         rules:
@@ -32,7 +33,12 @@ words:
         exercises:
           - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class
   - word: sutra
-    note: '[cell bc] Detector. Class C stem. Neither allomorph of ra requires class C, so the required suffix slot cannot be filled and the word has no analysis. An engine that merges the two same-form allomorphs, or drops the class of one, parses it.'
+    note: >-
+      [cell bc] sut is in class C, for which the suffix has no form.
+
+      Detector. Class C stem. Neither allomorph of ra requires class C, so the required suffix slot cannot be filled and
+      the word has no analysis. An engine that merges the two same-form allomorphs, or drops the class of one, parses
+      it.
     expect_fail: true
     exercises:
       - Disjunctive allomorphs / free-fluctuation > same-form allomorphs split by inflection class

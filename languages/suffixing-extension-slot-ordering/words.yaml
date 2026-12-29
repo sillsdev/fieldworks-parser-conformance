@@ -448,13 +448,22 @@ words:
           - "Affix template slots (obligatory/disjunctive/ordering)"
 
   - word: andik
-    note: AND bare, no Final Vowel at all -- slot 3 (finalVowel) is obligatory and unfilled, so the AffixTemplate can never produce this output (mirrors suffixing-vowel-harmony's kutak / suffixing-evidential-adjacency-chain's walakchik).
+    note: >-
+      The final vowel slot is required.
+
+      AND bare, no Final Vowel at all -- slot 3 (finalVowel) is obligatory and unfilled, so the AffixTemplate can never
+      produce this output (mirrors suffixing-vowel-harmony's kutak / suffixing-evidential-adjacency-chain's walakchik).
     expect_fail: true
     exercises:
       - "Affix template slots (obligatory/disjunctive/ordering)"
 
   - word: andikisha
-    note: AND + CAUS (slot 1, "-ish") + FV (slot 3, "-a") -- the optional applicative slot (slot 2) skipped, proving slot 1 and slot 3 compose independently of slot 2.
+    note: >-
+      The root takes the causative -ish and then the final vowel -a, each in its own slot. The applicative slot between
+      them is optional and left empty.
+
+      AND + CAUS (slot 1, "-ish") + FV (slot 3, "-a") -- the optional applicative slot (slot 2) skipped, proving slot 1
+      and slot 3 compose independently of slot 2.
     provenance: "plan item 2 (wave-3), requiredPartsOfSpeech on a phonological subrule"
     parses:
       - signature: "AND+CAUS+FV|andikisha"
@@ -547,9 +556,11 @@ words:
 
   - word: kesez
     note: >-
-      KES + mrAgr ("-ez") -- KES's own AssignedHeadFeatures (featNum=sg) genuinely CONFLICTS with
-      mrAgr's RequiredHeadFeatures (featNum=pl): unification fails, so this analysis has zero parses
-      -- the real rejection dabez (above) does NOT demonstrate.
+      Without the plural the root is singular, which clashes with the ending.
+
+      KES + mrAgr ("-ez") -- KES's own AssignedHeadFeatures (featNum=sg) genuinely CONFLICTS with mrAgr's
+      RequiredHeadFeatures (featNum=pl): unification fails, so this analysis has zero parses -- the real rejection dabez
+      (above) does NOT demonstrate.
     provenance: "G5 coverage sweep, LexicalEntry.AssignedHeadFeatures"
     expect_fail: true
     blocked_by: [mrAgr]
@@ -558,10 +569,12 @@ words:
 
   - word: kesepez
     note: >-
-      KES + mrNumPl ("-ep") + mrAgr ("-ez") -- unlike kesez above, mrNumPl runs FIRST, and its own
-      OutputHeadFeatures overwrite KES's raw AssignedHeadFeatures (sg) with pl before mrAgr ever
-      reads the word's SyntacticFeatureStruct -- so the same root whose direct AGR attachment is
-      impossible (kesez) succeeds once NUMPL has run first.
+      The plural -ep makes the word plural, and only then can the agreement ending -ez follow. The singular of the root
+      kes is overridden by the plural.
+
+      KES + mrNumPl ("-ep") + mrAgr ("-ez") -- unlike kesez above, mrNumPl runs FIRST, and its own OutputHeadFeatures
+      overwrite KES's raw AssignedHeadFeatures (sg) with pl before mrAgr ever reads the word's SyntacticFeatureStruct --
+      so the same root whose direct AGR attachment is impossible (kesez) succeeds once NUMPL has run first.
     parses:
       - signature: "KES+NUMPL+AGR|kesepez"
         gloss: sing-PL-AGR
@@ -758,8 +771,10 @@ words:
 
   - word: wamwa
     note: >-
-      WAM (num=sg) + mrFormAgree. The rule has two forms, -wa requiring num=sg and -wi requiring num=pl on
-      the subrule itself (HCLoader.LoadAffixProcessAllomorphs, lines 1174-1175); -wa applies.
+      The suffix is -wa with a singular word and -wi with a plural one. wam is singular.
+
+      WAM (num=sg) + mrFormAgree. The rule has two forms, -wa requiring num=sg and -wi requiring num=pl on the subrule
+      itself (HCLoader.LoadAffixProcessAllomorphs, lines 1174-1175); -wa applies.
     parses:
       - signature: "WAM+FORMAGREE|wamwa"
         gloss: wam-FORMAGREE
@@ -769,7 +784,7 @@ words:
 
   - word: wamwi
     note: >-
-      WAM is num=sg, so the -wi form, which requires num=pl, is refused.
+      The form -wi needs a plural word.
     expect_fail: true
     exercises:
       - "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)"
@@ -1147,9 +1162,10 @@ words:
   # fpc#195: a stem name on a parent part of speech applies to a root of its sub-category.
   - word: zil
     note: >-
-      ZIL ("spin", posV16, a sub-category of posV15) with an allomorph named snG7, a stem name defined on the PARENT posV15 (region num=sg;
-      HCLoader.cs 218-231 lists the parent and its sub-categories through LoadAllPartsOfSpeech, 2633-2641, so partsOfSpeech="posV15 posV16"). ZIL is
-      assigned num=sg, so the region matches and the root parses. Drop posV16 from snG7's partsOfSpeech and the sub-category root is outside the region and zil has no parse.
+      A stem name set up for a part of speech also covers its sub-categories: the name is defined on the parent part of
+      speech (posV15) for the singular, and zil belongs to a sub-category (posV16). The root is singular, so it parses.
+      The loader lists the parent and its sub-categories for the stem name; without posV16 in that list zil has no
+      parse.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     parses:
       - signature: "ZIL|zil"
@@ -1171,7 +1187,8 @@ words:
 
   - word: zilep
     note: >-
-      ZIL + mrNumPl8 (-ep), which assigns num=pl. The sub-category root is inside snG7's region by part of speech, but its num=sg region needs a singular word, so the root allomorph is refused. Near miss for zil: the part of speech matches, the feature does not. Remove stemName from ZIL's allomorph and it parses.
+      Near miss: the plural suffix -ep makes the word plural, and this stem form is only for the singular, so there is
+      no analysis, although the part of speech matches. Without the stem name on the root the word parses.
     provenance: "stem name on a parent part of speech, root of a sub-category (HCLoader.cs LoadAllPartsOfSpeech 2633-2641, fpc#195)"
     expect_fail: true
     blocked_by: [mrNumPl8]

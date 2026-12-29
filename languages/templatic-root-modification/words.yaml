@@ -67,9 +67,10 @@ words:
 
   - word: katabit
     note: >-
-      KTB + P1SG ("-t"): underlying "katab"+"t" = "katabt" has one C_C seam (b-t), obligatorily
-      broken by Simultaneous-mode epenthesis -- the raw unepenthesized concatenation never itself
-      surfaces (see "katabt" below).
+      The suffix -t after katab would leave the cluster bt. A rule puts i between the two consonants, giving katabit.
+
+      KTB + P1SG ("-t"): underlying "katab"+"t" = "katabt" has one C_C seam (b-t), obligatorily broken by
+      Simultaneous-mode epenthesis -- the raw unepenthesized concatenation never itself surfaces (see "katabt" below).
     provenance: "P13 synthetic oracle: Simultaneous epenthesis; confirmed live-oracle bug on row 0 (see README)"
     parses:
       - signature: "KTB+P1SG|katabit"
@@ -79,7 +80,11 @@ words:
       - "MorphologicalOutputAction: CopyFromInput/InsertSegments"
 
   - word: katabt
-    note: The raw, unepenthesized concatenation of katab+"-t" -- prEpenthesis is obligatory wherever its C_C environment holds, so this surface form can never itself be a valid analysis (see katabit).
+    note: >-
+      Adding the i is obligatory, so the cluster bt never appears.
+
+      The raw, unepenthesized concatenation of katab+"-t" -- prEpenthesis is obligatory wherever its C_C environment
+      holds, so this surface form can never itself be a valid analysis (see katabit).
     expect_fail: true
     blocked_by: [prEpenthesis]
     exercises:
@@ -173,13 +178,19 @@ words:
           - "Stem names"
 
   - word: halaku
-    note: HLK default allomorph + IMPF ("-u") -- once ANY aspect feature is assigned, snImpfPerf/snPerfJuss's regions jointly exhaust {impf,perf,juss}, so the region-less default allomorph can never combine with an aspect suffix at all.
+    note: >-
+      Once a word has an aspect, the plain stem halak cannot be used.
+
+      HLK default allomorph + IMPF ("-u") -- once ANY aspect feature is assigned, snImpfPerf/snPerfJuss's regions
+      jointly exhaust {impf,perf,juss}, so the region-less default allomorph can never combine with an aspect suffix at
+      all.
     expect_fail: true
     exercises:
       - "Stem names"
 
   - word: hilaku
-    note: HLK's snImpfPerf-restricted allomorph "hilak" + IMPF ("-u") -- impf is in snImpfPerf's region {impf,perf}.
+    note: >-
+      Before the imperfective -u the root for go takes the special form hilak.
     parses:
       - signature: "HLK+IMPF|hilaku"
         gloss: go-IMPF
@@ -233,19 +244,11 @@ words:
 
   - word: gigugu
     note: >-
-      FEEDSIM ("gigigi", posSimulDemo) under prSimulFeeding (Simultaneous): both candidate target
-      positions (3 and 5) have their environment checked against the SAME pre-rewrite snapshot, so
-      BOTH rewrite -> "gigugu". Simultaneous can never feed/bleed another match in the same pass.
-      Reconciliation finding: the traced rules: set for BOTH gigugu and gigugi includes both
-      prSimulFeeding AND prIterFeedingControl, not just the one whose candidate survives -- this is
-      TraceRuleAttributor's own documented "ambiguous word" limitation (see that class's doc
-      comment): the eFeedIter/eFeedSimul candidates are BOTH attempted during analysis (surface
-      "gigugu" unifies against both lexical entries' shared underlying shape "gigigi"), and even
-      though only the FEEDSIM candidate's synthesis-confirm ultimately matches "gigugu", the OTHER
-      candidate's own confirm attempt (which fires its own rule before failing to match the target
-      surface) is traced too -- the word-level trace walk unions rules fired across every attempted
-      candidate, not just the winning one. Declared rules: below is the honest traced union, per the
-      task brief's discipline ("the TRACE is authoritative").
+      A rule that changes every match at once: the root gigigi comes out as gigugu. An i becomes u after i and a
+      consonant, and both later vowels are tested against the root as it was before the rule, so both change. A rule
+      working left to right would give gigugi, because the first change would block the second. The word's listed rules
+      include prIterFeedingControl as well as prSimulFeeding: the parser also tries the other root spelled gigigi, and
+      its rule shows in the trace although that attempt fails.
     provenance: "P13 synthetic oracle, RewriteRuleTests.MultipleApplicationRules: Simultaneous blocks forward feeding"
     parses:
       - signature: "FEEDSIM|gigugu"
@@ -272,11 +275,8 @@ words:
 
   - word: gigigi
     note: >-
-      Bare "gigigi" is ambiguous between the FEEDSIM and FEEDITER lexical candidates, but each
-      root's own rule is obligatory wherever its environment holds -- FEEDSIM's candidate
-      synthesis-confirms to "gigugu" (not "gigigi"), and FEEDITER's candidate synthesis-confirms to
-      "gigugi" (not "gigigi") -- so neither candidate survives. Zero parses in both modes, exactly
-      mirroring v1's own bare-root negative control.
+      The unchanged root is not a word. Two roots are spelled gigigi and each has its own obligatory rule, one giving
+      gigugu and the other gigugi, so neither can surface unchanged.
     expect_fail: true
     blocked_by: [prSimulFeeding, prIterFeedingControl]
     exercises:
@@ -304,9 +304,11 @@ words:
 
   - word: radda
     note: >-
-      RAD ("kindle", posGeminate) bare root "rada" -- prGeminate unconditionally expands its single
-      "d" into two identical segments (1 segment -> 2 segments, no Environment at all), modeling
-      gemination as spreading. The raw unexpanded "rada" can never itself surface (see rada below).
+      In one class of words a single d is doubled, so the root rada is pronounced radda.
+
+      RAD ("kindle", posGeminate) bare root "rada" -- prGeminate unconditionally expands its single "d" into two
+      identical segments (1 segment -> 2 segments, no Environment at all), modeling gemination as spreading. The raw
+      unexpanded "rada" can never itself surface (see rada below).
     provenance: "W9.2 probe, RewriteRuleTests.ExpandRules"
     parses:
       - signature: "RAD|radda"
@@ -316,7 +318,11 @@ words:
           - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
 
   - word: rada
-    note: The raw, un-geminated underlying shape -- prGeminate is unconditional (obligatory wherever "d" appears), so this surface form can never itself be a valid analysis.
+    note: >-
+      The doubling is obligatory, so the single d never appears.
+
+      The raw, un-geminated underlying shape -- prGeminate is unconditional (obligatory wherever "d" appears), so this
+      surface form can never itself be a valid analysis.
     expect_fail: true
     blocked_by: [prGeminate]
     exercises:
@@ -334,7 +340,10 @@ words:
 
   - word: kib
     note: >-
-      KAB + mrSlotMod, a slot rule whose form is an affix process (ModifyFromInput, HCLoader.LoadInflAffixProcessRule lines 1025-1055 with the output actions of LoadAffixProcessAllomorph): the one low vowel of the root becomes i.
+      The only mark is a change of vowel inside the root: kab becomes kib. Nothing is added.
+
+      KAB + mrSlotMod, a slot rule whose form is an affix process (ModifyFromInput, HCLoader.LoadInflAffixProcessRule
+      lines 1025-1055 with the output actions of LoadAffixProcessAllomorph): the one low vowel of the root becomes i.
     parses:
       - signature: "KAB+SLOTMOD|kib"
         gloss: bear-SLOTMOD
@@ -344,7 +353,7 @@ words:
 
   - word: kub
     note: >-
-      The rule modifies the low vowel to i, never to u. Control for kib.
+      The affix changes a to i and to no other vowel.
     expect_fail: true
     exercises:
       - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"

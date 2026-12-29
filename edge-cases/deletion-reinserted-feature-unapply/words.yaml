@@ -20,9 +20,12 @@ requires: [phonology]
 words:
   - word: bag
     note: >-
-      Two roots: BAGD (bagd -> final devoicing -> bagt -> final t-deletion -> bag) and BAGT (bagt ->
-      bag). BAGD is the witness: it is only reachable if the devoicing rule can still unapply on the
-      "t" that the deletion rule re-inserted during analysis.
+      The root bagd loses the voicing of its final d, and the resulting t is then dropped. The surface bag shows neither
+      step, and a root bagt gives the same word.
+
+      Two roots: BAGD (bagd -> final devoicing -> bagt -> final t-deletion -> bag) and BAGT (bagt -> bag). BAGD is the
+      witness: it is only reachable if the devoicing rule can still unapply on the "t" that the deletion rule
+      re-inserted during analysis.
     parses:
       - signature: "BAGD|bag"
         rules: [prFinalDevoice, prFinalTDeletion]
@@ -34,8 +37,11 @@ words:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: bak
     note: >-
-      Control: BAG surfaces as "bak" by final devoicing alone, and BAK is itself. The devoicing is
-      undone here on a plain surface node, so this word must keep both analyses in every engine.
+      A voiced consonant loses its voicing at the end of a word, so the root bag is pronounced bak. There is also a root
+      bak, so bak has two analyses.
+
+      BAG surfaces as "bak" by final devoicing alone, and BAK is itself. The devoicing is undone here on a plain surface
+      node, so this word must keep both analyses in every engine.
     parses:
       - signature: "BAG|bak"
         rules: [prFinalDevoice, prFinalTDeletion]
@@ -44,12 +50,14 @@ words:
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: bagd
-    note: Underlying shape of BAGD; final devoicing is obligatory, so this never surfaces.
+    note: >-
+      The devoicing is obligatory, so the final d of bagd cannot stay voiced.
     expect_fail: true
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: bagt
-    note: Underlying shape of BAGT; final t-deletion after a consonant is obligatory, so this never surfaces.
+    note: >-
+      The final t after a consonant is always dropped, so bagt is not a word.
     expect_fail: true
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
