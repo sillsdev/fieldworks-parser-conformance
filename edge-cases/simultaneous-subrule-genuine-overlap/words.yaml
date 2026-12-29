@@ -844,3 +844,71 @@ words:
     expect_fail: true
     exercises:
     - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules, the first conditioned on a segment the second rewrites"
+  - word: ադւբ
+    note: '[cell rbfar] The optional consonant restored after d is voiceless and disagrees with b; the d beyond it agrees. The class is {d, t}; d is defined before the 63rd character definition and t after it.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ատւպ
+    note: '[cell rbfar] Control: the consonants on both sides of the raised vowel are voiceless; there is no d, so no t is restored.'
+    parses:
+    - signature: ATOP_rbfar|ատւպ
+      rules: [prHarm_rbfar]
+      exercises:
+      - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ադօբ
+    note: '[cell rbfar] Control: raising is obligatory between agreeing consonants.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ատօպ
+    note: '[cell rbfar] Control: raising is obligatory between agreeing consonants.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ադւպ
+    note: '[cell rbfar] Control: the consonants disagree in voice, so nothing raises o.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ադա
+    note: '[cell rbfar] Control: the written t after d is deleted.'
+    parses:
+    - signature: ADTA_rbfar|ադա
+      rules: [prDrop_rbfar]
+      exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: ადუბ
+    note: '[cell rbnear] The optional consonant restored after d is voiceless and disagrees with b; the d beyond it agrees. The class is {d, t}; d and t are both defined before the 63rd character definition.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ატუპ
+    note: '[cell rbnear] Control: the consonants on both sides of the raised vowel are voiceless; there is no d, so no t is restored.'
+    parses:
+    - signature: ATOP_rbnear|ატუპ
+      rules: [prHarm_rbnear]
+      exercises:
+      - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ადობ
+    note: '[cell rbnear] Control: raising is obligatory between agreeing consonants.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ატოპ
+    note: '[cell rbnear] Control: raising is obligatory between agreeing consonants.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ადუპ
+    note: '[cell rbnear] Control: the consonants disagree in voice, so nothing raises o.'
+    expect_fail: true
+    exercises:
+    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+  - word: ადა
+    note: '[cell rbnear] Control: the written t after d is deleted.'
+    parses:
+    - signature: ADTA_rbnear|ადა
+      rules: [prDrop_rbnear]
+      exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
