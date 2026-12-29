@@ -2,7 +2,7 @@
 
 One suite of grammars, words, and expected parses so every FieldWorks parser engine gives the same answers. A linguist's project should parse a word the same way whichever engine runs it. For how FieldWorks projects, HermitCrab parsing, and the suite boundaries fit together, start with [docs/how-it-works.md](docs/how-it-works.md).
 
-**146 conformance grammars** (6 languages, 140 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
+**147 conformance grammars** (6 languages, 141 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
 
 ## Who uses it
 
