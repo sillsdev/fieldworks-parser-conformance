@@ -24,6 +24,7 @@
       <PartOfSpeech id="posElse"><Name>Else</Name></PartOfSpeech>
       <PartOfSpeech id="posOne"><Name>One</Name></PartOfSpeech>
       <PartOfSpeech id="posU"><Name>U</Name></PartOfSpeech>
+      <PartOfSpeech id="posHarm"><Name>Harm</Name></PartOfSpeech>
     </PartsOfSpeech>
     <PhonologicalFeatureSystem>
       <SymbolicFeature id="fNas">
@@ -62,6 +63,7 @@
           <Symbol id="cell_base">cell base</Symbol>
           <Symbol id="cell_multisymbol">cell multisymbol</Symbol>
         <Symbol id="cell_environment">cell environment</Symbol>
+        <Symbol id="cell_harmony">cell harmony</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="nameEnv">
@@ -87,6 +89,11 @@
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="vowelEnv"><Name>vowel_environment</Name><Symbols><Symbol id="vw_yes">+</Symbol><Symbol id="vw_no">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="hVoc"><Name>vocalic_harmony</Name><Symbols><Symbol id="hVoc_p">+</Symbol><Symbol id="hVoc_m">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="hBack"><Name>back_harmony</Name><Symbols><Symbol id="hBack_p">+</Symbol><Symbol id="hBack_m">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="hSpec"><Name>specified_harmony</Name><Symbols><Symbol id="hSpec_p">+</Symbol><Symbol id="hSpec_m">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="hLoan"><Name>loan_harmony</Name><Symbols><Symbol id="hLoan_p">+</Symbol><Symbol id="hLoan_m">-</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="hName"><Name>name_harmony</Name><Symbols><Symbol id="hName_B">B</Symbol><Symbol id="hName_C">C</Symbol><Symbol id="hName_D">D</Symbol><Symbol id="hName_F">F</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <CharacterDefinitionTable id="t1">
       <Name>Main</Name>
@@ -216,6 +223,14 @@
         <SegmentDefinition id="s_K"><Representations><Representation>K</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_K"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
         <SegmentDefinition id="s_X"><Representations><Representation>X</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_X"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
         <SegmentDefinition id="s_i"><Representations><Representation>i</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="nameEnv" symbolValues="nm_i"/><FeatureValue feature="vowelEnv" symbolValues="vw_no"/></SegmentDefinition>
+        <SegmentDefinition id="h_B"><Representations><Representation>B</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/><FeatureValue feature="hName" symbolValues="hName_B"/></SegmentDefinition>
+        <SegmentDefinition id="h_C"><Representations><Representation>C</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/><FeatureValue feature="hName" symbolValues="hName_C"/></SegmentDefinition>
+        <SegmentDefinition id="h_D"><Representations><Representation>D</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/><FeatureValue feature="hName" symbolValues="hName_D"/></SegmentDefinition>
+        <SegmentDefinition id="h_F"><Representations><Representation>F</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/><FeatureValue feature="hName" symbolValues="hName_F"/></SegmentDefinition>
+        <SegmentDefinition id="h_A"><Representations><Representation>A</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_p"/><FeatureValue feature="hBack" symbolValues="hBack_p"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/></SegmentDefinition>
+        <SegmentDefinition id="h_E"><Representations><Representation>E</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_p"/><FeatureValue feature="hBack" symbolValues="hBack_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/></SegmentDefinition>
+        <SegmentDefinition id="h_U"><Representations><Representation>U</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_p"/><FeatureValue feature="hBack" symbolValues="hBack_m"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/><FeatureValue feature="hLoan" symbolValues="hLoan_p"/></SegmentDefinition>
+        <SegmentDefinition id="h_O"><Representations><Representation>O</Representation></Representations><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_p"/><FeatureValue feature="hSpec" symbolValues="hSpec_m"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -262,6 +277,12 @@
       <SegmentNaturalClass id="ncE"><Name>E</Name><Segment segment="s_e"/></SegmentNaturalClass>
       <SegmentNaturalClass id="ncO"><Name>O</Name><Segment segment="s_o"/></SegmentNaturalClass>
       <FeatureNaturalClass id="ncIu"><Name>V_env</Name><FeatureValue feature="cell" symbolValues="cell_environment"/><FeatureValue feature="vowelEnv" symbolValues="vw_yes"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_harmony"><Name>Any_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncC_harmony"><Name>C_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_m"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncV_harmony"><Name>V_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hVoc" symbolValues="hVoc_p"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncSpec_harmony"><Name>Spec_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hSpec" symbolValues="hSpec_p"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncLoan_harmony"><Name>Loan_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hLoan" symbolValues="hLoan_p"/></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncBack_harmony"><Name>Back_harmony</Name><FeatureValue feature="cell" symbolValues="cell_harmony"/><FeatureValue feature="hLoan" symbolValues="hLoan_m"/><FeatureValue feature="hBack" symbolValues="hBack_p"/></FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prM">
@@ -353,9 +374,25 @@
         <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncIu"/></PhoneticSequence></PhoneticInput>
         <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="s_K"/></PhoneticSequence></PhoneticOutput><Environment><RightEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncIu"/></OptionalSegmentSequence><Segment segment="s_X"/></PhoneticSequence></PhoneticTemplate></RightEnvironment></Environment></PhonologicalSubrule></PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prHarm_harmony">
+        <Name>backHarmony</Name>
+        <VariableFeatures><VariableFeature id="varBack_harmony" name="α" phonologicalFeature="hBack"/></VariableFeatures>
+        <PhoneticInput><PhoneticSequence><Segment segment="h_O"/></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule>
+          <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncSpec_harmony"><AlphaVariables><AlphaVariable variableFeature="varBack_harmony"/></AlphaVariables></SimpleContext></PhoneticSequence></PhoneticOutput>
+          <Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncV_harmony"><AlphaVariables><AlphaVariable variableFeature="varBack_harmony"/></AlphaVariables></SimpleContext><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncC_harmony"></SimpleContext></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment>
+        </PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prLoan_harmony">
+        <Name>loanVowelSurfacesBack</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncLoan_harmony"></SimpleContext></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules><PhonologicalSubrule>
+          <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncBack_harmony"></SimpleContext></PhoneticSequence></PhoneticOutput>
+        </PhonologicalSubrule></PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN prN_multisymbol prCE_left prQO_left prDelz_left prIK_widen">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prM prN prN_multisymbol prCE_left prQO_left prDelz_left prIK_widen prHarm_harmony prLoan_harmony">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrN" requiredPartsOfSpeech="posN">
@@ -491,6 +528,16 @@
             </MorphologicalSubrules>
             <MorphemeId>OUTER_u</MorphemeId>
           </MorphologicalRule>
+          <MorphologicalRule id="mrSfx_harmony" requiredPartsOfSpeech="posHarm">
+            <Name>SFX_harmony</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSfx_harmony">
+                <MorphologicalInput><PhoneticSequence id="stem_harmony"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_harmony"/></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="stem_harmony"/><InsertSegments><PhoneticShape>FO</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SFX_harmony</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posN">
@@ -510,6 +557,7 @@
           <AffixTemplate requiredPartsOfSpeech="posReq" final="true"><Name>t_Req</Name><Slot optional="true" morphologicalRules="mAFFIX_req"><Name>AFFIX_reqslot</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posElse" final="true"><Name>t_Else</Name><Slot optional="true" morphologicalRules="mAFFIX_else"><Name>AFFIX_elseslot</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posOne" final="true"><Name>t_One</Name><Slot optional="true" morphologicalRules="mIT4"><Name>IT4slot</Name></Slot></AffixTemplate>
+          <AffixTemplate requiredPartsOfSpeech="posHarm" final="true"><Name>t_Harm</Name><Slot optional="true" morphologicalRules="mrSfx_harmony"><Name>SFXslot_harmony</Name></Slot></AffixTemplate>
           <AffixTemplate requiredPartsOfSpeech="posU" final="true"><Name>t_U</Name><Slot optional="true" morphologicalRules="mINNER_u"><Name>INNER_uslot</Name></Slot><Slot optional="true" morphologicalRules="mOUTER_u"><Name>OUTER_uslot</Name></Slot></AffixTemplate>
         </AffixTemplates>
         <LexicalEntries>
@@ -608,6 +656,9 @@
           <LexicalEntry id="e_ROOT_else" partOfSpeech="posElse"><Allomorphs><Allomorph id="a_ROOT_else_0"><PhoneticShape>w</PhoneticShape><RequiredEnvironments><Environment><LeftEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="1"><Segment segment="s_u"/></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment></Environment></RequiredEnvironments></Allomorph><Allomorph id="a_ROOT_else_1"><PhoneticShape>y</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_else</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_J4" partOfSpeech="posOne"><Allomorphs><Allomorph id="a_J4_0"><PhoneticShape>z</PhoneticShape></Allomorph></Allomorphs><MorphemeId>J4</MorphemeId></LexicalEntry>
           <LexicalEntry id="e_ROOT_u" partOfSpeech="posU"><Allomorphs><Allomorph id="a_ROOT_u_0"><PhoneticShape>I</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_u</MorphemeId></LexicalEntry>
+          <LexicalEntry id="eLOAN_harmony" partOfSpeech="posHarm"><Allomorphs><Allomorph id="aLOAN_harmony"><PhoneticShape>CBUD</PhoneticShape></Allomorph></Allomorphs><MorphemeId>LOAN_harmony</MorphemeId></LexicalEntry>
+          <LexicalEntry id="eBACK_harmony" partOfSpeech="posHarm"><Allomorphs><Allomorph id="aBACK_harmony"><PhoneticShape>BCAD</PhoneticShape></Allomorph></Allomorphs><MorphemeId>BACK_harmony</MorphemeId></LexicalEntry>
+          <LexicalEntry id="eFRONT_harmony" partOfSpeech="posHarm"><Allomorphs><Allomorph id="aFRONT_harmony"><PhoneticShape>BCED</PhoneticShape></Allomorph></Allomorphs><MorphemeId>FRONT_harmony</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>
