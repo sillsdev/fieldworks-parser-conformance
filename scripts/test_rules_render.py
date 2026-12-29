@@ -1,4 +1,5 @@
 """python3 -m unittest discover -s scripts -p test_*.py"""
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,7 +71,7 @@ class RenderTests(unittest.TestCase):
         lines, legend = self.grammar().explain(["GO", "PAST"], ["drop"], limits=True)
         self.assertEqual([
             "Stem (Verb): `ha`",
-            "Affix: adds `+a` after the stem",
+            "Affix (only on Verb words): adds `+a` after the stem",
             "Sound rule (left to right): `h → ∅ / V _ V #` (only on Verb words)",
             "Co-occurrence limit: the allomorph `ha` may not occur with `+a` ‘past’ anywhere in the word",
         ], lines)
@@ -85,6 +86,73 @@ class RenderTests(unittest.TestCase):
         changed = GRAMMAR.replace('<PhonologicalRule id="drop">', '<PhonologicalRule id="drop" surprise="1">')
         lines, _ = self.grammar(changed).explain([], ["drop"])
         self.assertIn(UNKNOWN, lines[0])
+
+    def changed(self, old, new):
+        self.assertIn(old, GRAMMAR)
+        lines, _ = self.grammar(GRAMMAR.replace(old, new, 1)).explain(["GO", "PAST"], ["drop"])
+        return "\n".join(lines)
+
+    def test_an_attribute_on_any_element_read_is_marked(self):
+        for tag in ("MorphologicalInput", "MorphologicalOutput", "MorphologicalSubrules", "CopyFromInput", "InsertSegments",
+                    "PhoneticInput", "PhonologicalSubrules", "PhoneticOutput", "LeftEnvironment", "PhoneticTemplate",
+                    "Allomorphs", "Allomorph", "PhoneticSequence", "OptionalSegmentSequence", "SimpleContext"):
+            with self.subTest(tag):
+                start = re.search(rf"<{tag}(?=[\s/>])", GRAMMAR).start()
+                marked = GRAMMAR[start:start + len(tag) + 2]
+                self.assertIn(UNKNOWN, self.changed(marked, f'<{tag} surprise="1"{marked[-1]}'))
+
+    def test_an_inactive_element_is_marked(self):
+        self.assertIn(UNKNOWN, self.changed('<PhonologicalRule id="drop"', '<PhonologicalRule isActive="no" id="drop"'))
+
+    def test_the_category_an_affix_needs_is_shown(self):
+        self.assertIn("Affix (only on Verb words):", self.changed("<Name>past</Name>", "<Name>past</Name>"))
+
+    def test_a_reduplication_type_is_shown(self):
+        self.assertIn("the copy counts as a prefix", self.changed("<MorphologicalOutput>", '<MorphologicalOutput redupMorphType="prefix">'))
+
+    def test_a_stretch_with_a_higher_minimum_is_spelled_out(self):
+        self.assertIn("splits the stem", self.changed('min="1" max="-1"', 'min="2" max="-1"'))
+
+    def compound_lines(self, *changes, last=None):
+        sequence = '<PhoneticSequence id="{}"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="any"/></OptionalSegmentSequence></PhoneticSequence>'
+        rule = ('''<CompoundingRule id="cr"><Name>c</Name><CompoundingSubrules><CompoundingSubrule>
+          <HeadMorphologicalInput>''' + sequence.format("h") + '''</HeadMorphologicalInput>
+          <NonHeadMorphologicalInput>''' + sequence.format("n") + '''</NonHeadMorphologicalInput>
+          <MorphologicalOutput MPRFeatures="ic"><CopyFromInput index="h"/><CopyFromInput index="n"/></MorphologicalOutput>
+        </CompoundingSubrule></CompoundingSubrules></CompoundingRule></MorphologicalRuleDefinitions>''')
+        text = GRAMMAR.replace("</MorphologicalRuleDefinitions>", rule).replace(
+            "<CharacterDefinitionTable", '<MorphologicalPhonologicalRuleFeature id="ic">classA</MorphologicalPhonologicalRuleFeature><CharacterDefinitionTable')
+        for old, new in changes:
+            self.assertIn(old, text)
+            text = text.replace(old, new, 1)
+        if last:
+            text = f'<{last} surprise="1"'.join(text.rsplit(f"<{last}", 1))
+        return "\n".join(self.grammar(text).explain([], ["cr"])[0])
+
+    def test_a_compound_says_what_it_marks_the_word(self):
+        self.assertEqual("Compound rule: `head other` (marks the word classA)", self.compound_lines())
+
+    def test_a_compound_shows_or_reports_what_its_inputs_and_output_hold(self):
+        self.assertIn("the head must be marked classA", self.compound_lines(
+            ("<HeadMorphologicalInput>", '<HeadMorphologicalInput requiredMPRFeatures="ic">')))
+        for tag in ("HeadMorphologicalInput", "NonHeadMorphologicalInput", "MorphologicalOutput", "CompoundingSubrules"):
+            with self.subTest(tag):
+                self.assertIn(UNKNOWN, self.compound_lines(last=tag))
+        self.assertIn("the other is read as", self.compound_lines(
+            ('<PhoneticSequence id="n">', '<PhoneticSequence id="n"><Segment segment="sh"/>')))
+        self.assertIn("the other is removed", self.compound_lines(('<CopyFromInput index="n"/>', "")))
+
+    def test_a_stem_name_shows_the_categories_it_is_for(self):
+        stem_name = ('<StemNames><StemName id="sn" partsOfSpeech="v"><Name>Perf</Name><Regions><Region/></Regions>'
+                     '</StemName></StemNames><CharacterDefinitionTable')
+        grammar = self.grammar(GRAMMAR.replace("<CharacterDefinitionTable", stem_name, 1))
+        self.assertIn("on Verb words", grammar.stem_name("sn"))
+
+    def test_alpha_variables_keep_their_own_letters(self):
+        text = GRAMMAR.replace("<Strata>", '<VariableFeature id="b" name="β" phonologicalFeature="f"/><Strata>').replace(
+            '<SimpleContext naturalClass="V"/>',
+            '<SimpleContext naturalClass="V"><AlphaVariables><AlphaVariable variableFeature="b"/></AlphaVariables></SimpleContext>', 1)
+        self.assertIn("V[β f]", "\n".join(self.grammar(text).explain([], ["drop"])[0]))
 
     def test_an_unknown_rule_id_raises(self):
         with self.assertRaises(KeyError):

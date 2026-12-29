@@ -17,7 +17,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `menulik` = NPFX + TULIK ‘carve’ ([grammar](../edge-cases/mpr-gated-exception/grammar.xml), [words](../edge-cases/mpr-gated-exception/words.yaml))
 
 - Stem ‘carve’ (vNasalDemo): `tulik`
-- Affix: adds `meN` before the stem
+- Affix (only on vNasalDemo words): adds `meN` before the stem
 - Sound rule (left to right): `N → n / _ Alveolar` (only on vNasalDemo words)
 - Sound rule (left to right): `VoicelessObstruent → ∅ / Nasal _` (only on vNasalDemo words; never for words marked AffixDelExcl)
 - Classes: Alveolar = n t; VoicelessObstruent = t k s p; Nasal = N m n
@@ -29,7 +29,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `katabit` = KTB ‘write’ + P1SG ‘perf1sg’ ([grammar](../languages/templatic-root-modification/grammar.xml), [words](../languages/templatic-root-modification/words.yaml))
 
 - Stem ‘write’ (v): `katab`
-- Affix *perf1sg*: adds `t` after the stem
+- Affix *perf1sg* (only on v words): adds `t` after the stem
 - Sound rule (all matches change at once): `∅ → i / Consonant _ Consonant` (only on v words)
 - Classes: Consonant = k g t d b p s m q l h r
 
@@ -42,7 +42,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `membalo` = NPFX + BALO ‘gather’ ([grammar](../edge-cases/mpr-gated-exception/grammar.xml), [words](../edge-cases/mpr-gated-exception/words.yaml))
 
 - Stem ‘gather’ (vNasalDemo): `balo`
-- Affix: adds `meN` before the stem
+- Affix (only on vNasalDemo words): adds `meN` before the stem
 - Sound rule (left to right): `N → m / _ Bilabial` (only on vNasalDemo words)
 - Classes: Bilabial = m b p
 
@@ -75,8 +75,8 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kele` = KEL ‘bend’ + PRES ‘present’ ([grammar](../languages/suffixing-vowel-harmony/grammar.xml), [words](../languages/suffixing-vowel-harmony/words.yaml))
 
 - Stem ‘bend’ (v): `kel`
-- Affix *present*: adds `le` after the stem
-- Sound rule (left to right): `Consonant[α place, α voice] → ∅ / Consonant[α place, α voice] _ VowelOnly`
+- Affix *present* (only on v words): adds `le` after the stem
+- Sound rule (left to right): `Consonant[α place, β voice] → ∅ / Consonant[α place, β voice] _ VowelOnly`
 - Classes: Consonant = k t d l n m r g y s b; VowelOnly = a e i u
 
 **How it comes out:** The root kel plus the present -le would give kelle. A rule deletes the second l, because it matches the first in place and voice and a vowel follows.
@@ -88,7 +88,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `satun` = SAT ‘sit’ + ALPHA ‘alphaSuf’ ([grammar](../languages/suffixing-vowel-harmony/grammar.xml), [words](../languages/suffixing-vowel-harmony/words.yaml))
 
 - Stem ‘sit’ (vAlpha): `sat`
-- Affix *alphaSuf*: adds `in` after the stem
+- Affix *alphaSuf* (only on vAlpha words): adds `in` after the stem
 - Sound rule (left to right): `HighVowelAnyBack → HighVowelAnyBack[α back] / VowelAnyBack[α back] (Consonant) _` (only on vAlpha words)
 - Classes: HighVowelAnyBack = i u; VowelAnyBack = a e i u; Consonant = k t d l n m r g y s b
 
@@ -122,7 +122,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `nmo` = KAN + BO ([grammar](../edge-cases/boundary-narrowing-probe/grammar.xml), [words](../edge-cases/boundary-narrowing-probe/words.yaml))
 
 - Stem (n): `n`
-- Affix: adds `+bo` after the stem
+- Affix (only on n words): adds `+bo` after the stem
 - Sound rule (left to right): `+ b → m / nasal _`
 - Classes: nasal = n m
 
@@ -135,7 +135,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `yçi` = YI_feed + C_feed ([grammar](../edge-cases/metathesis-swap-then-gap/grammar.xml), [words](../edge-cases/metathesis-swap-then-gap/words.yaml))
 
 - Stem (v_feed): `yi`
-- Affix: splits the stem as `[1: Any_feed+]` and builds `c+ 1`
+- Affix (only on v_feed words): splits the stem as `[1: Any_feed+]` and builds `c+ 1`
 - Swap rule (left to right): `Moved_feed₁ Onset_feed₂ → Onset_feed₂ Moved_feed₁`
 - Sound rule (left to right): `c → ç / y _`
 - Classes: Any_feed = c ç m n y u i e š ž đ ħ ŧ ā; Moved_feed = c m n š đ ħ; Onset_feed = y u
@@ -185,7 +185,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kytæsǿ` = BOOK_tone + OBJ_tone ([grammar](../edge-cases/process-morphology-in-place-mutation/grammar.xml), [words](../edge-cases/process-morphology-in-place-mutation/words.yaml))
 
 - Stem (root_tone): `kytæsø`
-- Affix: splits the stem as `[1: Any_tone*] [2: Vow_tone]` and builds `1 2(→High_tone)`
+- Affix (only on root_tone words): splits the stem as `[1: Any_tone*] [2: Vow_tone]` and builds `1 2(→High_tone)`
 - Classes: High_tone = ǽ ý ǿ; Any_tone = æ ǽ y ý ø ǿ k t s m n l; Vow_tone = æ ǽ y ý ø ǿ
 
 **How it comes out:** Object is marked only by a high tone on the last vowel: kytæsø becomes kytæsǿ. No sound is added.
@@ -195,7 +195,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `mǿtǽsǽný` = SON_tone + OBJ_tone ([grammar](../edge-cases/process-morphology-in-place-mutation/grammar.xml), [words](../edge-cases/process-morphology-in-place-mutation/words.yaml))
 
 - Stem (root_tone): `mǿtæsæny`
-- Affix: splits the stem as `[1: Any_tone*] [2: Vow_tone]` and builds `1 2(→High_tone)`
+- Affix (only on root_tone words): splits the stem as `[1: Any_tone*] [2: Vow_tone]` and builds `1 2(→High_tone)`
 - Sound rule (left to right): `Vow_tone → High_tone / High_tone Any_tone* _ Any_tone* High_tone`
 - Classes: High_tone = ǽ ý ǿ; Any_tone = æ ǽ y ý ø ǿ k t s m n l; Vow_tone = æ ǽ y ý ø ǿ
 
@@ -212,7 +212,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `pitat` = PIPFX1 ‘prefixPi1’ + TATV ‘tie’ ([grammar](../languages/polysynthetic-stratal-derivation-chain/grammar.xml), [words](../languages/polysynthetic-stratal-derivation-chain/words.yaml))
 
 - Stem ‘tie’ (v1): `tat`
-- Affix *prefixPi1*: adds `pi` before the stem
+- Affix *prefixPi1* (only on v1 words): adds `pi` before the stem
 
 **How it comes out:** The prefix pi- is added before the verb tat.
 
@@ -221,7 +221,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `bahain` = BAHA ‘flood’ + LNK ‘linker’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘flood’ (nLnk): `baha`
-- Affix *linker*: adds `in` after the stem
+- Affix *linker* (only on nLnk words): adds `in` after the stem
 
 **How it comes out:** The suffix -in is added after the root baha.
 
@@ -230,7 +230,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `keadilan` = NMLZ ‘circumKeAn’ + ADIL ‘just’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘just’ (vCircum): `adil`
-- Affix *circumKeAn*: adds `ke` before the stem and `an` after it
+- Affix *circumKeAn* (only on vCircum words): adds `ke` before the stem and `an` after it
 
 **How it comes out:** One affix puts ke- before the stem adil and -an after it.
 
@@ -239,7 +239,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `sumulat` = SULAT ‘write’ + AV ‘infixUm’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘write’ (vInfix): `sulat`
-- Affix *infixUm*: splits the stem as `[1: Consonant] [2: X+]` and builds `1 um 2`
+- Affix *infixUm* (only on vInfix words): splits the stem as `[1: Consonant] [2: X+]` and builds `1 um 2`
 - Classes: Consonant = p b m t d n s l r k h; X = any sound
 
 **How it comes out:** The affix -um- goes after the first consonant of sulat, giving s-um-ulat.
@@ -249,7 +249,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kib` = KAB ‘bear’ + SLOTMOD ([grammar](../languages/templatic-root-modification/grammar.xml), [words](../languages/templatic-root-modification/words.yaml))
 
 - Stem ‘bear’ (vSlotMod): `kab`
-- Affix: splits the stem as `[1: X*] [2: a] [3: X*]` and builds `1 2(→i) 3`
+- Affix (only on vSlotMod words): splits the stem as `[1: X*] [2: a] [3: X*]` and builds `1 2(→i) 3`
 - Classes: X = any sound
 
 **How it comes out:** The only mark is a change of vowel inside the root: kab becomes kib. Nothing is added.
@@ -261,7 +261,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `katibɯd` = KTB ‘arrange’ + PERF ‘perfNonContig’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘arrange’ (vNonContig): `ktb`
-- Affix *perfNonContig*: splits the stem as `[1: Consonant] [2: Consonant] [3: Consonant]` and builds `1 a 2 a 3 ɯd`
+- Affix *perfNonContig* (only on vNonContig words): splits the stem as `[1: Consonant] [2: Consonant] [3: Consonant]` and builds `1 a 2 a 3 ɯd`
 - Sound rule (left to right): `a → i / _ VoicedCons` (only on vNonContig words)
 - Classes: Consonant = p b m t d n s l r k h; VoicedCons = b m d n l r
 
@@ -272,7 +272,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `pur` = PURE ‘finish’ + INCP ‘truncateFinalE’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘finish’ (vTrunc): `pure`
-- Affix *truncateFinalE*: splits the stem as `[1: X+] [2: e]` and builds `1`; part 2 is removed
+- Affix *truncateFinalE* (only on vTrunc words): splits the stem as `[1: X+] [2: e]` and builds `1`; part 2 is removed
 - Classes: X = any sound
 
 **How it comes out:** The affix removes the final e of the stem and adds nothing, so pure becomes pur.
@@ -282,10 +282,10 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kaun` = KAUN + PST + REL ([grammar](../edge-cases/authored-null-affix-allomorph/grammar.xml), [words](../edge-cases/authored-null-affix-allomorph/words.yaml))
 
 - Stem (v): `kaun`
-- Affix, the first form that fits:
+- Affix (only on v words), the first form that fits:
   - splits the stem as `[1: X* n]` and builds `1 +∅`
   - splits the stem as `[1: X* t]` and builds `1 +ta`
-- Affix: adds nothing audible (a zero form, written `+∅`)
+- Affix (only on v words): adds nothing audible (a zero form, written `+∅`)
 - Affix template (for v): slot 1 (required): PST; slot 2 (required): REL
 - Classes: X = any sound
 
@@ -299,7 +299,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 - Stem ‘land’ (n): `nuna`
 - Affix *verbalize* (turns n into v): adds `liq` after the stem
-- Affix *indic3sg*: adds `vuq` after the stem
+- Affix *indic3sg* (only on v words): adds `vuq` after the stem
 
 **How it comes out:** The suffix -liq turns the noun nuna into a verb, and the verb ending -vuq is then added.
 
@@ -310,7 +310,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `katishish` = KAT + CAUS ([grammar](../edge-cases/affix-multiple-application/grammar.xml), [words](../edge-cases/affix-multiple-application/words.yaml))
 
 - Stem (v): `kat`
-- Affix (may be added up to 2 times): adds `ish` after the stem
+- Affix (only on v words; may be added up to 2 times): adds `ish` after the stem
 
 **How it comes out:** The causative -ish is added twice, the most its limit allows.
 
@@ -321,8 +321,8 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `katelish` = KAT + APPL + CAUS ([grammar](../edge-cases/affix-multiple-application/grammar.xml), [words](../edge-cases/affix-multiple-application/words.yaml))
 
 - Stem (v): `kat`
-- Affix (may be added up to 2 times): adds `ish` after the stem
-- Affix (may be added up to 2 times): adds `el` after the stem
+- Affix (only on v words; may be added up to 2 times): adds `ish` after the stem
+- Affix (only on v words; may be added up to 2 times): adds `el` after the stem
 
 **How it comes out:** The applicative -el comes before the causative -ish here. The other order, katishel, is also a word.
 
@@ -331,7 +331,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kantay` = SING + 1SG ‘person1sg’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
 - Stem (v): `taki`, `kanta`
-- Affix *person1sg*, the first form that fits:
+- Affix *person1sg* (only on v words), the first form that fits:
   - splits the stem as `[1: X* Consonant]` and builds `1 +ni`
   - splits the stem as `[1: X* Vowel]` and builds `1 +y`
 - Co-occurrence limit: the allomorph `kanta` may not occur with `+cha` ‘evidConjectural’ anywhere in the word
@@ -350,7 +350,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `tulatula` = RDPL ‘redupFull’ + TULA ‘help’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘help’ (vRedup): `tula`
-- Affix *redupFull*: copies the whole stem, so it stands twice
+- Affix *redupFull* (only on vRedup words): copies the whole stem, so it stands twice (the copy counts as a prefix)
 
 **How it comes out:** The whole stem tula is copied.
 
@@ -359,7 +359,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `budebu` = BUDE + REDB ‘redupB’ ([grammar](../edge-cases/template-pool-separators/grammar.xml), [words](../edge-cases/template-pool-separators/words.yaml))
 
 - Stem (B): `bude`
-- Affix *redupB*: splits the stem as `[1: CB] [2: VB] [3: X+]` and builds `1 2 3 1 2`
+- Affix *redupB* (only on B words): splits the stem as `[1: CB] [2: VB] [3: X+]` and builds `1 2 3 1 2` (the copy counts as a suffix)
 - Classes: CB = b d; VB = u e; X = any sound
 
 **How it comes out:** The first consonant and vowel of bude are copied after the stem.
@@ -371,7 +371,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `titula` = RDPI ‘redupFixedI’ + TULA ‘help’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘help’ (vRedup): `tula`
-- Affix *redupFixedI*: splits the stem as `[1: Consonant] [2: Vowel] [3: X+]` and builds `1 2(→i) 1 2 3`
+- Affix *redupFixedI* (only on vRedup words): splits the stem as `[1: Consonant] [2: Vowel] [3: X+]` and builds `1 2(→i) 1 2 3` (the copy counts as a prefix)
 - Classes: Consonant = p b m t d n s l r k h; Vowel = a e i u ɯ; X = any sound
 
 **How it comes out:** The first consonant and vowel of tula are copied in front, and the vowel of the copy is always i.
@@ -381,7 +381,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `hasaasa` = RDPL ‘redupFull’ + HASA ‘carry’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
 - Stem ‘carry’ (vRedup): `hasa`
-- Affix *redupFull*: copies the whole stem, so it stands twice
+- Affix *redupFull* (only on vRedup words): copies the whole stem, so it stands twice (the copy counts as a prefix)
 - Sound rule (left to right): `h → ∅ / Vowel _ a` (only on vRedup words)
 - Classes: Vowel = a e i u ɯ
 
@@ -396,7 +396,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `takiy` = SING + 1SG ‘person1sg’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
 - Stem (v): `taki`, `kanta`
-- Affix *person1sg*, the first form that fits:
+- Affix *person1sg* (only on v words), the first form that fits:
   - splits the stem as `[1: X* Consonant]` and builds `1 +ni`
   - splits the stem as `[1: X* Vowel]` and builds `1 +y`
 - Classes: X = any sound; Consonant = k l m n p s sh t w y ch; Vowel = a i u
@@ -410,7 +410,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `katra` = KAT + RA ([grammar](../edge-cases/same-form-allomorphs-by-class/grammar.xml), [words](../edge-cases/same-form-allomorphs-by-class/words.yaml))
 
 - Stem (v; marked A): `kat`
-- Affix, the first form that fits:
+- Affix (only on v words), the first form that fits:
   - adds `ra` after the stem (only for stems marked A)
   - adds `ra` after the stem (only for stems marked B)
 
@@ -423,7 +423,7 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `wamwa` = WAM + FORMAGREE ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
 - Stem (vNestedFeatures; num = sg): `wam`
-- Affix, the first form that fits:
+- Affix (only on vNestedFeatures words), the first form that fits:
   - adds `wa` after the stem (only on a word with num = sg)
   - adds `wi` after the stem (only on a word with num = pl)
 
@@ -436,8 +436,8 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `walaknkisi` = WALAK ‘carry.about’ + 2SG ‘person2sg’ + REP ‘evidReportative’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
 - Stem ‘carry.about’ (v): `walak`
-- Affix *person2sg*: adds `+nki` after the stem
-- Affix *evidReportative*, the first form that fits:
+- Affix *person2sg* (only on v words): adds `+nki` after the stem
+- Affix *evidReportative* (only on v words), the first form that fits:
   - adds `+si` after the stem
   - adds `+shi` after the stem
 
@@ -447,8 +447,8 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Word:** `hilaku` = HLK ‘go’ + IMPF ‘aspImpf’ ([grammar](../languages/templatic-root-modification/grammar.xml), [words](../languages/templatic-root-modification/words.yaml))
 
-- Stem ‘go’ (vStemName): `halak`, `hilak` (stem form *ImpfPerf*, used for aspect = impf or aspect = perf), `hulak` (stem form *PerfJuss*, used for aspect = perf or aspect = juss)
-- Affix *aspImpf* (marks the word aspect = impf): adds `u` after the stem
+- Stem ‘go’ (vStemName): `halak`, `hilak` (stem form *ImpfPerf*, used for aspect = impf or aspect = perf on vStemName words), `hulak` (stem form *PerfJuss*, used for aspect = perf or aspect = juss on vStemName words)
+- Affix *aspImpf* (only on vStemName words; marks the word aspect = impf): adds `u` after the stem
 
 **How it comes out:** Before the imperfective -u the root for go takes the special form hilak.
 
@@ -463,8 +463,8 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `andikisha` = AND ‘write’ + CAUS ‘causative’ + FV ‘finalVowel’ ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
 - Stem ‘write’ (vExtension): `andik`
-- Affix *causative*: adds `ish` after the stem
-- Affix *finalVowel*: adds `a` after the stem
+- Affix *causative* (only on vExtension words): adds `ish` after the stem
+- Affix *finalVowel* (only on vExtension words): adds `a` after the stem
 - Affix template (for vExtension): slot 1 (optional): causative; slot 2 (optional): applicative; slot 3 (required): finalVowel
 
 **How it comes out:** The root takes the causative -ish and then the final vowel -a, each in its own slot. The applicative slot between them is optional and left empty.
@@ -476,8 +476,8 @@ The words are mostly invented and belong to no real language. An expected result
 **Word:** `kesepez` = KES ‘sing’ + NUMPL + AGR ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
 - Stem ‘sing’ (vAgreement; num = sg): `kes`
-- Affix (marks the word num = pl): adds `ep` after the stem
-- Affix (only on a word with num = pl): adds `ez` after the stem
+- Affix (only on vAgreement words; marks the word num = pl): adds `ep` after the stem
+- Affix (only on vAgreement words; only on a word with num = pl): adds `ez` after the stem
 
 **How it comes out:** The plural -ep makes the word plural, and only then can the agreement ending -ez follow. The singular of the root kes is overridden by the plural.
 
@@ -501,8 +501,8 @@ The words are mostly invented and belong to no real language. An expected result
 
 - Stem (n): `ba`
 - Stem (n): `ga`
-- Affix: adds `m` after the stem (only for stems marked classA)
-- Compound rule (head: n; other member: n; result: n): `head + other`
+- Affix (only on n words): adds `m` after the stem (only for stems marked classA)
+- Compound rule (head: n; other member: n; result: n): `head + other` (marks the word classA)
 
 **How it comes out:** The compound ba plus ga is put in class A, so the class A suffix -m can follow it. Neither root has a class.
 
@@ -555,7 +555,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Word:** `takuvuq` = taku + INFL ‘indic3sg’, or takuvuq ([grammar](../languages/polysynthetic-stratal-derivation-chain/grammar.xml), [words](../languages/polysynthetic-stratal-derivation-chain/words.yaml))
 
-- Affix *indic3sg*: adds `vuq` after the stem
+- Affix *indic3sg* (only on v words): adds `vuq` after the stem
 
 **How it comes out:** taku is not in the dictionary. With guessing switched on, the parser proposes it as a verb root before the ending -vuq, and also offers the whole word as a root.
 
