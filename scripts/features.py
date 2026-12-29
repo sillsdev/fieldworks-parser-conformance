@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The feature page, docs/features.md: what the parser can do, each feature with a word and the rules that do it.
+"""The feature page, docs/features.md: what the parser can do, each question with a word and the rules that build it.
 
     python3 scripts/features.py            check the picks and that docs/features.md is current (suite.py check runs this)
     python3 scripts/features.py --write    rewrite docs/features.md (suite.py fix does this too)
@@ -7,11 +7,10 @@
     python3 scripts/features.py --site URL write the page for a web site to stdout: links into the repository go to
                                            URL (for example https://github.com/OWNER/REPO/blob/SHA)
 
-Nothing on the page is written for the page. Feature names come from constructs.txt and labels.tsv, words and
-explanations from words.yaml, rules from grammar.xml (scripts/rules_render.py), limits from status.yaml, the declined
-files and docs/fieldworks-cannot-say.md. docs/feature-picks.tsv only points: label, test case, word, refused word,
-ids of the rules the example is about, and `yes` for the short table. This module holds the plain question and the group
-of each top-level label, which no data file has. Standard library plus PyYAML.
+docs/feature-picks.tsv holds the questions and their sections, the only text written for the page, and points at a word of
+a test case. The word, its explanation (the first paragraph of its note) and the refused word come from words.yaml, the
+rules from grammar.xml (scripts/rules_render.py), the table at the end from constructs.txt, labels.tsv, status.yaml and
+the declined files, and the limits from docs/fieldworks-cannot-say.md. Standard library plus PyYAML.
 """
 import json
 import posixpath
@@ -26,57 +25,25 @@ from suite import LABEL_SEP, ROOT, child_labels, constructs, fixture_dirs, fixtu
 
 PAGE = "docs/features.md"
 PICKS = "docs/feature-picks.tsv"
-HEADER = ["label", "test case", "word", "refused word", "rules", "short"]
-GROUPS = ("Sounds and sound changes", "Tone and stress", "Affixes", "Copying", "Inflection", "Compounds",
-          "Exceptions and conditions", "Clitics", "Spelling", "Parser behaviour")
-SOUNDS, TONE, AFFIXES, COPYING, INFLECTION, COMPOUNDS, EXCEPTIONS, CLITICS, SPELLING, PARSER = GROUPS
-# Top-level label -> (question, group). A label missing here is still listed, under its own name.
-TITLES = {
-    "Stratum (Linear/Unordered rule order)": ("Can some affixes belong to an earlier layer than others?", INFLECTION),
-    "AffixProcessRule: prefix/suffix/circumfix/infix": ("Can it do prefixes, suffixes, circumfixes and infixes?", AFFIXES),
-    "AffixProcessRule: reduplication (ReduplicationHint)": ("Can it copy part or all of a stem?", COPYING),
-    "AffixProcessRule: subtraction/truncation": ("Can an affix take sounds away?", AFFIXES),
-    "CompoundingRule": ("Can it make compounds?", COMPOUNDS),
-    "MorphologicalOutputAction: CopyFromInput/InsertSegments": ("Can an affix simply add sounds to a stem?", AFFIXES),
-    "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext": ("Can an affix change or insert a vowel inside the stem?", AFFIXES),
-    "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)": ("Can sounds change, drop out, appear or merge?", SOUNDS),
-    "RewriteRule Simultaneous": ("Can a sound rule change every match at once?", SOUNDS),
-    "RewriteRule direction (Dir): left-to-right": ("Can a sound rule work from left to right?", SOUNDS),
-    "RewriteRule direction (Dir): right-to-left": ("Can a sound rule work from right to left?", SOUNDS),
-    "RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level": (
-        "Can a sound rule apply only to some word classes or some words?", EXCEPTIONS),
-    "MetathesisRule": ("Can two sounds change places?", SOUNDS),
-    "Affix template slots (obligatory/disjunctive/ordering)": ("Can affixes go in fixed slots, some required?", INFLECTION),
-    "Clitic rules (Clitics stratum) after a final template": ("Can a clitic follow a fully inflected word?", CLITICS),
-    "Clitics stratum: clitic designation by stratum name alone": ("Can it do proclitics and enclitics?", CLITICS),
-    "NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision": (
-        "Can classes of sounds be listed or defined by features?", SOUNDS),
-    "Boundary markers (CharacterDefinitionTable)": ("Can rules and spellings see morpheme boundaries?", SPELLING),
-    "MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule": ("Can it forbid two morphemes from occurring together?", EXCEPTIONS),
-    "MPR features/groups": ("Can some words be marked as exceptions or as a class of their own?", EXCEPTIONS),
-    "Guesser/LexicalGuess": ("Can it guess a root that is not in the dictionary?", PARSER),
-    "Disjunctive allomorphs / free-fluctuation": ("Can an affix have several forms?", AFFIXES),
-    "Stem names": ("Can a root have a special stem for some inflections?", INFLECTION),
-    "Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)": (
-        "Can affixes require or assign grammatical features?", INFLECTION),
-    "Alpha-variable phonological environments (VariableFeature/AlphaVariables)": (
-        "Can a sound copy a feature from its neighbour?", SOUNDS),
-    "CharacterDefinitionTable pattern shapes: optional group / Kleene star": (
-        "Can a rule look past optional or repeated sounds?", SOUNDS),
-    "CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features)": (
-        "Can compounding be limited?", COMPOUNDS),
-    "Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)": (
-        "Can an affix be allowed to repeat, or be limited?", AFFIXES),
-    "Tracing (TraceType)": ("Can it show how a word was analysed?", PARSER),
-    "Element deactivation (isActive) across loader collections": ("Can a rule be switched off without deleting it?", PARSER),
-    "Variant entries (sense-less entry loaded under its component entry's MSA)": ("Can a dictionary entry be a variant of another?", PARSER),
-}
+HEADER = ["section", "question", "test case", "word", "refused word", "rules"]
+KEYS = ("section", "question", "case", "word", "refused", "rules")
+SHOW = ("templates", "layers", "limits")
+MAX_QUESTION_WORDS, MAX_NOTE_SENTENCES = 12, 3
 CELL_TAGS = re.compile(r"^(\s*\[cells? [^\]]*\])+\s*")
+CONTROL = re.compile(r"^(Head-side control|Control)[.:]\s*")
 SOUND_LABELS = ("RewriteRule", "MetathesisRule")
+RULE_TAGS = ("PhonologicalRule", "MetathesisRule", "CompoundingRule")
 
 
 def plain_note(note: str) -> str:
-    return " ".join(CELL_TAGS.sub("", note or "").split())
+    """What the page shows of a word's note: its first paragraph, without the cell tag and the word "Control"."""
+    first = (note or "").strip().split("\n")[0]
+    text = CONTROL.sub("", " ".join(CELL_TAGS.sub("", first).split()))
+    return text[:1].upper() + text[1:] if CONTROL.match(CELL_TAGS.sub("", first)) else text
+
+
+def sentences(text: str) -> int:
+    return len([part for part in re.split(r"(?<=[.?!])\s+", text) if part])
 
 
 def ancestry(label: str) -> list:
@@ -95,7 +62,7 @@ def read_picks(root: Path = ROOT) -> tuple:
         if len(cells) != len(HEADER):
             problems.append(f"{PICKS}: {len(cells)} cells, not {len(HEADER)}: {line!r}")
             continue
-        rows.append(dict(zip(("label", "case", "word", "refused", "rules", "short"), (c.strip() for c in cells))))
+        rows.append(dict(zip(KEYS, (c.strip() for c in cells))))
     return rows, problems
 
 
@@ -109,7 +76,7 @@ class Suite:
         status = load_words(root / "status.yaml") or {}
         self.defects = [r for r in status.get("exceptions") or [] if r["kind"] == "reference-defect"]
         self.declined = declined_rows(root)
-        self.shapes = [{name: getattr(shape, name) for name in SHAPES_HEADER if name != "shape"} | {"shape": shape.name} for shape in SHAPES]
+        self.shapes = [{name: getattr(shape, "name" if name == "shape" else name) for name in SHAPES_HEADER} for shape in SHAPES]
 
     def word(self, case: str, text: str):
         return next((w for w in self.words.get(case, []) if w["word"] == text), None)
@@ -119,12 +86,12 @@ class Suite:
 
     def defects_of(self, label: str) -> list:
         """The recorded reference defects on words that carry this label."""
-        found = {}
+        found = set()
         for row in self.defects:
             words = [self.word(row["case"], row["word"])] if row.get("word") else self.words.get(row["case"], [])
             if any(w and self.carries(w, label) for w in words):
-                found.setdefault(row["ref"], set()).add(row["case"])
-        return [{"ref": ref, "test_cases": sorted(cases)} for ref, cases in sorted(found.items())]
+                found.add(row["ref"])
+        return sorted(found)
 
     def declined_for(self, label: str) -> list:
         """Declined rule shapes in a grammar that holds words for a sound-rule label."""
@@ -137,29 +104,7 @@ def defective(suite: Suite, case: str, word: str) -> bool:
     return any(r["case"] == case and r.get("word") in (None, word) for r in suite.defects)
 
 
-def heading(suite: Suite, label: str) -> str:
-    if label in TITLES:
-        return TITLES[label][0]
-    meaning = suite.meanings.get(label)
-    if not meaning:
-        return label
-    first = meaning.split()[0]
-    if first in ("A", "An", "The"):
-        meaning = meaning[0].lower() + meaning[1:]
-    return f"Can it handle this: {meaning.rstrip('.?')}?"
-
-
-def group(label: str) -> str:
-    text = label.lower()
-    for words, found in ((("reduplication", "repeated copy"), COPYING), (("compound",), COMPOUNDS),
-                         (("boundary marker", "multigraph", "spelling"), SPELLING), (("template", "stem names", "inflection"), INFLECTION),
-                         (("exception feature", "skipped segment", "dropped"), EXCEPTIONS)):
-        if LABEL_SEP in label and any(w in text for w in words):
-            return found
-    return TITLES.get(ancestry(label)[0], (None, PARSER))[1]
-
-
-def parses_of(suite: Suite, grammar: Grammar, word: dict) -> list:
+def parses_of(grammar: Grammar, word: dict) -> list:
     found = {}
     for parse in word.get("parses") or []:
         found[parse["signature"]] = found.get(parse["signature"], 0) + 1
@@ -169,60 +114,70 @@ def parses_of(suite: Suite, grammar: Grammar, word: dict) -> list:
 
 
 def entry(suite: Suite, row: dict, problems: list) -> dict:
-    """The record for one pick, or None with the reason added to `problems`."""
-    label, case, text, refused = row["label"], row["case"], row["word"], row["refused"]
-    where = f"{PICKS}: {label}"
+    """The record for one row, or None with the reason added to `problems`."""
+    question, case, text, refused = row["question"], row["case"], row["word"], row["refused"]
+    where = f"{PICKS}: {question}"
     before = len(problems)
-    if label not in suite.labels:
-        problems.append(f"{where}: not a label of constructs.txt or labels.tsv")
+    if len(question.split()) > MAX_QUESTION_WORDS or not question.endswith("?"):
+        problems.append(f"{where}: a question ends in ? and has at most {MAX_QUESTION_WORDS} words")
+    record = {"section": row["section"], "question": question, "word": None, "labels": []}
+    if not case:
+        if text or refused or row["rules"]:
+            problems.append(f"{where}: a word or rule without a test case")
+        return record
     if case not in suite.cases:
         problems.append(f"{where}: no test case {case!r}")
-        return None
+        return record
     word = suite.word(case, text)
-    if word is None:
-        problems.append(f"{where}: {case} has no word {text!r}")
-        return None
-    if not word.get("parses"):
-        problems.append(f"{where}: word {text!r} has no expected parse")
-    if not suite.carries(word, label):
-        problems.append(f"{where}: word {text!r} does not carry this label")
-    if defective(suite, case, text):
-        problems.append(f"{where}: word {text!r} has a recorded reference defect")
-    if not plain_note(word.get("note")):
-        problems.append(f"{where}: word {text!r} has no note")
-    other = None
-    if refused:
-        other = suite.word(case, refused)
-        if other is None:
-            problems.append(f"{where}: {case} has no word {refused!r}")
-        elif not other.get("expect_fail"):
-            problems.append(f"{where}: refused word {refused!r} is not expect_fail")
-        elif not plain_note(other.get("note")):
-            problems.append(f"{where}: refused word {refused!r} has no note")
-        if other is not None and defective(suite, case, refused):
-            problems.append(f"{where}: refused word {refused!r} has a recorded reference defect")
-    if len(problems) > before:
-        return None
+    if word is None or not word.get("parses"):
+        problems.append(f"{where}: {case} has no word {text!r} with a parse")
+        return record
+    other = suite.word(case, refused) if refused else None
+    if refused and (other is None or not other.get("expect_fail")):
+        problems.append(f"{where}: {case} has no expect_fail word {refused!r}")
+        return record
+    for found, most in ((word, MAX_NOTE_SENTENCES), (other, 1)):
+        if found is None:
+            continue
+        note = plain_note(found.get("note"))
+        if not note or sentences(note) > most:
+            problems.append(f"{where}: the first paragraph of the note of {found['word']!r} needs 1 to {most} sentences")
+        if defective(suite, case, found["word"]):
+            problems.append(f"{where}: word {found['word']!r} has a recorded reference defect")
     grammar = Grammar(suite.cases[case] / "grammar.xml")
-    parses = parses_of(suite, grammar, word)
-    named = row["rules"].split()
+    parses = parses_of(grammar, word)
+    named = [token for token in row["rules"].split() if token not in SHOW]
+    if not named:
+        named = [r for r in word["parses"][0].get("rules") or []
+                 if r in grammar.by_id and grammar.by_id[r].tag in RULE_TAGS]
     for rule in named:
         if any(found[0] == case and found[1] == rule for found in suite.declined):
             problems.append(f"{where}: rule {rule!r} of {case} is a declined rule")
-    morphemes = [part["id"] for part in parses[0]["parts"]]
     try:
-        lines, legend = grammar.explain(morphemes, named)
+        lines, legend = grammar.explain([part["id"] for part in parses[0]["parts"]], named,
+                                        **{token: token in row["rules"].split() for token in SHOW})
     except KeyError as missing:
         problems.append(f"{where}: {case} has no element with id {missing}")
-        return None
+        return record
     if any(UNKNOWN in line for line in lines):
         problems.append(f"{where}: the renderer cannot show part of {case}: " + "; ".join(l for l in lines if UNKNOWN in l))
-    return {
+    if len(problems) > before:
+        return record
+    labels = [l for w in (word, other) if w for l in word_labels(w)]
+    record.update({
         "word": text, "parses": parses, "note": plain_note(word.get("note")),
         "refused": refused or None, "refused_note": plain_note(other.get("note")) if other else None,
         "rules": lines, "classes": legend, "test_case": case, "grammar": f"{case}/grammar.xml",
-        "short": row["short"] == "yes",
-    }
+        "labels": sorted({a for l in labels for a in ancestry(l)}),
+    })
+    return record
+
+
+def any_word(suite: Suite, label: str):
+    """(test case, word) of the plainest word that carries the label: a parsed one with no defect, where there is one."""
+    found = [(defective(suite, case, w["word"]), not w.get("parses"), case, w["word"])
+             for case, words in suite.words.items() for w in words if suite.carries(w, label)]
+    return min(found, key=lambda f: f[:2])[2:] if found else None
 
 
 def limits(suite: Suite) -> dict:
@@ -237,30 +192,36 @@ def limits(suite: Suite) -> dict:
             construct = re.split(r"(?<!\\)\|", line)[2].strip()
             if not construct.startswith("~~"):
                 cannot.append(construct)
-    return {"fieldworks_cannot_write": cannot,
-            "declined_shapes": suite.shapes}
+    return {"fieldworks_cannot_write": cannot, "declined_shapes": suite.shapes}
 
 
 def build(root: Path = ROOT) -> tuple:
     """(page data, problems)."""
     suite = Suite(root)
     rows, problems = read_picks(root)
-    examples = {}
+    entries, number = [], 0
     for row in rows:
-        if row["label"] in examples:
-            problems.append(f"{PICKS}: {row['label']}: listed twice")
-        examples[row["label"]] = entry(suite, row, problems)
-    features = []
+        record = entry(suite, row, problems)
+        if record["word"]:
+            number += 1
+            record["number"] = number
+        entries.append(record)
+    for question in {r["question"] for r in rows if [o["question"] for o in rows].count(r["question"]) > 1}:
+        problems.append(f"{PICKS}: {question}: listed twice")
+    labels = []
     for label in suite.labels:
-        features.append({"label": label, "heading": heading(suite, label), "group": group(label),
-                         "meaning": suite.meanings.get(label), "top_level": LABEL_SEP not in label,
-                         "example": examples.get(label), "reference_defects": suite.defects_of(label),
-                         "declined_shapes": suite.declined_for(label)})
-    top = [f for f in features if f["top_level"]]
-    counts = {"features": len(features), "with_example": sum(1 for f in features if f["example"]),
-              "with_refused_word": sum(1 for f in features if f["example"] and f["example"]["refused"]),
-              "top_level": len(top), "top_level_with_example": sum(1 for f in top if f["example"])}
-    return {"counts": counts, "groups": list(GROUPS), "features": features, "limits": limits(suite)}, problems
+        carrying = [e for e in entries if label in e["labels"]]
+        # the most focused entry: one whose word has an affix or a second root, then the one with the fewest labels
+        shown = min(carrying, key=lambda e: (len(e["parses"][0]["parts"]) < 2, len(e["labels"])), default=None)
+        other = None if shown else any_word(suite, label)
+        labels.append({"label": label, "meaning": suite.meanings.get(label), "entry": shown["number"] if shown else None,
+                       "test_case": shown["test_case"] if shown else other[0] if other else None,
+                       "word": shown["word"] if shown else other[1] if other else None,
+                       "reference_defects": suite.defects_of(label), "declined_shapes": suite.declined_for(label)})
+    counts = {"questions": len(entries), "with_example": number,
+              "with_refused_word": sum(1 for e in entries if e.get("refused")),
+              "labels": len(labels), "labels_in_an_entry": sum(1 for l in labels if l["entry"])}
+    return {"counts": counts, "entries": entries, "labels": labels, "limits": limits(suite)}, problems
 
 
 # -- the page -------------------------------------------------------------------------------------------------------
@@ -275,82 +236,72 @@ def part_text(part: dict) -> str:
     return f"{part['id']} ‘{part['gloss']}’" if part["gloss"] else part["id"]
 
 
-def entry_lines(number: int, feature: dict) -> list:
-    example = feature["example"]
-    case = example["test_case"]
-    lines = [f"### {number}. {feature['heading']}", "", f"Feature label: {feature['label']}", ""]
-    analyses = [" + ".join(part_text(p) for p in parse["parts"]) for parse in example["parses"]]
-    shown = list(dict.fromkeys(analyses))
-    lines.append(f"**Word:** `{example['word']}` = {shown[0]}" + (
-        f" (and {len(shown) - 1} other analyses)" if len(shown) > 2 else f", or {shown[1]}" if len(shown) == 2 else ""))
-    lines += ["", "**Rules:**", ""]
-    for line in example["rules"]:
+def title(entry: dict) -> str:
+    return f"{entry['number']}. {entry['question']}"
+
+
+def entry_lines(entry: dict) -> list:
+    case = entry["test_case"]
+    analyses = list(dict.fromkeys(" + ".join(part_text(p) for p in parse["parts"]) for parse in entry["parses"]))
+    links = f"[grammar](../{case}/grammar.xml), [words](../{case}/words.yaml)"
+    lines = [f"### {title(entry)}", "", f"**Word:** `{entry['word']}` = {', or '.join(analyses)} ({links})", ""]
+    for line in entry["rules"]:
         lines.append(f"  - {line.strip()}" if line.startswith("  ") else f"- {line}")
-    if example["classes"]:
-        lines += ["", "Classes: " + "; ".join(f"{name} = {members}" for name, members in example["classes"].items())]
-    lines += ["", f"**How it comes out:** {example['note']}", ""]
-    if example["refused"]:
-        lines.append(f"**Not accepted:** `{example['refused']}`. {example['refused_note']}")
-    else:
-        lines.append("**Not accepted:** no refused word is picked for this feature.")
-    lines += ["", f"[grammar](../{case}/grammar.xml) · [words](../{case}/words.yaml)"]
-    lines += warnings(feature)
+    if entry["classes"]:
+        lines.append("- Classes: " + "; ".join(f"{name} = {members}" for name, members in entry["classes"].items()))
+    lines += ["", f"**How it comes out:** {entry['note']}"]
+    if entry["refused"]:
+        lines += ["", f"**Not accepted:** `{entry['refused']}`. {entry['refused_note']}"]
     return lines + [""]
 
 
-def warnings(feature: dict) -> list:
-    lines = []
-    if feature["reference_defects"]:
-        lines += ["", "Known defects of the reference parser on this feature: "
-                  + ", ".join(ref_link(d["ref"]).replace("sillsdev/machine#", "#", 1) for d in feature["reference_defects"])
-                  + " ([status.yaml](../status.yaml))."]
-    if feature["declined_shapes"]:
-        lines += ["", "Shapes a parser may decline, in a grammar tested for this feature: "
-                  + ", ".join(feature["declined_shapes"]) + "."]
+def cell(text: str) -> str:
+    return (text or "").replace("|", "\\|")
+
+
+def label_table(data: dict) -> list:
+    anchors = {e["number"]: slug(title(e)) for e in data["entries"] if e["word"]}
+    lines = ["| Behaviour the suite names | Meaning | Example | Known reference defects | Shapes a parser may decline |",
+             "|---|---|---|---|---|"]
+    for row in data["labels"]:
+        if row["entry"]:
+            link = f"[entry {row['entry']}](#{anchors[row['entry']]})"
+        else:
+            link = f"[`{cell(row['word'])}`](../{row['test_case']}/words.yaml)" if row["test_case"] else ""
+        defects = ", ".join(ref_link(ref).replace("[sillsdev/machine#", "[#", 1) for ref in row["reference_defects"])
+        lines.append(f"| {cell(row['label'].split(LABEL_SEP)[-1])} | {cell(row['meaning'])} | {link} | {defects} | "
+                     f"{', '.join(row['declined_shapes'])} |")
     return lines
 
 
 def markdown(data: dict) -> str:
     counts = data["counts"]
-    numbered = []
-    for name in data["groups"]:
-        numbered += [f for f in data["features"] if f["group"] == name and f["example"]]
-    numbers = {f["label"]: n for n, f in enumerate(numbered, 1)}
     out = [
         "# What the parser can do, by example", "",
         "<!-- generated by scripts/features.py --write; do not edit by hand -->", "",
-        "Each entry asks a question a linguist might ask, shows one word, the rules of its grammar that build it, and a "
-        "word the same grammar refuses.", "",
-        "The words are mostly invented and belong to no real language. The answers are the conformance suite's: they "
-        "are what its reference parser, the C# HermitCrab, returns, and another parser must return the same. "
-        f"{counts['top_level_with_example']} of the {counts['top_level']} top-level features have an example here, and "
-        f"{counts['with_example']} of {counts['features']} features counting the finer ones.", "",
+        "Each entry asks a question, shows one word, the rules of its grammar that build it, and often a word the same "
+        "grammar refuses.", "",
+        "The words are mostly invented and belong to no real language. An expected result is what the reference parser, "
+        "the C# HermitCrab, returns ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)). Where "
+        "[status.yaml](../status.yaml) records that the reference is wrong about a word, it also records the intended "
+        "answer, and other parsers are held to that ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)). "
+        "No word shown in an entry has such a record.", "",
+        f"{counts['with_example']} of the {counts['questions']} questions have an example.", "",
         "**Reading a sound rule.** `h → ∅ / V _ V` means that h is dropped between two sounds of class V. The `_` marks "
         "the place of the change, `#` the edge of the word, `+` a boundary between parts, `(X)` an optional X, `X*` any "
-        "number of X, `X+` one or more. Where an affix allows an optional boundary at the edge of a stem, it is left out.", "",
-        "## Index", "",
+        "number of X, `X+` one or more. Where an affix allows an optional boundary at the edge of a stem, it is left out.",
+        "",
     ]
-    for name in data["groups"]:
-        inside = [f for f in data["features"] if f["group"] == name]
-        out += [f"**{name}**", ""]
-        for f in inside:
-            if f["example"]:
-                title = f"{numbers[f['label']]}. {f['heading']}"
-                out.append(f"- [{title}](#{slug(title)})")
-        missing = sum(1 for f in inside if not f["example"])
-        if not inside:
-            out.append("- No feature label of the suite is filed here.")
-        elif missing:
-            out.append(f"- {missing} more without an example: see [the end of this page](#features-without-an-example).")
-        out.append("")
-    for name in data["groups"]:
-        inside = [f for f in data["features"] if f["group"] == name and f["example"]]
-        if not inside:
-            continue
+    for name in dict.fromkeys(e["section"] for e in data["entries"]):
+        inside = [e for e in data["entries"] if e["section"] == name]
         out += [f"## {name}", ""]
-        for f in inside:
-            out += entry_lines(numbers[f["label"]], f)
-    out += ["## What it does not do, or does awkwardly", "", "### Shapes a parser may decline", "",
+        for e in inside:
+            if e["word"]:
+                out += entry_lines(e)
+        missing = [e["question"] for e in inside if not e["word"]]
+        if missing:
+            out += ["**No clear example in the suite yet:** " + " ".join(missing), ""]
+    out += ["## Appendix: limits", "", "### Shapes a parser may decline", "",
             "A parser reports each of these and names what to write instead "
             "([ADR 0014](adr/0014-declined-rules.md), [declined-shapes.tsv](../declined-shapes.tsv)).", ""]
     for shape in data["limits"]["declined_shapes"]:
@@ -360,13 +311,10 @@ def markdown(data: dict) -> str:
             "The grammar format can say these, but FieldWorks cannot, so the suite does not test them "
             "([details and verdicts](fieldworks-cannot-say.md)).", ""]
     out += [f"- {item}" for item in data["limits"]["fieldworks_cannot_write"]]
-    out += ["", "### Features without an example", "",
-            "The suite names these behaviours, but no word is picked for them here. Many are tested only by words that "
-            "are hard to read.", ""]
-    for f in data["features"]:
-        if not f["example"]:
-            flags = "".join(f" Recorded reference defect: {ref_link(d['ref'])}." for d in f["reference_defects"])
-            out.append(f"- {f['label']}" + (f": {f['meaning']}" if f["meaning"] else "") + ("." + flags if flags else ""))
+    out += ["", "## Appendix: every behaviour the suite tests", "",
+            "The suite names each behaviour it tests. A defect number is an issue of the reference parser "
+            "(sillsdev/machine) on words that test the behaviour; a shape is one found in a grammar that tests it.", ""]
+    out += label_table(data)
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -400,7 +348,7 @@ def main(argv=()) -> int:
     for problem in problems:
         print(problem)
     counts = data["counts"]
-    print(f"features: {counts['with_example']} of {counts['features']} with an example, {len(problems)} problems")
+    print(f"features: {counts['with_example']} of {counts['questions']} questions with an example, {len(problems)} problems")
     return 1 if problems else 0
 
 

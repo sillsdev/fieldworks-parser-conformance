@@ -2,7 +2,7 @@
 import unittest
 
 import features
-from suite import LABEL_SEP, child_labels, constructs
+from suite import child_labels, constructs
 
 
 class FeaturePageTests(unittest.TestCase):
@@ -14,22 +14,14 @@ class FeaturePageTests(unittest.TestCase):
     def test_every_pick_is_sound(self):
         self.assertEqual([], self.problems)
 
-    def test_every_label_is_on_the_page(self):
-        labels = constructs() + list(child_labels())
-        self.assertEqual(labels, [f["label"] for f in self.data["features"]])
-        for f in self.data["features"]:
-            shown = f["heading"] if f["example"] else f["label"]
-            self.assertIn(shown, self.page)
-
-    def test_every_top_level_label_has_a_question_and_a_group(self):
-        self.assertEqual(sorted(constructs()), sorted(features.TITLES))
-        for label in constructs():
-            self.assertNotIn(LABEL_SEP, label)
-            self.assertIn(features.TITLES[label][1], features.GROUPS)
+    def test_every_label_is_in_the_table_and_every_question_on_the_page(self):
+        self.assertEqual(constructs() + list(child_labels()), [row["label"] for row in self.data["labels"]])
+        for e in self.data["entries"]:
+            self.assertIn(e["question"], self.page)
 
     def test_the_counts_match_the_entries(self):
         counts = self.data["counts"]
-        examples = [f["example"] for f in self.data["features"] if f["example"]]
+        examples = [e for e in self.data["entries"] if e["word"]]
         self.assertEqual(counts["with_example"], len(examples))
         self.assertEqual(counts["with_refused_word"], sum(1 for e in examples if e["refused"]))
 
@@ -38,8 +30,8 @@ class FeaturePageTests(unittest.TestCase):
         self.assertIn("[a](https://h/blob/1/languages/x/grammar.xml) [b](https://h/blob/1/docs/adr/0014.md)", site)
         self.assertIn("[c](#top) [d](https://e.org)", site)
 
-    def test_cell_tags_are_not_shown(self):
-        self.assertEqual("Control: x.", features.plain_note("[cell a] Control: x."))
+    def test_the_page_shows_the_first_paragraph_without_tags(self):
+        self.assertEqual("A x.", features.plain_note("[cell a] Control: a x.\nEngine detail."))
         self.assertNotIn("[cell", self.page)
 
 

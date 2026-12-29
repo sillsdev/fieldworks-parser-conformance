@@ -67,10 +67,10 @@ class RenderTests(unittest.TestCase):
         return Grammar(path)
 
     def test_rules_of_a_word_in_linguist_notation(self):
-        lines, legend = self.grammar().explain(["GO", "PAST"], ["drop"])
+        lines, legend = self.grammar().explain(["GO", "PAST"], ["drop"], limits=True)
         self.assertEqual([
-            "Stem ‘go’ (Verb): `ha`",
-            "Affix *past* (attaches to Verb): adds `+a` after the stem",
+            "Stem (Verb): `ha`",
+            "Affix: adds `+a` after the stem",
             "Sound rule (left to right): `h → ∅ / V _ V #` (only on Verb words)",
             "Co-occurrence limit: the allomorph `ha` may not occur with `+a` ‘past’ anywhere in the word",
         ], lines)

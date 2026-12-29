@@ -1,48 +1,58 @@
-# Which word of which test case shows each feature on docs/features.md. Pointers only: scripts/features.py reads them.
-# label: a line of constructs.txt or labels.tsv. rules: ids in grammar.xml that the example is about, beyond the rules of the
-# word's morphemes. short: `yes` for a feature of the short table.
-label	test case	word	refused word	rules	short
-Stratum (Linear/Unordered rule order)	languages/polysynthetic-stratal-derivation-chain	nunaliqvuq	nunavuq		yes
-AffixProcessRule: prefix/suffix/circumfix/infix	languages/suffixing-vowel-harmony	guan			yes
-AffixProcessRule: reduplication (ReduplicationHint)	languages/metathesis-phase-isolation	hasaasa	hasahasa	prHDel	yes
-AffixProcessRule: subtraction/truncation	languages/metathesis-phase-isolation	pur			yes
-CompoundingRule	edge-cases/recursive-endocentric-compounding	maflisra	tevimaflisra	cr1	yes
-MorphologicalOutputAction: CopyFromInput/InsertSegments	languages/metathesis-phase-isolation	keadilan			yes
-MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext	languages/templatic-root-modification	kib	kub		yes
-RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)	languages/suffixing-vowel-harmony	tag	tak	prGradation	yes
-RewriteRule Simultaneous	languages/templatic-root-modification	gigugu	gigigi	prSimulFeeding	yes
-RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level	edge-cases/category-limited-phonological-rule	kain	kiin	prVerbUI	yes
-MetathesisRule	languages/metathesis-phase-isolation	nui	niu	mrSimpleMeta	yes
-Affix template slots (obligatory/disjunctive/ordering)	languages/suffixing-extension-slot-ordering	andikisha	andik		yes
-Clitic rules (Clitics stratum) after a final template	edge-cases/non-clitic-after-final-template-layout	sagds	sagdk		yes
-Clitics stratum: clitic designation by stratum name alone	edge-cases/clitic-enclitic-and-proclitic	zsagds	zsag		yes
-NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision	edge-cases/archiphoneme-environment-surface-input	mpa	nta	prM prN	yes
-Boundary markers (CharacterDefinitionTable)	edge-cases/boundary-narrowing-probe	nmo	nbo	prPostNasal	
-MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule	languages/suffixing-evidential-adjacency-chain	kantay	kantancha		yes
-MPR features/groups	edge-cases/excluded-classes-any-of	dik	dek	prEI	yes
-Guesser/LexicalGuess	languages/polysynthetic-stratal-derivation-chain	takuvuq		eGuessPat	yes
-Disjunctive allomorphs / free-fluctuation	languages/suffixing-evidential-adjacency-chain	walaknkisi			yes
-Stem names	languages/templatic-root-modification	hilaku	halaku		yes
-Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)	languages/suffixing-extension-slot-ordering	wamwa	wamwi		yes
-Alpha-variable phonological environments (VariableFeature/AlphaVariables)	languages/suffixing-vowel-harmony	satun		prAlphaHighHarmony	yes
-RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context	languages/suffixing-vowel-harmony	kele	semite	prDegemination prEpenthesis	
-CharacterDefinitionTable pattern shapes: optional group / Kleene star	languages/suffixing-vowel-harmony	buta	busa		yes
-CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features)	edge-cases/compound-max-applications	katumi	katumiro	crJoin	yes
-Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)	edge-cases/affix-multiple-application	katishish	katishishish		yes
-Variant entries (sense-less entry loaded under its component entry's MSA)	edge-cases/variant-complex-form-ref-senseless-entry	tu	tata		
-CompoundingRule > constituent order	edge-cases/template-pool-separators	tapapita		crAhl	
-CompoundingRule > head selection	edge-cases/head-ambiguous-compounding	dakimo	imodak	crLeftHead crRightHead	yes
-CompoundingRule > head excluded exception feature	edge-cases/compound-head-excluded-exception-feature	tabkul	tabbor	crNN	yes
-CompoundingRule > output inflection class gates an affix	edge-cases/compound-output-inflection-class	bagam	bagan	crN	
-MetathesisRule > interaction with a rewrite rule	edge-cases/metathesis-swap-then-gap	yçi	yci	pm_feed pc_feed	yes
-MetathesisRule > middle context between the switches	edge-cases/metathesis-middle-context	kita	tika	mt	yes
-CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat	edge-cases/unbounded-iterative-quantifier-expansion	ecct	acct	prIterUnbounded	
-AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph	edge-cases/authored-null-affix-allomorph	kaun	kat0		yes
-Stem names > compound head member	edge-cases/compound-nonhead-stem-name	kormoii	kormoma	crN	
-Stem names > parent part of speech reaches a sub-category root	languages/suffixing-extension-slot-ordering	zil	zilep		
-Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum	edge-cases/clitic-phonological-rule-across-boundary	reiv	reip	prVoice	yes
-Disjunctive allomorphs / free-fluctuation > bound root allomorph	languages/polysynthetic-stratal-derivation-chain	kasa	pala		
-CompoundingRule > bound root member	edge-cases/compound-affixed-nonhead	sumpok	pok	cr2	
-Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root	languages/polysynthetic-stratal-derivation-chain	lusa			
-NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share	edge-cases/mpr-gated-exception	angon	akgon		yes
-RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment	edge-cases/boundary-first-in-narrowing-lhs-strrep	uyi	uui	prTwoSubrules_marks	
+# The questions of docs/features.md, in page order. `question` and `section` are the only text written for the page.
+# A row with no test case is a question the suite has no clear example for. `refused word` is one the same grammar refuses.
+# rules: ids in grammar.xml to show instead of the parse's own sound and compound rules, and the words templates (affix
+# slots), layers (stratum order) and limits (co-occurrence).
+section	question	test case	word	refused word	rules
+Sound changes	Can a sound be dropped?	edge-cases/mpr-gated-exception	menulik		
+Sound changes	Can a vowel be added to break up consonants?	languages/templatic-root-modification	katabit	katabt	
+Sound changes	Can a nasal take the place of the next sound?	edge-cases/mpr-gated-exception	membalo		
+Sound changes	Can two sounds merge into one?	languages/suffixing-vowel-harmony	duy	duii	
+Sound changes	Can a consonant be doubled or lengthened?	languages/templatic-root-modification	radda	rada	
+Sound changes	Can a doubled consonant be made single?	languages/suffixing-vowel-harmony	kele	semite	prDegemination
+Sound changes	Can a suffix vowel harmonise with the root vowel?	languages/suffixing-vowel-harmony	satun		
+Sound changes	Can harmony spread across several syllables?				
+Sound changes	Can a neutral or blocking vowel affect harmony?				
+Sound changes	Can one sound become less like another nearby?				
+Sound changes	Can two sounds swap places?	languages/metathesis-phase-isolation	nui	niu	
+Sound changes	Can a sound change only at the end of a word?	edge-cases/deletion-reinserted-feature-unapply	bak	bagd	prFinalDevoice
+Sound changes	Can a sound change only where two parts join?	edge-cases/boundary-narrowing-probe	nmo	nbo	
+Sound changes	Can one sound change set up another?	edge-cases/metathesis-swap-then-gap	yçi	yci	
+Sound changes	Can one sound change hide the reason for another?	edge-cases/deletion-reinserted-feature-unapply	bag	bagt	
+Sound changes	Can a sound rule skip certain words?	edge-cases/excluded-classes-any-of	dik	dek	
+Tone and stress	Can tone be written as a separate mark?	edge-cases/standalone-combining-mark	pá		
+Tone and stress	Can tone alone mark a meaning?	edge-cases/process-morphology-in-place-mutation	kytæsǿ		
+Tone and stress	Can a high tone spread between two others?	edge-cases/process-morphology-in-place-mutation	mǿtǽsǽný	mǿtæsæný	
+Tone and stress	Can stress be marked or moved?				
+Affixes	Can it do prefixes?	languages/polysynthetic-stratal-derivation-chain	pitat		
+Affixes	Can it do suffixes?	languages/metathesis-phase-isolation	bahain		
+Affixes	Can one affix go around a stem (circumfix)?	languages/metathesis-phase-isolation	keadilan		
+Affixes	Can an affix go inside a root (infix)?	languages/metathesis-phase-isolation	sumulat		
+Affixes	Can a vowel change be the only mark?	languages/templatic-root-modification	kib	kub	
+Affixes	Can it do root-and-pattern morphology?	languages/metathesis-phase-isolation	katibɯd		
+Affixes	Can a consonant change be the only mark?				
+Affixes	Can an affix take sounds away?	languages/metathesis-phase-isolation	pur		
+Affixes	Can an affix be silent (a zero affix)?	edge-cases/authored-null-affix-allomorph	kaun	kat0	templates
+Affixes	Can one affix carry two meanings at once?				
+Affixes	Can an affix change the part of speech?	languages/polysynthetic-stratal-derivation-chain	nunaliqvuq	nunavuq	
+Affixes	Can an affix be repeated?	edge-cases/affix-multiple-application	katishish	katishishish	
+Affixes	Can affixes come in either order?	edge-cases/affix-multiple-application	katelish		
+Affixes	Can two morphemes exclude each other?	languages/suffixing-evidential-adjacency-chain	kantay	kantancha	limits
+Copying	Can it copy a whole word or stem?	languages/metathesis-phase-isolation	tulatula		
+Copying	Can it copy only part of a stem?	edge-cases/template-pool-separators	budebu	budebubu	
+Copying	Can a copy have a fixed vowel?	languages/metathesis-phase-isolation	titula		
+Copying	Can a copy be changed by a sound rule?	languages/metathesis-phase-isolation	hasaasa	hasahasa	
+Forms of affixes and stems	Can an affix vary with the sounds next to it?	languages/suffixing-evidential-adjacency-chain	takiy	walaky	
+Forms of affixes and stems	Can an affix vary with the word class?				
+Forms of affixes and stems	Can an affix vary with inflection class?	edge-cases/same-form-allomorphs-by-class	katra	sutra	
+Forms of affixes and stems	Can an affix vary with a grammatical feature?	languages/suffixing-extension-slot-ordering	wamwa	wamwi	
+Forms of affixes and stems	Can two forms be used interchangeably?	languages/suffixing-evidential-adjacency-chain	walaknkisi		
+Forms of affixes and stems	Can a root change its stem for some forms?	languages/templatic-root-modification	hilaku	halaku	
+Inflection	Can affixes go in fixed slots, some required?	languages/suffixing-extension-slot-ordering	andikisha	andik	templates
+Inflection	Can affixes be required to agree?	languages/suffixing-extension-slot-ordering	kesepez	kesez	
+Compounds	Can the head of a compound come last?	edge-cases/template-pool-separators	tapapita		
+Compounds	Can a linking sound join a compound?				
+Compounds	Can a compound take affixes of its own?	edge-cases/compound-output-inflection-class	bagam	bagan	
+Clitics	Can it do proclitics and enclitics?	edge-cases/clitic-enclitic-and-proclitic	zsagds	zsag	
+Clitics	Can a sound change cross a clitic boundary?	edge-cases/clitic-phonological-rule-across-boundary	reiv	reip	
+Spelling and unknown words	Can one sound have several spellings?	edge-cases/copy-agreement-featureless-redup	tutúsa		
+Spelling and unknown words	Can it guess a root not in the dictionary?	languages/polysynthetic-stratal-derivation-chain	takuvuq		

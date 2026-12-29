@@ -8,6 +8,7 @@ A sound rule reads `h → ∅ / V _ V`: h is deleted between vowels. A class wri
 
 Standard library only.
 """
+import re
 import xml.etree.ElementTree as ET
 
 UNKNOWN = "not rendered"
@@ -18,6 +19,14 @@ SUBSCRIPTS = "₀₁₂₃₄₅₆₇₈₉"
 
 def unknown(what: str) -> str:
     return f"[{UNKNOWN}: {what}]"
+
+
+def meaningful(gloss: str, morpheme_id: str) -> str:
+    """The gloss, or nothing when it only repeats the morpheme's name."""
+    def plain(text):
+        return re.sub(r"[^a-z0-9]", "", re.sub(r"^root\.|_.*$", "", text.lower()))
+
+    return "" if plain(gloss) == plain(morpheme_id) else gloss
 
 
 def code(text: str) -> str:
@@ -66,7 +75,7 @@ class Grammar:
         for element in self.morpheme_elements(morpheme_id):
             text = (element.findtext("Gloss") or element.findtext("Name") or "").strip()
             if text:
-                return text
+                return meaningful(text, morpheme_id)
         return ""
 
     def labelled(self, ref: str) -> str:
@@ -324,11 +333,10 @@ class Grammar:
 
     def affix(self, rule, legend: dict) -> list:
         notes = []
-        if rule.get("requiredPartsOfSpeech"):
-            notes.append(f"attaches to {self.labels(rule.get('requiredPartsOfSpeech'), ' or ')}")
         out = rule.get("outputPartOfSpeech")
         if out and out != rule.get("requiredPartsOfSpeech"):
-            notes.append(f"makes it {self.labels(out)}")
+            source = rule.get("requiredPartsOfSpeech")
+            notes.append(f"turns {self.labels(source, ' or ')} into {self.labels(out)}" if source else f"makes it {self.labels(out)}")
         if rule.get("multipleApplication", "1") != "1":
             notes.append(f"may be added up to {rule.get('multipleApplication')} times")
         if rule.get("requiredStemName"):
@@ -342,7 +350,8 @@ class Grammar:
             if holder is not None:
                 notes.append(f"{words} {self.feature_values(holder)}")
         name = (rule.findtext("Gloss") or rule.findtext("Name") or rule.get("id")).strip()
-        head = f"Affix *{name}*"
+        name = meaningful(name, (rule.findtext("MorphemeId") or "").strip())
+        head = f"Affix *{name}*" if name else "Affix"
         if notes:
             head += f" ({'; '.join(notes)})"
         head += self.stray(rule, ("requiredPartsOfSpeech", "outputPartOfSpeech", "multipleApplication", "requiredStemName",
@@ -407,7 +416,7 @@ class Grammar:
             notes.append(self.feature_values(holder))
         stray = self.stray(entry, ("partOfSpeech", "ruleFeatures", "partial"),
                            ("Allomorphs", "Gloss", "MorphemeId", "AssignedHeadFeatures", "Properties"))
-        gloss = (entry.findtext("Gloss") or "").strip()
+        gloss = meaningful((entry.findtext("Gloss") or "").strip(), (entry.findtext("MorphemeId") or "").strip())
         head = f"Stem ‘{gloss}’" if gloss else "Stem"
         if notes:
             head += f" ({'; '.join(notes)})"
@@ -532,8 +541,9 @@ class Grammar:
                 found.append(allomorph_rule)
         return found
 
-    def explain(self, morpheme_ids, extra_ids=()) -> tuple:
-        """(lines, legend) for a parse's morphemes plus the rules named as the point of the example."""
+    def explain(self, morpheme_ids, extra_ids=(), templates=False, layers=False, limits=False) -> tuple:
+        """(lines, legend) for a parse's morphemes and the rules named; affix slots, stratum order and co-occurrence
+        limits only when asked for."""
         chosen = []
         for element_id in extra_ids:
             element = self.by_id.get(element_id)
@@ -547,7 +557,8 @@ class Grammar:
             if element not in unique:
                 unique.append(element)
         ids = [e.get("id") for e in unique]
-        unique += [t for t in self.templates_using(ids) if t not in unique]
+        if templates:
+            unique += [t for t in self.templates_using(ids) if t not in unique]
         ranks = {"LexicalEntry": 0, "MorphologicalRule": 1, "CompoundingRule": 2, "AffixTemplate": 3,
                  "PhonologicalRule": 4, "MetathesisRule": 4}
         order = list(self.root.iter())
@@ -563,8 +574,8 @@ class Grammar:
             if element.tag.endswith("CoOccurrenceRule"):
                 continue
             lines += self.render(element, legend)
-        for rule in self.cooccurrences_of(ids) + [e for e in unique if e.tag.endswith("CoOccurrenceRule")]:
+        for rule in (self.cooccurrences_of(ids) if limits else []) + [e for e in unique if e.tag.endswith("CoOccurrenceRule")]:
             for line in self.cooccurrence(rule, legend):
                 if line not in lines:
                     lines.append(line)
-        return lines + self.strata(), legend
+        return lines + (self.strata() if layers else []), legend
