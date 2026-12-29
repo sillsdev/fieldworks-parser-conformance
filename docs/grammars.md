@@ -16,7 +16,7 @@ The list has 146 test cases: 6 languages and 140 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-120 core, 10 regression, 16 extended.
+121 core, 10 regression, 15 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -61,8 +61,8 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/convergent-affix-multiple-application` | regression | exception in status.yaml; only test case citing pangloss#1478 |
 | `edge-cases/convergent-clitic-stratum-homophonous` | extended |  |
 | `edge-cases/convergent-deletion-optional-reduplication` | core | carries CompoundingRule > junction phonology |
-| `edge-cases/convergent-stemname-mpr-homophones` | core | carries Stem names |
-| `edge-cases/copy-agreement-featureless-redup` | extended |  |
+| `edge-cases/convergent-stemname-mpr-homophones` | core | carries MPR features/groups, Stem names |
+| `edge-cases/copy-agreement-featureless-redup` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
 | `edge-cases/cross-stem-material-determination` | core | carries MPR features/groups |
 | `edge-cases/deep-optional-affix-nesting` | core | FieldWorks witness; carries Affix template slots (obligatory/disjunctive/ordering) |
 | `edge-cases/deletion-cells-affix` | regression | exception in status.yaml |
@@ -115,7 +115,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/metathesis-skipped-optional-both-pairings` | core | carries MetathesisRule > right-to-left application |
 | `edge-cases/metathesis-swap-then-gap` | core | carries MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum, MetathesisRule > middle context between the switches |
 | `edge-cases/morphotactic-attribute-breadth` | core | carries Disjunctive allomorphs / free-fluctuation, Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |
-| `edge-cases/mpr-gated-exception` | core | carries AffixProcessRule: reduplication (ReduplicationHint), MPR features/groups, RewriteRule direction (Dir): left-to-right |
+| `edge-cases/mpr-gated-exception` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
 | `edge-cases/null-prefix-root-initial-deletion-later-suffix` | regression | only test case citing pangloss#405, pangloss#406; 779 words |
@@ -413,7 +413,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 - `edge-cases/simultaneous-epenthesis-cascade`: a simultaneous epenthesis that inserts a vowel after any high vowel.
 - `edge-cases/simultaneous-partial-segment-focus`: a simultaneous two-node focus over a segment that leaves features unset (sillsdev/PanGloss#1030).
 - `edge-cases/simultaneous-rule-deleted-node-shift`: a three-node simultaneous feature rule after a simultaneous deletion whose deleted node sits in the matched range; the reference shifts the rule output past it (sillsdev/machine#691, PanGloss#1245).
-- `edge-cases/simultaneous-subrule-genuine-overlap`: 20 cells in one grammar, each with its own rules and words; its README describes all of them, and some are: `overlap`: two subrules that both match one position, where the first subrule wins; `opaque`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint; `insert`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins; `features`: two simultaneous subrules changing different features at one site; only the first applies; `expansion`: a simultaneous expansion that must be undone at two sites in one pass. `feeding`: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of simultaneous-partial-segment-focus); formerly simultaneous-feeding. `ltrpair`, `rtlpair`: an iterative two-segment change, left to right and right to left (sillsdev/machine#727); `order`: two ordered subrules of one iterative rule (sillsdev/machine#701).
+- `edge-cases/simultaneous-subrule-genuine-overlap`: 22 cells in one grammar, each with its own rules and words; its README describes all of them, and some are: `overlap`: two subrules that both match one position, where the first subrule wins; `opaque`: a simultaneous voicing rule whose output contradicts its own environment is un-applied to a fixpoint; `insert`: two simultaneous insertion subrules whose environments both hold at one gap; the first wins; `features`: two simultaneous subrules changing different features at one site; only the first applies; `expansion`: a simultaneous expansion that must be undone at two sites in one pass. `feeding`: a simultaneous feature-changing rule whose sites overlap, and a second two-node simultaneous rule over fully specified segments (the companion of simultaneous-partial-segment-focus); formerly simultaneous-feeding. `ltrpair`, `rtlpair`: an iterative two-segment change, left to right and right to left (sillsdev/machine#727); `order`: two ordered subrules of one iterative rule (sillsdev/machine#701).
 - `edge-cases/two-merges-cascade-env`: 3 cells in one grammar (folded under fpc#177), each with its own rules and words. `tm`: a vowel-fronting rule feeding two merges, with and without a morpheme boundary; `eio`: an expansion rule undone across an optional segment between its two output segments; `iom`: a merge rule with several output segments and an optional segment between them.
 - `edge-cases/merge-subrules-pos-template`: a merge with subrules gated by part of speech and a verb template, in three cells that differ only in the rule's application order (left to right, right to left, simultaneous).
 - `edge-cases/prefix-required-environment-after-epenthesis`: 3 cells in one grammar, each with its own rules and words. `base`: a prefix that requires a segment on its right, with an epenthesis between the prefix and the root; the inserted segment does not satisfy the requirement (sillsdev/PanGloss#405); `suffix`: the same required environment with a suffix in a later stratum; `root`: roots that require a segment on their right, with an epenthesis between a root and a suffix. Aspirational: needs FieldWorks Jira LT-22922.

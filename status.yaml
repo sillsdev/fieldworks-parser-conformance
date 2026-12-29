@@ -1833,3 +1833,19 @@ exceptions:
     affects: engine
     reason: "Cell alphapair. The reference (f444ec0d) generates the word and gives no parse for it: two rules that each name their variable α merge once each in one root with different voices, and analysis looks up the root with one set of variable bindings (sillsdev/machine#744, open). `intended` is derived, not observed on a fixed build: every reading tools/generation-truth, built against f444ec0d, prints for IWEYE on this grammar (its --roundtrip reports each MISSING at DelReapps 0). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "IBBEKKE_alphapair|IWEYE; IPPEGGE_alphapair|IWEYE"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "ադւբ"
+    kind: reference-defect
+    ref: "sillsdev/machine#745"
+    ref_type: issue
+    affects: engine
+    reason: "Cell rbfar (the class {d, t}: d is defined before the 63rd character definition and t after it). The reference gives no parse: RewriteRuleSpec.MatchSubrule keeps only the first left-environment match, which binds alpha from the restored t, and never tries d when b rejects it. Intended is what tools/generation-truth --roundtrip --del-reapps 0 generates from the finished grammar at reference.commit f444ec0d, where it prints this reading as MISSING."
+    intended: "ADOB_rbfar|ադւբ"
+  - case: edge-cases/simultaneous-subrule-genuine-overlap
+    word: "ადუბ"
+    kind: reference-defect
+    ref: "sillsdev/machine#745"
+    ref_type: issue
+    affects: engine
+    reason: "Cell rbnear (the class {d, t}: d and t are both defined before the 63rd). The reference gives no parse: RewriteRuleSpec.MatchSubrule keeps only the first left-environment match, which binds alpha from the restored t, and never tries d when b rejects it. Intended is what tools/generation-truth --roundtrip --del-reapps 0 generates from the finished grammar at reference.commit f444ec0d, where it prints this reading as MISSING."
+    intended: "ADOB_rbnear|ადუბ"

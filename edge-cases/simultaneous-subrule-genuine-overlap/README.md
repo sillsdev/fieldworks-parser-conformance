@@ -261,3 +261,13 @@ Mutations, run in the reference (hc-conformance at f444ec0d), words.yaml cut to 
 - `pr_order` split into two rules in the same order: `зи` parses.
 
 PanGloss 0.50.0, on the same changes, keeps the parses of `γγ`, `μμ` and `и`.
+
+## Cells `rbfar`, `rbnear`: a left environment with two bindings (sillsdev/machine#745, sillsdev/PanGloss#1873)
+
+Admission (building-grammars section 2, rung 3): no word had a left environment that can bind an alpha variable from two different segments. Both cells have their own letters, part of speech, features and rules: `o -> u / (DT) DT[alpha voice] _ [Stop, alpha voice]`, then `t -> 0 / d _`, with roots spelled `adob`, `atop`, `adta` in the cell's letters. Undoing the deletion restores an optional `t`, so in `adub` the variable can come from it (voiceless, rejected by `b`) or from `d` (voiced). In `rbfar` the class members fall on either side of the 63rd character definition; in `rbnear` both come before it. The `adub` words have reference-defect rows; the other five words of each cell are controls. Producibility: `HCLoader.LoadRewriteRule` writes a variable table, an iteration context (`PhIterationContext`) and a segments natural class.
+
+Mutations (reference at f444ec0d, these twelve words, each made in both cells):
+
+- Without the optional `(DT)`, or without the variable on either side: `ադւբ` and `ადუბ` parse.
+- Without `prDrop`: `ադւբ` and `ადუბ` parse, and `ադա` and `ადა` stop parsing.
+- Without `prHarm`: `ատւպ`, `ադօբ`, `ատօպ`, `ატუპ`, `ადობ` and `ატოპ` change.
