@@ -61,7 +61,7 @@ Each has its own segments, part of speech and ids; its insertion rules name only
 
 ### Cell optional-stem
 
-What it pins: HermitCrab drops a stem that is not a duplicate after it takes an affix off. The circumfix d- -d and three simultaneous insertion rules (0 > d / # _ de; 0 > e / d _ ddd #; 0 > d / edd _ #) generate `ddeddd` from root `edd`. Undoing the rules leaves optional segments, and two ways of taking the circumfix off keep the same required ones. `RemoveDuplicates` compares only those, so it keeps one stem and loses `edd`. `ddeddd` is a reference-defect row in `status.yaml`.
+What it pins: HermitCrab drops a stem that is not a duplicate after it takes an affix off. The circumfix d- -d and the simultaneous insertion rule 0 > d / # _ de generate `ddeddd` from root `edd`. Two more simultaneous insertion rules (0 > e / d _ ddd #; 0 > d / edd _ #) do not apply in that derivation; analysis still undoes them, and without either one `ddeddd` parses. Undoing the rules leaves optional segments, and two ways of taking the circumfix off keep the same required ones. `RemoveDuplicates` compares only those, so it keeps one stem and loses `edd`. `ddeddd` is a reference-defect row in `status.yaml`.
 
 Controls: `eddd` (the bare root), and root `edf`, bare (`edf`) and circumfixed (`ddedfd`).
 
@@ -76,7 +76,7 @@ Mutations, run on the reference (f444ec0d):
 
 ### Cell required-segment
 
-`ghgggg` (prefix g- on root `gg`, three insertion rules) parses today. It guards against a duplicate test that lets a required segment of the longer stem match an optional segment of the shorter: the stem is then dropped and the word has no parse. `ghgg` is the bare root.
+`ghgggg` (prefix g- on root `gg`, three insertion rules) parses on the reference (f444ec0d). It guards against a duplicate test that lets a required segment of the longer stem match an optional segment of the shorter: in a scratch build of f444ec0d with such a test, `ghgggg` has no parse (and `ddeddd` gets `intended`). `ghgg` is the bare root.
 
 Admission: rung 3. The host is one stratum with no template, already needs `phonology`, and its deletion rule inserts only after its own `m`.
 
