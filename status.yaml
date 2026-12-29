@@ -1879,6 +1879,790 @@ exceptions:
     affects: engine
     reason: "The same miss at MaxRoots 3. No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
     intended: "LATEN+LATEH|fobe+?ruda"
+  - case: edge-cases/null-prefix-root-initial-deletion-later-suffix
+    word: "rvrv"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell compound. Compounding rule KO1_compound is in stratum S1 while roots r0_compound (xv) and r1_compound (rv) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d on a copy cut to the compound cell (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R1_compound|rv+?rv"
+  - case: edge-cases/null-prefix-root-initial-deletion-later-suffix
+    word: "xrrv"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell compound. Compounding rule KO1_compound is in stratum S1 while roots r0_compound (xv) and r1_compound (rv) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d on a copy cut to the compound cell (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R0_compound+R1_compound|xr+?rv"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "sasa"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R0|sa+?sa"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "sast"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R0+R1|sa+?st"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "sata"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R0+R2|sa+?ta"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "stsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R1+R0|st+?sa"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "stst"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R1|st+?st"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "stta"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R1+R2|st+?ta"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tasa"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2+R0|ta+?sa"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tast"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2+R1|ta+?st"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tata"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R2|ta+?ta"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tsa"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R3+R0|t+?sa"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tst"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R3+R1|t+?st"
+  - case: edge-cases/prefix-required-environment-after-epenthesis-later-compound
+    word: "tta"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Compounding rule CR1 is in stratum S1 while roots R0 (sa), R1 (st) and R2 (ta) are in stratum S0; C# at f444ec0d only searches S1 for non-head roots and gives no parse (sillsdev/machine#738). intended is derived from tools/generation-truth built against f444ec0d (which prints this reading as MISSING at DelReapps 0) and also observed on PanGloss (div 149). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "R3+R2|t+?ta"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion|è[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?é; Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+éè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?éè; Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|è[+\"]?éè; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?éè; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|è[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+éé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?éé; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+éê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?éê; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+éü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?éü; Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?éü; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?éü; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?ê; Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "è+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion|è[+\"]?è; Yo_root-stratum-final-change_junction-deletion|è[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?é; Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èéè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|è[+\"]?éè; Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|è[+\"]?éè; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|è[+\"]?éè; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|è[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èéé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?éé; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èéê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?éê; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èéü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?éü; Y_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?éü; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?éü; Yo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?ê; Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê; Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|è[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "èü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü; Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|è[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "é+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|é[+\"]?è; Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|é[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "é+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|é[+\"]?ê; Z_root-stratum-final-change_junction-deletion|é[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "é+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|é[+\"]?ü; Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|é[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè; Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|é[+\"]?è; Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|é[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éè+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éè+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éè+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éè+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éèè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éè[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éèé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éèê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éè[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éèü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éè[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éé+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éé[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éé+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éé[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éé+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éé[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ééè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éé[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éé[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ééê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éé[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éé[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ééü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éé[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éé[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê; Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|é[+\"]?ê; Z_root-stratum-final-change_junction-deletion|é[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éê+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éê+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éê+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éê+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éêè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éê[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éêé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éêê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éê[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éêü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éê[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü; Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|é[+\"]?ü; Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|é[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éü+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éü+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éü+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éü+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éüè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|éü[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éüé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?é; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éüê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|éü[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "éüü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü; PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|éü[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion|ê[+\"]?é; Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+éè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+éé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ê[+\"]?éé; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+éê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ê[+\"]?éê; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ê[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+éü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ê+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Z_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è; Zo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion|ê[+\"]?é; Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êéè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ê[+\"]?éè; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ê[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êéé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ê[+\"]?éé; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êéê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ê[+\"]?éê; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ê[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êéü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Z_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?éü; Zo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê; Zo_root-stratum-final-change_junction-deletion|ê[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "êü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "Z_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Z_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü; Zo_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ê[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+è"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+é"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?é; Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+éè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?éè; X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?éè; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?éè; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+éé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?éé; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+éê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?éê; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+éü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?éü; X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ü[+\"]?éü; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?éü; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ü[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+ê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?ê; X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "ü+ü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; X_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è; Xo_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?è"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?é; Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?é"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üéè"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?éè; X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?éè; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Y_root-stratum-final-change_junction-deletion|ü[+\"]?éè; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Yo_root-stratum-final-change_junction-deletion|ü[+\"]?éè"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üéé"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?éé; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?éé"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üéê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?éê; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?éê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üéü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?éü; X_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ü[+\"]?éü; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?éü; Xo_root-stratum-final-change_junction-deletion+PRE_root-stratum-final-change_junction-deletion|ü[+\"]?éü"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üê"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?ê; X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; X_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Z_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê; Xo_root-stratum-final-change_junction-deletion+Zo_root-stratum-final-change_junction-deletion|ü[+\"]?ê"
+  - case: edge-cases/spelling-coverage-compound-singleton-boundary
+    word: "üü"
+    kind: reference-defect
+    ref: "sillsdev/machine#738"
+    ref_type: issue
+    affects: engine
+    reason: "Cell root-stratum-final-change_junction-deletion. Compounding rules cr1_root-stratum-final-change_junction-deletion and cr2_root-stratum-final-change_junction-deletion are in stratum Main_boundary_singleton-boundary (S1) while roots X_, Y_, Z_ are in stratum Inner_root-stratum-final-change_junction-deletion (S0); C# at f444ec0d only searches S1 for non-head roots and misses S0 non-head compound readings (sillsdev/machine#738). intended is the full reading set (existing S1 readings plus S0 non-head readings), verified with tools/generation-truth built against f444ec0d on a copy cut to this cell (matching surface boundary shape) and also observed on PanGloss (div 149; boundary class written [+\"]? to match words.yaml). No owner ruling: ADR 0012, the reference fails to parse what its own synthesis generates, a plain defect."
+    intended: "X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion+Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion+X_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü; Xo_root-stratum-final-change_junction-deletion|ü[+\"]?ü"
   - case: edge-cases/iterative-epenthesis-cascade
     word: "kss"
     kind: reference-defect

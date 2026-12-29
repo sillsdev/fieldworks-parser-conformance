@@ -118,7 +118,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/mpr-gated-exception` | core | carries NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/mpr-wide-inflection-classes` | extended |  |
 | `edge-cases/non-clitic-after-final-template-layout` | core | carries Clitic rules (Clitics stratum) after a final template |
-| `edge-cases/null-prefix-root-initial-deletion-later-suffix` | regression | only test case citing pangloss#405, pangloss#406; 779 words |
+| `edge-cases/null-prefix-root-initial-deletion-later-suffix` | regression | exception in status.yaml; only test case citing pangloss#405, pangloss#406; 779 words |
 | `edge-cases/nullable-copy-partition-ltr` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): left-to-right |
 | `edge-cases/nullable-copy-partition-rtl` | core | carries MorphologicalOutputAction: CopyFromInput/InsertSegments > repeated copy of a nullable part, RewriteRule direction (Dir): right-to-left |
 | `edge-cases/nullable-disagree-bounded-ltr-left` | core | carries CharacterDefinitionTable pattern shapes: optional group / Kleene star, CharacterDefinitionTable pattern shapes: optional group / Kleene star > bounded repeat, CharacterDefinitionTable pattern shapes: optional group / Kleene star > zero-minimum repeat |
