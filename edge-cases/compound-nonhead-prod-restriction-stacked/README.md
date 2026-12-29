@@ -10,7 +10,7 @@ Provenance: expected rows are C# HermitCrab's at `reference.commit`. The case pi
 
 ## Cells
 
-This test case holds 8 cells in one grammar. Cell `stacked` (the survivor, `edge-cases/compound-nonhead-prod-restriction-stacked`) keeps its letters, ids and rule ids. Cell `firstmember` was graduated from the unlanded branch `fix-437-split-skip` (`compound-first-member-prefix-search`, sillsdev/PanGloss#437, closed) and never had a test case id: it spells its segments with letters no other cell uses and carries `_firstmember` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word of `firstmember` has a note that starts with `[cell firstmember]`. The grammar has no feature system, so letters alone keep the cells apart.
+This test case holds 8 cells in one grammar; the two in the table came first, and the others have their own sections below. Cell `stacked` (the survivor, `edge-cases/compound-nonhead-prod-restriction-stacked`) keeps its letters, ids and rule ids. Cell `firstmember` was graduated from the unlanded branch `fix-437-split-skip` (`compound-first-member-prefix-search`, sillsdev/PanGloss#437, closed) and never had a test case id: it spells its segments with letters no other cell uses and carries `_firstmember` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word of `firstmember` has a note that starts with `[cell firstmember]`. The grammar has no feature system, so letters alone keep the cells apart.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
