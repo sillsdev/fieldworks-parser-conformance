@@ -1,6 +1,6 @@
 # What this pins: readings that need a deleted segment restored, or a rewrite undone, beside affix slots, an optional segment or a changed trigger (fpc#293).
 #
-# Ten parts of speech share six rules, four of them deletion rules. A further deletion rule makes a replay take more than five minutes.
+# Eleven parts of speech share seven rules, five of them deletion rules. Adding a further broad deletion rule can make a replay take more than five minutes.
 language: DeletionCellsRequiredSlots
 inspired_by:
   - synthetic deletion rules beside required affix slots (not modeling any real language)
@@ -126,6 +126,18 @@ words:
   expect_fail: true
   exercises:
   - 'Affix template slots (obligatory/disjunctive/ordering)'
+- word: 'k'
+  note: '[cell two-rules-bracket] Detector. a deletes before y, then y deletes, so suffix +yay vanishes; DelReapps 1 restores it (fpc#324).'
+  parses:
+  - signature: 'K2|k'
+    rules: []
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule'
+- word: 'kyay'
+  note: '[cell two-rules-bracket] Control. The suffix with neither deletion applied.'
+  expect_fail: true
+  exercises:
+  - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form'
 variants:
 - name: del-reapps-one
   morpher:
@@ -250,4 +262,19 @@ variants:
       - prDelClass
   - word: 'OM'
     note: '[cell class-rule-slot] Control. The form with the root O kept.'
+    expect_fail: true
+  - word: 'k'
+    note: '[cell two-rules-bracket] Detector. a deletes before y, then y deletes, so suffix +yay vanishes; DelReapps 1 restores it (fpc#324).'
+    parses:
+    - signature: 'K2+YAY|k+?'
+      rules:
+      - mYAY
+      - prDelClass
+      - prDela
+    - signature: 'K2|k'
+      rules:
+      - prDelClass
+      - prDela
+  - word: 'kyay'
+    note: '[cell two-rules-bracket] Control. The suffix with neither deletion applied.'
     expect_fail: true

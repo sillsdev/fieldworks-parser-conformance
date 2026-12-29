@@ -12,7 +12,7 @@ This grammar mixes shapes on purpose, so a PanGloss speed filter that acts only 
 
 ## Cells
 
-Each cell has its own part of speech. Rules, in order: `K -> j / _ j`; `s -> x / (j) _`; `X, Y -> 0 / [A I] _`; `o -> 0 / _ (o) j`; `E -> 0 / (j) _ [j V]`, right to left; `j, b, O -> 0`.
+Each cell has its own part of speech. Rules, in order: `K -> j / _ j`; `s -> x / (j) _`; `X, Y -> 0 / [A I] _`; `o -> 0 / _ (o) j`; `E -> 0 / (j) _ [j V]`, right to left; `a -> 0 / _ y`; `j, b, O, y -> 0`.
 
 | Cell | What it needs | Detector | Control |
 |---|---|---|---|
@@ -26,16 +26,17 @@ Each cell has its own part of speech. Rules, in order: `K -> j / _ j`; `s -> x /
 | `class-rule-root` | a class rule deletes a root consonant and a suffix vowel | `T` | `OT` |
 | `class-rule-vowels` | a class rule deletes a root vowel and a suffix vowel | `W` | `OW` |
 | `class-rule-slot` | the same with another suffix | `M` | `OM` |
+| `two-rules-bracket` | one rule deletes a suffix vowel and a later rule deletes both consonants around it (`+yay`) (fpc#324) | `k` | `kyay` |
 
 ## Expected results
 
-At `DelReapps` 0 the reference misses `AA`, `CI`, `d`, `D`, `U`, `T`, `W` and `M`; `status.yaml` records each under sillsdev/machine#679. At `DelReapps` 1 (variant `del-reapps-one`) it gives every reading `tools/generation-truth` generates.
+At `DelReapps` 0 the reference misses `AA`, `CI`, `d`, `D`, `U`, `T`, `W`, `M` and the `K2+YAY|k+?` reading of `k`; `status.yaml` records each under sillsdev/machine#679. At `DelReapps` 1 (variant `del-reapps-one`) it gives every reading `tools/generation-truth` generates.
 
 PanGloss 5984b7e73 misses `AA`, `CI`, `D` and `U`. The other detectors do not tell that build apart here. PanGloss cdc1413d7 misses `U` at both settings, although the reference finds it at `DelReapps` 1.
 
 ## Mutation
 
-Each row drops one rule from the grammar. The first was checked with the reference and the rest with PanGloss cdc1413d7 at `DelReapps` 1, on the words that build gets right (all but `U`).
+Each row drops or changes one rule (or ordering) in the grammar. The first was checked with the reference, the next five with PanGloss cdc1413d7 at `DelReapps` 1 on the words that build gets right (all but `U`), and the last three with `tools/generation-truth --roundtrip` at `DelReapps` 1.
 
 | Dropped rule | Words whose answer changes |
 |---|---|
@@ -45,6 +46,9 @@ Each row drops one rule from the grammar. The first was checked with the referen
 | delete `o` | `d`, `do` |
 | delete `E` | `D`, `VV`, `VEV` |
 | delete `j`, `b`, `O` | `d`, `do`, `D`, `T`, `W`, `M` |
+| `a -> 0 / _ y` (generation-truth roundtrip, `DelReapps` 1) | `k` (loses `K2+YAY|k+?`; `kyay` stays no parse) |
+| remove `y` from `j, b, O, y -> 0` (generation-truth roundtrip, `DelReapps` 1) | `k` (loses `K2+YAY|k+?`; `kyay` stays no parse) |
+| reverse `a -> 0 / _ y` and `j, b, O, y -> 0` (generation-truth roundtrip, `DelReapps` 1) | `k` (loses `K2+YAY|k+?`; `kyay` stays no parse) |
 
 ## Producibility
 
