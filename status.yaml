@@ -980,6 +980,14 @@ exceptions:
     affects: engine
     reason: "The reference gives no parse, but it generates the word: tools/generation-truth built against f444ec0d (`--words kkb --roundtrip --del-reapps 0`) lists `kkb ROOT_reject+SUFFIX_reject|kkb` and reports it MISSING at DelReapps 0 (root mk, first part m, second part k gives mkmkb, and the nasal deletion gives kkb). RemoveDuplicates compares only the segments that are not optional and drops a stem that is not a duplicate (sillsdev/machine#749). With only that comparison changed in a scratch build of f444ec0d, kkb gets `intended`. Control: the same grammar with the root spelled km (nasal last) parses kkb. The row states the default run (DelReapps 0); DelReapps 1 to 3 did not finish in 5 minutes (f7103601), so the row claims nothing for them."
     intended: "ROOT_reject+SUFFIX_reject|kkb"
+  - case: edge-cases/class-deletion-reinsertion-strrep
+    word: "ddeddd"
+    kind: reference-defect
+    ref: "sillsdev/machine#749"
+    ref_type: issue
+    affects: engine
+    reason: "Cell optional-stem. The reference generates ddeddd from the circumfix on root edd (tools/generation-truth at f444ec0d, `--words ddeddd --roundtrip --del-reapps 0`, reports it MISSING) and gives no parse: RemoveDuplicates compares only the segments that are not optional and drops a stem that is not a duplicate. `intended` is the generated reading; a scratch build of f444ec0d with only that comparison changed gives it."
+    intended: "CIRC_optional-stem+ROOT_optional-stem|dd+?edd+?d"
   - case: edge-cases/convergent-deletion-optional-reduplication
     word: "êé"
     kind: reference-defect

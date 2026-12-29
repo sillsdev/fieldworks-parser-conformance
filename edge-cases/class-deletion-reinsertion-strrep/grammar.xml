@@ -10,7 +10,7 @@
 <HermitCrabInput>
   <Language>
     <Name>ClassDeletionReinsertionStrrep</Name>
-    <PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech></PartsOfSpeech>
+    <PartsOfSpeech><PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech><PartOfSpeech id="posN_optional-stem"><Name>n_optional-stem</Name></PartOfSpeech><PartOfSpeech id="posN_required-segment"><Name>n_required-segment</Name></PartOfSpeech></PartsOfSpeech>
     <CharacterDefinitionTable id="tbl">
       <Name>Main</Name>
       <SegmentDefinitions>
@@ -22,11 +22,21 @@
         <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cI"><Representations><Representation>i</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cU"><Representations><Representation>u</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cD_optional-stem"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cE_optional-stem"><Representations><Representation>e</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cF_optional-stem"><Representations><Representation>f</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cG_required-segment"><Representations><Representation>g</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cH_required-segment"><Representations><Representation>h</Representation></Representations></SegmentDefinition>
       </SegmentDefinitions>
+      <BoundaryDefinitions>
+        <BoundaryDefinition id="bPlus_749"><Representations><Representation>+</Representation></Representations></BoundaryDefinition>
+      </BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <SegmentNaturalClass id="ncAny"><Name>Any</Name><Segment segment="cP" /><Segment segment="cB" /><Segment segment="cK" /><Segment segment="cM" /><Segment segment="cL" /><Segment segment="cA" /><Segment segment="cI" /><Segment segment="cU" /></SegmentNaturalClass>
       <SegmentNaturalClass id="ncLab"><Name>labial stop</Name><Segment segment="cP" /><Segment segment="cB" /></SegmentNaturalClass>
+      <FeatureNaturalClass id="ncAny_optional-stem"><Name>Any_optional-stem</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_required-segment"><Name>Any_required-segment</Name></FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prLabDel">
@@ -39,9 +49,87 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prInitial_optional-stem" multipleApplicationOrder="simultaneous">
+        <Name>prInitial_optional-stem</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cD_optional-stem" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cD_optional-stem" /><Segment segment="cE_optional-stem" /></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prMiddle_optional-stem" multipleApplicationOrder="simultaneous">
+        <Name>prMiddle_optional-stem</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cE_optional-stem" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cD_optional-stem" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence><Segment segment="cD_optional-stem" /><Segment segment="cD_optional-stem" /><Segment segment="cD_optional-stem" /></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prFinal_optional-stem" multipleApplicationOrder="simultaneous">
+        <Name>prFinal_optional-stem</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cD_optional-stem" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cE_optional-stem" /><Segment segment="cD_optional-stem" /><Segment segment="cD_optional-stem" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prBefore_required-segment" multipleApplicationOrder="simultaneous">
+        <Name>prBefore_required-segment</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cH_required-segment" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cG_required-segment" /></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prFinal_required-segment" multipleApplicationOrder="simultaneous">
+        <Name>prFinal_required-segment</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cG_required-segment" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence><Segment segment="cH_required-segment" /><Segment segment="cG_required-segment" /><Segment segment="cG_required-segment" /><Segment segment="cG_required-segment" /></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prInitial_required-segment" multipleApplicationOrder="simultaneous">
+        <Name>prInitial_required-segment</Name>
+        <PhoneticInput />
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><Segment segment="cG_required-segment" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate initialBoundaryCondition="true"><PhoneticSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate><PhoneticSequence><Segment segment="cH_required-segment" /></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrPfxAm" phonologicalRules="prLabDel">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="mrPfxAm mrCirc_optional-stem mrPrefix_required-segment" phonologicalRules="prLabDel prInitial_optional-stem prMiddle_optional-stem prFinal_optional-stem prBefore_required-segment prFinal_required-segment prInitial_required-segment">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrPfxAm" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
@@ -55,6 +143,28 @@
             <MorphemeId>AM</MorphemeId>
             <Gloss>am</Gloss>
           </MorphologicalRule>
+          <!-- The shape HCLoader.LoadCircumfixAffixProcessAllomorph writes. -->
+          <MorphologicalRule id="mrCirc_optional-stem" requiredPartsOfSpeech="posN_optional-stem" outputPartOfSpeech="posN_optional-stem">
+            <Name>circumfix_optional-stem</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrCirc_optional-stem">
+                <MorphologicalInput><PhoneticSequence id="stem_optional-stem"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_optional-stem" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>d+</PhoneticShape></InsertSegments><CopyFromInput index="stem_optional-stem" /><InsertSegments><PhoneticShape>+d</PhoneticShape></InsertSegments></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>CIRC_optional-stem</MorphemeId>
+          </MorphologicalRule>
+          <!-- The shape HCLoader.LoadFormAffixProcessAllomorph writes for a prefix. -->
+          <MorphologicalRule id="mrPrefix_required-segment" requiredPartsOfSpeech="posN_required-segment" outputPartOfSpeech="posN_required-segment">
+            <Name>prefix_required-segment</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="sub_mrPrefix_required-segment">
+                <MorphologicalInput><PhoneticSequence id="stem_required-segment"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_required-segment" /></OptionalSegmentSequence></PhoneticSequence></MorphologicalInput>
+                <MorphologicalOutput><InsertSegments><PhoneticShape>g+</PhoneticShape></InsertSegments><CopyFromInput index="stem_required-segment" /></MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PREFIX_required-segment</MorphemeId>
+          </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
           <LexicalEntry id="eIli" partOfSpeech="posN"><Allomorphs><Allomorph id="aIli"><PhoneticShape>ili</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ILI</MorphemeId><Gloss>ili</Gloss></LexicalEntry>
@@ -66,6 +176,9 @@
           <LexicalEntry id="eUmka" partOfSpeech="posN"><Allomorphs><Allomorph id="aUmka"><PhoneticShape>umka</PhoneticShape></Allomorph></Allomorphs><MorphemeId>UMKA</MorphemeId><Gloss>umka</Gloss></LexicalEntry>
           <LexicalEntry id="ePuma" partOfSpeech="posN"><Allomorphs><Allomorph id="aPuma"><PhoneticShape>puma</PhoneticShape></Allomorph></Allomorphs><MorphemeId>PUMA</MorphemeId><Gloss>puma</Gloss></LexicalEntry>
           <LexicalEntry id="eUmbumpa" partOfSpeech="posN"><Allomorphs><Allomorph id="aUmbumpa"><PhoneticShape>umbumpa</PhoneticShape></Allomorph></Allomorphs><MorphemeId>UMBUMPA</MorphemeId><Gloss>umbumpa</Gloss></LexicalEntry>
+          <LexicalEntry id="eRoot_optional-stem" partOfSpeech="posN_optional-stem"><Allomorphs><Allomorph id="aRoot_optional-stem"><PhoneticShape>edd</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_optional-stem</MorphemeId></LexicalEntry>
+          <LexicalEntry id="eOther_optional-stem" partOfSpeech="posN_optional-stem"><Allomorphs><Allomorph id="aOther_optional-stem"><PhoneticShape>edf</PhoneticShape></Allomorph></Allomorphs><MorphemeId>OTHER_optional-stem</MorphemeId></LexicalEntry>
+          <LexicalEntry id="eRoot_required-segment" partOfSpeech="posN_required-segment"><Allomorphs><Allomorph id="aRoot_required-segment"><PhoneticShape>gg</PhoneticShape></Allomorph></Allomorphs><MorphemeId>ROOT_required-segment</MorphemeId></LexicalEntry>
         </LexicalEntries>
       </Stratum>
     </Strata>

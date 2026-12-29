@@ -19,6 +19,7 @@ sources:
   - "src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs"
   - "src/SIL.Machine.Morphology.HermitCrab/SegmentNaturalClass.cs"
   - "src/SIL.Machine.Morphology.HermitCrab/RootAllomorphTrie.cs"
+  - "https://github.com/sillsdev/machine/issues/749 (cells optional-stem and required-segment)"
 requires: [phonology]
 words:
   - word: amili
@@ -97,3 +98,44 @@ words:
     expect_fail: true
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+  - word: ddeddd
+    note: >-
+      [cell optional-stem] Detecting word: the grammar generates it from root edd and the circumfix. C# gives no parse (sillsdev/machine#749; status.yaml intended).
+    expect_fail: true
+    blocked_by: [mrCirc_optional-stem]
+    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"]
+  - word: eddd
+    note: >-
+      [cell optional-stem] Control: the bare root edd on the surface; the third insertion rule adds the last d.
+    parses:
+      - signature: "ROOT_optional-stem|eddd"
+        rules: [prFinal_optional-stem]
+        exercises: ["RewriteRule Simultaneous"]
+  - word: ddedfd
+    note: >-
+      [cell optional-stem] Control: a second root, edf, with the same circumfix and initial insertion parses.
+    parses:
+      - signature: "CIRC_optional-stem+OTHER_optional-stem|dd+?edf+?d"
+        rules: [mrCirc_optional-stem, prInitial_optional-stem]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"]
+  - word: edf
+    note: >-
+      [cell optional-stem] Control: the second root bare; no insertion rule applies.
+    parses:
+      - signature: "OTHER_optional-stem|edf"
+        rules: []
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+  - word: ghgggg
+    note: >-
+      [cell required-segment] Guard: prefix g- on root gg, with three insertion rules (sillsdev/machine#749).
+    parses:
+      - signature: "PREFIX_required-segment+ROOT_required-segment|ghg+?ggg"
+        rules: [mrPrefix_required-segment, prBefore_required-segment, prFinal_required-segment, prInitial_required-segment]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"]
+  - word: ghgg
+    note: >-
+      [cell required-segment] Control: the bare root gg on the surface.
+    parses:
+      - signature: "ROOT_required-segment|ghgg"
+        rules: [prBefore_required-segment, prFinal_required-segment, prInitial_required-segment]
+        exercises: ["RewriteRule Simultaneous"]
