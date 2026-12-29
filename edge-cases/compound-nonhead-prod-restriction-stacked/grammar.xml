@@ -9,7 +9,8 @@
          suffixes (TA, NE, LO) stack on the head in any order, so analysis meets the compound rule once per partly stripped word.
          Six further cells (rules crCmp, crPre, crCut, crLeft, crSlot, crSuf), each with its own part of speech, exception feature and roots, restrict the
          compound HEAD (headProdRestrictionsMprFeatures, sillsdev/PanGloss#1812): the head is a compound, carries a prefix, is truncated by an
-         affix, is the first member, or takes a prefix from a non-final template slot, or gets the feature from a suffix. -->
+         affix, is the first member, or takes a prefix from a non-final template slot, or gets the feature from a suffix.
+         A last cell (rules crMixLast, crMixFirst) restricts the head in a head-last and a head-first rule over the same roots (sillsdev/PanGloss#1874). -->
     <PartsOfSpeech>
       <PartOfSpeech id="posN">
         <Name>n</Name>
@@ -44,6 +45,9 @@
       <PartOfSpeech id="posSuf">
         <Name>n_suffixhead</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posMix">
+        <Name>n_bothorders</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <MorphologicalPhonologicalRuleFeatures>
       <MorphologicalPhonologicalRuleFeature id="mprC">C</MorphologicalPhonologicalRuleFeature>
@@ -54,7 +58,9 @@
       <MorphologicalPhonologicalRuleFeature id="mprLeft">Left</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="mprSlot">Slot</MorphologicalPhonologicalRuleFeature>
       <MorphologicalPhonologicalRuleFeature id="mprSuf">Suf</MorphologicalPhonologicalRuleFeature>
-      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC mprFirst_firstmember mprCmp mprPre mprCut mprLeft mprSlot mprSuf">
+      <MorphologicalPhonologicalRuleFeature id="mprMix">Mix</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeature id="mprMixFirst">MixFirst</MorphologicalPhonologicalRuleFeature>
+      <MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprC mprFirst_firstmember mprCmp mprPre mprCut mprLeft mprSlot mprSuf mprMix mprMixFirst">
         <Name>exceptionFeatures</Name>
       </MorphologicalPhonologicalRuleFeatureGroup>
     </MorphologicalPhonologicalRuleFeatures>
@@ -175,7 +181,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo crNoun_firstmember crCmp crPre pfxA crCut cutHead crLeft crSlot crSuf sufUm">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="crNV sufTa sufNe sufLo crNoun_firstmember crCmp crPre pfxA crCut cutHead crLeft crSlot crSuf sufUm crMixLast crMixFirst">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crNV" headPartsOfSpeech="posV" nonHeadPartsOfSpeech="posN" nonHeadProdRestrictionsMprFeatures="mprC">
@@ -396,6 +402,26 @@
             </MorphologicalSubrules>
             <MorphemeId>UM</MorphemeId>
           </MorphologicalRule>
+          <CompoundingRule id="crMixLast" headPartsOfSpeech="posMix" nonHeadPartsOfSpeech="posMix" headProdRestrictionsMprFeatures="mprMix" nonHeadProdRestrictionsMprFeatures="mprMixFirst" multipleApplication="2">
+            <Name>nounNoun_mixlast</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crMixLasth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crMixLastn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crMixLastn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crMixLasth"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crMixFirst" headPartsOfSpeech="posMix" nonHeadPartsOfSpeech="posMix" headProdRestrictionsMprFeatures="mprMix">
+            <Name>nounNoun_mixfirst</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crMixFirsth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crMixFirstn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crMixFirsth"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crMixFirstn"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
         </MorphologicalRuleDefinitions>
         <AffixTemplates>
           <AffixTemplate requiredPartsOfSpeech="posSlot" final="false">
@@ -570,6 +596,22 @@
           <LexicalEntry id="eULUB" partOfSpeech="posSuf">
             <Allomorphs><Allomorph id="aULUB"><PhoneticShape>lub</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>ULUB</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMBAF" partOfSpeech="posMix" ruleFeatures="mprMixFirst">
+            <Allomorphs><Allomorph id="aMBAF"><PhoneticShape>baf</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MBAF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMMOF" partOfSpeech="posMix" ruleFeatures="mprMixFirst">
+            <Allomorphs><Allomorph id="aMMOF"><PhoneticShape>mof</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MMOF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMDUF" partOfSpeech="posMix" ruleFeatures="mprMix">
+            <Allomorphs><Allomorph id="aMDUF"><PhoneticShape>duf</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MDUF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMKIF" partOfSpeech="posMix">
+            <Allomorphs><Allomorph id="aMKIF"><PhoneticShape>kif</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MKIF</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
