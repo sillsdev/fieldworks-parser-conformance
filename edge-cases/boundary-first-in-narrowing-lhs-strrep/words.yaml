@@ -4,6 +4,8 @@ inspired_by:
 sources:
   - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/NarrowAnalysisRewriteRuleSpec.cs
   - src/SIL.Machine.Morphology.HermitCrab/CharacterDefinitionTable.cs
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/AnalysisRewriteRule.cs
+  - src/SIL.Machine.Morphology.HermitCrab/PhonologicalRules/IterativePhonologicalPatternRule.cs
 requires:
   - phonology
 words:
@@ -166,3 +168,47 @@ words:
         rules: []
     exercises:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > boundary marker in the left-hand side
+  - word: cee
+    note: '[cell allatonce] Root ccc. Each later c has a c before it in the input, so both become e. Analysis undoes the rule until nothing changes.'
+    parses:
+      - signature: CCC_allatonce|cee
+        rules:
+          - prAllAtOnce_allatonce
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: ccc
+    note: '[cell allatonce] Control: the rule is obligatory, so the unchanged root is not a word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: cec
+    note: '[cell allatonce] Control: all at once, both later c change. Applied left to right, the rule writes this word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Simultaneous > self-opaquing subrule
+  - word: ŋuyi
+    note: '[cell marks] Root uuyi. The first uu is before y, so the second subrule writes ŋu. Analysis first undoes the first subrule on uy before i, and the u that both write must stay open to the second.'
+    parses:
+      - signature: UUYI_marks|ŋuyi
+        rules:
+          - prTwoSubrules_marks
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment
+  - word: uuyi
+    note: '[cell marks] Control: the second subrule is obligatory, so the unchanged root is not a word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment
+  - word: uyi
+    note: '[cell marks] Root uui. The first uu is before i, so the first subrule writes uy.'
+    parses:
+      - signature: UUI_marks|uyi
+        rules:
+          - prTwoSubrules_marks
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment
+  - word: uui
+    note: '[cell marks] Control: the first subrule is obligatory before i, so the unchanged root is not a word.'
+    expect_fail: true
+    exercises:
+      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment
