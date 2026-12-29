@@ -11,7 +11,8 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
   - a stub bullet in docs/grammars.md for each test case with no bullet, taken from the header sentence of its
     words.yaml (move the bullet to its group and say what it pins);
   - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py);
-  - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014).
+  - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014);
+  - docs/features.md (scripts/features.py).
 
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
@@ -222,6 +223,7 @@ def computed(root: Path = ROOT) -> dict:
     import cell_readmes
     import check_grammars_md as cg
     import declined
+    import features
     import tiers
 
     tiers.facts.cache_clear()
@@ -253,6 +255,8 @@ def computed(root: Path = ROOT) -> dict:
     if found or (root / declined.TSV).is_file():
         texts[declined.TSV] = declined.render(found)
         texts[declined.SHAPES_TSV] = declined.render_shapes()
+    if (root / features.PICKS).is_file():
+        texts[features.PAGE] = features.render(root)
     texts["__problems__"] = problems
     return texts
 

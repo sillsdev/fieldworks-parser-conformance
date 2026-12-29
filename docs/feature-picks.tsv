@@ -1,0 +1,48 @@
+# Which word of which test case shows each feature on docs/features.md. Pointers only: scripts/features.py reads them.
+# label: a line of constructs.txt or labels.tsv. rules: ids in grammar.xml that the example is about, beyond the rules of the
+# word's morphemes. short: `yes` for a feature of the short table.
+label	test case	word	refused word	rules	short
+Stratum (Linear/Unordered rule order)	languages/polysynthetic-stratal-derivation-chain	nunaliqvuq	nunavuq		yes
+AffixProcessRule: prefix/suffix/circumfix/infix	languages/suffixing-vowel-harmony	guan			yes
+AffixProcessRule: reduplication (ReduplicationHint)	languages/metathesis-phase-isolation	hasaasa	hasahasa	prHDel	yes
+AffixProcessRule: subtraction/truncation	languages/metathesis-phase-isolation	pur			yes
+CompoundingRule	edge-cases/recursive-endocentric-compounding	maflisra	tevimaflisra	cr1	yes
+MorphologicalOutputAction: CopyFromInput/InsertSegments	languages/metathesis-phase-isolation	keadilan			yes
+MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext	languages/templatic-root-modification	kib	kub		yes
+RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)	languages/suffixing-vowel-harmony	tag	tak	prGradation	yes
+RewriteRule Simultaneous	languages/templatic-root-modification	gigugu	gigigi	prSimulFeeding	yes
+RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level	edge-cases/category-limited-phonological-rule	kain	kiin	prVerbUI	yes
+MetathesisRule	languages/metathesis-phase-isolation	nui	niu	mrSimpleMeta	yes
+Affix template slots (obligatory/disjunctive/ordering)	languages/suffixing-extension-slot-ordering	andikisha	andik		yes
+Clitic rules (Clitics stratum) after a final template	edge-cases/non-clitic-after-final-template-layout	sagds	sagdk		yes
+Clitics stratum: clitic designation by stratum name alone	edge-cases/clitic-enclitic-and-proclitic	zsagds	zsag		yes
+NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision	edge-cases/archiphoneme-environment-surface-input	mpa	nta	prM prN	yes
+Boundary markers (CharacterDefinitionTable)	edge-cases/boundary-narrowing-probe	nmo	nbo	prPostNasal	
+MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule	languages/suffixing-evidential-adjacency-chain	kantay	kantancha		yes
+MPR features/groups	edge-cases/excluded-classes-any-of	dik	dek	prEI	yes
+Guesser/LexicalGuess	languages/polysynthetic-stratal-derivation-chain	takuvuq		eGuessPat	yes
+Disjunctive allomorphs / free-fluctuation	languages/suffixing-evidential-adjacency-chain	walaknkisi			yes
+Stem names	languages/templatic-root-modification	hilaku	halaku		yes
+Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures)	languages/suffixing-extension-slot-ordering	wamwa	wamwi		yes
+Alpha-variable phonological environments (VariableFeature/AlphaVariables)	languages/suffixing-vowel-harmony	satun		prAlphaHighHarmony	yes
+RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context	languages/suffixing-vowel-harmony	kele	semite	prDegemination prEpenthesis	
+CharacterDefinitionTable pattern shapes: optional group / Kleene star	languages/suffixing-vowel-harmony	buta	busa		yes
+CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features)	edge-cases/compound-max-applications	katumi	katumiro	crJoin	yes
+Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable)	edge-cases/affix-multiple-application	katishish	katishishish		yes
+Variant entries (sense-less entry loaded under its component entry's MSA)	edge-cases/variant-complex-form-ref-senseless-entry	tu	tata		
+CompoundingRule > constituent order	edge-cases/template-pool-separators	tapapita		crAhl	
+CompoundingRule > head selection	edge-cases/head-ambiguous-compounding	dakimo	imodak	crLeftHead crRightHead	yes
+CompoundingRule > head excluded exception feature	edge-cases/compound-head-excluded-exception-feature	tabkul	tabbor	crNN	yes
+CompoundingRule > output inflection class gates an affix	edge-cases/compound-output-inflection-class	bagam	bagan	crN	
+MetathesisRule > interaction with a rewrite rule	edge-cases/metathesis-swap-then-gap	yçi	yci	pm_feed pc_feed	yes
+MetathesisRule > middle context between the switches	edge-cases/metathesis-middle-context	kita	tika	mt	yes
+CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat	edge-cases/unbounded-iterative-quantifier-expansion	ecct	acct	prIterUnbounded	
+AffixProcessRule: prefix/suffix/circumfix/infix > null allomorph	edge-cases/authored-null-affix-allomorph	kaun	kat0		yes
+Stem names > compound head member	edge-cases/compound-nonhead-stem-name	kormoii	kormoma	crN	
+Stem names > parent part of speech reaches a sub-category root	languages/suffixing-extension-slot-ordering	zil	zilep		
+Clitics stratum: clitic designation by stratum name alone > phonological rule on the Clitics stratum	edge-cases/clitic-phonological-rule-across-boundary	reiv	reip	prVoice	yes
+Disjunctive allomorphs / free-fluctuation > bound root allomorph	languages/polysynthetic-stratal-derivation-chain	kasa	pala		
+CompoundingRule > bound root member	edge-cases/compound-affixed-nonhead	sumpok	pok	cr2	
+Disjunctive allomorphs / free-fluctuation > bound root allomorph > null affix on a bound root	languages/polysynthetic-stratal-derivation-chain	lusa			
+NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > listed segments give the features they share	edge-cases/mpr-gated-exception	angon	akgon		yes
+RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules that change one segment	edge-cases/boundary-first-in-narrowing-lhs-strrep	uyi	uui	prTwoSubrules_marks	

@@ -199,6 +199,7 @@ CHECKS = (
     ("Every shape FieldWorks cannot write has a verdict", "check_verdicts"),
     ("docs/renames.tsv is a sound, append-only contract", "check_renames"),
     ("Generated counts, tables and stubs are current (suite.py fix)", "fix"),
+    ("Feature page picks are sound and docs/features.md is current", "features"),
     ("Relative links resolve", "check_links"),
     ("No private paths, emails or user names", "privacy_lint"),
 )

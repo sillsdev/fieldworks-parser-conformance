@@ -37,6 +37,7 @@ python scripts/suite.py check
 | Understand how FieldWorks parsing works | [docs/how-it-works.md](docs/how-it-works.md) |
 | Change the suite (people and agents) | [AGENTS.md](AGENTS.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Learn the test case format | [docs/what-it-is.md](docs/what-it-is.md) |
+| Ask whether the parser can do something for your language | [docs/features.md](docs/features.md) |
 | Browse the grammars and which engines run them | [docs/grammars.md](docs/grammars.md) |
 | See rule shapes declined for now ("won't fix") | [docs/adr/0014-declined-rules.md](docs/adr/0014-declined-rules.md) |
 | Explore rule-pair round-trip checks | [tools/pair-grid/README.md](tools/pair-grid/README.md) |

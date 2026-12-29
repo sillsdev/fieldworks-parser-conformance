@@ -16,6 +16,7 @@ The suite holds only what a real FieldWorks project can produce. The rule and th
 | [what-it-is.md](what-it-is.md) | the suite, the test case contract, and the two-file format |
 | [../GLOSSARY.md](../GLOSSARY.md) | canonical terms used in the suite |
 | [grammars.md](grammars.md) | every grammar in the suite, one line each, grouped by area, and which engines run which |
+| [features.md](features.md) | "can it do this for my language?": each feature with a word, the rules that build it and a word that is refused |
 
 ### Implementing an engine
 
