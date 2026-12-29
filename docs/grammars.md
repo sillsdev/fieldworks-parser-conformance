@@ -16,7 +16,7 @@ The list has 146 test cases: 6 languages and 140 edge cases.
 
 The tier says how often a consumer should run a test case: **core** on every pull request, **regression** and **extended** on the full run. It is computed by `scripts/tiers.py` from data the suite holds, never authored, and never part of an id; `scripts/check_grammars_md.py` fails when this table is stale. A test case is core when it is a language profile, has a FieldWorks witness, or is one of the two smallest carriers of a behaviour label (a vocabulary label, constructs.txt or labels.tsv; fewest words first, then id; test cases with a variant at DelReapps 2 or more search so deep that they carry only when fewer than two other test cases hold the label). Otherwise it is regression when it has an exception in `status.yaml`, is the only test case citing some bug (the last detector of a bug is never removed, ADR 0008), or has 300 or more words, and extended when it has none of these.
 
-121 core, 10 regression, 15 extended.
+121 core, 11 regression, 14 extended.
 
 | test case | tier | why |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/chained-output-feature-override-loss` | core | carries Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |
 | `edge-cases/circumfix-conditioned-halves` | extended |  |
 | `edge-cases/circumfix-infix-interior-action-precedence` | core | carries AffixProcessRule: reduplication (ReduplicationHint) |
-| `edge-cases/class-deletion-reinsertion-strrep` | extended |  |
+| `edge-cases/class-deletion-reinsertion-strrep` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule, RewriteRule Simultaneous |
 | `edge-cases/class-to-class-feeding-chain` | core | FieldWorks witness |
 | `edge-cases/class-to-class-voicing-pair-rule` | core | FieldWorks witness |
 | `edge-cases/clitic-enclitic-and-proclitic` | core | carries Clitics stratum: clitic designation by stratum name alone |
@@ -128,7 +128,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `edge-cases/partial-rule-deleted-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: deleted material |
 | `edge-cases/partial-rule-truncated-material` | core | carries Affix template slots (obligatory/disjunctive/ordering) > partial template: infixed material, Affix template slots (obligatory/disjunctive/ordering) > partial template: truncated material, Affix template slots (obligatory/disjunctive/ordering) > partial template: wrapped material |
 | `edge-cases/pattern-root-required-environment` | core | FieldWorks witness |
-| `edge-cases/prefix-required-environment-after-epenthesis` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
+| `edge-cases/prefix-required-environment-after-epenthesis` | regression | exception in status.yaml |
 | `edge-cases/prefix-required-environment-after-epenthesis-later-compound` | core | carries RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule |
 | `edge-cases/process-morphology-in-place-mutation` | core | carries MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |
 | `edge-cases/recursive-endocentric-compounding` | core | carries CompoundingRule > recursion |
@@ -165,7 +165,7 @@ The tier says how often a consumer should run a test case: **core** on every pul
 | `languages/suffixing-evidential-adjacency-chain` | core | language profile; FieldWorks witness |
 | `languages/suffixing-extension-slot-ordering` | core | language profile; carries Stem names > parent part of speech reaches a sub-category root |
 | `languages/suffixing-vowel-harmony` | core | language profile; carries Affix template slots (obligatory/disjunctive/ordering) > rule shared by stratum and template slot, CharacterDefinitionTable pattern shapes: optional group / Kleene star > optional group in an allomorph environment, RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > deletion with an alpha variable shared by input and left context |
-| `languages/templatic-root-modification` | core | language profile; carries RewriteRule Simultaneous, Stem names |
+| `languages/templatic-root-modification` | core | language profile; carries Stem names |
 <!-- tiers:end -->
 
 ## Which engines run which grammars
@@ -384,7 +384,7 @@ Whole-language grammars with a realistic lexicon and several interacting process
 
 ## Phonological rules: deletion, epenthesis, merge, expansion
 
-- `edge-cases/class-deletion-reinsertion-strrep`: a deletion whose target is a natural class, in a grammar with no phonological features.
+- `edge-cases/class-deletion-reinsertion-strrep`: a deletion whose target is a natural class, in a grammar with no phonological features. Cells `optional-stem` and `required-segment`: a circumfix whose stem HermitCrab drops as a duplicate, and a prefixed word a stricter duplicate test must keep (sillsdev/machine#749).
 - `edge-cases/deletion-elsewhere-pair-root-recovery`: two deletion rules, one with an after-i and an elsewhere subrule, whose analysis must re-insert three segments to find the root of "i" (sillsdev/machine#655).
 - `edge-cases/deletion-cells-affix`: 15 cells in one grammar, each with its own rules and words. `r-modify-bound`: a suffix whose ModifyFromInput devoices dd to tt before the deleting t rule applies; `r-medial-runs`: a t-run inside the root and a suffix t-run after it, sharing one deletion site; roots pa, pat, patt, pattt and the suffixes -ta, -tta, -ttta; `r-prefix-medial`: prefixes at-, att-, attt- whose t-run joins the root t-run at one site; `r-three-slots`: three one-t suffixes in three template slots, so a run of t crosses morpheme boundaries in slot order; `r-class-choice`: two same-form roots of different inflection classes, one taking the deleting suffix -ta and the other the non-deleting -a; `bound-one-star`: Synthetic; `bound-two-stars`: Synthetic; `hiatus-root-and-affix`: Synthetic hiatus resolution (sillsdev/machine#670, DelReapps 0 to 3); `next-to-optional-node`: Synthetic; `prefix-runs`: Synthetic; `run-roots`: Synthetic; `suffix-runs`: Synthetic; `star-feature-change-ltr`: Synthetic; `star-feature-change-rtl`: Synthetic; `hiatus-reapplications`: Synthetic hiatus resolution that deletes a run of i's after a high vowel, analysed with the deletion reapplication limit (DelReapps 0 to 3).
 - `edge-cases/deletion-cells-infix-compound`: 12 cells in one grammar, each with its own rules and words. `c-junction-run`: a compound whose t-run on either side of the junction, or split across it, deletes before p or t; `c-junction-both-orders`: two compounding rules, head first and non-head first, so every signature appears under each rule; `c-junction-plus-suffix`: a junction t-run plus a word-final suffix -t or -tt after the compound; `c-linker-deleted`: a suffixing linker t on the head that deletes before the non-head; `i-final-run-right-of-site`: an infix u with the word-final t-run to its right; `i-infix-deleted-run`: infixes -t, -tt and -ttt (one optional slot) that are deleted runs sharing a site with the root t-run; `i-infix-supplies-env`: an infix u after p supplies the environment of the t that deletes (roots pta, ptta, pttta); `i-deleted-env-segment`: an infix u after t whose environment contains the segment that deletes (roots pata, patta, pattta); `i-anchored-first-segment-deleted`: an infix anchored after the first segment of tapa, and that segment (t) deletes before u; `i-deleted-left-of-env`: an infix u after k with the t-run to its left deleting (roots atka, attka, atttka); `i-infix-supplies-env`: an infix u inside a t-run (roots ptta, pttta, ptttta), so stars stand on both sides of the infix; `haplology-multisegment`: Arabic-shaped haplology (a ta suffix after a stem ending in ta collapses): ta -> 0 after ta, a two-segment target, so one optional copy per pass whatever the star (sillsdev/machine#670, DelReapps 0 to 3).

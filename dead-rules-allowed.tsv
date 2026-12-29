@@ -46,3 +46,4 @@ edge-cases/convergent-deletion-optional-reduplication	infT_inf	The reference rea
 edge-cases/convergent-deletion-optional-reduplication	aff_copy	The reference reads no word through this suffix at the default run: the only word it applies to deletes a run of ⵜ that the default analysis does not restore (sillsdev/machine#679), so it is exercised only by the intended answer of ⵜ.
 edge-cases/iterative-epenthesis-cascade	prDrop	Deletes x after s and no root has x; its presence is what makes the reference lose kss (sillsdev/machine#739).
 edge-cases/iterative-epenthesis-cascade	prTwo	Only the expect_fail word kss reaches it: the reference cannot undo the two-segment insertion beside prDrop (sillsdev/machine#739).
+edge-cases/class-deletion-reinsertion-strrep	prMiddle_optional-stem	Never applies in synthesis; in analysis its inverse makes the e of the surface word optional, which is part of the machine#749 trigger (without it ddeddd parses).

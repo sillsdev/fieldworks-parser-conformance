@@ -54,3 +54,30 @@ optional rules annotations (recorded from the reference's trace).
 
 Promotion status: upstream_candidate.
 Upstream test case PR: not opened; candidate destination is machine/conformance/edge-cases/class-deletion-reinsertion-strrep/.
+
+## Cells for sillsdev/machine#749
+
+Each has its own segments, part of speech and ids; its insertion rules name only its own segments.
+
+### Cell optional-stem
+
+What it pins: HermitCrab drops a stem that is not a duplicate after it takes an affix off. The circumfix d- -d and the simultaneous insertion rule 0 > d / # _ de generate `ddeddd` from root `edd`. Two more simultaneous insertion rules (0 > e / d _ ddd #; 0 > d / edd _ #) do not apply in that derivation; analysis still undoes them, and without either one `ddeddd` parses. Undoing the rules leaves optional segments, and two ways of taking the circumfix off keep the same required ones. `RemoveDuplicates` compares only those, so it keeps one stem and loses `edd`. `ddeddd` is a reference-defect row in `status.yaml`.
+
+Controls: `eddd` (the bare root), and root `edf`, bare (`edf`) and circumfixed (`ddedfd`).
+
+Mutations, run on the reference (f444ec0d):
+
+| Change | Words that move |
+|---|---|
+| remove `prInitial_optional-stem` | `ddedfd` loses its parse; an added probe `deddd` parses as CIRC+ROOT |
+| remove `prMiddle_optional-stem` | `ddeddd` gets `intended` |
+| remove `prFinal_optional-stem` | `ddeddd` gets `intended`; `eddd` loses its parse |
+| scratch build with only the duplicate test changed | `ddeddd` gets `intended`; no other word |
+
+### Cell required-segment
+
+`ghgggg` (prefix g- on root `gg`, three insertion rules) parses on the reference (f444ec0d). It guards against a duplicate test that lets a required segment of the longer stem match an optional segment of the shorter: in a scratch build of f444ec0d with such a test, `ghgggg` has no parse (and `ddeddd` gets `intended`). `ghgg` is the bare root.
+
+Admission: rung 3. The host is one stratum with no template, already needs `phonology`, and its deletion rule inserts only after its own `m`.
+
+Producibility: `HCLoader.LoadCircumfixAffixProcessAllomorph` writes the circumfix (no environment: one stem part, then `d+`, the copy, `+d`), `HCLoader.LoadFormAffixProcessAllomorph` the prefix, and `HCLoader.LoadRewriteRule` each simultaneous insertion rule with its word-boundary context.
