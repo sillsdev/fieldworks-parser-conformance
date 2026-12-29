@@ -653,7 +653,7 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | depth limit | how deep compounds nest before a constraint stops them | [`a`](../edge-cases/spelling-coverage-compound-depth-limit/words.yaml) |  |  |
 | feeds affixation | a compound that an affix or template then applies to | [`mkaltum`](../edge-cases/compound-affixed-nonhead/words.yaml) |  |  |
 | head selection | either member may be the head | [`dak`](../edge-cases/head-ambiguous-compounding/words.yaml) |  |  |
-| junction phonology | a phonological rule applying at the join of the two compound members | [`պի`](../edge-cases/convergent-deletion-optional-reduplication/words.yaml) | [#679](https://github.com/sillsdev/machine/issues/679) |  |
+| junction phonology | a phonological rule applying at the join of the two compound members | [`պի`](../edge-cases/convergent-deletion-optional-reduplication/words.yaml) | [#679](https://github.com/sillsdev/machine/issues/679), [#738](https://github.com/sillsdev/machine/issues/738) |  |
 | recursion | a compound inside a compound | [`tevi`](../edge-cases/recursive-endocentric-compounding/words.yaml) |  |  |
 | several rewrite rules | more than one rewrite rule applying in a compound | [`ч`](../edge-cases/spelling-coverage-compound-affix-feeds/words.yaml) |  |  |
 | inherited output feature | an output feature inherited from the target | [`asa`](../edge-cases/partial-inherited-output-target/words.yaml) |  |  |
