@@ -1,7 +1,7 @@
 # The compound-rule cap. See grammar.xml's header for what a FieldWorks project can set.
 #
 # HAND DERIVATION (written from the rules before the oracle ran). crJoin is recursive (head,
-# non-head and output are all posN) with a cap of 2 applications; the roots are ka, tu, mi and ro.
+# non-head and output are all posN) with a cap of 2 applications; the cap cell's roots are ka, tu, mi and ro.
 # MaxRoots is 4, so the root limit never decides a word below.
 #   ka tu mi ro   bare roots.
 #   katu          one application: KA head, TU non-head. One parse.
@@ -14,9 +14,13 @@
 # katumi; the cap at 3 gives katumiro one analysis, KA+TU+MI+RO.
 
 language: CompoundMaxApplications
-inspired_by: ["synthetic recursive-compound cap probe (not modeling any real language)"]
+inspired_by:
+  - "synthetic recursive-compound cap probe (not modeling any real language)"
+  - "synthetic probe of a head feature beside both head orders, as in sillsdev/PanGloss#1874 (not modeling any language)"
 sources:
   - "FieldWorks ParserCore HCLoader.cs and the Parser Parameters dialog, which hold the compound-rule cap"
+  - "SIL.Machine HermitCrab SynthesisCompoundingRule (HeadProdRestrictMprFeatures)"
+  - "sillsdev/PanGloss#1874"
 requires: [morpher-settings]
 morpher:
   MaxRoots: 4
@@ -81,3 +85,54 @@ words:
     blocked_by: [crJoin]
     exercises:
       - "CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features)"
+
+  - word: duf
+    note: '[cell both orders] A listed root alone.'
+    parses:
+      - signature: "MDUF|duf"
+        rules: []
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: mofduf
+    note: '[cell both orders] Control: one head-last compound with the head root DUF.'
+    parses:
+      - signature: "MMOF+MDUF|mof+?duf"
+        rules: [crMixLast]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: mofmofduf
+    note: '[cell both orders] The outer head mof+duf starts with mof, which lacks the head feature.'
+    parses:
+      - signature: "MMOF+MDUF|mof+?mof+?duf"
+        rules: [crMixLast, crMixLast]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: bafmofduf
+    note: '[cell both orders] The same with two different first members.'
+    parses:
+      - signature: "MBAF+MMOF+MDUF|baf+?mof+?duf"
+        rules: [crMixLast, crMixLast]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: dufkif
+    note: '[cell both orders] Control: one head-first compound.'
+    parses:
+      - signature: "MDUF+MKIF|duf+?kif"
+        rules: [crMixFirst]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: mofdufkif
+    note: '[cell both orders] Each order over the other: head-last outside, mof+(duf+kif), and head-first outside, (mof+duf)+kif, whose head starts with mof.'
+    parses:
+      - signature: "MMOF+MDUF+MKIF|mof+?duf+?kif"
+        rules: [crMixLast, crMixFirst]
+      - signature: "MMOF+MDUF+MKIF|mof+?duf+?kif"
+        rules: [crMixFirst, crMixLast]
+    exercises:
+      - "CompoundingRule > MPR on the compound"
+  - word: kifduf
+    note: '[cell both orders] Control: KIF has neither feature, so it is no head-last first member and no head-first head.'
+    expect_fail: true
+    blocked_by: [crMixLast, crMixFirst]
+    exercises:
+      - "CompoundingRule > MPR on the compound"

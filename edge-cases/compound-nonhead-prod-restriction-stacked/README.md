@@ -10,7 +10,7 @@ Provenance: expected rows are C# HermitCrab's at `reference.commit`. The case pi
 
 ## Cells
 
-This test case holds 9 cells in one grammar; the two in the table came first, and the others have their own sections below. Cell `stacked` (the survivor, `edge-cases/compound-nonhead-prod-restriction-stacked`) keeps its letters, ids and rule ids. Cell `firstmember` was graduated from the unlanded branch `fix-437-split-skip` (`compound-first-member-prefix-search`, sillsdev/PanGloss#437, closed) and never had a test case id: it spells its segments with letters no other cell uses and carries `_firstmember` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word of `firstmember` has a note that starts with `[cell firstmember]`. The grammar has no feature system, so letters alone keep the cells apart.
+This test case holds 8 cells in one grammar; the two in the table came first, and the others have their own sections below. Cell `stacked` (the survivor, `edge-cases/compound-nonhead-prod-restriction-stacked`) keeps its letters, ids and rule ids. Cell `firstmember` was graduated from the unlanded branch `fix-437-split-skip` (`compound-first-member-prefix-search`, sillsdev/PanGloss#437, closed) and never had a test case id: it spells its segments with letters no other cell uses and carries `_firstmember` on its grammar, morpheme and rule ids, so a signature or a rule trace names its cell. Each word of `firstmember` has a note that starts with `[cell firstmember]`. The grammar has no feature system, so letters alone keep the cells apart.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -51,10 +51,3 @@ The template is non-final, so the compound needs another part of speech than its
 
 Mutations (reference at f444ec0d, `--propose`): making the truncating affix copy the first sound too makes `lukome` fail; removing the suffix's output feature makes `lubdotum` fail. No other word moves in either.
 
-## Cell `both orders`: a head exception feature beside head-last and head-first rules (sillsdev/PanGloss#1874)
-
-Admission: rung 3. Two rules added, head-last `crMixLast` (applies twice; its first member needs `mprMixFirst`) and head-first `crMixFirst`, both requiring `mprMix` on the head, with their own part of speech and roots; the earlier words replay unchanged.
-
-When a compound's head is itself a head-last compound, it starts with that compound's first member, which needs no head feature. So a parser that drops a split when no root with the feature can start the head loses `mofmofduf`, `bafmofduf` and one of the two readings of `mofdufkif` (in each the outer head is mof+duf) unless it also admits the roots a head-last first member may be. `mofduf` and `dufkif` are the controls that parse, `kifduf` the one that does not.
-
-Mutations (reference at f444ec0d, `--propose`): giving MOF the head feature adds readings to `mofduf`, `mofmofduf` and `bafmofduf`; giving KIF the first-member feature makes `kifduf` parse. No other word moves in either.

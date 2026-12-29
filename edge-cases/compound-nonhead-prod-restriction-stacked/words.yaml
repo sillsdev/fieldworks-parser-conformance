@@ -3,7 +3,6 @@ inspired_by:
   - Tamil N+V compound rule with a non-head exception feature, as in sillsdev/PanGloss#890 (synthetic, not modeling the language)
   - synthetic compound first-member search probe (not modeling any real language)
   - synthetic compound head exception-feature probe, as in sillsdev/PanGloss#1812 (not modeling any language)
-  - synthetic probe of a head feature beside both head orders, as in sillsdev/PanGloss#1874 (not modeling any language)
 sources:
   - SIL.Machine HermitCrab AnalysisCompoundingRule (NonHeadProdRestrictMprFeatures, checked against each first-member root allomorph)
   - sillsdev/PanGloss#890
@@ -12,7 +11,6 @@ sources:
   - SIL.Machine HermitCrab SynthesisCompoundingRule (HeadProdRestrictMprFeatures)
   - sillsdev/PanGloss#1812
   - sillsdev/machine#743
-  - sillsdev/PanGloss#1874
 requires: [morpher-settings]
 fieldworks_producible_notes: Read from HCLoader.cs, not witnessed by a project. LoadEndoCompoundingRule writes a head-last compound rule with headPartsOfSpeech and nonHeadPartsOfSpeech from the rule's two MSAs and nonHeadProdRestrictionsMprFeatures from the non-head MSA's exception features; the root's exception features become its ruleFeatures; the suffixes are plain affix rules on the verb category. In the head cells LoadEndoCompoundingRule also writes headProdRestrictionsMprFeatures from the head MSA, the head-first or head-last output, outputPartOfSpeech from the OverridingMsa and multipleApplication from the parser parameters; the output exception feature of the suffix (ToProdRestrictRC) and the prefix are LoadDerivAffixProcessRule, the prefix with LoadFormAffixProcessAllomorph; the truncating affix is an affix process (LoadAffixProcessAllomorph); the slot prefix is LoadInflAffixProcessRule in a non-final template (LoadAffixTemplate).
 morpher:
@@ -278,55 +276,5 @@ words:
     parses:
       - signature: "ULUB+UDOT+UM|lub+?dotum"
         rules: [sufUm, crSuf]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: duf
-    note: '[cell both orders] A listed root alone.'
-    parses:
-      - signature: "MDUF|duf"
-        rules: []
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: mofduf
-    note: '[cell both orders] Control: one head-last compound with the head root DUF.'
-    parses:
-      - signature: "MMOF+MDUF|mof+?duf"
-        rules: [crMixLast]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: mofmofduf
-    note: '[cell both orders] The outer head mof+duf starts with mof, which lacks the head feature.'
-    parses:
-      - signature: "MMOF+MDUF|mof+?mof+?duf"
-        rules: [crMixLast, crMixLast]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: bafmofduf
-    note: '[cell both orders] The same with two different first members.'
-    parses:
-      - signature: "MBAF+MMOF+MDUF|baf+?mof+?duf"
-        rules: [crMixLast, crMixLast]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: dufkif
-    note: '[cell both orders] Control: one head-first compound.'
-    parses:
-      - signature: "MDUF+MKIF|duf+?kif"
-        rules: [crMixFirst]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: mofdufkif
-    note: '[cell both orders] Each order over the other: head-last outside, mof+(duf+kif), and head-first outside, (mof+duf)+kif, whose head starts with mof.'
-    parses:
-      - signature: "MMOF+MDUF+MKIF|mof+?duf+?kif"
-        rules: [crMixLast, crMixFirst]
-      - signature: "MMOF+MDUF+MKIF|mof+?duf+?kif"
-        rules: [crMixFirst, crMixLast]
-    exercises:
-      - "CompoundingRule > MPR on the compound"
-  - word: kifduf
-    note: '[cell both orders] Control: KIF has neither feature, so it is no head-last first member and no head-first head.'
-    expect_fail: true
-    blocked_by: [crMixLast, crMixFirst]
     exercises:
       - "CompoundingRule > MPR on the compound"
