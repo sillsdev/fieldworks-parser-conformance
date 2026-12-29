@@ -19,7 +19,8 @@
     <Name>CompoundMaxApplications</Name>
     <PartsOfSpeech>
       <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
-    </PartsOfSpeech>
+    <PartOfSpeech id="posMix"><Name>n_bothorders</Name></PartOfSpeech></PartsOfSpeech>
+<MorphologicalPhonologicalRuleFeatures><MorphologicalPhonologicalRuleFeature id="mprMix">Mix</MorphologicalPhonologicalRuleFeature><MorphologicalPhonologicalRuleFeature id="mprMixFirst">MixFirst</MorphologicalPhonologicalRuleFeature><MorphologicalPhonologicalRuleFeatureGroup matchType="all" outputType="overwrite" features="mprMix mprMixFirst"><Name>exceptionFeatures</Name></MorphologicalPhonologicalRuleFeatureGroup></MorphologicalPhonologicalRuleFeatures>
     <CharacterDefinitionTable id="tbl">
       <Name>Main</Name>
       <SegmentDefinitions>
@@ -31,14 +32,14 @@
         <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cR"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
         <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
-      </SegmentDefinitions>
+      <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations></SegmentDefinition><SegmentDefinition id="cD"><Representations><Representation>d</Representation></Representations></SegmentDefinition><SegmentDefinition id="cF"><Representations><Representation>f</Representation></Representations></SegmentDefinition></SegmentDefinitions>
       <BoundaryDefinitions><BoundaryDefinition id="bPlus"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
       <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="crJoin">
+      <Stratum characterDefinitionTable="tbl" morphologicalRuleOrder="unordered" morphologicalRules="crJoin crMixLast crMixFirst">
         <Name>Main</Name>
         <MorphologicalRuleDefinitions>
           <CompoundingRule id="crJoin" multipleApplication="2" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN" outputPartOfSpeech="posN">
@@ -56,6 +57,26 @@
                   </PhoneticSequence>
                 </NonHeadMorphologicalInput>
                 <MorphologicalOutput><CopyFromInput index="hd" /><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="nh" /></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crMixLast" headPartsOfSpeech="posMix" nonHeadPartsOfSpeech="posMix" headProdRestrictionsMprFeatures="mprMix" nonHeadProdRestrictionsMprFeatures="mprMixFirst" multipleApplication="2">
+            <Name>nounNoun_mixlast</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crMixLasth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crMixLastn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crMixLastn"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crMixLasth"/></MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <CompoundingRule id="crMixFirst" headPartsOfSpeech="posMix" nonHeadPartsOfSpeech="posMix" headProdRestrictionsMprFeatures="mprMix">
+            <Name>nounNoun_mixfirst</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput><PhoneticSequence id="crMixFirsth"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></HeadMorphologicalInput>
+                <NonHeadMorphologicalInput><PhoneticSequence id="crMixFirstn"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny"/></OptionalSegmentSequence></PhoneticSequence></NonHeadMorphologicalInput>
+                <MorphologicalOutput><CopyFromInput index="crMixFirsth"/><InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments><CopyFromInput index="crMixFirstn"/></MorphologicalOutput>
               </CompoundingSubrule>
             </CompoundingSubrules>
           </CompoundingRule>
@@ -80,6 +101,22 @@
             <Allomorphs><Allomorph id="aRo"><PhoneticShape>ro</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>RO</MorphemeId>
             <Gloss>ro</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eMBAF" partOfSpeech="posMix" ruleFeatures="mprMixFirst">
+            <Allomorphs><Allomorph id="aMBAF"><PhoneticShape>baf</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MBAF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMMOF" partOfSpeech="posMix" ruleFeatures="mprMixFirst">
+            <Allomorphs><Allomorph id="aMMOF"><PhoneticShape>mof</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MMOF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMDUF" partOfSpeech="posMix" ruleFeatures="mprMix">
+            <Allomorphs><Allomorph id="aMDUF"><PhoneticShape>duf</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MDUF</MorphemeId>
+          </LexicalEntry>
+          <LexicalEntry id="eMKIF" partOfSpeech="posMix">
+            <Allomorphs><Allomorph id="aMKIF"><PhoneticShape>kif</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MKIF</MorphemeId>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
