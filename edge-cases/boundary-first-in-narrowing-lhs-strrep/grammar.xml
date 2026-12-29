@@ -13,6 +13,12 @@
       <PartOfSpeech id="posN_mid">
         <Name>n_mid</Name>
       </PartOfSpeech>
+      <PartOfSpeech id="posN_allatonce">
+        <Name>n_allatonce</Name>
+      </PartOfSpeech>
+      <PartOfSpeech id="posN_marks">
+        <Name>n_marks</Name>
+      </PartOfSpeech>
     </PartsOfSpeech>
     <CharacterDefinitionTable id="tbl_first-strrep">
       <Name>Main_first-strrep</Name>
@@ -120,6 +126,36 @@
         <SegmentDefinition id="cO_mid">
           <Representations>
             <Representation>x</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cC_allatonce">
+          <Representations>
+            <Representation>c</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cE_allatonce">
+          <Representations>
+            <Representation>e</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cU_marks">
+          <Representations>
+            <Representation>u</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cY_marks">
+          <Representations>
+            <Representation>y</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cI_marks">
+          <Representations>
+            <Representation>i</Representation>
+          </Representations>
+        </SegmentDefinition>
+        <SegmentDefinition id="cNg_marks">
+          <Representations>
+            <Representation>ŋ</Representation>
           </Representations>
         </SegmentDefinition>
       </SegmentDefinitions>
@@ -235,9 +271,71 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prAllAtOnce_allatonce" multipleApplicationOrder="simultaneous">
+        <Name>cToEAfterC_allatonce</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cC_allatonce"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cE_allatonce"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cC_allatonce"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+      <PhonologicalRule id="prTwoSubrules_marks" multipleApplicationOrder="leftToRightIterative">
+        <Name>uuToUyBeforeIElseNgu_marks</Name>
+        <PhoneticInput>
+          <PhoneticSequence>
+            <Segment segment="cU_marks"/>
+            <Segment segment="cU_marks"/>
+          </PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cU_marks"/>
+                <Segment segment="cY_marks"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <RightEnvironment>
+                <PhoneticTemplate>
+                  <PhoneticSequence>
+                    <Segment segment="cI_marks"/>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence>
+                <Segment segment="cNg_marks"/>
+                <Segment segment="cU_marks"/>
+              </PhoneticSequence>
+            </PhoneticOutput>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="tbl_first-strrep" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo_first-strrep mrSfxMo_first-strrep mrSfxBo_leftover-strrep mrSfxMo_leftover-strrep mrSfxBo_mid mrSfxMo_mid" phonologicalRules="prPostNasal_first-strrep prPostNasal_leftover-strrep prPostNasal_mid">
+      <Stratum characterDefinitionTable="tbl_first-strrep" morphologicalRuleOrder="unordered" morphologicalRules="mrSfxBo_first-strrep mrSfxMo_first-strrep mrSfxBo_leftover-strrep mrSfxMo_leftover-strrep mrSfxBo_mid mrSfxMo_mid" phonologicalRules="prPostNasal_first-strrep prPostNasal_leftover-strrep prPostNasal_mid prAllAtOnce_allatonce prTwoSubrules_marks">
         <Name>Main_first-strrep</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="mrSfxBo_first-strrep" requiredPartsOfSpeech="posN_first-strrep" outputPartOfSpeech="posN_first-strrep">
@@ -436,6 +534,24 @@
             </Allomorphs>
             <MorphemeId>KAT_mid</MorphemeId>
             <Gloss>kat</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eCcc_allatonce" partOfSpeech="posN_allatonce">
+            <Allomorphs>
+              <Allomorph id="aCcc_allatonce">
+                <PhoneticShape>ccc</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>CCC_allatonce</MorphemeId>
+            <Gloss>ccc</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eUuyi_marks" partOfSpeech="posN_marks">
+            <Allomorphs>
+              <Allomorph id="aUuyi_marks">
+                <PhoneticShape>uuyi</PhoneticShape>
+              </Allomorph>
+            </Allomorphs>
+            <MorphemeId>UUYI_marks</MorphemeId>
+            <Gloss>uuyi</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
