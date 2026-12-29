@@ -1865,3 +1865,35 @@ exceptions:
     affects: engine
     reason: "Cell voicing. The reference generates dpo from M+po (tools/generation-truth at f444ec0d) and gives no parse: undoing b > p leaves voice open, and undoing ModifyFromInput narrows it to voiced (FeatureStruct.Add starts a missing feature empty)."
     intended: "M_voice+PO_voice|dpo"
+  - case: edge-cases/disjunctive-recheck
+    word: "ûøþýøc"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell me, rFw_me: suffix forms üø (ma) then ýø (na), each with the environments before c (s) and before α (t), written one allomorph per environment (fwAs_me, fwAt_me, fwBs_me, fwBt_me). The reference gives no parse (run at f444ec0d): fwBs_me before c is blocked by fwAs_me before c only because fwAt_me before α sits between them. Root ûøþ + fwBs_me (ýø, before c) + ruleS_me (c) gives ûøþýøc; the two forms have equal environment sets, so they are free variants and ýø parses, one reading (depends on part 2 of #748 alone). FieldWorks' XAmple export negates for a later form no environment that it lists itself (FxtM3ParserToXAmpleLex.xsl, GenNegSECs). Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check."
+    intended: "eStem_me+rFw_me+ruleS_me|ûøþýøc"
+  - case: edge-cases/disjunctive-recheck
+    word: "θøγη"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell me, rLEq_me: suffix forms ζ then η, each with the left-context environments after γ (g) and after δ (d), which the loader puts in the stem pattern (lqAg_me, lqAd_me, lqBg_me, lqBd_me). The reference gives no parse (run at f444ec0d): lqAg_me has no RequiredEnvironments and does not free-fluctuate with lqAd_me, so SynthesisAffixProcessRule.cs:234-242 stops before trying lqBg_me (and Allomorph.IsWordValid would likewise reject it) because lqAd_me after δ sits between them. Stem θøγ ends in γ, so lqBg_me applies; the two forms have equal environment sets, so they are free variants, one reading (depends on part 2 of #748 alone). Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check."
+    intended: "eLEq_me+rLEq_me|θøγη"
+  - case: edge-cases/disjunctive-recheck
+    word: "гуфп"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell tw, rPair_tw: suffix forms р then ф, each with the environments before a consonant and before a vowel, written in order pairAc_tw, pairAv_tw, pairBc_tw, pairBv_tw. The reference gives no parse (run at f444ec0d): pairBc_tw (ф before a consonant) is blocked by pairAc_tw (р before a consonant) only because pairAv_tw (р before a vowel) sits between them. Stem гу + ф (before the consonant п) + rOutP_tw (+п) gives гуфп; the two forms have equal environment sets, so they are free variants, one reading (depends on part 2 of #748 alone). Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check."
+    intended: "eG_tw+rPair_tw+rOutP_tw|гу+?ф+?п"
+  - case: edge-cases/disjunctive-recheck
+    word: "гуфа"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell tw, rPair_tw: suffix forms р then ф, each with the environments before a consonant and before a vowel, written in order pairAc_tw, pairAv_tw, pairBc_tw, pairBv_tw. The reference gives no parse (run at f444ec0d): pairBv_tw (ф before a vowel) is blocked by pairAv_tw (р before a vowel) only because pairBc_tw (ф before a consonant) sits between them. Stem гу + ф (before the vowel а) + rOutA_tw (+а) gives гуфа; the two forms have equal environment sets, so they are free variants, one reading (depends on part 2 of #748 alone). Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check."
+    intended: "eG_tw+rPair_tw+rOutA_tw|гу+?ф+?а"
