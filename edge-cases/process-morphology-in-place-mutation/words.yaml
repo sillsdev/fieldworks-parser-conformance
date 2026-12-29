@@ -1,5 +1,5 @@
 # Cell ablaut was first taken from a PanGloss run; every result replays in the C# reference.
-# Cell voicing is from the C# reference.
+# Cell voicing and cell tone are from the C# reference.
 
 language: ProcessMorphologyInPlaceMutation
 inspired_by: ["synthetic ablaut/mutation-as-sole-exponent probe (not modeling any real language)"]
@@ -81,3 +81,87 @@ words:
           - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: kytæsø
+    note: "[cell tone] Control. Bare all-low root (book). No high tone is added, so plateauing does not apply."
+    parses:
+      - signature: "BOOK_tone|kytæsø"
+        gloss: book
+        rules: []
+        exercises: []
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kytæsǿ
+    note: "[cell tone] Object marker alone. High tone on the final vowel (ø to ǿ) via ModifyFromInput is the only exponent of OBJ; there is only one high tone, so plateauing does not apply."
+    parses:
+      - signature: "BOOK_tone+OBJ_tone|kytæsǿ"
+        rules: [mrObj_tone]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: kytæsǿlǽnǽ
+    note: "[cell tone] All-low root + OBJ + PL (-læ) + FOC (-nǽ). OBJ supplies the left high tone (ǿ) and FOC supplies the right high tone (ǽ); plateauing raises the intervening low vowel of PL (læ to lǽ)."
+    parses:
+      - signature: "BOOK_tone+OBJ_tone+PL_tone+FOC_tone|kytæsǿlǽnǽ"
+        rules: [mrObj_tone, mrPl_tone, mrFoc_tone, prPlat_tone]
+        exercises:
+          - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+
+  - word: mǿtæsæny
+    note: "[cell tone] Control. Bare initial-high root (son). With only one high tone on the left, plateauing does not apply."
+    parses:
+      - signature: "SON_tone|mǿtæsæny"
+        gloss: son
+        rules: []
+        exercises: []
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+
+  - word: mǿtǽsǽný
+    note: "[cell tone] Detector. Initial-high root + OBJ. ModifyFromInput raises the final vowel (y to ý), and plateauing raises both intervening low vowels (tæ, sæ to tǽ, sǽ) between ǿ and ý."
+    parses:
+      - signature: "SON_tone+OBJ_tone|mǿtǽsǽný"
+        rules: [mrObj_tone, prPlat_tone]
+        exercises:
+          - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: mǿtǽsǽnýlǽnǽ
+    note: "[cell tone] Detector for multi-syllable plateauing. Initial-high root + PL (-læ) + FOC (-nǽ). Plateauing raises all four intervening low vowels (æ, æ, y, æ to ǽ, ǽ, ý, ǽ) between the root's ǿ and FOC's ǽ. Four parses appear because morphologicalRuleOrder is unordered and mrObj_tone matches any final vowel (low or high): it can be omitted (SON+PL+FOC), raise root-final y before PL (SON+OBJ+PL+FOC), raise PL's æ before FOC (SON+PL+OBJ+FOC), or apply vacuously to FOC's already-high ǽ (SON+PL+FOC+OBJ), and prPlat_tone merges all four to mǿtǽsǽnýlǽnǽ."
+    parses:
+      - signature: "SON_tone+OBJ_tone+PL_tone+FOC_tone|mǿtǽsǽnýlǽnǽ"
+        rules: [mrObj_tone, mrPl_tone, mrFoc_tone, prPlat_tone]
+        exercises:
+          - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+      - signature: "SON_tone+PL_tone+FOC_tone+OBJ_tone|mǿtǽsǽnýlǽnǽ"
+        rules: [mrPl_tone, mrFoc_tone, mrObj_tone, prPlat_tone]
+        exercises:
+          - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+      - signature: "SON_tone+PL_tone+FOC_tone|mǿtǽsǽnýlǽnǽ"
+        rules: [mrPl_tone, mrFoc_tone, prPlat_tone]
+        exercises:
+          - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+      - signature: "SON_tone+PL_tone+OBJ_tone+FOC_tone|mǿtǽsǽnýlǽnǽ"
+        rules: [mrPl_tone, mrObj_tone, mrFoc_tone, prPlat_tone]
+        exercises:
+          - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+
+  - word: mǿtæsæný
+    note: "[cell tone] Control (refused). Unplateaued form of mǿtæsæny + OBJ: two low vowels stay between high ǿ and high ý, so obligatory plateauing rejects it."
+    expect_fail: true
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"
+
+  - word: mǿtæsænylænǽ
+    note: "[cell tone] Control (refused). Unplateaued form of mǿtæsæny + PL + FOC: four low vowels stay between high ǿ and high ǽ, so obligatory plateauing rejects it."
+    expect_fail: true
+    exercises:
+      - "CharacterDefinitionTable pattern shapes: optional group / Kleene star > unbounded repeat"

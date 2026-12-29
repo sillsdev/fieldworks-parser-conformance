@@ -6,8 +6,9 @@
     <PartsOfSpeech>
       <PartOfSpeech id="posRoot"><Name>root</Name></PartOfSpeech>
       <PartOfSpeech id="posRoot_voice"><Name>root_voice</Name></PartOfSpeech>
+      <PartOfSpeech id="posRoot_tone"><Name>root_tone</Name></PartOfSpeech>
     </PartsOfSpeech>
-    <!-- Two cells that share no segment (the `cell` feature). Cell voicing: a prefix that devoices the
+    <!-- Three cells that share no segment (the `cell` feature). Cell voicing: a prefix that devoices the
          root's first consonant (mrPrefix_voice) under a rule b > p (prDevoice_voice). Cell ablaut, the
          text below: no PhonologicalRule or MetathesisRule applies to it; the one changing construct
          here (mrAblaut's ModifyFromInput, tense realized purely by mutating the root's own segment,
@@ -35,11 +36,20 @@
           <Symbol id="fI">i</Symbol><Symbol id="fA">a</Symbol><Symbol id="fU">u</Symbol>
         </Symbols>
       </SymbolicFeature>
-      <SymbolicFeature id="cell"><Name>cell</Name><Symbols><Symbol id="cellAblaut">ablaut</Symbol><Symbol id="cellVoice">voicing</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="cell"><Name>cell</Name><Symbols><Symbol id="cellAblaut">ablaut</Symbol><Symbol id="cellVoice">voicing</Symbol><Symbol id="cellTone">tone</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="kind"><Name>kind</Name><Symbols><Symbol id="cons">cons</Symbol><Symbol id="vow">vow</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="voice"><Name>voice</Name><Symbols><Symbol id="vd">vd</Symbol><Symbol id="vl">vl</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="place"><Name>place</Name><Symbols><Symbol id="lab">lab</Symbol><Symbol id="cor">cor</Symbol></Symbols></SymbolicFeature>
       <SymbolicFeature id="height"><Name>height</Name><Symbols><Symbol id="mid">mid</Symbol><Symbol id="high">high</Symbol></Symbols></SymbolicFeature>
+      <SymbolicFeature id="qual_tone">
+        <Name>qual_tone</Name>
+        <Symbols>
+          <Symbol id="qt0">æ</Symbol><Symbol id="qt1">y</Symbol><Symbol id="qt2">ø</Symbol>
+          <Symbol id="qt3">k</Symbol><Symbol id="qt4">t</Symbol><Symbol id="qt5">s</Symbol>
+          <Symbol id="qt6">m</Symbol><Symbol id="qt7">n</Symbol><Symbol id="qt8">l</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="tone"><Name>tone</Name><Symbols><Symbol id="tH">H</Symbol><Symbol id="tL">L</Symbol><Symbol id="tN">none</Symbol></Symbols></SymbolicFeature>
     </PhonologicalFeatureSystem>
     <HeadFeatures>
       <SymbolicFeature id="featTense"><Name>tense</Name><Symbols><Symbol id="symPast">past</Symbol></Symbols></SymbolicFeature>
@@ -55,6 +65,19 @@
         <SegmentDefinition id="cd"><Representations><Representation>d</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="voice" symbolValues="vd" /><FeatureValue feature="place" symbolValues="cor" /></SegmentDefinition>
         <SegmentDefinition id="co"><Representations><Representation>o</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="height" symbolValues="mid" /></SegmentDefinition>
         <SegmentDefinition id="ce"><Representations><Representation>e</Representation></Representations><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="height" symbolValues="high" /></SegmentDefinition>
+        <!-- Cell tone: disjoint segments (æ/ǽ, y/ý, ø/ǿ; k, t, s, m, n, l). NFC single-codepoint letters. -->
+        <SegmentDefinition id="c_ae_L"><Representations><Representation>æ</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt0" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tL" /></SegmentDefinition>
+        <SegmentDefinition id="c_ae_H"><Representations><Representation>ǽ</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt0" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tH" /></SegmentDefinition>
+        <SegmentDefinition id="c_y_L"><Representations><Representation>y</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt1" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tL" /></SegmentDefinition>
+        <SegmentDefinition id="c_y_H"><Representations><Representation>ý</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt1" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tH" /></SegmentDefinition>
+        <SegmentDefinition id="c_oe_L"><Representations><Representation>ø</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt2" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tL" /></SegmentDefinition>
+        <SegmentDefinition id="c_oe_H"><Representations><Representation>ǿ</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt2" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tH" /></SegmentDefinition>
+        <SegmentDefinition id="c_k_tone"><Representations><Representation>k</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt3" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
+        <SegmentDefinition id="c_t_tone"><Representations><Representation>t</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt4" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
+        <SegmentDefinition id="c_s_tone"><Representations><Representation>s</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt5" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
+        <SegmentDefinition id="c_m_tone"><Representations><Representation>m</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt6" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
+        <SegmentDefinition id="c_n_tone"><Representations><Representation>n</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt7" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
+        <SegmentDefinition id="c_l_tone"><Representations><Representation>l</Representation></Representations><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="qual_tone" symbolValues="qt8" /><FeatureValue feature="kind" symbolValues="cons" /><FeatureValue feature="tone" symbolValues="tN" /></SegmentDefinition>
       </SegmentDefinitions>
     </CharacterDefinitionTable>
     <NaturalClasses>
@@ -64,6 +87,9 @@
       <FeatureNaturalClass id="ncAny_voice"><Name>Any_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /></FeatureNaturalClass>
       <FeatureNaturalClass id="ncCons_voice"><Name>Cons_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="kind" symbolValues="cons" /></FeatureNaturalClass>
       <FeatureNaturalClass id="ncVls_voice"><Name>Vls_voice</Name><FeatureValue feature="cell" symbolValues="cellVoice" /><FeatureValue feature="voice" symbolValues="vl" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncAny_tone"><Name>Any_tone</Name><FeatureValue feature="cell" symbolValues="cellTone" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncVow_tone"><Name>Vow_tone</Name><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="kind" symbolValues="vow" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncHigh_tone"><Name>High_tone</Name><FeatureValue feature="cell" symbolValues="cellTone" /><FeatureValue feature="kind" symbolValues="vow" /><FeatureValue feature="tone" symbolValues="tH" /></FeatureNaturalClass>
     </NaturalClasses>
     <PhonologicalRuleDefinitions>
       <PhonologicalRule id="prDevoice_voice">
@@ -71,9 +97,22 @@
         <PhoneticInput><PhoneticSequence><Segment segment="cb" /></PhoneticSequence></PhoneticInput>
         <PhonologicalSubrules><PhonologicalSubrule><PhoneticOutput><PhoneticSequence><Segment segment="cp" /></PhoneticSequence></PhoneticOutput><Environment /></PhonologicalSubrule></PhonologicalSubrules>
       </PhonologicalRule>
+      <PhonologicalRule id="prPlat_tone">
+        <Name>plateau_tone</Name>
+        <PhoneticInput><PhoneticSequence><SimpleContext naturalClass="ncVow_tone" /></PhoneticSequence></PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput><PhoneticSequence><SimpleContext naturalClass="ncHigh_tone" /></PhoneticSequence></PhoneticOutput>
+            <Environment>
+              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncHigh_tone" /><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny_tone" /></OptionalSegmentSequence></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
+              <RightEnvironment><PhoneticTemplate><PhoneticSequence><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny_tone" /></OptionalSegmentSequence><SimpleContext naturalClass="ncHigh_tone" /></PhoneticSequence></PhoneticTemplate></RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prDevoice_voice" morphologicalRules="mrAblaut mrPrefix_voice">
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prDevoice_voice prPlat_tone" morphologicalRules="mrAblaut mrPrefix_voice mrObj_tone mrPl_tone mrFoc_tone">
         <Name>S</Name>
         <MorphologicalRuleDefinitions>
           <!-- No affix at all: past tense is realized purely by mutating the root segment "i" to
@@ -107,6 +146,52 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <MorphemeId>M_voice</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrObj_tone" requiredPartsOfSpeech="posRoot_tone" outputPartOfSpeech="posRoot_tone">
+            <Name>OBJ_tone</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subObj_tone">
+                <MorphologicalInput>
+                  <PhoneticSequence id="o1_tone"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny_tone" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="o2_tone"><SimpleContext naturalClass="ncVow_tone" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="o1_tone" />
+                  <ModifyFromInput index="o2_tone"><SimpleContext naturalClass="ncHigh_tone" /></ModifyFromInput>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>OBJ_tone</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrPl_tone" requiredPartsOfSpeech="posRoot_tone" outputPartOfSpeech="posRoot_tone">
+            <Name>PL_tone</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPl_tone">
+                <MorphologicalInput>
+                  <PhoneticSequence id="plx_tone"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_tone" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="plx_tone" />
+                  <InsertSegments><PhoneticShape>læ</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PL_tone</MorphemeId>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrFoc_tone" requiredPartsOfSpeech="posRoot_tone" outputPartOfSpeech="posRoot_tone">
+            <Name>FOC_tone</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subFoc_tone">
+                <MorphologicalInput>
+                  <PhoneticSequence id="focx_tone"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny_tone" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="focx_tone" />
+                  <InsertSegments><PhoneticShape>nǽ</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>FOC_tone</MorphemeId>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>
@@ -146,6 +231,17 @@
             <Allomorphs><Allomorph id="a_be"><PhoneticShape>be</PhoneticShape></Allomorph></Allomorphs>
             <MorphemeId>BE_voice</MorphemeId>
             <Gloss>BE_voice</Gloss>
+          </LexicalEntry>
+          <!-- Cell tone roots: all-low 3-syllable (kitabu -> kytæsø) and initial-high 4-syllable (mútabani -> mǿtæsæny). -->
+          <LexicalEntry id="r1_tone" partOfSpeech="posRoot_tone">
+            <Allomorphs><Allomorph id="r1a_tone"><PhoneticShape>kytæsø</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>BOOK_tone</MorphemeId>
+            <Gloss>book</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="r2_tone" partOfSpeech="posRoot_tone">
+            <Allomorphs><Allomorph id="r2a_tone"><PhoneticShape>mǿtæsæny</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SON_tone</MorphemeId>
+            <Gloss>son</Gloss>
           </LexicalEntry>
         </LexicalEntries>
       </Stratum>
