@@ -111,6 +111,15 @@ class FeaturePageTests(unittest.TestCase):
         site = features.site_page(features.markdown(self.data, details=False, site=True), "https://h/blob/1")
         self.assertNotIn("—", site)
 
+    def test_behaviours_meanings_start_lowercase_and_not_yet_illustrated_is_accurate(self):
+        self.assertIsNone(re.search(r"\*\*: A [a-z]", self.behaviours))
+        self.assertEqual("a rewrite rule", features.lower_sentence_start("A rewrite rule"))
+        self.assertEqual("MPR feature", features.lower_sentence_start("MPR feature"))
+        self.assertNotIn("FieldWorks supports these features", self.page)
+        self.assertIn("not yet exported by FieldWorks's loader", self.page)
+        site = features.site_page(features.markdown(self.data, details=False, site=True), "https://h/blob/1")
+        self.assertIn("invented words", "\n".join(site.split("---\n\n", 1)[1].splitlines()[:3]))
+
     def test_json_output_preserves_schema_and_limits(self):
         buf = io.StringIO()
         with redirect_stdout(buf):

@@ -813,7 +813,7 @@ Also on this page: [Not yet illustrated (7)](#not-yet-illustrated) · [Limits](#
 
 ## Not yet illustrated
 
-FieldWorks supports these features; the suite simply does not have a clean worked example for them yet.
+These questions do not have a worked example on this page yet. Most are waiting for a clean, self-contained example; compound linking sounds are not yet exported by FieldWorks's loader.
 
 - Can harmony spread across several syllables? (Sound changes)
 - Can a neutral or blocking vowel affect harmony? (Sound changes)

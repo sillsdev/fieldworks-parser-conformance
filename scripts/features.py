@@ -271,6 +271,8 @@ def link_issue_refs(text: str) -> str:
 
 def lower_sentence_start(text: str) -> str:
     """Lowercase the first word of a label meaning unless it starts with an acronym."""
+    if len(text) > 2 and text[:2] == "A " and text[2].islower():
+        return "a " + text[2:]
     if len(text) > 1 and text[0].isupper() and text[1].islower():
         return text[0].lower() + text[1:]
     return text
@@ -392,8 +394,8 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
         details = False
         out = [
             "FieldWorks morphological parsers break inflected words into roots and affixes to support dictionary "
-            "lookup, interlinear glossing, and spellcheck. Each question below shows a word, a plain-English "
-            "explanation, and (where useful) a spelling the same grammar rejects.", "",
+            "lookup, interlinear glossing, and spellcheck. Most examples use invented words so each rule stands out "
+            "clearly, paired with a plain-English explanation and, where useful, a spelling the same grammar rejects.", "",
         ]
     else:
         out = ["# What the parser can do, by example", ""]
@@ -442,7 +444,8 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
     if missing:
         out += [
             "## Not yet illustrated", "",
-            "FieldWorks supports these features; the suite simply does not have a clean worked example for them yet.", "",
+            "These questions do not have a worked example on this page yet. Most are waiting for a clean, "
+            "self-contained example; compound linking sounds are not yet exported by FieldWorks's loader.", "",
         ]
         for e in missing:
             out.append(f"- {e['question']} ({e['section']})")
