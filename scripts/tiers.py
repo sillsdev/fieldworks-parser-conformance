@@ -139,15 +139,9 @@ def main(argv=None) -> int:
         print("\n".join(core(tiers)))
         return 0
     if "--write" in args:
-        text = GRAMMARS_MD.read_text(encoding="utf-8")
-        old = current_block(text)
-        new = block(tiers)
-        if old is None:
-            marker = "## Which engines run which grammars"
-            text = text.replace(marker, new + "\n\n" + marker, 1)
-        else:
-            text = text.replace(old, new, 1)
-        GRAMMARS_MD.write_text(text, encoding="utf-8")
+        import gen_grammars_md
+
+        gen_grammars_md.write(ROOT)
         return 0
     print(block(tiers))
     return 0

@@ -43,9 +43,12 @@ class TierRules(unittest.TestCase):
             if f["deep_reapps"] and f["labels"]:
                 self.assertNotIn("carries", self.all[case][1], case)
 
-    def test_the_committed_block_is_current(self):
+    def test_the_committed_grammars_md_tiers_are_current(self):
         text = tiers.GRAMMARS_MD.read_text(encoding="utf-8")
-        self.assertEqual(tiers.current_block(text), tiers.block(tiers.compute()))
+        for case, (tier, _) in tiers.compute().items():
+            self.assertIn(f"| [{case}](../{case}) | ", text)
+            row = next(line for line in text.splitlines() if line.startswith(f"| [{case}](../{case}) | "))
+            self.assertEqual(row.split(" | ")[2], tier, case)
 
 
 if __name__ == "__main__":
