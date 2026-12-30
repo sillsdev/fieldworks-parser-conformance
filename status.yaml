@@ -2743,3 +2743,27 @@ exceptions:
     affects: engine
     reason: "Cell tw, rPair_tw: suffix forms р then ф, each with the environments before a consonant and before a vowel, written in order pairAc_tw, pairAv_tw, pairBc_tw, pairBv_tw. The reference gives no parse (run at f444ec0d): pairBv_tw (ф before a vowel) is blocked by pairAv_tw (р before a vowel) only because pairBc_tw (ф before a consonant) sits between them. Stem гу + ф (before the vowel а) + rOutA_tw (+а) gives гуфа; the two forms have equal environment sets, so they are free variants, one reading (depends on part 2 of #748 alone). Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check."
     intended: "eG_tw+rPair_tw+rOutA_tw|гу+?ф+?а"
+  - case: edge-cases/disjunctive-recheck
+    word: "κøδη"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell me, rLOr_me: suffix forms ζ {after δ, after γ} then η {after δ, after ε}, written one allomorph per environment in order lrAd_me, lrAg_me, lrBd_me, lrBe_me. The reference gives no parse (run at f444ec0d): lrAd_me has no RequiredEnvironments and does not free-fluctuate with lrAg_me, so SynthesisAffixProcessRule.cs:234-242 stops before trying lrBd_me (and Allomorph.IsWordValid would likewise reject it) because lrAg_me after γ sits between them. Stem κøδ ends in δ, which both forms list; under part 3 (confirmed 2026-12-29), both forms are allowed in a shared environment, one reading. Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check. Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282"
+    intended: "eLOr_me+rLOr_me|κøδη"
+  - case: edge-cases/disjunctive-recheck
+    word: "úøúα"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell me, eOver_me: root allomorphs úøþ {before c, before α} then úøú {before α, before β}, each holding both environments. The reference gives no parse (run at f444ec0d): the sets differ, so eOver0_me blocks eOver1_me before α. Root allomorph eOver1_me (úøú) + ruleT_me (α) shares the environment before α with eOver0_me; under part 3 (confirmed 2026-12-29, covering roots as well as affixes), both forms are allowed in a shared environment, one reading. Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check. Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282"
+    intended: "eOver_me+ruleT_me|úøúα"
+  - case: edge-cases/disjunctive-recheck
+    word: "ôóòõ"
+    kind: reference-defect
+    ref: "sillsdev/machine#748"
+    ref_type: issue
+    affects: engine
+    reason: "Cell dup, eDif_dup: root allomorphs ôðò {before õ, before ö} then ôóò {before õ}, each holding its own environments. The reference gives no parse (run at f444ec0d): the sets differ ({õ, ö} vs {õ}), so eDif0_dup blocks eDif1_dup before õ. Root allomorph eDif1_dup (ôóò) + ruleS_dup (õ) shares the environment before õ with eDif0_dup; under part 3 (confirmed 2026-12-29, covering roots and strict subsets), both forms are allowed in a shared environment, one reading. Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check. Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282"
+    intended: "DIF_dup+SSFX_dup|ôóòõ"
