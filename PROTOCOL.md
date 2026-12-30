@@ -824,6 +824,10 @@ exceptions:
   row's `ref` ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md)). A row where the reference is plainly
   broken needs none. `suite.py check` validates the form, the issue and the kind; the LAND review enforces that a
   choice row has one. No key carries it, so a strict reader of `status.yaml` is unaffected.
+- A phoneme that has not been given a feature does not fail a rule or environment naming that feature
+  ([ADR 0015](docs/adr/0015-incremental-phonology-unset-features.md)). Words where the C# reference differs under
+  its complete-matrix requirement carry `reference-defect` rows citing `sillsdev/machine#751` with `Owner ruling:` and
+  PanGloss's parse as `intended`.
 - A `reference-defect` row that exists only because of a declined rule shape (section 15) has, in `reason`, the exact text
   `Won't fix: <URL>`, the URL being the decision comment on the row's own issue, in the form of `Owner ruling:` above
   ([ADR 0014](docs/adr/0014-declined-rules.md)). `suite.py check` validates it the same way. **A consumer is not graded on

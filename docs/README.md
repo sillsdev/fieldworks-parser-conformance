@@ -27,6 +27,7 @@ Implementing an engine requires only `PROTOCOL.md` (which includes the declined-
 | [PROTOCOL.md](../PROTOCOL.md) | the adapter contract an engine implements |
 | [rule-order.md](rule-order.md) | the rule-order contract, strata, and the engine cascade |
 | [adr/0014-declined-rules.md](adr/0014-declined-rules.md) | rule shapes parsers need not support ("won't fix") and the required diagnostic |
+| [adr/0015-incremental-phonology-unset-features.md](adr/0015-incremental-phonology-unset-features.md) | incremental phonology: phonemes without a feature do not fail rules naming it |
 
 Measurements of how complete the test case set is (counterfactual census, interface inventory, severance sweep, interaction chains, data-flow obligations) were computed by running sillsdev/machine's HermitCrab engine (sillsdev/machine#480). They live outside this repository, and engines are never measured against them.
 
