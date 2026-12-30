@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<!-- Dominant/recessive stress-erasing and prestressing suffixes feeding a word-level
+     default penultimate-stress rule. Modeled on A'ingae verbal stress (Dabkowski 2021,
+     Phonology 38(4); online 2022) using invented lexemes only; no A'ingae lexemes or
+     morpheme shapes are copied.
+
+     Every construct is representable in the FieldWorks editors as well as fwdata:
+     - Affix rule inputs use only X (OptionalSegmentSequence of featureless ncAny) and
+       single-segment feature-class columns (AffixRuleFormulaControl has no occurrence
+       counts).
+     - Subrules are ordered so later subrules serve as elsewhere cases.
+     - Suffix order is expressed by optional <Slot>s in an <AffixTemplate> on an
+       unordered <Stratum> named Morphology (HCLoader.cs:240, :1723-1781).
+     - Stress is a binary +/- SymbolicFeature (str: sP/sM).
+     - The phonological rule uses OptionalSegmentSequence in LeftEnvironment and
+       RightEnvironment, which RegRuleFormulaControl supports.
+     - ModifyFromInput targets only the stress feature (ncStrP / ncNostress), leaving voc
+       unchanged; this keeps every affix rule to a single feature-set output column and
+       avoids triggering sillsdev/machine#747 when two ModifyFromInput rules touch the same
+       vowel. -->
+<HermitCrabInput>
+  <Language>
+    <Name>DominantRecessivePrestressing</Name>
+    <PartsOfSpeech>
+      <PartOfSpeech id="posV"><Name>verb</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <PhonologicalFeatureSystem>
+      <SymbolicFeature id="qual">
+        <Name>qual</Name>
+        <Symbols>
+          <Symbol id="qa">a</Symbol>
+          <Symbol id="qe">e</Symbol>
+          <Symbol id="qi">i</Symbol>
+          <Symbol id="qo">o</Symbol>
+          <Symbol id="qu">u</Symbol>
+          <Symbol id="kt">t</Symbol>
+          <Symbol id="km">m</Symbol>
+          <Symbol id="kn">n</Symbol>
+          <Symbol id="kl">l</Symbol>
+          <Symbol id="ks">s</Symbol>
+          <Symbol id="kr">r</Symbol>
+          <Symbol id="kd">d</Symbol>
+          <Symbol id="kb">b</Symbol>
+          <Symbol id="kf">f</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="voc">
+        <Name>voc</Name>
+        <Symbols>
+          <Symbol id="vP">+</Symbol>
+          <Symbol id="vM">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+      <SymbolicFeature id="str">
+        <Name>stress</Name>
+        <Symbols>
+          <Symbol id="sP">+</Symbol>
+          <Symbol id="sM">-</Symbol>
+        </Symbols>
+      </SymbolicFeature>
+    </PhonologicalFeatureSystem>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <!-- Vowels: precomposed NFC acute accents -->
+        <SegmentDefinition id="sa"><Representations><Representation>a</Representation></Representations><FeatureValue feature="qual" symbolValues="qa" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="saS"><Representations><Representation>á</Representation></Representations><FeatureValue feature="qual" symbolValues="qa" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></SegmentDefinition>
+        <SegmentDefinition id="se"><Representations><Representation>e</Representation></Representations><FeatureValue feature="qual" symbolValues="qe" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="seS"><Representations><Representation>é</Representation></Representations><FeatureValue feature="qual" symbolValues="qe" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></SegmentDefinition>
+        <SegmentDefinition id="si"><Representations><Representation>i</Representation></Representations><FeatureValue feature="qual" symbolValues="qi" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="siS"><Representations><Representation>í</Representation></Representations><FeatureValue feature="qual" symbolValues="qi" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></SegmentDefinition>
+        <SegmentDefinition id="so"><Representations><Representation>o</Representation></Representations><FeatureValue feature="qual" symbolValues="qo" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="soS"><Representations><Representation>ó</Representation></Representations><FeatureValue feature="qual" symbolValues="qo" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></SegmentDefinition>
+        <SegmentDefinition id="su"><Representations><Representation>u</Representation></Representations><FeatureValue feature="qual" symbolValues="qu" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="suS"><Representations><Representation>ú</Representation></Representations><FeatureValue feature="qual" symbolValues="qu" /><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></SegmentDefinition>
+        <!-- Consonants -->
+        <SegmentDefinition id="st"><Representations><Representation>t</Representation></Representations><FeatureValue feature="qual" symbolValues="kt" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sm"><Representations><Representation>m</Representation></Representations><FeatureValue feature="qual" symbolValues="km" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sn"><Representations><Representation>n</Representation></Representations><FeatureValue feature="qual" symbolValues="kn" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sl"><Representations><Representation>l</Representation></Representations><FeatureValue feature="qual" symbolValues="kl" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="ss"><Representations><Representation>s</Representation></Representations><FeatureValue feature="qual" symbolValues="ks" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sr"><Representations><Representation>r</Representation></Representations><FeatureValue feature="qual" symbolValues="kr" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sd"><Representations><Representation>d</Representation></Representations><FeatureValue feature="qual" symbolValues="kd" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sb"><Representations><Representation>b</Representation></Representations><FeatureValue feature="qual" symbolValues="kb" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+        <SegmentDefinition id="sf"><Representations><Representation>f</Representation></Representations><FeatureValue feature="qual" symbolValues="kf" /><FeatureValue feature="voc" symbolValues="vM" /><FeatureValue feature="str" symbolValues="sM" /></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncCons"><Name>Cons</Name><FeatureValue feature="voc" symbolValues="vM" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStressed"><Name>Stressed</Name><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sP" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncUnstressed"><Name>Unstressed</Name><FeatureValue feature="voc" symbolValues="vP" /><FeatureValue feature="str" symbolValues="sM" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncNostress"><Name>NoStress</Name><FeatureValue feature="str" symbolValues="sM" /></FeatureNaturalClass>
+      <FeatureNaturalClass id="ncStrP"><Name>StrP</Name><FeatureValue feature="str" symbolValues="sP" /></FeatureNaturalClass>
+    </NaturalClasses>
+    <PhonologicalRuleDefinitions>
+      <PhonologicalRule id="prDefault">
+        <Name>default penultimate stress when the word has no stressed vowel</Name>
+        <PhoneticInput>
+          <PhoneticSequence><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+        </PhoneticInput>
+        <PhonologicalSubrules>
+          <PhonologicalSubrule>
+            <PhoneticOutput>
+              <PhoneticSequence><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+            </PhoneticOutput>
+            <Environment>
+              <LeftEnvironment>
+                <PhoneticTemplate initialBoundaryCondition="true">
+                  <PhoneticSequence>
+                    <OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncNostress" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </LeftEnvironment>
+              <RightEnvironment>
+                <PhoneticTemplate finalBoundaryCondition="true">
+                  <PhoneticSequence>
+                    <OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncCons" /></OptionalSegmentSequence>
+                    <SimpleContext naturalClass="ncUnstressed" />
+                    <OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncCons" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </PhoneticTemplate>
+              </RightEnvironment>
+            </Environment>
+          </PhonologicalSubrule>
+        </PhonologicalSubrules>
+      </PhonologicalRule>
+    </PhonologicalRuleDefinitions>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" phonologicalRules="prDefault">
+        <Name>Morphology</Name>
+        <MorphologicalRuleDefinitions>
+          <!-- Dominant stressless: -to (RECP) -->
+          <MorphologicalRule id="mrRecp" requiredPartsOfSpeech="posV">
+            <Name>RECP (dominant stressless)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subRecp0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="r0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="r0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="r0p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="r0p0" />
+                  <ModifyFromInput index="r0p1"><SimpleContext naturalClass="ncNostress" /></ModifyFromInput>
+                  <CopyFromInput index="r0p2" />
+                  <InsertSegments><PhoneticShape>to</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subRecp1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="r1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="r1p0" />
+                  <InsertSegments><PhoneticShape>to</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>RECP</MorphemeId>
+          </MorphologicalRule>
+          <!-- Dominant stressless: -de (PASS) -->
+          <MorphologicalRule id="mrPass" requiredPartsOfSpeech="posV">
+            <Name>PASS (dominant stressless)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPass0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="p0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="p0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="p0p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="p0p0" />
+                  <ModifyFromInput index="p0p1"><SimpleContext naturalClass="ncNostress" /></ModifyFromInput>
+                  <CopyFromInput index="p0p2" />
+                  <InsertSegments><PhoneticShape>de</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subPass1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="p1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="p1p0" />
+                  <InsertSegments><PhoneticShape>de</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PASS</MorphemeId>
+          </MorphologicalRule>
+          <!-- Recessive stressless: -ri (HAB) -->
+          <MorphologicalRule id="mrHab" requiredPartsOfSpeech="posV">
+            <Name>HAB (recessive stressless)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subHab0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="h0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="h0p0" />
+                  <InsertSegments><PhoneticShape>ri</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>HAB</MorphemeId>
+          </MorphologicalRule>
+          <!-- Recessive prestressing: -ba (PL) -->
+          <MorphologicalRule id="mrPl" requiredPartsOfSpeech="posV">
+            <Name>PL (recessive prestressing)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subPl0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pl0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pl0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="pl0p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pl0p0" />
+                  <CopyFromInput index="pl0p1" />
+                  <CopyFromInput index="pl0p2" />
+                  <InsertSegments><PhoneticShape>ba</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subPl1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pl1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pl1p1"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pl1p0" />
+                  <ModifyFromInput index="pl1p1"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>ba</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PL</MorphemeId>
+          </MorphologicalRule>
+          <!-- Recessive prestressing: -ne (IRR) -->
+          <MorphologicalRule id="mrIrr" requiredPartsOfSpeech="posV">
+            <Name>IRR (recessive prestressing)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subIrr0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ir0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="ir0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="ir0p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ir0p0" />
+                  <CopyFromInput index="ir0p1" />
+                  <CopyFromInput index="ir0p2" />
+                  <InsertSegments><PhoneticShape>ne</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subIrr1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="ir1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="ir1p1"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="ir1p0" />
+                  <ModifyFromInput index="ir1p1"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>ne</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IRR</MorphemeId>
+          </MorphologicalRule>
+          <!-- Dominant prestressing: -fu (IMP) -->
+          <MorphologicalRule id="mrImp" requiredPartsOfSpeech="posV">
+            <Name>IMP (dominant prestressing)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subImp0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="im0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="im0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="im0p0" />
+                  <CopyFromInput index="im0p1" />
+                  <InsertSegments><PhoneticShape>fu</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subImp1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="im1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="im1p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="im1p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="im1p3"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="im1p0" />
+                  <ModifyFromInput index="im1p1"><SimpleContext naturalClass="ncNostress" /></ModifyFromInput>
+                  <CopyFromInput index="im1p2" />
+                  <ModifyFromInput index="im1p3"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>fu</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subImp2">
+                <MorphologicalInput>
+                  <PhoneticSequence id="im2p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="im2p1"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="im2p0" />
+                  <ModifyFromInput index="im2p1"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>fu</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>IMP</MorphemeId>
+          </MorphologicalRule>
+          <!-- Dominant prestressing: -sata (PROH) -->
+          <MorphologicalRule id="mrProh" requiredPartsOfSpeech="posV">
+            <Name>PROH (dominant prestressing)</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subProh0">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pr0p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pr0p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pr0p0" />
+                  <CopyFromInput index="pr0p1" />
+                  <InsertSegments><PhoneticShape>sata</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subProh1">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pr1p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pr1p1"><SimpleContext naturalClass="ncStressed" /></PhoneticSequence>
+                  <PhoneticSequence id="pr1p2"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pr1p3"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pr1p0" />
+                  <ModifyFromInput index="pr1p1"><SimpleContext naturalClass="ncNostress" /></ModifyFromInput>
+                  <CopyFromInput index="pr1p2" />
+                  <ModifyFromInput index="pr1p3"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>sata</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+              <MorphologicalSubrule id="subProh2">
+                <MorphologicalInput>
+                  <PhoneticSequence id="pr2p0"><OptionalSegmentSequence min="0" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                  <PhoneticSequence id="pr2p1"><SimpleContext naturalClass="ncUnstressed" /></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="pr2p0" />
+                  <ModifyFromInput index="pr2p1"><SimpleContext naturalClass="ncStrP" /></ModifyFromInput>
+                  <InsertSegments><PhoneticShape>sata</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>PROH</MorphemeId>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <AffixTemplates>
+          <AffixTemplate requiredPartsOfSpeech="posV">
+            <Name>verb</Name>
+            <Slot optional="true" morphologicalRules="mrRecp"><Name>RECP</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrPass"><Name>PASS</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrHab"><Name>HAB</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrPl"><Name>PL</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrIrr"><Name>IRR</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrImp"><Name>IMP</Name></Slot>
+            <Slot optional="true" morphologicalRules="mrProh"><Name>PROH</Name></Slot>
+          </AffixTemplate>
+        </AffixTemplates>
+        <LexicalEntries>
+          <!-- Stressless verb roots -->
+          <LexicalEntry id="rTama" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="rTamaA"><PhoneticShape>tama</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>TAMA</MorphemeId>
+            <Gloss>walk</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="rNalemo" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="rNalemoA"><PhoneticShape>nalemo</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>NALEMO</MorphemeId>
+            <Gloss>swim</Gloss>
+          </LexicalEntry>
+          <!-- Underlyingly stressed verb roots -->
+          <LexicalEntry id="rSera" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="rSeraA"><PhoneticShape>séra</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>SERA</MorphemeId>
+            <Gloss>sing</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="rModula" partOfSpeech="posV">
+            <Allomorphs><Allomorph id="rModulaA"><PhoneticShape>módula</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>MODULA</MorphemeId>
+            <Gloss>build</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+  </Language>
+</HermitCrabInput>

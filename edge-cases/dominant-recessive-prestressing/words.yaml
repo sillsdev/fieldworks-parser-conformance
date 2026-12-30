@@ -1,0 +1,457 @@
+# Dominant/recessive stress-erasing and prestressing suffixes feeding a word-level
+# default penultimate-stress rule (modeled on A'ingae verbal stress, Dabkowski 2021,
+# Phonology 38(4); online 2022, with invented lexemes).
+#
+# Expected results come from the C# HermitCrab reference engine via hc-conformance --propose.
+language: DominantRecessivePrestressing
+inspired_by: ["A'ingae verbal stress (Dabkowski 2021, Phonology 38(4); online 2022), invented lexemes only"]
+sources:
+  - "Dabkowski, Maksymilian. 2021. Dominance is non-cyclic: Evidence from A'ingae verbal stress. Phonology 38(4):591-632 (online 2022)."
+requires:
+  - phonology
+words:
+  # --- Bare roots: default penultimate stress vs. underlying stress ---
+  - word: táma
+    note: Bare 2-syllable stressless root receives default penultimate stress from prDefault.
+    parses:
+      - signature: "TAMA|táma"
+        rules: [prDefault]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: nalémo
+    note: Bare 3-syllable stressless root receives default penultimate stress from prDefault.
+    parses:
+      - signature: "NALEMO|nalémo"
+        rules: [prDefault]
+        exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"]
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: séra
+    note: Bare 2-syllable underlyingly stressed root keeps its initial stress.
+    parses:
+      - signature: "SERA|séra"
+        rules: []
+        exercises: []
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: módula
+    note: Bare 3-syllable underlyingly stressed root keeps its initial stress (prDefault does not apply).
+    parses:
+      - signature: "MODULA|módula"
+        rules: []
+        exercises: []
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  # --- Dominant stressless suffixes (-to RECP, -de PASS) ---
+  - word: tamáto
+    note: Stressless root + dominant stressless RECP (-to); prDefault assigns penultimate stress.
+    parses:
+      - signature: "TAMA+RECP|tamáto"
+        rules: [mrRecp, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: nalemóde
+    note: Stressless root + dominant stressless PASS (-de); prDefault assigns penultimate stress.
+    parses:
+      - signature: "NALEMO+PASS|nalemóde"
+        rules: [mrPass, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: seráto
+    note: Stressed root + dominant stressless RECP (-to); root stress is erased and prDefault assigns penultimate stress.
+    parses:
+      - signature: "SERA+RECP|seráto"
+        rules: [mrRecp, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: moduláde
+    note: Stressed root + dominant stressless PASS (-de); root stress is erased and prDefault assigns penultimate stress.
+    parses:
+      - signature: "MODULA+PASS|moduláde"
+        rules: [mrPass, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: seratóde
+    note: Stressed root + two dominant stressless suffixes (RECP + PASS); prDefault assigns penultimate stress on RECP.
+    parses:
+      - signature: "SERA+RECP+PASS|seratóde"
+        rules: [mrPass, mrRecp, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Recessive stressless suffix (-ri HAB) ---
+  - word: nalemóri
+    note: Stressless root + recessive stressless HAB (-ri); stem remains stressless and prDefault shifts stress to the penult.
+    parses:
+      - signature: "NALEMO+HAB|nalemóri"
+        rules: [mrHab, prDefault]
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: módulari
+    note: Stressed root + recessive stressless HAB (-ri); underlying root stress is preserved.
+    parses:
+      - signature: "MODULA+HAB|módulari"
+        rules: [mrHab]
+        exercises: ["AffixProcessRule: prefix/suffix/circumfix/infix"]
+    exercises:
+      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+
+  - word: moduladéri
+    note: Stressed root + dominant stressless PASS + recessive stressless HAB; PASS erases root stress and prDefault places stress on PASS.
+    parses:
+      - signature: "MODULA+PASS+HAB|moduladéri"
+        rules: [mrHab, mrPass, prDefault]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Recessive prestressing suffixes (-ba PL, -ne IRR) ---
+  - word: nalemóba
+    note: Stressless root + recessive prestressing PL (-ba); PL places stress on the syllable before it.
+    parses:
+      - signature: "NALEMO+PL|nalemóba"
+        rules: [mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulaba
+    note: Stressed root + recessive prestressing PL (-ba); underlying root stress blocks prestressing.
+    parses:
+      - signature: "MODULA+PL|módulaba"
+        rules: [mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: tamáne
+    note: Stressless root + recessive prestressing IRR (-ne); IRR places stress on the syllable before it.
+    parses:
+      - signature: "TAMA+IRR|tamáne"
+        rules: [mrIrr]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: sérane
+    note: Stressed root + recessive prestressing IRR (-ne); underlying root stress blocks prestressing.
+    parses:
+      - signature: "SERA+IRR|sérane"
+        rules: [mrIrr]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Dominant prestressing suffixes (-fu IMP, -sata PROH) ---
+  - word: nalemófu
+    note: Stressless root + dominant prestressing IMP (-fu); IMP places stress on the syllable before it.
+    parses:
+      - signature: "NALEMO+IMP|nalemófu"
+        rules: [mrImp]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: moduláfu
+    note: Stressed root + dominant prestressing IMP (-fu); IMP erases root stress and prestresses the vowel before it.
+    parses:
+      - signature: "MODULA+IMP|moduláfu"
+        rules: [mrImp]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: tamásata
+    note: Stressless root + 2-syllable dominant prestressing PROH (-sata); antepenultimate stress proves prestressing rather than prDefault.
+    parses:
+      - signature: "TAMA+PROH|tamásata"
+        rules: [mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: nalemósata
+    note: Stressless 3-syllable root + 2-syllable dominant prestressing PROH (-sata); antepenultimate stress before -sata.
+    parses:
+      - signature: "NALEMO+PROH|nalemósata"
+        rules: [mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulásata
+    note: Stressed root + 2-syllable dominant prestressing PROH (-sata); erases root stress and places antepenultimate stress before -sata.
+    parses:
+      - signature: "MODULA+PROH|modulásata"
+        rules: [mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: serásata
+    note: Stressed 2-syllable root + 2-syllable dominant prestressing PROH (-sata); erases root stress and places antepenultimate stress before -sata.
+    parses:
+      - signature: "SERA+PROH|serásata"
+        rules: [mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Delete then prestress (dominant stressless followed by prestressing) ---
+  - word: moduladéba
+    note: Delete then prestress; PASS erases root stress and recessive prestressing PL places stress on PASS.
+    parses:
+      - signature: "MODULA+PASS+PL|moduladéba"
+        rules: [mrPass, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: moduladébane
+    note: Delete then prestress followed by a second recessive prestressing suffix; stress stays on PASS (antepenult), not moved by IRR.
+    parses:
+      - signature: "MODULA+PASS+PL+IRR|moduladébane"
+        rules: [mrIrr, mrPass, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: moduladésata
+    note: Delete then dominant prestress; PASS erases root stress and PROH places antepenultimate stress on PASS.
+    parses:
+      - signature: "MODULA+PASS+PROH|moduladésata"
+        rules: [mrPass, mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Second recessive prestressing suffix does NOT move stress ---
+  - word: tamábane
+    note: Stressless root + two recessive prestressing suffixes (PL + IRR); stress stays before PL and is not moved by IRR.
+    parses:
+      - signature: "TAMA+PL+IRR|tamábane"
+        rules: [mrIrr, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: nalemóbane
+    note: Stressless 3-syllable root + two recessive prestressing suffixes (PL + IRR); stress stays before PL and is not moved by IRR.
+    parses:
+      - signature: "NALEMO+PL+IRR|nalemóbane"
+        rules: [mrIrr, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulabane
+    note: Stressed root + two recessive prestressing suffixes (PL + IRR); underlying root stress survives both.
+    parses:
+      - signature: "MODULA+PL+IRR|módulabane"
+        rules: [mrIrr, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Dominant prestressing after recessive (or dominant) prestressing ---
+  - word: tamabáfu
+    note: Stressless root + recessive prestressing PL + dominant prestressing IMP; IMP erases PL's stress and shifts it before -fu.
+    parses:
+      - signature: "TAMA+IMP+PL|tamabáfu"
+        rules: [mrImp, mrPl]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulabásata
+    note: Stressed root + recessive prestressing PL + dominant prestressing PROH; PROH erases root stress (which survived PL) and shifts it before -sata.
+    parses:
+      - signature: "MODULA+PROH+PL|modulabásata"
+        rules: [mrPl, mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulatobásata
+    note: Stressed root + dominant stressless RECP + recessive prestressing PL + dominant prestressing PROH; PROH erases RECP's prestressed vowel and shifts stress before -sata.
+    parses:
+      - signature: "MODULA+RECP+PROH+PL|modulatobásata"
+        rules: [mrPl, mrProh, mrRecp]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modularísata
+    note: Stressed root + recessive stressless HAB + dominant prestressing PROH; PROH erases root stress and stresses i in HAB.
+    parses:
+      - signature: "MODULA+PROH+HAB|modularísata"
+        rules: [mrHab, mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulafúsata
+    note: Stressed root + dominant prestressing IMP + dominant prestressing PROH; PROH erases IMP's stress and stresses u in IMP.
+    parses:
+      - signature: "MODULA+IMP+PROH|modulafúsata"
+        rules: [mrImp, mrProh]
+        exercises: ["MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"]
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Refused (0-parse): unstressed surface forms ---
+  - word: tama
+    note: Refused; prDefault must apply to a bare stressless root.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  - word: nalemo
+    note: Refused; prDefault must apply to a bare 3-syllable stressless root.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  - word: tamato
+    note: Refused; prDefault must apply after dominant stressless RECP.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  - word: modulade
+    note: Refused; prDefault must apply after dominant stressless PASS.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > obligatory rule rejects the unrewritten form"
+
+  # --- Refused (0-parse): root stress kept under dominant suffix ---
+  - word: sérato
+    note: Refused; dominant stressless RECP must erase the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulade
+    note: Refused; dominant stressless PASS must erase the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulafu
+    note: Refused; dominant prestressing IMP must erase the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulasata
+    note: Refused; dominant prestressing PROH must erase the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: módulabasata
+    note: Refused; dominant prestressing PROH must erase the root's stress even after recessive prestressing PL.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  # --- Refused (0-parse): wrong stress placement ---
+  - word: tamabáne
+    note: Refused; the second recessive prestressing suffix IRR must not move stress from PL.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: nalemobáne
+    note: Refused; the second recessive prestressing suffix IRR must not move stress from PL.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulábane
+    note: Refused; recessive prestressing PL must not displace the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulabáne
+    note: Refused; neither recessive prestressing suffix may displace the root's stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modúla
+    note: Refused; prDefault must not override underlying root stress.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: nálemo
+    note: Refused; bare stressless root takes penultimate stress, not initial stress.
+    expect_fail: true
+    exercises:
+      - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
+
+  - word: tamasáta
+    note: Refused; 2-syllable dominant prestressing PROH takes antepenultimate stress, not default penultimate stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulabasáta
+    note: Refused; dominant prestressing PROH puts stress before -sata, not on the penult.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: moduladebáne
+    note: Refused; after delete-then-prestress, second recessive prestressing IRR must not move stress.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: móduladeba
+    note: Refused; PASS must erase the root's stress before PL applies.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: móduladéba
+    note: Refused; no derivation yields two stressed vowels.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: tamábafu
+    note: Refused; dominant prestressing IMP must move stress from PL onto the vowel before -fu.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulatobasáta
+    note: Refused; dominant prestressing PROH puts stress before -sata, not on the penult.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+
+  - word: modulatóbasata
+    note: Refused; dominant prestressing PROH must move stress off RECP onto PL before -sata.
+    expect_fail: true
+    exercises:
+      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
