@@ -34,7 +34,7 @@ If HermitCrab gets a word right under a declined shape, add no `status.yaml` row
 
 ## Alternative for `merge-overlap`
 
-Split per environment (same order) and alpha-variable value; make each iterative left-to-right (right-to-left if the right environment matches an input sound; try both if both sides match). Tested 2026-12-28 on HermitCrab `f444ec0d` (`DeletionReapplications` 0, 1-sound environments): all 1- and 2-environment splits (192 rules plus 32 with alpha variables, in either order) passed losslessly; longer or 3+ environments remain untested.
+Split per environment (same order) and alpha-variable value; make each iterative left-to-right (right-to-left if the right environment matches an input sound; try both if both sides match). Tested 2026-12-28 on HermitCrab `f444ec0d` (`DeletionReapplications` 0, environments of at most 1 sound a side): 1-environment rules with 2-3 input sounds (and alpha-split rules) parsed back in at least one direction; for 2-environment input-`aa` splits, all 192 rules parsed back in either rule order, and all 32 alpha-variable rules split both ways lost no readings; longer or 3+ environments remain untested.
 
 ## Consequences
 
