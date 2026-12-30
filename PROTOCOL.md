@@ -17,7 +17,14 @@ A conforming engine adapter exposes one command:
 - `<output.tsv>`: output file in the 5-column TSV format of §2.
 - `--start N` (optional): 0-based line index to resume from after a crash. Adapters without resumability may ignore it.
 
-No checked-in `words.txt` or `expected.tsv` exists. Authored ground truth lives in `words.yaml` (`schema/words.schema.json`), including `generated_no_parse` (§13), `variants` (§8), and `guess: true` parses (§3). The harness materializes `<words.txt>` (and expected rows) per run. See §7 for the C# CLI wrapper and §8 for host defaults not stored in `grammar.xml`.
+No checked-in `words.txt` or `expected.tsv` exists. Authored ground truth lives in `words.yaml` ([`schema/words.schema.json`](schema/words.schema.json)), including `generated_no_parse` (§13), `variants` (§8), and `guess: true` parses (§3). The harness materializes `<words.txt>` (and expected rows) per run. Key `words.yaml` fields not repeated in the TSV:
+
+- `budget_ms` (front matter, positive integer): wall-clock ceiling for a deliberately slow but tractable test case (e.g., `edge-cases/deep-optional-affix-nesting`). Default self-check runs skip any test case with `budget_ms`; pass `--include-pathological` to run it.
+- `expect_fail` (per word, boolean): well-formed input expected to yield zero analyses (`-` signature, `ok` status); may pair with `blocked_by` naming the grammar IDs responsible. Must carry no `parses`.
+- `expect_skip` (per word, boolean): input expected to return `SKIPPED` (`-` signature, e.g., `InvalidShapeException`). Mutually exclusive with `expect_fail`; must carry no `parses`.
+- `neutralizes` (per word, list of grammar IDs): names constructs whose deactivation this word observes. Unlike `blocked_by`, it is allowed on any outcome (a word may parse differently rather than fail once the construct is removed).
+
+See §7 for the C# CLI wrapper and §8 for host defaults not stored in `grammar.xml`.
 
 ## 2. The output format: a 5-column TSV
 
@@ -187,10 +194,10 @@ Because the claim is authored, a checker can only falsify it (find a `never` mem
 
 ## 10. FieldWorks source witnesses
 
-A test case may carry a `fieldworks/` directory holding the LibLCM project backing its §9 claim:
+A test case may carry a `fieldworks/` directory holding the LibLCM project backing its §9 claim. It holds *exactly* these 3 entries:
 
 - `fieldworks/project.fwdata`: real FieldWorks project (never hand-edited; `.gitattributes` marks `*.fwdata` binary).
-- `fieldworks/WritingSystemStore/*.ldml`: minimal `.ldml` files (only top-level `identity`, `layout`, `characters`, `delimiters`, `collations`, `special`; ≤ 64 KiB; shared `generation` date so identical files stay byte-identical; strip CLDR locale data).
+- `fieldworks/WritingSystemStore/*.ldml`: `WritingSystemStore/` holds only `.ldml` files, kept minimal (only top-level `identity`, `layout`, `characters`, `delimiters`, `collations`, `special`; ≤ 64 KiB; shared `generation` date so identical files stay byte-identical; strip CLDR locale data).
 - `fieldworks/phonology-mutations.yaml`: `version: 1` manifest of scripted phoneme-inventory counterfactuals.
 
 Suite checks never open `.fwdata` (optional `tools/hc-project/` projects witnesses with vendored `HCLoader`; see [docs/projecting-witnesses-on-linux.md](docs/projecting-witnesses-on-linux.md)). `scripts/check_fwdata.py` validates directory structure, hashes, and metadata; `scripts/privacy_lint.py` rejects usernames, emails, and local paths in tracked files (stage new files with `git add` before running `suite.py check`).
@@ -332,7 +339,7 @@ generated_no_parse:
 ```
 
 - **Meaning:** every string of length `min_length..max_length` over `alphabet` absent from `words` has `expect_fail: true`, the rule's `note`, and its `exercises`. It never generates `parses`, `expect_skip`, or `blocked_by` (ADR 0002).
-- **Expansion (`expand_words` / `python3 scripts/suite.py expand <test case>`):** listed `words` in file order, then each rule in file order: lengths ascending, alphabet order with first symbol varying slowest; already-seen words are skipped. Symbols are distinct quoted YAML strings compared by exact UTF-8 code points (no normalisation, case folding, or trimming).
+- **Expansion (`expand_words` / `python3 scripts/suite.py expand <test case>`):** listed `words` in file order, then each rule in file order: lengths ascending, alphabet order with first symbol varying slowest; already-seen words are skipped. Symbols are distinct strings; quote YAML non-strings like `"1"`, `"yes"`, `"on"`, `"+"`. Strings are compared by exact UTF-8 code points (no normalisation, case folding, or trimming).
 - **Limits:** max 100,000 words per rule before subtracting listed words; `min_length <= max_length`. Consumers that do not support `generated_no_parse` must refuse the test case.
 
 ## 14. Behaviour labels: `exercises`
