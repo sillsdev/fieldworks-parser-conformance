@@ -194,15 +194,17 @@ def any_word(suite: Suite, label: str):
 
 def limits(suite: Suite) -> dict:
     """What the data says is not done, or not written by FieldWorks."""
-    cannot, inside = [], False
+    cannot, seen, inside = [], set(), False
     for line in read_text(suite.root / "docs" / "fieldworks-cannot-say.md").split("\n"):
-        if line.startswith("| # | Construct |"):
+        if line.startswith("| # | Construct | HCLoader / Editor | Verdict | Why / Ticket |"):
             inside = True
         elif inside and not line.startswith("|"):
             break
         elif inside and not line.startswith("|---"):
-            construct = re.split(r"(?<!\\)\|", line)[2].strip()
-            if not construct.startswith("~~"):
+            cols = re.split(r"(?<!\\)\|", line)
+            number, construct = cols[1].strip(), cols[2].strip()
+            if not construct.startswith("~~") and number not in seen:
+                seen.add(number)
                 cannot.append(construct)
     return {"fieldworks_cannot_write": cannot, "declined_shapes": suite.shapes}
 
