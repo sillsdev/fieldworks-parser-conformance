@@ -2767,3 +2767,115 @@ exceptions:
     affects: engine
     reason: "Cell dup, eDif_dup: root allomorphs ôðò {before õ, before ö} then ôóò {before õ}, each holding its own environments. The reference gives no parse (run at f444ec0d): the sets differ ({õ, ö} vs {õ}), so eDif0_dup blocks eDif1_dup before õ. Root allomorph eDif1_dup (ôóò) + ruleS_dup (õ) shares the environment before õ with eDif0_dup; under part 3 (confirmed 2026-12-29, covering roots and strict subsets), both forms are allowed in a shared environment, one reading. Derived from the grammar, not observed on a fixed engine; tools/generation-truth at f444ec0d with --group-by '_([a-z]+)$' generates no reading either, because it runs the same allomorph check. Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282"
     intended: "DIF_dup+SSFX_dup|ôóòõ"
+  - case: edge-cases/partial-inherited-output-target
+    word: "Hdvd"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Cell minus-env (former Nata of unspecified-feature-minus-environment). The stem starts with a segment that leaves nasal unset; HermitCrab demands complete feature matrices and fails the [nasal:-] environment, leaving H unchanged, while incremental phonology lets the unset feature satisfy [nasal:-], so the rule fires and Hdvd has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/partial-inherited-output-target
+    word: "ndvd"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Cell minus-env (former mata of unspecified-feature-minus-environment). The stem starts with a segment that leaves nasal unset; HermitCrab demands complete feature matrices and fails the [nasal:-] environment, returning no parse, while incremental phonology lets the unset feature satisfy [nasal:-], turning H into n. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "NPFX_minus-env+ATA_minus-env|n+?d[rv]d"
+  - case: edge-cases/partial-inherited-output-target
+    word: "ww"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Cell minus-target (former aa of unspecified-feature-minus-target). Both vowels leave nasal unset; HermitCrab demands complete feature matrices and does not delete them under the [nasal:-] target, parsing ww as ATA_minus-target, while incremental phonology deletes the unspecified vowels so ww has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/partial-inherited-output-target
+    word: "w"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Cell minus-target (former a of unspecified-feature-minus-target). The vowel leaves nasal unset; HermitCrab demands complete feature matrices and does not delete it under the [nasal:-] target, parsing w as PA_minus-target, while incremental phonology deletes the unspecified vowel so w has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kantk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire and kantk parses as itself; incremental phonology lets the unset features match those classes, so kantk has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kan"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire and kan parses as itself; incremental phonology lets the unset features match those classes, so kan has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "knt"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire on n-t and knt parses as itself; incremental phonology lets the unset features match those classes, so knt has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kkk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and fires prSim only on a-t, giving only KAT; incremental phonology also lets prSim match a-n and n-t, giving KAN, KAT, and KNT. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "KAN|[kn][kn][kn]; KAT|[kn][kn][kn]; KNT|[kn][kn][kn]"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kkknk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and never fires prSim on a-n or n-t, returning no parse; incremental phonology lets the unset features match ncFA and ncFT, so kkknk parses as KANTK. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "KANTK|[kn][kn][kn][kn][kn]"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kknkk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and never fires prSim on a-n or n-t, returning no parse; incremental phonology lets the unset features match ncFA and ncFT, and the two-token focus overlaps itself at n so kknkk parses as KANTK (PanGloss#1544, sillsdev/machine#727). `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "KANTK|[kn][kn][kn][kn][kn]"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kkkkk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and never fires prSim on a-n or n-t, returning no parse; incremental phonology lets the unset features match ncFA and ncFT, and the two-token focus overlaps itself at n so kkkkk parses as KANTK (PanGloss#1544, sillsdev/machine#727). `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "KANTK|[kn][kn][kn][kn][kn]"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kaktk"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire and kaktk parses as KANTK; incremental phonology lets the unset features match those classes, so kaktk has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kak"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire and kak parses as KAN; incremental phonology lets the unset features match those classes, so kak has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"
+  - case: edge-cases/simultaneous-partial-segment-focus
+    word: "kkt"
+    kind: reference-defect
+    ref: "sillsdev/machine#751"
+    ref_type: issue
+    affects: engine
+    reason: "Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire on n-t and kkt parses as KNT; incremental phonology lets the unset features match those classes, so kkt has no parse. `intended` is PanGloss's parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+    intended: "no parse"

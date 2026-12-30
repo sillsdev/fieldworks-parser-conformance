@@ -32,4 +32,6 @@ that differs has its own bug, recorded in that parser's repo ([ADR 0007](adr/000
 
 If so, add a reference-defect row with `intended` ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md),
 [ADR 0007](adr/0007-exceptions-live-in-status-yaml.md)). If not, the owner rules first
-([ADR 0012](adr/0012-rulings-for-reference-defect-rows.md)).
+([ADR 0012](adr/0012-rulings-for-reference-defect-rows.md)). When a difference comes from a phoneme that omits a feature
+named by a rule or environment, the owner ruled for incremental phonology
+([ADR 0015](adr/0015-incremental-phonology-unset-features.md)).

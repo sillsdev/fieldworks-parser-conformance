@@ -239,6 +239,35 @@ class Report(unittest.TestCase):
         for case, where in zip("abcdef", (closed, pending, closed, pending, pending, pending)):
             self.assertIn(f"edge-cases/{case}:", where)
 
+    def test_report_cache_separates_owner_ruling_and_unruled_rows(self):
+        url = "https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
+        ruled = {"case": "edge-cases/a", "word": "w1", "kind": "reference-defect", "ref": "sillsdev/machine#751",
+                 "ref_type": "issue", "affects": "engine", "reason": f"Owner ruling: {url}", "intended": "no parse"}
+        unruled = {"case": "edge-cases/b", "word": "w2", "kind": "reference-defect", "ref": "sillsdev/machine#751",
+                   "ref_type": "issue", "affects": "engine", "reason": "no ruling", "intended": "no parse"}
+        bad_ruling = {"case": "edge-cases/c", "word": "w3", "kind": "reference-defect", "ref": "sillsdev/machine#751",
+                      "ref_type": "issue", "affects": "engine",
+                      "reason": "Owner ruling: https://github.com/sillsdev/machine/issues/999#issuecomment-1", "intended": "no parse"}
+        pending_ruled = {"case": "edge-cases/d", "kind": "pending-upstream", "ref": "sillsdev/machine#751",
+                         "ref_type": "issue", "affects": "engine", "reason": f"Owner ruling: {url}"}
+        seen = []
+
+        def resolver(e, _):
+            seen.append(e["owner_ruling"])
+            if e["owner_ruling"]:
+                return ("pending", "closed (NOT_PLANNED); permanent owner ruling")
+            return ("issue-closed", "closed (NOT_PLANNED)")
+
+        with mock.patch("builtins.print") as out:
+            code = exceptions.report(strict=True, rows=[ruled, unruled, bad_ruling, pending_ruled], resolver=resolver, check=lambda: [])
+        text = "\n".join(str(c.args[0]) for c in out.call_args_list)
+        self.assertEqual(code, 1)
+        self.assertEqual(seen, [True, False])
+        closed, pending = text.split("PENDING", 1)
+        self.assertIn("edge-cases/a 'w1':", pending)
+        for case in ("edge-cases/b 'w2':", "edge-cases/c 'w3':", "edge-cases/d:"):
+            self.assertIn(case, closed)
+
     def test_strict_fails_loudly_on_an_unreadable_github_ref(self):
         rows = [{"case": "edge-cases/x", "word": "w", "kind": "reference-defect", "ref": "sillsdev/machine#1",
                  "ref_type": "issue", "affects": "engine", "reason": "r"}]
