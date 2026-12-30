@@ -2,7 +2,7 @@
 
 This repository provides one suite of grammars, words, and expected parses so every FieldWorks parser engine analyzes a linguist's project the same way. For how FieldWorks projects, HermitCrab parsing, and the suite boundaries fit together, see [docs/how-it-works.md](docs/how-it-works.md).
 
-A morphological parser breaks words into roots and affixes so communities and linguists get consistent dictionary lookups, spellchecking, and interlinear glosses across apps. The examples here use invented words rather than real community data; if your language needs a declined rule pattern, tell us which language uses it via the [declined-rule request form](.github/ISSUE_TEMPLATE/declined-rule.yml).
+A morphological parser breaks words into roots and affixes so communities and linguists get consistent dictionary lookups, spellchecking, and interlinear glosses across apps. The examples here use invented words rather than real community data; if your language needs a declined rule pattern, tell us which language uses it via the [declined-rule request form](https://github.com/sillsdev/fieldworks-parser-conformance/issues/new?template=declined-rule.yml).
 
 **143 conformance grammars** (6 languages, 137 edge cases) · **18 stress grammars** · **52 FieldWorks witnesses**
 
@@ -28,7 +28,7 @@ When changing the suite, extend an existing grammar or add words before creating
 | Audience / goal | Go to |
 |---|---|
 | Linguists: ask whether the parser can handle a pattern for your language | [docs/features.md](docs/features.md) |
-| Language communities: request support for a declined rule pattern | [declined-rule request form](.github/ISSUE_TEMPLATE/declined-rule.yml) |
+| Language communities: request support for a declined rule pattern | [declined-rule request form](https://github.com/sillsdev/fieldworks-parser-conformance/issues/new?template=declined-rule.yml) |
 | AI agents and contributors: change the suite | [AGENTS.md](AGENTS.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Understand how FieldWorks parsing works | [docs/how-it-works.md](docs/how-it-works.md) |
 | Learn the test case format | [docs/what-it-is.md](docs/what-it-is.md) |

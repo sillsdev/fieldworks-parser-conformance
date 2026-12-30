@@ -245,7 +245,10 @@ def ref_link(ref: str) -> str:
 
 
 def part_text(part: dict) -> str:
-    return f"{part['id']} ‘{part['gloss']}’" if part["gloss"] else part["id"]
+    gloss = part["gloss"]
+    if gloss and re.match(rf"^{re.escape(part['id'])}\s*\(", gloss):
+        gloss = ""
+    return f"{part['id']} ‘{gloss}’" if gloss else part["id"]
 
 
 def site_part_text(part: dict) -> str:
@@ -254,7 +257,7 @@ def site_part_text(part: dict) -> str:
     gloss = part["gloss"]
     if gloss:
         gloss = re.sub(r"^root\.", "", gloss)
-        if re.search(r"[a-z][A-Z]", gloss):
+        if re.search(r"[a-z][A-Z]", gloss) or re.match(rf"^{re.escape(pid)}\s*\(", gloss):
             gloss = ""
     return f"{pid} ‘{gloss}’" if gloss else pid
 
@@ -371,7 +374,18 @@ def section_summary(name: str, inside: list) -> str:
     return ", ".join(e["question"].rstrip("?").lower() for e in inside if e["word"])
 
 
-def declined_shapes_table(shapes: list) -> list:
+def declined_shapes_table(shapes: list, *, site: bool = False) -> list:
+    if site:
+        out = [
+            "| Shape | Pattern and rewrite | Request |",
+            "|---|---|---|",
+        ]
+        for shape in shapes:
+            pattern = format_rule_notation(shape["looks_like"])
+            alternative = format_rule_notation(shape["alternative"])
+            desc = f"{cell(pattern)}. Write instead: {cell(alternative)}"
+            out.append(f"| `{cell(shape['shape'])}` | {desc} | [Ask for it]({shape['request_url']}) |")
+        return out
     out = [
         "| Shape | Pattern and rewrite | Issue |",
         "|---|---|---|",
@@ -418,9 +432,9 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
     for name in sections:
         inside = [e for e in data["entries"] if e["section"] == name]
         with_ex = sum(1 for e in inside if e["word"])
-        count = f"{with_ex}" if with_ex == len(inside) else f"{with_ex} of {len(inside)}"
+        count = f"{with_ex}" if (site or with_ex == len(inside)) else f"{with_ex} of {len(inside)}"
         out.append(f"| [{name}](#{slug(name)}) | {count} | {cell(section_summary(name, inside))} |")
-    pointers = [f"[Not yet illustrated ({len(missing)})](#not-yet-illustrated)"] if missing else []
+    pointers = [f"[Not yet illustrated ({len(missing)})](#not-yet-illustrated)"] if (missing and not site) else []
     pointers.append("[Limits](#limits)")
     if site:
         pointers.append("[For parser developers](#for-parser-developers)")
@@ -441,7 +455,7 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
         for e in inside:
             if e["word"]:
                 out += entry_lines(e, details=details, site=site)
-    if missing:
+    if missing and not site:
         out += [
             "## Not yet illustrated", "",
             "These questions do not have a worked example on this page yet. Most are waiting for a clean, "
@@ -454,10 +468,11 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
     if site:
         out += [
             "## Limits", "",
-            "### Rule shapes a parser may decline", "",
-            "A few rare sound-rule shapes that insert or rewrite overlapping sequences are best written as two ordered rules.", "",
+            "A few patterns are outside what the examples show:", "",
+            "- **Compound linking sounds:** FieldWorks's parser loader does not yet export linking sounds between compound parts (`LT-22824`).",
+            "- **Rare overlapping sound rules:** A few sound-rule shapes that insert or rewrite overlapping sequences are best written as two ordered rules (`∅` = nothing, `#` = word edge, `_` = position).", "",
         ]
-        out += declined_shapes_table(data["limits"]["declined_shapes"])
+        out += declined_shapes_table(data["limits"]["declined_shapes"], site=True)
         out += [
             "", "## For parser developers", "",
             "Expected results come from C# HermitCrab "
@@ -467,6 +482,13 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
             "recorded defect. Declined rule shapes are specified in [ADR 0014](adr/0014-declined-rules.md) and "
             "[declined-shapes.tsv](../declined-shapes.tsv). See [behaviours.md](behaviours.md) for every construct, "
             "child behaviour, known reference defect, and declined shape in the suite.", "",
+            "Tracking issues for declined rule shapes:", "",
+        ]
+        for shape in data["limits"]["declined_shapes"]:
+            issue = link_issue_refs(shape["reason"]).rstrip(".")
+            out.append(f"- `{shape['shape']}`: {issue}.")
+        out += [
+            "",
             f"The HermitCrab XML format (`HermitCrabInput.dtd`) can express {n_cannot} additional constructs that "
             "FieldWorks (`HCLoader.cs`) cannot write, so the suite omits them. See "
             "[what FieldWorks cannot say](fieldworks-cannot-say.md) for the full list and verdicts.",

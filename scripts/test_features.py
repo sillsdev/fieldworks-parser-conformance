@@ -98,12 +98,40 @@ class FeaturePageTests(unittest.TestCase):
         self.assertNotIn("0 > ", rendered)
         for issue in ("739", "727", "691", "742"):
             self.assertIn(f"https://github.com/sillsdev/machine/issues/{issue}", rendered)
+        self.assertNotIn("## Not yet illustrated", rendered)
+        self.assertNotIn("Not yet illustrated", rendered)
+        glance = rendered.split("## At a glance", 1)[1].split("\n## ", 1)[0]
+        self.assertIsNone(re.search(r"\b\d+ of \d+\b", glance), f"--site At a glance should use plain counts:\n{glance}")
+        limits_section = rendered.split("## Limits", 1)[1].split("## For parser developers", 1)[0]
+        self.assertIn("LT-22824", limits_section)
+        self.assertIn("`∅` = nothing", limits_section)
+        self.assertIn("`#` = word edge", limits_section)
+        self.assertIn("`_` = position", limits_section)
+        self.assertNotIn("C# HermitCrab", limits_section)
+        self.assertNotIn("sillsdev/machine#", limits_section)
+        self.assertNotIn("PROH ‘PROH (dominant prestressing)’", rendered)
+        self.assertNotIn("PROH ‘PROH (dominant prestressing)’", self.page)
+        self.assertNotIn("dominant prestressing", rendered)
+        self.assertNotIn("antepenultimate", rendered)
+        self.assertIn("k to s between vowels", rendered)
+        self.assertIn("For another root bagd", rendered)
+        self.assertIn("patoluka", rendered)
+        self.assertNotIn("here both spelled -ra", rendered)
         dev_section = rendered.split("## For parser developers", 1)[1]
+        self.assertIn("C# HermitCrab", dev_section)
         self.assertIn("HermitCrabInput.dtd", dev_section)
         self.assertIn("HCLoader.cs", dev_section)
         self.assertIn("https://h/blob/1/docs/behaviours.md", rendered)
         self.assertIn("https://h/blob/1/docs/fieldworks-cannot-say.md", rendered)
         self.assertNotIn("—", rendered)
+
+    def test_readme_uses_new_issue_form_url(self):
+        readme = (features.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("(.github/ISSUE_TEMPLATE/declined-rule.yml)", readme)
+        self.assertGreaterEqual(
+            readme.count("https://github.com/sillsdev/fieldworks-parser-conformance/issues/new?template=declined-rule.yml"),
+            2,
+        )
 
     def test_no_em_dashes_in_generated_docs(self):
         self.assertNotIn("—", self.page)

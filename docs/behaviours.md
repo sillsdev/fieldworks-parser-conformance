@@ -27,7 +27,7 @@ Each behaviour label tested in the conformance suite has an example word, known 
 | NaturalClass: Segments vs FeatureNaturalClass / SegmentNaturalClass precision | [`mpa`](../edge-cases/archiphoneme-environment-surface-input/words.yaml) | [#687](https://github.com/sillsdev/machine/issues/687) |
 | Boundary markers (CharacterDefinitionTable) | [`nmo`](features.md#can-a-sound-change-only-where-two-parts-join) |  |
 | MorphemeCoOccurrenceRule / AllomorphCoOccurrenceRule | [`kantay`](features.md#can-one-form-of-a-stem-refuse-a-certain-suffix) |  |
-| MPR features / groups | [`dik`](features.md#can-a-sound-rule-skip-certain-words) |  |
+| MPR features / groups | [`patoluka`](features.md#can-an-affix-vary-with-inflection-class) |  |
 | Guesser / LexicalGuess | [`takuvuq`](features.md#can-it-guess-a-root-not-in-the-dictionary) |  |
 | Disjunctive allomorphs / free-fluctuation | [`walaknkisi`](features.md#can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630) · [#748](https://github.com/sillsdev/machine/issues/748) |
 | Stem names | [`hilaku`](features.md#can-a-root-change-its-stem-for-some-forms) | [#663](https://github.com/sillsdev/machine/issues/663) |
@@ -141,7 +141,7 @@ Each behaviour label tested in the conformance suite has an example word, known 
 
 | Behaviour | Example | Defects & declined |
 |---|---|---|
-| **same-form allomorphs split by inflection class**: two allomorphs of one affix with the same form, each required to match a different inflection class, so the stem's class picks which one applies and a third class gets none | [`katra`](features.md#can-an-affix-vary-with-inflection-class) |  |
+| **same-form allomorphs split by inflection class**: two allomorphs of one affix with the same form, each required to match a different inflection class, so the stem's class picks which one applies and a third class gets none | [`katra`](../edge-cases/same-form-allomorphs-by-class/words.yaml) |  |
 | **same-form allomorphs split by environment**: two allomorphs of one affix with the same form that differ only in the environment on the stem side, so the end of the stem picks which one applies and a stem matching neither gets none | [`nbqbjb`](../edge-cases/disjunctive-recheck/words.yaml) |  |
 | **allomorph environment naming a skipped segment is dropped**: a root allomorph whose only required environment names a skipped phoneme loses that environment and applies anywhere | [`nl`](../edge-cases/bad-data-rule-node-skipped-segment/words.yaml) |  |
 | **affix allomorph with a broken environment applies with none**: a suffix allomorph with two required environments, one valid and one naming a skipped phoneme, applies after any stem: the broken environment is dropped and the loader's blank environment makes the valid one redundant | [`dbh`](../edge-cases/bad-data-rule-node-skipped-segment/words.yaml) |  |
