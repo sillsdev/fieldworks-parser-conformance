@@ -29,55 +29,6 @@ class CountSites(unittest.TestCase):
         self.assertEqual(fix.apply_sites("b.md", text, VALS, SITES), (text, []))
 
 
-class SubsetListsAndStubs(unittest.TestCase):
-    SECTION = ("## Which engines run which grammars\n\n#### Conformance subset\n\nAll under x.\n\n"
-               "- `edge-cases/b`\n- `edge-cases/gone`\n- `edge-cases/a` (needs `morpher-settings`)\n\n"
-               "#### Stress subset\n\nAll under y.\n\n- `stress/edge-cases/s`\n")
-
-    def test_subset_list_keeps_order_drops_and_appends(self):
-        subsets = {"edge-cases/b": False, "edge-cases/a": False, "edge-cases/new": True, "stress/edge-cases/s": False}
-        out = fix.apply_subset_lists(self.SECTION, subsets)
-        self.assertIn("- `edge-cases/b`\n- `edge-cases/a`\n- `edge-cases/new` (needs `morpher-settings`)\n\n#### Stress", out)
-        self.assertNotIn("gone", out)
-        self.assertIn("- `stress/edge-cases/s`\n", out)
-        self.assertEqual(fix.apply_subset_lists(out, subsets), out)
-
-    def test_tags_follow_the_subset(self):
-        text = "- `edge-cases/a`: [XAmple] one.\n- `edge-cases/b`: two.\n- `edge-cases/c`: [XAmple] three.\n"
-        out = fix.apply_tags_and_stubs(text, {"edge-cases/a": True, "edge-cases/b": True, "edge-cases/c": False}, {}, ROOT)
-        self.assertEqual(out, "- `edge-cases/a`: [XAmple] one.\n- `edge-cases/b`: [XAmple] two.\n- `edge-cases/c`: three.\n")
-
-    def test_a_missing_case_gets_a_stub_from_its_header_once(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            case = root / "edge-cases" / "fresh"
-            case.mkdir(parents=True)
-            (case / "grammar.xml").write_text("<x/>", encoding="utf-8")
-            (case / "words.yaml").write_text(
-                "# What this pins: a thing happens. More detail follows.\nlanguage: Fresh\nwords:\n- word: ab\n  note: n\n- word: cd\n  note: n\n",
-                encoding="utf-8")
-            text = "- `edge-cases/old`: x.\n\n## Stress grammars\n\nrest\n"
-            tagged = {"edge-cases/old": False, "edge-cases/fresh": True}
-            out = fix.apply_tags_and_stubs(text, tagged, {"edge-cases/fresh": case}, root)
-            self.assertIn(fix.STUB_HEADING + "\n\n- `edge-cases/fresh`: [XAmple] a thing happens (2 words).\n\n## Stress grammars", out)
-            self.assertEqual(fix.apply_tags_and_stubs(out, tagged, {"edge-cases/fresh": case}, root), out)
-
-
-class WordCounts(unittest.TestCase):
-    def test_counts_are_rewritten_only_where_stated_and_idempotent(self):
-        text = ("- `edge-cases/a`: pins x (1 words).\n- `edge-cases/b`: no count.\n"
-                "- `languages/c`: pins (an aside) (2 words).\n- `edge-cases/d`: (5 words).\n"
-                "- `edge-cases/e`: 2 cells in one grammar. `x`: one (1 words).\n- `edge-cases/f`: (1 words). Then (2 words).\n")
-        counts = {"edge-cases/a": 7, "edge-cases/b": 8, "languages/c": 9, "edge-cases/e": 4, "edge-cases/f": 4}
-        out = fix.apply_word_counts(text, counts)
-        self.assertEqual(out, text.replace("pins x (1 words)", "pins x (7 words)").replace("(2 words).\n- `edge-cases/d", "(9 words).\n- `edge-cases/d"))
-        self.assertEqual(fix.apply_word_counts(out, counts), out)
-
-    def test_prose_counts_mid_sentence_are_not_the_fixture_count(self):
-        text = "- `edge-cases/a`: pins (3 words) of prose, then ends (4 words).\n"
-        self.assertEqual(fix.apply_word_counts(text, {"edge-cases/a": 9}), "- `edge-cases/a`: pins (3 words) of prose, then ends (9 words).\n")
-
-
 class CommittedDocs(unittest.TestCase):
     """What can be said of the real documents by reading them. Whether their numbers are current is `suite.py check`."""
 
@@ -106,17 +57,6 @@ PAGES = {
     "docs/what-it-is.md": "Today the conformance manifest lists {conformance} test cases ({languages} in `languages/`, "
                           "{edge_cases} in `edge-cases/`) with {case_count} words\n"
                           "That exceeds the {word_lines} `- word:` lines\n",
-    "docs/grammars.md": "The list has {conformance} test cases: {languages} languages and {edge_cases} edge cases.\n"
-                        "All {conformance} conformance and {stress} stress grammars are Hermit Crab grammars\n\n"
-                        "## Which engines run which grammars\n\n"
-                        "**{xample_conformance} conformance grammars and {xample_stress} stress grammars**\n\n"
-                        "#### Conformance subset\n\n- `edge-cases/eb`\n\n#### Stress subset\n\n- `stress/edge-cases/sf`\n\n"
-                        "## The test cases\n\n"
-                        "- `languages/la`: a ({words} words).\n- `languages/lb`: b.\n- `edge-cases/ea`: c ({generated} words).\n"
-                        "- `edge-cases/eb`: [XAmple] d.\n- `edge-cases/ec`: e.\n\n"
-                        "## Stress grammars\n\n"
-                        "The {stress} grammars under `stress/`\n"
-                        "grammars a FieldWorks project can produce. All {stress} are claims\n",
     "docs/README.md": "| [../stress/README.md](../stress/README.md) | Active | the {stress} stress grammars |\n"
                       "stress/     {stress} timing\n"
                       "The {stress} timing grammars in `stress/`\n"
@@ -145,6 +85,8 @@ def stale_line(path):
 
 class MadeUpTree(unittest.TestCase):
     def setUp(self):
+        import gen_grammars_md
+
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
@@ -159,6 +101,7 @@ class MadeUpTree(unittest.TestCase):
             if case in WITNESSED:
                 (self.root / case / "fieldworks").mkdir()
         self.put_pages(CURRENT)
+        self.put(gen_grammars_md.PAGE, gen_grammars_md.render(self.root))
 
     def guard_the_real_tree(self):
         """These tests let `fix.write` write. Should it ever ignore its root, fail before a real document is overwritten."""
@@ -186,19 +129,22 @@ class MadeUpTree(unittest.TestCase):
 
     def test_values_are_counted_from_the_tree(self):
         self.assertEqual(fix.values(self.root), VALUES)
-        counts = fix.word_counts(self.root)
-        self.assertEqual((counts["languages/la"], counts[GENERATING]), (2, 8))
 
     def test_a_current_tree_has_nothing_stale(self):
         self.assertEqual(fix.stale(self.root), [])
 
     def test_a_stale_count_is_reported_with_its_file_and_the_hint(self):
-        for path, right, wrong in (("README.md", "**5 conformance", "**99 conformance"),
-                                   ("docs/grammars.md", "c (8 words)", "c (99 words)")):
+        for path, right, wrong in (("README.md", "**5 conformance", "**99 conformance"),):
             self.assertIn(right, CURRENT[path])
             self.put(path, CURRENT[path].replace(right, wrong))
             self.assertEqual(fix.stale(self.root), [stale_line(path)])
             self.put(path, CURRENT[path])
+
+    def test_stale_grammars_md_is_reported_and_regenerated(self):
+        self.put("docs/grammars.md", "hand edited\n")
+        self.assertEqual(fix.stale(self.root), [stale_line("docs/grammars.md")])
+        self.assertEqual(fix.write(self.root), ["docs/grammars.md"])
+        self.assertEqual(fix.stale(self.root), [])
 
     def test_every_count_and_witness_sentence_is_recomputed(self):
         self.put_pages(OUTDATED)

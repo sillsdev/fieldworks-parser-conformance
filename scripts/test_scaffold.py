@@ -75,7 +75,7 @@ class New(unittest.TestCase):
         self.assertIn("# What this pins: TODO: say what this test case pins.", words)
         self.assertIn("exercises:", words)
         grammars = self.copy / "docs" / "grammars.md"
-        self.assertIn(f"- `{CASE}`: [XAmple] TODO: say what this test case pins (0 words).", grammars.read_text(encoding="utf-8"))
+        self.assertIn(f"[{CASE}](../{CASE})", grammars.read_text(encoding="utf-8"))
         self.assertIn("nothing to change", run(self.copy, "fix").stdout)
         dtd = run_check(self.copy, "check_dtd")
         self.assertEqual(dtd.returncode, 0, dtd.stdout)
@@ -83,12 +83,10 @@ class New(unittest.TestCase):
         unfinished = run_check(self.copy, "check_scaffold")
         self.assertEqual(unfinished.returncode, 1)
         self.assertIn(f"{CASE}: no word yet", unfinished.stdout)
-        self.assertIn(f"the bullet of {CASE} still says", unfinished.stdout)
         schema = run_check(self.copy, "check_words_schema")
         self.assertEqual(schema.returncode, 1)
         self.assertIn(f"{CASE}/words.yaml", schema.stdout)
-        # Green: a word, a real header, a real bullet.
-        grammars.write_text(grammars.read_text(encoding="utf-8").replace("TODO: say what this test case pins", "a finished probe"), encoding="utf-8")
+        # Green: a word and a real header.
         (case / "words.yaml").write_text(FINISHED_WORDS, encoding="utf-8")
         (case / "grammar.xml").write_text(grammar.replace("TODO: say what this test case pins", "A finished probe"), encoding="utf-8")
         finished = run_check(self.copy, "check_scaffold")

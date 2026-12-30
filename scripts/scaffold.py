@@ -4,11 +4,11 @@
 
 It writes `<tier>/<name>/grammar.xml` (a DTD-valid skeleton with the DOCTYPE), `<tier>/<name>/words.yaml` (the `#` header
 the bullet is taken from, `language:`, `words: []` and a commented word showing the `exercises` label line), then runs
-`suite.py fix`, which adds the `docs/grammars.md` bullet stub and refreshes every count and table. It refuses an id that
+`suite.py fix`, which regenerates `docs/grammars.md` and refreshes every count and table. It refuses an id that
 exists or that docs/renames.tsv retired or remapped (a consumer would resolve the old meaning).
 
 The scaffold cannot land: `suite.py check` fails on it (check_scaffold.py) until the test case has a word and no TODO marker
-is left in its header or its bullet. Standard library plus PyYAML.
+is left in its header or grammar.xml. Standard library plus PyYAML.
 """
 import re
 import sys
