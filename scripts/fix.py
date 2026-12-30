@@ -12,7 +12,7 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
     words.yaml (move the bullet to its group and say what it pins);
   - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py);
   - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014);
-  - docs/features.md (scripts/features.py).
+  - docs/features.md and docs/behaviours.md (scripts/features.py).
 
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
@@ -258,6 +258,7 @@ def computed(root: Path = ROOT) -> dict:
     if (root / features.PICKS).is_file():
         data, found = features.build(root)
         texts[features.PAGE] = features.markdown(data)
+        texts[features.BEHAVIOURS_PAGE] = features.behaviours_markdown(data)
         problems += found
     texts["__problems__"] = problems
     return texts

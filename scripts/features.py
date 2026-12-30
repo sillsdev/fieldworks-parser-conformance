@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""The feature page, docs/features.md: what the parser can do, each question with a word and the rules that build it.
+"""The feature showcase (docs/features.md) and suite behaviour inventory (docs/behaviours.md).
 
-    python3 scripts/features.py            check the picks and that docs/features.md is current (suite.py check runs this)
-    python3 scripts/features.py --write    rewrite docs/features.md (suite.py fix does this too)
+    python3 scripts/features.py            check the picks and that both pages are current (suite.py check runs this)
+    python3 scripts/features.py --write    rewrite both pages (suite.py fix does this too)
     python3 scripts/features.py --json     print the same content as JSON, for typesetting
-    python3 scripts/features.py --site URL write the page for a web site to stdout: links into the repository go to
-                                           URL (for example https://github.com/OWNER/REPO/blob/SHA)
+    python3 scripts/features.py --site URL write docs/features.md for a web site to stdout: links into the repository
+                                           go to URL (for example https://github.com/OWNER/REPO/blob/SHA)
 
 docs/feature-picks.tsv holds the questions and their sections, the only text written for the page, and points at a word of
 a test case. The word, its explanation (the first paragraph of its note) and the refused word come from words.yaml, the
-rules from grammar.xml (scripts/rules_render.py), the table at the end from constructs.txt, labels.tsv, status.yaml and
-the declined files, and the limits from docs/fieldworks-cannot-say.md. Standard library plus PyYAML.
+rules from grammar.xml (scripts/rules_render.py), the behaviour inventory from constructs.txt, labels.tsv, status.yaml
+and the declined files, and the limits from declined-shapes.tsv and docs/fieldworks-cannot-say.md. Standard library plus PyYAML.
 """
 import json
 import posixpath
@@ -24,11 +24,23 @@ from rules_render import UNKNOWN, Grammar
 from suite import LABEL_SEP, ROOT, child_labels, constructs, fixture_dirs, fixture_id, load_words, read_text, word_labels
 
 PAGE = "docs/features.md"
+BEHAVIOURS_PAGE = "docs/behaviours.md"
 PICKS = "docs/feature-picks.tsv"
 HEADER = ["section", "question", "test case", "word", "refused word", "rules"]
 KEYS = ("section", "question", "case", "word", "refused", "rules")
 SHOW = ("templates", "layers", "limits")
 MAX_QUESTION_WORDS, MAX_NOTE_SENTENCES = 12, 3
+SECTION_SUMMARIES = {
+    "Sound changes": "deletion, epenthesis, assimilation, merger, gemination, degemination, vowel harmony, metathesis, boundaries, rule ordering, exceptions",
+    "Tone and stress": "combining tone marks, tone-only morphology, high-tone spreading, stress placement",
+    "Affixes": "prefixes, suffixes, circumfixes, infixes, ablaut, root-and-pattern, subtraction, zero affixes, category change, repetition, order, co-occurrence",
+    "Copying": "full reduplication, partial reduplication, fixed vowel, phonological change in copies",
+    "Forms of affixes and stems": "phonological allomorphy, inflection class, grammatical features, free variation, stem names",
+    "Inflection": "required template slots, affix agreement",
+    "Compounds": "head-final order, compound output inflection class",
+    "Clitics": "proclitics and enclitics, sound rules across clitic boundaries",
+    "Spelling and unknown words": "multiple spellings per sound, guessing unknown roots",
+}
 CELL_TAGS = re.compile(r"^(\s*\[cells? [^\]]*\])+\s*")
 CONTROL = re.compile(r"^(Head-side control|Control)[.:]\s*")
 SOUND_LABELS = ("RewriteRule", "MetathesisRule")
@@ -236,85 +248,160 @@ def part_text(part: dict) -> str:
     return f"{part['id']} ‘{part['gloss']}’" if part["gloss"] else part["id"]
 
 
+def space_slash(text: str) -> str:
+    """Insert spaces around unspaced slashes so narrow Markdown table columns can wrap."""
+    return re.sub(r"(?<!\s)/(?!\s)", " / ", text or "")
+
+
 def title(entry: dict) -> str:
-    return f"{entry['number']}. {entry['question']}"
+    return entry["question"]
 
 
-def entry_lines(entry: dict) -> list:
+def entry_lines(entry: dict, *, details: bool = True) -> list:
     case = entry["test_case"]
     analyses = list(dict.fromkeys(" + ".join(part_text(p) for p in parse["parts"]) for parse in entry["parses"]))
-    links = f"[grammar](../{case}/grammar.xml), [words](../{case}/words.yaml)"
-    lines = [f"### {title(entry)}", "", f"**Word:** `{entry['word']}` = {', or '.join(analyses)} ({links})", ""]
+    lines = [f"### {title(entry)}", "", f"**`{entry['word']}`** = {', or '.join(analyses)} — {entry['note']}"]
+    if entry["refused"]:
+        lines += ["", f"**Not accepted:** `{entry['refused']}` — {entry['refused_note']}"]
+    lines.append("")
+    if details:
+        lines += ["<details>", f"<summary>Rules and classes ({case})</summary>", ""]
     for line in entry["rules"]:
         lines.append(f"  - {line.strip()}" if line.startswith("  ") else f"- {line}")
     if entry["classes"]:
         lines.append("- Classes: " + "; ".join(f"{name} = {members}" for name, members in entry["classes"].items()))
-    lines += ["", f"**How it comes out:** {entry['note']}"]
-    if entry["refused"]:
-        lines += ["", f"**Not accepted:** `{entry['refused']}`. {entry['refused_note']}"]
-    return lines + [""]
+    source = f"[grammar](../{case}/grammar.xml) · [words](../{case}/words.yaml)"
+    if details:
+        lines += ["", source, "", "</details>", ""]
+    else:
+        lines += ["", f"Source: {source}", ""]
+    return lines
 
 
 def cell(text: str) -> str:
     return (text or "").replace("|", "\\|")
 
 
-def label_table(data: dict) -> list:
+def example_link(row: dict, anchors: dict) -> str:
+    if row["entry"]:
+        return f"[`{cell(row['word'])}`](features.md#{anchors[row['entry']]})"
+    if row["test_case"]:
+        return f"[`{cell(row['word'])}`](../{row['test_case']}/words.yaml)"
+    return ""
+
+
+def defect_and_declined(row: dict) -> str:
+    defects = [ref_link(ref).replace("[sillsdev/machine#", "[#", 1) for ref in row["reference_defects"]]
+    return " · ".join(defects + list(row["declined_shapes"]))
+
+
+def behaviours_markdown(data: dict) -> str:
     anchors = {e["number"]: slug(title(e)) for e in data["entries"] if e["word"]}
-    lines = ["| Behaviour the suite names | Meaning | Example | Known reference defects | Shapes a parser may decline |",
-             "|---|---|---|---|---|"]
-    for row in data["labels"]:
-        if row["entry"]:
-            link = f"[entry {row['entry']}](#{anchors[row['entry']]})"
-        else:
-            link = f"[`{cell(row['word'])}`](../{row['test_case']}/words.yaml)" if row["test_case"] else ""
-        defects = ", ".join(ref_link(ref).replace("[sillsdev/machine#", "[#", 1) for ref in row["reference_defects"])
-        lines.append(f"| {cell(row['label'].split(LABEL_SEP)[-1])} | {cell(row['meaning'])} | {link} | {defects} | "
-                     f"{', '.join(row['declined_shapes'])} |")
-    return lines
-
-
-def markdown(data: dict) -> str:
-    counts = data["counts"]
+    top = [row for row in data["labels"] if LABEL_SEP not in row["label"]]
+    children = [row for row in data["labels"] if LABEL_SEP in row["label"]]
     out = [
-        "# What the parser can do, by example", "",
+        "# Suite behaviours and reference defects", "",
         "<!-- generated by scripts/features.py --write; do not edit by hand -->", "",
-        "Each entry asks a question, shows one word, the rules of its grammar that build it, and often a word the same "
-        "grammar refuses.", "",
-        "The words are mostly invented and belong to no real language. An expected result is what the reference parser, "
-        "the C# HermitCrab, returns ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)). Where "
-        "[status.yaml](../status.yaml) records that the reference is wrong about a word, it also records the intended "
-        "answer, and other parsers are held to that ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)). "
-        "No word shown in an entry has such a record.", "",
-        f"{counts['with_example']} of the {counts['questions']} questions have an example.", "",
-        "**Reading a sound rule.** `h → ∅ / V _ V` means that h is dropped between two sounds of class V. The `_` marks "
-        "the place of the change, `#` the edge of the word, `+` a boundary between parts, `(X)` an optional X, `X*` any "
-        "number of X, `X+` one or more. Where an affix allows an optional boundary at the edge of a stem, it is left out.",
-        "",
+        "Every behaviour label the conformance suite tests, with an example, known reference defects "
+        "(`sillsdev/machine` issues), and declined rule shapes ([ADR 0014](adr/0014-declined-rules.md)). "
+        "For the linguist-facing showcase by example, see [features.md](features.md).", "",
+        f"## Top-level constructs ({len(top)})", "",
+        "| Construct | Example | Defects & declined |",
+        "|---|---|---|",
     ]
-    for name in dict.fromkeys(e["section"] for e in data["entries"]):
+    for row in top:
+        out.append(f"| {cell(space_slash(row['label']))} | {example_link(row, anchors)} | {defect_and_declined(row)} |")
+    out += ["", f"## Detailed behaviours by construct ({len(children)})", ""]
+    groups = {}
+    for row in children:
+        parent = row["label"].split(LABEL_SEP)[0]
+        groups.setdefault(parent, []).append(row)
+    for parent, rows in groups.items():
+        out += [
+            f"### {space_slash(parent)} ({len(rows)})", "",
+            "| Behaviour | Example | Defects & declined |",
+            "|---|---|---|",
+        ]
+        for row in rows:
+            name = " › ".join(space_slash(part) for part in row["label"].split(LABEL_SEP)[1:])
+            meaning = space_slash(row["meaning"])
+            desc = f"**{cell(name)}** — {cell(meaning)}" if meaning else f"**{cell(name)}**"
+            out.append(f"| {desc} | {example_link(row, anchors)} | {defect_and_declined(row)} |")
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def section_summary(name: str, inside: list) -> str:
+    if name in SECTION_SUMMARIES:
+        return SECTION_SUMMARIES[name]
+    return ", ".join(e["question"].rstrip("?").lower() for e in inside if e["word"])
+
+
+def markdown(data: dict, *, details: bool = True) -> str:
+    counts = data["counts"]
+    sections = list(dict.fromkeys(e["section"] for e in data["entries"]))
+    missing = [e for e in data["entries"] if not e["word"]]
+    out = ["# What the parser can do, by example", ""]
+    if details:
+        out += ["<!-- generated by scripts/features.py --write; do not edit by hand -->", ""]
+    out += [
+        "Each question below shows one word, a plain-English explanation, and (where helpful) a word the same grammar "
+        "refuses. Words are mostly invented; expected results come from the reference parser, C# HermitCrab "
+        "([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)), except where "
+        "[status.yaml](../status.yaml) records a reference defect and an intended answer "
+        "([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)). No word shown in an entry has such a record. "
+        f"{counts['with_example']} of the {counts['questions']} questions have an example. "
+        "For the full suite behaviour and defect inventory, see [behaviours.md](behaviours.md).", "",
+        "## At a glance", "",
+        "| Area | Examples | Covered |",
+        "|---|---|---|",
+    ]
+    for name in sections:
+        inside = [e for e in data["entries"] if e["section"] == name]
+        with_ex = sum(1 for e in inside if e["word"])
+        count = f"{with_ex}" if with_ex == len(inside) else f"{with_ex} of {len(inside)}"
+        out.append(f"| [{name}](#{slug(name)}) | {count} | {cell(section_summary(name, inside))} |")
+    pointers = [f"[Not yet illustrated ({len(missing)})](#not-yet-illustrated)"] if missing else []
+    pointers.append("[Limits](#limits)")
+    sound_note = (
+        "`h → ∅ / V _ V` means that h is dropped between two sounds of class V. The `_` marks "
+        "the place of the change, `#` the edge of the word, `+` a boundary between parts, `(X)` an optional X, `X*` any "
+        "number of X, `X+` one or more. Where an affix allows an optional boundary at the edge of a stem, it is left out."
+    )
+    out += ["", "Also on this page: " + " · ".join(pointers) + ".", ""]
+    if details:
+        out += ["<details>", "<summary>Reading a sound rule</summary>", "", sound_note, "", "</details>", ""]
+    else:
+        out += [f"**Reading a sound rule.** {sound_note}", ""]
+    for name in sections:
         inside = [e for e in data["entries"] if e["section"] == name]
         out += [f"## {name}", ""]
         for e in inside:
             if e["word"]:
-                out += entry_lines(e)
-        missing = [e["question"] for e in inside if not e["word"]]
-        if missing:
-            out += ["**No clear example in the suite yet:** " + " ".join(missing), ""]
-    out += ["## Appendix: limits", "", "### Shapes a parser may decline", "",
+                out += entry_lines(e, details=details)
+    if missing:
+        out += ["## Not yet illustrated", "", "Questions the suite does not yet have a clear example for:", ""]
+        for e in missing:
+            out.append(f"- **{e['section']}:** {e['question']}")
+        out.append("")
+    out += ["## Limits", "", "### Rule shapes a parser may decline", "",
             "A parser reports each of these and names what to write instead "
             "([ADR 0014](adr/0014-declined-rules.md), [declined-shapes.tsv](../declined-shapes.tsv)).", ""]
     for shape in data["limits"]["declined_shapes"]:
-        out.append(f"- **{shape['shape']}** ({shape['looks_like']}): {shape['reason']} Instead: {shape['alternative']} "
-                   f"[Ask for it]({shape['request_url']}).")
-    out += ["", "### What FieldWorks cannot write", "",
-            "The grammar format can say these, but FieldWorks cannot, so the suite does not test them "
-            "([details and verdicts](fieldworks-cannot-say.md)).", ""]
-    out += [f"- {item}" for item in data["limits"]["fieldworks_cannot_write"]]
-    out += ["", "## Appendix: every behaviour the suite tests", "",
-            "The suite names each behaviour it tests. A defect number is an issue of the reference parser "
-            "(sillsdev/machine) on words that test the behaviour; a shape is one found in a grammar that tests it.", ""]
-    out += label_table(data)
+        out += [
+            f"- **{shape['shape']}** — {shape['looks_like']}",
+            f"  - **Problem:** {shape['reason']}",
+            f"  - **Write instead:** {shape['alternative']} [Ask for it]({shape['request_url']}).",
+        ]
+    n_cannot = len(data["limits"]["fieldworks_cannot_write"])
+    out += [
+        "", "### Out of scope for FieldWorks", "",
+        f"The HermitCrab XML format can express {n_cannot} additional constructs that FieldWorks itself cannot write, "
+        "so the conformance suite omits them. See [what FieldWorks cannot say](fieldworks-cannot-say.md) for the full "
+        "list, loader evidence, and verdicts.", "",
+        "For engine authors and suite auditors: [behaviours.md](behaviours.md) lists every construct, child behaviour, "
+        "known reference defect, and declined shape in the suite.",
+    ]
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -332,18 +419,20 @@ def main(argv=()) -> int:
         json.dump(data, sys.stdout, ensure_ascii=False, indent=1)
         print()
         return 0
-    page = markdown(data)
     if "--site" in argv and not problems:
         if argv.index("--site") + 1 >= len(argv):
             print("--site needs the URL of the repository's files")
             return 2
-        sys.stdout.write(site_page(page, argv[argv.index("--site") + 1]))
+        sys.stdout.write(site_page(markdown(data, details=False), argv[argv.index("--site") + 1]))
         return 0
-    target = ROOT / PAGE
-    if "--write" in argv and not problems:
-        target.write_text(page, encoding="utf-8", newline="\n")
-    elif not target.is_file() or read_text(target) != page:
-        problems.append(f"{PAGE} is out of date. run: python3 scripts/suite.py fix")
+    page = markdown(data)
+    pages = {PAGE: page, BEHAVIOURS_PAGE: behaviours_markdown(data)}
+    for rel, content in pages.items():
+        target = ROOT / rel
+        if "--write" in argv and not problems:
+            target.write_text(content, encoding="utf-8", newline="\n")
+        elif not target.is_file() or read_text(target) != content:
+            problems.append(f"{rel} is out of date. run: python3 scripts/suite.py fix")
     for problem in problems:
         print(problem)
     counts = data["counts"]

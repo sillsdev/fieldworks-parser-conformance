@@ -9,7 +9,7 @@ Reference for the files around the test cases. Routes and checks are in [AGENTS.
 
 ## Derived files
 
-Nothing derived is committed (ADR 0009), except the feature page `docs/features.md`, which `suite.py fix` writes from the picks in `docs/feature-picks.tsv` and `suite.py check` compares ([what the parser can do](features.md)), and except `declined-rules.tsv` (every declined rule, by test case) and `declined-shapes.tsv` (each declined shape, its reason, alternative, and issue URL), which `suite.py fix` writes and `suite.py check` compares ([ADR 0014](adr/0014-declined-rules.md)). `python3 scripts/suite.py generate` writes the others into the untracked `generated/` directory (`--out DIR` writes elsewhere); `python3 scripts/suite.py check` proves they generate and hold their invariants.
+Nothing derived is committed (ADR 0009), except the feature showcase `docs/features.md` and behaviour inventory `docs/behaviours.md`, which `suite.py fix` writes from `docs/feature-picks.tsv`, `constructs.txt`, `labels.tsv`, `status.yaml`, and the declined files and `suite.py check` compares ([what the parser can do](features.md), [behaviours](behaviours.md)), and except `declined-rules.tsv` (every declined rule, by test case) and `declined-shapes.tsv` (each declined shape, its reason, alternative, and issue URL), which `suite.py fix` writes and `suite.py check` compares ([ADR 0014](adr/0014-declined-rules.md)). `python3 scripts/suite.py generate` writes the others into the untracked `generated/` directory (`--out DIR` writes elsewhere); `python3 scripts/suite.py check` proves they generate and hold their invariants.
 
 | File | Holds |
 |---|---|
