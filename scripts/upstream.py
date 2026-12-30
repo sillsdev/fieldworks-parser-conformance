@@ -3,7 +3,7 @@
 
 resolve(entry, machine_checkout=None) -> (state, reason). States:
   satisfied        engine/pr: the checkout contains the PR head (or its merge commit)
-  pending          PR or issue still open, or not in the checkout
+  pending          PR or issue still open, not in the checkout, or a closed (NOT_PLANNED) engine issue with an owner ruling
   unreadable       a GitHub ref gh could not read (not installed, no auth, offline, rate limited): the row is not checked
   merged           PR merged upstream: re-point citations to the merge commit
   closed-unmerged  PR closed without merging: needs a human decision
@@ -133,7 +133,10 @@ def resolve(entry, machine_checkout=None, run=subprocess.run, env=None, http=htt
     if is_pr and state == "CLOSED":
         return "closed-unmerged", "closed without merging"
     if not is_pr and state == "CLOSED":
-        return "issue-closed", f"closed ({data.get('stateReason') or 'no reason given'})"
+        reason = data.get("stateReason") or "no reason given"
+        if engine and entry.get("owner_ruling") and reason == "NOT_PLANNED":
+            return "pending", "closed (NOT_PLANNED); permanent owner ruling"
+        return "issue-closed", f"closed ({reason})"
     return "pending", f"unrecognised upstream state {state!r}"
 
 

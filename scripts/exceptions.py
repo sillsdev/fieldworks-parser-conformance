@@ -182,10 +182,19 @@ def problems(path=STATUS, cases=None, variants=None, shapes=None) -> list:
     return found
 
 
+def has_owner_ruling(row: dict) -> bool:
+    """Whether a reference-defect engine row carries a valid `Owner ruling:` citation (ADR 0012, ADR 0015)."""
+    return (row.get("kind") == "reference-defect"
+            and row.get("affects") == "engine"
+            and "intended" in row
+            and RULING in row.get("reason", "")
+            and not ruling_problems(row))
+
+
 def entry(row: dict) -> dict:
     """A row as scripts/upstream.py reads an upstream entry."""
     return {"ref": row["ref"], "kind": row["ref_type"], "head": row.get("head"), "affects": row["affects"], "note": row["reason"],
-            "shapes": row.get("shapes")}
+            "shapes": row.get("shapes"), "owner_ruling": has_owner_ruling(row)}
 
 
 def report(machine_checkout=None, strict=False, rows=None, resolver=resolve, check=problems) -> int:
@@ -200,7 +209,8 @@ def report(machine_checkout=None, strict=False, rows=None, resolver=resolve, che
     found = {k: [] for k, _ in GROUPS}
     states = {}  # many rows cite one upstream issue: ask about each once per report
     for row in rows:
-        upstream = (row["ref"], row["ref_type"], row.get("head"), row["affects"])  # all that resolve() reads
+        owner_ruling = has_owner_ruling(row)
+        upstream = (row["ref"], row["ref_type"], row.get("head"), row["affects"], owner_ruling)  # all that resolve() reads
         if upstream not in states:
             states[upstream] = resolver(entry(row), machine_checkout)
         state, reason = states[upstream]

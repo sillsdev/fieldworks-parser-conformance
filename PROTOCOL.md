@@ -802,10 +802,12 @@ exceptions:
   `shapes` keeps the earlier meaning: it exempts every never-written shape of the test case. `suite.py check` fails on
   a key that names no census row and no named check.
 - States, from `scripts/upstream.py` (git ancestry first, `gh` second, `pending` with a reason when `gh` is
-  unavailable): `satisfied`, `pending`, `merged` (re-point the reference commit, delete the row), `closed-unmerged`
-  and `issue-closed` (retire or re-check). FieldWorks issues live in Jira: `jira:LT-12345` is checked only when
-  `JIRA_URL` plus `JIRA_PAT_TOKEN` (or `JIRA_USERNAME` and `JIRA_API_TOKEN`) are set, else `pending` ("jira
-  unchecked"); Won't Fix/Won't Do gives `rejected`, other resolutions `issue-closed`.
+  unavailable): `satisfied`, `pending` (including a closed `NOT_PLANNED` GitHub `affects: engine` issue cited by a
+  `reference-defect` row with a valid `Owner ruling:`, which stays open as a permanent ruling), `merged` (re-point the
+  reference commit, delete the row), `closed-unmerged` and `issue-closed` (retire or re-check, including closed
+  `COMPLETED` issues and closed `NOT_PLANNED` issues without an `Owner ruling:`). FieldWorks issues live in Jira:
+  `jira:LT-12345` is checked only when `JIRA_URL` plus `JIRA_PAT_TOKEN` (or `JIRA_USERNAME` and `JIRA_API_TOKEN`) are
+  set, else `pending` ("jira unchecked"); Won't Fix/Won't Do gives `rejected`, other resolutions `issue-closed`.
 - `python3 scripts/suite.py status [--strict]` lists every row by state; `--strict` fails on `merged`,
   `closed-unmerged`, `issue-closed` and `rejected`. `python3 scripts/suite.py check` validates the file.
 - A consumer other than the reference is graded against `intended` on every `reference-defect` word row, except a
@@ -826,8 +828,10 @@ exceptions:
   choice row has one. No key carries it, so a strict reader of `status.yaml` is unaffected.
 - A phoneme that has not been given a feature does not fail a rule or environment naming that feature
   ([ADR 0015](docs/adr/0015-incremental-phonology-unset-features.md)). Words where the C# reference differs under
-  its complete-matrix requirement carry `reference-defect` rows citing `sillsdev/machine#751` with `Owner ruling:` and
-  PanGloss's parse as `intended`.
+  its complete-matrix requirement carry `reference-defect` rows citing `sillsdev/machine#751` (closed `NOT_PLANNED`
+  as won't implement) with `Owner ruling:` and PanGloss's parse as `intended`. Because the row carries a valid
+  `Owner ruling:` on an `affects: engine` `reference-defect` row, `scripts/upstream.py` keeps the closed
+  `NOT_PLANNED` issue in `pending` under `--strict` rather than `issue-closed`.
 - A `reference-defect` row that exists only because of a declined rule shape (section 15) has, in `reason`, the exact text
   `Won't fix: <URL>`, the URL being the decision comment on the row's own issue, in the form of `Owner ruling:` above
   ([ADR 0014](docs/adr/0014-declined-rules.md)). `suite.py check` validates it the same way. **A consumer is not graded on

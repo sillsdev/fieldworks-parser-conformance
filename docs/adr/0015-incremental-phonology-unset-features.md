@@ -1,6 +1,6 @@
 # Incremental phonology: phonemes without a feature do not fail rules naming it
 
-Status: accepted (owner, 2026-12-29)
+Status: accepted (owner, 2026-12-29); amends [ADR 0011](0011-consumers-implement-the-intended-answer.md) and [ADR 0012](0012-rulings-for-reference-defect-rows.md)
 
 ## Context
 
@@ -28,6 +28,11 @@ On 2026-12-29 the owner ruled on `sillsdev/machine#751`
   ([ADR 0002](0002-reference-is-the-only-source-of-expected-results.md)).
 - The rows are **not** marked `Won't fix:` ([ADR 0014](0014-declined-rules.md)): consumers other than the reference
   are still graded on `intended`.
+- When the owner closes a `reference-defect` (`affects: engine`) GitHub issue as `NOT_PLANNED` ("won't implement") with
+  a valid `Owner ruling:`, the row stays in the suite permanently rather than being dropped (distinct from upstream
+  maintainers rejecting a ruling under [ADR 0012](0012-rulings-for-reference-defect-rows.md), where the row is dropped,
+  and amending [ADR 0011](0011-consumers-implement-the-intended-answer.md), whose rows otherwise track an eventual
+  Machine fix). `scripts/upstream.py` keeps such rows in `pending` under `suite.py status --strict`.
 
 ## Consequences
 
@@ -35,8 +40,10 @@ On 2026-12-29 the owner ruled on `sillsdev/machine#751`
   `edge-cases/partial-inherited-output-target` (cells `minus-env` and `minus-target`: `Hdvd`, `ndvd`, `ww`, `w`) and
   `edge-cases/simultaneous-partial-segment-focus` (`kantk`, `kan`, `knt`, `kkk`, `kkknk`, `kknkk`, `kkkkk`, `kaktk`,
   `kak`, `kkt`).
-- Because `sillsdev/machine#751` is closed as not planned, these `reference-defect` rows stay open as the suite's record
-  of the intended behavior rather than tracking an active upstream fix.
+- Because `sillsdev/machine#751` is closed as `NOT_PLANNED` by owner decision, these `reference-defect` rows stay open
+  permanently as the suite's record of the intended behavior (distinct from upstream maintainers disagreeing with a
+  ruling under ADR 0012, where the row is dropped). `CLOSED` issues with `stateReason: COMPLETED` or without a valid
+  `Owner ruling:` still report `issue-closed` under `--strict`.
 - `kknkk` and `kkkkk` in `edge-cases/simultaneous-partial-segment-focus` also involve overlapping two-token simultaneous
   focus at the unset phoneme (`PanGloss#1544`, `sillsdev/machine#727`); their rows record PanGloss's parse under the
   `#751` ruling.

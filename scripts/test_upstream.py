@@ -74,6 +74,26 @@ class Resolve(unittest.TestCase):
         self.assertEqual(state, "issue-closed")
         self.assertIn("COMPLETED", reason)
 
+    def test_not_planned_issue_with_owner_ruling_stays_pending(self):
+        ruled = {"ref": "sillsdev/machine#751", "kind": "issue", "affects": "engine", "owner_ruling": True}
+        unruled = {"ref": "sillsdev/machine#751", "kind": "issue", "affects": "engine", "owner_ruling": False}
+        loader_ruled = {"ref": "sillsdev/FieldWorks#9", "kind": "issue", "affects": "loader", "owner_ruling": True}
+
+        self.assertEqual(
+            upstream.resolve(ruled, run=fake_gh({"state": "CLOSED", "stateReason": "NOT_PLANNED"})),
+            ("pending", "closed (NOT_PLANNED); permanent owner ruling"),
+        )
+        self.assertEqual(
+            upstream.resolve(unruled, run=fake_gh({"state": "CLOSED", "stateReason": "NOT_PLANNED"}))[0],
+            "issue-closed",
+        )
+        self.assertEqual(
+            upstream.resolve(loader_ruled, run=fake_gh({"state": "CLOSED", "stateReason": "NOT_PLANNED"}))[0],
+            "issue-closed",
+        )
+        for closed in ({"state": "CLOSED", "stateReason": "COMPLETED"}, {"state": "CLOSED"}):
+            self.assertEqual(upstream.resolve(ruled, run=fake_gh(closed))[0], "issue-closed", closed)
+
     def test_gh_missing_unauthenticated_offline(self):
         for run in (fake_gh(exc=FileNotFoundError()), fake_gh(code=4, stderr="auth required"),
                     fake_gh(exc=subprocess.TimeoutExpired("gh", 30))):
