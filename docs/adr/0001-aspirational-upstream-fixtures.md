@@ -1,36 +1,18 @@
 # Test cases may be aspirational for upstream Machine and FieldWorks
 
-Status: accepted (owner, 2026-11-25); amended by [ADR 0007](0007-exceptions-live-in-status-yaml.md)
-
-Amended 2026-11-27: exceptions move from the `upstream` field to `status.yaml` once epic S1 lands; see [ADR 0007](0007-exceptions-live-in-status-yaml.md).
+Status: accepted (owner, 2026-11-25); amended by [ADR 0007](0007-exceptions-live-in-status-yaml.md) (2026-11-27: exceptions move from `words.yaml`'s `upstream` field to `status.yaml`)
 
 ## Context
 
-This suite is aspirational for sillsdev/machine (HermitCrab) and FieldWorks (`HCLoader.cs`): it
-states what they should do, and sometimes they cannot yet. The
-[engine-only retirement rule](../engine-only-fixture-retirement.md) keeps only grammars FieldWorks can
-produce today, so a capability that needs a FieldWorks or Machine change could not be tested until that change
-merged. Merges are slow and the suite is what motivates them.
+The suite covers what Machine (HermitCrab) and FieldWorks (`HCLoader.cs`) should do, including pending changes. The [retirement rule](../engine-only-fixture-retirement.md) alone would block needed tests behind slow merges.
 
 ## Decision
 
-A conformance grammar may be committed once an issue or pull request exists against Machine or
-FieldWorks for the capability it needs. It does not wait for the upstream merge. Expected rows still
-come only from a real C# run, never from PanGloss output alone.
+A grammar may land once a Machine or FieldWorks issue/PR exists for its needed capability, before merge. Expected rows must still come from a real C# run (using a PR build SHA if needed), never PanGloss alone.
 
-Precedents: `edge-cases/affix-multiple-application` (FieldWorks PR #1263 at `0ead571c`, unmerged, makes
-affix `maxApps` writable); the reference builds at the tip of unmerged machine PR #615 (`e63b8863`).
+Precedents: `edge-cases/affix-multiple-application` (FieldWorks PR #1263, `0ead571c`); reference on machine PR #615 (`e63b8863`).
 
 ## Consequences
 
-- **Refines the retirement rule.** A construct `HCLoader.cs` cannot write today is producible
-  "aspirationally" once a FieldWorks issue or PR exists to make it writable. Its row in
-  `fieldworks-writable-shapes.tsv` and `fieldworks-cannot-say.md` cites that issue or PR.
-- **Before landing.** The upstream issue or PR is filed. The C# rows come from a real run; if the C#
-  engine lacks the capability, they come from a build of the Machine PR, and the build SHA is recorded.
-- **Citation.** The `status.yaml` row names the issue or PR (and the SHA for a PR).
-- **Re-point on merge.** When the upstream change merges, update those citations to the merged commit or
-  release, and the table rows with them.
-- **If upstream rejects it.** The test case is retired under the retirement doc: converted to a
-  producible grammar if that keeps its purpose, otherwise deleted.
-- **Machine-readable.** The dependency is recorded in a `status.yaml` row ([PROTOCOL.md](../../PROTOCOL.md) section 12); `python3 scripts/suite.py status` reports when it merges or closes.
+- `fieldworks-writable-shapes.tsv` and `fieldworks-cannot-say.md` cite the issue/PR; `status.yaml` tracks it ([PROTOCOL.md](../../PROTOCOL.md) section 12; `suite.py status`).
+- Re-point citations on merge; retire (convert or delete) if upstream rejects it.
