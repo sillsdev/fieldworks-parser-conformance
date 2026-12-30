@@ -166,7 +166,7 @@ Also on this page: [Not yet illustrated (7)](#not-yet-illustrated) · [Limits](#
 
 **`bak`** = BAG, or BAK. A voiced consonant loses its voicing at the end of a word, so the root bag is pronounced bak. There is also a root bak, so bak has two analyses.
 
-**Not accepted:** `bagd`. The devoicing is obligatory, so the final d of bagd cannot stay voiced.
+**Not accepted:** `bagd`. For another root bagd, the devoicing is obligatory, so the final d cannot stay voiced.
 
 <details>
 <summary>Rules and classes (edge-cases/deletion-reinserted-feature-unapply)</summary>
@@ -300,9 +300,9 @@ Also on this page: [Not yet illustrated (7)](#not-yet-illustrated) · [Limits](#
 
 ### Can stress be marked or moved?
 
-**`modulásata`** = MODULA ‘build’ + PROH ‘PROH (dominant prestressing)’. Stressed root + 2-syllable dominant prestressing PROH (-sata); erases root stress and places antepenultimate stress before -sata.
+**`modulásata`** = MODULA ‘build’ + PROH. The prohibitive suffix -sata removes the stress from the root módula and places stress on the syllable just before -sata, giving modulásata.
 
-**Not accepted:** `módulasata`. Refused; dominant prestressing PROH must erase the root's stress.
+**Not accepted:** `módulasata`. The root's original stress cannot stay once -sata is added.
 
 <details>
 <summary>Rules and classes (edge-cases/dominant-recessive-prestressing)</summary>
@@ -603,19 +603,20 @@ Also on this page: [Not yet illustrated (7)](#not-yet-illustrated) · [Limits](#
 
 ### Can an affix vary with inflection class?
 
-**`katra`** = KAT + RA. The suffix has one form for class A and one for class B, here both spelled -ra. kat is in class A.
+**`patoluka`** = PFXA + ROOT + SFX. Prefix pa- puts the stem in class A, so the suffix takes the form -ka (giving patoluka); prefix bu- puts it in class B, so the same suffix takes the form -ko (giving butoluko).
 
-**Not accepted:** `sutra`. sut is in class C, for which the suffix has no form.
+**Not accepted:** `patoluko`. The prefix pa- puts the stem in class A, which requires -ka, not -ko.
 
 <details>
-<summary>Rules and classes (edge-cases/same-form-allomorphs-by-class)</summary>
+<summary>Rules and classes (edge-cases/cross-stem-material-determination)</summary>
 
-- Stem (v; marked A): `kat`
-- Affix (only on v words), the first form that fits:
-  - adds `ra` after the stem (only for stems marked A)
-  - adds `ra` after the stem (only for stems marked B)
+- Stem (root): `tolu`
+- Affix (only on root words): adds `pa` before the stem (marks the word PrefixAChosen)
+- Affix (only on root words), the first form that fits:
+  - adds `ka` after the stem (only for stems marked PrefixAChosen)
+  - adds `ko` after the stem (only for stems marked PrefixBChosen)
 
-[grammar](../edge-cases/same-form-allomorphs-by-class/grammar.xml) · [words](../edge-cases/same-form-allomorphs-by-class/words.yaml)
+[grammar](../edge-cases/cross-stem-material-determination/grammar.xml) · [words](../edge-cases/cross-stem-material-determination/words.yaml)
 
 </details>
 
@@ -784,7 +785,7 @@ Also on this page: [Not yet illustrated (7)](#not-yet-illustrated) · [Limits](#
 
 ### Can one sound have several spellings?
 
-**`tutúsa`** = RED ‘redCV’ + tuka. The vowel has two spellings, u and ú, which count as one sound. The two copies of the syllable may therefore be spelled differently.
+**`tutúsa`** = RED ‘redCV’ + tuka. The vowel has two spellings, u and ú, which count as one sound, so the two copies of the syllable may be spelled differently. A sound rule also changes the root tuka's k to s between vowels, giving tutúsa.
 
 <details>
 <summary>Rules and classes (edge-cases/copy-agreement-featureless-redup)</summary>
