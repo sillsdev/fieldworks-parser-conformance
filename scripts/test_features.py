@@ -84,8 +84,32 @@ class FeaturePageTests(unittest.TestCase):
         self.assertNotIn("<summary", rendered)
         self.assertNotIn("<code>", rendered)
         self.assertNotIn("<!--", rendered)
+        self.assertIsNone(re.search(r"<[a-zA-Z/!][^>]*>", rendered), "unexpected HTML tag in --site output")
+        self.assertNotIn("# What the parser can do, by example", rendered)
+        body = rendered.split("---\n\n", 1)[1]
+        self.assertIn("FieldWorks", "\n".join(body.splitlines()[:3]))
+        self.assertNotIn("ADR 0002", "\n".join(body.splitlines()[:10]))
+        self.assertLessEqual(len(rendered.split()), 3200, f"--site too long: {len(rendered.split())} words")
+        rel_links = re.findall(r"\]\((?!#|https?:)([^)\s]+)\)", rendered)
+        self.assertEqual([], rel_links, f"relative links left in --site: {rel_links}")
+        for leak in ("vNasalDemo", "AffixDelExcl", "Any_feed", "Moved_feed", "Onset_feed", "perfNonContig", "alphaSuf", "root.pa", "_tone", "_feed"):
+            self.assertNotIn(leak, rendered, f"internal fixture ID leaked in --site: {leak}")
+        self.assertIn("∅ → dd / # _", rendered)
+        self.assertNotIn("0 > ", rendered)
+        for issue in ("739", "727", "691", "742"):
+            self.assertIn(f"https://github.com/sillsdev/machine/issues/{issue}", rendered)
+        dev_section = rendered.split("## For parser developers", 1)[1]
+        self.assertIn("HermitCrabInput.dtd", dev_section)
+        self.assertIn("HCLoader.cs", dev_section)
         self.assertIn("https://h/blob/1/docs/behaviours.md", rendered)
         self.assertIn("https://h/blob/1/docs/fieldworks-cannot-say.md", rendered)
+        self.assertNotIn("—", rendered)
+
+    def test_no_em_dashes_in_generated_docs(self):
+        self.assertNotIn("—", self.page)
+        self.assertNotIn("—", self.behaviours)
+        site = features.site_page(features.markdown(self.data, details=False, site=True), "https://h/blob/1")
+        self.assertNotIn("—", site)
 
     def test_json_output_preserves_schema_and_limits(self):
         buf = io.StringIO()
@@ -99,7 +123,8 @@ class FeaturePageTests(unittest.TestCase):
         self.assertTrue(payload["limits"]["fieldworks_cannot_write"])
 
     def test_tables_are_narrow_and_tokens_wrap(self):
-        for name, text in ((features.PAGE, self.page), (features.BEHAVIOURS_PAGE, self.behaviours)):
+        site = features.site_page(features.markdown(self.data, details=False, site=True), "https://h/blob/1")
+        for name, text in ((features.PAGE, self.page), (features.BEHAVIOURS_PAGE, self.behaviours), ("--site", site)):
             rows = table_cells(text)
             self.assertTrue(rows, f"{name} should contain at least one table")
             for ncols, cells in rows:
