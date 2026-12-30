@@ -1,129 +1,61 @@
 # How the FieldWorks parsing framework works
 
-FieldWorks turns a linguist's project into a parser grammar, HermitCrab parses words in two passes, and this conformance suite checks engines against those rules.
+FieldWorks turns a linguist's project into a HermitCrab grammar, HermitCrab parses words in two mirror-image passes, and this suite tests engines against that contract.
 
-## From a FieldWorks project to a parsed word
+## From FieldWorks to a parsed word
 
-A FieldWorks project stores lexicon entries, phonological rules, morphological rules, templates, and parser settings in a `.fwdata` file (LibLCM). FieldWorks never writes `HermitCrabInput` XML directly. At parse time, `HCLoader.cs` projects the project into HermitCrab's in-memory model, which serializes to the `HermitCrabInput` XML format defined by [HermitCrabInput.dtd](../HermitCrabInput.dtd):
+A `.fwdata` project (LibLCM) never stores `HermitCrabInput` XML. At parse time, `HCLoader.cs` projects the project into HermitCrab's in-memory model ([HermitCrabInput.dtd](../HermitCrabInput.dtd)):
 
-- Character definition table: segments, boundary markers (`#` and `+`), and orthographic representations.
-- Feature systems: symbolic phonological features and syntactic head features (inflectional features and category features).
-- Natural classes and stem names (regions of syntactic features that restrict which stem allomorph can appear).
-- Morphological/phonological rule feature groups: `inflClasses`, `exceptionFeatures`, and `lexEntryInflTypes`.
-- Phonological rules and metathesis rules.
-- Strata (`Morphology`, `Clitics`, `Surface`, plus any custom strata from the `Strata` parser parameter), each holding its lexicon entries and rules (`Surface` holds phonological rules only, with no morphological rules).
-- Co-occurrence rules (morpheme and allomorph ad-hoc prohibitions).
+- Character definition table (segments, `#` and `+` boundaries, orthographic representations)
+- Symbolic phonological features, head features, natural classes, and stem names
+- Rule feature groups (`inflClasses`, `exceptionFeatures`, `lexEntryInflTypes`)
+- Phonological and metathesis rules, co-occurrence prohibitions, and strata (`Morphology`, `Clitics`, `Surface`, plus custom `<Strata>`)
 
-Because `HCLoader.cs` writes less than the XML DTD can describe, a grammar belongs in this suite only if a real FieldWorks project can produce it through the loader ([fieldworks-cannot-say.md](fieldworks-cannot-say.md)).
+Because `HCLoader.cs` writes a subset of the DTD, a grammar belongs here only if a real FieldWorks project can produce it ([fieldworks-cannot-say.md](fieldworks-cannot-say.md)).
 
-## HermitCrab's two-pass analysis-by-synthesis loop
+## Two-pass analysis-by-synthesis and rule order
 
-HermitCrab parses a word in two mirror-image passes: it strips the word down to propose candidate underlying stems, then rebuilds each candidate from scratch to verify it produces the original surface form.
+Every conforming engine runs two mirror-image passes inside each stratum:
 
-1. Analysis (tear-down, outermost stratum to innermost). Inside each stratum, HermitCrab un-applies phonological rules first, then un-applies inflectional affix templates, morphological rules, and compounding rules. Un-application guesses what might have been deleted, changed, swapped, or stripped off, so one surface word can branch into many candidates.
-2. Lexical lookup (the hinge). Every stripped candidate is looked up in the lexicon. When root guessing is enabled (`guessRoot` / `GuessRoots`), shapes that do not match a stored root can also enter synthesis via the `LexicalGuess` path. `Morpher.Synthesize` places lexical lookup at the start of the build-up pass.
-3. Synthesis (build-up, innermost stratum to outermost). Inside each stratum, morphological rules and inflectional affix templates run first and can call each other recursively. Phonological rules run last, in order, turning the underlying stem plus affixes into a surface form. If that synthesized surface form matches the input word, the candidate survives.
-4. Final validity checks. Synthesis also enforces constraints that cannot always be checked during tear-down: phonological environments on allomorphs, stem names and their feature regions, morpheme and allomorph co-occurrence (ad-hoc) prohibitions, bound roots that cannot surface alone, and disjunctive allomorph precedence (the earlier allomorph in the list whose environment fits wins over a later one, unless they free-fluctuate).
+1. **Analysis (tear-down, outermost stratum inward):** un-apply phonological rules first, then affix templates, morphological rules, and compounding rules.
+2. **Lexical lookup (hinge):** match stripped candidates against lexical entries (plus `LexicalGuess` when `GuessRoots` is enabled).
+3. **Synthesis (build-up, innermost stratum outward):** apply morphological rules and templates first (mutually recursive), then phonological rules last. Final checks enforce allomorph environments, stem names, co-occurrence prohibitions, bound roots, and disjunctive allomorph order.
 
-[rule-order.md](rule-order.md) gives the exact stratum ordering and explains why phonology cannot feed morphology within one stratum, yet can feed morphology across strata.
+`Stratum/cyclicity` and `phonologicalRuleOrder` are inert attributes in the reference engine. Within one stratum, phonology cannot feed morphology; across strata, stratum N's phonological output feeds stratum N+1's morphological input.
 
-## How this conformance suite fits around it
+## Round-trip limits and real-project survey
 
-Each test case in `languages/` or `edge-cases/` holds two authored files: `grammar.xml` and `words.yaml`.
+Because synthesis runs forward once while analysis un-applies rules under bounds, synthesis can generate forms analysis cannot recover:
 
-- `reference.commit` names the single C# HermitCrab build that generates expected parses ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md), [ADR 0003](adr/0003-reference-commit-may-be-unmerged.md)).
-- `status.yaml` records every tracked departure from the reference: `reference-defect` rows give the `intended` answer that consumers must match ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)), `pending-upstream` rows wait on an upstream FieldWorks or Machine change, and `Won't fix:` reasons mark declined-rule rows where consumers are not graded on `intended` (while still required to emit the declined-rule diagnostic; [ADR 0014](adr/0014-declined-rules.md)).
-- `fieldworks/` witness directories store real `.fwdata` projects (52 test cases total, including 12 stress grammars) that prove `HCLoader.cs` can produce those grammars ([witnesses.md](witnesses.md)).
-- `declined-rules.tsv` and `declined-shapes.tsv` list every rule shape declined for now, along with the alternative and request link ([ADR 0014](adr/0014-declined-rules.md)).
-- `tools/pair-grid/` systematically pairs rule steps in tiny generated grammars to find places where analysis fails to parse back a word that synthesis generated ([tools/pair-grid/README.md](../tools/pair-grid/README.md)).
+- `DelReapps` (default `0`, [PROTOCOL.md](../PROTOCOL.md) §8) caps repeated un-application of deletions and 1-to-2 expansions.
+- Swaps and multi-sound rules un-apply over a single window, so later edits inside that window can break recovery.
+- Multi-subrule rules un-apply in one ordered pass, missing some subrule interactions.
+- `AnalysisCompoundingRule` looks up non-head roots only in the compounding rule's own stratum.
 
-For what to do with a grammar, word or parser difference, see [deciding.md](deciding.md).
+A read-only XML survey (2026-12-24) of 14 FieldWorks projects (Cebuano, Icelandic, North Sami, Swahili, Tamil, Turkish, Ejagham, Indonesian, Amharic, Aweti, Mbugwe, Sena, `TestLangProj`, and empty `phl`; 271 active phonological rules, 19 compounding rules, 264 templates, 70,079 stem allomorphs) found:
 
-## What the framework can express
-
-Phonology:
-- Symbolic phonological features, natural classes, and alpha variables (`+`/`-` feature agreement inside rewrite rules).
-- Rewrite rules covering single-sound changes, deletions, insertions, 1-to-2 expansions (`a > bb`), 2-to-1 merges (`ai > e`), and multi-sound rules with ordered subrules.
-- Metathesis rules that swap two sequences (adjacent or separated by a middle context).
-- Application modes: left-to-right iterative, right-to-left iterative, and simultaneous.
-- Word (`#`) and morpheme (`+`) boundary markers inside rules and environments.
-
-Morphology:
-- Prefixes, suffixes, infixes, and circumfixes.
-- Full and partial reduplication (bracketed copying `[...]` patterns).
-- Subtractive truncation rules.
-- Zero affixes.
-- Inflectional templates with required and optional slots, slot ordering, and inflection classes.
-- Derivational affix rules (changing category or features), unclassified/partial rules, and compounding rules (endocentric and exocentric, with recursion caps on endocentric rules).
-- Clitics and multi-stratum ordering.
-
-Constraints and lexical machinery:
-- Phonological environments on roots, prefixes, suffixes, and circumfixes (within the sites `HCLoader.cs` writes).
-- Exception features (`exceptionFeatures` MPR group) and inflection-class restrictions (`inflClasses`).
-- Stem names with syntactic feature regions.
-- Morpheme and allomorph ad-hoc co-occurrence prohibitions (exclude only in FieldWorks).
-- Irregular variant entries (`lexEntryInflTypes`) and optional root guessing.
-
-## Characteristics and limits in practice
-
-### Fixed per-stratum rule order
-
-The reference engine uses a fixed cascade inside each stratum: morphology and templates before phonology in synthesis, and phonology before morphology and templates in analysis. `Stratum/cyclicity` and `phonologicalRuleOrder` are inert attributes in the engine; they do not change the order ([rule-order.md](rule-order.md)). Within one stratum, a phonological rule cannot feed a morphological rule. Across strata, stratum N's phonological output feeds stratum N+1's morphological input.
-
-### Analysis-by-synthesis round-trip asymmetry
-
-Synthesis only runs forward once per candidate, so it easily generates forms that analysis can fail to recover. Several engine limits cause these misses:
-
-- `DelReapps` (`DeletionReapplications`, default `0` in [PROTOCOL.md](../PROTOCOL.md) section 8) caps how many times an analysis rewrite rule may reapply to recover consecutive deletions, including 1-to-2 expansions (for example, `a > dd` fails at 6 applications when `DelReapps=4`). A word requiring more reapplications than the cap can be generated without being parsed back.
-- Analysis un-applies swaps and multi-sound rules over a single window. If a later rule alters, deletes, or inserts a sound inside that window, tear-down can miss the original pre-rule shape.
-- Multi-subrule rules un-apply in a single ordered pass, so an earlier subrule's inverse can miss a form created when two subrules interacted.
-- `AnalysisCompoundingRule` looks up non-head roots only in the compounding rule's own stratum's entries, so a non-head root defined in an earlier stratum fails to parse back (synthesis never runs earlier-stratum rules on the non-head; separately, FieldWorks and HermitCrab keep only bare-root non-heads).
-
-### What real FieldWorks projects use
-
-A read-only XML survey on 2026-12-24 inspected 14 distinct FieldWorks `.fwdata` projects (Cebuano, Icelandic, North Sami, Swahili, Tamil, Turkish, Ejagham, Indonesian, Amharic, Aweti, Mbugwe, Sena, `TestLangProj`, and an empty project `phl`), totaling 271 active phonological rules, 19 compounding rules, 264 inflectional templates, and 70,079 stem allomorphs.
-
-Common in real projects:
-- 1-to-2 expansions (`a > bb`): 143 subrules (North Sami 111, Tamil 30, Cebuano 2).
-- Deletions: 89 rules (145 subrules) across 10 of 14 projects; 7 projects have two or more deletion rules (North Sami 48, Tamil 12, Icelandic 8, Cebuano 7, Mbugwe 7, Aweti 2, Indonesian 2).
-- Multi-subrule rules: 84 rules across 6 of 14 projects (North Sami 43, Cebuano 18, Tamil 11, Icelandic 7, Turkish 4, Swahili 1).
-- Single-sound insertions: 76 subrules (North Sami 40, Cebuano 21, Tamil 14, Mbugwe 1).
-- 2-to-1 merges (`ai > e`): 22 subrules (North Sami 10, Cebuano 6, Amharic 5, Ejagham 1).
-- Stem names: 91 across 6 of 14 projects (North Sami 58, Icelandic 13, Aweti 8, Swahili 6, Tamil 4, Turkish 2).
-- Compounding rules: 19 across 5 of 14 projects (North Sami 7, `TestLangProj` 6, Sena 4, Amharic 1, Mbugwe 1).
-
-Rare or absent in those 14 projects:
-- Two-sound insertions (`0 > dd`): 0 rules.
-- Active metathesis rules: 0 rules.
-- Custom `<Strata>` parser parameters: 0 projects.
-- Infixes and `[...]` reduplication rules: 0 rules.
-- Self-overlapping two-sound changes: 5 rule parts total, all North Sami geminate devoicing (`bb > pp`, `dd > tt`, `gg > kk`, `zz > cc`, `žž > čč`). Splitting each into two one-sound rules causes 0 stem-final cluster collisions across all 19,198 North Sami stem allomorphs. (The 36 two-sound rule parts in Cebuano, 1 in Aweti, and 2 in Mbugwe have zero self-overlap.)
+- **Common:** 1-to-2 expansions (143 subrules), deletions (89 rules / 145 subrules across 10 projects), multi-subrule rules (84 across 6), single insertions (76), 2-to-1 merges (22), stem names (91 across 6), compounding (19 across 5).
+- **Rare or absent:** two-sound insertions (`0`), active metathesis (`0`), custom `<Strata>` (`0`), infixes and `[...]` reduplication (`0`), and self-overlapping two-sound changes (5 North Sami geminate-devoicing parts, splitting cleanly into one-sound rules with 0 cluster collisions across 19,198 stems).
 
 ## Three separate boundaries
 
-This repository keeps three kinds of limitation separate so contributors and engine authors do not confuse them.
-
 | Boundary | Where it is tracked | Meaning |
 |---|---|---|
-| Shapes FieldWorks cannot write | [fieldworks-cannot-say.md](fieldworks-cannot-say.md), [ADR 0004](adr/0004-scope-fieldworks-producible-only.md), [ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md) | Valid in the DTD, never written by `HCLoader.cs`. Each shape carries a verdict (`FieldWorks bug`, `don't care`, or `uncertain`); open bugs without a Jira ticket sit under `fpc#281`. |
-| Declined rule shapes | [ADR 0014](adr/0014-declined-rules.md), `declined-shapes.tsv`, `declined-rules.tsv`, `.github/ISSUE_TEMPLATE/declined-rule.yml` | Writable by FieldWorks, ruled won't fix for now. Has three shapes: `insert-many` (`0 > dd`) and `change-many-overlap` (`bb > pp`, `ab > dd`, simultaneous `aa > db`), each with a one-sound split, and `merge-overlap` (simultaneous `aa > d`), made iterative. Parsers report them and still load the grammar. |
-| Tracked engine defects | `status.yaml`, [tools/pair-grid/README.md](../tools/pair-grid/README.md) | Writable and in scope, where the reference engine produces the wrong result or misses a parse. `tools/pair-grid` maps 2,580 rule-pair combinations (`fpc#295`): 1,747 writable and 833 not writable. |
+| Unwritable by FieldWorks | [fieldworks-cannot-say.md](fieldworks-cannot-say.md), [ADR 0004](adr/0004-scope-fieldworks-producible-only.md), [ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md) | Valid in the DTD, never written by `HCLoader.cs` or FieldWorks editors; each carries a verdict. |
+| Declined rule shapes | [ADR 0014](adr/0014-declined-rules.md), `declined-shapes.tsv`, `declined-rules.tsv` | Writable, ruled won't fix for now (`insert-many`, `change-many-overlap`, `merge-overlap`); parsers warn and still load. |
+| Tracked engine defects | `status.yaml`, [tools/pair-grid/README.md](../tools/pair-grid/README.md) | In scope, where the reference gives a wrong result or misses a parse. |
 
-In the 2026-12-24 pair-grid run (656 units, 25,351 planned grammars), dropping the 348 `insert-many` cells leaves 1,054 tested writable cells (0 not exercised, 0 unexplained): 402 pass, 350 match a known issue, and 302 match a known issue by shape, alongside 314 impossible, 27 hidden by `sillsdev/machine#691`, and 4 crashed or not run.
+In the 2026-12-24 pair-grid run (656 units, 25,351 planned grammars), excluding the 348 `insert-many` cells left 1,054 tested writable cells: 402 passed, 350 matched a known issue, and 302 matched by shape (plus 314 impossible, 27 hidden by `sillsdev/machine#691`, 4 crashed/not run).
 
 ## How XAmple, HermitCrab, and PanGloss compare
 
-FieldWorks ships XAmple alongside HermitCrab, and PanGloss is a Rust port of HermitCrab. All three read FieldWorks projects, though they differ in parsing model, phonology support, and which test cases they run.
-
 | Aspect | XAmple | HermitCrab (C#) | PanGloss (Rust) |
 |---|---|---|---|
-| Parsing model | Item-and-arrangement on orthographic letters | Item-and-process, unapplying and reapplying rules | Item-and-process, unapplying and reapplying rules |
-| Phonological rules and features | Ignores both; FieldWorks's XAmple export omits them | Runs both; every letter must be a declared segment | Runs featureless, partial-feature, and full-feature grammars |
-| Allomorph environments with feature-defined natural classes | Lost by FieldWorks's XAmple export (`LT-22825`; PanGloss [`070`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/070-xample-feature-class-environment.md)) | Bound and checked | Bound and checked |
-| Stem names across a POS-changing derivation | Checked at the stem level (`FxtM3ParserToXAmpleGrammar.xsl`) | Checked at the end of synthesis | Checked at the end of synthesis ([stem-name-restricted-root-allomorph](../edge-cases/stem-name-restricted-root-allomorph/README.md), `PanGloss#1468`, `fpc#224`) |
-| Undefined or partially featured phonemes | Works directly on orthographic letters | Rejects undeclared letters in input words (`InvalidShapeException`), and `HCLoader.cs` drops unsegmentable allomorphs ([ADR 0010](adr/0010-bad-data-cases.md)) | Supplies provisional definitions for undefined letters and underdefined projects ([PanGloss ADR 0008](https://github.com/sillsdev/PanGloss/blob/main/docs/adr/0008-provisional-definitions.md), [`076`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/076-underdefined-natural-class-membership-decision.md), [`078`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/078-xample-minimum-authored-phonology.md), [`086`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/086-stored-analyses-lost-to-authored-phonology.md); [`077`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/077-missing-natural-class-environment-info.md) keeps whole-environment drop). For partial-feature grammars, keeps generous unification and undoing on rewrite and morphological rules, excluding allomorph environments ([PanGloss ADR 0009](https://github.com/sillsdev/PanGloss/blob/main/docs/adr/0009-partial-feature-grammars.md), [`128`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/128-featureless-modify-from-input-keeps-every-root.md), [`129`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/129-unspecified-feature-satisfies-minus-pin.md)) |
-| Suite coverage | Does not run the suite or act as a second reference; 57 conformance and 6 stress grammars form a descriptive subset with no phonological features or rules, and `stem-name-restricted-root-allomorph` (`deriv`) differs under XAmple ([subset](grammars.md#which-engines-run-which-grammars), [ADR 0004](adr/0004-scope-fieldworks-producible-only.md)) | All 143 conformance and 18 stress grammars | All 143 conformance and 18 stress grammars |
+| Model | Item-and-arrangement on letters | Item-and-process | Item-and-process |
+| Phonology | Omits rules and features | Runs both; declared segments required | Featureless, partial-feature, and full-feature |
+| Feature-class environments | Lost on export (`LT-22825`, PanGloss [`070`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/070-xample-feature-class-environment.md)) | Bound and checked | Bound and checked |
+| Stem names across POS change | Checked at stem level | Checked at end of synthesis | Checked at end of synthesis (`PanGloss#1468`, `fpc#224`) |
+| Undefined / partial phonemes | Direct orthographic matching | Rejects undeclared letters; drops unsegmentable allomorphs ([ADR 0010](adr/0010-bad-data-cases.md)) | Provisional definitions and generous unification ([PanGloss ADR 0008](https://github.com/sillsdev/PanGloss/blob/main/docs/adr/0008-provisional-definitions.md), [ADR 0009](https://github.com/sillsdev/PanGloss/blob/main/docs/adr/0009-partial-feature-grammars.md)) |
+| Suite coverage | Descriptive subset only ([grammars.md](grammars.md#which-engines-run-which-grammars), [ADR 0004](adr/0004-scope-fieldworks-producible-only.md)) | All conformance and stress grammars | All conformance and stress grammars |
 
-## PanGloss divergences from C# HermitCrab
-
-PanGloss tracks its recorded differences from the reference engine in [PanGloss `docs/divergences/README.md`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md). Consumer ledgers live in their own repositories ([consuming.md](consuming.md)), so this page does not duplicate that list.
+For recorded PanGloss differences, see [PanGloss `docs/divergences/README.md`](https://github.com/sillsdev/PanGloss/blob/main/docs/divergences/README.md). For what to do with a difference, see [deciding.md](deciding.md).

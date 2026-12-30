@@ -15,7 +15,7 @@ STATUS = ROOT / "status.yaml"
 NO_PARSE = "no parse"
 GROUPS = [
     ("merged", "MERGED: re-point the reference commit past the merge, then delete the row"),
-    ("closed-unmerged", "CLOSED UNMERGED: decide, retire (docs/engine-only-fixture-retirement.md) or re-check"),
+    ("closed-unmerged", "CLOSED UNMERGED: decide, retire (docs/fieldworks-cannot-say.md or git history) or re-check"),
     ("issue-closed", "ISSUE CLOSED: decide, retire or re-check"),
     ("rejected", "REJECTED (Jira Won't Fix/Won't Do): decide, retire or re-check"),
     ("unreadable", "UNREADABLE: gh could not read these GitHub refs, so the rows are unchecked (strict fails)"),

@@ -4,7 +4,7 @@ Status: accepted (owner, 2026-11-27); amended by [ADR 0010](0010-bad-data-cases.
 
 ## Context
 
-`HCLoader.cs` writes a subset of HermitCrab XML; engine-only cases were retired ([retirement doc](../engine-only-fixture-retirement.md)). The 2026-12-29 amendment also excludes valid `.fwdata` shapes unauthorable in FieldWorks editors (`AffixRuleFormulaControl.cs`, `MetaRuleFormulaControl.cs`). Issue #23 requested XAmple as a second reference.
+`HCLoader.cs` writes a subset of HermitCrab XML; engine-only cases were retired ([fieldworks-cannot-say.md](../fieldworks-cannot-say.md)). The 2026-12-29 amendment also excludes valid `.fwdata` shapes unauthorable in FieldWorks editors (`AffixRuleFormulaControl.cs`, `MetaRuleFormulaControl.cs`). Issue #23 requested XAmple as a second reference.
 
 ## Decision
 

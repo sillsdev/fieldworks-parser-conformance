@@ -1,9 +1,6 @@
-"""`suite.py fix`: regenerate every derived number and table the docs repeat, so none can go stale.
+"""`suite.py fix`: regenerate every derived file committed in docs/ and root, so none can go stale.
 
 What it rewrites (each is a pure function of the tree, so running it twice changes nothing):
-  - the witness sentences of docs/witnesses.md, docs/README.md and stress/README.md (count and stress witness names where listed);
-  - the counts of test cases, languages, edge cases, stress grammars, witnesses and XAmple-subset grammars that
-    README.md, docs/README.md, docs/what-it-is.md and stress/README.md state (see COUNT_SITES);
   - docs/grammars.md in full (scripts/gen_grammars_md.py);
   - the generated tables of the cell-fixture READMEs (scripts/cell_readmes.py);
   - declined-rules.tsv and declined-shapes.tsv (scripts/declined.py, ADR 0014);
@@ -16,68 +13,12 @@ import re
 import sys
 from pathlib import Path
 
-from suite import ROOT, STRESS_GROUP, expand_words, fixture_dirs, fixture_id, load_words, read_text
+from suite import ROOT
 
 HINT = "run: python3 scripts/suite.py fix"
 
-# (file, pattern, value keys): one capture group per key; every match is rewritten, and no match is a problem.
-COUNT_SITES = (
-    ("README.md", r"\*\*(\d+) conformance grammars\*\* \((\d+) languages, (\d+) edge cases\) · \*\*(\d+) stress grammars\*\* · \*\*(\d+) FieldWorks witnesses\*\*",
-     ("conformance", "languages", "edge_cases", "stress", "witnesses")),
-    ("README.md", r"^\|\s*XAmple\s*\|[^|\n]*?the (\d+) conformance and (\d+) stress grammars",
-     ("xample_conformance", "xample_stress")),
-    ("docs/what-it-is.md", r"Today the conformance manifest lists (\d+) test cases \((\d+) in `languages/`, (\d+) in `edge-cases/`\) with (\d+) words",
-     ("conformance", "languages", "edge_cases", "case_count")),
-    ("docs/what-it-is.md", r"That exceeds the (\d+) `- word:` lines", ("word_lines",)),
-    ("docs/README.md", r"^\| \[\.\./stress/README\.md\]\(\.\./stress/README\.md\) \| Active \| the (\d+) stress grammars", ("stress",)),
-    ("docs/README.md", r"^stress/\s+(\d+) timing", ("stress",)),
-    ("docs/README.md", r"^The (\d+) timing grammars in `stress/`", ("stress",)),
-    ("stress/README.md", r"^These (\d+) grammars are for timing", ("stress",)),
-    ("stress/README.md", r"^All (\d+) test cases are claims", ("stress",)),
-    ("stress/README.md", r"\*\*(\d+) of (\d+) stress test cases carry a FieldWorks witness\*\*", ("stress_witnesses", "stress")),
-    # The witness sentences below were hand-edited (issue #179): the counts and the name lists come from the tree.
-    ("docs/witnesses.md", r"(?s)only the (\d+) test cases that carry one are certified \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
-     ("witnesses", "stress_witness_word", "stress_witness_names", "stress_without_witness")),
-    ("docs/README.md", r"^(\d+) of the (\d+) stress grammars have a FieldWorks witness so far", ("stress_witnesses", "stress")),
-    ("stress/README.md", r"^All \d+ test cases are claims read from the loader, except (.*?), which carry witnesses\.", ("stress_witness_names",)),
-    ("stress/README.md", r"so those (\w+) are certified, except that", ("stress_witness_word",)),
-    ("stress/README.md", r"; the other (\d+) are not\.", ("stress_without_witness",)),
-)
-
-NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-                "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
-
-
-def name_list(names: list) -> str:
-    """`a`, `b` and `c` (a lone name stays alone)."""
-    quoted = [f"`{n}`" for n in names]
-    return quoted[0] if len(quoted) == 1 else ", ".join(quoted[:-1]) + " and " + quoted[-1]
-
-
-def values(root: Path = ROOT) -> dict:
-    """Every number the docs state, counted from the tree."""
-    import check_grammars_md as cg
-
-    conformance = fixture_dirs(root)
-    stress = fixture_dirs(root, groups=(STRESS_GROUP,))
-    groups = [fixture_id(d, root).split("/")[0] for d in conformance]
-    texts = [(d / "words.yaml") for d in conformance]
-    return {
-        "case_count": sum(len(expand_words(load_words(t))) for t in texts),
-        "word_lines": sum(len(re.findall(r"^\s*- word:", read_text(t), re.M)) for t in texts),
-        "conformance": len(conformance),
-        "languages": groups.count("languages"),
-        "edge_cases": groups.count("edge-cases"),
-        "stress": len(stress),
-        "witnesses": sum(1 for d in conformance + stress if (d / "fieldworks").is_dir()),
-        "stress_witnesses": sum(1 for d in stress if (d / "fieldworks").is_dir()),
-        "stress_without_witness": sum(1 for d in stress if not (d / "fieldworks").is_dir()),
-        "stress_witness_names": name_list(sorted(d.name for d in stress if (d / "fieldworks").is_dir())),
-        "stress_witness_verb": "has a" if sum(1 for d in stress if (d / "fieldworks").is_dir()) == 1 else "have a",
-        "stress_witness_word": (NUMBER_WORDS[n] if (n := sum(1 for d in stress if (d / "fieldworks").is_dir())) < len(NUMBER_WORDS) else str(n)),
-        "xample_conformance": len(cg.xample_subset(conformance, root)),
-        "xample_stress": len(cg.xample_subset(stress, root)),
-    }
+# Hand-maintained prose files no longer hardcode suite counts (all live counts live in generated docs/grammars.md).
+COUNT_SITES = ()
 
 
 def apply_sites(path: str, text: str, vals: dict, sites=COUNT_SITES) -> tuple:
@@ -103,14 +44,8 @@ def computed(root: Path = ROOT) -> dict:
     import features
     import gen_grammars_md
 
-    vals = values(root)
     texts = {}
-    for path in {p for p, _, _ in COUNT_SITES}:
-        texts[path] = (root / path).read_text(encoding="utf-8")
     problems = []
-    for path in list(texts):
-        texts[path], found = apply_sites(path, texts[path], vals)
-        problems += found
     texts[gen_grammars_md.PAGE] = gen_grammars_md.render(root)
     cell_texts, cell_problems = cell_readmes.computed(root)
     texts.update(cell_texts)
@@ -152,8 +87,6 @@ def write(root: Path = ROOT) -> list:
         if not target.is_file() or target.read_text(encoding="utf-8") != new:
             target.write_text(new, encoding="utf-8", newline="\n")
             changed.append(path)
-    for problem in problems:
-        print(problem)
     return changed
 
 

@@ -200,7 +200,7 @@ A test case may carry a `fieldworks/` directory holding the LibLCM project backi
 - `fieldworks/WritingSystemStore/*.ldml`: `WritingSystemStore/` holds only `.ldml` files, kept minimal (only top-level `identity`, `layout`, `characters`, `delimiters`, `collations`, `special`; ≤ 64 KiB; shared `generation` date so identical files stay byte-identical; strip CLDR locale data).
 - `fieldworks/phonology-mutations.yaml`: `version: 1` manifest of scripted phoneme-inventory counterfactuals.
 
-Suite checks never open `.fwdata` (optional `tools/hc-project/` projects witnesses with vendored `HCLoader`; see [docs/projecting-witnesses-on-linux.md](docs/projecting-witnesses-on-linux.md)). `scripts/check_fwdata.py` validates directory structure, hashes, and metadata; `scripts/privacy_lint.py` rejects usernames, emails, and local paths in tracked files (stage new files with `git add` before running `suite.py check`).
+Suite checks never open `.fwdata` (optional `tools/hc-project/` projects witnesses with vendored `HCLoader`; see [tools/hc-project/README.md](tools/hc-project/README.md)). `scripts/check_fwdata.py` validates directory structure, hashes, and metadata; `scripts/privacy_lint.py` rejects usernames, emails, and local paths in tracked files (stage new files with `git add` before running `suite.py check`).
 
 Consumers must verify `phonology-mutations.yaml`'s `base_sha256` against the SHA-256 of `fieldworks/project.fwdata` before trusting the manifest.
 
