@@ -1,6 +1,6 @@
 # The repo commits authored files only; no-parse words may be generated
 
-Status: accepted (owner, 2026-11-27); amended by [ADR 0014](0014-declined-rules.md), which commits two derived files, `declined-rules.tsv` and `declined-shapes.tsv`; the feature page `docs/features.md` is committed too, so that a reader finds it in the repository and on GitHub Pages
+Status: accepted (owner, 2026-11-27); amended by [ADR 0014](0014-declined-rules.md), which commits two derived files, `declined-rules.tsv` and `declined-shapes.tsv`; the feature page `docs/features.md` is committed too, so that a reader finds it in the repository and on the public-grammars site
 
 ## Context
 
