@@ -87,7 +87,7 @@ A pinned user of the suite, such as PanGloss or Machine.
 A real FieldWorks project stored with a test case as evidence that FieldWorks can produce its grammar.
 
 **FieldWorks-producible**:
-A grammar a real FieldWorks project can produce through the loader.
+A grammar a linguist can author in the FieldWorks application editors and produce through `HCLoader.cs`.
 
 **Adapter**:
 A program that runs an engine over a test case's words and reports its analyses in the suite's exchange format.

@@ -964,22 +964,6 @@ exceptions:
     affects: engine
     reason: "Cell sites (letters X→H, a→d, b→f, i→g, k→j, n→l, p→m, t→o here, so the signatures below spell them so; in the source spelling the word is kana for roots kaniia and kania). The reference (C#, #655 included) misses the reading of root kaniia: prDelI (i -> 0 / n _ V, iterative) deletes the first i of kaniia and then the second, which now follows n, so the grammar generates kana from R6 (kaniia) and from R7 (kania). Generation (tools/generation-truth, built against reference 33ff58e8) gives exactly the intended readings and its round trip at DelReapps 0 reports MISSING for R6, while at DelReapps 1 both are found. The row has no variant, so it states the default run (DelReapps 0). The round trip at DelReapps 2 and 3 did not finish in 9 minutes (generation lists both readings; the analysis half never returned), so the row claims nothing for those settings. With machine PR 655 (40b18a60) reverted the default run finds both. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "R6_sites|jdld; R7_sites|jdld"
-  - case: edge-cases/nullable-copy-partition-ltr
-    word: "kkb"
-    kind: reference-defect
-    ref: "sillsdev/machine#749"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse, but it generates the word: tools/generation-truth built against f444ec0d (`--words kkb --roundtrip --del-reapps 0`) lists `kkb ROOT_reject+SUFFIX_reject|kkb` and reports it MISSING at DelReapps 0 (root mk, first part m, second part k gives mkmkb, and the nasal deletion gives kkb). RemoveDuplicates compares only the segments that are not optional and drops a stem that is not a duplicate (sillsdev/machine#749). With only that comparison changed in a scratch build of f444ec0d, kkb gets `intended`. Control: the same grammar with the root spelled km (nasal last) parses kkb. The row states the default run (DelReapps 0); DelReapps 1 to 3 did not finish in 5 minutes (f7103601), so the row claims nothing for them."
-    intended: "ROOT_reject+SUFFIX_reject|kkb"
-  - case: edge-cases/nullable-copy-partition-rtl
-    word: "kkb"
-    kind: reference-defect
-    ref: "sillsdev/machine#749"
-    ref_type: issue
-    affects: engine
-    reason: "The reference gives no parse, but it generates the word: tools/generation-truth built against f444ec0d (`--words kkb --roundtrip --del-reapps 0`) lists `kkb ROOT_reject+SUFFIX_reject|kkb` and reports it MISSING at DelReapps 0 (root mk, first part m, second part k gives mkmkb, and the nasal deletion gives kkb). RemoveDuplicates compares only the segments that are not optional and drops a stem that is not a duplicate (sillsdev/machine#749). With only that comparison changed in a scratch build of f444ec0d, kkb gets `intended`. Control: the same grammar with the root spelled km (nasal last) parses kkb. The row states the default run (DelReapps 0); DelReapps 1 to 3 did not finish in 5 minutes (f7103601), so the row claims nothing for them."
-    intended: "ROOT_reject+SUFFIX_reject|kkb"
   - case: edge-cases/class-deletion-reinsertion-strrep
     word: "ddeddd"
     kind: reference-defect
@@ -1028,22 +1012,6 @@ exceptions:
     affects: engine
     reason: "The reference (14dbef92) misses the root παττ, both alone and with the infix τ, where two or three τ were deleted at one place. Generation (tools/generation-truth, built against 14dbef92, run with --max-roots 1 --max-affixes 1 --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports PATT_inf and PATT_inf+INFT_inf MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build; it counts routes (ADR 0006). Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
     intended: "PATT_inf+INFT_inf|πα+?+?; PATT_inf|πα; PAT_inf|πα; PA_inf|πα"
-  - case: edge-cases/convergent-deletion-optional-reduplication
-    word: "ⵜ"
-    kind: reference-defect
-    ref: "sillsdev/machine#679"
-    ref_type: issue
-    affects: engine
-    reason: "Cell copy. The reference (f444ec0d) misses the roots TTT, bare and with the suffix: the suffix copies ⵜⵜⵜ to ⵜⵜⵜⵜ and every ⵜ after a ⵜ deletes, so both surface as ⵜ, and analysis at DelReapps 0 does not restore enough of them. Generation (tools/generation-truth, built against f444ec0d, run with --max-roots 1 --max-affixes 1 --words and --roundtrip on this grammar) gives exactly the intended readings and reports TTT and AFF+TTT MISSING at DelReapps 0 and none at 1, 2 and 3. The row states the default run (DelReapps 0); this test case has no variants. `intended` is the synthesis' readings, derived and not observed on a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
-    intended: "AFF_copy+TTT_copy|ⵜ; TTT_copy|ⵜ; TT_copy|ⵜ; T_copy|ⵜ"
-  - case: edge-cases/convergent-deletion-optional-reduplication
-    word: "ⱅ"
-    kind: reference-defect
-    ref: "sillsdev/machine#679"
-    ref_type: issue
-    affects: engine
-    reason: "Cell pair (sillsdev/PanGloss#1732). The reference (f444ec0d) misses the root TTP with either suffix: the root surfaces as ⱅ and the suffixes copy ⱅⱅⱂ to ⱅⱅⱅⱂ, where every ⱅ after a ⱅ and the final ⱂ delete, and analysis at DelReapps 0 does not restore enough of them. Generation (tools/generation-truth, built against f444ec0d, run with --max-roots 1 --max-affixes 1 --words and --roundtrip on the cell's grammar alone) gives exactly the intended readings and reports AFFB+TTP and AFFU+TTP MISSING at DelReapps 0. The row states the default run (DelReapps 0); this test case has no variants. Run by hand on the cell's grammar at DelReapps 1, 2 and 3, the reference gives exactly the intended readings. `intended` is the synthesis' readings, derived and not observed on a fixed build. Owner ruling: https://github.com/sillsdev/machine/issues/679#issuecomment-7529456017"
-    intended: "AFFB_pair+TTP_pair|ⱅ; AFFU_pair+TTP_pair|ⱅ; TTP_pair|ⱅ"
   - case: edge-cases/deletion-cells-affix
     kind: pending-upstream
     ref: "sillsdev/machine#670"

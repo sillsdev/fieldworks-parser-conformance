@@ -2,6 +2,8 @@
 
 Test cases of one family (the grammars are the same shape and differ in one parameter each), folded into one grammar. This test case holds all 4 as cells, so it keeps the id of its first member; the other members' ids are in `docs/renames.tsv`.
 
+> **Pruned under amended ADR 0004 (2026-12-29):** The `mruleTruncOptIns_<cell>` rule (`OptionalSegmentSequence(0,1)` on `<Segment segment="charS_<cell>"/>`, unreachable from `AffixRuleFormulaControl.cs:115-124`) and its dependent words (`gau`, `hdh`, `om`, `vrzrwrw`, `vpx`, `vp`) were removed from all 4 cells. The 18 surviving words and all remaining rules (`mruleTruncTrail_<cell>`, `mruleTruncLead_<cell>`, `mrU_copy-u`, `mrulePrefixX_subsumption`) are unchanged and match `hc-conformance` at `reference.commit` (`f444ec0d`).
+
 ## Cells
 
 Each former test case is one **cell**: its own segments, natural classes, rules, entries and words, so cells cannot interact. Cell 1 keeps its letters; every later cell spells its segments with letters no other cell uses. Every grammar id, morpheme id and rule id in a cell ends in `_<cell>`, so a signature or a rule trace names its cell. Each word's `note` starts with `[cell <name>]`, and each word keeps its own behaviour label.

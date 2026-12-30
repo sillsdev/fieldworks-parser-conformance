@@ -290,3 +290,24 @@ Claims in the deleted test cases' notes that do not hold at FieldWorks `620cd990
   Row 12 is a shape the suite avoids; it is not a reason any test case was deleted.
 * `edge-cases/metathesis-comparison-crash` stays out, but the switch order is an editor guarantee
   (`MetaRuleFormulaControl.GetNextCell`), not a LibLCM data-model one.
+
+## Retired under amended ADR 0004: FieldWorks editor-unreachable shapes (2026-12-29)
+
+On 2026-12-29 the owner amended [ADR 0004](adr/0004-scope-fieldworks-producible-only.md) to require representability in **both** the
+FieldWorks application editors and `.fwdata` / `HCLoader.cs`. A check of real-language projects (0/5 `motif-sample-grammars` `.fwdata`
+projects) found neither shape in use, and `scripts/check_editor_shapes.py` (wired into `scripts/suite.py check`) now blocks both.
+Rows 5 and 38 of [fieldworks-cannot-say.md](fieldworks-cannot-say.md) record the constraints.
+
+### Retired test cases (4)
+
+| Test case | Construct (row in fieldworks-cannot-say.md) | What it tested |
+|---|---|---|
+| `edge-cases/affix-optional-parts-late-mismatch` | 38: 4-column `MoAffixProcess` subrules with three `OptionalSegmentSequence(0,1)` `<Segment>` columns | late mismatch after optional parts and matching only by skipping optional parts (`PanGloss#585`, `machine#662`) |
+| `edge-cases/nullable-copy-partition-ltr` | 38: 2-column `MoAffixProcess` subrules with `OptionalSegmentSequence(0,2)` / `(0,1)` columns copied twice | repeated copy of a nullable part with left-to-right nasal deletion (`machine#749`) |
+| `edge-cases/nullable-copy-partition-rtl` | 38: as above, with right-to-left nasal deletion | right-to-left twin of `nullable-copy-partition-ltr` (`machine#749`) |
+| `edge-cases/fw-metathesis-switch-indices-inverted` | 5: `MetathesisRule` with `leftSwitch` naming the earlier node (`MetaRuleFormulaControl.cs:212-222`) | inverted switch-index twin of `fw-metathesis-switch-indices` (`machine#471`) |
+
+### Pruned test cases (2)
+
+* `edge-cases/convergent-deletion-optional-reduplication`: pruned cells `copy` (`aff_copy`: `OptionalSegmentSequence(1,-1)` on `SegmentNaturalClass` `ncT_copy`) and `pair` (`affU_pair`: `OptionalSegmentSequence(1,-1)` on `<Segment>` `t_pair` / `p_pair`). Their two `status.yaml` rows (`ⵜ`, `ⱅ`) and the `dead-rules-allowed.tsv` row for `aff_copy` were removed with them. The other 14 cells (including their 6 `status.yaml` rows) remain intact and editor-producible.
+* `edge-cases/truncate-morphotactic-copy-u`: pruned `mruleTruncOptIns_<cell>` (`OptionalSegmentSequence(0,1)` on `<Segment segment="charS_<cell>"/>`) and its 6 dependent words (`gau`, `hdh`, `om`, `vrzrwrw`, `vpx`, `vp`) across all 4 cells (`copy-u`, `subsumption`, `identity`, `tm`). The case directory stays live (keeping `ConformanceFixtureGateTests.EveryFixtureContributesAtLeastOneCoverageRow` green against `f444ec0d`), with all 18 surviving words and remaining rules (`mruleTruncTrail_<cell>`, `mruleTruncLead_<cell>`, `mrU_copy-u`, `mrulePrefixX_subsumption`) intact.
