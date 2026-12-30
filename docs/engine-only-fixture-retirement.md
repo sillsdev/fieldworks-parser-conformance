@@ -4,8 +4,9 @@
 produce, that is, test cases a real project can produce. A test case that needs a construct
 `HCLoader.cs` (FieldWorks `ParserCore`) cannot emit tests the engine against input FieldWorks never
 sends, so it cannot catch a regression a FieldWorks user would see. Such a test case is converted
-to a producible grammar when that preserves its purpose, and deleted when it does not.
-`ConformanceFixtureGateTests.EveryFixtureIsMarkedFieldWorksProducible` enforces the rule.
+to a producible grammar when that preserves its purpose, and deleted when it does not. There is no
+`fieldworks_producible` flag; `FieldWorksProducibleShapeTests` (in `sillsdev/machine`) and
+`scripts/check_editor_shapes.py` enforce the rule.
 
 Refined by [ADR 0001](adr/0001-aspirational-upstream-fixtures.md): a construct FieldWorks cannot write today is
 allowed once an upstream issue or PR exists to make it writable.
@@ -18,7 +19,7 @@ The construct numbers used below are that section's row numbers.
 ## Result
 
 27 test cases were deleted. Four were later restored as producible grammars, so 23 stay deleted
-(see "Restored" below). Five more test cases were deleted afterwards (see "Deleted"); three of those five were restored as aspirational (see "Restored as aspirational"), so 25 stay deleted. The counts below date from the first retirement, when 133 test cases remained (6 `languages/`, 127 `edge-cases/`), every one
+(see "Restored" below). Five more test cases were deleted afterwards (see "Deleted"); three of those five were restored as pending upstream (see "Restored as aspirational"), so 25 stayed deleted until 4 more were retired on 2026-12-29 under amended ADR 0004 (see the last section), bringing the total to 29. The counts below date from the first retirement, when 133 test cases remained (6 `languages/`, 127 `edge-cases/`), every one
 is producible; two of them, `edge-cases/compound-max-applications` and
 `edge-cases/final-template-partial-trace`, are new. The suite holds more now, and its count changes with every test case; the current count comes from the generated manifest
 (`python3 scripts/suite.py generate`), not from this page.

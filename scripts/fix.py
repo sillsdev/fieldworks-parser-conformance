@@ -1,7 +1,7 @@
 """`suite.py fix`: regenerate every derived number and table the docs repeat, so none can go stale.
 
 What it rewrites (each is a pure function of the tree, so running it twice changes nothing):
-  - the witness sentences of docs/witnesses.md, docs/README.md and stress/README.md (count and the names of the stress witnesses);
+  - the witness sentences of docs/witnesses.md, docs/README.md and stress/README.md (count and stress witness names where listed);
   - the counts of test cases, languages, edge cases, stress grammars, witnesses and XAmple-subset grammars that
     README.md, docs/README.md, docs/grammars.md and stress/README.md state (see COUNT_SITES);
   - the tier table of docs/grammars.md (scripts/tiers.py);
@@ -30,15 +30,17 @@ STUB_HEADING = "## New test cases (move each bullet to its group and say what it
 COUNT_SITES = (
     ("README.md", r"\*\*(\d+) conformance grammars\*\* \((\d+) languages, (\d+) edge cases\) · \*\*(\d+) stress grammars\*\* · \*\*(\d+) FieldWorks witnesses\*\*",
      ("conformance", "languages", "edge_cases", "stress", "witnesses")),
-    ("docs/what-it-is.md", r"today that is \*\*(\d+) test cases — (\d+) under\n`languages/`, (\d+) under `edge-cases/` — holding (\d+) words in total\*\*",
+    ("README.md", r"^\|\s*XAmple\s*\|[^|\n]*?the (\d+) conformance and (\d+) stress grammars",
+     ("xample_conformance", "xample_stress")),
+    ("docs/what-it-is.md", r"Today the conformance manifest lists (\d+) test cases \((\d+) in `languages/`, (\d+) in `edge-cases/`\) with (\d+) words",
      ("conformance", "languages", "edge_cases", "case_count")),
-    ("docs/what-it-is.md", r"YAML is different \((\d+)\) because", ("word_lines",)),
+    ("docs/what-it-is.md", r"That exceeds the (\d+) `- word:` lines", ("word_lines",)),
     ("docs/grammars.md", r"^The list has (\d+) test cases: (\d+) languages and (\d+) edge cases\.", ("conformance", "languages", "edge_cases")),
     ("docs/grammars.md", r"^All (\d+) conformance and (\d+) stress grammars are Hermit Crab grammars", ("conformance", "stress")),
     ("docs/grammars.md", r"\*\*(\d+) conformance grammars and (\d+) stress grammars\*\*", ("xample_conformance", "xample_stress")),
     ("docs/grammars.md", r"^The (\d+) grammars under `stress/`", ("stress",)),
     ("docs/grammars.md", r"grammars a FieldWorks project can produce\. All (\d+) are claims", ("stress",)),
-    ("docs/README.md", r"^\| \[\.\./stress/README\.md\]\(\.\./stress/README\.md\) \| the (\d+) stress grammars", ("stress",)),
+    ("docs/README.md", r"^\| \[\.\./stress/README\.md\]\(\.\./stress/README\.md\) \| Active \| the (\d+) stress grammars", ("stress",)),
     ("docs/README.md", r"^stress/\s+(\d+) timing", ("stress",)),
     ("docs/README.md", r"^The (\d+) timing grammars in `stress/`", ("stress",)),
     ("stress/README.md", r"^These (\d+) grammars are for timing", ("stress",)),
@@ -47,7 +49,7 @@ COUNT_SITES = (
     # The witness sentences below were hand-edited (issue #179): the counts and the name lists come from the tree.
     ("docs/witnesses.md", r"(?s)only the (\d+) test cases that carry one are certified \((\w+) of them, (.*?), are stress test cases; the other (\d+) stress test cases have none\)",
      ("witnesses", "stress_witness_word", "stress_witness_names", "stress_without_witness")),
-    ("docs/README.md", r"^Only (.*?) of the (\d+) have a FieldWorks witness so far", ("stress_witness_names", "stress")),
+    ("docs/README.md", r"^(\d+) of the (\d+) stress grammars have a FieldWorks witness so far", ("stress_witnesses", "stress")),
     ("stress/README.md", r"^All \d+ test cases are claims read from the loader, except (.*?), which carry witnesses\.", ("stress_witness_names",)),
     ("stress/README.md", r"so those (\w+) are certified, except that", ("stress_witness_word",)),
     ("stress/README.md", r"; the other (\d+) are not\.", ("stress_without_witness",)),

@@ -11,8 +11,8 @@ The XAmple subset is every grammar with no phonological features and no phonolog
 grammar.xml: no SymbolicFeature or ComplexFeature under PhonologicalFeatureSystem, no SegmentDefinition with a
 FeatureValue, and no PhonologicalRule or MetathesisRule. The "Which engines run which grammars" section of
 docs/grammars.md must list exactly that set (marking those whose words.yaml has a `morpher:` block), every
-`[XAmple]` tag on a fixture line must agree, and the XAmple, Hermit Crab and PanGloss rows of the README table
-must carry the right counts.
+`[XAmple]` tag on a fixture line must agree, and the XAmple row of the README table must carry the right
+counts (Hermit Crab and PanGloss say "the whole suite" / "the same test cases").
 """
 import re
 import sys
@@ -113,7 +113,7 @@ def xample_subset(directories: list, root: Path = ROOT) -> dict:
     return subset
 
 
-def check_xample(text: str, problems: list) -> None:
+def check_xample(text: str, problems: list) -> tuple:
     conformance = xample_subset(fixture_dirs())
     stress = xample_subset(fixture_dirs(groups=(STRESS_GROUP,)))
     expected = {**conformance, **stress}
@@ -145,16 +145,18 @@ def check_xample(text: str, problems: list) -> None:
         problems.append(f"fixture line for {name} lacks the {XAMPLE_TAG} tag")
     for name in sorted(tagged - set(expected)):
         problems.append(f"fixture line for {name} carries {XAMPLE_TAG} but it has phonological features or rules")
+    return len(conformance), len(stress)
 
 
 NUMBERS_LINE = re.compile(
     r"\*\*(\d+) conformance grammars\*\* \((\d+) languages, (\d+) edge cases\)"
     r".*?\*\*(\d+) stress grammars\*\*.*?\*\*(\d+) FieldWorks witnesses\*\*"
 )
+XAMPLE_README_ROW = re.compile(r"^\|\s*XAmple\s*\|[^|\n]*?the (\d+) conformance and (\d+) stress grammars", re.M)
 
 
-def check_readme_numbers(problems: list) -> None:
-    """The numbers line of the root README must match the disk."""
+def check_readme_numbers(problems: list, xample_counts: tuple = None) -> None:
+    """The numbers line and XAmple row of the root README must match the disk."""
     conformance = fixture_dirs()
     groups = [fixture_id(d).split("/")[0] for d in conformance]
     stress = fixture_dirs(groups=(STRESS_GROUP,))
@@ -165,19 +167,31 @@ def check_readme_numbers(problems: list) -> None:
         len(stress),
         sum(1 for d in conformance + stress if (d / "fieldworks").is_dir()),
     )
-    line = NUMBERS_LINE.search((ROOT / "README.md").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    line = NUMBERS_LINE.search(readme)
     if not line:
         problems.append(
             "README.md needs a numbers line: '**N conformance grammars** (N languages, N edge cases) "
             "· **N stress grammars** · **N FieldWorks witnesses**'"
         )
-        return
-    said = tuple(int(n) for n in line.groups())
-    if said != actual:
-        labels = ("conformance grammars", "languages", "edge cases", "stress grammars", "FieldWorks witnesses")
-        for label, s, a in zip(labels, said, actual):
-            if s != a:
-                problems.append(f"README.md numbers line says {s} {label}; the disk has {a}")
+    else:
+        said = tuple(int(n) for n in line.groups())
+        if said != actual:
+            labels = ("conformance grammars", "languages", "edge cases", "stress grammars", "FieldWorks witnesses")
+            for label, s, a in zip(labels, said, actual):
+                if s != a:
+                    problems.append(f"README.md numbers line says {s} {label}; the disk has {a}")
+    if xample_counts is not None:
+        row = XAMPLE_README_ROW.search(readme)
+        if not row:
+            problems.append(
+                f"README.md XAmple row must say 'the {xample_counts[0]} conformance and {xample_counts[1]} stress grammars'"
+            )
+        elif (int(row.group(1)), int(row.group(2))) != xample_counts:
+            problems.append(
+                f"README.md XAmple row says {row.group(1)} conformance and {row.group(2)} stress grammars; "
+                f"the disk has {xample_counts[0]} and {xample_counts[1]}"
+            )
 
 
 def check_tiers(text: str, problems: list) -> None:
@@ -199,8 +213,8 @@ def main() -> int:
     compare("docs/grammars.md", listed, on_disk, problems)
     stress = check_stress(text, problems)
     check_tiers(text, problems)
-    check_xample(text, problems)
-    check_readme_numbers(problems)
+    xample_counts = check_xample(text, problems)
+    check_readme_numbers(problems, xample_counts)
     for problem in problems:
         print(problem)
     print(

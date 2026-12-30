@@ -38,10 +38,14 @@ A conforming engine adapter is a single executable command:
   only relies on it for its own optional resume behavior, never as a correctness requirement.
 
 This is exactly what `hc-rs batch <grammar.xml> <words.txt> <output.tsv>` already does, so the Rust
-port is adapter-conformant today with zero wrapper code. See section 7 for the one C#-specific
-wrinkle, and **section 8 before implementing an engine from scratch**: `grammar.xml` alone
-under-specifies the ground truth, because several `Morpher` host-configuration values that are not
-part of the grammar file were baked into every test case's `expected.tsv`.
+port is adapter-conformant today with zero wrapper code. The repository itself stores no checked-in
+`words.txt` or `expected.tsv` files: each test case's authored ground truth lives in **`words.yaml`**
+(including `generated_no_parse` rules, section 13; `variants`, section 8; and `guess: true` parses,
+section 3), and the harness materializes an ephemeral `<words.txt>` (and, if it diffs TSV files, an
+expected TSV) from `words.yaml` for each run. See section 7 for the one C#-specific wrinkle, and
+**section 8 before implementing an engine from scratch**: `grammar.xml` alone under-specifies the
+ground truth, because several `Morpher` host-configuration values that are not part of the grammar
+file apply to every test case's expected parses in `words.yaml`.
 
 ## 2. The output format: a 5-column TSV
 
@@ -87,11 +91,11 @@ shape, so `STARTED` lines are silently ignored wherever they appear.
 ### The crash convention: `expect_crash`
 
 A handful of test cases (e.g. `edge-cases/simultaneous-epenthesis-cascade`, whose reference run
-hit an infinite-loop detector mid-word) pin a **crash** as their ground truth, not a signature. Such
-a test case's `expected.tsv` contains only a `STARTED` sentinel line for the word that crashed the
-reference — there is no real result row, because the reference itself died first — and its test case
-metadata (`words.yaml` front matter) carries `expect_crash: true` to make that explicit rather than
-leaving the harness to infer it from an empty `expected.tsv`.
+hit an infinite-loop detector mid-word) pin a **crash** as their ground truth, not a signature. In
+the reference batch output, such a crash leaves only a `STARTED` sentinel line for the word that
+crashed the reference (no real result row, because the reference itself died first). In the
+repository, the test case records this explicitly in `words.yaml` front matter as
+`expect_crash: true`, rather than leaving the harness to infer it from an empty materialized output.
 
 The harness's contract for an `expect_crash` test case:
 
@@ -107,7 +111,7 @@ The harness's contract for an `expect_crash` test case:
   timeout, or an adapter exiting 0 without producing its output file) is never treated as a crash
   match, `expect_crash` or not — it is always a plain failure/error.
 
-Because a crash aborts a test case's whole word loop, crash test cases should keep `words.txt` to a
+Because a crash aborts a test case's whole word loop, crash test cases should keep `words.yaml` to a
 single word: there is nothing after the crash for the harness to compare, so additional words would
 never actually be exercised.
 
@@ -151,7 +155,7 @@ For a word that parses, each distinct result contributes one signature entry:
 
 This is a direct transcription of the reference's signature builder (`BuildSignature` in its batch command); an adapter for a new engine
 reproduces this string exactly, using that engine's own morpheme IDs and its own surface-shape
-rendering, for its output to be diffable against `expected.tsv`.
+rendering, for its output to be diffable against the expected signatures derived from `words.yaml`.
 
 **Morpheme ID / gloss naming discipline**: because the signature format compares morpheme names
 literally, any engine whose grammar representation assigns different IDs to the same morphemes
@@ -187,8 +191,10 @@ comparison.
 
 ## 4. Comparison semantics (what "pass" means)
 
-The harness diffs an adapter's `<output.tsv>` against a test case's checked-in `expected.tsv` using
-these rules:
+The harness diffs an adapter's `<output.tsv>` against the expected rows materialized from a test
+case's `words.yaml` (expanding `generated_no_parse` rules per section 13, running any named
+`variants` separately per section 8, and omitting `guess: true` rows when `GuessRoots` is absent
+in legacy adapter mode per section 3), using these rules:
 
 1. Only the `word`, `status`, and `signature` columns are compared. **`idx` and `ms` are ignored**
    (row identity is keyed by `word`, not `idx`, so an adapter is free to reorder rows; `ms` is pure
@@ -197,9 +203,9 @@ these rules:
    particular, any `STARTED` sentinel line) is skipped entirely before comparison.
 3. A signature is parsed into its `;`-separated set of `morph-chain|shape` entries and compared as a
    **multiset** — reordering the entries within a signature string is not a failure (the algorithm
-   already sorts them, but a hand-edited or alternate-engine `expected.tsv` reordering is tolerated
-   defensively), but a genuine difference in the entries themselves, or in how many times a given
-   entry appears, **is** a failure.
+   already sorts them, but a differently-ordered expected signature is tolerated defensively), but a
+   genuine difference in the entries themselves, or in how many times a given entry appears, **is**
+   a failure.
    Within an entry's shape, the members of each bracketed class `[...]` (and `[^...]`) are compared as a
    **set**, so `|b[ae]t` equals `|b[ea]t`. HermitCrab renders class members in character-definition-table
    insertion order, and FieldWorks fills that table from an unordered collection, so the order carries no
@@ -242,13 +248,14 @@ name.
 
 The adapter contract's first positional argument is *the engine's grammar input for the test case*,
 not necessarily `grammar.xml` itself. `grammar.xml` (`HermitCrabInput` XML) is the default and
-reference representation — every test case ships one, and it's what the C# reference used to generate
-`expected.tsv`. An engine that cannot consume that XML directly (XAmple's case: it consumes
-AMPLE-style control/dictionary files) names an alternate, per-fixture grammar file or directory in
+reference representation — every test case ships one, and it's what the C# reference used to produce
+the expected parses in `words.yaml`. An engine that cannot consume that XML directly (XAmple's case: it consumes
+AMPLE-style control/dictionary files) names an alternate, per-test-case grammar file or directory in
 its own registration (e.g. a `grammar.xample/` directory living alongside `grammar.xml` in the
 test case, anticipating a future XAmple adapter).
-`words.txt` and `expected.tsv` are always shared across every engine tested against a test case: one
-word list, one ground truth, regardless of how many different grammar representations exist for it.
+`words.yaml` (and the ephemeral `words.txt` / expected TSV materialized from it) is always shared
+across every engine tested against a test case: one word list, one ground truth, regardless of how
+many different grammar representations exist for it.
 
 ## 7. Aside: the reference's own command-line tool needs a wrapper to conform
 
@@ -262,10 +269,10 @@ subcommand, and its `batch` subcommand only takes 2 positional arguments
 hc.dll -i grammar.xml -s script.txt
 ```
 
-where `script.txt` contains one line: `batch words.txt expected.tsv` (paths relative to the test case
-directory the tool is run from). This is a real, working invocation shape — every test case's
-`expected.tsv` in this suite was generated exactly this way — it is just not literally section 1's
-single 3-positional-arg command.
+where `script.txt` contains one line: `batch words.txt output.tsv` (paths to the materialized word
+list and output file relative to the directory the tool is run from). This is a real, working
+invocation shape — the reference's batch output matches this format — it is just not literally
+section 1's single 3-positional-arg command.
 
 Two consequences:
 
@@ -286,13 +293,13 @@ repository.
 `grammar.xml` fully determines a grammar's rules, but it does not determine every input to the
 parse. The reference's `Morpher` class has several settable
 properties that change which analyses are found for the **same** grammar and word, and every one of
-this suite's `expected.tsv` files was generated with `Morpher` left at its plain constructor
+this suite's `words.yaml` expected results was generated with `Morpher` left at its plain constructor
 defaults **unless the test case's `words.yaml` declares a `morpher:` block** (see "Overriding a default
 per test case" at the end of this section): both the batch command's host (`HCContext.Compile`)
 and the harness's self-check runner
 construct `new Morpher(traceManager, language)` and never assign any of the properties below. A
 formalism-correct reimplementation that happens to pick different values for these will diverge from
-`expected.tsv` on test cases that exercise them, with nothing in `grammar.xml` to explain why. These
+`words.yaml` on test cases that exercise them, with nothing in `grammar.xml` to explain why. These
 defaults are pinned executably against the constructor by a unit test in sillsdev/machine
 (`Constructor_DefaultsMatchDocumentedProtocolDefaults`).
 
@@ -300,26 +307,26 @@ defaults are pinned executably against the constructor by a unit test in sillsde
   rule refuses to unapply further, so no candidate with more stems is ever produced. **Observable
   difference:** a grammar whose compounding rule can in principle chain three or more stems will only
   ever be analyzed as a compound of at most `MaxStemCount` stems under the reference; a
-  reimplementation using a higher value will find compound analyses of words this suite's
-  `expected.tsv` shows as unparsed or as parsed with fewer stems, and a lower value will miss
-  compound analyses this suite's `expected.tsv` shows as found.
+  reimplementation using a higher value will find compound analyses of words `words.yaml`
+  shows as unparsed or as parsed with fewer stems, and a lower value will miss
+  compound analyses `words.yaml` shows as found.
 - **`DeletionReapplications` — default `0`.** Consumed in the reference's `AnalysisRewriteRule.Apply`
   (its deletion case): a deletion phonological rule always unapplies (recovers a deleted segment) once; it is then
   permitted to reapply and recover an additional consecutive deletion up to `DeletionReapplications`
   more times before the loop stops. At the default `0`, exactly one deletion is ever recovered per
   rule invocation — a surface form that resulted from **two or more** consecutive applications of the
   same deletion rule cannot have all of them undone, so the fully-restored underlying form is never
-  reached and that analysis is absent from `expected.tsv`. **Observable difference:** raising this
+  reached and that analysis is absent from `words.yaml`. **Observable difference:** raising this
   value changes the analysis *candidate set itself* (not just performance) — it can surface additional
   valid analyses for words with multiple consecutive deletion sites that the default value's
-  `expected.tsv` shows as not found, or as found via a different (shorter-recovery) analysis path.
+  `words.yaml` shows as not found, or as found via a different (shorter-recovery) analysis path.
 - **`MaxAlternatives` — default `0`, meaning unlimited.** Every guard on this value
   (`AnalysisStratumRule.Apply`, `RuleCascade`, `RuleBatch`) is written as `value > 0 && count >
   value`, so `0` disables the check entirely rather than meaning "zero alternatives." When set to a
   positive number and exceeded, the analyzer throws `MaxAlternativesExceededException` — and nothing between there and
   `Morpher.ParseWord`/`AnalyzeWord` catches it, so it propagates out of the call entirely; there is no
   code path that turns an exceeded limit into a truncated-but-usable result. **Observable
-  difference:** since every test case was generated with this disabled, `expected.tsv` never reflects a
+  difference:** since every test case was generated with this disabled, `words.yaml` never reflects a
   truncated search — a reimplementation must not impose an undocumented alternative cap of its own
   (even one intended purely as a runaway guard) without expecting to diverge on any test case whose
   search happens to exceed it, and must not silently truncate where the reference would have
@@ -336,7 +343,7 @@ defaults are pinned executably against the constructor by a unit test in sillsde
   participating in analysis/synthesis at all (checked in, e.g., `Morpher.LexicalLookup` and in each
   compiled rule's `Apply`, such as `AnalysisCompoundingRule.Apply` and `AnalysisRewriteRule.Apply`
   above). Neither the batch command / `HCContext` nor the harness's self-check runner ever installs a
-  narrower predicate, so every test case's `expected.tsv` was generated with **every** lexical entry and
+  narrower predicate, so every test case's `words.yaml` was generated with **every** lexical entry and
   **every** rule in `grammar.xml` eligible to participate — a reimplementation must not implement any
   equivalent of a partial-grammar or partial-lexicon mode (even for performance or scoping reasons)
   without expecting to diverge, since there is no signal in `grammar.xml` itself that any entry or
@@ -416,7 +423,7 @@ by itself about whether any real project could have produced that `grammar.xml`.
 never author `HermitCrabInput` XML directly — their grammars come out of `HCLoader.cs`
 (`Src/LexText/ParserCore/HCLoader.cs` in the FieldWorks repository), which builds a `Language`
 straight from a LibLCM project and has a materially narrower reach than the DTD or the engine it
-feeds. A test case can therefore be a fully conformant, oracle-verified regression test of the engine
+feeds. A test case can therefore be a fully conformant, reference-verified regression test of the engine
 and still describe a grammar shape no FieldWorks user will ever see.
 
 The standard for "producible" is the round trip: a real FieldWorks project, built in FieldWorks, goes through

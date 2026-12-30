@@ -101,9 +101,11 @@ XAMPLE = ("edge-cases/eb", "stress/edge-cases/sf")  # the grammars with no phono
 
 PAGES = {
     "README.md": "**{conformance} conformance grammars** ({languages} languages, {edge_cases} edge cases) · "
-                 "**{stress} stress grammars** · **{witnesses} FieldWorks witnesses**\n",
-    "docs/what-it-is.md": "today that is **{conformance} test cases — {languages} under\n`languages/`, {edge_cases} under "
-                          "`edge-cases/` — holding {case_count} words in total**\nYAML is different ({word_lines}) because\n",
+                 "**{stress} stress grammars** · **{witnesses} FieldWorks witnesses**\n"
+                 "| XAmple | legacy parser; the {xample_conformance} conformance and {xample_stress} stress grammars |\n",
+    "docs/what-it-is.md": "Today the conformance manifest lists {conformance} test cases ({languages} in `languages/`, "
+                          "{edge_cases} in `edge-cases/`) with {case_count} words\n"
+                          "That exceeds the {word_lines} `- word:` lines\n",
     "docs/grammars.md": "The list has {conformance} test cases: {languages} languages and {edge_cases} edge cases.\n"
                         "All {conformance} conformance and {stress} stress grammars are Hermit Crab grammars\n\n"
                         "## Which engines run which grammars\n\n"
@@ -115,10 +117,10 @@ PAGES = {
                         "## Stress grammars\n\n"
                         "The {stress} grammars under `stress/`\n"
                         "grammars a FieldWorks project can produce. All {stress} are claims\n",
-    "docs/README.md": "| [../stress/README.md](../stress/README.md) | the {stress} stress grammars |\n"
+    "docs/README.md": "| [../stress/README.md](../stress/README.md) | Active | the {stress} stress grammars |\n"
                       "stress/     {stress} timing\n"
                       "The {stress} timing grammars in `stress/`\n"
-                      "Only {stress_witness_names} of the {stress} have a FieldWorks witness so far\n",
+                      "{stress_witnesses} of the {stress} stress grammars have a FieldWorks witness so far\n",
     "stress/README.md": "These {stress} grammars are for timing\n"
                         "All {stress} test cases are claims read from the loader, except {stress_witness_names}, which carry witnesses.\n"
                         "**{stress_witnesses} of {stress} stress test cases carry a FieldWorks witness**\n"
@@ -133,7 +135,7 @@ CURRENT = {path: page.format(**VALUES, words=2, generated=8) for path, page in P
 OUTDATED = {path: page.format(**{**dict.fromkeys(VALUES, 99), "stress_witness_names": "`gone`", "stress_witness_word": "nine"},
                               words=99, generated=99) for path, page in PAGES.items()}
 # The hand-written witness sentences (issue #179), each by a phrase of its document that a rewording would lose.
-REWORDINGS = (("docs/witnesses.md", "test cases that carry one"), ("docs/README.md", "have a FieldWorks witness so far"),
+REWORDINGS = (("docs/witnesses.md", "test cases that carry one"), ("docs/README.md", "stress grammars have a FieldWorks witness so far"),
               ("stress/README.md", "are certified, except that"), ("stress/README.md", "are not."))
 
 

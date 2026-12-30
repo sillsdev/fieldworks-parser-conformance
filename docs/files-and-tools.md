@@ -32,6 +32,12 @@ Editing a test case `README.md`, a file under `docs/`, or `AGENTS.md` changes no
 | `constructs.txt`, `labels.tsv` | a word needs a behaviour no existing label names: add a child line to `labels.tsv` (with the labels you checked it against), or a construct to `constructs.txt` only when no parent fits. Every word must carry a label. |
 | `fieldworks-writable-shapes.tsv` | the loader census changes (see [fieldworks-cannot-say.md](fieldworks-cannot-say.md)). |
 | `fieldworks-witness-refusals.tsv` | a test case has no FieldWorks witness: add a row with the `author` refusal; a case gains a witness: delete its row (`scripts/check_fwdata.py`). |
+| `fieldworks-witness-grammars.tsv` | a witness is authored or regenerated against `grammar.xml`: record the grammar's SHA-256 hash (`scripts/check_fwdata.py`). |
+| `fieldworks-stale-witnesses.tsv` | a pre-existing witness has no row in `fieldworks-witness-grammars.tsv` yet: remove its row once regenerated (`scripts/check_fwdata.py`). |
+| `fieldworks-witness-entities.tsv` | a witness README uses `xample-projector author` flags (`--variant-of`, `--msa-copies`, `--env-copies`, `--enclitic-of`): record minimum entity counts (`scripts/check_fwdata.py`). |
+| `fieldworks-witness-meta.tsv` | a witness is authored or regenerated: record `tool_sha`, `expect`, limits, `outcomes`, and `source` ([PROTOCOL.md](../PROTOCOL.md) section 10, `scripts/check_fwdata.py`). |
+| `docs/feature-picks.tsv` | choosing or updating which example word illustrates each question in [features.md](features.md) (`scripts/features.py`). |
+| `docs/renames.tsv` | a test case is renamed, merged, or deleted (columns and rules in [building-grammars](../.claude/skills/building-grammars/maintaining.md#rename-and-telling-the-consumers)). |
 | `reference.commit` | the reference engine build changes (ADR 0003). |
 
 ## Tools outside the checks
