@@ -51,7 +51,7 @@ A test case is a directory under `languages/` or `edge-cases/` holding `grammar.
 2. Add its bullet to `docs/grammars.md` in its group, then `python3 scripts/tiers.py --write`.
 3. Run the checks below.
 
-Nothing derived is committed ([ADR 0009](docs/adr/0009-repo-commits-authored-files-only.md)), except `docs/features.md`, and
+Nothing derived is committed ([ADR 0009](docs/adr/0009-repo-commits-authored-files-only.md)), except `docs/features.md` and `docs/behaviours.md`, and
 `declined-rules.tsv` and `declined-shapes.tsv` ([ADR 0014](docs/adr/0014-declined-rules.md)), which
 `suite.py fix` writes and `suite.py check` compares. A test case the reference gets wrong, or that waits on upstream, also gets a row
 in `status.yaml` ([PROTOCOL.md](PROTOCOL.md) section 12). A construct needs its `HCLoader.cs` function named, and a row in
