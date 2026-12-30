@@ -6,7 +6,7 @@ Each entry asks a question, shows one word, the rules of its grammar that build 
 
 The words are mostly invented and belong to no real language. An expected result is what the reference parser, the C# HermitCrab, returns ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)). Where [status.yaml](../status.yaml) records that the reference is wrong about a word, it also records the intended answer, and other parsers are held to that ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)). No word shown in an entry has such a record.
 
-45 of the 53 questions have an example.
+46 of the 53 questions have an example.
 
 **Reading a sound rule.** `h → ∅ / V _ V` means that h is dropped between two sounds of class V. The `_` marks the place of the change, `#` the edge of the word, `+` a boundary between parts, `(X)` an optional X, `X*` any number of X, `X+` one or more. Where an affix allows an optional boundary at the edge of a stem, it is left out.
 
@@ -203,11 +203,24 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `mǿtæsæný`. The spreading is obligatory, so low vowels cannot stay between two high tones.
 
-**No clear example in the suite yet:** Can stress be marked or moved?
+### 17. Can stress be marked or moved?
+
+**Word:** `modulásata` = MODULA ‘build’ + PROH ‘PROH (dominant prestressing)’ ([grammar](../edge-cases/dominant-recessive-prestressing/grammar.xml), [words](../edge-cases/dominant-recessive-prestressing/words.yaml))
+
+- Stem ‘build’ (verb): `módula`
+- Affix *PROH (dominant prestressing)* (only on verb words), the first form that fits:
+  - splits the stem as `[1: X*] [2: Stressed]` and builds `1 2 sata`
+  - splits the stem as `[1: X*] [2: Stressed] [3: X*] [4: Unstressed]` and builds `1 2(→NoStress) 3 4(→StrP) sata`
+  - splits the stem as `[1: X*] [2: Unstressed]` and builds `1 2(→StrP) sata`
+- Classes: X = any sound; Stressed = á é í ó ú; NoStress = a e i o u t m n l s r d b f; StrP = á é í ó ú; Unstressed = a e i o u
+
+**How it comes out:** Stressed root + 2-syllable dominant prestressing PROH (-sata); erases root stress and places antepenultimate stress before -sata.
+
+**Not accepted:** `módulasata`. Refused; dominant prestressing PROH must erase the root's stress.
 
 ## Affixes
 
-### 17. Can it do prefixes?
+### 18. Can it do prefixes?
 
 **Word:** `pitat` = PIPFX1 ‘prefixPi1’ + TATV ‘tie’ ([grammar](../languages/polysynthetic-stratal-derivation-chain/grammar.xml), [words](../languages/polysynthetic-stratal-derivation-chain/words.yaml))
 
@@ -216,7 +229,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The prefix pi- is added before the verb tat.
 
-### 18. Can it do suffixes?
+### 19. Can it do suffixes?
 
 **Word:** `bahain` = BAHA ‘flood’ + LNK ‘linker’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -225,7 +238,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The suffix -in is added after the root baha.
 
-### 19. Can one affix go around a stem (circumfix)?
+### 20. Can one affix go around a stem (circumfix)?
 
 **Word:** `keadilan` = NMLZ ‘circumKeAn’ + ADIL ‘just’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -234,7 +247,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** One affix puts ke- before the stem adil and -an after it.
 
-### 20. Can an affix go inside a root (infix)?
+### 21. Can an affix go inside a root (infix)?
 
 **Word:** `sumulat` = SULAT ‘write’ + AV ‘infixUm’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -244,7 +257,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The affix -um- goes after the first consonant of sulat, giving s-um-ulat.
 
-### 21. Can a vowel change be the only mark?
+### 22. Can a vowel change be the only mark?
 
 **Word:** `kib` = KAB ‘bear’ + SLOTMOD ([grammar](../languages/templatic-root-modification/grammar.xml), [words](../languages/templatic-root-modification/words.yaml))
 
@@ -256,7 +269,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `kub`. The affix changes a to i and to no other vowel.
 
-### 22. Can it do root-and-pattern morphology?
+### 23. Can it do root-and-pattern morphology?
 
 **Word:** `katibɯd` = KTB ‘arrange’ + PERF ‘perfNonContig’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -267,7 +280,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The root is three consonants, ktb. The affix fits vowels between them and adds an ending, and a sound rule then changes one vowel before b.
 
-### 23. Can an affix take sounds away?
+### 24. Can an affix take sounds away?
 
 **Word:** `pur` = PURE ‘finish’ + INCP ‘truncateFinalE’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -277,7 +290,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The affix removes the final e of the stem and adds nothing, so pure becomes pur.
 
-### 24. Can an affix be silent (a zero affix)?
+### 25. Can an affix be silent (a zero affix)?
 
 **Word:** `kaun` = KAUN + PST + REL ([grammar](../edge-cases/authored-null-affix-allomorph/grammar.xml), [words](../edge-cases/authored-null-affix-allomorph/words.yaml))
 
@@ -293,7 +306,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `kat0`. A zero affix adds nothing to the spelling, so no written 0 appears.
 
-### 25. Can an affix change the part of speech?
+### 26. Can an affix change the part of speech?
 
 **Word:** `nunaliqvuq` = NUNA ‘land’ + DERIV ‘verbalize’ + INFL ‘indic3sg’ ([grammar](../languages/polysynthetic-stratal-derivation-chain/grammar.xml), [words](../languages/polysynthetic-stratal-derivation-chain/words.yaml))
 
@@ -305,7 +318,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `nunavuq`. The verb ending cannot go straight on the noun.
 
-### 26. Can an affix be repeated?
+### 27. Can an affix be repeated?
 
 **Word:** `katishish` = KAT + CAUS ([grammar](../edge-cases/affix-multiple-application/grammar.xml), [words](../edge-cases/affix-multiple-application/words.yaml))
 
@@ -316,7 +329,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `katishishish`. A third causative is over the limit.
 
-### 27. Can affixes come in either order?
+### 28. Can affixes come in either order?
 
 **Word:** `katelish` = KAT + APPL + CAUS ([grammar](../edge-cases/affix-multiple-application/grammar.xml), [words](../edge-cases/affix-multiple-application/words.yaml))
 
@@ -326,7 +339,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The applicative -el comes before the causative -ish here. The other order, katishel, is also a word.
 
-### 28. Can one form of a stem refuse a certain suffix?
+### 29. Can one form of a stem refuse a certain suffix?
 
 **Word:** `kantay` = SING + 1SG ‘person1sg’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
@@ -345,7 +358,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Copying
 
-### 29. Can it copy a whole word or stem?
+### 30. Can it copy a whole word or stem?
 
 **Word:** `tulatula` = RDPL ‘redupFull’ + TULA ‘help’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -354,7 +367,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The whole stem tula is copied.
 
-### 30. Can it copy only part of a stem?
+### 31. Can it copy only part of a stem?
 
 **Word:** `budebu` = BUDE + REDB ‘redupB’ ([grammar](../edge-cases/template-pool-separators/grammar.xml), [words](../edge-cases/template-pool-separators/words.yaml))
 
@@ -366,7 +379,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `budebubu`. The copying rule applies once only.
 
-### 31. Can a copy have a fixed vowel?
+### 32. Can a copy have a fixed vowel?
 
 **Word:** `titula` = RDPI ‘redupFixedI’ + TULA ‘help’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -376,7 +389,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The first consonant and vowel of tula are copied in front, and the vowel of the copy is always i.
 
-### 32. Can a copy be changed by a sound rule?
+### 33. Can a copy be changed by a sound rule?
 
 **Word:** `hasaasa` = RDPL ‘redupFull’ + HASA ‘carry’ ([grammar](../languages/metathesis-phase-isolation/grammar.xml), [words](../languages/metathesis-phase-isolation/words.yaml))
 
@@ -391,7 +404,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Forms of affixes and stems
 
-### 33. Can an affix vary with the sounds next to it?
+### 34. Can an affix vary with the sounds next to it?
 
 **Word:** `takiy` = SING + 1SG ‘person1sg’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
@@ -405,7 +418,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `walaky`. walak ends in a consonant, so it cannot take -y.
 
-### 34. Can an affix vary with inflection class?
+### 35. Can an affix vary with inflection class?
 
 **Word:** `katra` = KAT + RA ([grammar](../edge-cases/same-form-allomorphs-by-class/grammar.xml), [words](../edge-cases/same-form-allomorphs-by-class/words.yaml))
 
@@ -418,7 +431,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `sutra`. sut is in class C, for which the suffix has no form.
 
-### 35. Can an affix vary with a grammatical feature?
+### 36. Can an affix vary with a grammatical feature?
 
 **Word:** `wamwa` = WAM + FORMAGREE ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
@@ -431,7 +444,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `wamwi`. The form -wi needs a plural word.
 
-### 36. Can two forms be used interchangeably?
+### 37. Can two forms be used interchangeably?
 
 **Word:** `walaknkisi` = WALAK ‘carry.about’ + 2SG ‘person2sg’ + REP ‘evidReportative’ ([grammar](../languages/suffixing-evidential-adjacency-chain/grammar.xml), [words](../languages/suffixing-evidential-adjacency-chain/words.yaml))
 
@@ -443,7 +456,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The reportative suffix may be -si or -shi, and neither is preferred. walaknkishi is equally good.
 
-### 37. Can a root change its stem for some forms?
+### 38. Can a root change its stem for some forms?
 
 **Word:** `hilaku` = HLK ‘go’ + IMPF ‘aspImpf’ ([grammar](../languages/templatic-root-modification/grammar.xml), [words](../languages/templatic-root-modification/words.yaml))
 
@@ -458,7 +471,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Inflection
 
-### 38. Can affixes go in fixed slots, some required?
+### 39. Can affixes go in fixed slots, some required?
 
 **Word:** `andikisha` = AND ‘write’ + CAUS ‘causative’ + FV ‘finalVowel’ ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
@@ -471,7 +484,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `andik`. The final vowel slot is required.
 
-### 39. Can affixes be required to agree?
+### 40. Can affixes be required to agree?
 
 **Word:** `kesepez` = KES ‘sing’ + NUMPL + AGR ([grammar](../languages/suffixing-extension-slot-ordering/grammar.xml), [words](../languages/suffixing-extension-slot-ordering/words.yaml))
 
@@ -485,7 +498,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Compounds
 
-### 40. Can the head of a compound come last?
+### 41. Can the head of a compound come last?
 
 **Word:** `tapapita` = TAPA + PITA ([grammar](../edge-cases/template-pool-separators/grammar.xml), [words](../edge-cases/template-pool-separators/words.yaml))
 
@@ -495,7 +508,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The compound rule puts the other root, tapa, before the head, pita. Another rule of the same grammar puts the head first, as in patatipa.
 
-### 41. Can a compound take affixes of its own?
+### 42. Can a compound take affixes of its own?
 
 **Word:** `bagam` = BA + GA + SUFM ([grammar](../edge-cases/compound-output-inflection-class/grammar.xml), [words](../edge-cases/compound-output-inflection-class/words.yaml))
 
@@ -512,7 +525,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Clitics
 
-### 42. Can it do proclitics and enclitics?
+### 43. Can it do proclitics and enclitics?
 
 **Word:** `zsagds` = PROC ‘Proclitic’ + SAG + PAST ‘Past suffix’ + ENC ‘Enclitic’ ([grammar](../edge-cases/clitic-enclitic-and-proclitic/grammar.xml), [words](../edge-cases/clitic-enclitic-and-proclitic/words.yaml))
 
@@ -525,7 +538,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **Not accepted:** `zsag`. A clitic cannot replace the required past suffix.
 
-### 43. Can a sound change cross a clitic boundary?
+### 44. Can a sound change cross a clitic boundary?
 
 **Word:** `reiv` = REI + ENC ‘Enclitic’ ([grammar](../edge-cases/clitic-phonological-rule-across-boundary/grammar.xml), [words](../edge-cases/clitic-phonological-rule-across-boundary/words.yaml))
 
@@ -540,7 +553,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 ## Spelling and unknown words
 
-### 44. Can one sound have several spellings?
+### 45. Can one sound have several spellings?
 
 **Word:** `tutúsa` = RED ‘redCV’ + tuka ([grammar](../edge-cases/copy-agreement-featureless-redup/grammar.xml), [words](../edge-cases/copy-agreement-featureless-redup/words.yaml))
 
@@ -551,7 +564,7 @@ The words are mostly invented and belong to no real language. An expected result
 
 **How it comes out:** The vowel has two spellings, u and ú, which count as one sound. The two copies of the syllable may therefore be spelled differently.
 
-### 45. Can it guess a root not in the dictionary?
+### 46. Can it guess a root not in the dictionary?
 
 **Word:** `takuvuq` = taku + INFL ‘indic3sg’, or takuvuq ([grammar](../languages/polysynthetic-stratal-derivation-chain/grammar.xml), [words](../languages/polysynthetic-stratal-derivation-chain/words.yaml))
 
@@ -615,12 +628,12 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 
 | Behaviour the suite names | Meaning | Example | Known reference defects | Shapes a parser may decline |
 |---|---|---|---|---|
-| Stratum (Linear/Unordered rule order) |  | [entry 25](#25-can-an-affix-change-the-part-of-speech) |  |  |
-| AffixProcessRule: prefix/suffix/circumfix/infix |  | [entry 17](#17-can-it-do-prefixes) | [#630](https://github.com/sillsdev/machine/issues/630) |  |
-| AffixProcessRule: reduplication (ReduplicationHint) |  | [entry 29](#29-can-it-copy-a-whole-word-or-stem) | [#630](https://github.com/sillsdev/machine/issues/630) |  |
-| AffixProcessRule: subtraction/truncation |  | [entry 23](#23-can-an-affix-take-sounds-away) |  |  |
-| CompoundingRule |  | [entry 40](#40-can-the-head-of-a-compound-come-last) | [#500](https://github.com/sillsdev/machine/issues/500), [#630](https://github.com/sillsdev/machine/issues/630), [#663](https://github.com/sillsdev/machine/issues/663), [#679](https://github.com/sillsdev/machine/issues/679), [#738](https://github.com/sillsdev/machine/issues/738) |  |
-| MorphologicalOutputAction: CopyFromInput/InsertSegments |  | [entry 18](#18-can-it-do-suffixes) | [#749](https://github.com/sillsdev/machine/issues/749) |  |
+| Stratum (Linear/Unordered rule order) |  | [entry 26](#26-can-an-affix-change-the-part-of-speech) |  |  |
+| AffixProcessRule: prefix/suffix/circumfix/infix |  | [entry 18](#18-can-it-do-prefixes) | [#630](https://github.com/sillsdev/machine/issues/630) |  |
+| AffixProcessRule: reduplication (ReduplicationHint) |  | [entry 30](#30-can-it-copy-a-whole-word-or-stem) | [#630](https://github.com/sillsdev/machine/issues/630) |  |
+| AffixProcessRule: subtraction/truncation |  | [entry 24](#24-can-an-affix-take-sounds-away) |  |  |
+| CompoundingRule |  | [entry 41](#41-can-the-head-of-a-compound-come-last) | [#500](https://github.com/sillsdev/machine/issues/500), [#630](https://github.com/sillsdev/machine/issues/630), [#663](https://github.com/sillsdev/machine/issues/663), [#679](https://github.com/sillsdev/machine/issues/679), [#738](https://github.com/sillsdev/machine/issues/738) |  |
+| MorphologicalOutputAction: CopyFromInput/InsertSegments |  | [entry 19](#19-can-it-do-suffixes) | [#749](https://github.com/sillsdev/machine/issues/749) |  |
 | MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |  | [entry 15](#15-can-tone-alone-mark-a-meaning) | [#747](https://github.com/sillsdev/machine/issues/747) |  |
 | RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |  | [entry 3](#3-can-a-nasal-take-the-place-of-the-next-sound) | [#679](https://github.com/sillsdev/machine/issues/679), [#701](https://github.com/sillsdev/machine/issues/701), [#727](https://github.com/sillsdev/machine/issues/727), [#739](https://github.com/sillsdev/machine/issues/739), [#749](https://github.com/sillsdev/machine/issues/749) | change-many-overlap, insert-many |
 | RewriteRule Simultaneous |  | [entry 2](#2-can-a-vowel-be-added-to-break-up-consonants) | [#679](https://github.com/sillsdev/machine/issues/679), [#692](https://github.com/sillsdev/machine/issues/692), [#727](https://github.com/sillsdev/machine/issues/727) | change-many-overlap |
@@ -628,28 +641,28 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | RewriteRule direction (Dir): right-to-left |  | [`ᓂᓂᓂᓂᓂ`](../edge-cases/convergent-deletion-optional-reduplication/words.yaml) |  |  |
 | RewriteSubruleDef gating: required/excluded POS or MPR at the subrule level |  | [`nba`](../languages/suffixing-extension-slot-ordering/words.yaml) |  |  |
 | MetathesisRule |  | [entry 11](#11-can-one-sound-change-set-up-another) | [#649](https://github.com/sillsdev/machine/issues/649), [#650](https://github.com/sillsdev/machine/issues/650), [#679](https://github.com/sillsdev/machine/issues/679), [#740](https://github.com/sillsdev/machine/issues/740) |  |
-| Affix template slots (obligatory/disjunctive/ordering) |  | [entry 33](#33-can-an-affix-vary-with-the-sounds-next-to-it) | [#679](https://github.com/sillsdev/machine/issues/679) |  |
+| Affix template slots (obligatory/disjunctive/ordering) |  | [entry 34](#34-can-an-affix-vary-with-the-sounds-next-to-it) | [#679](https://github.com/sillsdev/machine/issues/679) |  |
 | Clitic rules (Clitics stratum) after a final template |  | [`sagdip`](../edge-cases/clitic-flex-layout-blocking-morphology/words.yaml) |  |  |
-| Clitics stratum: clitic designation by stratum name alone |  | [entry 42](#42-can-it-do-proclitics-and-enclitics) |  |  |
+| Clitics stratum: clitic designation by stratum name alone |  | [entry 43](#43-can-it-do-proclitics-and-enclitics) |  |  |
 | NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision |  | [`mpa`](../edge-cases/archiphoneme-environment-surface-input/words.yaml) | [#687](https://github.com/sillsdev/machine/issues/687) |  |
 | Boundary markers (CharacterDefinitionTable) |  | [entry 10](#10-can-a-sound-change-only-where-two-parts-join) |  |  |
-| MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |  | [entry 28](#28-can-one-form-of-a-stem-refuse-a-certain-suffix) |  |  |
+| MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule |  | [entry 29](#29-can-one-form-of-a-stem-refuse-a-certain-suffix) |  |  |
 | MPR features/groups |  | [entry 13](#13-can-a-sound-rule-skip-certain-words) |  |  |
-| Guesser/LexicalGuess |  | [entry 45](#45-can-it-guess-a-root-not-in-the-dictionary) |  |  |
-| Disjunctive allomorphs / free-fluctuation |  | [entry 36](#36-can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630), [#748](https://github.com/sillsdev/machine/issues/748) |  |
-| Stem names |  | [entry 37](#37-can-a-root-change-its-stem-for-some-forms) | [#663](https://github.com/sillsdev/machine/issues/663) |  |
-| Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |  | [entry 35](#35-can-an-affix-vary-with-a-grammatical-feature) |  |  |
+| Guesser/LexicalGuess |  | [entry 46](#46-can-it-guess-a-root-not-in-the-dictionary) |  |  |
+| Disjunctive allomorphs / free-fluctuation |  | [entry 37](#37-can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630), [#748](https://github.com/sillsdev/machine/issues/748) |  |
+| Stem names |  | [entry 38](#38-can-a-root-change-its-stem-for-some-forms) | [#663](https://github.com/sillsdev/machine/issues/663) |  |
+| Syntactic feature agreement (RequiredHeadFeatures/OutputHeadFeatures/RequiredFootFeatures/OutputFootFeatures) |  | [entry 36](#36-can-an-affix-vary-with-a-grammatical-feature) |  |  |
 | Alpha-variable phonological environments (VariableFeature/AlphaVariables) |  | [entry 7](#7-can-a-suffix-vowel-harmonise-with-the-root-vowel) | [#744](https://github.com/sillsdev/machine/issues/744), [#745](https://github.com/sillsdev/machine/issues/745), [#746](https://github.com/sillsdev/machine/issues/746) |  |
 | CharacterDefinitionTable pattern shapes: optional group / Kleene star |  | [entry 16](#16-can-a-high-tone-spread-between-two-others) |  |  |
 | CompoundingRule constraints (MaxApplicationCount/Blockable/head-nonhead syntactic features) |  | [`katumi`](../edge-cases/compound-max-applications/words.yaml) |  |  |
-| Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |  | [entry 26](#26-can-an-affix-be-repeated) |  |  |
+| Ordinary/realizational rule constraints (MaxApplicationCount/RequiredStemName/Blockable) |  | [entry 27](#27-can-an-affix-be-repeated) |  |  |
 | Tracing (TraceType) |  |  |  |  |
 | Element deactivation (isActive) across loader collections |  | [`kaptu`](../edge-cases/compounding-breadth/words.yaml) |  |  |
 | Variant entries (sense-less entry loaded under its component entry's MSA) |  | [`ta`](../edge-cases/variant-complex-form-ref-senseless-entry/words.yaml) |  |  |
 | MPR on the compound | an MPR feature set or required on a compound member | [`duf`](../edge-cases/compound-max-applications/words.yaml) |  |  |
 | allomorph identity | which allomorph of a member a compound selects | [`ñ`](../edge-cases/spelling-coverage-compound-affix-feeds/words.yaml) |  |  |
 | boundary marker at the junction | a boundary marker at the join of the compound members | [`îïȳñ`](../edge-cases/spelling-coverage-compound-depth-prefix-zone/words.yaml) |  |  |
-| constituent order | the order of head and non-head | [entry 40](#40-can-the-head-of-a-compound-come-last) |  |  |
+| constituent order | the order of head and non-head | [entry 41](#41-can-the-head-of-a-compound-come-last) |  |  |
 | depth limit | how deep compounds nest before a constraint stops them | [`a`](../edge-cases/spelling-coverage-compound-depth-limit/words.yaml) |  |  |
 | feeds affixation | a compound that an affix or template then applies to | [`mkaltum`](../edge-cases/compound-affixed-nonhead/words.yaml) |  |  |
 | head selection | either member may be the head | [`dak`](../edge-cases/head-ambiguous-compounding/words.yaml) |  |  |
@@ -680,17 +693,17 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | zero-minimum repeat | a quantified environment element whose minimum is zero | [`ses`](../edge-cases/archiphoneme-environment-surface-input/words.yaml) |  |  |
 | boundary marker in the left-hand side | a boundary marker inside the left-hand side of a rewrite rule, so the rule narrows or blocks across a morpheme boundary | [`kanmo`](../edge-cases/boundary-first-in-narrowing-lhs-strrep/words.yaml) |  |  |
 | interaction with an affix rule | a rewrite rule (epenthesis, deletion) whose environment or input is made by an affix rule, so the result depends on both | [`ddedfd`](../edge-cases/class-deletion-reinsertion-strrep/words.yaml) | [#679](https://github.com/sillsdev/machine/issues/679), [#749](https://github.com/sillsdev/machine/issues/749) | change-many-overlap |
-| null allomorph | a null (zero) allomorph or affix whose environment decides the result, as opposed to an overt affix | [entry 24](#24-can-an-affix-be-silent-a-zero-affix) |  |  |
+| null allomorph | a null (zero) allomorph or affix whose environment decides the result, as opposed to an overt affix | [entry 25](#25-can-an-affix-be-silent-a-zero-affix) |  |  |
 | repeated copy of a nullable part | an affix process rule copies the same quantified, possibly empty input part more than once, so the partition of the root across the parts decides the result | [`ttp`](../edge-cases/nullable-copy-partition-ltr/words.yaml) | [#749](https://github.com/sillsdev/machine/issues/749) |  |
 | late mismatch after optional parts | an affix allomorph's input has several optional parts and a free-fluctuating suffix, and a word fails only at the last suffix segment | [`katti`](../edge-cases/affix-optional-parts-late-mismatch/words.yaml) |  |  |
 | match only by skipping optional parts | an affix pattern that begins with a run of optional parts matches a word only by skipping some of them | [`dbgf`](../edge-cases/affix-optional-parts-late-mismatch/words.yaml) |  |  |
 | compound non-head member | a stem-named allomorph of a compound non-head member is checked against the whole word's features | [`dagilii`](../edge-cases/compound-nonhead-stem-name/words.yaml) | [#663](https://github.com/sillsdev/machine/issues/663) |  |
 | compound head member | a stem-named allomorph of a compound head member is checked against the whole word's features | [`kormoii`](../edge-cases/compound-nonhead-stem-name/words.yaml) |  |  |
-| same-form allomorphs split by inflection class | two allomorphs of one affix with the same form, each required to match a different inflection class, so the stem's class picks which one applies and a third class gets none | [entry 34](#34-can-an-affix-vary-with-inflection-class) |  |  |
+| same-form allomorphs split by inflection class | two allomorphs of one affix with the same form, each required to match a different inflection class, so the stem's class picks which one applies and a third class gets none | [entry 35](#35-can-an-affix-vary-with-inflection-class) |  |  |
 | same-form allomorphs split by environment | two allomorphs of one affix with the same form that differ only in the environment on the stem side, so the end of the stem picks which one applies and a stem matching neither gets none | [`nbqbjb`](../edge-cases/disjunctive-recheck/words.yaml) |  |  |
 | multi-feature region | a stem name whose region holds two features, so a word that holds only one of them is outside it | [`zw`](../edge-cases/stem-name-restricted-root-allomorph/words.yaml) |  |  |
 | elsewhere allomorph | an unnamed root allomorph is excluded from every region of its siblings' stem names, so it does not block a later stem-named allomorph | [`sfhvq`](../edge-cases/stem-name-restricted-root-allomorph/words.yaml) |  |  |
-| output inflection class gates an affix | the inflection class a compound rule gives its output decides which class-restricted suffix applies to the compound | [entry 41](#41-can-a-compound-take-affixes-of-its-own) |  |  |
+| output inflection class gates an affix | the inflection class a compound rule gives its output decides which class-restricted suffix applies to the compound | [entry 42](#42-can-a-compound-take-affixes-of-its-own) |  |  |
 | subrules changing different features | two subrules of one simultaneous rule rewrite different features at one site; only the first eligible subrule applies, never both outputs | [`oq`](../edge-cases/simultaneous-subrule-genuine-overlap/words.yaml) |  | change-many-overlap |
 | insertion subrules at one gap | two insertion subrules of one simultaneous rule both match one gap; one insertion, the first eligible subrule | [`jlh`](../edge-cases/simultaneous-subrule-genuine-overlap/words.yaml) |  | change-many-overlap |
 | self-opaquing subrule | a simultaneous subrule whose output contradicts its own environment is un-applied to a fixpoint in analysis, then checked by synthesis | [`cee`](../edge-cases/boundary-first-in-narrowing-lhs-strrep/words.yaml) |  | change-many-overlap |
@@ -719,7 +732,7 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | multigraph segment matches longest | A segment spelled with two letters is matched whole wherever its letters occur, never as the two single-letter segments | [`hwdj`](../edge-cases/underspecified-phoneme-cells-bundles/words.yaml) |  |  |
 | deleted node inside a multi-node focus | a simultaneous feature rule with a three-node focus whose matched range spans a node an earlier deletion rule marked deleted, so the reference pairs the rule output with the range rather than with each matched node | [`bmp`](../edge-cases/simultaneous-rule-deleted-node-shift/words.yaml) | [#692](https://github.com/sillsdev/machine/issues/692) | change-many-overlap |
 | optional group in an allomorph environment | a zero-or-one group inside a root allomorph's required environment, met with the group present, met with it absent, and missed | [`buan`](../languages/suffixing-vowel-harmony/words.yaml) |  |  |
-| phonological rule on the Clitics stratum | a rewrite rule listed on the Clitics stratum (NotOnClitics false) changes a segment an enclitic or proclitic placed next to the stem, so the rule applies across the clitic boundary | [entry 43](#43-can-a-sound-change-cross-a-clitic-boundary) |  |  |
+| phonological rule on the Clitics stratum | a rewrite rule listed on the Clitics stratum (NotOnClitics false) changes a segment an enclitic or proclitic placed next to the stem, so the rule applies across the clitic boundary | [entry 44](#44-can-a-sound-change-cross-a-clitic-boundary) |  |  |
 | parent part of speech reaches a sub-category root | a stem name defined on a parent part of speech also governs a root filed under its sub-category, because the loader lists the parent and every sub-category in the region | [`zil`](../languages/suffixing-extension-slot-ordering/words.yaml) |  |  |
 | bound root allomorph | an allomorph marked isBound is refused when it is the only allomorph of the word, as against a free allomorph of the same entry | [`kasa`](../languages/polysynthetic-stratal-derivation-chain/words.yaml) |  |  |
 | bound root member | a bound root as the head or the non-head of a compound, where the compound's second allomorph lifts the refusal | [`palaaku`](../languages/polysynthetic-stratal-derivation-chain/words.yaml) |  |  |
