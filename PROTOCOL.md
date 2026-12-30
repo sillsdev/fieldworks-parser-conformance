@@ -12,7 +12,7 @@ A conforming engine adapter exposes one command:
 <engine-binary> batch <grammar> <words.txt> <output.tsv> [--start N]
 ```
 
-- `<grammar>`: the engine's grammar input for the test case (`grammar.xml`, `HermitCrabInput` XML, by default; see §6 for alternates).
+- `<grammar>`: the engine's grammar input for the test case (`grammar.xml`, `HermitCrabInput` XML, by default; see §6 for alternates). When resolving a grammar's DOCTYPE, admit only `HermitCrabInput.dtd` (mapped to the manifest's `dtdPath`); refuse any other external entity, network fetch, or filesystem fallback.
 - `<words.txt>`: one word per line, blank lines ignored, shared verbatim across all engines.
 - `<output.tsv>`: output file in the 5-column TSV format of §2.
 - `--start N` (optional): 0-based line index to resume from after a crash. Adapters without resumability may ignore it.
