@@ -4,7 +4,7 @@ Status: accepted (owner, 2026-11-25); amended by [ADR 0007](0007-exceptions-live
 
 ## Context
 
-The suite covers what Machine (HermitCrab) and FieldWorks (`HCLoader.cs`) should do, including pending changes. The [retirement rule](../engine-only-fixture-retirement.md) alone would block needed tests behind slow merges.
+The suite covers what Machine (HermitCrab) and FieldWorks (`HCLoader.cs`) should do, including pending changes. The [producibility rule](../fieldworks-cannot-say.md) alone would block needed tests behind slow merges.
 
 ## Decision
 

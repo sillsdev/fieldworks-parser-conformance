@@ -262,4 +262,4 @@ Its words.yaml header comments before the fold:
 # Expected identities follow forward derivations, not a Rust parser run.
 ```
 
-Its explanation stays in `docs/shared-template-unconstrained-suffix.md` (source letters and ids).
+Its explanation is in git history (`docs/shared-template-unconstrained-suffix.md`, source letters and ids).

@@ -23,7 +23,7 @@ A **declined rule** is an active phonological rule (in an active stratum, with a
 
 ## How a shape gets declined
 
-When in doubt, do not decline. Grammar-visible feature combinations may be declined too (none yet; requires updating `PROTOCOL.md` section 15, `docs/consuming.md`, `scripts/declined.py`, `scripts/compare_declined.py`).
+When in doubt, do not decline. Grammar-visible feature combinations may be declined too (none yet; requires updating `PROTOCOL.md` §15, `scripts/declined.py`, `scripts/compare_declined.py`).
 
 - **Synthetic only:** absent from real projects and published grammars; lead decides and notifies owner. If HermitCrab is right, allowed only if it slows real projects. Reopens for a real language.
 - **Real, with a replacement:** fix impractical, replacement tested lossless, owner approves (not allowed if HermitCrab is right). `change-many-overlap` (North Sámi, [sillsdev/machine#727](https://github.com/sillsdev/machine/issues/727#issuecomment-8039296275)) predates this rule and stands.

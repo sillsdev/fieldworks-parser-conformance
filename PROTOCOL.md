@@ -12,7 +12,7 @@ A conforming engine adapter exposes one command:
 <engine-binary> batch <grammar> <words.txt> <output.tsv> [--start N]
 ```
 
-- `<grammar>`: the engine's grammar input for the test case (`grammar.xml`, `HermitCrabInput` XML, by default; see §6 for alternates).
+- `<grammar>`: the engine's grammar input for the test case (`grammar.xml`, `HermitCrabInput` XML, by default; see §6 for alternates). When resolving a grammar's DOCTYPE, admit only `HermitCrabInput.dtd` (mapped to the manifest's `dtdPath`); refuse any other external entity, network fetch, or filesystem fallback.
 - `<words.txt>`: one word per line, blank lines ignored, shared verbatim across all engines.
 - `<output.tsv>`: output file in the 5-column TSV format of §2.
 - `--start N` (optional): 0-based line index to resume from after a crash. Adapters without resumability may ignore it.
@@ -200,7 +200,7 @@ A test case may carry a `fieldworks/` directory holding the LibLCM project backi
 - `fieldworks/WritingSystemStore/*.ldml`: `WritingSystemStore/` holds only `.ldml` files, kept minimal (only top-level `identity`, `layout`, `characters`, `delimiters`, `collations`, `special`; ≤ 64 KiB; shared `generation` date so identical files stay byte-identical; strip CLDR locale data).
 - `fieldworks/phonology-mutations.yaml`: `version: 1` manifest of scripted phoneme-inventory counterfactuals.
 
-Suite checks never open `.fwdata` (optional `tools/hc-project/` projects witnesses with vendored `HCLoader`; see [docs/projecting-witnesses-on-linux.md](docs/projecting-witnesses-on-linux.md)). `scripts/check_fwdata.py` validates directory structure, hashes, and metadata; `scripts/privacy_lint.py` rejects usernames, emails, and local paths in tracked files (stage new files with `git add` before running `suite.py check`).
+Suite checks never open `.fwdata` (optional `tools/hc-project/` projects witnesses with vendored `HCLoader`; see [tools/hc-project/README.md](tools/hc-project/README.md)). `scripts/check_fwdata.py` validates directory structure, hashes, and metadata; `scripts/privacy_lint.py` rejects usernames, emails, and local paths in tracked files (stage new files with `git add` before running `suite.py check`).
 
 Consumers must verify `phonology-mutations.yaml`'s `base_sha256` against the SHA-256 of `fieldworks/project.fwdata` before trusting the manifest.
 

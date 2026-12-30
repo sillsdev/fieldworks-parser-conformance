@@ -2,7 +2,7 @@
 
 FieldWorks builds HermitCrab grammars from LibLCM projects via `HCLoader.cs`, which writes a subset of `HermitCrabInput.dtd`. This suite includes only grammars a real FieldWorks project can round-trip through `HCLoader.cs` ([ADR 0004](adr/0004-scope-fieldworks-producible-only.md)); constructs outside that subset stay out, listed below along with the 29 retired test cases ([`grammars.md`](grammars.md) lists remaining grammars).
 
-Until a test case carries a `fieldworks/` witness ([PROTOCOL.md](../PROTOCOL.md) section 10, [witnesses.md](witnesses.md)), its producibility is a claim read from loader source rather than a certified round trip.
+Until a test case carries a `fieldworks/` witness ([PROTOCOL.md](../PROTOCOL.md) section 10), its producibility is a claim read from loader source rather than a certified round trip.
 
 ## Before you author, change or keep a test case
 

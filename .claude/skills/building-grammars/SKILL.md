@@ -18,7 +18,7 @@ This skill decides whether a need gets a new test case, builds it, and keeps the
 |---|---|
 | Operating overview, checks, landing route | [AGENTS.md](../../../AGENTS.md) |
 | Producibility evidence | [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case) |
-| Derived files, allowlists, tools | [files-and-tools.md](../../../docs/files-and-tools.md) |
+| Derived files, allowlists, tools | [docs/README.md](../../../docs/README.md) |
 | Word format, `morpher:`/`variants:` | [PROTOCOL.md](../../../PROTOCOL.md) |
 | Expected results come only from the reference | [ADR 0002](../../../docs/adr/0002-reference-is-the-only-source-of-expected-results.md) |
 | The reference commit | [ADR 0003](../../../docs/adr/0003-reference-commit-may-be-unmerged.md) |

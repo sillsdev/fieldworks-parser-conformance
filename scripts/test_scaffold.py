@@ -35,6 +35,7 @@ def make_tree(tree: Path):
     for path in ["HermitCrabInput.dtd", *sorted({page for page, _, _ in fix.COUNT_SITES})]:
         (tree / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / path, tree / path)
+    (tree / "docs").mkdir(parents=True, exist_ok=True)
     (tree / "docs" / "renames.tsv").write_text(f"old_id\tnew_id\tcovered_by\twave\n{RETIRED}\tretired\t\twave\n", encoding="utf-8")
     for case in NEIGHBOURS:
         (tree / case).mkdir(parents=True)

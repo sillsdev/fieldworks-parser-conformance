@@ -13,11 +13,11 @@ description: >-
 This skill says which PRs a change needs, in what order, and what each repository's pin names at each step.
 Mechanics live elsewhere; follow the links and do not restate them:
 
-- Overview, checks: [AGENTS.md](../../../AGENTS.md). Producibility: [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md). Derived files: [files-and-tools.md](../../../docs/files-and-tools.md).
+- Overview, checks: [AGENTS.md](../../../AGENTS.md). Producibility: [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md). Layout & tools: [docs/README.md](../../../docs/README.md).
 - Growth policy (every bug fix lands with a test case): [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 - Row format, signatures, the `batch` contract: [PROTOCOL.md](../../../PROTOCOL.md).
 - The engine build behind the rows: the one commit in `reference.commit` (ADR 0003).
-- How consumers pin and read the suite: [docs/consuming.md](../../../docs/consuming.md).
+- Consumer contract, pinning, and `batch` format: [PROTOCOL.md](../../../PROTOCOL.md) and [docs/README.md](../../../docs/README.md).
 
 Three repositories take part. Each pins another by commit:
 
