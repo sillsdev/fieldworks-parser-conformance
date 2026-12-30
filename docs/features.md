@@ -590,6 +590,7 @@ The grammar format can say these, but FieldWorks cannot, so the suite does not t
 - `SymbolicFeature.defaultSymbol`
 - `RealizationalRule`
 - A custom-named or append-mode `MorphologicalPhonologicalRuleFeatureGroup`
+- A metathesis whose `leftSwitch` names the earlier group (loader-yes, editor-no)
 - `morphologicalRuleOrder="linear"` that changes a parse (producibility row `morphologicalRuleOrder`)
 - `isActive="no"` on a kind the loader does not filter, and a second `PhonologicalFeatureSystem`
 - `LexicalEntry.family`
@@ -621,6 +622,7 @@ The grammar format can say these, but FieldWorks cannot, so the suite does not t
 - A compound rule that joins its two parts with no boundary
 - A compound rule that marks the join with a boundary other than `+`
 - `RequiredHeadFeatures` on a subrule that comes from an affix process rule (`MoAffixProcess`)
+- Quantifiers (`OptionalSegmentSequence` / `PhIterationContext`) other than a featureless `any` wildcard inside a multi-column `MoAffixProcess` rule (loader-yes, editor-no)
 
 ## Appendix: every behaviour the suite tests
 
@@ -633,7 +635,7 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | AffixProcessRule: reduplication (ReduplicationHint) |  | [entry 30](#30-can-it-copy-a-whole-word-or-stem) | [#630](https://github.com/sillsdev/machine/issues/630) |  |
 | AffixProcessRule: subtraction/truncation |  | [entry 24](#24-can-an-affix-take-sounds-away) |  |  |
 | CompoundingRule |  | [entry 41](#41-can-the-head-of-a-compound-come-last) | [#500](https://github.com/sillsdev/machine/issues/500), [#630](https://github.com/sillsdev/machine/issues/630), [#663](https://github.com/sillsdev/machine/issues/663), [#679](https://github.com/sillsdev/machine/issues/679), [#738](https://github.com/sillsdev/machine/issues/738) |  |
-| MorphologicalOutputAction: CopyFromInput/InsertSegments |  | [entry 19](#19-can-it-do-suffixes) | [#749](https://github.com/sillsdev/machine/issues/749) |  |
+| MorphologicalOutputAction: CopyFromInput/InsertSegments |  | [entry 19](#19-can-it-do-suffixes) |  |  |
 | MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext |  | [entry 15](#15-can-tone-alone-mark-a-meaning) | [#747](https://github.com/sillsdev/machine/issues/747) |  |
 | RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) |  | [entry 3](#3-can-a-nasal-take-the-place-of-the-next-sound) | [#679](https://github.com/sillsdev/machine/issues/679), [#701](https://github.com/sillsdev/machine/issues/701), [#727](https://github.com/sillsdev/machine/issues/727), [#739](https://github.com/sillsdev/machine/issues/739), [#749](https://github.com/sillsdev/machine/issues/749), [#751](https://github.com/sillsdev/machine/issues/751) | change-many-overlap, insert-many |
 | RewriteRule Simultaneous |  | [entry 2](#2-can-a-vowel-be-added-to-break-up-consonants) | [#679](https://github.com/sillsdev/machine/issues/679), [#692](https://github.com/sillsdev/machine/issues/692), [#727](https://github.com/sillsdev/machine/issues/727), [#751](https://github.com/sillsdev/machine/issues/751) | change-many-overlap |
@@ -694,9 +696,6 @@ The suite names each behaviour it tests. A defect number is an issue of the refe
 | boundary marker in the left-hand side | a boundary marker inside the left-hand side of a rewrite rule, so the rule narrows or blocks across a morpheme boundary | [`kanmo`](../edge-cases/boundary-first-in-narrowing-lhs-strrep/words.yaml) |  |  |
 | interaction with an affix rule | a rewrite rule (epenthesis, deletion) whose environment or input is made by an affix rule, so the result depends on both | [`ddedfd`](../edge-cases/class-deletion-reinsertion-strrep/words.yaml) | [#679](https://github.com/sillsdev/machine/issues/679), [#749](https://github.com/sillsdev/machine/issues/749) | change-many-overlap |
 | null allomorph | a null (zero) allomorph or affix whose environment decides the result, as opposed to an overt affix | [entry 25](#25-can-an-affix-be-silent-a-zero-affix) |  |  |
-| repeated copy of a nullable part | an affix process rule copies the same quantified, possibly empty input part more than once, so the partition of the root across the parts decides the result | [`ttp`](../edge-cases/nullable-copy-partition-ltr/words.yaml) | [#749](https://github.com/sillsdev/machine/issues/749) |  |
-| late mismatch after optional parts | an affix allomorph's input has several optional parts and a free-fluctuating suffix, and a word fails only at the last suffix segment | [`katti`](../edge-cases/affix-optional-parts-late-mismatch/words.yaml) |  |  |
-| match only by skipping optional parts | an affix pattern that begins with a run of optional parts matches a word only by skipping some of them | [`dbgf`](../edge-cases/affix-optional-parts-late-mismatch/words.yaml) |  |  |
 | compound non-head member | a stem-named allomorph of a compound non-head member is checked against the whole word's features | [`dagilii`](../edge-cases/compound-nonhead-stem-name/words.yaml) | [#663](https://github.com/sillsdev/machine/issues/663) |  |
 | compound head member | a stem-named allomorph of a compound head member is checked against the whole word's features | [`kormoii`](../edge-cases/compound-nonhead-stem-name/words.yaml) |  |  |
 | same-form allomorphs split by inflection class | two allomorphs of one affix with the same form, each required to match a different inflection class, so the stem's class picks which one applies and a third class gets none | [entry 35](#35-can-an-affix-vary-with-inflection-class) |  |  |

@@ -46,15 +46,6 @@
       <PartOfSpeech id="pos_wedge">
         <Name>n_wedge</Name>
       </PartOfSpeech>
-      <PartOfSpeech id="pos_copy">
-        <Name>n_copy</Name>
-      </PartOfSpeech>
-      <PartOfSpeech id="pos_pair">
-        <Name>pos_pair</Name>
-      </PartOfSpeech>
-      <PartOfSpeech id="posD_pair">
-        <Name>posD_pair</Name>
-      </PartOfSpeech>
       <PartOfSpeech id="pos_edge">
         <Name>pos_edge</Name>
       </PartOfSpeech>
@@ -142,8 +133,6 @@
           <Symbol id="cell_inf">cell inf</Symbol>
           <Symbol id="cell_rd">cell rd</Symbol>
           <Symbol id="cell_wedge">cell wedge</Symbol>
-          <Symbol id="cell_copy">cell copy</Symbol>
-          <Symbol id="cell_pair">cell pair</Symbol>
           <Symbol id="cell_edge">cell edge</Symbol>
           <Symbol id="cell_mrg">cell mrg</Symbol>
         </Symbols>
@@ -333,21 +322,6 @@
           <Symbol id="vn_wedge">n</Symbol>
           <Symbol id="va_wedge">a</Symbol>
           <Symbol id="vt_wedge">t</Symbol>
-        </Symbols>
-      </SymbolicFeature>
-      <SymbolicFeature id="id_copy">
-        <Name>id_copy</Name>
-        <Symbols>
-          <Symbol id="va_copy">a</Symbol>
-          <Symbol id="vt_copy">t</Symbol>
-        </Symbols>
-      </SymbolicFeature>
-      <SymbolicFeature id="id_pair">
-        <Name>id_pair</Name>
-        <Symbols>
-          <Symbol id="vp_pair">p</Symbol>
-          <Symbol id="vt_pair">t</Symbol>
-          <Symbol id="vk_pair">k</Symbol>
         </Symbols>
       </SymbolicFeature>
       <SymbolicFeature id="id_edge">
@@ -878,41 +852,6 @@
           <FeatureValue feature="id_wedge" symbolValues="vt_wedge"/>
           <FeatureValue feature="cell" symbolValues="cell_wedge"/>
         </SegmentDefinition>
-        <SegmentDefinition id="a_copy">
-          <Representations>
-            <Representation>ⴰ</Representation>
-          </Representations>
-          <FeatureValue feature="id_copy" symbolValues="va_copy"/>
-          <FeatureValue feature="cell" symbolValues="cell_copy"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="t_copy">
-          <Representations>
-            <Representation>ⵜ</Representation>
-          </Representations>
-          <FeatureValue feature="id_copy" symbolValues="vt_copy"/>
-          <FeatureValue feature="cell" symbolValues="cell_copy"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="p_pair">
-          <Representations>
-            <Representation>ⱂ</Representation>
-          </Representations>
-          <FeatureValue feature="id_pair" symbolValues="vp_pair"/>
-          <FeatureValue feature="cell" symbolValues="cell_pair"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="t_pair">
-          <Representations>
-            <Representation>ⱅ</Representation>
-          </Representations>
-          <FeatureValue feature="id_pair" symbolValues="vt_pair"/>
-          <FeatureValue feature="cell" symbolValues="cell_pair"/>
-        </SegmentDefinition>
-        <SegmentDefinition id="k_pair">
-          <Representations>
-            <Representation>ⰽ</Representation>
-          </Representations>
-          <FeatureValue feature="id_pair" symbolValues="vk_pair"/>
-          <FeatureValue feature="cell" symbolValues="cell_pair"/>
-        </SegmentDefinition>
         <SegmentDefinition id="t_edge">
           <Representations>
             <Representation>ᑎ</Representation>
@@ -1069,19 +1008,6 @@
       <FeatureNaturalClass id="ncAny_wedge">
         <Name>Any_wedge</Name>
         <FeatureValue feature="cell" symbolValues="cell_wedge"/>
-      </FeatureNaturalClass>
-      <SegmentNaturalClass id="ncAT_copy">
-        <Name>ncAT_copy</Name>
-        <Segment segment="a_copy"/>
-        <Segment segment="t_copy"/>
-      </SegmentNaturalClass>
-      <SegmentNaturalClass id="ncT_copy">
-        <Name>ncT_copy</Name>
-        <Segment segment="t_copy"/>
-      </SegmentNaturalClass>
-      <FeatureNaturalClass id="ncAny_pair">
-        <Name>Any_pair</Name>
-        <FeatureValue feature="cell" symbolValues="cell_pair"/>
       </FeatureNaturalClass>
       <FeatureNaturalClass id="ncAny_edge">
         <Name>Any_edge</Name>
@@ -1531,54 +1457,6 @@
           </PhonologicalSubrule>
         </PhonologicalSubrules>
       </PhonologicalRule>
-      <PhonologicalRule id="delT_copy" multipleApplicationOrder="leftToRightIterative">
-        <Name>delT_copy</Name>
-        <PhoneticInput>
-          <PhoneticSequence>
-            <Segment segment="t_copy"/>
-          </PhoneticSequence>
-        </PhoneticInput>
-        <PhonologicalSubrules>
-          <PhonologicalSubrule>
-            <PhoneticOutput/>
-            <Environment>
-              <LeftEnvironment><PhoneticTemplate><PhoneticSequence><SimpleContext naturalClass="ncAT_copy"/></PhoneticSequence></PhoneticTemplate></LeftEnvironment>
-            </Environment>
-          </PhonologicalSubrule>
-        </PhonologicalSubrules>
-      </PhonologicalRule>
-      <PhonologicalRule id="delT_pair" multipleApplicationOrder="leftToRightIterative">
-        <Name>delT_pair</Name>
-        <PhoneticInput>
-          <PhoneticSequence><Segment segment="t_pair"/></PhoneticSequence>
-        </PhoneticInput>
-        <PhonologicalSubrules>
-          <PhonologicalSubrule>
-            <PhoneticOutput/>
-            <Environment>
-              <LeftEnvironment>
-                <PhoneticTemplate><PhoneticSequence><Segment segment="t_pair"/></PhoneticSequence></PhoneticTemplate>
-              </LeftEnvironment>
-            </Environment>
-          </PhonologicalSubrule>
-        </PhonologicalSubrules>
-      </PhonologicalRule>
-      <PhonologicalRule id="delP_pair" multipleApplicationOrder="leftToRightIterative">
-        <Name>delP_pair</Name>
-        <PhoneticInput>
-          <PhoneticSequence><Segment segment="p_pair"/></PhoneticSequence>
-        </PhoneticInput>
-        <PhonologicalSubrules>
-          <PhonologicalSubrule>
-            <PhoneticOutput/>
-            <Environment>
-              <RightEnvironment>
-                <PhoneticTemplate finalBoundaryCondition="true"><PhoneticSequence/></PhoneticTemplate>
-              </RightEnvironment>
-            </Environment>
-          </PhonologicalSubrule>
-        </PhonologicalSubrules>
-      </PhonologicalRule>
       <PhonologicalRule id="delN_edge" multipleApplicationOrder="rightToLeftIterative">
         <Name>delN_edge</Name>
         <PhoneticInput>
@@ -1647,7 +1525,7 @@
       </PhonologicalRule>
     </PhonologicalRuleDefinitions>
     <Strata>
-      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge aff_copy affB_pair affU_pair red3_edge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delT_copy delT_pair delP_pair delN_edge merge_mrg expand_mrg">
+      <Stratum characterDefinitionTable="table1" morphologicalRuleOrder="unordered" morphologicalRules="red siNN siNV siVN siVV sufX_sites sufB_sites neg_alpha iNN_alpha iNV_alpha iVN_alpha iVV_alpha cr1_cmp cr2_cmp cr3_cmpn cr4_cmpn cr3_cmpl cr4_cmpl infT_inf red_wedge red3_edge" phonologicalRules="prHDel prDelB_sites prSimP_sites prDelI_sites prTrig_sites prAssim_alpha delA1_tworule delA2_tworule delX_xsub delX_xsub-open voiceT_rd delD_rd delT_cmp delT_cmpn delT_cmpl delT_inf delNi_wedge delNf_wedge delN_edge merge_mrg expand_mrg">
         <Name>Morphology</Name>
         <MorphologicalRuleDefinitions>
           <MorphologicalRule id="red" requiredPartsOfSpeech="n v">
@@ -2079,63 +1957,6 @@
             </MorphologicalSubrules>
             <MorphemeId>RED_wedge</MorphemeId>
           </MorphologicalRule>
-          <MorphologicalRule id="aff_copy" requiredPartsOfSpeech="pos_copy">
-            <Name>aff_copy</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="aff_s_copy">
-                <MorphologicalInput>
-                  <PhoneticSequence id="x_copy"><SimpleContext naturalClass="ncAT_copy"/></PhoneticSequence>
-                  <PhoneticSequence id="y_copy"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncT_copy"/></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="z_copy"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncT_copy"/></OptionalSegmentSequence></PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <CopyFromInput index="x_copy"/>
-                  <CopyFromInput index="x_copy"/>
-                  <CopyFromInput index="y_copy"/>
-                  <CopyFromInput index="z_copy"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>AFF_copy</MorphemeId>
-          </MorphologicalRule>
-          <MorphologicalRule id="affB_pair" requiredPartsOfSpeech="pos_pair" outputPartOfSpeech="posD_pair">
-            <Name>affB_pair</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="affB_s_pair">
-                <MorphologicalInput>
-                  <PhoneticSequence id="x_pair"><SimpleContext naturalClass="ncAny_pair"/></PhoneticSequence>
-                  <PhoneticSequence id="y_pair"><Segment segment="t_pair"/></PhoneticSequence>
-                  <PhoneticSequence id="z_pair"><Segment segment="p_pair"/></PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <CopyFromInput index="x_pair"/>
-                  <CopyFromInput index="x_pair"/>
-                  <CopyFromInput index="y_pair"/>
-                  <CopyFromInput index="z_pair"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>AFFB_pair</MorphemeId>
-          </MorphologicalRule>
-          <MorphologicalRule id="affU_pair" requiredPartsOfSpeech="pos_pair" outputPartOfSpeech="posD_pair">
-            <Name>affU_pair</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="affU_s_pair">
-                <MorphologicalInput>
-                  <PhoneticSequence id="xu_pair"><SimpleContext naturalClass="ncAny_pair"/></PhoneticSequence>
-                  <PhoneticSequence id="yu_pair"><OptionalSegmentSequence min="1" max="-1"><Segment segment="t_pair"/></OptionalSegmentSequence></PhoneticSequence>
-                  <PhoneticSequence id="zu_pair"><OptionalSegmentSequence min="1" max="-1"><Segment segment="p_pair"/></OptionalSegmentSequence></PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <CopyFromInput index="xu_pair"/>
-                  <CopyFromInput index="xu_pair"/>
-                  <CopyFromInput index="yu_pair"/>
-                  <CopyFromInput index="zu_pair"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>AFFU_pair</MorphemeId>
-          </MorphologicalRule>
           <MorphologicalRule id="red3_edge" requiredPartsOfSpeech="pos_edge">
             <Name>reduplicating suffix of three segments and a rest</Name>
             <MorphologicalSubrules>
@@ -2527,46 +2348,6 @@
               </Allomorph>
             </Allomorphs>
             <MorphemeId>NAN_wedge</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="e_T_copy" partOfSpeech="pos_copy">
-            <Allomorphs>
-              <Allomorph id="a_T_copy">
-                <PhoneticShape>ⵜ</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>T_copy</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="e_TT_copy" partOfSpeech="pos_copy">
-            <Allomorphs>
-              <Allomorph id="a_TT_copy">
-                <PhoneticShape>ⵜⵜ</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>TT_copy</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="e_TTT_copy" partOfSpeech="pos_copy">
-            <Allomorphs>
-              <Allomorph id="a_TTT_copy">
-                <PhoneticShape>ⵜⵜⵜ</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>TTT_copy</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="e_TTP_pair" partOfSpeech="pos_pair">
-            <Allomorphs>
-              <Allomorph id="a_TTP_pair">
-                <PhoneticShape>ⱅⱅⱂ</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>TTP_pair</MorphemeId>
-          </LexicalEntry>
-          <LexicalEntry id="e_KTP_pair" partOfSpeech="pos_pair">
-            <Allomorphs>
-              <Allomorph id="a_KTP_pair">
-                <PhoneticShape>ⰽⱅⱂ</PhoneticShape>
-              </Allomorph>
-            </Allomorphs>
-            <MorphemeId>KTP_pair</MorphemeId>
           </LexicalEntry>
           <LexicalEntry id="e_NTAA_edge" partOfSpeech="pos_edge">
             <Allomorphs>

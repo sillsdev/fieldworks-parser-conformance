@@ -371,7 +371,7 @@
       </FeatureNaturalClass>
     </NaturalClasses>
     <Strata>
-      <Stratum characterDefinitionTable="table1_copy-u" morphologicalRuleOrder="unordered" morphologicalRules="mruleTruncTrail_copy-u mruleTruncLead_copy-u mruleTruncOptIns_copy-u mrU_copy-u mruleTruncLead_subsumption mruleTruncOptIns_subsumption mrulePrefixX_subsumption mruleTruncTrail_identity mruleTruncLead_identity mruleTruncOptIns_identity mruleTruncTrail_tm mruleTruncLead_tm mruleTruncOptIns_tm">
+      <Stratum characterDefinitionTable="table1_copy-u" morphologicalRuleOrder="unordered" morphologicalRules="mruleTruncTrail_copy-u mruleTruncLead_copy-u mrU_copy-u mruleTruncLead_subsumption mrulePrefixX_subsumption mruleTruncTrail_identity mruleTruncLead_identity mruleTruncTrail_tm mruleTruncLead_tm">
         <Name>Main_copy-u</Name>
         <MorphologicalRuleDefinitions>
           <!-- case A: truncate a trailing segment matched by LITERAL identity (Segment, not SimpleContext) -->
@@ -420,35 +420,6 @@
             <MorphemeId>B_copy-u</MorphemeId>
             <Gloss>3SGB</Gloss>
           </MorphologicalRule>
-          <!-- case C: OPTIONAL leading truncation combined with an insertion (deletion-only Rhs is not
-               the only shape possible; this exercises Optional on the truncated part). -->
-          <MorphologicalRule id="mruleTruncOptIns_copy-u" requiredPartsOfSpeech="posV_copy-u">
-            <Name>truncate_optional_insert_copy-u</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="msubTruncOptIns_copy-u">
-                <MorphologicalInput>
-                  <PhoneticSequence id="pto1_copy-u">
-                    <OptionalSegmentSequence min="0" max="1">
-                      <Segment segment="charS_copy-u"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                  <PhoneticSequence id="pto2_copy-u">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_copy-u"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <InsertSegments>
-                    <PhoneticShape>g</PhoneticShape>
-                  </InsertSegments>
-                  <CopyFromInput index="pto2_copy-u"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>C_copy-u</MorphemeId>
-            <Gloss>3SGC</Gloss>
-          </MorphologicalRule>
           <MorphologicalRule id="mrU_copy-u" requiredPartsOfSpeech="posV_copy-u">
             <Name>copied_host_u_suffix_copy-u</Name>
             <MorphologicalSubrules>
@@ -494,35 +465,6 @@
             </MorphologicalSubrules>
             <MorphemeId>B_subsumption</MorphemeId>
             <Gloss>3SGB</Gloss>
-          </MorphologicalRule>
-          <!-- case C: OPTIONAL leading truncation combined with an insertion (deletion-only Rhs is not
-               the only shape possible; this exercises Optional on the truncated part). -->
-          <MorphologicalRule id="mruleTruncOptIns_subsumption" requiredPartsOfSpeech="posV_subsumption">
-            <Name>truncate_optional_insert_subsumption</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="msubTruncOptIns_subsumption">
-                <MorphologicalInput>
-                  <PhoneticSequence id="pto1_subsumption">
-                    <OptionalSegmentSequence min="0" max="1">
-                      <Segment segment="charS_subsumption"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                  <PhoneticSequence id="pto2_subsumption">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_subsumption"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <InsertSegments>
-                    <PhoneticShape>h</PhoneticShape>
-                  </InsertSegments>
-                  <CopyFromInput index="pto2_subsumption"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>C_subsumption</MorphemeId>
-            <Gloss>3SGC</Gloss>
           </MorphologicalRule>
           <MorphologicalRule id="mrulePrefixX_subsumption" requiredPartsOfSpeech="posV_subsumption">
             <Name>prefix_s_subsumption</Name>
@@ -592,35 +534,6 @@
             <MorphemeId>B_identity</MorphemeId>
             <Gloss>3SGB</Gloss>
           </MorphologicalRule>
-          <!-- case C: OPTIONAL leading truncation combined with an insertion (deletion-only Rhs is not
-               the only shape possible; this exercises Optional on the truncated part). -->
-          <MorphologicalRule id="mruleTruncOptIns_identity" requiredPartsOfSpeech="posV_identity">
-            <Name>truncate_optional_insert_identity</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="msubTruncOptIns_identity">
-                <MorphologicalInput>
-                  <PhoneticSequence id="pto1_identity">
-                    <OptionalSegmentSequence min="0" max="1">
-                      <Segment segment="charS_identity"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                  <PhoneticSequence id="pto2_identity">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_identity"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <InsertSegments>
-                    <PhoneticShape>o</PhoneticShape>
-                  </InsertSegments>
-                  <CopyFromInput index="pto2_identity"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <MorphemeId>C_identity</MorphemeId>
-            <Gloss>3SGC</Gloss>
-          </MorphologicalRule>
           <!-- case A: truncate a trailing segment matched by LITERAL identity (Segment, not SimpleContext) -->
           <MorphologicalRule id="mruleTruncTrail_tm" requiredPartsOfSpeech="posV_tm">
             <Name>truncate_trail_literal_tm</Name>
@@ -664,34 +577,6 @@
               </MorphologicalSubrule>
             </MorphologicalSubrules>
             <Gloss>3SGB</Gloss>
-          </MorphologicalRule>
-          <!-- case C: OPTIONAL leading truncation combined with an insertion (deletion-only Rhs is not
-               the only shape possible; this exercises Optional on the truncated part). -->
-          <MorphologicalRule id="mruleTruncOptIns_tm" requiredPartsOfSpeech="posV_tm">
-            <Name>truncate_optional_insert_tm</Name>
-            <MorphologicalSubrules>
-              <MorphologicalSubrule id="msubTruncOptIns_tm">
-                <MorphologicalInput>
-                  <PhoneticSequence id="pto1_tm">
-                    <OptionalSegmentSequence min="0" max="1">
-                      <Segment segment="charS_tm"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                  <PhoneticSequence id="pto2_tm">
-                    <OptionalSegmentSequence min="1" max="-1">
-                      <SimpleContext naturalClass="ncAny_tm"/>
-                    </OptionalSegmentSequence>
-                  </PhoneticSequence>
-                </MorphologicalInput>
-                <MorphologicalOutput>
-                  <InsertSegments>
-                    <PhoneticShape>v</PhoneticShape>
-                  </InsertSegments>
-                  <CopyFromInput index="pto2_tm"/>
-                </MorphologicalOutput>
-              </MorphologicalSubrule>
-            </MorphologicalSubrules>
-            <Gloss>3SGC</Gloss>
           </MorphologicalRule>
         </MorphologicalRuleDefinitions>
         <LexicalEntries>

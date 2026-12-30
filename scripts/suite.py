@@ -194,6 +194,7 @@ CHECKS = (
     ("every word carries a behaviour label from the vocabulary", "check_labels"),
     ("docs/grammars.md and stress/README.md list every test case", "check_grammars_md"),
     ("FieldWorks witnesses are well formed", "check_fwdata"),
+    ("Every grammar is representable in FieldWorks editors", "check_editor_shapes"),
     ("vendor/fieldworks matches its PROVENANCE hashes", "vendor_fieldworks"),
     ("Calibration families are well formed", "check_calibration"),
     ("Every shape FieldWorks cannot write has a verdict", "check_verdicts"),

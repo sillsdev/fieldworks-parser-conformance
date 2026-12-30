@@ -17,7 +17,7 @@ HermitCrab at machine `e63b8863` (hc-conformance self-check). All lexemes are in
 
 ## Cells
 
-This test case holds 16 cells in one grammar. Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
+This test case holds 14 cells in one grammar (cells `copy` and `pair` were pruned on 2026-12-29 under amended ADR 0004; see `docs/fieldworks-cannot-say.md` row 38). Cell `redup` (the survivor) keeps its letters, ids and rule ids. Cell `alpha` came from `edge-cases/convergent-alpha-assimilation-homophonous` (folded under fpc#177; its id is in `docs/renames.tsv`). Cell `sites` came from the fpc branch `fix-626-deletion-prune` (`edge-cases/deletion-prune-optional-sites`, never on `main`), so it adds no `docs/renames.tsv` row. It spells its segments with letters `redup` does not use and carries `_sites` on its grammar, morpheme and rule ids; the shared symbolic feature `cell` gives every segment and feature class its cell's value. The cells `tworule`, `xsub` and `xsub-open` do the same with their own suffix. Each word's `note` of `sites` starts with `[cell sites]`; the notes spell letters as the source did, and the header of `words.yaml` names the map.
 
 | Cell | Source | What it pins | Letters (source to cell) |
 |---|---|---|---|
@@ -33,8 +33,6 @@ This test case holds 16 cells in one grammar. Cell `redup` (the survivor) keeps 
 | `cmpl` | fpc#265, sillsdev/PanGloss#1247 | control: a compound whose first member begins at a deleted segment (word-initial deletion) | new: `ፐ`, `አ`, `ተ`, `ኢ` |
 | `inf` | fpc#231, sillsdev/PanGloss#1247 | an infix whose inserted segment and right part are both deleted at one place | new: `π`, `α`, `τ`, `ι` |
 | `wedge` | fpc#286 | a whole-root copy read across a segment deleted at a word edge (own section below) | new: `ⲛ`, `ⲁ`, `ⲧ` |
-| `copy` | fpc#286 | a suffix that copies its input around two unbounded runs of a deleted segment (own section below) | new: `ⴰ`, `ⵜ` |
-| `pair` | sillsdev/PanGloss#1732 | suffix parts that re-read a restored segment and then take the next restored one (own section below) | new: `ⱅ`, `ⱂ`, `ⰽ` |
 | `edge` | sillsdev/PanGloss#1588 | a split-stem doubling beside a right-to-left word-initial deletion (own section below) | new: `ᑎ`, `ᓂ`, `ᐊ` |
 | `mrg` | sillsdev/PanGloss#1735 | morph order after a merge or expansion replaces a whole root and a proclitic then reduplicates (own section below) | new: `ᚨ`, `ᛞ`, `ᛖ`, `ᚷ` |
 
@@ -97,29 +95,6 @@ Mutation (`hc-conformance --propose` at `reference.commit`, one rule dropped fro
 | `delNf_wedge` | `ⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁ`, `ⲁⲛⲛⲁ`, `ⲧⲁⲛⲧⲁⲛ` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ` |
 | `red_wedge` | `ⲁⲧⲁⲛⲁⲧⲁ`, `ⲧⲁⲧⲁ`, `ⲧⲁⲛⲧⲁ`, `ⲁⲛⲛⲁ` | `ⲁⲧⲁ`, `ⲧⲁ`, `ⲁ` |
 
-## Cell `copy`: an unbounded run that only re-reads a restored segment (fpc#286)
-
-Admission: rung 3. No suffix here copied its input around two unbounded runs of a segment that a rule deletes. Every earlier word replays unchanged. Need: analysis restores a deleted `ⵜ` and the suffix pattern can read it over and over (sillsdev/PanGloss#1654).
-
-`delT_copy` (`ⵜ -> 0 / [ⴰ ⵜ] _`) follows the suffix `aff_copy`, which takes the stem as X Y Z (Y and Z runs of `ⵜ`) and writes X X Y Z. Roots `ⵜ`, `ⵜⵜ`, `ⵜⵜⵜ`.
-
-Producibility: the suffix is an affix process (`LoadAffixProcessAllomorph`, `HCLoader.cs`); the deletion is `LoadRewriteRule`.
-
-| Word | Label | Reference | `intended` (status.yaml) |
-|---|---|---|---|
-| `ⵜ` | detecting | `TT`, `T` | adds `TTT`, `TTT+AFF` |
-| `ⵜⵜ` | control | no parse | the same |
-
-`tools/generation-truth --max-roots 1 --max-affixes 1` on this grammar gives exactly the `intended` readings, and its round trip finds all four at `DelReapps` 1, 2 and 3. The reference reads no word through `aff_copy` at the default run, so it is listed in `dead-rules-allowed.tsv`. A `DelReapps` 1 variant was not added: a replay of the whole case with it had not finished after 17 CPU minutes.
-
-Mutation (`hc-conformance` at `reference.commit`, this grammar with only the two words, one rule dropped from its stratum list):
-
-| Rule dropped | Setting | Words that change | Words that do not |
-|---|---|---|---|
-| `delT_copy` | default and `DelReapps` 1 | `ⵜ` (loses `TT`), `ⵜⵜ` (parses as `TT`) | none of the cell |
-| `aff_copy` | default | none | `ⵜ`, `ⵜⵜ` |
-| `aff_copy` | `DelReapps` 1 | `ⵜ` (four readings to three, `TTT+AFF` lost) | `ⵜⵜ` |
-
 ## Cells `cmp` and `inf`: parts that read one deletion site
 
 Admission: rung 3. No word had two parts of one rule that both need the same deleted place: in `deletion-cells-infix-compound` cells `c1` and `c3` every compound member keeps a segment, and in `i2` and `i7` only one input part of the infix rule is all deleted. These cells are here rather than there because that case runs only on a build with sillsdev/machine#670.
@@ -174,32 +149,9 @@ Mutation (`hc-conformance --propose` on each cell alone at `reference.commit`):
 
 At `DelReapps` 1, 2 and 3 the reference gives exactly the `intended` readings of `პა` (run by hand on the cell alone). `tools/generation-truth --max-roots 2 --max-affixes 0` on each cell alone lists no other reading of these words.
 
-## Cell `pair`: a part that re-reads one deleted segment and takes the next one
-
-Admission: rung 3. Cell `copy` re-reads one segment deleted by one rule; no word had a stem part that reads a restored segment again and then a second, different restored segment. Every earlier word replays unchanged. Need: a consumer that keeps only the segment after the re-read loses the reading (sillsdev/PanGloss#1732).
-
-`delT_pair` (`ⱅ -> 0 / ⱅ _`) and `delP_pair` (`ⱂ -> 0 / _ #`) follow two suffixes that take the stem as X Y Z and write X X Y Z: `affB_pair` with Y `ⱅ` and Z `ⱂ`, `affU_pair` with Y and Z runs of them. Roots `ⱅⱅⱂ` (`TTP`) and `ⰽⱅⱂ` (`KTP`).
-
-Producibility: each suffix is an affix process with one input context per part, a run being an iteration context (`LoadAffixProcessAllomorph`, `HCLoader.cs` 1384-1489, and `LoadPatternNode`); it changes the category (`LoadDerivAffixProcessRule`, 975-993), so the two do not stack; the deletions are `LoadRewriteRule` (2052). A compound member with the parts `ⱅ+ ⱂ+` is not here: `LoadEndoCompoundingRule` gives each member one any-segment part.
-
-| Word | Label | Reference | `intended` (status.yaml) |
-|---|---|---|---|
-| `ⱅ` | detecting | `TTP` | adds `AFFB+TTP`, `AFFU+TTP` |
-| `ⰽⰽⱅ` | control: nothing is read twice | `AFFB+KTP`, `AFFU+KTP` | the same |
-
-`tools/generation-truth --max-roots 1 --max-affixes 1` on the cell alone gives exactly the `intended` readings, and the reference gives them at `DelReapps` 1, 2 and 3. PanGloss 0.50.0, built before the fix, gives only `TTP` for `ⱅ`.
-
-Mutation (`hc-conformance` at `reference.commit`, one rule dropped):
-
-| Rule dropped | Words that change | Words that do not |
-|---|---|---|
-| `delT_pair` | `ⱅ` (to no parse) | `ⰽⰽⱅ` |
-| `delP_pair` | `ⱅ`, `ⰽⰽⱅ` (to no parse) | none of the cell |
-| `affB_pair`, or `affU_pair` | `ⰽⰽⱅ` (loses that suffix's reading) | `ⱅ` (the reference row) |
-
 ## Cell `edge`: a copy read only from a restored segment (sillsdev/PanGloss#1588)
 
-Admission: rung 3 for two shapes no word had: a right-to-left deletion beside a doubling that splits the stem, and a word made only of segments the deletion can restore. Every earlier word replays unchanged. The issue's other shapes already have words: a word really doubled across a restored segment (`tptpa` in `edge-cases/syncope-redup-optional-vowel-lattice`, `ⲁⲧⲁⲛⲁⲧⲁ` in cell `wedge`) and a nullable copied part (`edge-cases/nullable-copy-partition-ltr` and `-rtl`).
+Admission: rung 3 for two shapes no word had: a right-to-left deletion beside a doubling that splits the stem, and a word made only of segments the deletion can restore. Every earlier word replays unchanged. The issue's other shapes already have words: a word really doubled across a restored segment (`tptpa` in `edge-cases/syncope-redup-optional-vowel-lattice`, `ⲁⲧⲁⲛⲁⲧⲁ` in cell `wedge`).
 
 These words are meant to catch a parser that refuses a real copy because it was read from a restored segment. That is reasoned from the shapes; no such parser was run. The fix for sillsdev/PanGloss#1588 saves work and changes no reading, so no word here detects the old wasted work, and PanGloss 0.50.0, built before the fix, reads them as the reference does.
 
