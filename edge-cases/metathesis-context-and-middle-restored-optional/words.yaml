@@ -10,21 +10,24 @@ sources:
 requires: [phonology]
 words:
   - word: asa
-    note: >-
-      R0 (tstapa) surfaces as asa and so does PRE+R0 (observed: GenerateWords R0 and R0+PRE at 002bef18). The reference finds R0 only
-      (observed: hc-conformance --propose at reference.commit); it misses PRE+R0, which needs t, p and t restored in one gap before the
-      root, so the recorded result is R0 and status.yaml records R0 and PRE+R0 as the intended answer.
+    note: 'R0 (tstapa) surfaces as asa and so does PRE+R0 (observed: GenerateWords R0 and R0+PRE at 002bef18). The reference finds R0 only (observed: hc-conformance --propose at reference.commit); it misses PRE+R0, which needs t, p and t restored in one gap before the root, so the recorded result is R0 and status.yaml records R0 and PRE+R0 as the intended answer.'
     parses:
-      - signature: "R0|asa"
-        rules: [pd, pr1, td]
-        exercises: ["MetathesisRule > interaction with a rewrite rule"]
-  - word: "+asa"
-    note: >-
-      The prefixed word written with its boundary; only PRE+R0 has one. The reference gives no parse (observed); the intended
-      analysis PRE+R0 is the forward derivation undone.
-    expect_fail: true
+    - signature: PRE+R0|+?asa
+      rules: []
+    - signature: R0|asa
+      rules:
+      - pd
+      - pr1
+      - td
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+  - word: +asa
+    note: The prefixed word written with its boundary; only PRE+R0 has one. The reference gives no parse (observed); the intended analysis PRE+R0 is the forward derivation undone.
+    parses:
+    - signature: PRE+R0|+?asa
+      rules: []
     exercises:
-      - "MetathesisRule > interaction with a rewrite rule"
+    - MetathesisRule > interaction with a rewrite rule
   - word: aa
     note: >-
       Control, no s, so pr1 does not apply: R1 (ata) loses its t to td. Parses in the reference.

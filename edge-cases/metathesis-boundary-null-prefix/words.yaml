@@ -548,21 +548,15 @@ words:
   - word: ïî
     note: '[cell rtlprefix] [cell prefix] Right-to-left rule on prefix s, boundary, root t. The reference gives +?ts: its traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair. A fixed Machine keeps the boundary between the switches (t+?s); status.yaml records that (sillsdev/machine#649).'
     parses:
-      - signature: PRE_prefix_rtlprefix+Z_prefix_rtlprefix|+?ïî
-        rules:
-          - PRE_prefix_rtlprefix
-          - pr1_prefix_rtlprefix
+    - signature: Z_prefix_rtlprefix+PRE_prefix_rtlprefix|ï+?î
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: +ïî
     note: '[cell rtlprefix] [cell prefix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
-    parses:
-      - signature: PRE_prefix_rtlprefix+Z_prefix_rtlprefix|+?ïî
-        rules:
-          - PRE_prefix_rtlprefix
-          - pr1_prefix_rtlprefix
+    expect_fail: true
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: îí
     note: '[cell rtlprefix] [cell prefix] Prefix s then root p: p is not a switch target, so nothing swaps (PRE+Y).'
     parses:
@@ -589,9 +583,11 @@ words:
       - MetathesisRule > right-to-left application
   - word: ï+î
     note: '[cell rtlprefix] The reference rejects it: its right-to-left traversal hands the boundary to the switch matched first and the swap moves it ahead of the pair, so it cannot stay between the swapped segments. A fixed Machine keeps the boundary between them and parses this word (sillsdev/machine#649; status.yaml).'
-    expect_fail: true
+    parses:
+    - signature: Z_prefix_rtlprefix+PRE_prefix_rtlprefix|ï+?î
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: îï
     note: '[cell rtlprefix] [cell prefix] Never a surface: the obligatory rule rewrites st to ts, and C# rejects it.'
     expect_fail: true
@@ -635,26 +631,22 @@ words:
   - word: ìë
     note: '[cell rtlprefix] [cell suffix] Right-to-left rule on root s, boundary, suffix t. The reference gives +?gf (suffix listed before the root): the boundary moves ahead of the pair. A fixed Machine keeps it between the switches (g+?f); status.yaml records that (sillsdev/machine#649).'
     parses:
-      - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|+?ìë
-        rules:
-          - PRE_suffix_rtlprefix
-          - pr1_suffix_rtlprefix
+    - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|ì+?ë
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: +ìë
     note: '[cell rtlprefix] [cell suffix] The same surface with the moved boundary written first: the reference accepts it, a fixed Machine does not (sillsdev/machine#649; status.yaml).'
-    parses:
-      - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|+?ìë
-        rules:
-          - PRE_suffix_rtlprefix
-          - pr1_suffix_rtlprefix
-    exercises:
-      - MetathesisRule > right-to-left application
-  - word: ì+ë
-    note: '[cell rtlprefix] [cell suffix] The surface with the boundary between the switches, where a fixed Machine puts it (sillsdev/machine#649; status.yaml). The reference rejects it.'
     expect_fail: true
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
+  - word: ì+ë
+    note: '[cell rtlprefix] [cell suffix] The surface with the boundary between the switches, where a fixed Machine puts it (sillsdev/machine#649; status.yaml). The reference rejects it.'
+    parses:
+    - signature: PRE_suffix_rtlprefix+Z_suffix_rtlprefix|ì+?ë
+      rules: []
+    exercises:
+    - MetathesisRule > right-to-left application
   - word: êì
     note: '[cell rtlprefix] [cell suffix] Root p then suffix t: no swap (Y+PRE).'
     parses:
@@ -724,26 +716,22 @@ words:
   - word: ðüû
     note: '[cell rtlcontext] [cell left-right-to-left] Right-to-left rule a _ [s t] over prefix a+ and root st: traversal meets t, then s, then steps over the boundary. The reference gives that skipped boundary to s''s group, so the swap moves it after t and the surface is at+s (the row records that). A fixed Machine keeps the boundary ahead of the pair, as the reference''s own leftToRightIterative control does (a+ts); status.yaml records that as intended (sillsdev/machine#649).'
     parses:
-      - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ðü+?û
-        rules:
-          - PRE_left-right-to-left_rtlcontext
-          - pr1_left-right-to-left_rtlcontext
+    - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ð+?üû
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: ðü+û
     note: '[cell rtlcontext] [cell left-right-to-left] The surface with the boundary written before s: the reference accepts it because of the group it gives the boundary (see ats); a fixed Machine gives no parse (status.yaml, sillsdev/machine#649).'
-    parses:
-      - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ðü+?û
-        rules:
-          - PRE_left-right-to-left_rtlcontext
-          - pr1_left-right-to-left_rtlcontext
-    exercises:
-      - MetathesisRule > right-to-left application
-  - word: ð+üû
-    note: '[cell rtlcontext] [cell left-right-to-left] The boundary left after the context, where a+st puts it. The reference rejects it because of the group it gives the boundary (see ats); a fixed Machine parses it as ats (status.yaml, sillsdev/machine#649).'
     expect_fail: true
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
+  - word: ð+üû
+    note: '[cell rtlcontext] [cell left-right-to-left] The boundary left after the context, where a+st puts it. The reference rejects it because of the group it gives the boundary (see ats); a fixed Machine parses it as ats (status.yaml, sillsdev/machine#649).'
+    parses:
+    - signature: PRE_left-right-to-left_rtlcontext+Z_left-right-to-left_rtlcontext|ð+?üû
+      rules: []
+    exercises:
+    - MetathesisRule > right-to-left application
   - word: ð+ûü
     note: '[cell rtlcontext] [cell left-right-to-left] Never a surface: the obligatory rule rewrites a+st, and C# rejects it.'
     expect_fail: true
@@ -1083,14 +1071,18 @@ words:
       - MetathesisRule > right-to-left application
   - word: ljk
     note: '[cell rtlmiddle] The swap with the boundary left out. The reference gives no parse (machine#649; #619 was fixed by #620); status.yaml records the intended answer (machine#649): a fixed Machine gives PRE+R0 with the surface t p + s.'
-    expect_fail: true
+    parses:
+    - signature: R0_rtlmiddle+PRE_rtlmiddle|lj+?k
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: lj+k
     note: '[cell rtlmiddle] The swap with the boundary between p and s, as the left-to-right control and both candidate Machine fixes give. The reference gives no parse (machine#649; #619 was fixed by #620); status.yaml records the intended answer (machine#649).'
-    expect_fail: true
+    parses:
+    - signature: R0_rtlmiddle+PRE_rtlmiddle|lj+?k
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: +jlk
     note: '[cell rtlmiddle] A leading boundary: no parse.'
     expect_fail: true

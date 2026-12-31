@@ -46,34 +46,66 @@ requires:
 words:
   - word: +sp
     note: '[cell gap] Root pst: pm0 swaps `p s` to `s p`, and pd0 then deletes `t`; hc.dll generates `+sp` from NU0+R2 but cannot parse it, because analysis restores `t?` between the switches and pairs it with a switch. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R2|+?sp
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: +spa
     note: '[cell gap] As +sp, with root tpsa (R0) or pst plus suffix SU1. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R0|+?spa
+      rules: []
+    - signature: NU0+R2+SU1|+?spa
+      rules: []
+    - signature: NU0+R2+SU1|+?spa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: sp
     note: '[cell gap] As +sp without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R2|+?sp
+      rules: []
+    - signature: R2|sp
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: spa
     note: '[cell gap] As +spa without the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R0|+?spa
+      rules: []
+    - signature: NU0+R2+SU1|+?spa
+      rules: []
+    - signature: NU0+R2+SU1|+?spa
+      rules: []
+    - signature: R0|spa
+      rules: []
+    - signature: R2+SU1|spa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: spaa
     note: '[cell gap] Root tpsa plus suffix SU1 `a`. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R0+SU1|+?spaa
+      rules: []
+    - signature: NU0+R0+SU1|+?spaa
+      rules: []
+    - signature: R0+SU1|spaa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: +spaa
     note: '[cell gap] As spaa with the NU0 prefix. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: NU0+R0+SU1|+?spaa
+      rules: []
+    - signature: NU0+R0+SU1|+?spaa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: psa
     note: '[cell gap] Control: root ptsa after pd0 deletes `t`; the letters already stand as p then s, so no swap is undone and nothing restored between switches changes the result. Both engines agree, so the six rejections above come from the swap-then-gap path alone. Removing pd0 (and the `t` of the roots) makes all six parse in C#.'
     parses:
@@ -118,14 +150,20 @@ words:
           - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: bfb
     note: '[cell restored] R0 (stapa) surfaces as asa and so does PRE+R0 (observed: GenerateWords R0 and R0+PRE). The reference gives no parse (observed), so the expected result is empty and status.yaml records R0 and PRE+R0 as the intended answer (derived: the forward derivations above, undone). R1 (ata) surfaces as aa, not asa.'
-    expect_fail: true
+    parses:
+    - signature: PRE_restored+R0_restored|+?bfb
+      rules: []
+    - signature: R0_restored|bfb
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: +bfb
     note: '[cell restored] The prefixed word written with its boundary; only PRE+R0 has one. The reference gives no parse (observed); the intended analysis PRE+R0 is derived.'
-    expect_fail: true
+    parses:
+    - signature: PRE_restored+R0_restored|+?bfb
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: bb
     note: '[cell restored] Control, no s, so pr1 does not apply: R1 (ata) loses its t to td. Parses in the reference.'
     parses:
@@ -275,19 +313,25 @@ words:
           - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: wzr
     note: '[cell pos] Simple metathesis word, blocked by the posDel-scoped h deletion of a later stratum. The reference gives no parse (observed); the intended analysis NIU is derived.'
-    expect_fail: true
+    parses:
+    - signature: NIU_pos|wzr
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+    - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
   - word: vz+r
     note: '[cell pos] Boundary metathesis word, blocked by the same deletion. The reference gives no parse (observed); the intended analysis MI+3SGU is derived.'
-    expect_fail: true
+    parses:
+    - signature: MI_pos+3SGU_pos|vz+?r
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+    - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
   - word: vzr
     note: '[cell pos] The same word written without the boundary, the form GenerateWords prints and a FieldWorks user types. The reference gives no parse (observed); the intended analysis MI+3SGU is derived and matches the prHDel-removed control.'
-    expect_fail: true
+    parses:
+    - signature: MI_pos+3SGU_pos|vz+?r
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
+    - MetathesisRule > interaction with a rewrite rule > part-of-speech-gated deletion in a later stratum
   - word: or
     note: '[cell pos] Control, the deletion rule''s own word, h deleted between vowels.'
     parses:
@@ -424,56 +468,52 @@ words:
   - word: yžā
     note: '[cell feed] Root šyā, or prefix š+ on root yā: pm_feed swaps š and y, then pz_feed changes the moved š before ā. The reference reads only the root (sillsdev/machine#650); status.yaml records the intended answer.'
     parses:
-      - signature: "SYA_feed|yžā"
-        rules:
-          - pm_feed
-          - pz_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    - signature: SYA_feed|yžā
+      rules:
+      - pm_feed
+      - pz_feed
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: YA_feed+S_feed|y+?žā
+      rules: []
   - word: yšā
     note: '[cell feed] The change after the swap is obligatory, so y š ā should not surface. The reference parses it as š+yā (sillsdev/machine#650); status.yaml records the intended answer.'
-    parses:
-      - signature: "YA_feed+S_feed|y+?šā"
-        rules:
-          - S_feed
-          - pm_feed
-          - pz_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    expect_fail: true
+    exercises:
+    - MetathesisRule > interaction with a rewrite rule
   - word: yā
     note: '[cell feed] Bare root yā, root đyā, or prefix đ+ on root yā: pg_feed deletes the moved đ before ā. The reference misses the prefixed reading (sillsdev/machine#650); status.yaml records the intended answer.'
     parses:
-      - signature: "DYA_feed|yā"
-        rules:
-          - pg_feed
-          - pm_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
-      - signature: "YA_feed|yā"
-        rules:
-          - pg_feed
-          - pm_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    - signature: DYA_feed|yā
+      rules:
+      - pg_feed
+      - pm_feed
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: YA_feed+D_feed|y+?ā
+      rules: []
+    - signature: YA_feed|yā
+      rules:
+      - pg_feed
+      - pm_feed
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
   - word: yđā
     note: '[cell feed] The deletion after the swap is obligatory, so y đ ā should not surface. The reference parses it as đ+yā (sillsdev/machine#650); status.yaml records the intended answer.'
-    parses:
-      - signature: "YA_feed+D_feed|y+?đā"
-        rules:
-          - D_feed
-          - pg_feed
-          - pm_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    expect_fail: true
+    exercises:
+    - MetathesisRule > interaction with a rewrite rule
   - word: yħā
     note: '[cell feed] Root ħyā, or prefix ħ+ on root yā: ā follows the moved ħ, so the word-final rule pt_feed leaves it. The reference reads only the root (sillsdev/machine#650); status.yaml records the intended answer.'
     parses:
-      - signature: "HYA_feed|yħā"
-        rules:
-          - pm_feed
-          - pt_feed
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    - signature: HYA_feed|yħā
+      rules:
+      - pm_feed
+      - pt_feed
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: YA_feed+H_feed|y+?ħā
+      rules: []
   - word: yŧā
     note: '[cell feed] Control: ħ is not at the word end, so y ŧ ā does not surface. The reference agrees.'
     expect_fail: true
@@ -488,6 +528,8 @@ words:
     - "MetathesisRule > interaction with a rewrite rule"
   - word: ɓɗɗ
     note: '[cell swapchange] detector'
-    expect_fail: true
+    parses:
+    - signature: R2_swapchange|ɓɗɗ
+      rules: []
     exercises:
-    - "MetathesisRule > interaction with a rewrite rule"
+    - MetathesisRule > interaction with a rewrite rule

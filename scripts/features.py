@@ -86,7 +86,7 @@ class Suite:
         self.labels = constructs(root) + list(child_labels(root))
         self.meanings = {label: meaning for label, (_, meaning) in child_labels(root).items()}
         status = load_words(root / "status.yaml") or {}
-        self.defects = [r for r in status.get("exceptions") or [] if r["kind"] == "reference-defect"]
+        self.defects = [r for r in status.get("exceptions") or [] if r["kind"] == "engine-deviation"]
         self.declined = declined_rows(root)
         self.shapes = [{name: getattr(shape, "name" if name == "shape" else name) for name in SHAPES_HEADER} for shape in SHAPES]
 
@@ -420,11 +420,11 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
         out += [
             "FieldWorks morphological parsers break words into roots, affixes, and sound changes. Below, "
             f"{counts['with_example']} of {counts['questions']} questions pair a word with a plain-English "
-            "explanation and, where useful, a spelling the same grammar rejects. Expected results come from the "
-            "reference parser, C# HermitCrab ([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)), "
-            "except where [status.yaml](../status.yaml) records a reference defect "
-            "([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)); none of the words shown has a "
-            "recorded defect. See [behaviours.md](behaviours.md) for the full behaviour and defect inventory.", "",
+            "explanation and, where useful, a spelling the same grammar rejects. Contract answers live in "
+            "`words.yaml` ([ADR 0016](adr/0016-contract-first-and-engine-deviations.md)); HermitCrab's tracked "
+            "deviations live in [status.yaml](../status.yaml) (`kind: engine-deviation`), and none of the words "
+            "shown has a recorded deviation. See [behaviours.md](behaviours.md) for the full behaviour and defect "
+            "inventory.", "",
         ]
     out += [
         "## At a glance", "",
@@ -477,11 +477,10 @@ def markdown(data: dict, *, details: bool = True, site: bool = False) -> str:
         out += declined_shapes_table(data["limits"]["declined_shapes"], site=True)
         out += [
             "", "## For parser developers", "",
-            "Expected results come from C# HermitCrab "
-            "([ADR 0002](adr/0002-reference-is-the-only-source-of-expected-results.md)), except where "
-            "[status.yaml](../status.yaml) records a reference defect "
-            "([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md)); none of the words shown above has a "
-            "recorded defect. Declined rule shapes are specified in [ADR 0014](adr/0014-declined-rules.md) and "
+            "Contract answers live in `words.yaml` "
+            "([ADR 0016](adr/0016-contract-first-and-engine-deviations.md)), and HermitCrab's tracked deviations "
+            "live in [status.yaml](../status.yaml) (`kind: engine-deviation`); none of the words shown above has "
+            "a recorded deviation. Declined rule shapes are specified in [ADR 0014](adr/0014-declined-rules.md) and "
             "[declined-shapes.tsv](../declined-shapes.tsv). See [behaviours.md](behaviours.md) for every construct, "
             "child behaviour, known reference defect, and declined shape in the suite.", "",
             "Tracking issues for declined rule shapes:", "",

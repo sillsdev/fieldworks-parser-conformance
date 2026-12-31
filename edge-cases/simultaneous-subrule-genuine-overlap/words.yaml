@@ -376,14 +376,20 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: kyyy
     note: '[cell selfov] Detector: an odd run of three, where the two-segment focus overlaps itself (positions 1-2 and 2-3). Synthesis generates it from knnn and from knn plus the suffix; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: R2_selfov+SUF_selfov|kyyy
+      rules: []
+    - signature: R3_selfov|kyyy
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: kyyyyy
     note: '[cell selfov] Detector: an odd run of five, only reachable as the root knnnn plus the suffix. Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: R4_selfov+SUF_selfov|kyyyyy
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: knnn
     note: '[cell selfov] Control: the underlying odd run; not a surface word.'
     expect_fail: true
@@ -404,9 +410,13 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: kyyyyyyy
     note: '[cell selfov] Detector: an odd run of seven, the longest so far. Synthesis generates it from knnnnnn plus the suffix and from knnnnnnn; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: R6_selfov+SUF_selfov|kyyyyyyy
+      rules: []
+    - signature: R7_selfov|kyyyyyyy
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: kyyyyyyyy
     note: '[cell selfov] Control: an even run of eight, the root knnnnnnn plus the suffix. Parses.'
     parses:
@@ -431,9 +441,11 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: óóó
     note: '[cell edge] Detector: an odd run of three that is the whole word (root òòò), so the run touches the left and the right edge with nothing beside it. Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: E3_edge|óóó
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: óóóó
     note: '[cell edge] Control: an even run of four that is the whole word. It parses.'
     parses:
@@ -444,19 +456,25 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: óóóóó
     note: '[cell edge] Detector: an odd run of five that is the whole word (root òòòòò). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: E5_edge|óóóóó
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: óóóô
     note: '[cell edge] Detector: an odd run of three at the left edge, the anchor ô on its right (root òòòô). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: L3_edge|óóóô
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ôóóó
     note: '[cell edge] Detector: an odd run of three at the right edge, the anchor ô on its left (root ôòòò). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: R3_edge|ôóóó
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: òòò
     note: '[cell edge] Control: the underlying whole-word run of three; not a surface word.'
     expect_fail: true
@@ -464,19 +482,25 @@ words:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: úúúûúúú
     note: '[cell split] Detector: two odd runs of three split by the non-target û (root ùùùûùùù). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: S33_split|úúúûúúú
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: úúúûúú
     note: '[cell split] Detector: an odd run of three, û, an even run of two (root ùùùûùù). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: S32_split|úúúûúú
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: úúûúúú
     note: '[cell split] Detector: an even run of two, û, an odd run of three (root ùùûùùù). Synthesis generates it; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: S23_split|úúûúúú
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: úúûúú
     note: '[cell split] Control: an even run either side of û (root ùùûùù). It parses.'
     parses:
@@ -492,9 +516,13 @@ words:
       - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ìöïï
     note: '[cell inter] Detector: an odd run of three whose first y is read by the later rule prLate (y -> ö after ì). Synthesis generates it from ìîîî and, through the earlier rule prFeed (í -> î), from ìííí; analysis does not find it.'
-    expect_fail: true
+    parses:
+    - signature: I1_inter|ìöïï
+      rules: []
+    - signature: I2_inter|ìöïï
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ìöï
     note: '[cell inter] Control: an even run of two read by the later rule, from ìîî and from ìíí (feeding). It parses.'
     parses:
@@ -574,14 +602,18 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ýÿÿÿÿ
     note: '[cell tri] A run of four: the three-segment focus overlaps itself by two (root ýññññ).'
-    expect_fail: true
+    parses:
+    - signature: T4_tri|ýÿÿÿÿ
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ýÿÿÿÿÿ
     note: '[cell tri] A run of five: matches overlap by two and by one (root ýñññññ).'
-    expect_fail: true
+    parses:
+    - signature: T5_tri|ýÿÿÿÿÿ
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ýÿÿÿÿÿÿ
     note: '[cell tri] A run of six: matches overlap by two and by one, and two matches tile it (root ýññññññ).'
     parses:
@@ -660,9 +692,11 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωθθθ
     note: '[cell alphacont] A run of three, two matches sharing the middle segment (root ωτττ).'
-    expect_fail: true
+    parses:
+    - signature: R2_alphacont|ωθθθ
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωθθθθ
     note: '[cell alphacont] Control: a run of four, which two matches tile.'
     parses:
@@ -681,9 +715,11 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωζζζ
     note: '[cell alphacont] The other value of the variable, a run of three (root ωδδδ).'
-    expect_fail: true
+    parses:
+    - signature: R5_alphacont|ωζζζ
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωτδτ
     note: '[cell alphacont] Control: mixed voice, the variable fails at both pairs and nothing is rewritten.'
     parses:
@@ -701,9 +737,11 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωτζζζ
     note: '[cell alphacont] Mixed voice: the variable fails at the first pair and holds over a run of three (root ωτδδδ).'
-    expect_fail: true
+    parses:
+    - signature: R8_alphacont|ωτζζζ
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ωττ
     note: '[cell alphacont] Control: the underlying run of two; not a surface word.'
     expect_fail: true
@@ -772,19 +810,25 @@ words:
           - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ччц
     note: '[cell disagree] A run of three: both matches fire and disagree about the middle segment (root ццц).'
-    expect_fail: true
+    parses:
+    - signature: R2_disagree|ччц
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: чччц
     note: '[cell disagree] A run of four: every inner segment is in two matches that disagree (root цццц).'
-    expect_fail: true
+    parses:
+    - signature: R3_disagree|чччц
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ччччц
     note: '[cell disagree] A run of five (root ццццц).'
-    expect_fail: true
+    parses:
+    - signature: R4_disagree|ччччц
+      rules: []
     exercises:
-      - RewriteRule Simultaneous > multi-node focus overlapping itself
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: ццц
     note: '[cell disagree] Control: the underlying run of three; not a surface word.'
     expect_fail: true
@@ -800,9 +844,11 @@ words:
       - 'RewriteRule Simultaneous > multi-node focus overlapping itself'
   - word: эввф
     note: '[cell lenv] Detecting. The run of three after э (root эффф): both matches fire, the second with the first ф as its left context. The reference gives no parse (status.yaml, sillsdev/machine#727).'
-    expect_fail: true
+    parses:
+    - signature: R2_lenv|эввф
+      rules: []
     exercises:
-      - 'RewriteRule Simultaneous > multi-node focus overlapping itself'
+    - RewriteRule Simultaneous > multi-node focus overlapping itself
   - word: эффф
     note: '[cell lenv] Near miss: the underlying run of three; not a surface word.'
     expect_fail: true
@@ -817,9 +863,11 @@ words:
     - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: γγγ
     note: '[cell ltrpair] detector'
-    expect_fail: true
+    parses:
+    - signature: R2_ltrpair|γγγ
+      rules: []
     exercises:
-    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output"
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output
   - word: μμ
     note: '[cell rtlpair] control'
     parses:
@@ -829,9 +877,11 @@ words:
     - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: μμμ
     note: '[cell rtlpair] detector'
-    expect_fail: true
+    parses:
+    - signature: R2_rtlpair|μμμ
+      rules: []
     exercises:
-    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output"
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two-segment change beside a segment that already matches its output
   - word: и
     note: '[cell order] control'
     parses:
@@ -841,14 +891,18 @@ words:
     - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: зи
     note: '[cell order] detector'
-    expect_fail: true
+    parses:
+    - signature: R2_order|зи
+      rules: []
     exercises:
-    - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules, the first conditioned on a segment the second rewrites"
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > two subrules, the first conditioned on a segment the second rewrites
   - word: ադւբ
     note: '[cell rbfar] The optional consonant restored after d is voiceless and disagrees with b; the d beyond it agrees. The class is {d, t}; d is defined before the 63rd character definition and t after it.'
-    expect_fail: true
+    parses:
+    - signature: ADOB_rbfar|ադւբ
+      rules: []
     exercises:
-    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: ատւպ
     note: '[cell rbfar] Control: the consonants on both sides of the raised vowel are voiceless; there is no d, so no t is restored.'
     parses:
@@ -880,9 +934,11 @@ words:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: ადუბ
     note: '[cell rbnear] The optional consonant restored after d is voiceless and disagrees with b; the d beyond it agrees. The class is {d, t}; d and t are both defined before the 63rd character definition.'
-    expect_fail: true
+    parses:
+    - signature: ADOB_rbnear|ადუბ
+      rules: []
     exercises:
-    - "Alpha-variable phonological environments (VariableFeature/AlphaVariables)"
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: ატუპ
     note: '[cell rbnear] Control: the consonants on both sides of the raised vowel are voiceless; there is no d, so no t is restored.'
     parses:

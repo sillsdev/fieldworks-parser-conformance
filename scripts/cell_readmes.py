@@ -10,14 +10,15 @@ Which fixtures these are is decided by the markers, never by a fixture name. The
 evidence, oracle). Everything else is derived from the fixture's words.yaml and status.yaml:
 
   - cells-by-setting: one row per listed word, in file order. The cell is the `[cell ID]` tag at the start of the
-    word's note, shown as the Source column of that cell's row in the authored Cells table. "Reference at DelReapps 0"
-    is the number of parses the word row pins. "Missing at 0 / 1 / 2 / 3" is read from the status.yaml reference-defect
-    row of the word ("missing at DelReapps 0: a, 1: b, 2: c, 3: d"), zero for a word with no such row, and
-    "Generated" is reference plus missing at 0.
+    word's note, shown as the Source column of that cell's row in the authored Cells table. "Generated" is the number
+    of contract parses the word row pins in words.yaml. "Missing at 0 / 1 / 2 / 3" is read from the status.yaml
+    engine-deviation row of the word ("missing at DelReapps 0: a, 1: b, 2: c, 3: d"), zero for a word with no such
+    row, and "Reference at DelReapps 0" is the number of parses listed in that row's `actual` field (or "Generated"
+    when there is no deviation row).
   - cells-controls: the cells with no control word, a control being a word whose note begins `[cell ID] Control` (a word that never surfaces is not one)
 
 `generate()` also reports what the data contradicts: a word with no cell tag or an unknown cell, a cell with no
-words, and a status row whose `intended` lists a different number of readings than reference plus missing at 0.
+words, and a status row whose `actual` count plus missing at 0 differs from the word's contract parse count.
 """
 import re
 from pathlib import Path
@@ -55,7 +56,7 @@ def cell_sources(readme: str) -> dict:
 
 
 def missing_by_word(status_rows: list, case: str) -> dict:
-    """(word -> (missing counts at 0/1/2/3, intended reading count), problems) from the case's status.yaml default-run word rows (a row with a `variant` grades another run and is not read).
+    """(word -> (missing counts at 0/1/2/3, actual reading count), problems) from the case's status.yaml default-run word rows (a row with a `variant` grades another run and is not read).
 
     A word row whose reason lacks the 'missing at DelReapps 0: a, 1: b, 2: c, 3: d' wording is a problem, never a silent zero."""
     found, problems = {}, []
@@ -67,8 +68,9 @@ def missing_by_word(status_rows: list, case: str) -> dict:
             problems.append(f"status.yaml row for {case} word {row['word']!r} has no 'missing at DelReapps 0: a, 1: b, 2: c, 3: d' "
                             "in its reason; the Cases by setting table cannot be generated without it")
             continue
-        intended = [part for part in (row.get("intended") or "").split(";") if part.strip()]
-        found[row["word"]] = ([int(g) for g in match.groups()], len(intended))
+        raw_actual = (row.get("actual") or "").strip()
+        actual_count = 0 if raw_actual == "no parse" else len([part for part in raw_actual.split(";") if part.strip()])
+        found[row["word"]] = ([int(g) for g in match.groups()], actual_count)
     return found, problems
 
 
@@ -83,12 +85,12 @@ def word_rows(words: list, sources: dict, missing: dict):
         if tag.group(1) not in sources:
             problems.append(f"word {word['word']!r} names cell {tag.group(1)!r}, which the Cells table does not list")
             continue
-        reference = len(word.get("parses") or [])
-        counts, intended = missing.get(word["word"], ([0, 0, 0, 0], None))
-        generated = reference + counts[0]
-        if intended is not None and intended != generated:
-            problems.append(f"word {word['word']!r}: status.yaml lists {intended} intended readings, "
-                            f"the row pins {reference} and misses {counts[0]} at DelReapps 0")
+        generated = len(word.get("parses") or [])
+        counts, actual_count = missing.get(word["word"], ([0, 0, 0, 0], None))
+        reference = actual_count if actual_count is not None else generated
+        if actual_count is not None and reference + counts[0] != generated:
+            problems.append(f"word {word['word']!r}: words.yaml lists {generated} contract readings, "
+                            f"status.yaml actual has {reference} and misses {counts[0]} at DelReapps 0")
         rows.append((word["word"], tag.group(1), sources[tag.group(1)], generated, reference, counts))
     return rows, problems
 

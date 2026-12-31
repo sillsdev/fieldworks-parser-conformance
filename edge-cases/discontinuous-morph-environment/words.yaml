@@ -34,21 +34,16 @@ words:
         exercises:
           - "AffixProcessRule: prefix/suffix/circumfix/infix"
   - word: zuexbu
-    note: >-
-      Discriminating rejection: the merged root span has u at its right edge from the suffix, but
-      the middle root piece is followed by x at an inner boundary. A single merged-span check would
-      accept this; the reference's per-piece validation rejects it. The intended answer is open (sillsdev/machine#630): the closed fix
-      sillsdev/machine#631 tests the whole span and parses it. status.yaml records that.
-    expect_fail: true
-    blocked_by: [mrBadInfix]
+    note: 'Discriminating rejection: the merged root span has u at its right edge from the suffix, but the middle root piece is followed by x at an inner boundary. A single merged-span check would accept this; the reference''s per-piece validation rejects it. The intended answer is open (sillsdev/machine#630): the closed fix sillsdev/machine#631 tests the whole span and parses it. status.yaml records that.'
+    parses:
+    - signature: BADONE+BINF+SUFB|zuexbu
+      rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+    - 'AffixProcessRule: prefix/suffix/circumfix/infix'
   - word: zuixdu
-    note: >-
-      Discriminating rejection: like zuexbu, the first and last merged edges see u, while the middle
-      root piece is followed by x. This independent root confirms the reference's failure is per-piece, not lexical. The intended answer is open
-      (sillsdev/machine#630); status.yaml records the whole-span parse.
-    expect_fail: true
-    blocked_by: [mrBadInfix]
+    note: 'Discriminating rejection: like zuexbu, the first and last merged edges see u, while the middle root piece is followed by x. This independent root confirms the reference''s failure is per-piece, not lexical. The intended answer is open (sillsdev/machine#630); status.yaml records the whole-span parse.'
+    parses:
+    - signature: BADTWO+BINF+SUFB|zuixdu
+      rules: []
     exercises:
-      - "AffixProcessRule: prefix/suffix/circumfix/infix"
+    - 'AffixProcessRule: prefix/suffix/circumfix/infix'

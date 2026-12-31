@@ -51,10 +51,12 @@ words:
       - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
 
   - word: dpo
-    note: "[cell voicing] Detector. The prefix d- makes the root's first consonant voiceless, and prDevoice (b > p) leaves voice open on a surface p. The reference generates dpo from M+po and cannot parse it: undoing the modification narrows the open voice to voiced, which root po does not have."
-    expect_fail: true
+    note: '[cell voicing] Detector. The prefix d- makes the root''s first consonant voiceless, and prDevoice (b > p) leaves voice open on a surface p. The reference generates dpo from M+po and cannot parse it: undoing the modification narrows the open voice to voiced, which root po does not have.'
+    parses:
+    - signature: M_voice+PO_voice|dpo
+      rules: []
     exercises:
-      - "MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext"
+    - 'MorphologicalOutputAction: ModifyFromInput/InsertSimpleContext'
 
   - word: dbo
     note: "[cell voicing] Control. b > p leaves no surface b, so dbo has no parse; a parser that accepts b for the root's p gives M+po."

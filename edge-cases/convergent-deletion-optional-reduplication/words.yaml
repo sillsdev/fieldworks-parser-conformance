@@ -397,11 +397,13 @@ words:
   - word: jdld
     note: '[cell sites] Detecting. Root kaniia: both i''s delete after n (the second only once the first is gone), so generation gives kana from both R6 (kaniia) and R7 (kania). The reference finds only R7 (observed, hc-conformance --propose at reference.commit): analysis does not restore the two i''s, so R6 is missing (sillsdev/machine#679, status.yaml records both readings as the intended answer).'
     parses:
-      - signature: R7_sites|jdld
-        rules:
-          - prDelI_sites
+    - signature: R6_sites|jdld
+      rules: []
+    - signature: R7_sites|jdld
+      rules:
+      - prDelI_sites
     exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: d
     note: '[cell sites] root app: prSimP deletes both p''s, the second after a consonant that is the first p'
     parses:
@@ -1042,9 +1044,11 @@ words:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: êé
     note: '[cell xsub] Detecting. One simultaneous rule with two subrules, a deleted after p before a and a deleted after a before k. The root paak loses both a at once and surfaces as pk, but each a needs the other as context, so no single restored a recovers it; analysis finds no reading.'
-    expect_fail: true
+    parses:
+    - signature: PAAK_xsub|êé
+      rules: []
     exercises:
-      - RewriteRule Simultaneous
+    - RewriteRule Simultaneous
   - word: êæé
     note: '[cell xsub] Control. The root paaak loses its first and last a (not the middle one) and the root pak loses none, so pak has both readings.'
     parses:
@@ -1059,11 +1063,13 @@ words:
   - word: ðï
     note: '[cell xsub-open] Detecting. One simultaneous rule with two subrules, a deleted after p before a and a deleted before k. The roots paak (both a deleted at once, the first needing the second as context) and pak (the a before k) surface as pk.'
     parses:
-      - signature: PAK_xsub-open|ðï
-        rules:
-          - delX_xsub-open
+    - signature: PAAK_xsub-open|ðï
+      rules: []
+    - signature: PAK_xsub-open|ðï
+      rules:
+      - delX_xsub-open
     exercises:
-      - RewriteRule Simultaneous
+    - RewriteRule Simultaneous
   - word: ðìï
     note: '[cell xsub-open] Control. The root paaak loses its first and last a, so pak has this one reading.'
     parses:
@@ -1120,22 +1126,26 @@ words:
   - word: պա
     note: '[cell cmp] Detecting. Roots պա, պատ and տ, compounded in either order; every տ after ա or տ deletes. The reference reads the root տ only where one տ was deleted.'
     parses:
-      - signature: PAT_cmp|պա
-        rules:
-          - delT_cmp
-      - signature: PA_cmp+T_cmp|պա+?
-        rules:
-          - cr1_cmp
-          - delT_cmp
-      - signature: PA_cmp+T_cmp|պա+?
-        rules:
-          - cr2_cmp
-          - delT_cmp
-      - signature: PA_cmp|պա
-        rules:
-          - delT_cmp
+    - signature: PAT_cmp+T_cmp|պա+?
+      rules: []
+    - signature: PAT_cmp+T_cmp|պա+?
+      rules: []
+    - signature: PAT_cmp|պա
+      rules:
+      - delT_cmp
+    - signature: PA_cmp+T_cmp|պա+?
+      rules:
+      - cr1_cmp
+      - delT_cmp
+    - signature: PA_cmp+T_cmp|պա+?
+      rules:
+      - cr2_cmp
+      - delT_cmp
+    - signature: PA_cmp|պա
+      rules:
+      - delT_cmp
     exercises:
-      - CompoundingRule > junction phonology
+    - CompoundingRule > junction phonology
   - word: պի
     note: '[cell cmp] Control. The root պի, which no rule touches.'
     parses:
@@ -1146,11 +1156,15 @@ words:
   - word: პა
     note: '[cell cmpn] Detecting. Roots პატ and ტ, compounded in either order; every ტ after ა or ტ deletes, so the first word ends at a deleted segment and no root is spelled like what is left.'
     parses:
-      - signature: PAT_cmpn|პა
-        rules:
-          - delT_cmpn
+    - signature: PAT_cmpn+T_cmpn|პა+?
+      rules: []
+    - signature: PAT_cmpn+T_cmpn|პა+?
+      rules: []
+    - signature: PAT_cmpn|პა
+      rules:
+      - delT_cmpn
     exercises:
-      - CompoundingRule > junction phonology
+    - CompoundingRule > junction phonology
   - word: პი
     note: '[cell cmpn] Control. The root პი, which no rule touches.'
     parses:
@@ -1194,14 +1208,18 @@ words:
   - word: πα
     note: '[cell inf] Detecting. Roots πα, πατ and παττ and an infix τ written between two τ; every τ after α or τ deletes.'
     parses:
-      - signature: PAT_inf|πα
-        rules:
-          - delT_inf
-      - signature: PA_inf|πα
-        rules:
-          - delT_inf
+    - signature: PATT_inf+INFT_inf|πα+?+?
+      rules: []
+    - signature: PATT_inf|πα
+      rules: []
+    - signature: PAT_inf|πα
+      rules:
+      - delT_inf
+    - signature: PA_inf|πα
+      rules:
+      - delT_inf
     exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
   - word: πι
     note: '[cell inf] Control. The root πι, which no rule touches.'
     parses:

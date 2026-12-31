@@ -179,13 +179,13 @@ words:
     - "MetathesisRule > interaction with a rewrite rule"
   - word: mimimi
     note: '[cell skip] detector'
-    expect_fail: true
+    parses:
+    - signature: R2_skip|mimimi
+      rules: []
     exercises:
-    - "MetathesisRule > interaction with a rewrite rule"
+    - MetathesisRule > interaction with a rewrite rule
   - word: mimiim
     note: '[cell skip] the form the reference generates, which is wrong'
-    parses:
-    - signature: "R2_skip|mimiim"
-      rules: [pe_skip, pm_skip]
+    expect_fail: true
     exercises:
-    - "MetathesisRule > interaction with a rewrite rule"
+    - MetathesisRule > interaction with a rewrite rule

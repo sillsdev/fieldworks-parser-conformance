@@ -40,31 +40,35 @@ words:
   - word: asa
     note: '[cell ltr] R0 (aspa) loses its p; PRE+R0 needs two p before the root, one of them the skipped p handed to a switch. Derived, not recorded: R1 (saa) also surfaces as asa (pr1 swaps s and a), the clean pairing; the reference does not find it (sillsdev/machine#649).'
     parses:
-      - signature: R0|asa
-        rules:
-          - pd
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
-      - signature: PRE+R0|+?asa
-        rules:
-          - PRE
-          - pd
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    - signature: PRE+R0|+?asa
+      rules:
+      - PRE
+      - pd
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: R0|asa
+      rules:
+      - pd
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: R1|asa
+      rules: []
   - word: astt
     note: '[cell ltr] The same with the roots astt (R2) and satt (R3). Recorded: R2 and PRE+R2. Derived, not recorded: R3 swaps to astt, which the reference does not find (sillsdev/machine#649).'
     parses:
-      - signature: R2|astt
-        rules:
-          - pd
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
-      - signature: PRE+R2|+?astt
-        rules:
-          - PRE
-          - pd
-        exercises:
-          - MetathesisRule > interaction with a rewrite rule
+    - signature: PRE+R2|+?astt
+      rules:
+      - PRE
+      - pd
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: R2|astt
+      rules:
+      - pd
+      exercises:
+      - MetathesisRule > interaction with a rewrite rule
+    - signature: R3|astt
+      rules: []
   - word: +asa
     note: '[cell ltr] The prefixed word written with its boundary; only PRE+R0 has one.'
     parses:
@@ -87,41 +91,49 @@ words:
   - word: bfb
     note: '[cell rtl] Recorded: R0 (aspa) loses its p, and R1 (saa) swaps to asa, the clean pairing. Derived, not recorded: PRE+R0, which needs two p before the root, one of them the skipped p handed to a switch (sillsdev/machine#649).'
     parses:
-      - signature: R0_rtl|bfb
-        rules:
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application
-      - signature: R1_rtl|bfb
-        rules:
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application
+    - signature: PRE_rtl+R0_rtl|+?bfb
+      rules: []
+    - signature: R0_rtl|bfb
+      rules:
+      - pd_rtl
+      - pr1_rtl
+      exercises:
+      - MetathesisRule > right-to-left application
+    - signature: R1_rtl|bfb
+      rules:
+      - pd_rtl
+      - pr1_rtl
+      exercises:
+      - MetathesisRule > right-to-left application
   - word: bfgg
     note: '[cell rtl] The same with the roots astt (R2) and satt (R3). Recorded: R2 and R3. Derived, not recorded: PRE+R2 (sillsdev/machine#649).'
     parses:
-      - signature: R2_rtl|bfgg
-        rules:
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application
-      - signature: R3_rtl|bfgg
-        rules:
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application
+    - signature: PRE_rtl+R2_rtl|+?bfgg
+      rules: []
+    - signature: R2_rtl|bfgg
+      rules:
+      - pr1_rtl
+      exercises:
+      - MetathesisRule > right-to-left application
+    - signature: R3_rtl|bfgg
+      rules:
+      - pr1_rtl
+      exercises:
+      - MetathesisRule > right-to-left application
   - word: +bfb
     note: '[cell rtl] The prefixed word written with its boundary; only PRE+R0 has one, which the reference does not find, so it gives no parse (sillsdev/machine#649).'
-    expect_fail: true
+    parses:
+    - signature: PRE_rtl+R0_rtl|+?bfb
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: +bfgg
     note: '[cell rtl] The prefixed word written with its boundary; only PRE+R2 has one (observed: GenerateWords gives astt from R2 and from R2+PRE, so the word''s only derivation is PRE+R2). The reference gives no parse (observed), so status.yaml records PRE+R2 as the intended answer (sillsdev/machine#649).'
-    expect_fail: true
+    parses:
+    - signature: PRE_rtl+R2_rtl|+?bfgg
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application
+    - MetathesisRule > right-to-left application
   - word: bf+b
     note: '[cell rtl] Control, the boundary is not where PRE puts it.'
     expect_fail: true

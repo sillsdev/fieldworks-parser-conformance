@@ -292,13 +292,13 @@ Native engine formats (e.g., PanGloss `report-v1`) stay out of scope; runners ma
 
 ## 12. Exceptions: `status.yaml`
 
-Tracked departures from the reference live in `status.yaml` at the suite root (`schema/status.schema.json`, [ADR 0007](docs/adr/0007-exceptions-live-in-status-yaml.md), amending [ADR 0001](docs/adr/0001-aspirational-upstream-fixtures.md)):
+`words.yaml` holds the contract answer ([ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md), amending [ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md) and [ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)). Tracked departures from the contract live in `status.yaml` at the suite root (`schema/status.schema.json`, [ADR 0007](docs/adr/0007-exceptions-live-in-status-yaml.md), amending [ADR 0001](docs/adr/0001-aspirational-upstream-fixtures.md)):
 
 ```yaml
-version: 1
+version: 2
 exceptions:
   - case: edge-cases/affix-multiple-application
-    kind: pending-upstream             # reference-defect | pending-upstream
+    kind: pending-upstream             # pending-upstream (whole-case) | engine-deviation (word row)
     ref: sillsdev/FieldWorks#1263      # owner/repo#number | jira:KEY-123
     ref_type: pr                       # pr | issue
     head: 0ead571c65df55e88525fe19a1a20e1d1ffe0054   # PR only: full 40-hex commit
@@ -308,23 +308,24 @@ exceptions:
   - case: edge-cases/deletion-cells-affix
     word: pa
     variant: del-reapps-two            # optional, word row only
-    kind: reference-defect
+    kind: engine-deviation
+    engine: hermitcrab                 # required on word rows
     ref: sillsdev/machine#679
     ref_type: issue
     affects: engine
     reason: one line
-    intended: "PADD+DEV|pa; PA|pa"     # required on word rows: `no parse` or sorted "; "-joined signatures
+    actual: "PA|pa"                    # required on word rows: `no parse` or sorted "; "-joined signatures
 ```
 
-- **Reference truth stays unchanged** ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md)): a word row records `intended` beside the reference's expected result so a failing reference gate signals when to delete the row.
-- **`kind` and `affects`:** `pending-upstream` covers unmerged upstream dependencies (ADR 0001); `reference-defect` covers reference bugs. Consumer divergences never enter `status.yaml`. Whole-case `affects: engine` skips the test case unless the engine includes `head`. `affects: loader` runs normally on engines and exempts listed never-written shapes in the producibility gate while the `sillsdev/FieldWorks` row is open (offline counts as open). Word rows never skip.
-- **`variant`:** word-row only; grades that named variant (§8) instead of the default run. `intended` must differ from that variant's expected result. Default rows remain unkeyed.
+- **Contract-first `words.yaml`** ([ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md)): every word in `words.yaml` holds the contract answer directly. A HermitCrab `engine-deviation` word row records HermitCrab's current `actual` output beside `words.yaml` so `hc-conformance` keeps passing on known bugs and flags `XPASS` when a fix lands.
+- **`kind` and `affects`:** `pending-upstream` (whole-case only) covers unmerged upstream dependencies (ADR 0001); `engine-deviation` (word row only) covers HermitCrab's current departures from `words.yaml`. Other consumers (such as PanGloss) track their own temporary deviations in their own repository (ADR 0007, ADR 0016). Whole-case `affects: engine` skips the test case unless the engine includes `head`. `affects: loader` runs normally on engines and exempts listed never-written shapes in the producibility gate while the `sillsdev/FieldWorks` row is open (offline counts as open). Word rows never skip.
+- **`variant`:** word-row only; grades that named variant (§8) instead of the default run. `actual` must differ from that variant's contract answer in `words.yaml`. Default rows remain unkeyed.
 - **`shapes`:** whole-case `affects: loader` only; each entry is a `fieldworks-writable-shapes.tsv` key `<kind>/<member>` or a named check (`check/language-foot-features`, `check/mpr-feature-groups`). Without `shapes`, all never-written shapes in the case are exempt. Enforced by `allows_never_shape(entries, shape)` in `scripts/upstream.py`.
-- **States (`scripts/upstream.py`):** git ancestry first, then `gh` (or Jira when `JIRA_URL` + `JIRA_PAT_TOKEN`, or `JIRA_USERNAME` + `JIRA_API_TOKEN`, are set). States: `satisfied`, `pending` (includes unchecked Jira and closed `NOT_PLANNED` `affects: engine` `reference-defect` issues carrying a valid `Owner ruling:`), `merged`, `closed-unmerged`, `issue-closed`, `rejected` (Jira Won't Fix/Won't Do).
-- **Commands:** `python3 scripts/suite.py status [--strict]` (`--strict` fails on `merged`, `closed-unmerged`, `issue-closed`, `rejected`); `python3 scripts/suite.py check` validates schema, `intended` format/difference, `variant`, and `shapes`.
-- **Consumer grading:** non-reference engines are graded against `intended` on every `reference-defect` word row ([ADR 0011](docs/adr/0011-consumers-implement-the-intended-answer.md)), except `Won't fix:` rows below.
-- **`Owner ruling: <URL>`** ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md)): required in `reason` when `intended` chooses between defensible behaviours; URL must be `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` matching `ref`. Used for unset-feature rules ([ADR 0015](docs/adr/0015-incremental-phonology-unset-features.md), `sillsdev/machine#751`).
-- **`Won't fix: <URL>`** ([ADR 0014](docs/adr/0014-declined-rules.md)): marks a `reference-defect` row caused only by a declined rule shape (§15); validated like `Owner ruling:`. Consumers pass whether they return expected or `intended`.
+- **States (`scripts/upstream.py`):** git ancestry first, then `gh` (or Jira when `JIRA_URL` + `JIRA_PAT_TOKEN`, or `JIRA_USERNAME` + `JIRA_API_TOKEN`, are set). States: `satisfied`, `pending` (includes unchecked Jira and closed `NOT_PLANNED` `affects: engine` `engine-deviation` issues carrying a valid `Owner ruling:`), `merged`, `closed-unmerged`, `issue-closed`, `rejected` (Jira Won't Fix/Won't Do).
+- **Commands:** `python3 scripts/suite.py status [--strict]` (`--strict` fails on `merged`, `closed-unmerged`, `issue-closed`, `rejected`); `python3 scripts/suite.py check` validates schema, `actual` format/difference, `variant`, and `shapes`.
+- **Consumer grading:** every engine is graded directly against `words.yaml` ([ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md)), except `Won't fix:` rows below.
+- **`Owner ruling: <URL>`** ([ADR 0012](docs/adr/0012-rulings-for-reference-defect-rows.md), amended by [ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md)): required in `reason` when the contract answer in `words.yaml` chooses between defensible behaviours; URL must be `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` matching `ref`. Used for unset-feature rules ([ADR 0015](docs/adr/0015-incremental-phonology-unset-features.md), `sillsdev/machine#751`).
+- **`Won't fix: <URL>`** ([ADR 0014](docs/adr/0014-declined-rules.md)): marks an `engine-deviation` row caused only by a declined rule shape (§15); validated like `Owner ruling:`. Consumers pass whether they return the contract answer or `actual`.
 
 ## 13. Generated no-parse words: `generated_no_parse`
 

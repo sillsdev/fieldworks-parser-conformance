@@ -35,20 +35,27 @@ words:
       - "AffixProcessRule: prefix/suffix/circumfix/infix"
 
   - word: aspa
-    note: >-
-      Detecting word. Re3 "sa" and Re2 "pa" compounded (cr23), Mmr10 swapping the first two segments of the compound, and the
-      optional Mmr16. The reference lists the first analysis, Mmr16+Mmr10+Re2, with no Re3 (its RootMorphemeIndex is -1), and
-      lists Mmr16+Re3+Re2+Mmr10 twice. Remove cr23 or Mmr16 and the root-less analysis goes (README).
+    note: Detecting word. Re3 "sa" and Re2 "pa" compounded (cr23), Mmr10 swapping the first two segments of the compound, and the optional Mmr16. The reference lists the first analysis, Mmr16+Mmr10+Re2, with no Re3 (its RootMorphemeIndex is -1), and lists Mmr16+Re3+Re2+Mmr10 twice. Remove cr23 or Mmr16 and the root-less analysis goes (README).
     parses:
-      - signature: "Mmr16+Mmr10+Re2|as+?pa"
-        rules: [mr16, mr10, cr23]
-      - signature: "Mmr16+Re3+Re2+Mmr10|a+?spa"
-        rules: [mr16, cr23, mr10]
-      - signature: "Mmr16+Re3+Re2+Mmr10|a+?spa"
-        rules: [mr16, cr23, mr10]
-      - signature: "Re3+Mmr10+Re2|as+?pa"
-        rules: [mr10, cr23]
-      - signature: "Re3+Re2+Mmr10|a+?spa"
-        rules: [cr23, mr10]
+    - signature: Mmr16+Re3+Mmr10+Re2|as+?pa
+      rules: []
+    - signature: Mmr16+Re3+Re2+Mmr10|a+?spa
+      rules:
+      - mr16
+      - cr23
+      - mr10
+    - signature: Mmr16+Re3+Re2+Mmr10|a+?spa
+      rules:
+      - mr16
+      - cr23
+      - mr10
+    - signature: Re3+Mmr10+Re2|as+?pa
+      rules:
+      - mr10
+      - cr23
+    - signature: Re3+Re2+Mmr10|a+?spa
+      rules:
+      - cr23
+      - mr10
     exercises:
-      - "CompoundingRule"
+    - CompoundingRule

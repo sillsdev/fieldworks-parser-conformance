@@ -4158,3 +4158,17 @@ words:
     expect_fail: true
     exercises:
       - CompoundingRule
+  - word: rvrv
+    note: '[cell compound] Contract parse (previously no parse in HermitCrab).'
+    parses:
+    - signature: R1_compound|rv+?rv
+      rules: []
+    exercises:
+    - CompoundingRule
+  - word: xrrv
+    note: '[cell compound] Contract parse (previously no parse in HermitCrab).'
+    parses:
+    - signature: R0_compound+R1_compound|xr+?rv
+      rules: []
+    exercises:
+    - CompoundingRule

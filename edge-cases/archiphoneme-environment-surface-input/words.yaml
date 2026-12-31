@@ -142,11 +142,13 @@ words:
       rules: []
     exercises:
     - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
-  - word: 'i'
+  - word: i
     note: '[cell root-and-suffix] Detector. Rule prDelz_left deletes the root z and the z of the suffix -zi at one place; DelReapps 1 restores both.'
-    expect_fail: true
+    parses:
+    - signature: J4+IT4|i
+      rules: []
     exercises:
-    - 'RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)'
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: 'zi'
     note: '[cell root-and-suffix] Control. The form with no deletion.'
     expect_fail: true
@@ -155,59 +157,39 @@ words:
   - word: BCADFA
     note: '[cell unfilled-variable] Control. The root vowel A is back, so harmony gives a back suffix vowel. The suffix vowel O has no value for the harmony feature, so prHarm copies its variable unfilled and the signature spells the vowel either way.'
     parses:
-      - signature: 'BACK_harmony+SFX_harmony|BCADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    - signature: BACK_harmony+SFX_harmony|BCADFA
+      rules: []
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: BCADFE
     note: '[cell unfilled-variable] Detector. A front suffix vowel after a back root vowel, which prHarm does not license. The reference accepts it because the unfilled variable matches either value; analysis proposes it only because of prLoan.'
-    parses:
-      - signature: 'BACK_harmony+SFX_harmony|BCADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    expect_fail: true
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: BCEDFE
     note: '[cell unfilled-variable] Control. The root vowel E is front, so harmony gives a front suffix vowel, spelled either way for the same reason as BCADFA.'
     parses:
-      - signature: 'FRONT_harmony+SFX_harmony|BCEDF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    - signature: FRONT_harmony+SFX_harmony|BCEDFE
+      rules: []
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: BCEDFA
     note: '[cell unfilled-variable] Detector. A back suffix vowel after a front root vowel. The reference accepts it for the same reason as BCADFE.'
-    parses:
-      - signature: 'FRONT_harmony+SFX_harmony|BCEDF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    expect_fail: true
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: CBADFA
     note: '[cell unfilled-variable] Detector. prLoan surfaces the root vowel U back after prHarm has read it as front, so the suffix vowel must be front. The reference also accepts a back one.'
-    parses:
-      - signature: 'LOAN_harmony+SFX_harmony|CBADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prLoan_harmony
-          - prHarm_harmony
+    expect_fail: true
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: CBADFE
     note: '[cell unfilled-variable] Control. prLoan applies after prHarm: the suffix vowel is front although the root vowel surfaces back.'
     parses:
-      - signature: 'LOAN_harmony+SFX_harmony|CBADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
-          - prLoan_harmony
+    - signature: LOAN_harmony+SFX_harmony|CBADFE
+      rules: []
     exercises:
-      - 'Alpha-variable phonological environments (VariableFeature/AlphaVariables)'
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
 variants:
 - name: del-reapps-one
   morpher:
@@ -316,44 +298,24 @@ variants:
   - word: BCADFA
     note: '[cell unfilled-variable] Control. The root vowel A is back, so harmony gives a back suffix vowel. The suffix vowel O has no value for the harmony feature, so prHarm copies its variable unfilled and the signature spells the vowel either way.'
     parses:
-      - signature: 'BACK_harmony+SFX_harmony|BCADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    - signature: BACK_harmony+SFX_harmony|BCADFA
+      rules: []
   - word: BCADFE
     note: '[cell unfilled-variable] Detector. A front suffix vowel after a back root vowel, which prHarm does not license. The reference accepts it because the unfilled variable matches either value; analysis proposes it only because of prLoan.'
-    parses:
-      - signature: 'BACK_harmony+SFX_harmony|BCADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    expect_fail: true
   - word: BCEDFE
     note: '[cell unfilled-variable] Control. The root vowel E is front, so harmony gives a front suffix vowel, spelled either way for the same reason as BCADFA.'
     parses:
-      - signature: 'FRONT_harmony+SFX_harmony|BCEDF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    - signature: FRONT_harmony+SFX_harmony|BCEDFE
+      rules: []
   - word: BCEDFA
     note: '[cell unfilled-variable] Detector. A back suffix vowel after a front root vowel. The reference accepts it for the same reason as BCADFE.'
-    parses:
-      - signature: 'FRONT_harmony+SFX_harmony|BCEDF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
+    expect_fail: true
   - word: CBADFA
     note: '[cell unfilled-variable] Detector. prLoan surfaces the root vowel U back after prHarm has read it as front, so the suffix vowel must be front. The reference also accepts a back one.'
-    parses:
-      - signature: 'LOAN_harmony+SFX_harmony|CBADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prLoan_harmony
-          - prHarm_harmony
+    expect_fail: true
   - word: CBADFE
     note: '[cell unfilled-variable] Control. prLoan applies after prHarm: the suffix vowel is front although the root vowel surfaces back.'
     parses:
-      - signature: 'LOAN_harmony+SFX_harmony|CBADF[AE]'
-        rules:
-          - mrSfx_harmony
-          - prHarm_harmony
-          - prLoan_harmony
+    - signature: LOAN_harmony+SFX_harmony|CBADFE
+      rules: []

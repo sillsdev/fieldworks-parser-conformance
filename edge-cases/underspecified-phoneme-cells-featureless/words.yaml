@@ -19,21 +19,21 @@ words:
   - word: non
     note: '[cell featureless] source word mum'
     parses:
-      - signature: "R2_featureless|[nzqg][qoeg][nzqg]"
-        rules: []
-      - signature: "R3_featureless|[nzqg][qoeg][nzqoektgiy]"
-        rules: []
+    - signature: R2_featureless|[nzqg][qoeg][nzqg]
+      rules: []
+    - signature: R3_featureless|[nzqg][qoeg][nzqoektiy]
+      rules: []
     exercises:
-      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
+    - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
   - word: noq
     note: '[cell featureless] source word mux'
     parses:
-      - signature: "R2_featureless|[nzqg][qoeg][nzqg]"
-        rules: []
-      - signature: "R3_featureless|[nzqg][qoeg][nzqoektgiy]"
-        rules: []
+    - signature: R2_featureless|[nzqg][qoeg][nzqg]
+      rules: []
+    - signature: R3_featureless|[nzqg][qoeg][nzqoektiy]
+      rules: []
     exercises:
-      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
+    - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
   - word: kiky
     note: '[cell rulemembership] source word muma'
     expect_fail: true
@@ -42,12 +42,13 @@ words:
   - word: kity
     note: '[cell rulemembership] source word mupa'
     parses:
-      - signature: "R1_rulemembership|[qkg][qgiy][qtg][qgiy]"
-        rules: [prKT_rulemembership]
-      - signature: "R3_rulemembership|[nzqoektgiy][qgiy][qtg][qgiy]"
-        rules: [prKT_rulemembership]
+    - signature: R1_rulemembership|[qkg][qgiy][qtg][qgiy]
+      rules:
+      - prKT_rulemembership
+    - signature: R3_rulemembership|[nzoektgiy][qgiy][qtg][qgiy]
+      rules: []
     exercises:
-      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
+    - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
   - word: gkiky
     note: '[cell rulemembership] source word xmuma'
     expect_fail: true
@@ -56,10 +57,10 @@ words:
   - word: gkity
     note: '[cell rulemembership] source word xmupa'
     parses:
-      - signature: "R2_rulemembership|[nzqoektgiy][qkg][qgiy][qtg][qgiy]"
-        rules: [prKT_rulemembership]
+    - signature: R2_rulemembership|[nzoektgiy][qkg][qgiy][qtg][qgiy]
+      rules: []
     exercises:
-      - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
+    - 'NaturalClass: Segments vs FeatureNaturalClass/SegmentNaturalClass precision > featureless segment matches any segment in analysis and no feature class'
   - word: gtity
     note: '[cell rulemembership] source word xpupa'
     expect_fail: true

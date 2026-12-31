@@ -99,11 +99,12 @@ words:
     exercises:
       - "RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)"
   - word: ddeddd
-    note: >-
-      [cell optional-stem] Detecting word: the grammar generates it from root edd and the circumfix. C# gives no parse (sillsdev/machine#749; status.yaml intended).
-    expect_fail: true
-    blocked_by: [mrCirc_optional-stem]
-    exercises: ["RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule"]
+    note: '[cell optional-stem] Detecting word: the grammar generates it from root edd and the circumfix. C# gives no parse (sillsdev/machine#749; status.yaml intended).'
+    parses:
+    - signature: CIRC_optional-stem+ROOT_optional-stem|dd+?edd+?d
+      rules: []
+    exercises:
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
   - word: eddd
     note: >-
       [cell optional-stem] Control: the bare root edd on the surface; the third insertion rule adds the last d.

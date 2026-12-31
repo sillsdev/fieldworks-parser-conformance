@@ -1,4 +1,4 @@
-"""status.yaml: the one place every tracked departure from the reference is recorded (ADR 0007, PROTOCOL.md section 12).
+"""status.yaml: tracked departures from the contract (ADR 0007, ADR 0016, PROTOCOL.md section 12).
 
 load() reads it, problems() checks it against schema/status.schema.json and the test cases it names, and report()
 resolves each row's upstream reference (scripts/upstream.py) and groups the rows by what the owner must do.
@@ -56,7 +56,7 @@ def case_variants() -> dict:
 
 # Checks no census row refines (the names the machine gate's `check/<name>` offences carry).
 NAMED_CHECKS = frozenset({"check/language-foot-features", "check/mpr-feature-groups"})
-# Base reference-defect refs exempt from requiring variant rows when a variant repeats the base output:
+# Base engine-deviation refs exempt from requiring variant rows when a variant repeats the base output:
 # deletion-cells-affix `pa` at del-reapps-two/three keeps base output under #679 without variant rows.
 VARIANT_EXEMPT_REFS = frozenset({"sillsdev/machine#679"})
 SHAPES = ROOT / "fieldworks-writable-shapes.tsv"
@@ -75,20 +75,20 @@ def _set_classes(signature: str) -> str:
     return re.sub(r"\[(\^?)([^\]]*)\]", lambda m: "[" + m.group(1) + members(m.group(2)) + "]", signature)
 
 
-def intended_signatures(intended: str) -> list:
-    """The signatures an `intended` value names: [] for `no parse`, else its `; `-joined signatures."""
-    return [] if intended == NO_PARSE else intended.split("; ")
+def actual_signatures(actual: str) -> list:
+    """The signatures an `actual` value names: [] for `no parse`, else its `; `-joined signatures."""
+    return [] if actual == NO_PARSE else actual.split("; ")
 
 
-def intended_problems(intended: str, expected: list) -> list:
-    """Why a word row's `intended` is not a machine-readable answer that differs from the expected signatures (ADR 0011)."""
-    sigs = intended_signatures(intended)
+def actual_problems(actual: str, expected: list) -> list:
+    """Why a word row's `actual` is not a machine-readable output that differs from the contract signatures (ADR 0016)."""
+    sigs = actual_signatures(actual)
     if any("|" not in s or ";" in s or s != s.strip() for s in sigs):
-        return [f"intended must be `{NO_PARSE}` or signatures (morph chain, then |, then shape) joined by '; ', and is {intended!r}"]
+        return [f"actual must be `{NO_PARSE}` or signatures (morph chain, then |, then shape) joined by '; ', and is {actual!r}"]
     if sigs != sorted(sigs):
-        return [f"intended signatures must be sorted ordinally: {'; '.join(sorted(sigs))!r}"]
+        return [f"actual signatures must be sorted ordinally: {'; '.join(sorted(sigs))!r}"]
     if [_set_classes(s) for s in sigs] == [_set_classes(s) for s in expected]:
-        return ["intended equals the word's expected result, so the row is no defect"]
+        return ["actual equals the word's contract result in words.yaml, so the row is no deviation"]
     return []
 
 
@@ -103,14 +103,14 @@ def ruling_problems(row: dict) -> list:
     """Why an `Owner ruling:` (ADR 0012) or `Won't fix:` (ADR 0014) in a row's reason is not a citation of a comment on
     the row's own issue. Each occurrence must be followed by
     `https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` with `<owner>/<repo>#<N>` equal to the row's
-    `ref`. Only a reference-defect row with `intended` may carry one."""
+    `ref`. Only an engine-deviation row with `actual` may carry one."""
     reason = row["reason"]
     found = []
     for marker, adr in CITATIONS:
         if marker not in reason:
             continue
-        if row["kind"] != "reference-defect" or "intended" not in row:
-            found.append(f"`{marker}` appears only on a reference-defect row that has `intended` ({adr})")
+        if row["kind"] != "engine-deviation" or "actual" not in row:
+            found.append(f"`{marker}` appears only on an engine-deviation row that has `actual` ({adr})")
             continue
         for m in re.finditer(re.escape(marker), reason):
             url = RULING_URL.match(reason[m.end():])
@@ -155,16 +155,16 @@ def problems(path=STATUS, cases=None, variants=None, shapes=None) -> list:
             if expected is None:
                 found.append(f"{where}: the variant has no such word")
             else:
-                found.extend(f"{where}: {m}" for m in intended_problems(row["intended"], expected))
+                found.extend(f"{where}: {m}" for m in actual_problems(row["actual"], expected))
         found.extend(f"{where}: shapes lists {k!r}, which is no census row of fieldworks-writable-shapes.tsv "
                      f"(<kind>/<member>) and no named check" for k in row.get("shapes", []) if k not in shapes)
         found.extend(f"{where}: {m}" for m in ruling_problems(row))
-        key = (row["case"], row.get("word"), row.get("variant"), row["ref"])
+        key = (row["case"], row.get("word"), row.get("variant"), row.get("engine"), row["ref"])
         if key in seen:
             found.append(f"{where}: duplicate row for {row['ref']}")
         seen.add(key)
     for row in data["exceptions"]:
-        if (row["kind"] != "reference-defect" or "word" not in row or "variant" in row
+        if (row["kind"] != "engine-deviation" or "word" not in row or "variant" in row
                 or row["ref"] in VARIANT_EXEMPT_REFS or row["case"] not in cases
                 or row["word"] not in cases[row["case"]]):
             continue
@@ -174,19 +174,19 @@ def problems(path=STATUS, cases=None, variants=None, shapes=None) -> list:
                 continue
             if [_set_classes(s) for s in variant_words[row["word"]]] != base_expected:
                 continue
-            if (row["case"], row["word"], variant_name, row["ref"]) not in seen:
+            if (row["case"], row["word"], variant_name, row.get("engine"), row["ref"]) not in seen:
                 found.append(
-                    f"status.yaml: {row['case']} word {row['word']!r}: base reference-defect {row['ref']} "
-                    f"has identical expected output in variant {variant_name!r}; add a matching variant row"
+                    f"status.yaml: {row['case']} word {row['word']!r}: base engine-deviation {row['ref']} "
+                    f"has identical contract output in variant {variant_name!r}; add a matching variant row"
                 )
     return found
 
 
 def has_owner_ruling(row: dict) -> bool:
-    """Whether a reference-defect engine row carries a valid `Owner ruling:` citation (ADR 0012, ADR 0015)."""
-    return (row.get("kind") == "reference-defect"
+    """Whether an engine-deviation engine row carries a valid `Owner ruling:` citation (ADR 0012, ADR 0015, ADR 0016)."""
+    return (row.get("kind") == "engine-deviation"
             and row.get("affects") == "engine"
-            and "intended" in row
+            and "actual" in row
             and RULING in row.get("reason", "")
             and not ruling_problems(row))
 
