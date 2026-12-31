@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>AdhocProhibitionInfixSplitRoot</Name>
+    <!--
+      Synthetic case for ad hoc morpheme prohibitions over a root split by an infix. The morpheme list an
+      ad hoc prohibition reads names each morpheme once, at its first piece (Word.AllomorphsInMorphOrder),
+      so the root stands left of the infix and never right of it. mrI infixes "n" after the first segment
+      and mrL replaces the first segment with "l" (both via HCLoader.LoadAffixProcessAllomorph), where mrL
+      can take the whole first piece of a split root.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN"><Name>n</Name></PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cL"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cM"><Representations><Representation>m</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cN"><Representations><Representation>n</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cT"><Representations><Representation>t</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="mrI mrL">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <MorphologicalRule id="mrI" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrI</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subI">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_mrI"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
+                  <PhoneticSequence id="rest_mrI"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="first_mrI" /><InsertSegments><PhoneticShape>n</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="rest_mrI" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>I</MorphemeId>
+            <Gloss>I</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrL" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subL">
+                <MorphologicalInput>
+                  <PhoneticSequence id="first_mrL"><SimpleContext naturalClass="ncAny" /></PhoneticSequence>
+                  <PhoneticSequence id="rest_mrL"><OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence></PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <InsertSegments><PhoneticShape>l</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="rest_mrL" />
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>L</MorphemeId>
+            <Gloss>L</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eM" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aM"><PhoneticShape>mat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>M</MorphemeId>
+            <Gloss>M</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eP" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aP"><PhoneticShape>pat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>P</MorphemeId>
+            <Gloss>P</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eK" partOfSpeech="posN">
+            <Allomorphs><Allomorph id="aK"><PhoneticShape>kat</PhoneticShape></Allomorph></Allomorphs>
+            <MorphemeId>K</MorphemeId>
+            <Gloss>K</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+    <MorphemeCoOccurrenceRules>
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="mrI" otherMorphemes="eM" adjacency="adjacentToRight" />
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="mrI" otherMorphemes="eP" adjacency="adjacentToLeft" />
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="mrI" otherMorphemes="eK" adjacency="somewhereToRight" />
+    </MorphemeCoOccurrenceRules>
+  </Language>
+</HermitCrabInput>

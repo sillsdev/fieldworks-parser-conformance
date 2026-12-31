@@ -1,0 +1,82 @@
+language: AdhocProhibitionInfixSplitRoot
+inspired_by:
+  - an ad hoc morpheme prohibition beside a root split by an infix
+sources:
+  - HCLoader.cs (LoadAffixProcessAllomorph, LoadMorphemeCoOccurrenceRules)
+  - sillsdev/PanGloss#2109
+requires: []
+words:
+  - word: mat
+    note: 'Control: bare root.'
+    parses:
+      - signature: M|mat
+        rules: []
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pat
+    note: 'Control: bare root.'
+    parses:
+      - signature: P|pat
+        rules: []
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kat
+    note: 'Control: bare root.'
+    parses:
+      - signature: K|kat
+        rules: []
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: mnat
+    note: 'The split root stands left of the infix only, so the exclusion of M right of it does not apply.'
+    parses:
+      - signature: M+I|mnat
+        rules: [mrI]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pnat
+    note: 'P stands left of the infix, which its exclusion forbids.'
+    expect_fail: true
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: knat
+    note: 'The split root is listed once, at its first piece, so K is nowhere right of the infix.'
+    parses:
+      - signature: K+I|knat
+        rules: [mrI]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: lat
+    note: 'Control: the replacing affix alone.'
+    parses:
+      - signature: L+K|lat
+        rules: [mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+      - signature: L+M|lat
+        rules: [mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+      - signature: L+P|lat
+        rules: [mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: lnat
+    note: 'The replacing affix takes the whole first piece of the infixed root, which still counts once; where the root follows the infix instead, the exclusions on M and K apply.'
+    parses:
+      - signature: K+L+I|lnat
+        rules: [mrI, mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+      - signature: L+I+P|lnat
+        rules: [mrL, mrI]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+      - signature: M+L+I|lnat
+        rules: [mrI, mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+      - signature: P+L+I|lnat
+        rules: [mrI, mrL]
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
