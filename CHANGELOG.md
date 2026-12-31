@@ -5,6 +5,9 @@ This suite uses Semantic Versioning as defined in [ADR 0016](docs/adr/0016-contr
 
 ## [0.9.0] - Unreleased (SIL LangTech review draft)
 
+### Added
+- **`edge-cases/adhoc-prohibition-repeated-key/` (`fpc#363`, `sillsdev/machine#752`).** Added a 36-word test case covering directional `AllomorphCoOccurrenceRule` and `MorphemeCoOccurrenceRule` prohibitions when the key morpheme or allomorph repeats in one word (`((key + X) + key)`), with 7 `status.yaml` v2 `engine-deviation` rows recorded against HermitCrab `04b310d0`.
+
 ### Changed
 - **Contract-first `words.yaml` ([ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md)).** Every word in `words.yaml` now holds the contract answer directly rather than storing buggy C# HermitCrab output with `intended:` overrides in `status.yaml`. HermitCrab, PanGloss, XAmple, and future engines are peers graded against `words.yaml`.
 - **`status.yaml` v2 (`engine-deviation`).** Migrated `status.yaml` from `version: 1` (`kind: reference-defect` + `intended:`) to `version: 2` (`kind: engine-deviation` + `engine: hermitcrab` + `actual:`). Updated `schema/status.schema.json`, `scripts/`, `PROTOCOL.md` §12, `AGENTS.md`, and `docs/README.md` to validate and report v2 rows.

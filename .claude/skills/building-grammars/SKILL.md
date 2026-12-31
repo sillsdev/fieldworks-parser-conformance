@@ -5,7 +5,7 @@ description: >-
   renaming a test case or removing a word. Triggers: a reference bug or pending upstream change to record; a
   PanGloss conformance-staging case to graduate; a behaviour label, loader path or bug no test case detects; a
   generated probe grammar that found a difference; a changed expected result; the periodic review; a design
-  checkpoint for a fixture family or matrix; a `status.yaml` row; an owner ruling; an intended answer.
+  checkpoint for a fixture family or matrix; a `status.yaml` row; an owner ruling; a contract answer or engine deviation.
 ---
 
 # Building grammars
@@ -130,25 +130,26 @@ read by FieldWorks' `HCParser.cs:164-172` from `<ParserParameters><HC><DelReapps
 Exceptions live only in one `status.yaml` at the suite root (ADR 0007), keyed by test case, plus word where
 needed. Each has a kind, an upstream ref and a reason:
 
-- **reference defect**: the reference is wrong. Keep the C# result as the expected result and record the
-  intended answer (`intended`), so the gate fails when the fix lands; then delete the exception (ADR 0002). Consumers
-  are graded against `intended`, never against the defect (ADR 0011).
+- **engine deviation** (`kind: engine-deviation`, `engine: hermitcrab`, `actual:`): HermitCrab departs from the
+  contract answer in `words.yaml`. Keep the contract answer in `words.yaml` and record HermitCrab's current output in
+  `actual:`, so CI still passes today and flags `XPASS` when the fix lands; then delete the deviation row (ADR 0016).
+  Consumers are graded against `words.yaml`, never against the deviation (ADR 0011, ADR 0016).
 - **pending upstream**: results come from a build of the upstream PR (ADR 0001).
 
-Record an exception as a row in `status.yaml` (PROTOCOL.md section 12). On a word row, `intended` is `no parse` or the sorted
-signatures joined by `; `, and `reason` says where that value comes from ([producibility](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case), ADR 0011): observed on a
+Record an exception as a row in `status.yaml` (PROTOCOL.md section 12). On a word row, `actual` is `no parse` or the sorted
+signatures joined by `; ` (HermitCrab's current output), and `reason` says where the contract answer in `words.yaml` comes from ([producibility](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case), ADR 0011, ADR 0016): observed on a
 fixed build, or derived (a forward synthesis, the C# source); say which rows are which. An exception with no upstream issue or PR is not admissible: file the issue first. A duplicate analysis caused
 by a C# bug is an exception, never deduplicated (ADR 0006). Never write a tier; it is computed.
 
-**`intended` and the ruling.** A reference-defect row whose `intended` picks between defensible behaviours, not one
-where the reference is plainly broken, cites the owner's comment on the upstream issue in `reason` as
-`Owner ruling: https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` (ADR 0012). The ruling must be on the
+**Contract decisions and the ruling.** An `engine-deviation` row whose contract answer in `words.yaml` picks between defensible behaviours, not one
+where the engine is plainly broken, cites the owner's comment on the upstream issue in `reason` using the literal marker
+`Owner ruling: https://github.com/<owner>/<repo>/issues/<N>#issuecomment-<digits>` (`scripts/exceptions.py` still checks for this marker; ADR 0012, ADR 0016). The ruling must be on the
 same issue as the row's `ref`: `suite.py check` fails when `<owner>/<repo>#<N>` differs from `ref`, when the text
-appears on a row that is not `kind: reference-defect` with `intended`, or when the URL is malformed. It cannot tell
+appears on a row that is not `kind: engine-deviation` with `actual`, or when the URL is malformed. It cannot tell
 whether a row is a choice, so the review does. If the ruling sits on a different issue, move the row's `ref` to that
 issue or get the ruling posted on the `ref` issue; do not paste a URL that does not match.
 
-**`intended` from generation.** When the intended answer of a grammar is every reading the grammar generates, take it from `tools/generation-truth`, not from a hand enumeration. Build it against the stack that produced the rows (`cd tools/generation-truth && MACHINE_DIR=<machine checkout> dotnet build -c Release -o <outdir>`, then delete `obj` and `bin`: the privacy lint scans the tree) and run `dotnet <outdir>/GenerationTruth.dll grammar.xml [--max-roots N] [--words w1,w2] [--group-by REGEX]`; `--group-by` keys on the cell suffix of a merged grammar. It loads the grammar with the engine, takes only legal combinations (template grammars: at most one rule per slot, in slot order; compounds: only the compound rules, each result checked by the engine's own validity test; a grammar mixing template and free rules is refused), and prints `surface<TAB>signature`, sorted, one line per derivation. An answer is a multiset (ADR 0006, PROTOCOL.md section 12), so a reading reached by two compounding rules is listed twice in `intended`, as the controls pin it, and the reason says `intended` counts routes. It reaches the engine through private members, so run `--check-members` (and `MACHINE_DIR=... python3 tools/generation-truth/test.py`) first: it fails loudly, naming a missing member, and there is no fallback. Name the printed `# machine <sha>` in the commit body.
+**Contract answer from generation.** When the contract answer of a grammar is every reading the grammar generates, take it from `tools/generation-truth`, not from a hand enumeration. Build it against the stack that produced the rows (`cd tools/generation-truth && MACHINE_DIR=<machine checkout> dotnet build -c Release -o <outdir>`, then delete `obj` and `bin`: the privacy lint scans the tree) and run `dotnet <outdir>/GenerationTruth.dll grammar.xml [--max-roots N] [--words w1,w2] [--group-by REGEX]`; `--group-by` keys on the cell suffix of a merged grammar. It loads the grammar with the engine, takes only legal combinations (template grammars: at most one rule per slot, in slot order; compounds: only the compound rules, each result checked by the engine's own validity test; a grammar mixing template and free rules is refused), and prints `surface<TAB>signature`, sorted, one line per derivation. An answer is a multiset (ADR 0006, PROTOCOL.md section 12), so a reading reached by two compounding rules is listed twice in `words.yaml`, as the controls pin it, and the reason says the contract answer counts routes. It reaches the engine through private members, so run `--check-members` (and `MACHINE_DIR=... python3 tools/generation-truth/test.py`) first: it fails loudly, naming a missing member, and there is no fallback. Name the printed `# machine <sha>` in the commit body.
 
 **Which SHA a row records.** A row or `reference.commit` observed from an unmerged PR stack names the **head of the PR you
 ran** (the commit a runner is built from), and you verify the row on a stack that contains that head. Name the

@@ -23,4 +23,4 @@ Previously, `words.yaml` stored C# HermitCrab output while `status.yaml` carried
 
 - Each word in `words.yaml` states one authoritative answer, without requiring readers to reconcile `intended:` overrides in `status.yaml`.
 - `hc-conformance` keeps passing on tracked HermitCrab deviations via `actual:` and flags `XPASS` when an upstream fix lands.
-- Migration of `words.yaml`, `status.yaml`, and `scripts/` to `version: 2` and `kind: engine-deviation` proceeds in follow-up changes after this decision record.
+- Migration of `words.yaml`, `status.yaml`, and `scripts/` to `version: 2` and `kind: engine-deviation` was completed in commit `2ce1ab1` within this same release (`v0.9.0`).

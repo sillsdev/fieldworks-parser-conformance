@@ -6,7 +6,7 @@ Until a test case carries a `fieldworks/` witness ([PROTOCOL.md](../PROTOCOL.md)
 
 ## Before you author, change or keep a test case
 
-Follow the authoring checklist in [AGENTS.md](../AGENTS.md) and the contract rules in [PROTOCOL.md](../PROTOCOL.md) section 9: check every construct against the table below and `fieldworks-writable-shapes.tsv` before adding it, record a [verdict](#verdicts) for any unwritable shape ([ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md)), and apply the scoped exceptions for upstream tickets ([ADR 0001](adr/0001-aspirational-upstream-fixtures.md)), bad-data drops ([ADR 0010](adr/0010-bad-data-cases.md)), and `reference-defect` `intended` values / owner rulings ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md), [ADR 0012](adr/0012-rulings-for-reference-defect-rows.md)).
+Follow the authoring checklist in [AGENTS.md](../AGENTS.md) and the contract rules in [PROTOCOL.md](../PROTOCOL.md) section 9: check every construct against the table below and `fieldworks-writable-shapes.tsv` before adding it, record a [verdict](#verdicts) for any unwritable shape ([ADR 0013](adr/0013-every-unwritable-shape-has-a-verdict.md)), and apply the scoped exceptions for upstream tickets ([ADR 0001](adr/0001-aspirational-upstream-fixtures.md)), bad-data drops ([ADR 0010](adr/0010-bad-data-cases.md)), and `engine-deviation` rows (`engine: hermitcrab`, `actual:`) / owner rulings ([ADR 0011](adr/0011-consumers-implement-the-intended-answer.md), [ADR 0012](adr/0012-rulings-for-reference-defect-rows.md), [ADR 0016](adr/0016-contract-first-and-engine-deviations.md)).
 
 ## What the XML can say but FieldWorks cannot, so we do not test it
 

@@ -105,7 +105,7 @@ Then remove the directory, append its `docs/renames.tsv` line, run the checks.
 
 ## Remove a grammar element
 
-Before removing an allomorph (or a stem name, segment or symbol it alone uses), grep `status.yaml` `intended` rows for the test case: an intended signature names the morpheme, not the allomorph, so `check_unused.py --allomorphs` still lists an allomorph that only an intended row reaches (fpc#74 final pass: `compound-member-stated-plural` `eKal1`, `eTum1_sr`). Keep it, with a reason that names the row. An entry no word uses may also be the thing a word proves is blocked, so check the word notes and the cell README, and remove the blocker to see whether the word then parses, before removing the entry (fpc#234).
+Before removing an allomorph (or a stem name, segment or symbol it alone uses), grep `status.yaml` `actual` rows and `words.yaml` for the test case: a signature names the morpheme, not the allomorph, so `check_unused.py --allomorphs` still lists an allomorph that only an `engine-deviation` `actual:` row or contract row reaches (fpc#74 final pass: `compound-member-stated-plural` `eKal1`, `eTum1_sr`). Keep it, with a reason that names the row. An entry no word uses may also be the thing a word proves is blocked, so check the word notes and the cell README, and remove the blocker to see whether the word then parses, before removing the entry (fpc#234).
 
 ## Remove a word
 
@@ -133,7 +133,7 @@ Lines are appended, never edited or removed. Restoring a retired test case appen
 The consumer contract is the `docs/renames.tsv` entries plus the wave tag. After the wave lands, notify the
 PanGloss lead with the tag and the new entries.
 
-**Exceptions and stress.** `status.yaml` rows name only `languages/` and `edge-cases/` test cases (never `stress/edge-cases/`), and a word row sits on a word of the test case, an `expect_fail` word when the reference gives no parse or a parsing word when it lacks some of the intended parses; a reference defect found by a stress word becomes a new edge-case test case that carries the exception.
+**Exceptions and stress.** `status.yaml` rows name only `languages/` and `edge-cases/` test cases (never `stress/edge-cases/`), and a word row sits on a word of the test case, carrying HermitCrab's current output in `actual:` (`no parse` or the sorted signatures joined by `; `) when it departs from the contract answer in `words.yaml`; an engine deviation found by a stress word becomes a new edge-case test case that carries the deviation row.
 
 ## Periodic review
 

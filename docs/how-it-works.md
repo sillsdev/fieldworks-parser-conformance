@@ -21,7 +21,7 @@ Every conforming engine runs two mirror-image passes inside each stratum:
 2. **Lexical lookup (hinge):** match stripped candidates against lexical entries (plus `LexicalGuess` when `GuessRoots` is enabled).
 3. **Synthesis (build-up, innermost stratum outward):** apply morphological rules and templates first (mutually recursive), then phonological rules last. Final checks enforce allomorph environments, stem names, co-occurrence prohibitions, bound roots, and disjunctive allomorph order.
 
-`Stratum/cyclicity` and `phonologicalRuleOrder` are inert attributes in the reference engine. Within one stratum, phonology cannot feed morphology; across strata, stratum N's phonological output feeds stratum N+1's morphological input.
+`Stratum/cyclicity` and `phonologicalRuleOrder` are inert attributes in HermitCrab. Within one stratum, phonology cannot feed morphology; across strata, stratum N's phonological output feeds stratum N+1's morphological input.
 
 ## Round-trip limits and real-project survey
 
