@@ -56,6 +56,8 @@ def _row_id(fid: str) -> str:
 def _case_info(directories: list, root: Path, xample: dict, tier_map: dict) -> list:
     import re
 
+    import check_grammars_md as cg
+
     rows = []
     for d in directories:
         fid = fixture_id(d, root)
@@ -63,7 +65,7 @@ def _case_info(directories: list, root: Path, xample: dict, tier_map: dict) -> l
         data = load_words(words_path)
         raw = read_text(words_path)
         in_xample = fid in xample
-        morpher = xample[fid] if in_xample else (re.search(r"^morpher:", raw, re.M) is not None)
+        morpher = xample[fid] if in_xample else cg.needs_morpher_settings(data)
         witness = (d / "fieldworks").is_dir()
         tier = tier_map[fid][0] if fid in tier_map else ""
         rows.append({
@@ -166,7 +168,7 @@ def render(root: Path = ROOT) -> str:
         "",
         "## Which engines run which grammars",
         "",
-        "All conformance and stress grammars are Hermit Crab grammars, and PanGloss runs all of them.",
+        "All conformance and stress grammars are HermitCrab grammars, and PanGloss runs all of them.",
         "The **XAmple subset** is every grammar with no phonological features and no phonological rules",
         "(`PhonologicalRule` or `MetathesisRule`), computed from `grammar.xml`.",
         f"It holds **{len(xample_conf)} conformance grammars and {len(xample_stress)} stress grammars**.",

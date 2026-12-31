@@ -14,7 +14,7 @@ This skill says which PRs a change needs, in what order, and what each repositor
 Mechanics live elsewhere; follow the links and do not restate them:
 
 - Overview, checks: [AGENTS.md](../../../AGENTS.md). Producibility: [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md). Layout & tools: [docs/README.md](../../../docs/README.md).
-- Growth policy (every bug fix lands with a test case): [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+- Growth policy / extend-first ladder: [AGENTS.md](../../../AGENTS.md#extend-first-admission-ladder).
 - Row format, signatures, the `batch` contract: [PROTOCOL.md](../../../PROTOCOL.md).
 - The engine build behind the rows: the one commit in `reference.commit` (ADR 0003).
 - Consumer contract, pinning, and `batch` format: [PROTOCOL.md](../../../PROTOCOL.md) and [docs/README.md](../../../docs/README.md).
@@ -131,7 +131,7 @@ fixed checker. A change that moves a manifest hash (anything in `generated/`) is
 3. A reference that is wrong needs proof: a hand-traced forward synthesis that builds the surface form. Write the
    trace in the test case comment, say in the word `note` which rows are recorded and which are derived, and
    link the machine issue. Without a fix PR the test case is an unexplained failure.
-4. Pin the bug with a test case whenever one is missing ([CONTRIBUTING.md](../../../CONTRIBUTING.md)): add a word first,
+4. Pin the bug with a test case whenever one is missing ([AGENTS.md](../../../AGENTS.md#extend-first-admission-ladder)): add a word first,
    then extend a grammar, then add an edge case. A test case that has never failed has proved nothing; show it failing
    on the unfixed engine.
 

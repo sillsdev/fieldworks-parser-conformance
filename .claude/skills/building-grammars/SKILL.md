@@ -18,20 +18,9 @@ This skill decides whether a need gets a new test case, builds it, and keeps the
 |---|---|
 | Operating overview, checks, landing route | [AGENTS.md](../../../AGENTS.md) |
 | Producibility evidence | [fieldworks-cannot-say.md](../../../docs/fieldworks-cannot-say.md#before-you-author-change-or-keep-a-test-case) |
-| Derived files, allowlists, tools | [docs/README.md](../../../docs/README.md) |
+| Derived files, allowlists, tools, all ADRs (`0001`–`0015`) | [docs/README.md](../../../docs/README.md) |
+| Grammar, word, or parser difference checklist | [docs/deciding.md](../../../docs/deciding.md) |
 | Word format, `morpher:`/`variants:` | [PROTOCOL.md](../../../PROTOCOL.md) |
-| Expected results come only from the reference | [ADR 0002](../../../docs/adr/0002-reference-is-the-only-source-of-expected-results.md) |
-| The reference commit | [ADR 0003](../../../docs/adr/0003-reference-commit-may-be-unmerged.md) |
-| Scope (FieldWorks-producible only; XAmple is out) | [ADR 0004](../../../docs/adr/0004-scope-fieldworks-producible-only.md) |
-| Ids, `renames.tsv`, waves | [ADR 0005](../../../docs/adr/0005-consumer-contract-and-test-case-identity.md) |
-| Comparison of analyses | [ADR 0006](../../../docs/adr/0006-comparison-semantics.md) |
-| Exceptions, `status.yaml` | [ADR 0007](../../../docs/adr/0007-exceptions-live-in-status-yaml.md) |
-| What a test case is valued for | [ADR 0008](../../../docs/adr/0008-value-is-detection.md) |
-| Authored versus derived files, generated no-parse words | [ADR 0009](../../../docs/adr/0009-repo-commits-authored-files-only.md) |
-| Verdict on each shape FieldWorks cannot write | [ADR 0013](../../../docs/adr/0013-every-unwritable-shape-has-a-verdict.md) |
-| Bad-data cases (a project item HCLoader drops with a warning) | [ADR 0010](../../../docs/adr/0010-bad-data-cases.md) |
-| Consumers grade a reference-defect row against its `intended` answer | [ADR 0011](../../../docs/adr/0011-consumers-implement-the-intended-answer.md) |
-| A row that chooses between defensible behaviours cites an owner ruling | [ADR 0012](../../../docs/adr/0012-rulings-for-reference-defect-rows.md) |
 | PR order, pins, reproducing a bug, `--propose` | [land-a-conformance-change](../land-a-conformance-change/SKILL.md) |
 | Merge, retire, rename, remove a word, periodic review | [maintaining.md](maintaining.md) |
 

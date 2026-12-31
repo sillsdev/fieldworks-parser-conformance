@@ -44,7 +44,10 @@ class TierRules(unittest.TestCase):
                 self.assertNotIn("carries", self.all[case][1], case)
 
     def test_the_committed_grammars_md_tiers_are_current(self):
-        text = tiers.GRAMMARS_MD.read_text(encoding="utf-8")
+        import gen_grammars_md
+        from suite import ROOT
+
+        text = (ROOT / gen_grammars_md.PAGE).read_text(encoding="utf-8")
         for case, (tier, _) in tiers.compute().items():
             self.assertIn(f"| [{case}](../{case}) | ", text)
             row = next(line for line in text.splitlines() if line.startswith(f"| [{case}](../{case}) | "))

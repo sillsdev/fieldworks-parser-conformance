@@ -7,32 +7,8 @@ import fix
 import suite
 from suite import ROOT
 
-SITES = (("a.md", r"^The list has (\d+) test cases: (\d+) languages", ("conformance", "languages")),)
-VALS = {"conformance": 10, "languages": 2}
-
-
-class CountSites(unittest.TestCase):
-    def test_rewrites_every_group_and_is_idempotent(self):
-        text = "x\nThe list has 3 test cases: 1 languages and more\n"
-        once, problems = fix.apply_sites("a.md", text, VALS, SITES)
-        self.assertEqual(once, "x\nThe list has 10 test cases: 2 languages and more\n")
-        self.assertEqual(problems, [])
-        self.assertEqual(fix.apply_sites("a.md", once, VALS, SITES)[0], once)
-
-    def test_a_site_that_matches_nothing_is_a_problem(self):
-        _, problems = fix.apply_sites("a.md", "nothing here", VALS, SITES)
-        self.assertEqual(len(problems), 1)
-
-    def test_other_files_are_untouched(self):
-        text = "The list has 3 test cases: 1 languages"
-        self.assertEqual(fix.apply_sites("b.md", text, VALS, SITES), (text, []))
-
-
 class CommittedDocs(unittest.TestCase):
     """What can be said of the real documents by reading them. Whether their content is current is `suite.py check`."""
-
-    def test_no_obsolete_count_sites_remain(self):
-        self.assertEqual(fix.COUNT_SITES, ())
 
     def test_suite_check_runs_the_stale_check(self):
         self.assertIn("fix", [module for _, module in suite.CHECKS])

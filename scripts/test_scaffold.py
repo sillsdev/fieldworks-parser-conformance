@@ -1,6 +1,6 @@
 """Unit tests for `suite.py new` (scripts/scaffold.py), run against a small throwaway tree so the real one is never touched.
 
-The tree holds the real scripts, DTD, schemas and pages `fix` rewrites, and two made-up test cases."""
+The tree holds the real scripts, DTD and schemas, and two made-up test cases."""
 import shutil
 import subprocess
 import sys
@@ -8,7 +8,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import fix
 import scaffold
 from suite import ROOT
 
@@ -32,7 +31,7 @@ def make_tree(tree: Path):
     """What `new`, `fix` and the three checks read, and no more."""
     shutil.copytree(ROOT / "scripts", tree / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(ROOT / "schema", tree / "schema")
-    for path in ["HermitCrabInput.dtd", *sorted({page for page, _, _ in fix.COUNT_SITES})]:
+    for path in ["HermitCrabInput.dtd"]:
         (tree / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / path, tree / path)
     (tree / "docs").mkdir(parents=True, exist_ok=True)
@@ -67,7 +66,7 @@ class New(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_scaffold_then_finish(self):
-        """One ordered story, because each step builds on the last: the files, the bullet, fix idempotent, check red, check green."""
+        """One ordered story, because each step builds on the last: the files, catalog row, fix idempotent, check red, check green."""
         self.assertEqual(self.made.returncode, 0, self.made.stderr)
         case = self.copy / CASE
         grammar = (case / "grammar.xml").read_text(encoding="utf-8")
