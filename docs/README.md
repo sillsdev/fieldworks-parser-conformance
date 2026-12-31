@@ -47,7 +47,8 @@ Consumers (`sillsdev/machine` and PanGloss) pin a commit of `main` in `conforman
 [0012](adr/0012-rulings-for-reference-defect-rows.md) owner rulings ·
 [0013](adr/0013-every-unwritable-shape-has-a-verdict.md) unwritable verdicts ·
 [0014](adr/0014-declined-rules.md) declined rules ·
-[0015](adr/0015-incremental-phonology-unset-features.md) incremental phonology
+[0015](adr/0015-incremental-phonology-unset-features.md) incremental phonology ·
+[0016](adr/0016-contract-first-and-engine-deviations.md) contract-first & engine deviations
 
 ## Layout and tools
 
