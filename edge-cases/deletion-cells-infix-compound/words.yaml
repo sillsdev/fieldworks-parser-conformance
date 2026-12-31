@@ -12,17 +12,28 @@ requires:
 - morpher-settings
 words:
 - word: papa
-  note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa
-    (fifteen readings).'
+  note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa (fifteen readings).'
   parses:
   - signature: PA+TPA|pa+?pa
     rules:
     - cr1
     - delJ
+  - signature: PA+TTPA|pa+?pa
+    rules: []
   - signature: PAT+PA|pa+?pa
     rules:
     - cr1
     - delJ
+  - signature: PAT+TPA|pa+?pa
+    rules: []
+  - signature: PAT+TTPA|pa+?pa
+    rules: []
+  - signature: PATT+PA|pa+?pa
+    rules: []
+  - signature: PATT+TPA|pa+?pa
+    rules: []
+  - signature: PATT+TTPA|pa+?pa
+    rules: []
   - signature: PA|pa+?pa
     rules:
     - cr1
@@ -31,10 +42,18 @@ words:
     rules:
     - cr1
     - delJ
+  - signature: TPA+TTPA|pa+?pa
+    rules: []
   - signature: TPA|pa+?pa
     rules:
     - cr1
     - delJ
+  - signature: TTPA+PA|pa+?pa
+    rules: []
+  - signature: TTPA+TPA|pa+?pa
+    rules: []
+  - signature: TTPA|pa+?pa
+    rules: []
   exercises:
   - CompoundingRule > junction phonology
 - word: kike
@@ -55,6 +74,18 @@ words:
 - word: jdjd
   note: '[cell c3] Detecting. Two compounding rules, head first and non-head first: the member that carries the t-run swaps with the rule, and every signature appears under each rule (fifteen readings).'
   parses:
+  - signature: PATT_c3+PA_c3|jd+?jd
+    rules: []
+  - signature: PATT_c3+PA_c3|jd+?jd
+    rules: []
+  - signature: PATT_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: PATT_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: PATT_c3+TTPA_c3|jd+?jd
+    rules: []
+  - signature: PATT_c3+TTPA_c3|jd+?jd
+    rules: []
   - signature: PAT_c3+PA_c3|jd+?jd
     rules:
     - cr1_c3
@@ -63,6 +94,14 @@ words:
     rules:
     - cr2_c3
     - delJ_c3
+  - signature: PAT_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: PAT_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: PAT_c3+TTPA_c3|jd+?jd
+    rules: []
+  - signature: PAT_c3+TTPA_c3|jd+?jd
+    rules: []
   - signature: PA_c3+TPA_c3|jd+?jd
     rules:
     - cr1_c3
@@ -71,6 +110,10 @@ words:
     rules:
     - cr2_c3
     - delJ_c3
+  - signature: PA_c3+TTPA_c3|jd+?jd
+    rules: []
+  - signature: PA_c3+TTPA_c3|jd+?jd
+    rules: []
   - signature: PA_c3|jd+?jd
     rules:
     - cr1_c3
@@ -87,6 +130,10 @@ words:
     rules:
     - cr2_c3
     - delJ_c3
+  - signature: TPA_c3+TTPA_c3|jd+?jd
+    rules: []
+  - signature: TPA_c3+TTPA_c3|jd+?jd
+    rules: []
   - signature: TPA_c3|jd+?jd
     rules:
     - cr1_c3
@@ -95,6 +142,18 @@ words:
     rules:
     - cr2_c3
     - delJ_c3
+  - signature: TTPA_c3+PA_c3|jd+?jd
+    rules: []
+  - signature: TTPA_c3+PA_c3|jd+?jd
+    rules: []
+  - signature: TTPA_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: TTPA_c3+TPA_c3|jd+?jd
+    rules: []
+  - signature: TTPA_c3|jd+?jd
+    rules: []
+  - signature: TTPA_c3|jd+?jd
+    rules: []
   exercises:
   - CompoundingRule > junction phonology
 - word: hghf
@@ -128,17 +187,33 @@ words:
     - cr1_c4
     - delF_c4
     - delJ_c4
+  - signature: PAT_c4+SUFTT_c4|sn+?sn
+    rules: []
   - signature: PAT_c4+SUFT_c4|sn+?sn
     rules:
     - cr1_c4
     - delF_c4
     - delJ_c4
     - sufT_c4
+  - signature: PAT_c4+TPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: PAT_c4+TPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: PAT_c4+TPA_c4|sn+?sn
+    rules: []
+  - signature: PAT_c4+TTPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: PAT_c4+TTPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: PAT_c4+TTPA_c4|sn+?sn
+    rules: []
   - signature: PAT_c4|sn+?sn
     rules:
     - cr1_c4
     - delF_c4
     - delJ_c4
+  - signature: PA_c4+PAT_c4+SUFTT_c4|sn+?sn
+    rules: []
   - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
     rules:
     - cr1_c4
@@ -179,11 +254,19 @@ words:
     - cr1_c4
     - delF_c4
     - delJ_c4
+  - signature: PA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: PA_c4+TTPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: PA_c4+TTPA_c4|sn+?sn
+    rules: []
   - signature: PA_c4|sn+?sn
     rules:
     - cr1_c4
     - delF_c4
     - delJ_c4
+  - signature: TPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+    rules: []
   - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
     rules:
     - cr1_c4
@@ -224,11 +307,41 @@ words:
     - delF_c4
     - delJ_c4
     - sufT_c4
+  - signature: TPA_c4+TTPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: TPA_c4+TTPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: TPA_c4+TTPA_c4|sn+?sn
+    rules: []
   - signature: TPA_c4|sn+?sn
     rules:
     - cr1_c4
     - delF_c4
     - delJ_c4
+  - signature: TTPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+PAT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+PA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+PA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+PA_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+TPA_c4+SUFTT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+TPA_c4+SUFT_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4+TPA_c4|sn+?sn
+    rules: []
+  - signature: TTPA_c4|sn+?sn
+    rules: []
   exercises:
   - CompoundingRule > junction phonology
 - word: rqro
@@ -256,6 +369,8 @@ words:
 - word: âxâx
   note: '[cell c5] Detecting. The linker is a suffixing interfix t on the head before compounding; it deletes before the non-head p or t, like a t that belongs to the root (eight readings).'
   parses:
+  - signature: PA_c5+LINKT_c5+TPA_c5|âx+?âx
+    rules: []
   - signature: PA_c5+LINKT_c5|âx+?âx
     rules:
     - cr1_c5
@@ -274,6 +389,8 @@ words:
     - cr1_c5
     - delJ_c5
     - linkT_c5
+  - signature: TPA_c5+LINKT_c5|âx+?âx
+    rules: []
   - signature: TPA_c5+PA_c5|âx+?âx
     rules:
     - cr1_c5
@@ -295,6 +412,10 @@ words:
 - word: éåë
   note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
   parses:
+  - signature: PATTT_i1+INFU_i1|éåë
+    rules: []
+  - signature: PATT_i1+INFU_i1|éåë
+    rules: []
   - signature: PAT_i1+INFU_i1|éåë
     rules:
     - delFin_i1
@@ -308,6 +429,10 @@ words:
 - word: éå
   note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
   parses:
+  - signature: PATTT_i1|éå
+    rules: []
+  - signature: PATT_i1|éå
+    rules: []
   - signature: PAT_i1|éå
     rules:
     - delFin_i1
@@ -324,12 +449,29 @@ words:
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: îì
-  note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
-    slot choices.'
+  note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four slot choices.'
   parses:
+  - signature: PATT_i2+INFTTT_i2|îì
+    rules: []
+  - signature: PATT_i2+INFTT_i2|îì
+    rules: []
+  - signature: PATT_i2+INFT_i2|îì
+    rules: []
+  - signature: PATT_i2|îì
+    rules: []
+  - signature: PAT_i2+INFTTT_i2|îì
+    rules: []
+  - signature: PAT_i2+INFTT_i2|îì
+    rules: []
+  - signature: PAT_i2+INFT_i2|îì
+    rules: []
   - signature: PAT_i2|îì
     rules:
     - delT_i2
+  - signature: PA_i2+INFTTT_i2|îì
+    rules: []
+  - signature: PA_i2+INFTT_i2|îì
+    rules: []
   - signature: PA_i2+INFT_i2|îì
     rules:
     - delT_i2
@@ -342,6 +484,12 @@ words:
 - word: îìì
   note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
   parses:
+  - signature: PATA_i2+INFTTT_i2|îìì
+    rules: []
+  - signature: PATA_i2+INFTT_i2|îìì
+    rules: []
+  - signature: PATA_i2+INFT_i2|îìì
+    rules: []
   - signature: PATA_i2|îìì
     rules:
     - delT_i2
@@ -365,6 +513,10 @@ words:
     rules:
     - delT_i3
     - infU_i3
+  - signature: PTTA_i3+INFU_i3|óõñ
+    rules: []
+  - signature: PTTTA_i3+INFU_i3|óõñ
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: óôñ
@@ -376,6 +528,8 @@ words:
   - signature: PTTA_i3|óôñ
     rules:
     - delT_i3
+  - signature: PTTTA_i3|óôñ
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: óò
@@ -392,6 +546,10 @@ words:
     rules:
     - delT_i4
     - infU_i4
+  - signature: PATTA_i4+INFU_i4|ûöýö
+    rules: []
+  - signature: PATTTA_i4+INFU_i4|ûöýö
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: ûöüö
@@ -403,6 +561,8 @@ words:
   - signature: PATTA_i4|ûöüö
     rules:
     - delT_i4
+  - signature: PATTTA_i4|ûöüö
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: úù
@@ -446,6 +606,10 @@ words:
     rules:
     - delT_i6
     - infU_i6
+  - signature: ATTKA_i6+INFU_i6|βεθβ
+    rules: []
+  - signature: ATTTKA_i6+INFU_i6|βεθβ
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: βεβ
@@ -457,6 +621,10 @@ words:
   - signature: ATKA_i6|βεβ
     rules:
     - delT_i6
+  - signature: ATTKA_i6|βεβ
+    rules: []
+  - signature: ATTTKA_i6|βεβ
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: εδ
@@ -477,6 +645,8 @@ words:
     rules:
     - delT_i7
     - infU_i7
+  - signature: PTTTTA_i7+INFU_i7|λμνι
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: λμι
@@ -485,6 +655,10 @@ words:
   - signature: PTTA_i7|λμι
     rules:
     - delT_i7
+  - signature: PTTTA_i7|λμι
+    rules: []
+  - signature: PTTTTA_i7|λμι
+    rules: []
   exercises:
   - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > interaction with an affix rule
 - word: λκ
@@ -497,6 +671,12 @@ words:
 - word: οξρξ
   note: '[cell hap11] ba+ta, bata, bata+ta, and roots with more ta.'
   parses:
+  - signature: BATATATA_hap11+SUFTA_hap11|οξρξ
+    rules: []
+  - signature: BATATATA_hap11|οξρξ
+    rules: []
+  - signature: BATATA_hap11+SUFTA_hap11|οξρξ
+    rules: []
   - signature: BATATA_hap11|οξρξ
     rules:
     - haplology_hap11
@@ -524,8 +704,7 @@ variants:
     DelReapps: 1
   words:
   - word: papa
-    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
-      pa+pa (fifteen readings).'
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa (fifteen readings).'
     parses:
     - signature: PA+TPA|pa+?pa
       rules:
@@ -555,6 +734,8 @@ variants:
       rules:
       - cr1
       - delJ
+    - signature: PATT+TTPA|pa+?pa
+      rules: []
     - signature: PA|pa+?pa
       rules:
       - cr1
@@ -613,6 +794,10 @@ variants:
       rules:
       - cr2_c3
       - delJ_c3
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
     - signature: PAT_c3+PA_c3|jd+?jd
       rules:
       - cr1_c3
@@ -1061,6 +1246,8 @@ variants:
   - word: éåë
     note: '[cell i1] Detecting. Infix u after the first a of pa, pat, patt or pattt, with the word-final t-run to the right of the infix deleting (four readings).'
     parses:
+    - signature: PATTT_i1+INFU_i1|éåë
+      rules: []
     - signature: PATT_i1+INFU_i1|éåë
       rules:
       - delFin_i1
@@ -1076,6 +1263,8 @@ variants:
   - word: éå
     note: '[cell i1] Detecting. The roots alone: the word-final t-run deletes (four readings).'
     parses:
+    - signature: PATTT_i1|éå
+      rules: []
     - signature: PATT_i1|éå
       rules:
       - delFin_i1
@@ -1091,9 +1280,12 @@ variants:
     - signature: KI_i1|èç
       rules: []
   - word: îì
-    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
-      slot choices.'
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four slot choices.'
     parses:
+    - signature: PATT_i2+INFTTT_i2|îì
+      rules: []
+    - signature: PATT_i2+INFTT_i2|îì
+      rules: []
     - signature: PATT_i2+INFT_i2|îì
       rules:
       - delT_i2
@@ -1101,6 +1293,8 @@ variants:
     - signature: PATT_i2|îì
       rules:
       - delT_i2
+    - signature: PAT_i2+INFTTT_i2|îì
+      rules: []
     - signature: PAT_i2+INFTT_i2|îì
       rules:
       - delT_i2
@@ -1130,6 +1324,8 @@ variants:
   - word: îìì
     note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
     parses:
+    - signature: PATA_i2+INFTTT_i2|îìì
+      rules: []
     - signature: PATA_i2+INFTT_i2|îìì
       rules:
       - delT_i2
@@ -1338,8 +1534,7 @@ variants:
     DelReapps: 2
   words:
   - word: papa
-    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
-      pa+pa (fifteen readings).'
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa (fifteen readings).'
     parses:
     - signature: PA+TPA|pa+?pa
       rules:
@@ -1353,10 +1548,18 @@ variants:
       rules:
       - cr1
       - delJ
+    - signature: PAT+TPA|pa+?pa
+      rules: []
+    - signature: PAT+TTPA|pa+?pa
+      rules: []
     - signature: PATT+PA|pa+?pa
       rules:
       - cr1
       - delJ
+    - signature: PATT+TPA|pa+?pa
+      rules: []
+    - signature: PATT+TTPA|pa+?pa
+      rules: []
     - signature: PA|pa+?pa
       rules:
       - cr1
@@ -1407,6 +1610,14 @@ variants:
       rules:
       - cr2_c3
       - delJ_c3
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
     - signature: PAT_c3+PA_c3|jd+?jd
       rules:
       - cr1_c3
@@ -1415,6 +1626,14 @@ variants:
       rules:
       - cr2_c3
       - delJ_c3
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules: []
     - signature: PA_c3+TPA_c3|jd+?jd
       rules:
       - cr1_c3
@@ -1516,6 +1735,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -1561,6 +1782,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: PA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -1623,6 +1846,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: TPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -1685,6 +1910,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: TTPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -1852,9 +2079,12 @@ variants:
     - signature: KI_i1|èç
       rules: []
   - word: îì
-    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
-      slot choices.'
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four slot choices.'
     parses:
+    - signature: PATT_i2+INFTTT_i2|îì
+      rules: []
+    - signature: PATT_i2+INFTT_i2|îì
+      rules: []
     - signature: PATT_i2+INFT_i2|îì
       rules:
       - delT_i2
@@ -1862,6 +2092,10 @@ variants:
     - signature: PATT_i2|îì
       rules:
       - delT_i2
+    - signature: PAT_i2+INFTTT_i2|îì
+      rules: []
+    - signature: PAT_i2+INFTT_i2|îì
+      rules: []
     - signature: PAT_i2+INFT_i2|îì
       rules:
       - delT_i2
@@ -1869,6 +2103,8 @@ variants:
     - signature: PAT_i2|îì
       rules:
       - delT_i2
+    - signature: PA_i2+INFTTT_i2|îì
+      rules: []
     - signature: PA_i2+INFTT_i2|îì
       rules:
       - delT_i2
@@ -1883,6 +2119,10 @@ variants:
   - word: îìì
     note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
     parses:
+    - signature: PATA_i2+INFTTT_i2|îìì
+      rules: []
+    - signature: PATA_i2+INFTT_i2|îìì
+      rules: []
     - signature: PATA_i2+INFT_i2|îìì
       rules:
       - delT_i2
@@ -2087,8 +2327,7 @@ variants:
     DelReapps: 3
   words:
   - word: papa
-    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as
-      pa+pa (fifteen readings).'
+    note: '[cell c1] Detecting. Compound head+non-head over pa, pat, patt, tpa, ttpa: a t before p or t deletes (right to left), so a run on either side of the junction, or split across it, surfaces as pa+pa (fifteen readings).'
     parses:
     - signature: PA+TPA|pa+?pa
       rules:
@@ -2102,10 +2341,18 @@ variants:
       rules:
       - cr1
       - delJ
+    - signature: PAT+TPA|pa+?pa
+      rules: []
+    - signature: PAT+TTPA|pa+?pa
+      rules: []
     - signature: PATT+PA|pa+?pa
       rules:
       - cr1
       - delJ
+    - signature: PATT+TPA|pa+?pa
+      rules: []
+    - signature: PATT+TTPA|pa+?pa
+      rules: []
     - signature: PA|pa+?pa
       rules:
       - cr1
@@ -2156,6 +2403,14 @@ variants:
       rules:
       - cr2_c3
       - delJ_c3
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
+    - signature: PATT_c3+TTPA_c3|jd+?jd
+      rules: []
     - signature: PAT_c3+PA_c3|jd+?jd
       rules:
       - cr1_c3
@@ -2164,6 +2419,14 @@ variants:
       rules:
       - cr2_c3
       - delJ_c3
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules: []
+    - signature: PAT_c3+TTPA_c3|jd+?jd
+      rules: []
     - signature: PA_c3+TPA_c3|jd+?jd
       rules:
       - cr1_c3
@@ -2265,6 +2528,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -2310,6 +2575,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: PA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: PA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -2372,6 +2639,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: TPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: TPA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -2434,6 +2703,8 @@ variants:
       - cr1_c4
       - delF_c4
       - delJ_c4
+    - signature: TTPA_c4+PAT_c4+SUFTT_c4|sn+?sn
+      rules: []
     - signature: TTPA_c4+PAT_c4+SUFT_c4|sn+?sn
       rules:
       - cr1_c4
@@ -2601,9 +2872,12 @@ variants:
     - signature: KI_i1|èç
       rules: []
   - word: îì
-    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four
-      slot choices.'
+    note: '[cell i2] Detecting. The infixes -t, -tt and -ttt (one optional slot) after the first a are themselves deleted runs that share a site with the root t-run of pat and patt: three roots times four slot choices.'
     parses:
+    - signature: PATT_i2+INFTTT_i2|îì
+      rules: []
+    - signature: PATT_i2+INFTT_i2|îì
+      rules: []
     - signature: PATT_i2+INFT_i2|îì
       rules:
       - delT_i2
@@ -2611,6 +2885,10 @@ variants:
     - signature: PATT_i2|îì
       rules:
       - delT_i2
+    - signature: PAT_i2+INFTTT_i2|îì
+      rules: []
+    - signature: PAT_i2+INFTT_i2|îì
+      rules: []
     - signature: PAT_i2+INFT_i2|îì
       rules:
       - delT_i2
@@ -2618,6 +2896,8 @@ variants:
     - signature: PAT_i2|îì
       rules:
       - delT_i2
+    - signature: PA_i2+INFTTT_i2|îì
+      rules: []
     - signature: PA_i2+INFTT_i2|îì
       rules:
       - delT_i2
@@ -2632,6 +2912,10 @@ variants:
   - word: îìì
     note: '[cell i2] Detecting. The root pata with the same infixes: four readings.'
     parses:
+    - signature: PATA_i2+INFTTT_i2|îìì
+      rules: []
+    - signature: PATA_i2+INFTT_i2|îìì
+      rules: []
     - signature: PATA_i2+INFT_i2|îìì
       rules:
       - delT_i2

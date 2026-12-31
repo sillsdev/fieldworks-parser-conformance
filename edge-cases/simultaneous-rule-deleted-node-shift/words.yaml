@@ -13,14 +13,18 @@ sources:
 requires: [phonology]
 words:
   - word: bmn
-    note: >-
-      Detecting word. Rplain "ppp" generates bmn. Rdel "ppxp" and Rdel2 "pxpp" would generate it too if the rule did not shift past the deleted x,
-      but the reference shifts them to bmp and bnp, so only Rplain parses.
+    note: Detecting word. Rplain "ppp" generates bmn. Rdel "ppxp" and Rdel2 "pxpp" would generate it too if the rule did not shift past the deleted x, but the reference shifts them to bmp and bnp, so only Rplain parses.
     parses:
-      - signature: "Rplain|bmn"
-        rules: [prDel, prFeat]
+    - signature: Rdel2|bmn
+      rules: []
+    - signature: Rdel|bmn
+      rules: []
+    - signature: Rplain|bmn
+      rules:
+      - prDel
+      - prFeat
     exercises:
-      - "RewriteRule Simultaneous > deleted node inside a multi-node focus"
+    - RewriteRule Simultaneous > deleted node inside a multi-node focus
   - word: bmp
     note: >-
       Rdel "ppxp" generates bmp in the reference (x gets n and is lost, the last p stays p). No analysis undoes the shifted output.

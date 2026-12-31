@@ -31,8 +31,8 @@ kind, is whether grammar.xml and words.yaml alone can say, with no false positiv
     (dead-rules-allowed.tsv), FeatureValue, Environment pieces, Property, and entries without a MorphemeId or with
     isActive="no" (a deliberate decoy).
 
-A morpheme that a status.yaml row of the test case names in its `intended` signature counts as named by a signature, so the
-entry is never reported (the reference defect that makes the row is why no recorded parse reaches it).
+A morpheme that a status.yaml row of the test case names in its `actual` signature counts as named by a signature, so an
+entry reached only by a tracked engine deviation is never falsely reported.
 
 unused-allowed.tsv lists the hits left on purpose: fixture id, element kind, element id, reason (tab separated). A hit not
 listed fails; a listed row whose element is reached now, or gone, fails (delete the row). A reason starting "LEFTOVER" is
@@ -85,27 +85,24 @@ def _words_of(data: dict) -> list:
     return words
 
 
-def intended_morphemes(root: Path = ROOT) -> dict:
-    """{case id: {morpheme id}} named by the `intended` signatures of status.yaml's word rows (ADR 0011).
-
-    A reference defect often stops the reference parsing a word, so the morphemes the intended answer names are reached by
-    no recorded parse; the entry still has to exist for the intended answer to be reachable."""
+def deviation_morphemes(root: Path = ROOT) -> dict:
+    """{case id: {morpheme id}} named by the `actual` signatures of status.yaml's engine-deviation rows (ADR 0016)."""
     import yaml
     data = yaml.safe_load(read_text(root / "status.yaml")) or {}
     found = {}
     for row in data.get("exceptions") or []:
-        intended = row.get("intended")
-        if not row.get("case") or not isinstance(intended, str) or intended.strip() == "no parse":
+        actual = row.get("actual")
+        if not row.get("case") or not isinstance(actual, str) or actual.strip() == "no parse":
             continue
-        for part in intended.split(";"):
+        for part in actual.split(";"):
             found.setdefault(row["case"], set()).update(part.strip().split("|", 1)[0].split("+"))
     return found
 
 
-def unused(directory: Path, refs: dict, intended: frozenset = frozenset()) -> list:
+def unused(directory: Path, refs: dict, extra_morphemes: frozenset = frozenset()) -> list:
     """[(kind, id)] of the elements of one test case no word reaches, in document order (see the module docstring).
 
-    `intended` is the set of morpheme ids the test case's status.yaml rows name in an `intended` signature."""
+    `extra_morphemes` is the set of morpheme ids the test case's status.yaml rows name in an `actual` signature."""
     grammar = ET.parse(directory / "grammar.xml").getroot()
     data = load_words(directory / "words.yaml")
     referenced = set()
@@ -113,7 +110,7 @@ def unused(directory: Path, refs: dict, intended: frozenset = frozenset()) -> li
         for attr in refs.get(el.tag, ()):
             referenced.update((el.get(attr) or "").split())
     words = _words_of(data)
-    signed = set(intended)
+    signed = set(extra_morphemes)
     for word in words:
         for parse in word.get("parses") or []:
             for part in parse["signature"].split(";"):
@@ -172,7 +169,7 @@ def allowed(root: Path = ROOT, allomorphs: bool = False) -> dict:
 
 def hits(root: Path = ROOT) -> set:
     refs = idref_attributes(root)
-    named = intended_morphemes(root)
+    named = deviation_morphemes(root)
     return {(fixture_id(d, root), kind, ident) for d in fixture_dirs(root)
             for kind, ident in unused(d, refs, frozenset(named.get(fixture_id(d, root), ())))}
 

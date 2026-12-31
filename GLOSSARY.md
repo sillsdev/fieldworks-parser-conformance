@@ -6,21 +6,22 @@ Canonical prose terms for this suite; file, script, and field names keep their e
 
 - **Test case**: A directory holding `grammar.xml` and `words.yaml`. _Avoid_: fixture (in prose).
 - **Grammar**: The `grammar.xml` inside a test case. _Avoid_: fixture.
-- **Word**: An input string with its expected result. _Avoid_: row.
-- **Analysis**: One parse the reference returns for a word.
+- **Word**: An input string with its contract answer. _Avoid_: row.
+- **Analysis**: One parse an engine returns for a word.
 - **Signature**: Morph ids plus surface form; the comparison key for analyses.
 
-## Reference and results
+## Contract and results
 
-- **Reference**: The C# HermitCrab engine at `reference.commit`. _Avoid_: oracle.
-- **Exception**: A tracked departure from the reference (`reference-defect` or `pending-upstream` in `status.yaml`). _Avoid_: known limitation, aspirational, unqualified divergence.
-- **Consumer divergence**: A difference a consumer records in its own repo. _Avoid_: unqualified divergence.
-- **Intended answer**: The answer the reference should give for a `reference-defect` word; consumers are graded against it. _Avoid_: expected result, fixed answer.
-- **Why-not row**: An opt-in row naming why the reference rejects an analysis of a non-parsing word. It stays pending (no coverage credit) until a person or reviewer agent reads the reference's answer against the grammar. _Avoid_: diagnosis, explanation.
+- **Contract**: The expected analyses recorded in `words.yaml` that conforming FieldWorks parser engines reproduce. _Avoid_: oracle, reference output.
+- **Contract answer**: The expected result for a word in `words.yaml`. _Avoid_: reference output, fixed answer.
+- **Engine deviation**: A tracked departure of a specific engine from the contract, recorded in `status.yaml` with `actual:`. _Avoid_: reference defect, known limitation, unqualified divergence.
+- **Consumer divergence**: A temporary difference a consumer records in its own repo. _Avoid_: unqualified divergence.
+- **Decision**: A recorded resolution of a contested case, open to reconsideration via GitHub issue (replaces "Ruling" / "Owner ruling"). _Avoid_: owner ruling, verdict.
+- **HermitCrab**: The C# FieldWorks parser engine (`sillsdev/machine`), one engine tested against the contract. _Avoid_: oracle, the reference.
+- **Why-not row**: An opt-in row naming why an engine rejects an analysis of a non-parsing word. It stays pending (no coverage credit) until a reviewer checks the engine's answer against the grammar. _Avoid_: diagnosis, explanation.
 - **Declined rule**: A phonological rule, or grammar-visible feature combination, that parsers need not support and must report with its replacement (ADR 0014). _Avoid_: unsupported rule, known limitation, unwritable shape.
 - **Synthetic only**: A shape absent from checkable real projects and known real languages (ADR 0014). _Avoid_: unused, theoretical.
 - **Replacement**: What a linguist writes instead of a declined shape (ADR 0014). _Avoid_: workaround.
-- **Ruling**: The owner's posted statement on the upstream issue selecting an intended answer among defensible behaviours (ADR 0012). _Avoid_: unqualified decision, verdict.
 
 ## Value and structure
 

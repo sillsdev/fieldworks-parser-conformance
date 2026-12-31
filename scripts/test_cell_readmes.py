@@ -27,11 +27,11 @@ stale
 ## Oracle
 """
 WORDS = [
-    {"word": "aa", "note": "[cell c1] Detecting. x", "parses": [{"signature": "A|aa"}]},
+    {"word": "aa", "note": "[cell c1] Detecting. x", "parses": [{"signature": "A|aa"}, {"signature": "A2|aa"}, {"signature": "A3|aa"}]},
     {"word": "ab", "note": "[cell c1] Control. x", "parses": [{"signature": "B|ab"}]},
     {"word": "ba", "note": "[cell c2] Never surfaces.", "parses": []},
 ]
-ROWS = [{"case": "edge-cases/z", "word": "aa", "intended": "A|aa; A2|aa; A3|aa",
+ROWS = [{"case": "edge-cases/z", "word": "aa", "actual": "A|aa",
          "reason": "missing at DelReapps 0: 2, 1: 1, 2: 0, 3: 0 (x)"}]
 
 
@@ -47,11 +47,11 @@ class CellReadmes(unittest.TestCase):
         self.assertEqual(cell_readmes.generate(text, WORDS, "edge-cases/z", ROWS)[0], text)
 
     def test_what_the_data_contradicts_is_reported(self):
-        bad_rows = [dict(ROWS[0], intended="A|aa")]
+        bad_rows = [dict(ROWS[0], actual="A|aa; A2|aa")]
         _, problems = cell_readmes.generate(README, WORDS + [{"word": "zz", "note": "no tag"}], "edge-cases/z", bad_rows)
         joined = "\n".join(problems)
         self.assertIn("'zz' has no '[cell ID]' tag", joined)
-        self.assertIn("lists 1 intended readings", joined)
+        self.assertIn("words.yaml lists 3 contract readings, status.yaml actual has 2", joined)
 
     def test_a_cell_without_words_and_a_missing_block_are_reported(self):
         _, problems = cell_readmes.generate(README.replace("<!-- cells-by-setting:begin (old) -->", ""), WORDS[:2], "edge-cases/z", ROWS)

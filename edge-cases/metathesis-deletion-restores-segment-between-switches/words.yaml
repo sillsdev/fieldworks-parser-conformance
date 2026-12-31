@@ -58,24 +58,32 @@ words:
           - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge)
   - word: ats
     note: '[cell ltr] Prefix aps+ then root t: pr1 swaps s and t across the boundary and pd deletes p (apt+s, then at+s); analysis restores an optional p between t and s, and that p must not take s''s place in the swap. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: PRE+R0|at+?s
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: at+s
     note: '[cell ltr] The same surface with the boundary written. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: PRE+R0|at+?s
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: atsa
     note: '[cell ltr] Prefix aps+ then root tap: pr1 swaps s and t, pd deletes both p''s (at+sa); the restored p again sits between the switches. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: PRE+R2|at+?sa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: at+sa
     note: '[cell ltr] The same surface with the boundary written. The reference gives no parse; status.yaml records the intended answer.'
-    expect_fail: true
+    parses:
+    - signature: PRE+R2|at+?sa
+      rules: []
     exercises:
-      - MetathesisRule > interaction with a rewrite rule
+    - MetathesisRule > interaction with a rewrite rule
   - word: ast
     note: '[cell ltr] Prefix aps+ then root pt: p separates s and t, so pr1 changes nothing in synthesis; pd deletes both p''s (as+t). Control that both engines agree on.'
     parses:
@@ -130,33 +138,31 @@ words:
   - word: bgf
     note: '[cell rtl] Prefix aps+ then root t, applied right to left: pr1 swaps s and t across the boundary and pd deletes p. The reference parses it, with the boundary before t in the signature.'
     parses:
-      - signature: PRE_rtl+R0_rtl|b+?gf
-        rules:
-          - PRE_rtl
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    - signature: PRE_rtl+R0_rtl|bg+?f
+      rules: []
+    exercises:
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches
   - word: bg+f
     note: '[cell rtl] The same surface with the boundary between t and s, where the left-to-right rows put it. The right-to-left reference gives no parse.'
-    expect_fail: true
+    parses:
+    - signature: PRE_rtl+R0_rtl|bg+?f
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches
   - word: bgfb
     note: '[cell rtl] Prefix aps+ then root tap, applied right to left: the restored p again sits between the switches. The reference parses it, with the boundary before t.'
     parses:
-      - signature: PRE_rtl+R2_rtl|b+?gfb
-        rules:
-          - PRE_rtl
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    - signature: PRE_rtl+R2_rtl|bg+?fb
+      rules: []
+    exercises:
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches
   - word: bg+fb
     note: '[cell rtl] The same surface with the boundary between t and s. The right-to-left reference gives no parse.'
-    expect_fail: true
+    parses:
+    - signature: PRE_rtl+R2_rtl|bg+?fb
+      rules: []
     exercises:
-      - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches
   - word: bfg
     note: '[cell rtl] Prefix aps+ then root pt: p separates s and t, so pr1 changes nothing in synthesis; pd deletes both p''s (as+t). Control that both engines agree on.'
     parses:
@@ -189,21 +195,11 @@ words:
       - MetathesisRule > interaction with a rewrite rule
   - word: b+gf
     note: '[cell rtl] The surface with the boundary before t, where the right-to-left reference puts it.'
-    parses:
-      - signature: PRE_rtl+R0_rtl|b+?gf
-        rules:
-          - PRE_rtl
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    expect_fail: true
+    exercises:
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches
   - word: b+gfb
     note: '[cell rtl] The surface with the boundary before t, for PRE+R2.'
-    parses:
-      - signature: PRE_rtl+R2_rtl|b+?gfb
-        rules:
-          - PRE_rtl
-          - pd_rtl
-          - pr1_rtl
-        exercises:
-          - MetathesisRule > right-to-left application > deletion restores a segment between the switches
+    expect_fail: true
+    exercises:
+    - MetathesisRule > right-to-left application > deletion restores a segment between the switches

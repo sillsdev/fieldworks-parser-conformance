@@ -4,6 +4,7 @@
 # projector, tracked in sillsdev/PanGloss#1100. A case that gains a witness leaves this file (the check fails on a row
 # for a case that has a witness). Regenerate: docs/fieldworks-cannot-say.md, "The producibility census".
 # Never edit a cause by hand to make a check pass.
+edge-cases/adhoc-prohibition-repeated-key	b8ce0dc0f	author	MorphologicalRuleDefinitions contains unsupported element <CompoundingRule> (id="crJoin") -- only MorphologicalRule is supported in this slice
 edge-cases/affix-multiple-application	e07629cb4	author	Stratum "Clitics": AffixTemplates are unsupported (an enclitic is applied from the stratum's rule list, not from a slot)
 edge-cases/archiphoneme-environment-surface-input	e07629cb4	author	MorphologicalRule "mrN" subrule "subN": stem pattern references FeatureNaturalClass "ncAny" which declares features (unsupported). Why: FieldWorks stores no stem-pattern class; HCLoader builds its own featureless "Any" (HCLoader.cs:213, :2349-2361), and Machine's synthesis matches by subsumption (Input.cs:58), so a class with features would reject stem segments the authored project accepts. Fix: declare the match-anything class with no FeatureValue.
 edge-cases/authored-null-affix-allomorph	e07629cb4	author	MorphologicalRule "mrPst" subrule "subPstNull": environment OptionalSegmentSequence must wrap exactly one term (unsupported)

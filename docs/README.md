@@ -43,11 +43,12 @@ Consumers (`sillsdev/machine` and PanGloss) pin a commit of `main` in `conforman
 [0008](adr/0008-value-is-detection.md) value is detection ·
 [0009](adr/0009-repo-commits-authored-files-only.md) authored files only ·
 [0010](adr/0010-bad-data-cases.md) bad-data cases ·
-[0011](adr/0011-consumers-implement-the-intended-answer.md) intended answers ·
-[0012](adr/0012-rulings-for-reference-defect-rows.md) owner rulings ·
+[0011](adr/0011-consumers-implement-the-intended-answer.md) intended answers (amended by 0016) ·
+[0012](adr/0012-rulings-for-reference-defect-rows.md) decisions & rulings (amended by 0016) ·
 [0013](adr/0013-every-unwritable-shape-has-a-verdict.md) unwritable verdicts ·
 [0014](adr/0014-declined-rules.md) declined rules ·
-[0015](adr/0015-incremental-phonology-unset-features.md) incremental phonology
+[0015](adr/0015-incremental-phonology-unset-features.md) incremental phonology ·
+[0016](adr/0016-contract-first-and-engine-deviations.md) contract-first & engine deviations
 
 ## Layout and tools
 
@@ -58,9 +59,9 @@ Consumers (`sillsdev/machine` and PanGloss) pin a commit of `main` in `conforman
 | `calibration/` | Calibration-only families (never enumerated by consumers) |
 | `generated/` | Untracked outputs of `suite.py generate`: `hc-conformance-manifest.v2.json`, `stress-manifest.v2.json`, `coverage.csv`, `rules.csv`, `labels.csv`, `core-tier.txt` |
 | `HermitCrabInput.dtd`, `schema/`, `reference.commit` | Authoritative DTD, JSON schemas, and pinned C# reference commit |
-| `status.yaml`, `declined-rules.tsv`, `declined-shapes.tsv` | Tracked exceptions (ADR 0007) and generated declined-rule lists (ADR 0014) |
+| `status.yaml`, `declined-rules.tsv`, `declined-shapes.tsv` | Tracked `pending-upstream` dependencies and `engine-deviation` rows (`version: 2`, ADR 0007, ADR 0016) and generated declined-rule lists (ADR 0014) |
 | `constructs.txt`, `labels.tsv`, `docs/feature-picks.tsv`, `docs/renames.tsv` | Behaviour vocabulary, showcase picks, and append-only test case ID log |
 | `dead-rules-allowed.tsv`, `unused-allowed.tsv`, `duplicate-boundaries-allowed.tsv`, `compound-joins-allowed.tsv`, `double-listed-allowed.tsv` | Hand-edited allowlists enforced by `suite.py check` |
 | `fieldworks-writable-shapes.tsv`, `fieldworks-witness-*.tsv`, `fieldworks-stale-witnesses.tsv` | Loader census and witness provenance TSVs (`PROTOCOL.md` §10) |
 | `scripts/`, `parity-check.py` | CI checks (`suite.py check`, `fix`, `generate`, `new`, `labels`, `expand`, `status`), `compare_declined.py`, and migration parity |
-| `tools/generation-truth/`, `tools/hc-project/`, `tools/pair-grid/` | Optional tools outside `suite.py check`: `intended` generator ([README](../tools/generation-truth/README.md)), Linux witness projector ([README](../tools/hc-project/README.md)), and rule-pair tester ([README](../tools/pair-grid/README.md)) |
+| `tools/generation-truth/`, `tools/hc-project/`, `tools/pair-grid/` | Optional tools outside `suite.py check`: contract-answer generator ([README](../tools/generation-truth/README.md)), Linux witness projector ([README](../tools/hc-project/README.md)), and rule-pair tester ([README](../tools/pair-grid/README.md)) |

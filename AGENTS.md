@@ -4,7 +4,7 @@ This repository holds grammars, words, and expected parses that every FieldWorks
 
 ## The one rule
 
-Expected results come only from the reference engine named in `reference.commit` ([ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md), [ADR 0003](docs/adr/0003-reference-commit-may-be-unmerged.md)); never write one from memory or copy one from a consumer. Every grammar must be producible by a real FieldWorks project through `HCLoader.cs` and FieldWorks editors ([docs/fieldworks-cannot-say.md](docs/fieldworks-cannot-say.md), [ADR 0004](docs/adr/0004-scope-fieldworks-producible-only.md)). Every unwritable shape gets a verdict before a case is turned away ([ADR 0013](docs/adr/0013-every-unwritable-shape-has-a-verdict.md)). Canonical terms live in [GLOSSARY.md](GLOSSARY.md).
+`words.yaml` holds the contract answer: what a linguist and a FieldWorks parser should produce ([ADR 0016](docs/adr/0016-contract-first-and-engine-deviations.md), amending [ADR 0002](docs/adr/0002-reference-is-the-only-source-of-expected-results.md) and [ADR 0003](docs/adr/0003-reference-commit-may-be-unmerged.md)). When engines agree on a new word, that agreed answer goes into `words.yaml`; when they disagree, a recorded decision settles the contract answer in `words.yaml` and the disagreeing engine gets a tracked deviation (`engine-deviation` in `status.yaml` for HermitCrab, or in the consumer's own repo). Never invent an expected result from memory. Every grammar must be producible by a real FieldWorks project through `HCLoader.cs` and FieldWorks editors ([docs/fieldworks-cannot-say.md](docs/fieldworks-cannot-say.md), [ADR 0004](docs/adr/0004-scope-fieldworks-producible-only.md)). Every unwritable shape gets a verdict before a case is turned away ([ADR 0013](docs/adr/0013-every-unwritable-shape-has-a-verdict.md)). Canonical terms live in [GLOSSARY.md](GLOSSARY.md).
 
 ## Extend first (admission ladder)
 
@@ -23,9 +23,9 @@ Name the rung and evidence in the commit body. A test case earns its place by wh
 A test case is a directory under `languages/` or `edge-cases/` with `grammar.xml` and `words.yaml` (optional `README.md`, `fieldworks/`).
 
 1. Run `python3 scripts/suite.py new edge-cases/<name>` to scaffold the files and run `fix`.
-2. Fill in `grammar.xml` and `words.yaml` using expected rows from `--propose` at `reference.commit`. Name each construct's `HCLoader.cs` function and add a row to `fieldworks-writable-shapes.tsv` if needed.
+2. Fill in `grammar.xml` and `words.yaml` with the contract answer (using `--propose` at `reference.commit` for uncontested words, or recording a decision when engines disagree). Name each construct's `HCLoader.cs` function and add a row to `fieldworks-writable-shapes.tsv` if needed.
 3. Run `python3 scripts/suite.py fix` to regenerate `docs/grammars.md` (never hand-edit it), `docs/features.md`, `docs/behaviours.md`, `declined-rules.tsv`, and `declined-shapes.tsv`.
-4. Add any tracked departure to `status.yaml` ([PROTOCOL.md](PROTOCOL.md) §12).
+4. Add any tracked `pending-upstream` dependency or HermitCrab `engine-deviation` to `status.yaml` ([PROTOCOL.md](PROTOCOL.md) §12).
 
 No other derived files are committed ([ADR 0009](docs/adr/0009-repo-commits-authored-files-only.md)); `suite.py generate` writes them to untracked `generated/`.
 

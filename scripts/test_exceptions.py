@@ -20,13 +20,13 @@ def write(text):
 
 
 def doc(*rows):
-    return "version: 1\nexceptions:\n" + "".join(rows)
+    return "version: 2\nexceptions:\n" + "".join(rows)
 
 
 CASE_ROW = ("  - case: edge-cases/x\n    kind: pending-upstream\n    ref: sillsdev/FieldWorks#1\n    ref_type: pr\n"
             f"    head: {HEAD}\n    affects: loader\n    reason: r\n")
-WORD_ROW = ("  - case: edge-cases/x\n    word: w1\n    kind: reference-defect\n    ref: sillsdev/machine#2\n"
-            "    ref_type: issue\n    affects: engine\n    reason: r\n    intended: R0|a\n")
+WORD_ROW = ("  - case: edge-cases/x\n    word: w1\n    kind: engine-deviation\n    engine: hermitcrab\n    ref: sillsdev/machine#2\n"
+            "    ref_type: issue\n    affects: engine\n    reason: r\n    actual: R0|a\n")
 
 
 class Problems(unittest.TestCase):
@@ -57,7 +57,7 @@ class Problems(unittest.TestCase):
     def test_an_owner_ruling_on_a_pending_upstream_row_is_refused(self):
         url = "https://github.com/sillsdev/FieldWorks/issues/1#issuecomment-5"
         found = self.check(doc(CASE_ROW.replace("reason: r\n", f"reason: \"Owner ruling: {url}\"\n")))
-        self.assertTrue(any("reference-defect" in m for m in found))
+        self.assertTrue(any("engine-deviation" in m for m in found))
 
     def test_a_wont_fix_cites_a_comment_on_the_rows_own_issue_in_the_same_form(self):
         url = "https://github.com/sillsdev/machine/issues/2#issuecomment-7413395603"
@@ -75,19 +75,22 @@ class Problems(unittest.TestCase):
         self.assertTrue(any("names no test case" in p for p in self.check(doc(CASE_ROW.replace("edge-cases/x", "edge-cases/y")))))
         self.assertTrue(any("no such word" in p for p in self.check(doc(WORD_ROW.replace("w1", "w9")))))
 
-    def test_a_word_row_needs_intended_and_a_case_row_must_not_have_it(self):
-        self.assertTrue(self.check(doc(WORD_ROW.replace("    intended: R0|a\n", ""))))
-        self.assertTrue(self.check(doc(CASE_ROW + "    intended: R0|a\n")))
+    def test_a_word_row_needs_engine_and_actual_and_a_case_row_must_not_have_them(self):
+        self.assertTrue(self.check(doc(WORD_ROW.replace("    actual: R0|a\n", ""))))
+        self.assertTrue(self.check(doc(WORD_ROW.replace("    engine: hermitcrab\n", ""))))
+        self.assertTrue(self.check(doc(WORD_ROW.replace("engine-deviation", "pending-upstream"))))
+        self.assertTrue(self.check(doc(CASE_ROW + "    actual: R0|a\n")))
+        self.assertTrue(self.check(doc(CASE_ROW + "    engine: hermitcrab\n")))
 
-    def test_intended_is_no_parse_or_sorted_signatures_that_differ_from_the_expected_result(self):
+    def test_actual_is_no_parse_or_sorted_signatures_that_differ_from_the_contract_result(self):
         w2 = WORD_ROW.replace("w1", "w2")
         def row(base, value):
-            return base.replace("intended: R0|a", f"intended: {value}")
+            return base.replace("actual: R0|a", f"actual: {value}")
         self.assertEqual(self.check(doc(row(WORD_ROW, "'R0|a; R1|a'"))), [])
         self.assertEqual(self.check(doc(row(WORD_ROW, "'R0|a; R0|a'"))), [])
         self.assertEqual(self.check(doc(row(w2, "no parse"))), [])
-        self.assertTrue(any("no defect" in p for p in self.check(doc(row(WORD_ROW, "no parse")))))
-        self.assertTrue(any("no defect" in p for p in self.check(doc(row(w2, "R1|x")))))
+        self.assertTrue(any("no deviation" in p for p in self.check(doc(row(WORD_ROW, "no parse")))))
+        self.assertTrue(any("no deviation" in p for p in self.check(doc(row(w2, "R1|x")))))
         self.assertTrue(any("sorted" in p for p in self.check(doc(row(WORD_ROW, "'R1|a; R0|a'")))))
         self.assertTrue(any("must be" in p for p in self.check(doc(row(WORD_ROW, "R0")))))
         self.assertTrue(any("must be" in p for p in self.check(doc(row(WORD_ROW, "'R0|a;R1|a'")))))
@@ -96,7 +99,7 @@ class Problems(unittest.TestCase):
         cases = {"edge-cases/x": {"w2": ["R1|b[ae]t"]}}
         tmp, path = write(doc(WORD_ROW.replace("w1", "w2").replace("R0|a", "R1|b[ea]t")))
         with tmp:
-            self.assertTrue(any("no defect" in p for p in exceptions.problems(path, cases)))
+            self.assertTrue(any("no deviation" in p for p in exceptions.problems(path, cases)))
 
     def test_a_multicharacter_class_member_stays_whole_when_sorting(self):
         self.assertEqual(exceptions._set_classes("R|b[a(ch)e]t"), exceptions._set_classes("R|b[(ch)ea]t"))
@@ -119,8 +122,8 @@ class VariantAndShapes(unittest.TestCase):
 
     def test_a_variant_row_is_graded_against_that_variants_run(self):
         row = WORD_ROW + "    variant: two\n"
-        self.assertTrue(any("no defect" in p for p in self.check(doc(row))), "intended equals variant two's w1")
-        self.assertEqual(self.check(doc(row.replace("intended: R0|a", "intended: no parse"))), [])
+        self.assertTrue(any("no deviation" in p for p in self.check(doc(row))), "actual equals variant two's w1")
+        self.assertEqual(self.check(doc(row.replace("actual: R0|a", "actual: no parse"))), [])
         three = WORD_ROW.replace("w1", "w2") + "    variant: three\n"
         self.assertEqual(self.check(doc(three.replace("R0|a", "R1|x"))), [])
 
@@ -206,8 +209,8 @@ class Report(unittest.TestCase):
         self.assertEqual(self.run_with("rejected", strict=False), 0)
 
     def test_strict_fails_on_a_row_the_file_check_refuses_and_plain_status_does_not(self):
-        rows = [{"case": "edge-cases/x", "word": "w", "variant": "nine", "kind": "reference-defect", "ref": "sillsdev/machine#1",
-                 "ref_type": "issue", "affects": "engine", "reason": "r", "intended": "R|a"}]
+        rows = [{"case": "edge-cases/x", "word": "w", "variant": "nine", "kind": "engine-deviation", "engine": "hermitcrab", "ref": "sillsdev/machine#1",
+                 "ref_type": "issue", "affects": "engine", "reason": "r", "actual": "R|a"}]
         refused = lambda: ["status.yaml: edge-cases/x word 'w' variant 'nine': the test case has no such variant"]
         with mock.patch("builtins.print") as out:
             strict = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("pending", "open"), check=refused)
@@ -241,13 +244,13 @@ class Report(unittest.TestCase):
 
     def test_report_cache_separates_owner_ruling_and_unruled_rows(self):
         url = "https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578"
-        ruled = {"case": "edge-cases/a", "word": "w1", "kind": "reference-defect", "ref": "sillsdev/machine#751",
-                 "ref_type": "issue", "affects": "engine", "reason": f"Owner ruling: {url}", "intended": "no parse"}
-        unruled = {"case": "edge-cases/b", "word": "w2", "kind": "reference-defect", "ref": "sillsdev/machine#751",
-                   "ref_type": "issue", "affects": "engine", "reason": "no ruling", "intended": "no parse"}
-        bad_ruling = {"case": "edge-cases/c", "word": "w3", "kind": "reference-defect", "ref": "sillsdev/machine#751",
+        ruled = {"case": "edge-cases/a", "word": "w1", "kind": "engine-deviation", "engine": "hermitcrab", "ref": "sillsdev/machine#751",
+                 "ref_type": "issue", "affects": "engine", "reason": f"Owner ruling: {url}", "actual": "no parse"}
+        unruled = {"case": "edge-cases/b", "word": "w2", "kind": "engine-deviation", "engine": "hermitcrab", "ref": "sillsdev/machine#751",
+                   "ref_type": "issue", "affects": "engine", "reason": "no ruling", "actual": "no parse"}
+        bad_ruling = {"case": "edge-cases/c", "word": "w3", "kind": "engine-deviation", "engine": "hermitcrab", "ref": "sillsdev/machine#751",
                       "ref_type": "issue", "affects": "engine",
-                      "reason": "Owner ruling: https://github.com/sillsdev/machine/issues/999#issuecomment-1", "intended": "no parse"}
+                      "reason": "Owner ruling: https://github.com/sillsdev/machine/issues/999#issuecomment-1", "actual": "no parse"}
         pending_ruled = {"case": "edge-cases/d", "kind": "pending-upstream", "ref": "sillsdev/machine#751",
                          "ref_type": "issue", "affects": "engine", "reason": f"Owner ruling: {url}"}
         seen = []
@@ -269,8 +272,8 @@ class Report(unittest.TestCase):
             self.assertIn(case, closed)
 
     def test_strict_fails_loudly_on_an_unreadable_github_ref(self):
-        rows = [{"case": "edge-cases/x", "word": "w", "kind": "reference-defect", "ref": "sillsdev/machine#1",
-                 "ref_type": "issue", "affects": "engine", "reason": "r"}]
+        rows = [{"case": "edge-cases/x", "word": "w", "kind": "engine-deviation", "engine": "hermitcrab", "ref": "sillsdev/machine#1",
+                 "ref_type": "issue", "affects": "engine", "reason": "r", "actual": "no parse"}]
         with mock.patch("builtins.print") as out:
             code = exceptions.report(strict=True, rows=rows, resolver=lambda e, c: ("unreadable", "gh unavailable"), check=lambda: [])
         text = "\n".join(str(c.args[0]) for c in out.call_args_list)

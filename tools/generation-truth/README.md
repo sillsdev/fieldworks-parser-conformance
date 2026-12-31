@@ -1,8 +1,8 @@
 # generation-truth
 
-Prints every reading a grammar can generate, from the grammar alone, so an intended answer is computed and not typed
-by hand. It is the tool behind the `intended` value of a `reference-defect` row that says "generation gives exactly
-the intended readings" (ADR 0002 and the owner ruling on sillsdev/machine#679). It is not part of the checks:
+Prints every reading a grammar can generate, from the grammar alone, so a contract answer is computed and not typed
+by hand. It is the tool behind the contract answer in `words.yaml` for an `engine-deviation` row that says "generation gives exactly
+the intended readings" (ADR 0002, ADR 0016, and the owner ruling on sillsdev/machine#679). It is not part of the checks:
 `python3 scripts/suite.py check` never builds or runs it.
 
 ## Build against a named engine

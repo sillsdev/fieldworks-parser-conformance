@@ -5,7 +5,7 @@ description: >-
   parser bug that changes expected parses; adding or changing a test case or words; pinning a bug with a test case;
   bumping `conformance.commit` in machine or PanGloss; landing stacked PRs across the suite, machine and
   PanGloss; "which order do these PRs land in"; a consumer fails rows the suite expects; a design checkpoint for a
-  fixture family or matrix; a `status.yaml` row, an owner ruling or an intended answer for a reference defect.
+  fixture family or matrix; a `status.yaml` row, an owner ruling or an engine deviation.
 ---
 
 # Land a conformance change
@@ -97,8 +97,8 @@ Step 4 is why the order is suite first: machine's CI needs S1 to exist on the su
 `reference.commit` names the machine commit the rows come from (it may be an unmerged PR stack, ADR 0003). The
 `reference-engine` job in `.github/workflows/checks.yml` builds `hc-conformance` at it and runs the self-check, the
 stress self-check and `--check-manifest` against every suite PR, so a row the reference rejects cannot land. It
-also runs Machine's gate tests (section 4). A word the reference gets wrong or an unmerged fix is a `status.yaml` row of kind
-`reference-defect` (with `intended`) or `pending-upstream` (ADR 0001, 0007, 0011); the runner reports a satisfied row.
+also runs Machine's gate tests (section 4). A word where HermitCrab departs from the contract in `words.yaml` or an unmerged fix is a `status.yaml` v2 row of
+`kind: engine-deviation` (`engine: hermitcrab`, with `actual:`) or `pending-upstream` (ADR 0001, 0007, 0011, 0016); the runner reports a satisfied row.
 When the upstream fix merges, a follow-up suite PR re-points `reference.commit` to a build that has it and retires the row
 (the rows' `ref` shows `closed` in `python3 scripts/suite.py status` until then).
 

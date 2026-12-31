@@ -306,11 +306,11 @@ words:
           - Disjunctive allomorphs / free-fluctuation
   - word: ôóòõ
     note: '[cell dup] negative control in the reference: allomorph 0 holds here and the two environment sets differ ({õ, ö} against {õ}), so the reference blocks allomorph 1. Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share / _ õ, so the intended answer is one parse.'
-    expect_fail: true
-    blocked_by:
-      - ruleS_dup
+    parses:
+    - signature: DIF_dup+SSFX_dup|ôóòõ
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation
+    - Disjunctive allomorphs / free-fluctuation
   - word: þøþc
     note: '[cell me] eFree allomorph 0 before -s: its environments hold.'
     parses:
@@ -329,11 +329,11 @@ words:
           - Disjunctive allomorphs / free-fluctuation
   - word: úøúα
     note: '[cell me] Negative control in the reference, roots: eOver allomorph 0 lists {c,α}, allomorph 1 lists {α,β}. The sets overlap but differ; before -α the reference lets allomorph 0 block allomorph 1. Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share / _ α, so the intended answer is one parse.'
-    expect_fail: true
-    blocked_by:
-      - ruleT_me
+    parses:
+    - signature: eOver_me+ruleT_me|úøúα
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation
+    - Disjunctive allomorphs / free-fluctuation
   - word: úøúβ
     note: '[cell me] eOver allomorph 1 before -u: allomorph 0 lists no following u, so nothing blocks it.'
     parses:
@@ -353,11 +353,11 @@ words:
           - Disjunctive allomorphs / free-fluctuation
   - word: ûøþýøc
     note: '[cell me] THE construct, affixes in the FieldWorks shape (forms in entry order, each form''s environments contiguous, here A-s A-t B-s B-t; environment order inside a form is unsorted): form B (na) lists the same {s,t} as form A, but A''s second subrule (A-t) sits between A-s and B-s, so the adjacent pair differs and the reference blocks B-s by A-s. Reference defect (sillsdev/machine#748, status.yaml): the two forms have equal environment sets, so the intended answer is one parse.'
-    expect_fail: true
-    blocked_by:
-      - rFw_me
+    parses:
+    - signature: eStem_me+rFw_me+ruleS_me|ûøþýøc
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation
+    - Disjunctive allomorphs / free-fluctuation
   - word: ûøþýùc
     note: '[cell me] Interleaved order, affixes (not what FieldWorks writes): A-s, B-s, A-t, B-t. B-s is adjacent to A-s with equal constraints, so it free-fluctuates and parses.'
     parses:
@@ -378,11 +378,11 @@ words:
           - Disjunctive allomorphs / free-fluctuation
   - word: θøγη
     note: '[cell me] Left-context suffix forms, equal sets (the shape FieldWorks writes: the left context goes into the allomorph''s input pattern, one subrule per form and environment, A-γ A-δ B-γ B-δ). Form B lists the same {γ, δ} as form A but A-δ sits between A-γ and B-γ; lqAg_me has no RequiredEnvironments and does not free-fluctuate with lqAd_me, so SynthesisAffixProcessRule.cs:234-242 stops before trying B-γ (and Allomorph.IsWordValid would likewise reject it). Reference defect (sillsdev/machine#748, status.yaml): the two forms have equal environment sets, so the intended answer is one parse.'
-    expect_fail: true
-    blocked_by:
-      - rLEq_me
+    parses:
+    - signature: eLEq_me+rLEq_me|θøγη
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation
+    - Disjunctive allomorphs / free-fluctuation
   - word: ιøδη
     note: '[cell me] Left-context suffix forms, overlapping sets: form A {g,d}, form B {d,e}, order A-g A-d B-d B-e. After a d-final stem A-d and B-d are adjacent with the same input pattern, so B free-fluctuates with A and parses.'
     parses:
@@ -393,11 +393,11 @@ words:
           - Disjunctive allomorphs / free-fluctuation
   - word: κøδη
     note: '[cell me] Environment order inside a form, left context: same sets as ιøδη (A {γ,δ}, B {δ,ε}) but form A lists δ first (A-δ A-γ B-δ B-ε). A-γ now sits between A-δ and B-δ; lrAd_me has no RequiredEnvironments and does not free-fluctuate with lrAg_me, so SynthesisAffixProcessRule.cs:234-242 stops before trying B-δ (and Allomorph.IsWordValid would likewise reject it). Reference defect (sillsdev/machine#748 part 3, Owner ruling: https://github.com/sillsdev/machine/issues/748#issuecomment-8205876282, status.yaml): both forms share after δ, so the intended answer is one parse.'
-    expect_fail: true
-    blocked_by:
-      - rLOr_me
+    parses:
+    - signature: eLOr_me+rLOr_me|κøδη
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation
+    - Disjunctive allomorphs / free-fluctuation
   - word: μøδη
     note: '[cell me] Environment order inside a form, equal sets, left context: A {g,d}, B {d,g} (A-g A-d B-d B-g). After a d-final stem A-d and B-d are adjacent, so B parses. With B in the order {g,d} the reference gives no parse (θøγη), a reference defect (sillsdev/machine#748).'
     parses:
@@ -565,19 +565,19 @@ words:
   - word: гуфп
     note: '[cell tw] The reference blocks the second form before a consonant by the first form, because the first form''s vowel subrule sits between the two consonant subrules. Reference defect (sillsdev/machine#748, status.yaml): the two forms have equal environment sets, so the intended answer is one parse, which the reference also gives when each form''s two environments are merged into one allomorph.'
     provenance: fieldworks-parser-conformance#230
-    expect_fail: true
-    blocked_by:
-      - rPair_tw
+    parses:
+    - signature: eG_tw+rPair_tw+rOutP_tw|гу+?ф+?п
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+    - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
   - word: гуфа
     note: '[cell tw] The reference blocks the second form before a vowel because its own consonant subrule (pairBc_tw) sits between the two vowel subrules (pairAv_tw, pairBv_tw); the same reference defect (sillsdev/machine#748). Parses under the same merge.'
     provenance: fieldworks-parser-conformance#230
-    expect_fail: true
-    blocked_by:
-      - rPair_tw
+    parses:
+    - signature: eG_tw+rPair_tw+rOutA_tw|гу+?ф+?а
+      rules: []
     exercises:
-      - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
+    - Disjunctive allomorphs / free-fluctuation > one affix form with two far-side environments
   - word: гуф
     note: '[cell tw] Control: neither environment holds at the end of the word, no parse with or without the merge.'
     provenance: fieldworks-parser-conformance#230

@@ -1,0 +1,294 @@
+language: AdhocProhibitionRepeatedKey
+inspired_by:
+  - synthetic XAmple-subset probe of directional ad hoc prohibitions when the key morpheme or allomorph occurs twice in one word
+sources:
+  - HCLoader.cs:975-1023 (LoadDerivationalAffixProcessRule)
+  - HCLoader.cs:1944-1946 (LoadEndoCompoundingRule)
+  - HCLoader.cs:2213-2239 (LoadAllomorphCoOccurrenceRules)
+  - HCLoader.cs:2263-2308 (LoadMorphemeCoOccurrenceRules)
+  - sillsdev/fieldworks-parser-conformance#363
+  - sillsdev/machine#752
+  - sillsdev/PanGloss#2091
+requires: []
+words:
+  # Same allomorph repeated: AllomorphCoOccurrenceRule on aA (ka)
+  - word: kalaka
+    note: 'Repeated key [A, XL, A]: XL is adjacentToLeft of the second A, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kasaka
+    note: 'Repeated key [A, SL, A]: SL is somewhereToLeft of the second A, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: karaka
+    note: 'Repeated key [A, XR, A]: XR is adjacentToRight of the first A, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kazaka
+    note: 'Repeated key [A, SR, A]: SR is somewhereToRight of the first A, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kayaka
+    note: 'Control [A, Y, A]: neutral filler Y triggers no prohibition, so both occurrences of A are allowed.'
+    parses:
+      - signature: A+Y+A|ka+?ya+?ka
+        rules:
+          - mrY
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dalaka
+    note: 'Direct control [R, XL, A]: XL is adjacentToLeft of A.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kala
+    note: 'Wrong-side control [A, XL]: XL is to the right of A, so adjacentToLeft does not fire.'
+    parses:
+      - signature: A+XL|ka+?la
+        rules:
+          - mrXL
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dalayaka
+    note: 'Distance control [R, XL, Y, A]: Y separates XL from A, so adjacentToLeft does not fire.'
+    parses:
+      - signature: R+XL+Y+A|da+?la+?ya+?ka
+        rules:
+          - mrXL
+          - mrY
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dasaka
+    note: 'Direct control [R, SL, A]: SL is somewhereToLeft of A.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dasayaka
+    note: 'Distance control [R, SL, Y, A]: SL is still somewhereToLeft of A across Y.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kasa
+    note: 'Wrong-side control [A, SL]: SL is to the right of A, so somewhereToLeft does not fire.'
+    parses:
+      - signature: A+SL|ka+?sa
+        rules:
+          - mrSL
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kara
+    note: 'Direct control [A, XR]: XR is adjacentToRight of A.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: daraka
+    note: 'Wrong-side control [R, XR, A]: XR is to the left of A, so adjacentToRight does not fire.'
+    parses:
+      - signature: R+XR+A|da+?ra+?ka
+        rules:
+          - mrXR
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kayara
+    note: 'Distance control [A, Y, XR]: Y separates XR from A, so adjacentToRight does not fire.'
+    parses:
+      - signature: A+Y+XR|ka+?ya+?ra
+        rules:
+          - mrY
+          - mrXR
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kaza
+    note: 'Direct control [A, SR]: SR is somewhereToRight of A.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: kayaza
+    note: 'Distance control [A, Y, SR]: SR is still somewhereToRight of A across Y.'
+    expect_fail: true
+    blocked_by:
+      - aA
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dazaka
+    note: 'Wrong-side control [R, SR, A]: SR is to the left of A, so somewhereToRight does not fire.'
+    parses:
+      - signature: R+SR+A|da+?za+?ka
+        rules:
+          - mrSR
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+
+  # Two distinct allomorphs of one morpheme: MorphemeCoOccurrenceRule on eB (aB1=pa, aB2=ba)
+  - word: palaba
+    note: 'Repeated morpheme [B1, XL, B2]: XL is adjacentToLeft of B2, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pasaba
+    note: 'Repeated morpheme [B1, SL, B2]: SL is somewhereToLeft of B2, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: paraba
+    note: 'Repeated morpheme [B1, XR, B2]: XR is adjacentToRight of B1, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pazaba
+    note: 'Repeated morpheme [B1, SR, B2]: SR is somewhereToRight of B1, so the contract excludes this word.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: payaba
+    note: 'Control [B1, Y, B2]: neutral filler Y triggers no prohibition, so both allomorphs of B are allowed.'
+    parses:
+      - signature: B+Y+B|pa+?ya+?ba
+        rules:
+          - mrY
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dalapa
+    note: 'Direct control [R, XL, B1]: XL is adjacentToLeft of B1.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dalaba
+    note: 'Direct control [R, XL, B2]: XL is adjacentToLeft of B2.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pala
+    note: 'Wrong-side control [B1, XL]: XL is to the right of B1, so adjacentToLeft does not fire.'
+    parses:
+      - signature: B+XL|pa+?la
+        rules:
+          - mrXL
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dalayaba
+    note: 'Distance control [R, XL, Y, B2]: Y separates XL from B2, so adjacentToLeft does not fire.'
+    parses:
+      - signature: R+XL+Y+B|da+?la+?ya+?ba
+        rules:
+          - mrXL
+          - mrY
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dasapa
+    note: 'Direct control [R, SL, B1]: SL is somewhereToLeft of B1.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dasayaba
+    note: 'Distance control [R, SL, Y, B2]: SL is still somewhereToLeft of B2 across Y.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: pasa
+    note: 'Wrong-side control [B1, SL]: SL is to the right of B1, so somewhereToLeft does not fire.'
+    parses:
+      - signature: B+SL|pa+?sa
+        rules:
+          - mrSL
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: para
+    note: 'Direct control [B1, XR]: XR is adjacentToRight of B1.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: bara
+    note: 'Direct control [B2, XR]: XR is adjacentToRight of B2.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: darapa
+    note: 'Wrong-side control [R, XR, B1]: XR is to the left of B1, so adjacentToRight does not fire.'
+    parses:
+      - signature: R+XR+B|da+?ra+?pa
+        rules:
+          - mrXR
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: payara
+    note: 'Distance control [B1, Y, XR]: Y separates XR from B1, so adjacentToRight does not fire.'
+    parses:
+      - signature: B+Y+XR|pa+?ya+?ra
+        rules:
+          - mrY
+          - mrXR
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: paza
+    note: 'Direct control [B1, SR]: SR is somewhereToRight of B1.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: payaza
+    note: 'Distance control [B1, Y, SR]: SR is still somewhereToRight of B1 across Y.'
+    expect_fail: true
+    blocked_by:
+      - eB
+    exercises:
+      - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule
+  - word: dazapa
+    note: 'Wrong-side control [R, SR, B1]: SR is to the left of B1, so somewhereToRight does not fire.'
+    parses:
+      - signature: R+SR+B|da+?za+?pa
+        rules:
+          - mrSR
+          - crJoin
+        exercises:
+          - MorphemeCoOccurrenceRule/AllomorphCoOccurrenceRule

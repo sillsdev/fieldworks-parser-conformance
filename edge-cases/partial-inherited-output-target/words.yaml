@@ -102,17 +102,16 @@ words:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > inherited output feature
   - word: Hdvd
     note: '[cell minus-env] N+ata. The stem starts with a, which has no nasal value, so [nasal:-] is not satisfied, the rule does not apply and N surfaces unchanged. Negative control for mata.'
-    parses:
-      - signature: NPFX_minus-env+ATA_minus-env|H+?d[rv]d
-        rules:
-          - mrN_minus-env
-    exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
-  - word: ndvd
-    note: '[cell minus-env] The unspecified-feature witness. Only a rule firing on the unspecified a could turn N into m here. hc.dll does not parse it.'
     expect_fail: true
     exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+  - word: ndvd
+    note: '[cell minus-env] The unspecified-feature witness. Only a rule firing on the unspecified a could turn N into m here. hc.dll does not parse it.'
+    parses:
+    - signature: NPFX_minus-env+ATA_minus-env|n+?d[rv]d
+      rules: []
+    exercises:
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
   - word: nrd
     note: '[cell minus-env] N+pa. p is nasal:-, so the rule applies and N becomes m (positive control: the rule still fires).'
     parses:
@@ -143,20 +142,14 @@ words:
       - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
   - word: ww
     note: '[cell minus-target] ata with its t deleted; both a survive because they have no nasal value.'
-    parses:
-      - signature: ATA_minus-target|ww
-        rules:
-          - prDel_minus-target
+    expect_fail: true
     exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
   - word: w
     note: '[cell minus-target] pa with its p deleted (positive control: a nasal:- target is deleted).'
-    parses:
-      - signature: PA_minus-target|w
-        rules:
-          - prDel_minus-target
+    expect_fail: true
     exercises:
-      - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
+    - RewriteRule Iterative (epenthesis/deletion/feature/expansion/merge) > partial feature specification
   - word: wâw
     note: '[cell minus-target] The rule is obligatory: t never survives.'
     expect_fail: true
@@ -191,9 +184,13 @@ words:
       - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: OMAMA
     note: '[cell alpha] The rule merges twice in one root, once TT and once DD (OTTADDA, ODDATTA). Generation gives both readings and the reference gives none (sillsdev/machine#744).'
-    expect_fail: true
+    parses:
+    - signature: ODDATTA_alpha|OMAMA
+      rules: []
+    - signature: OTTADDA_alpha|OMAMA
+      rules: []
     exercises:
-      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: EWE
     note: '[cell alphapair] Control: the labial rule alone, one merge.'
     parses:
@@ -225,6 +222,10 @@ words:
       - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
   - word: IWEYE
     note: '[cell alphapair] The two rules, each naming its variable α, merge once each in one root with different voices (IPPEGGE, IBBEKKE). Generation gives both readings and the reference gives none (sillsdev/machine#744).'
-    expect_fail: true
+    parses:
+    - signature: IBBEKKE_alphapair|IWEYE
+      rules: []
+    - signature: IPPEGGE_alphapair|IWEYE
+      rules: []
     exercises:
-      - Alpha-variable phonological environments (VariableFeature/AlphaVariables)
+    - Alpha-variable phonological environments (VariableFeature/AlphaVariables)

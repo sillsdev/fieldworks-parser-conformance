@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">
+<HermitCrabInput>
+  <Language>
+    <Name>AdhocProhibitionRepeatedKey</Name>
+    <!--
+      Synthetic XAmple-subset test case for ad hoc prohibitions when the primary (key) morpheme or
+      allomorph appears twice in the same word ([A, X, A] and [B1, X, B2]).
+
+      No phonology, no morpher: block (requires: []), and no multipleApplication="2" (so no pending
+      FieldWorks PR is needed). One endocentric compounding rule (crJoin, default max 1 application,
+      default MaxStemCount of 2) joins a suffixed head root with a bare non-head root, placing a
+      derivational trigger suffix strictly between two occurrences of the key root:
+      ((key + X) + key).
+
+      - Entry eA (single allomorph aA, "ka", MorphemeId="A") carries four AllomorphCoOccurrenceRules
+        (HCLoader.cs:2213-2239), one for each directional adjacency: adjacentToLeft (subXL),
+        adjacentToRight (subXR), somewhereToLeft (subSL), somewhereToRight (subSR).
+      - Entry eB (two distinct allomorphs aB1 "pa" and aB2 "ba", MorphemeId="B") carries four
+        MorphemeCoOccurrenceRules (HCLoader.cs:2263-2308), one for each directional adjacency:
+        adjacentToLeft (mrXL), adjacentToRight (mrXR), somewhereToLeft (mrSL), somewhereToRight (mrSR).
+      - Entry eR (aR, "da", MorphemeId="R") is a neutral root used to place triggers before a key
+        root in direct and distance controls: ((R + X) + key) and ((R + X + Y) + key).
+      - Five derivational suffixes (posN -> posN, HCLoader.cs:975-1023): mrXL ("-la"), mrXR ("-ra"),
+        mrSL ("-sa"), mrSR ("-za"), and neutral filler mrY ("-ya").
+
+      Contract (sillsdev/fieldworks-parser-conformance#363): every occurrence of the key morpheme or
+      allomorph is checked, matching XAmple. In HermitCrab (sillsdev/machine#752),
+      MorphCoOccurrenceRule.CoOccurs breaks at the first occurrence encountered in its scan direction,
+      and Word.AllomorphsInMorphOrder calls .Distinct(), dropping repeated occurrences of the same
+      allomorph.
+    -->
+    <PartsOfSpeech>
+      <PartOfSpeech id="posN">
+        <Name>n</Name>
+      </PartOfSpeech>
+    </PartsOfSpeech>
+    <CharacterDefinitionTable id="t1">
+      <Name>Main</Name>
+      <SegmentDefinitions>
+        <SegmentDefinition id="cA"><Representations><Representation>a</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cB"><Representations><Representation>b</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cD"><Representations><Representation>d</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cK"><Representations><Representation>k</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cL"><Representations><Representation>l</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cP"><Representations><Representation>p</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cR"><Representations><Representation>r</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cS"><Representations><Representation>s</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cY"><Representations><Representation>y</Representation></Representations></SegmentDefinition>
+        <SegmentDefinition id="cZ"><Representations><Representation>z</Representation></Representations></SegmentDefinition>
+      </SegmentDefinitions>
+      <BoundaryDefinitions>
+        <BoundaryDefinition id="bPlus">
+          <Representations>
+            <Representation>+</Representation>
+          </Representations>
+        </BoundaryDefinition>
+      </BoundaryDefinitions>
+    </CharacterDefinitionTable>
+    <NaturalClasses>
+      <FeatureNaturalClass id="ncAny">
+        <Name>Any</Name>
+      </FeatureNaturalClass>
+    </NaturalClasses>
+    <Strata>
+      <Stratum characterDefinitionTable="t1" morphologicalRuleOrder="unordered" morphologicalRules="crJoin mrXL mrXR mrSL mrSR mrY">
+        <Name>Main</Name>
+        <MorphologicalRuleDefinitions>
+          <CompoundingRule id="crJoin" headPartsOfSpeech="posN" nonHeadPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>join</Name>
+            <CompoundingSubrules>
+              <CompoundingSubrule>
+                <HeadMorphologicalInput>
+                  <PhoneticSequence id="hd">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny" />
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </HeadMorphologicalInput>
+                <NonHeadMorphologicalInput>
+                  <PhoneticSequence id="nh">
+                    <OptionalSegmentSequence min="1" max="-1">
+                      <SimpleContext naturalClass="ncAny" />
+                    </OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </NonHeadMorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="hd" />
+                  <InsertSegments><PhoneticShape>+</PhoneticShape></InsertSegments>
+                  <CopyFromInput index="nh" />
+                </MorphologicalOutput>
+              </CompoundingSubrule>
+            </CompoundingSubrules>
+          </CompoundingRule>
+          <MorphologicalRule id="mrXL" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrXL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subXL">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subXL">
+                    <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subXL" />
+                  <InsertSegments><PhoneticShape>+la</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>XL</MorphemeId>
+            <Gloss>XL</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrXR" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrXR</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subXR">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subXR">
+                    <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subXR" />
+                  <InsertSegments><PhoneticShape>+ra</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>XR</MorphemeId>
+            <Gloss>XR</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSL" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrSL</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSL">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subSL">
+                    <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subSL" />
+                  <InsertSegments><PhoneticShape>+sa</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SL</MorphemeId>
+            <Gloss>SL</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrSR" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrSR</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subSR">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subSR">
+                    <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subSR" />
+                  <InsertSegments><PhoneticShape>+za</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>SR</MorphemeId>
+            <Gloss>SR</Gloss>
+          </MorphologicalRule>
+          <MorphologicalRule id="mrY" requiredPartsOfSpeech="posN" outputPartOfSpeech="posN">
+            <Name>mrY</Name>
+            <MorphologicalSubrules>
+              <MorphologicalSubrule id="subY">
+                <MorphologicalInput>
+                  <PhoneticSequence id="stem_subY">
+                    <OptionalSegmentSequence min="1" max="-1"><SimpleContext naturalClass="ncAny" /></OptionalSegmentSequence>
+                  </PhoneticSequence>
+                </MorphologicalInput>
+                <MorphologicalOutput>
+                  <CopyFromInput index="stem_subY" />
+                  <InsertSegments><PhoneticShape>+ya</PhoneticShape></InsertSegments>
+                </MorphologicalOutput>
+              </MorphologicalSubrule>
+            </MorphologicalSubrules>
+            <MorphemeId>Y</MorphemeId>
+            <Gloss>Y</Gloss>
+          </MorphologicalRule>
+        </MorphologicalRuleDefinitions>
+        <LexicalEntries>
+          <LexicalEntry id="eA" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aA"><PhoneticShape>ka</PhoneticShape></Allomorph>
+            </Allomorphs>
+            <MorphemeId>A</MorphemeId>
+            <Gloss>A</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eB" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aB1"><PhoneticShape>pa</PhoneticShape></Allomorph>
+              <Allomorph id="aB2"><PhoneticShape>ba</PhoneticShape></Allomorph>
+            </Allomorphs>
+            <MorphemeId>B</MorphemeId>
+            <Gloss>B</Gloss>
+          </LexicalEntry>
+          <LexicalEntry id="eR" partOfSpeech="posN">
+            <Allomorphs>
+              <Allomorph id="aR"><PhoneticShape>da</PhoneticShape></Allomorph>
+            </Allomorphs>
+            <MorphemeId>R</MorphemeId>
+            <Gloss>R</Gloss>
+          </LexicalEntry>
+        </LexicalEntries>
+      </Stratum>
+    </Strata>
+    <MorphemeCoOccurrenceRules>
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="eB" otherMorphemes="mrXL" adjacency="adjacentToLeft" />
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="eB" otherMorphemes="mrXR" adjacency="adjacentToRight" />
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="eB" otherMorphemes="mrSL" adjacency="somewhereToLeft" />
+      <MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="eB" otherMorphemes="mrSR" adjacency="somewhereToRight" />
+    </MorphemeCoOccurrenceRules>
+    <AllomorphCoOccurrenceRules>
+      <AllomorphCoOccurrenceRule isActive="yes" type="exclude" primaryAllomorph="aA" otherAllomorphs="subXL" adjacency="adjacentToLeft" />
+      <AllomorphCoOccurrenceRule isActive="yes" type="exclude" primaryAllomorph="aA" otherAllomorphs="subXR" adjacency="adjacentToRight" />
+      <AllomorphCoOccurrenceRule isActive="yes" type="exclude" primaryAllomorph="aA" otherAllomorphs="subSL" adjacency="somewhereToLeft" />
+      <AllomorphCoOccurrenceRule isActive="yes" type="exclude" primaryAllomorph="aA" otherAllomorphs="subSR" adjacency="somewhereToRight" />
+    </AllomorphCoOccurrenceRules>
+  </Language>
+</HermitCrabInput>
