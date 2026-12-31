@@ -12,7 +12,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | Tiers | 117 core, 13 regression, 15 extended |
 | XAmple subset | 59 conformance (10 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
 | Stress grammars | 18 (12 with FieldWorks witness) |
-| FieldWorks producibility | 52 witnesses, 110 refusals |
+| FieldWorks producibility | 52 witnesses, 111 refusals |
 | `status.yaml` exceptions | 403 rows across 41 cases |
 
 ## Languages
