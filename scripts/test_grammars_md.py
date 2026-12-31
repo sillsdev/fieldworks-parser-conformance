@@ -41,6 +41,20 @@ class GeneratedGrammarsMd(unittest.TestCase):
         )
         self.assertNotIn("Five grammars in the subset", text)
 
+    def test_variants_only_morpher_settings_are_detected(self):
+        # edge-cases/fieldworks-compound-rules is in XAmple and sets morpher: only under variants:.
+        # edge-cases/deletion-cells-affix is outside XAmple and sets morpher: only under variants:.
+        conf_subset = cg.xample_subset(fixture_dirs(ROOT), ROOT)
+        self.assertTrue(conf_subset["edge-cases/fieldworks-compound-rules"])
+        text = gen_grammars_md.render(ROOT)
+        for fid in ("edge-cases/fieldworks-compound-rules", "edge-cases/deletion-cells-affix"):
+            row = next(line for line in text.splitlines() if line.startswith(f"| [{fid}](../{fid}) | "))
+            self.assertIn("`morpher-settings`", row, fid)
+        self.assertIn(
+            "- [edge-cases/fieldworks-compound-rules](../edge-cases/fieldworks-compound-rules) (needs `morpher-settings`)",
+            text,
+        )
+
     def test_word_count_is_compact(self):
         words = len(gen_grammars_md.render(ROOT).split())
         self.assertLessEqual(words, 2500)

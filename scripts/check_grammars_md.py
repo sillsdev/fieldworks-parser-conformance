@@ -15,7 +15,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id
+from suite import ROOT, STRESS_GROUP, fixture_dirs, fixture_id, load_words
 
 STRESS_ROW = re.compile(r"^\| `([^`]+)` \|", re.M)
 
@@ -56,14 +56,20 @@ def xample_features_and_rules(grammar: Path) -> tuple:
     return features, rules
 
 
+def needs_morpher_settings(data: dict) -> bool:
+    """True when words.yaml sets morpher: at top level or inside any variants: entry."""
+    return bool(data.get("morpher")) or any(
+        isinstance(v, dict) and v.get("morpher") for v in (data.get("variants") or [])
+    )
+
+
 def xample_subset(directories: list, root: Path = ROOT) -> dict:
     """fixture id -> needs morpher-settings, for every grammar in the XAmple subset."""
     subset = {}
     for d in directories:
         features, rules = xample_features_and_rules(d / "grammar.xml")
         if not features and not rules:
-            words = (d / "words.yaml").read_text(encoding="utf-8-sig")
-            subset[fixture_id(d, root)] = re.search(r"^morpher:", words, re.M) is not None
+            subset[fixture_id(d, root)] = needs_morpher_settings(load_words(d / "words.yaml"))
     return subset
 
 

@@ -3,7 +3,7 @@
     python3 scripts/suite.py check                 run every check (this is what CI runs)
     python3 scripts/suite.py generate [--out DIR]  write the derived files: both manifests, coverage.csv, rules.csv, labels.csv, core-tier.txt
     python3 scripts/suite.py new CASE              scaffold a test case (<tier>/<name>), then run fix; check fails until it is finished
-    python3 scripts/suite.py fix                   regenerate the counts, tier table, XAmple lists, bullet stubs and cell-README tables the docs repeat
+    python3 scripts/suite.py fix                   regenerate docs/grammars.md, docs/features.md, docs/behaviours.md, declined-*.tsv and cell-README tables
     python3 scripts/suite.py status [--strict]     list the rows of status.yaml by upstream state
     python3 scripts/suite.py labels [LABEL]        print the label-to-words table (or one label's words); never committed
     python3 scripts/suite.py expand CASE           print a test case's words with generated no-parse words expanded
@@ -199,7 +199,7 @@ CHECKS = (
     ("Calibration families are well formed", "check_calibration"),
     ("Every shape FieldWorks cannot write has a verdict", "check_verdicts"),
     ("docs/renames.tsv is a sound, append-only contract", "check_renames"),
-    ("Generated counts, tables and stubs are current (suite.py fix)", "fix"),
+    ("Generated docs, counts and tables are current (suite.py fix)", "fix"),
     ("Feature page picks are sound and docs/features.md and docs/behaviours.md are current", "features"),
     ("Relative links resolve", "check_links"),
     ("No private paths, emails or user names", "privacy_lint"),
@@ -225,9 +225,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="run every check")
-    new = sub.add_parser("new", help="scaffold a test case: directory, header, grammar skeleton, bullet stub, label line; then fix")
+    new = sub.add_parser("new", help="scaffold a test case: directory, header, grammar skeleton, label line; then fix")
     new.add_argument("case", help="<tier>/<name>: edge-cases/some-name or languages/some-name")
-    sub.add_parser("fix", help="regenerate every derived count, table and stub in the docs (idempotent)")
+    sub.add_parser("fix", help="regenerate derived docs, counts and tables (idempotent)")
     generate = sub.add_parser("generate", help="write the derived files")
     generate.add_argument("--out", default=str(ROOT / "generated"), help="directory to write into (default: generated/, untracked)")
     expand = sub.add_parser("expand", help="print a test case's expanded word list as JSON (the reference expander)")

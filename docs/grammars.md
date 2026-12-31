@@ -10,7 +10,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | Conformance cases | 143 (6 languages, 137 edge cases) |
 | Expanded words | 21,284 (6,607 listed `- word:` lines) |
 | Tiers | 117 core, 11 regression, 15 extended |
-| XAmple subset | 57 conformance (7 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
+| XAmple subset | 57 conformance (10 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
 | Stress grammars | 18 (12 with FieldWorks witness) |
 | FieldWorks producibility | 52 witnesses, 109 refusals |
 | `status.yaml` exceptions | 396 rows across 40 cases |
@@ -38,7 +38,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/alias-output-with-features](../edge-cases/alias-output-with-features) | 6 | core | witness |
 | [edge-cases/allomorph-prohibition-merged-alternatives](../edge-cases/allomorph-prohibition-merged-alternatives) | 4 | core | `[XAmple]`, `morpher-settings`, witness |
 | [edge-cases/alpha-variable-name-collision](../edge-cases/alpha-variable-name-collision) | 2 | core | witness |
-| [edge-cases/archiphoneme-environment-surface-input](../edge-cases/archiphoneme-environment-surface-input) | 25 | core | - |
+| [edge-cases/archiphoneme-environment-surface-input](../edge-cases/archiphoneme-environment-surface-input) | 25 | core | `morpher-settings` |
 | [edge-cases/authored-null-affix-allomorph](../edge-cases/authored-null-affix-allomorph) | 5 | core | `[XAmple]` |
 | [edge-cases/bad-data-rule-node-skipped-segment](../edge-cases/bad-data-rule-node-skipped-segment) | 35 | core | - |
 | [edge-cases/boundary-first-in-narrowing-lhs-strrep](../edge-cases/boundary-first-in-narrowing-lhs-strrep) | 27 | core | - |
@@ -74,11 +74,11 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/copy-agreement-featureless-redup](../edge-cases/copy-agreement-featureless-redup) | 19 | core | - |
 | [edge-cases/cross-stem-material-determination](../edge-cases/cross-stem-material-determination) | 5 | core | `[XAmple]` |
 | [edge-cases/deep-optional-affix-nesting](../edge-cases/deep-optional-affix-nesting) | 3 | core | `[XAmple]`, witness |
-| [edge-cases/deletion-cells-affix](../edge-cases/deletion-cells-affix) | 47 | regression | - |
-| [edge-cases/deletion-cells-cascade](../edge-cases/deletion-cells-cascade) | 13 | core | witness |
+| [edge-cases/deletion-cells-affix](../edge-cases/deletion-cells-affix) | 47 | regression | `morpher-settings` |
+| [edge-cases/deletion-cells-cascade](../edge-cases/deletion-cells-cascade) | 13 | core | `morpher-settings`, witness |
 | [edge-cases/deletion-cells-compound-three-roots](../edge-cases/deletion-cells-compound-three-roots) | 3 | regression | `morpher-settings` |
-| [edge-cases/deletion-cells-infix-compound](../edge-cases/deletion-cells-infix-compound) | 32 | regression | - |
-| [edge-cases/deletion-cells-required-slots](../edge-cases/deletion-cells-required-slots) | 23 | core | - |
+| [edge-cases/deletion-cells-infix-compound](../edge-cases/deletion-cells-infix-compound) | 32 | regression | `morpher-settings` |
+| [edge-cases/deletion-cells-required-slots](../edge-cases/deletion-cells-required-slots) | 23 | core | `morpher-settings` |
 | [edge-cases/deletion-cells-template-single-trigger](../edge-cases/deletion-cells-template-single-trigger) | 30 | core | - |
 | [edge-cases/deletion-cells-template-triggers](../edge-cases/deletion-cells-template-triggers) | 54 | extended | - |
 | [edge-cases/deletion-elsewhere-pair-root-recovery](../edge-cases/deletion-elsewhere-pair-root-recovery) | 3 | core | witness |
@@ -97,7 +97,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/feature-gating-breadth](../edge-cases/feature-gating-breadth) | 10 | extended | `[XAmple]` |
 | [edge-cases/feature-rule-before-merge](../edge-cases/feature-rule-before-merge) | 2 | core | witness |
 | [edge-cases/featureless-target](../edge-cases/featureless-target) | 12 | core | witness |
-| [edge-cases/fieldworks-compound-rules](../edge-cases/fieldworks-compound-rules) | 69 | core | `[XAmple]` |
+| [edge-cases/fieldworks-compound-rules](../edge-cases/fieldworks-compound-rules) | 69 | core | `[XAmple]`, `morpher-settings` |
 | [edge-cases/fieldworks-default-compounding](../edge-cases/fieldworks-default-compounding) | 5 | core | `[XAmple]` |
 | [edge-cases/final-template-merge-key](../edge-cases/final-template-merge-key) | 1 | core | `[XAmple]`, `morpher-settings` |
 | [edge-cases/final-template-partial-discriminators](../edge-cases/final-template-partial-discriminators) | 10 | core | `[XAmple]`, `morpher-settings` |
@@ -114,7 +114,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/iterative-epenthesis-cascade](../edge-cases/iterative-epenthesis-cascade) | 7 | core | witness |
 | [edge-cases/lexical-lookup-sibling-allomorphs](../edge-cases/lexical-lookup-sibling-allomorphs) | 7 | core | - |
 | [edge-cases/literal-hash-affix-context](../edge-cases/literal-hash-affix-context) | 18 | extended | - |
-| [edge-cases/loader-pattern-shapes](../edge-cases/loader-pattern-shapes) | 4 | core | `[XAmple]`, witness |
+| [edge-cases/loader-pattern-shapes](../edge-cases/loader-pattern-shapes) | 4 | core | `[XAmple]`, `morpher-settings`, witness |
 | [edge-cases/merge-subrules-pos-template](../edge-cases/merge-subrules-pos-template) | 24 | core | witness |
 | [edge-cases/merge-then-metathesis](../edge-cases/merge-then-metathesis) | 3 | core | witness |
 | [edge-cases/metathesis-boundary-null-prefix](../edge-cases/metathesis-boundary-null-prefix) | 185 | core | - |
@@ -138,7 +138,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/prefix-required-environment-after-epenthesis](../edge-cases/prefix-required-environment-after-epenthesis) | 2045 | regression | - |
 | [edge-cases/prefix-required-environment-after-epenthesis-later-compound](../edge-cases/prefix-required-environment-after-epenthesis-later-compound) | 1364 | core | - |
 | [edge-cases/process-morphology-in-place-mutation](../edge-cases/process-morphology-in-place-mutation) | 15 | core | - |
-| [edge-cases/recursive-endocentric-compounding](../edge-cases/recursive-endocentric-compounding) | 6 | core | `[XAmple]` |
+| [edge-cases/recursive-endocentric-compounding](../edge-cases/recursive-endocentric-compounding) | 6 | core | `[XAmple]`, `morpher-settings` |
 | [edge-cases/right-to-left-segments-environment](../edge-cases/right-to-left-segments-environment) | 36 | core | witness |
 | [edge-cases/same-form-allomorphs-by-class](../edge-cases/same-form-allomorphs-by-class) | 118 | core | `[XAmple]` |
 | [edge-cases/simultaneous-epenthesis-cascade](../edge-cases/simultaneous-epenthesis-cascade) | 1 | core | witness |
@@ -170,11 +170,11 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 
 ## Which engines run which grammars
 
-All conformance and stress grammars are Hermit Crab grammars, and PanGloss runs all of them.
+All conformance and stress grammars are HermitCrab grammars, and PanGloss runs all of them.
 The **XAmple subset** is every grammar with no phonological features and no phonological rules
 (`PhonologicalRule` or `MetathesisRule`), computed from `grammar.xml`.
 It holds **57 conformance grammars and 6 stress grammars**.
-7 conformance grammars in the subset need `morpher-settings` (marked below).
+10 conformance grammars in the subset need `morpher-settings` (marked below).
 
 ### Conformance subset
 
@@ -209,7 +209,7 @@ It holds **57 conformance grammars and 6 stress grammars**.
 - [edge-cases/duplicate-slot-name](../edge-cases/duplicate-slot-name)
 - [edge-cases/empty-required-template-slot](../edge-cases/empty-required-template-slot)
 - [edge-cases/feature-gating-breadth](../edge-cases/feature-gating-breadth)
-- [edge-cases/fieldworks-compound-rules](../edge-cases/fieldworks-compound-rules)
+- [edge-cases/fieldworks-compound-rules](../edge-cases/fieldworks-compound-rules) (needs `morpher-settings`)
 - [edge-cases/fieldworks-default-compounding](../edge-cases/fieldworks-default-compounding)
 - [edge-cases/final-template-merge-key](../edge-cases/final-template-merge-key) (needs `morpher-settings`)
 - [edge-cases/final-template-partial-discriminators](../edge-cases/final-template-partial-discriminators) (needs `morpher-settings`)
@@ -218,14 +218,14 @@ It holds **57 conformance grammars and 6 stress grammars**.
 - [edge-cases/guesser-pattern-root-fallback](../edge-cases/guesser-pattern-root-fallback)
 - [edge-cases/head-ambiguous-compounding](../edge-cases/head-ambiguous-compounding)
 - [edge-cases/infix-interdigitation](../edge-cases/infix-interdigitation)
-- [edge-cases/loader-pattern-shapes](../edge-cases/loader-pattern-shapes)
+- [edge-cases/loader-pattern-shapes](../edge-cases/loader-pattern-shapes) (needs `morpher-settings`)
 - [edge-cases/morphotactic-attribute-breadth](../edge-cases/morphotactic-attribute-breadth)
 - [edge-cases/mpr-wide-inflection-classes](../edge-cases/mpr-wide-inflection-classes)
 - [edge-cases/non-clitic-after-final-template-layout](../edge-cases/non-clitic-after-final-template-layout)
 - [edge-cases/optional-template-composite](../edge-cases/optional-template-composite)
 - [edge-cases/partial-rule-truncated-material](../edge-cases/partial-rule-truncated-material)
 - [edge-cases/pattern-root-required-environment](../edge-cases/pattern-root-required-environment)
-- [edge-cases/recursive-endocentric-compounding](../edge-cases/recursive-endocentric-compounding)
+- [edge-cases/recursive-endocentric-compounding](../edge-cases/recursive-endocentric-compounding) (needs `morpher-settings`)
 - [edge-cases/same-form-allomorphs-by-class](../edge-cases/same-form-allomorphs-by-class)
 - [edge-cases/standalone-combining-mark](../edge-cases/standalone-combining-mark)
 - [edge-cases/stem-name-restricted-root-allomorph](../edge-cases/stem-name-restricted-root-allomorph)

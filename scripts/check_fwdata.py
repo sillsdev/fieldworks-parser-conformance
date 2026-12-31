@@ -184,7 +184,7 @@ def refusal_problems(path, unwitnessed, witnessed):
             problems.append(f"{name}:{number}: {case} is not a counted test case; delete the row")
     for case in sorted(unwitnessed - set(rows)):
         problems.append(f"{case}: no FieldWorks witness and no row in {name}; run `author` on it (docs/fieldworks-cannot-say.md, "
-                        f"'The producibility census'): a witness if it succeeds, else a row in {name} with the refusal")
+                        f"'Witness census and unmeasured assumptions.'): a witness if it succeeds, else a row in {name} with the refusal")
     return problems
 
 

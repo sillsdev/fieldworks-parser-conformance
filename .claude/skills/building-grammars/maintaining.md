@@ -46,8 +46,8 @@ them. Read the grammars, not a line count.
    survivor carries its behaviours or the consumer agrees.
 8. Remove the absorbed directories, append one `docs/renames.tsv` line per absorbed id, run the checks.
 9. The commit body carries the cell map, the replay and detection results, the test case and word counts before
-   and after, and the changed-result table. A merge with a `docs/grammars.md` bullet, the counts in README.md and
-   `docs/grammars.md`, and the tier table (`python3 scripts/tiers.py --write`) updated passes `suite.py check`.
+   and after, and the changed-result table. Run `python3 scripts/suite.py fix` to regenerate `docs/grammars.md`
+   (catalog, counts, tiers, XAmple subset) and cell-README tables so `suite.py check` passes.
 
 ## Building cells (rebuild)
 

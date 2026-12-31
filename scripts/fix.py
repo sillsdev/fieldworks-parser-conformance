@@ -9,32 +9,12 @@ What it rewrites (each is a pure function of the tree, so running it twice chang
 `suite.py check` runs `stale()` and fails with the hint to run `suite.py fix` when any of it differs.
 Standard library plus PyYAML.
 """
-import re
 import sys
 from pathlib import Path
 
 from suite import ROOT
 
 HINT = "run: python3 scripts/suite.py fix"
-
-# Hand-maintained prose files no longer hardcode suite counts (all live counts live in generated docs/grammars.md).
-COUNT_SITES = ()
-
-
-def apply_sites(path: str, text: str, vals: dict, sites=COUNT_SITES) -> tuple:
-    """(new text, problems): every count site of `path` rewritten to `vals`."""
-    problems = []
-    for site_path, pattern, keys in sites:
-        if site_path != path:
-            continue
-        matches = list(re.finditer(pattern, text, re.M))
-        if not matches:
-            problems.append(f"{path}: no count site matches {pattern!r}; fix.py COUNT_SITES and the page disagree")
-            continue
-        for match in reversed(matches):
-            for index in range(len(keys), 0, -1):
-                text = text[:match.start(index)] + str(vals[keys[index - 1]]) + text[match.end(index):]
-    return text, problems
 
 
 def computed(root: Path = ROOT) -> dict:
@@ -64,7 +44,7 @@ def computed(root: Path = ROOT) -> dict:
 
 
 def stale(root: Path = ROOT) -> list:
-    """Problem lines: each file whose text differs from what `fix` would write, and every count site that matches nothing."""
+    """Problem lines: each file whose text differs from what `fix` would write, and any generator problems."""
     texts = computed(root)
     problems = list(texts.pop("__problems__"))
     for path, new in sorted(texts.items()):
