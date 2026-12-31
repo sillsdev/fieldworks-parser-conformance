@@ -7,13 +7,13 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 
 | Metric | Value |
 | --- | --- |
-| Conformance cases | 143 (6 languages, 137 edge cases) |
-| Expanded words | 21,284 (6,621 listed `- word:` lines) |
-| Tiers | 117 core, 11 regression, 15 extended |
-| XAmple subset | 57 conformance (10 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
+| Conformance cases | 144 (6 languages, 138 edge cases) |
+| Expanded words | 21,320 (6,657 listed `- word:` lines) |
+| Tiers | 117 core, 12 regression, 15 extended |
+| XAmple subset | 58 conformance (10 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
 | Stress grammars | 18 (12 with FieldWorks witness) |
-| FieldWorks producibility | 52 witnesses, 109 refusals |
-| `status.yaml` exceptions | 396 rows across 40 cases |
+| FieldWorks producibility | 52 witnesses, 110 refusals |
+| `status.yaml` exceptions | 403 rows across 41 cases |
 
 ## Languages
 
@@ -31,6 +31,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | id | words | tier | flags |
 | --- | ---: | --- | --- |
 | [edge-cases/adhoc-prohibition-affix-environment-copies](../edge-cases/adhoc-prohibition-affix-environment-copies) | 27 | core | `[XAmple]`, witness |
+| [edge-cases/adhoc-prohibition-repeated-key](../edge-cases/adhoc-prohibition-repeated-key) | 36 | regression | `[XAmple]` |
 | [edge-cases/adhoc-prohibition-variant-enclitic-first](../edge-cases/adhoc-prohibition-variant-enclitic-first) | 16 | core | `[XAmple]`, witness |
 | [edge-cases/adhoc-prohibition-variant-msa-copies](../edge-cases/adhoc-prohibition-variant-msa-copies) | 22 | core | `[XAmple]`, witness |
 | [edge-cases/adhoc-prohibition-whynot](../edge-cases/adhoc-prohibition-whynot) | 3 | core | `[XAmple]`, witness |
@@ -173,12 +174,13 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 All conformance and stress grammars are HermitCrab grammars, and PanGloss runs all of them.
 The **XAmple subset** is every grammar with no phonological features and no phonological rules
 (`PhonologicalRule` or `MetathesisRule`), computed from `grammar.xml`.
-It holds **57 conformance grammars and 6 stress grammars**.
+It holds **58 conformance grammars and 6 stress grammars**.
 10 conformance grammars in the subset need `morpher-settings` (marked below).
 
 ### Conformance subset
 
 - [edge-cases/adhoc-prohibition-affix-environment-copies](../edge-cases/adhoc-prohibition-affix-environment-copies)
+- [edge-cases/adhoc-prohibition-repeated-key](../edge-cases/adhoc-prohibition-repeated-key)
 - [edge-cases/adhoc-prohibition-variant-enclitic-first](../edge-cases/adhoc-prohibition-variant-enclitic-first)
 - [edge-cases/adhoc-prohibition-variant-msa-copies](../edge-cases/adhoc-prohibition-variant-msa-copies)
 - [edge-cases/adhoc-prohibition-whynot](../edge-cases/adhoc-prohibition-whynot)

@@ -26,7 +26,7 @@ Each behaviour label tested in the conformance suite has an example word, known 
 | Clitics stratum: clitic designation by stratum name alone | [`zsagds`](features.md#can-it-do-proclitics-and-enclitics) |  |
 | NaturalClass: Segments vs FeatureNaturalClass / SegmentNaturalClass precision | [`mpa`](../edge-cases/archiphoneme-environment-surface-input/words.yaml) | [#687](https://github.com/sillsdev/machine/issues/687) |
 | Boundary markers (CharacterDefinitionTable) | [`nmo`](features.md#can-a-sound-change-only-where-two-parts-join) |  |
-| MorphemeCoOccurrenceRule / AllomorphCoOccurrenceRule | [`kantay`](features.md#can-one-form-of-a-stem-refuse-a-certain-suffix) |  |
+| MorphemeCoOccurrenceRule / AllomorphCoOccurrenceRule | [`kantay`](features.md#can-one-form-of-a-stem-refuse-a-certain-suffix) | [#752](https://github.com/sillsdev/machine/issues/752) |
 | MPR features / groups | [`patoluka`](features.md#can-an-affix-vary-with-inflection-class) |  |
 | Guesser / LexicalGuess | [`takuvuq`](features.md#can-it-guess-a-root-not-in-the-dictionary) |  |
 | Disjunctive allomorphs / free-fluctuation | [`walaknkisi`](features.md#can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630) · [#748](https://github.com/sillsdev/machine/issues/748) |

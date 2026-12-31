@@ -3597,3 +3597,66 @@ exceptions:
     affects: engine
     reason: 'Segment n leaves f0, f1, and f3 unset (authors only f2+). HermitCrab demands complete feature matrices and does not match n against ncFA or ncFT, so prSim does not fire on n-t and kkt parses as KNT; incremental phonology lets the unset features match those classes, so kkt has no parse. `intended` is PanGloss''s parse (div 129, ADR 0015). Machine issue #751 is closed as not planned. Owner ruling: https://github.com/sillsdev/machine/issues/751#issuecomment-8205886578'
     actual: KNT|[kn][kn]t
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: kalaka
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "A+XL|ka+?la+?ka"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: kasaka
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "A+SL|ka+?sa+?ka"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: kayaka
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "A+Y|ka+?ya+?ka"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: palaba
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "B+XL+B|pa+?la+?ba"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: pasaba
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "B+SL+B|pa+?sa+?ba"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: paraba
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "B+XR+B|pa+?ra+?ba"
+  - case: edge-cases/adhoc-prohibition-repeated-key
+    word: pazaba
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#752
+    ref_type: issue
+    affects: engine
+    reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
+    actual: "B+SR+B|pa+?za+?ba"
