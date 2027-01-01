@@ -19,6 +19,7 @@ import report  # noqa: E402
 import run  # noqa: E402
 import cooccur  # noqa: E402
 import feature  # noqa: E402
+import spelling  # noqa: E402
 import stem  # noqa: E402
 import steps  # noqa: E402
 import stratum  # noqa: E402
@@ -795,13 +796,13 @@ class TemplateCells(unittest.TestCase):
         self.assertEqual(len([f for f in all_f if f["group"] == "stem"]), 25)
         self.assertEqual(len([f for f in all_f if f["group"] == "cooccur"]), 210)
         self.assertEqual(len([u for u in all_u if u[4] == "cooccur"]), 21)
-        stage1_n_o = [f for f in all_f if f["group"] not in ("template", "feature", "truncate", "stratum")]
+        stage1_n_o = [f for f in all_f if f["group"] not in ("template", "feature", "truncate", "stratum", "spelling")]
         self.assertEqual(len(stage1_n_o), 2790)
-        stage1_n_o_units = [u for u in all_u if u[4] not in ("template", "feature", "truncate", "stratum")]
+        stage1_n_o_units = [u for u in all_u if u[4] not in ("template", "feature", "truncate", "stratum", "spelling")]
         self.assertEqual(len(stage1_n_o_units), 677)
-        prior_all = [f for f in all_f if f["group"] not in ("truncate", "stratum")]
+        prior_all = [f for f in all_f if f["group"] not in ("truncate", "stratum", "spelling")]
         self.assertEqual(len(prior_all), 2976)
-        prior_units = [u for u in all_u if u[4] not in ("truncate", "stratum")]
+        prior_units = [u for u in all_u if u[4] not in ("truncate", "stratum", "spelling")]
         self.assertEqual(len(prior_units), 719)
 
     def test_all_template_xml_validates_against_dtd_and_bare_removes_template(self):
@@ -1205,6 +1206,168 @@ class StratumCells(unittest.TestCase):
         # Unfinished PanGloss word blocks pass
         m, _ = self.run_stratum([self.ruled], {"b": ["r.ab+M0"]}, {"b": None})
         self.assertEqual(report.cell(formula, {"L-_DL_stratum": m}, {})["status"], "crashed or not run")
+
+
+class SpellingCells(unittest.TestCase):
+    rule_unit = ("W", "-", "D", "L", "spelling")
+    ruled = {"surface": "ná", "sig": "r.ná", "steps": [{"rule": "P1", "in": ["n", "á"], "out": ["n", "~á"], "sub": 0}]}
+
+    def run_spelling(self, readings, machine, pangloss, errors=()):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    return {"gen": readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, spelling.pangloss_parse = spelling.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                spelling.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["W-_DL_spelling"]
+                pg_unit = report.load(out, "pg")["W-_DL_spelling"]
+                os.remove(os.path.join(out, "units", "W-_DL_spelling.json"))
+                os.remove(os.path.join(out, "pg", "W-_DL_spelling.json"))
+                spelling.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["W-_DL_spelling"], m_unit)
+                self.assertEqual(report.load(out, "pg")["W-_DL_spelling"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            spelling.pangloss_parse = real
+
+    def test_spelling_counts_and_prior_intact(self):
+        self.assertNotIn("W", [l for l, _ in formulas.states()])
+        all_f = formulas.formulas()
+        all_u = formulas.units()
+        w_units = [u for u in all_u if u[4] == "spelling"]
+        w_formulas = [f for f in all_f if f["group"] == "spelling"]
+        self.assertEqual(len(w_units), 21)
+        self.assertNotIn("J", {u[2] for u in w_units})
+        self.assertEqual(len(w_formulas), 21 * 3)  # 63
+        prior_f = [f for f in all_f if f["group"] != "spelling"]
+        prior_u = [u for u in all_u if u[4] != "spelling"]
+        self.assertEqual(len(prior_f), 3060)
+        self.assertEqual(len(prior_u), 761)
+        self.assertEqual(len([f for f in all_f if f["group"] == "stem"]), 25)
+        self.assertEqual(len([f for f in all_f if f["group"] == "cooccur"]), 210)
+        self.assertEqual(len([f for f in all_f if f["group"] == "template"]), 84)
+        self.assertEqual(len([f for f in all_f if f["group"] == "feature"]), 102)
+        self.assertEqual(len([f for f in all_f if f["group"] == "truncate"]), 42)
+        self.assertEqual(len([f for f in all_f if f["group"] == "stratum"]), 42)
+
+    def test_all_spelling_xml_validates_dtd_and_adr0004(self):
+        import xml.etree.ElementTree as ET
+        from lxml import etree
+
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import check_editor_shapes
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for u in formulas.units():
+            if u[4] != "spelling":
+                continue
+            cfgs = formulas.configs(u)
+            modes_seen = {c["spelling"]["mode"] for c in cfgs}
+            self.assertEqual(modes_seen, {"accent", "digraph", "featureless"}, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                doc = etree.fromstring(xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(xml), str(u)), [])
+
+                seg_defs = doc.findall("Language/CharacterDefinitionTable/SegmentDefinitions/SegmentDefinition")
+                reps = [s.find("Representations/Representation").text for s in seg_defs]
+                mode = cfg["spelling"]["mode"]
+                if mode == "accent":
+                    for ch in ("á", "é", "ú", "ñ", "a", "e", "u", "n"):
+                        self.assertIn(ch, reps, u)
+                elif mode == "digraph":
+                    for dg in ("au", "ch"):
+                        self.assertIn(dg, reps, u)
+                    self.assertLess(reps.index("au"), reps.index("a"), u)
+                    self.assertLess(reps.index("au"), reps.index("u"), u)
+                    self.assertLess(reps.index("ch"), reps.index("c"), u)
+                    self.assertLess(reps.index("ch"), reps.index("h"), u)
+                    self.assertIn("ú", reps, u)
+                elif mode == "featureless":
+                    by_rep = {s.find("Representations/Representation").text: s for s in seg_defs}
+                    for fl in ("q", "g"):
+                        self.assertEqual(by_rep[fl].findall("FeatureValue"), [], (u, fl))
+                    for ft in ("a", "b", "c", "d"):
+                        self.assertTrue(by_rep[ft].findall("FeatureValue"), (u, ft))
+
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(bare_xml), str(u) + ":bare"), [])
+                bare_segs = bare_doc.findall("Language/CharacterDefinitionTable/SegmentDefinitions/SegmentDefinition")
+                for s in bare_segs:
+                    rep = s.find("Representations/Representation").text
+                    self.assertTrue(rep.isascii() and len(rep) == 1, (u, rep))
+                    if mode == "featureless":
+                        self.assertTrue(s.findall("FeatureValue"), (u, rep))
+
+    def test_digraph_units_include_au_a_uu_shape(self):
+        for u in formulas.units():
+            if u[4] != "spelling":
+                continue
+            dg_cfgs = [c for c in formulas.configs(u) if c["spelling"]["mode"] == "digraph"]
+            all_roots = {r for c in dg_cfgs for r in c["roots"]}
+            self.assertTrue(any(r in all_roots for r in ("naú", "aú")), u)
+
+    def test_nfd_variants_and_places(self):
+        import unicodedata
+
+        self.assertEqual(spelling.nfd_variants(["ná", "na", "é"]),
+                         sorted([unicodedata.normalize("NFD", "ná"), unicodedata.normalize("NFD", "é")]))
+        self.assertEqual(spelling.nfd_variants(["abc"]), [])
+
+        cfg_k = dict(morph=[("M1", "cmp:head")], spelling=dict(mode="digraph"))
+        self.assertEqual(spelling.places("r.naú+r.au", cfg_k, ("W", "-", "K", "-", "spelling"), False), ["digraph"])
+        self.assertEqual(spelling.places("r.naú", cfg_k, ("W", "-", "K", "-", "spelling"), False), [])
+        cfg_d = dict(morph=[], spelling=dict(mode="accent"))
+        self.assertEqual(spelling.places("r.ná", cfg_d, ("W", "-", "D", "L", "spelling"), True), ["accent"])
+        self.assertEqual(spelling.places("r.ná", cfg_d, ("W", "-", "D", "L", "spelling"), False), [])
+        cfg_a = dict(morph=[("M1", "suf:q")], spelling=dict(mode="featureless"))
+        self.assertEqual(spelling.places("r.a+M1", cfg_a, ("W", "-", "A", "-", "spelling"), False), ["featureless"])
+        self.assertEqual(spelling.places("r.a", cfg_a, ("W", "-", "A", "-", "spelling"), False), [])
+        # Featureless metathesis trace renders both nodes as "a" in Machine, so is_meta=True still counts it
+        meta_reading = {"steps": [{"rule": "P1", "in": ["a", "a"], "out": ["a", "a"], "sub": -1}]}
+        self.assertFalse(spelling.rule_applied(meta_reading, is_meta=False))
+        self.assertTrue(spelling.rule_applied(meta_reading, is_meta=True))
+
+    def test_run_unit_divergences_and_nfd_handling(self):
+        import unicodedata
+
+        nfd = unicodedata.normalize("NFD", "ná")
+        formula = next(f for f in formulas.formulas() if f["id"] == "W- DL @accent")
+        # Both engines parse NFC and both reject NFD -> clean pass (no NFD false failure)
+        m, pg = self.run_spelling([self.ruled], {"ná": ["r.ná"], nfd: []}, {"ná": {"r.ná"}, nfd: set()})
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        self.assertEqual(report.cell(formula, {"W-_DL_spelling": m}, {})["status"], "passed")
+        # NFD mismatch: Machine reads NFD, PanGloss rejects NFD -> PanGloss failure tagged nfd=True
+        m, pg = self.run_spelling([self.ruled], {"ná": ["r.ná"], nfd: ["r.ná"]}, {"ná": {"r.ná"}, nfd: set()})
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(pg["failed"].get("W D accent", 0), 0)
+        self.assertTrue(any(i.get("nfd") for i in pg["examples"]["W D accent"]))
+        # NFD mismatch: PanGloss reads NFD, Machine rejects NFD -> Machine failure tagged nfd=True
+        m, pg = self.run_spelling([self.ruled], {"ná": ["r.ná"], nfd: []}, {"ná": {"r.ná"}, nfd: {"r.ná"}})
+        self.assertGreater(m["failed"].get("W D accent", 0), 0)
+        self.assertEqual(pg["failed"], {})
+        self.assertTrue(any(i.get("nfd") for i in m["examples"]["W D accent"]))
+        # Unfinished PanGloss word blocks pass
+        m, _ = self.run_spelling([self.ruled], {"ná": ["r.ná"], nfd: []}, {"ná": None, nfd: set()})
+        self.assertEqual(report.cell(formula, {"W-_DL_spelling": m}, {})["status"], "crashed or not run")
+        # Parse-back miss on NFC word fails the engine that missed it
+        m, pg = self.run_spelling([self.ruled], {"ná": [], nfd: []}, {"ná": {"r.ná"}, nfd: set()})
+        self.assertGreater(m["failed"].get("W D accent", 0), 0)
+        self.assertEqual(pg["failed"], {})
 
 
 if __name__ == "__main__":

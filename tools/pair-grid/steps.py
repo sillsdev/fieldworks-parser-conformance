@@ -55,6 +55,9 @@ STEPS = {
     # clitic rule (M0) placed on the Clitics stratum before an empty Surface stratum
     "L": dict(name="stratum", kind="stratum", dirs="-", gap=False, parts=False,
               loader="HCLoader.LoadLanguage (Morphology, Clitics, Surface strata)"),
+    # writing/spelling: precomposed accents (NFC/NFD), digraphs (incl. au+a+ú), and featureless segments
+    "W": dict(name="spelling", kind="spelling", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadCharacterDefinitionTable (diacritics, digraphs, featureless segments)"),
 }
 
 COOCCUR_ADJS = ("adjacentToLeft", "adjacentToRight", "somewhereToLeft", "somewhereToRight", "anywhere")
@@ -64,33 +67,36 @@ FEATURE_PHON_GATES = ("phon_req", "phon_excl", "morph_req")
 FEATURE_MORPH_GATES = ("morph_req",)
 TRUNCATE_MODES = ("trunc:first", "trunc:last")
 STRATUM_MODES = ("clitic:enclitic", "clitic:proclitic")
+SPELLING_MODES = ("accent", "digraph", "featureless")
+SPELLING_FEAT_IDS = ("f", "g", "h", "k")
 
 DIR_XML = {"L": "leftToRightIterative", "R": "rightToLeftIterative", "M": "simultaneous"}
 
 
-def _seg(c, ident=None):
-    return f'<Segment{f" id=\"{ident}\"" if ident else ""} segment="c_{c}"/>'
+def _seg(c, ident=None, seg_ids=None):
+    sid = seg_ids[c] if seg_ids else f"c_{c}"
+    return f'<Segment{f" id=\"{ident}\"" if ident else ""} segment="{sid}"/>'
 
 
-def _env(side, value):
+def _env(side, value, seg_ids=None):
     tag = "LeftEnvironment" if side == "L" else "RightEnvironment"
     if value is None:
         return ""
     if value == "#":
         attr = "initialBoundaryCondition" if side == "L" else "finalBoundaryCondition"
         return f'<{tag}><PhoneticTemplate {attr}="true"><PhoneticSequence/></PhoneticTemplate></{tag}>'
-    return f"<{tag}><PhoneticTemplate><PhoneticSequence>{_seg(value)}</PhoneticSequence></PhoneticTemplate></{tag}>"
+    return f"<{tag}><PhoneticTemplate><PhoneticSequence>{_seg(value, seg_ids=seg_ids)}</PhoneticSequence></PhoneticTemplate></{tag}>"
 
 
-def rule_xml(rule, bare=False):
+def rule_xml(rule, bare=False, seg_ids=None):
     """A phonological rule: rewrite {name, dir, lhs, subs:[(rhs, left, right)], req_mpr?, excl_mpr?} or metathesis {name, dir, pair}."""
     name, direction = rule["name"], DIR_XML[rule["dir"]]
     if rule["kind"] == "metathesis":
         x, y = rule["pair"]
         return (f'<MetathesisRule id="{name}" multipleApplicationOrder="{direction}" leftSwitch="{name}_1" rightSwitch="{name}_0">'
                 f"<Name>{name}</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence>"
-                f'{_seg(x, name + "_0")}{_seg(y, name + "_1")}</PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule>')
-    lhs = "".join(_seg(c) for c in rule["lhs"])
+                f'{_seg(x, name + "_0", seg_ids)}{_seg(y, name + "_1", seg_ids)}</PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule>')
+    lhs = "".join(_seg(c, seg_ids=seg_ids) for c in rule["lhs"])
     mpr_attr = ""
     if not bare:
         if rule.get("req_mpr"):
@@ -99,8 +105,8 @@ def rule_xml(rule, bare=False):
             mpr_attr += f' excludedMPRFeatures="{" ".join(rule["excl_mpr"])}"'
     subs = ""
     for rhs, left, right in rule["subs"]:
-        env = _env("L", left) + _env("R", right)
-        subs += (f"<PhonologicalSubrule{mpr_attr}><PhoneticOutput><PhoneticSequence>" + "".join(_seg(c) for c in rhs)
+        env = _env("L", left, seg_ids) + _env("R", right, seg_ids)
+        subs += (f"<PhonologicalSubrule{mpr_attr}><PhoneticOutput><PhoneticSequence>" + "".join(_seg(c, seg_ids=seg_ids) for c in rhs)
                  + "</PhoneticSequence></PhoneticOutput>" + (f"<Environment>{env}</Environment>" if env else "") + "</PhonologicalSubrule>")
     return (f'<PhonologicalRule id="{name}" multipleApplicationOrder="{direction}"><Name>{name}</Name>'
             f"<PhoneticInput><PhoneticSequence>{lhs}</PhoneticSequence></PhoneticInput>"
@@ -170,25 +176,75 @@ def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False, clitic=False):
             f"<MorphemeId>{name}</MorphemeId></MorphologicalRule>")
 
 
+def _apply_spelling_map(text, mapping):
+    """Replace spelling representations using longest-first order (for digraph bare controls)."""
+    for src, dst in sorted(mapping.items(), key=lambda kv: -len(kv[0])):
+        text = text.replace(src, dst)
+    return text
+
+
+def _map_rule_spelling(rule, mapping):
+    if rule["kind"] == "metathesis":
+        x, y = rule["pair"]
+        return dict(rule, pair=(mapping.get(x, x), mapping.get(y, y)))
+    return dict(
+        rule,
+        lhs=[mapping.get(c, c) for c in rule["lhs"]],
+        subs=[([mapping.get(c, c) for c in rhs],
+               mapping.get(left, left) if left not in (None, "#") else left,
+               mapping.get(right, right) if right not in (None, "#") else right)
+              for rhs, left, right in rule["subs"]],
+    )
+
+
 def grammar_xml(config):
     """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
     the root + c], cooccur?: [{level, primary, others, adj}], template?: {final, optional, slot_rules, follow_pos?},
     feature?: {features, match_type, group_name, root_features?, morph_out?, morph_req?, comp_head_prod?, comp_nonhead_prod?},
     truncate?: {mode}, stratum?: {mode, clitic_rule},
-    bare?: remove stem names, co-occurrence rules, affix template, MPR feature gates, truncation rule, or move clitic rule
-    onto Morphology to spell every word the forms could make}"""
+    spelling?: {mode, segments:[(id, rep, feat_str_or_None)], bare_segments?:[...], bare_map?:{src:dst}},
+    bare?: remove stem names, co-occurrence rules, affix template, MPR feature gates, truncation rule, move clitic rule
+    onto Morphology, or replace spelling segments with bare plain-ASCII/featured control segments}"""
     bare = bool(config.get("bare"))
-    feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
-    segs = "".join(
-        f'<SegmentDefinition id="c_{c}"><Representations><Representation>{c}</Representation></Representations>'
-        f'<FeatureValue feature="f" symbolValues="f{v[0]}"/><FeatureValue feature="g" symbolValues="g{v[1]}"/></SegmentDefinition>'
-        for c, v in feats.items())
+    sp_cfg = config.get("spelling")
+    seg_ids = None
+    sp_map = None
+    if sp_cfg:
+        seg_defs = sp_cfg["bare_segments"] if (bare and sp_cfg.get("bare_segments")) else sp_cfg["segments"]
+        sp_map = sp_cfg.get("bare_map") if bare else None
+        seg_ids = {rep: sid for sid, rep, _ in seg_defs}
+        n_feats = max((len(fv) for _, _, fv in seg_defs if fv), default=2)
+        feat_sys = "".join(
+            f'<SymbolicFeature id="{fid}"><Name>{fid}</Name><Symbols>'
+            f'<Symbol id="{fid}P">+</Symbol><Symbol id="{fid}M">-</Symbol></Symbols></SymbolicFeature>'
+            for fid in SPELLING_FEAT_IDS[:n_feats])
+        segs = "".join(
+            f'<SegmentDefinition id="{sid}"><Representations><Representation>{rep}</Representation></Representations>'
+            + ("".join(f'<FeatureValue feature="{SPELLING_FEAT_IDS[i]}" symbolValues="{SPELLING_FEAT_IDS[i]}{v}"/>'
+                       for i, v in enumerate(fv)) if fv else "")
+            + "</SegmentDefinition>"
+            for sid, rep, fv in seg_defs)
+    else:
+        feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
+        feat_sys = (
+            '<SymbolicFeature id="f"><Name>f</Name><Symbols><Symbol id="fP">+</Symbol><Symbol id="fM">-</Symbol></Symbols></SymbolicFeature>'
+            '<SymbolicFeature id="g"><Name>g</Name><Symbols><Symbol id="gP">+</Symbol><Symbol id="gM">-</Symbol></Symbols></SymbolicFeature>')
+        segs = "".join(
+            f'<SegmentDefinition id="c_{c}"><Representations><Representation>{c}</Representation></Representations>'
+            f'<FeatureValue feature="f" symbolValues="f{v[0]}"/><FeatureValue feature="g" symbolValues="g{v[1]}"/></SegmentDefinition>'
+            for c, v in feats.items())
     feat_cfg = config.get("feature") or {}
     planned_slots = set((config.get("template") or {}).get("slot_rules", ()))
     trunc_cfg = config.get("truncate")
     strat_cfg = config.get("stratum")
     clitic_rule = strat_cfg["clitic_rule"] if (strat_cfg and not bare) else None
     active_morph = [item for item in config["morph"] if not (bare and trunc_cfg and item[0] == "M0")]
+    if sp_map:
+        active_morph = [
+            (n, s.split(":")[0] + ":" + _apply_spelling_map(s.split(":")[1], sp_map)
+             if s.split(":")[0] in ("suf", "pre", "inf") else s)
+            for n, s in active_morph
+        ]
     morph = []
     clitic_morph = []
     for n, s in active_morph:
@@ -213,21 +269,24 @@ def grammar_xml(config):
                            f'id="M2" requiredPartsOfSpeech="v" outputPartOfSpeech="{follow_pos}"') for m in morph]
     slot_set = set(tpl_cfg["slot_rules"]) if tpl_cfg else set()
     mrules = " ".join(n for n, _ in active_morph if n not in slot_set and n != clitic_rule)
-    phon = config["phon"]
+    phon = [_map_rule_spelling(r, sp_map) for r in config["phon"]] if sp_map else config["phon"]
     prules = " ".join(r["name"] for r in phon)
     stem = config.get("stem", [])
     name = "" if bare else ' stemName="sn"'
 
-    def forms(r):
-        extra = f'<Allomorph id="s_{r}"{name}><PhoneticShape>{r}c</PhoneticShape></Allomorph>' if r in stem else ""
-        return f'<Allomorph id="a_{r}"><PhoneticShape>{r}</PhoneticShape></Allomorph>{extra}'
+    def forms(r, rid=None):
+        shape = _apply_spelling_map(r, sp_map) if sp_map else r
+        aid = f"a_{rid}" if rid is not None else f"a_{r}"
+        sid = f"s_{rid}" if rid is not None else f"s_{r}"
+        extra = f'<Allomorph id="{sid}"{name}><PhoneticShape>{shape}c</PhoneticShape></Allomorph>' if r in stem else ""
+        return f'<Allomorph id="{aid}"><PhoneticShape>{shape}</PhoneticShape></Allomorph>{extra}'
 
     root_feats = feat_cfg.get("root_features", {})
     entries = "".join(
-        f'<LexicalEntry id="e_{r}" partOfSpeech="v"'
+        f'<LexicalEntry id="e_{f"r{idx}" if sp_cfg else r}" partOfSpeech="v"'
         + (f' ruleFeatures="{" ".join(root_feats[r])}"' if root_feats.get(r) else "")
-        + f"><Allomorphs>{forms(r)}</Allomorphs>"
-        f"<MorphemeId>r.{r}</MorphemeId></LexicalEntry>" for r in config["roots"])
+        + f"><Allomorphs>{forms(r, f'r{idx}' if sp_cfg else None)}</Allomorphs>"
+        f"<MorphemeId>r.{r}</MorphemeId></LexicalEntry>" for idx, r in enumerate(config["roots"]))
     head_features = mpr_features = stem_names = ""
     if feat_cfg.get("features"):
         fdefs = "".join(f'<MorphologicalPhonologicalRuleFeature id="{fid}">{fid}</MorphologicalPhonologicalRuleFeature>'
@@ -273,7 +332,7 @@ def grammar_xml(config):
         strata = stratum("S1", "", prules, entries, "") + stratum("S2", mrules, "", "", "".join(morph), affix_templates)
     else:
         strata = stratum("S1", mrules, prules, entries, "".join(morph), affix_templates)
-    pdefs = "".join(rule_xml(r, bare=bare) for r in phon)
+    pdefs = "".join(rule_xml(r, bare=bare, seg_ids=seg_ids) for r in phon)
     pdefs = f"<PhonologicalRuleDefinitions>{pdefs}</PhonologicalRuleDefinitions>" if pdefs else ""
     cooccur = [] if bare else config.get("cooccur", [])
     m_co, a_co = [], []
@@ -291,8 +350,7 @@ def grammar_xml(config):
         '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">\n'
         "<HermitCrabInput><Language><Name>Pair</Name>"
         f'<PartsOfSpeech><PartOfSpeech id="v"><Name>v</Name></PartOfSpeech>{extra_pos}</PartsOfSpeech>'
-        '<PhonologicalFeatureSystem><SymbolicFeature id="f"><Name>f</Name><Symbols><Symbol id="fP">+</Symbol><Symbol id="fM">-</Symbol></Symbols></SymbolicFeature>'
-        '<SymbolicFeature id="g"><Name>g</Name><Symbols><Symbol id="gP">+</Symbol><Symbol id="gM">-</Symbol></Symbols></SymbolicFeature></PhonologicalFeatureSystem>'
+        f'<PhonologicalFeatureSystem>{feat_sys}</PhonologicalFeatureSystem>'
         f"{head_features}{mpr_features}{stem_names}"
         f'<CharacterDefinitionTable id="t"><Name>t</Name><SegmentDefinitions>{segs}</SegmentDefinitions>'
         '<BoundaryDefinitions><BoundaryDefinition id="bdry"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>'

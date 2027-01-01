@@ -20,17 +20,18 @@ from steps import grammar_xml
 
 def pangloss_parse(binary, grammar, words, tmp):
     """surface -> set of morpheme sequences, or None for a word PanGloss did not finish; or an error string."""
-    with open(tmp + ".words", "w") as f:
+    with open(tmp + ".words", "w", encoding="utf-8") as f:
         f.write("".join(w + "\n" for w in words))
     try:
         r = subprocess.run([binary, "batch", grammar, tmp + ".words", "--out", tmp + ".tsv", "--threads", "1",
-                            "--guess=false", "--word-timeout-ms", "5000"], capture_output=True, text=True, timeout=GRAMMAR_SECONDS)
+                            "--guess=false", "--word-timeout-ms", "5000"], capture_output=True, text=True,
+                           encoding="utf-8", timeout=GRAMMAR_SECONDS)
     except subprocess.TimeoutExpired:
         return "timeout"
     if r.returncode:
         return (r.stderr.strip().splitlines() or ["exit %d" % r.returncode])[-1][:200]
     got = {}
-    with open(tmp + ".tsv") as f:
+    with open(tmp + ".tsv", encoding="utf-8") as f:
         for line in f:
             row = line.rstrip("\n").split("\t")
             if len(row) >= 5 and row[0].isdigit():
@@ -123,8 +124,8 @@ def main():
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "pg"), exist_ok=True)
-    # stem-name, co-occurrence, template, feature, truncate, and stratum units need both engines at once, through run.py
-    todo = [u for u in units() if u[4] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum")
+    # stem-name, co-occurrence, template, feature, truncate, stratum, and spelling units need both engines at once, through run.py
+    todo = [u for u in units() if u[4] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum", "spelling")
             and re.search(args.unit, unit_name(u))]
     workers = queue.Queue()
     for _ in range(args.jobs):

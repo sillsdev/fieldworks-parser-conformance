@@ -8,6 +8,7 @@ from steps import (
     FEATURE_MATCH_TYPES,
     FEATURE_MORPH_GATES,
     FEATURE_PHON_GATES,
+    SPELLING_MODES,
     STEPS,
     STRATUM_MODES,
     TEMPLATE_MODES,
@@ -30,7 +31,7 @@ def inserts(letter):
 
 def states():
     return [(letter, d) for letter, s in STEPS.items()
-            if s["kind"] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum") for d in s["dirs"]]
+            if s["kind"] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum", "spelling") for d in s["dirs"]]
 
 
 def is_morph(letter):
@@ -212,6 +213,14 @@ def formulas():
         for mode in STRATUM_MODES:
             out.append(dict(id=f"L- {letter}{d} @{mode}", first="L", first_dir="-", second=letter, second_dir=d,
                             group="stratum", place=mode, unit=("L", "-", letter, d, "stratum"),
+                            not_writable=None, verdict=None))
+    # spelling/writing (accents, digraphs incl. au+a+ú, featureless segments) meets each step (skip J, won't fix)
+    for letter, d in states():
+        if letter == "J":
+            continue
+        for mode in SPELLING_MODES:
+            out.append(dict(id=f"W- {letter}{d} @{mode}", first="W", first_dir="-", second=letter, second_dir=d,
+                            group="spelling", place=mode, unit=("W", "-", letter, d, "spelling"),
                             not_writable=None, verdict=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
@@ -777,6 +786,237 @@ def stratum_configs(unit):
     return out
 
 
+SPELLING_DEFS = {
+    "accent": dict(
+        mode="accent",
+        segments=[
+            ("c_a", "a", "PPPP"),
+            ("c_e", "e", "PPPM"),
+            ("c_u", "u", "PPMP"),
+            ("c_n", "n", "PPMM"),
+            ("c_aa", "á", "PMPP"),
+            ("c_ee", "é", "PMPM"),
+            ("c_uu", "ú", "PMMP"),
+            ("c_nn", "ñ", "PMMM"),
+            ("c_b", "b", "MPPP"),
+            ("c_c", "c", "MPPM"),
+            ("c_d", "d", "MPMP"),
+        ],
+        bare_segments=[
+            ("c_a", "a", "PPPP"),
+            ("c_e", "e", "PPPM"),
+            ("c_u", "u", "PPMP"),
+            ("c_n", "n", "PPMM"),
+            ("c_aa", "p", "PMPP"),
+            ("c_ee", "t", "PMPM"),
+            ("c_uu", "k", "PMMP"),
+            ("c_nn", "m", "PMMM"),
+            ("c_b", "b", "MPPP"),
+            ("c_c", "c", "MPPM"),
+            ("c_d", "d", "MPMP"),
+        ],
+        bare_map={"á": "p", "é": "t", "ú": "k", "ñ": "m"},
+    ),
+    "digraph": dict(
+        mode="digraph",
+        segments=[
+            ("c_au", "au", "PPPP"),
+            ("c_ch", "ch", "PPPM"),
+            ("c_a", "a", "PPMP"),
+            ("c_u", "u", "PPMM"),
+            ("c_c", "c", "PMPP"),
+            ("c_h", "h", "PMPM"),
+            ("c_n", "n", "PMMP"),
+            ("c_uu", "ú", "PMMM"),
+            ("c_d", "d", "MPPP"),
+        ],
+        bare_segments=[
+            ("c_au", "p", "PPPP"),
+            ("c_ch", "t", "PPPM"),
+            ("c_a", "a", "PPMP"),
+            ("c_u", "u", "PPMM"),
+            ("c_c", "c", "PMPP"),
+            ("c_h", "h", "PMPM"),
+            ("c_n", "n", "PMMP"),
+            ("c_uu", "k", "PMMM"),
+            ("c_d", "d", "MPPP"),
+        ],
+        bare_map={"au": "p", "ch": "t", "ú": "k"},
+    ),
+    "featureless": dict(
+        mode="featureless",
+        segments=[
+            ("c_a", "a", "PP"),
+            ("c_b", "b", "PM"),
+            ("c_c", "c", "MP"),
+            ("c_d", "d", "MM"),
+            ("c_q", "q", None),
+            ("c_g", "g", None),
+        ],
+        bare_segments=[
+            ("c_a", "a", "PPP"),
+            ("c_b", "b", "PPM"),
+            ("c_c", "c", "PMP"),
+            ("c_d", "d", "PMM"),
+            ("c_q", "q", "MPP"),
+            ("c_g", "g", "MPM"),
+        ],
+        bare_map={},
+    ),
+}
+
+
+def sp_rewrite(name, d, lhs, rhs, left=None, right=None):
+    """Rewrite rule dict taking explicit lists of segment reps (safe for digraphs like 'au')."""
+    return dict(kind="rewrite", name=name, dir=d, lhs=list(lhs), subs=[(list(rhs), left, right)])
+
+
+def spelling_configs(unit):
+    """Build FieldWorks-writable spelling configs (accent, digraph, featureless) for one (W, -, second, dir, spelling) unit."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add(mode, phon, morph, roots, steps):
+        cfg = dict(roots=list(roots), phon=list(phon), morph=list(morph), rule_first=False,
+                   steps=list(steps), spelling=SPELLING_DEFS[mode])
+        key = repr(cfg)
+        if key not in seen:
+            seen.add(key)
+            out.append(cfg)
+
+    def ins_env(d, inserted, env):
+        return insertion_env(d, inserted, env, None if d == "M" else env)
+
+    # ---- accent (precomposed á, é, ú, ñ alongside base ASCII a, e, u, n) ----
+    if b == "D":
+        add("accent", [sp_rewrite("P1", db, ["á"], [])], [], ["ná", "áñ", "ané", "úá", "na"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["a"], [], right="é")], [], ["aé", "naé", "náé", "bae"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["ñ"], [], right="a")], [], ["ña", "aña", "ñá", "ana"], ["P1"])
+    elif b == "I":
+        l, r = ins_env(db, "é", "ñ")
+        add("accent", [sp_rewrite("P1", db, [], ["é"], l, r)], [], ["ñá", "áñ", "nañ", "aña"], ["P1"])
+        l2, r2 = ins_env(db, "a", "ú")
+        add("accent", [sp_rewrite("P1", db, [], ["a"], l2, r2)], [], ["éú", "úé", "néú", "aé"], ["P1"])
+    elif b == "C":
+        add("accent", [sp_rewrite("P1", db, ["á"], ["a"])], [], ["ná", "áñ", "aná", "na"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["a"], ["á"])], [], ["na", "an", "ñan", "ná"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["ñ"], ["n"], left="é")], [], ["éñ", "néñ", "aéñ", "añ"], ["P1"])
+    elif b == "E":
+        add("accent", [sp_rewrite("P1", db, ["á"], ["é", "á"])], [], ["ná", "áñ", "na"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["ñ"], ["n", "n"])], [], ["ñá", "añ", "an"], ["P1"])
+    elif b == "M":
+        add("accent", [sp_rewrite("P1", db, ["a", "é"], ["ú"])], [], ["aé", "naé", "áé", "ae"], ["P1"])
+        add("accent", [sp_rewrite("P1", db, ["á", "ñ"], ["ñ"])], [], ["áñ", "náñ", "añ"], ["P1"])
+    elif b == "S":
+        add("accent", [swap("P1", db, ("á", "n"))], [], ["án", "ná", "bán", "an"], ["P1"])
+        add("accent", [swap("P1", db, ("ñ", "é"))], [], ["ñé", "éñ", "añé", "ne"], ["P1"])
+    elif b == "A":
+        add("accent", [], [("M1", "suf:á")], ["na", "añ", "eñ", "ú"], ["M1"])
+        add("accent", [], [("M1", "pre:ñ")], ["á", "é", "a", "an"], ["M1"])
+        add("accent", [], [("M1", "suf:éñ")], ["ná", "a", "un"], ["M1"])
+    elif b == "X":
+        add("accent", [], [("M1", "inf:á")], ["nñ", "ae", "ún", "na"], ["M1"])
+        add("accent", [], [("M1", "inf:ñ")], ["áé", "an", "un"], ["M1"])
+    elif b == "R":
+        for shape in STEPS["R"]["shapes"]:
+            add("accent", [], [("M1", shape)], ["ná", "ñé", "úñ", "añ"], ["M1"])
+    elif b == "K":
+        for shape in STEPS["K"]["shapes"]:
+            add("accent", [], [("M1", shape)], ["ná", "ñé", "ú"], ["M1"])
+
+    # ---- digraph (au, ch alongside a, u, c, h, n, ú, d — includes au + a + ú 'naú'/'aú' for machine#731,
+    # plus a plain-digraph config without naú/aú so Machine also exercises digraphs directly) ----
+    if b == "D":
+        add("digraph", [sp_rewrite("P1", db, ["au"], [])], [], ["nau", "au", "naú", "aú", "chu"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["au"], [])], [], ["nau", "au", "chu", "ch"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["n"], [], right="a")], [], ["nau", "naú", "na", "ach"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["ch"], [])], [], ["ch", "ach", "cha", "naú", "nau"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["h"], [], left="c")], [], ["cah", "ch", "achu"], ["P1"])
+    elif b == "I":
+        l, r = ins_env(db, "au", "n")
+        add("digraph", [sp_rewrite("P1", db, [], ["au"], l, r)], [], ["nú", "ún", "naú", "nau"], ["P1"])
+        l2, r2 = ins_env(db, "u", "a")
+        add("digraph", [sp_rewrite("P1", db, [], ["u"], l2, r2)], [], ["na", "naú", "aú", "ca"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, [], ["u"], l2, r2)], [], ["na", "ca", "ach", "nau"], ["P1"])
+        l3, r3 = ins_env(db, "h", "c")
+        add("digraph", [sp_rewrite("P1", db, [], ["h"], l3, r3)], [], ["ca", "ac", "ach", "naú"], ["P1"])
+    elif b == "C":
+        add("digraph", [sp_rewrite("P1", db, ["au"], ["ch"])], [], ["nau", "au", "naú", "aú", "ach"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["au"], ["ch"])], [], ["nau", "au", "ach", "cha"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["ch"], ["d"])], [], ["ach", "cha", "naú", "nau"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["ú"], ["u"], left="a")], [], ["naú", "aú", "nau", "ach"], ["P1"])
+    elif b == "E":
+        add("digraph", [sp_rewrite("P1", db, ["au"], ["a", "ú"])], [], ["nau", "au", "naú", "ach"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["ch"], ["c", "d"])], [], ["ach", "cha", "naú"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["ch"], ["c", "d"])], [], ["ach", "cha", "nau"], ["P1"])
+    elif b == "M":
+        add("digraph", [sp_rewrite("P1", db, ["a", "ú"], ["au"])], [], ["naú", "aú", "nau", "ach"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["c", "a"], ["ch"])], [], ["ca", "ach", "naú", "aú"], ["P1"])
+        add("digraph", [sp_rewrite("P1", db, ["c", "a"], ["ch"])], [], ["ca", "ach", "nau", "au"], ["P1"])
+    elif b == "S":
+        add("digraph", [swap("P1", db, ("n", "au"))], [], ["nau", "naú", "aú", "aun"], ["P1"])
+        add("digraph", [swap("P1", db, ("n", "au"))], [], ["nau", "aun", "ach", "cha"], ["P1"])
+        add("digraph", [swap("P1", db, ("ch", "a"))], [], ["cha", "ach", "naú", "nau"], ["P1"])
+        add("digraph", [swap("P1", db, ("a", "ú"))], [], ["aú", "naú", "nau", "úa"], ["P1"])
+    elif b == "A":
+        add("digraph", [], [("M1", "suf:u")], ["na", "a", "naú", "aú", "nau"], ["M1"])
+        add("digraph", [], [("M1", "suf:u")], ["na", "a", "nau", "ch"], ["M1"])
+        add("digraph", [], [("M1", "suf:ú")], ["na", "a", "nau", "ach"], ["M1"])
+        add("digraph", [], [("M1", "pre:c")], ["ha", "au", "naú", "aú"], ["M1"])
+        add("digraph", [], [("M1", "suf:au")], ["n", "a", "naú", "aú"], ["M1"])
+        add("digraph", [], [("M1", "suf:ch")], ["na", "a", "naú", "aú"], ["M1"])
+    elif b == "X":
+        add("digraph", [], [("M1", "inf:au")], ["na", "ch", "naú", "aú"], ["M1"])
+        add("digraph", [], [("M1", "inf:au")], ["na", "ch", "au", "ca"], ["M1"])
+        add("digraph", [], [("M1", "inf:u")], ["na", "naú", "aú", "ch"], ["M1"])
+        add("digraph", [], [("M1", "inf:ch")], ["na", "au", "naú", "aú"], ["M1"])
+        add("digraph", [], [("M1", "inf:ú")], ["na", "an", "au", "aú"], ["M1"])
+    elif b == "R":
+        for shape in STEPS["R"]["shapes"]:
+            add("digraph", [], [("M1", shape)], ["au", "aú", "naú", "cha"], ["M1"])
+            add("digraph", [], [("M1", shape)], ["au", "nau", "cha", "ach"], ["M1"])
+    elif b == "K":
+        for shape in STEPS["K"]["shapes"]:
+            add("digraph", [], [("M1", shape)], ["naú", "au", "ch"], ["M1"])
+            add("digraph", [], [("M1", shape)], ["a", "u", "ú"], ["M1"])
+
+    # ---- featureless (two distinct featureless segments q, g with NO FeatureValue alongside featured a, b, c, d) ----
+    if b == "D":
+        add("featureless", [sp_rewrite("P1", db, ["q"], [])], [], ["qa", "ga", "aq", "ag", "qg"], ["P1"])
+        add("featureless", [sp_rewrite("P1", db, ["a"], [], left="q")], [], ["qa", "ga", "qab", "gab"], ["P1"])
+    elif b == "I":
+        l, r = ins_env(db, "q", "g")
+        add("featureless", [sp_rewrite("P1", db, [], ["q"], l, r)], [], ["ga", "ag", "ab", "ba"], ["P1"])
+        l2, r2 = ins_env(db, "d", "q")
+        add("featureless", [sp_rewrite("P1", db, [], ["d"], l2, r2)], [], ["qa", "ga", "aq", "ag"], ["P1"])
+    elif b == "C":
+        add("featureless", [sp_rewrite("P1", db, ["q"], ["d"])], [], ["qa", "ga", "aq", "ag", "qg"], ["P1"])
+        add("featureless", [sp_rewrite("P1", db, ["a"], ["q"])], [], ["ab", "ba", "ga", "qa"], ["P1"])
+        add("featureless", [sp_rewrite("P1", db, ["a"], ["d"], left="q")], [], ["qa", "ga", "qab", "gab"], ["P1"])
+    elif b == "E":
+        add("featureless", [sp_rewrite("P1", db, ["q"], ["g", "d"])], [], ["qa", "ga", "aq", "ag"], ["P1"])
+        add("featureless", [sp_rewrite("P1", db, ["a"], ["q", "g"])], [], ["ab", "ba", "qa", "ga"], ["P1"])
+    elif b == "M":
+        add("featureless", [sp_rewrite("P1", db, ["q", "a"], ["d"])], [], ["qa", "ga", "aq", "ag", "qg"], ["P1"])
+        add("featureless", [sp_rewrite("P1", db, ["q", "g"], ["d"])], [], ["qg", "gq", "qq", "gg"], ["P1"])
+    elif b == "S":
+        add("featureless", [swap("P1", db, ("q", "a"))], [], ["qa", "ga", "aq", "ag"], ["P1"])
+        add("featureless", [swap("P1", db, ("q", "g"))], [], ["qg", "gq", "qq", "gg"], ["P1"])
+    elif b == "A":
+        add("featureless", [], [("M1", "suf:q")], ["a", "b", "g", "q"], ["M1"])
+        add("featureless", [], [("M1", "pre:g")], ["a", "b", "q", "g"], ["M1"])
+    elif b == "X":
+        add("featureless", [], [("M1", "inf:q")], ["ab", "ag", "ga", "qg"], ["M1"])
+        add("featureless", [], [("M1", "inf:g")], ["ab", "aq", "qa", "qg"], ["M1"])
+    elif b == "R":
+        for shape in STEPS["R"]["shapes"]:
+            add("featureless", [], [("M1", shape)], ["qa", "ga", "qg"], ["M1"])
+    elif b == "K":
+        for shape in STEPS["K"]["shapes"]:
+            add("featureless", [], [("M1", shape)], ["qa", "ga", "qg"], ["M1"])
+    return out
+
+
 def configs(unit):
     a, da, b, db, group = unit
     if group == "cooccur":
@@ -789,6 +1029,8 @@ def configs(unit):
         return truncate_configs(unit)
     if group == "stratum":
         return stratum_configs(unit)
+    if group == "spelling":
+        return spelling_configs(unit)
     sa, sb = STEPS[a], STEPS[b]
     out, seen = [], set()
 
