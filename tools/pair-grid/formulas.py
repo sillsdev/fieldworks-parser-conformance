@@ -3,7 +3,14 @@ small grammars (configs) that try to make the two steps meet. `python3 formulas.
 import collections
 import itertools
 
-from steps import COOCCUR_ADJS, STEPS
+from steps import (
+    COOCCUR_ADJS,
+    FEATURE_MATCH_TYPES,
+    FEATURE_MORPH_GATES,
+    FEATURE_PHON_GATES,
+    STEPS,
+    TEMPLATE_MODES,
+)
 
 PLACES = ["same", "inside", "beside", "overlap"]
 # one rule, two subrules (LoadRewriteRule: one StrucDesc shared by every RightHandSide)
@@ -20,7 +27,8 @@ def inserts(letter):
 
 
 def states():
-    return [(letter, d) for letter, s in STEPS.items() if s["kind"] not in ("stem", "cooccur") for d in s["dirs"]]
+    return [(letter, d) for letter, s in STEPS.items()
+            if s["kind"] not in ("stem", "cooccur", "template", "feature") for d in s["dirs"]]
 
 
 def is_morph(letter):
@@ -167,6 +175,25 @@ def formulas():
                 place = f"{level}:{adj}"
                 out.append(dict(id=f"O- {letter}{d} @{place}", first="O", first_dir="-", second=letter, second_dir=d,
                                 group="cooccur", place=place, unit=("O", "-", letter, d, "cooccur"),
+                                not_writable=None, verdict=None))
+    # an affix template slot meets each step (skip J, won't fix) by final/nonfinal and required/optional
+    for letter, d in states():
+        if letter == "J":
+            continue
+        for mode in TEMPLATE_MODES:
+            out.append(dict(id=f"T- {letter}{d} @{mode}", first="T", first_dir="-", second=letter, second_dir=d,
+                            group="template", place=mode, unit=("T", "-", letter, d, "template"),
+                            not_writable=None, verdict=None))
+    # an MPR/exception feature gate meets each step (skip J, won't fix) by matchType and FieldWorks-writable gate
+    for letter, d in states():
+        if letter == "J":
+            continue
+        gates = FEATURE_PHON_GATES if STEPS[letter]["kind"] == "rewrite" else FEATURE_MORPH_GATES
+        for match_type in FEATURE_MATCH_TYPES:
+            for gate in gates:
+                place = f"{match_type}:{gate}"
+                out.append(dict(id=f"F- {letter}{d} @{place}", first="F", first_dir="-", second=letter, second_dir=d,
+                                group="feature", place=place, unit=("F", "-", letter, d, "feature"),
                                 not_writable=None, verdict=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
@@ -431,10 +458,207 @@ def cooccur_configs(unit):
     return out
 
 
+def template_configs(unit):
+    """Build configs for one (T, -, second, dir, template) unit across all four final/optional modes."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add_modes(phon, morph, roots, steps=(), follow=None):
+        for mode in TEMPLATE_MODES:
+            fin_s, opt_s = mode.split(":")
+            is_final, is_opt = fin_s == "final", opt_s == "optional"
+            tpl = dict(final=is_final, optional=is_opt, slot_rules=["M0"])
+            cfg = dict(roots=roots, phon=list(phon), morph=list(morph), rule_first=False,
+                       steps=list(steps), template=tpl)
+            key = repr(cfg)
+            if key not in seen:
+                seen.add(key)
+                out.append(cfg)
+            # For non-final templates, also include a following POS-changing plain rule so feeding is tested alongside blocking
+            if not is_final and follow is not None:
+                tpl2 = dict(tpl, follow_pos="n")
+                cfg2 = dict(roots=roots, phon=list(phon), morph=list(morph) + [follow], rule_first=False,
+                            steps=list(steps) + [follow[0]], template=tpl2)
+                key2 = repr(cfg2)
+                if key2 not in seen:
+                    seen.add(key2)
+                    out.append(cfg2)
+
+    r4 = ["a", "b", "ab", "ba"]
+    if b == "D":
+        add_modes([rewrite("P1", db, "D", "a", None)], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "D", "a", None, None, "b")], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "D", "a", None)], [("M0", "pre:a")], r4, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "I":
+        add_modes([rewrite("P1", db, "I", "c", None, "a", "b")], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "I", "c", None, "a", "b")], [("M0", "pre:a")], r4, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "C":
+        add_modes([rewrite("P1", db, "C", "a", "d")], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "C", "a", "c", None, "b")], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "C", "b", "d")], [("M0", "pre:a")], r4, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "E":
+        add_modes([rewrite("P1", db, "E", "a", "dd")], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "E", "b", "db")], [("M0", "pre:a")], r4, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "M":
+        rm = ["a", "b", "aa", "ab", "ba"]
+        add_modes([rewrite("P1", db, "M", "aa", "d")], [("M0", "suf:b")], rm, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([rewrite("P1", db, "M", "ab", "d")], [("M0", "suf:b")], rm, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "S":
+        add_modes([swap("P1", db, ("a", "b"))], [("M0", "suf:b")], r4, ["M0", "P1"], ("M2", "suf:c"))
+        add_modes([swap("P1", db, ("a", "b"))], [("M0", "pre:a")], r4, ["M0", "P1"], ("M2", "suf:c"))
+    elif b == "A":
+        ra = ["a", "b"]
+        add_modes([], [("M0", "suf:b"), ("M1", "suf:a")], ra, ["M0", "M1"], ("M2", "suf:c"))
+        add_modes([], [("M0", "pre:a"), ("M1", "pre:b")], ra, ["M0", "M1"], ("M2", "suf:c"))
+    elif b == "X":
+        rx = ["ab", "ba"]
+        add_modes([], [("M0", "suf:b"), ("M1", "inf:c")], rx, ["M0", "M1"], ("M2", "suf:c"))
+        add_modes([], [("M0", "pre:a"), ("M1", "inf:c")], rx, ["M0", "M1"], ("M2", "suf:c"))
+    elif b == "R":
+        rr = ["a", "ab"]
+        for shape in STEPS["R"]["shapes"]:
+            add_modes([], [("M0", "suf:b"), ("M1", shape)], rr, ["M0", "M1"], ("M2", "suf:c"))
+        add_modes([], [("M0", "pre:a"), ("M1", "red:full")], rr, ["M0", "M1"], ("M2", "suf:c"))
+    elif b == "K":
+        rk = ["a", "b"]
+        for shape in STEPS["K"]["shapes"]:
+            add_modes([], [("M0", "suf:b"), ("M1", shape)], rk, ["M0", "M1"], ("M2", "suf:c"))
+            add_modes([], [("M0", "pre:a"), ("M1", shape)], rk, ["M0", "M1"], ("M2", "suf:c"))
+    return out
+
+
+def feature_configs(unit):
+    """Build FieldWorks-writable MPR/exception feature configs for one (F, -, second, dir, feature) unit."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add(phon, morph, roots, steps, gate, feat_cfg):
+        cfg = dict(roots=roots, phon=list(phon), morph=list(morph), rule_first=False,
+                   steps=list(steps), feature=feat_cfg, gate=gate)
+        key = repr(cfg)
+        if key not in seen:
+            seen.add(key)
+            out.append(cfg)
+
+    def make_feat(match_type, features=("f1", "f2"), root_features=None, morph_out=None,
+                  morph_req=None, comp_head_prod=None, comp_nonhead_prod=None):
+        return dict(
+            features=list(features),
+            match_type=match_type,
+            group_name="exceptionFeatures" if match_type == "all" else "inflClasses",
+            root_features=dict(root_features or {}),
+            morph_out=dict(morph_out or {}),
+            morph_req=dict(morph_req or {}),
+            comp_head_prod=list(comp_head_prod) if comp_head_prod else None,
+            comp_nonhead_prod=list(comp_nonhead_prod) if comp_nonhead_prod else None,
+        )
+
+    def phon_rule(t, o=None, l=None, r=None, req_mpr=None, excl_mpr=None):
+        pr = rewrite("P1", db, b, t, o, l, r)
+        if req_mpr:
+            pr["req_mpr"] = list(req_mpr)
+        if excl_mpr:
+            pr["excl_mpr"] = list(excl_mpr)
+        return pr
+
+    r4 = ["a", "b", "ab", "ba", "aba"]
+    # For matchType="all" (exceptionFeatures), root "ab" carries both f1 and f2 so a-targeted and ab-targeted rules fire.
+    # For matchType="any" (inflClasses), ADR 0004 allows at most one inflection class feature per LexicalEntry.
+    rf_by_mt = {
+        "all": {"a": ["f1"], "ab": ["f1", "f2"], "ba": ["f2"], "b": [], "aba": []},
+        "any": {"a": ["f1"], "ab": ["f2"], "ba": [], "b": [], "aba": []},
+    }
+    if STEPS[b]["kind"] == "rewrite":
+        specs = {
+            "D": ("a", None, None, None),
+            "I": ("c", None, "a", "b"),
+            "C": ("a", "d", None, None),
+            "E": ("a", "dd", None, None),
+            "M": ("ab", "d", None, None),
+        }
+        t, o, l, r = specs[b]
+        roots = ["a", "b", "aa", "ab", "ba", "aba"] if b == "M" else r4
+        for mt in FEATURE_MATCH_TYPES:
+            rf = dict(rf_by_mt[mt])
+            if b == "M":
+                rf["aa"] = ["f1", "f2"] if mt == "all" else ["f1"]
+            # phon_req: root-borne features AND affix-borne MorphologicalOutput MPRFeatures
+            add([phon_rule(t, o, l, r, req_mpr=["f1", "f2"])], [("M0", "suf:b")], roots, ["M0", "P1"],
+                "phon_req", make_feat(mt, root_features=rf))
+            add([phon_rule(t, o, l, r, req_mpr=["f1"])], [("M0", "suf:b")], roots, ["M0", "P1"],
+                "phon_req", make_feat(mt, features=("f1",), morph_out={"M0": ["f1"]}))
+            # phon_excl: root-borne features AND affix-borne MorphologicalOutput MPRFeatures
+            add([phon_rule(t, o, l, r, excl_mpr=["f1", "f2"])], [("M0", "suf:b")], roots, ["M0", "P1"],
+                "phon_excl", make_feat(mt, root_features=rf))
+            add([phon_rule(t, o, l, r, excl_mpr=["f1"])], [("M0", "suf:b")], roots, ["M0", "P1"],
+                "phon_excl", make_feat(mt, features=("f1",), morph_out={"M0": ["f1"]}))
+            # morph_req: root-borne features gating M0 requiredMPRFeatures
+            add([phon_rule(t, o, l, r)], [("M0", "suf:b")], roots, ["M0", "P1"],
+                "morph_req", make_feat(mt, root_features=rf, morph_req={"M0": ["f1", "f2"]}))
+            add([phon_rule(t, o, l, r)], [("M0", "pre:a")], roots, ["M0", "P1"],
+                "morph_req", make_feat(mt, features=("f1",), root_features={"a": ["f1"], "ab": ["f1"]}, morph_req={"M0": ["f1"]}))
+    elif b == "S":
+        for mt in FEATURE_MATCH_TYPES:
+            add([swap("P1", db, ("a", "b"))], [("M0", "suf:b")], r4, ["M0", "P1"],
+                "morph_req", make_feat(mt, root_features=rf_by_mt[mt], morph_req={"M0": ["f1", "f2"]}))
+            add([swap("P1", db, ("a", "b"))], [("M0", "pre:a")], r4, ["M0", "P1"],
+                "morph_req", make_feat(mt, features=("f1",), root_features={"a": ["f1"], "ab": ["f1"]}, morph_req={"M0": ["f1"]}))
+    elif b == "A":
+        ra = ["a", "b", "c"]
+        rf_a = {"all": {"a": ["f1", "f2"], "b": ["f1"], "c": ["f2"]},
+                "any": {"a": ["f1"], "b": ["f2"], "c": []}}
+        for mt in FEATURE_MATCH_TYPES:
+            add([], [("M0", "suf:b"), ("M1", "suf:a")], ra, ["M0", "M1"],
+                "morph_req", make_feat(mt, root_features=rf_a[mt], morph_req={"M1": ["f1", "f2"]}))
+            add([], [("M0", "pre:a"), ("M1", "suf:b")], ra, ["M0", "M1"],
+                "morph_req", make_feat(mt, root_features={"a": ["f2"], "c": []}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
+    elif b == "X":
+        rx = ["ab", "ba", "bc"]
+        rf_x = {"all": {"ab": ["f1", "f2"], "ba": ["f1"], "bc": ["f2"]},
+                "any": {"ab": ["f1"], "ba": ["f2"], "bc": []}}
+        for mt in FEATURE_MATCH_TYPES:
+            add([], [("M0", "suf:b"), ("M1", "inf:c")], rx, ["M0", "M1"],
+                "morph_req", make_feat(mt, root_features=rf_x[mt], morph_req={"M1": ["f1", "f2"]}))
+            add([], [("M0", "pre:a"), ("M1", "inf:c")], rx, ["M0", "M1"],
+                "morph_req", make_feat(mt, root_features={"ab": ["f2"]}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
+    elif b == "R":
+        rr = ["a", "ab", "ba"]
+        rf_r = {"all": {"a": ["f1"], "ab": ["f1", "f2"], "ba": ["f2"]},
+                "any": {"a": ["f1"], "ab": ["f2"], "ba": []}}
+        for mt in FEATURE_MATCH_TYPES:
+            for shape in STEPS["R"]["shapes"]:
+                add([], [("M0", "suf:b"), ("M1", shape)], rr, ["M0", "M1"],
+                    "morph_req", make_feat(mt, root_features=rf_r[mt], morph_req={"M1": ["f1", "f2"]}))
+            add([], [("M0", "pre:a"), ("M1", "red:full")], rr, ["M0", "M1"],
+                "morph_req", make_feat(mt, root_features={"a": ["f2"]}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
+    elif b == "K":
+        rk = ["a", "b", "c"]
+        rf_k = {"all": {"a": ["f1"], "b": ["f1", "f2"], "c": ["f2"]},
+                "any": {"a": ["f1"], "b": ["f2"], "c": []}}
+        for shape in STEPS["K"]["shapes"]:
+            # FieldWorks writes headProdRestrictionsMprFeatures / nonHeadProdRestrictionsMprFeatures for production restrictions (matchType="all").
+            add([], [("M1", shape)], rk, ["M1"],
+                "morph_req", make_feat("all", root_features=rf_k["all"], comp_head_prod=["f1", "f2"]))
+            add([], [("M1", shape)], rk, ["M1"],
+                "morph_req", make_feat("all", root_features=rf_k["all"], comp_nonhead_prod=["f1", "f2"]))
+            add([], [("M0", "suf:b"), ("M1", shape)], ["a", "b"], ["M0", "M1"],
+                "morph_req", make_feat("all", features=("f1",), root_features={"a": []}, morph_out={"M0": ["f1"]}, comp_head_prod=["f1"]))
+            # For inflClasses (matchType="any"), gate derivational M0 feeding compound M1 (at most one class per entry).
+            add([], [("M0", "suf:b"), ("M1", shape)], rk, ["M0", "M1"],
+                "morph_req", make_feat("any", root_features=rf_k["any"], morph_req={"M0": ["f1", "f2"]}))
+            add([], [("M0", "pre:a"), ("M1", shape)], rk, ["M0", "M1"],
+                "morph_req", make_feat("any", features=("f1",), root_features={"a": ["f1"], "b": []}, morph_req={"M0": ["f1"]}))
+    return out
+
+
 def configs(unit):
     a, da, b, db, group = unit
     if group == "cooccur":
         return cooccur_configs(unit)
+    if group == "template":
+        return template_configs(unit)
+    if group == "feature":
+        return feature_configs(unit)
     sa, sb = STEPS[a], STEPS[b]
     out, seen = [], set()
 

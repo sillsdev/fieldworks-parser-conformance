@@ -65,7 +65,11 @@ void Run(string path, bool generateOnly, Dictionary<string, object> generated, D
     var gen = new Morpher(tracer, lang, 1) { MaxStemCount = 3 };
     var synth = (IRule<Word, ShapeNode>)synthField.GetValue(gen);
     var roots = lang.Strata.SelectMany(s => s.Entries).ToList();
-    var rules = lang.Strata.SelectMany(s => s.MorphologicalRules).ToList();
+    var rules = lang.Strata.SelectMany(s =>
+            s.MorphologicalRules.Concat(
+                s.AffixTemplates.SelectMany(t => t.Slots).SelectMany(sl => sl.Rules)))
+        .Distinct()
+        .ToList();
     var affixes = rules.Where(r => r is not CompoundingRule).ToList();
     var compounds = rules.OfType<CompoundingRule>().ToList();
 

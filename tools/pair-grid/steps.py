@@ -43,9 +43,19 @@ STEPS = {
     # not applied to a word: a morpheme or allomorph co-occurrence prohibition restricts co-occurring forms
     "O": dict(name="co-occurrence", kind="cooccur", dirs="-", gap=False, parts=False,
               loader="HCLoader.LoadMorphemeCoOccurrenceRules / LoadAllomorphCoOccurrenceRules"),
+    # not applied to a word: an affix template slot constrains whether M0 is required/optional in a final/non-final template
+    "T": dict(name="template", kind="template", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadAffixTemplate"),
+    # not applied to a word: an MPR/exception feature gates a phonological or morphological rule
+    "F": dict(name="exception feature", kind="feature", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadMprFeature (requiredMPRFeatures / excludedMPRFeatures)"),
 }
 
 COOCCUR_ADJS = ("adjacentToLeft", "adjacentToRight", "somewhereToLeft", "somewhereToRight", "anywhere")
+TEMPLATE_MODES = ("final:required", "final:optional", "nonfinal:required", "nonfinal:optional")
+FEATURE_MATCH_TYPES = ("all", "any")
+FEATURE_PHON_GATES = ("phon_req", "phon_excl", "morph_req")
+FEATURE_MORPH_GATES = ("morph_req",)
 
 DIR_XML = {"L": "leftToRightIterative", "R": "rightToLeftIterative", "M": "simultaneous"}
 
@@ -64,8 +74,8 @@ def _env(side, value):
     return f"<{tag}><PhoneticTemplate><PhoneticSequence>{_seg(value)}</PhoneticSequence></PhoneticTemplate></{tag}>"
 
 
-def rule_xml(rule):
-    """A phonological rule: rewrite {name, dir, lhs, subs:[(rhs, left, right)]} or metathesis {name, dir, pair}."""
+def rule_xml(rule, bare=False):
+    """A phonological rule: rewrite {name, dir, lhs, subs:[(rhs, left, right)], req_mpr?, excl_mpr?} or metathesis {name, dir, pair}."""
     name, direction = rule["name"], DIR_XML[rule["dir"]]
     if rule["kind"] == "metathesis":
         x, y = rule["pair"]
@@ -73,10 +83,16 @@ def rule_xml(rule):
                 f"<Name>{name}</Name><StructuralDescription><PhoneticTemplate><PhoneticSequence>"
                 f'{_seg(x, name + "_0")}{_seg(y, name + "_1")}</PhoneticSequence></PhoneticTemplate></StructuralDescription></MetathesisRule>')
     lhs = "".join(_seg(c) for c in rule["lhs"])
+    mpr_attr = ""
+    if not bare:
+        if rule.get("req_mpr"):
+            mpr_attr += f' requiredMPRFeatures="{" ".join(rule["req_mpr"])}"'
+        if rule.get("excl_mpr"):
+            mpr_attr += f' excludedMPRFeatures="{" ".join(rule["excl_mpr"])}"'
     subs = ""
     for rhs, left, right in rule["subs"]:
         env = _env("L", left) + _env("R", right)
-        subs += ("<PhonologicalSubrule><PhoneticOutput><PhoneticSequence>" + "".join(_seg(c) for c in rhs)
+        subs += (f"<PhonologicalSubrule{mpr_attr}><PhoneticOutput><PhoneticSequence>" + "".join(_seg(c) for c in rhs)
                  + "</PhoneticSequence></PhoneticOutput>" + (f"<Environment>{env}</Environment>" if env else "") + "</PhonologicalSubrule>")
     return (f'<PhonologicalRule id="{name}" multipleApplicationOrder="{direction}"><Name>{name}</Name>'
             f"<PhoneticInput><PhoneticSequence>{lhs}</PhoneticSequence></PhoneticInput>"
@@ -98,17 +114,21 @@ def _ins(s):
     return f"<InsertSegments><PhoneticShape>{s}</PhoneticShape></InsertSegments>"
 
 
-def morph_xml(name, shape):
+def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False):
     """The XML of a morphological step, in the output order HCLoader writes."""
     what, arg = shape.split(":")
+    mpr = mpr or {}
+    out_mpr = f' MPRFeatures="{" ".join(mpr["out"])}"' if mpr.get("out") else ""
     if what == "cmp":
         order = [_copy(name + "n"), _ins("+"), _copy(name + "h")]
         if arg == "head":
             order.reverse()
-        return (f'<CompoundingRule id="{name}" headPartsOfSpeech="v" nonHeadPartsOfSpeech="v" outputPartOfSpeech="v"><Name>{name}</Name>'
+        h_prod = f' headProdRestrictionsMprFeatures="{" ".join(mpr["head_prod"])}"' if (not bare and mpr.get("head_prod")) else ""
+        n_prod = f' nonHeadProdRestrictionsMprFeatures="{" ".join(mpr["nonhead_prod"])}"' if (not bare and mpr.get("nonhead_prod")) else ""
+        return (f'<CompoundingRule id="{name}" headPartsOfSpeech="v" nonHeadPartsOfSpeech="v" outputPartOfSpeech="v"{h_prod}{n_prod}><Name>{name}</Name>'
                 f"<CompoundingSubrules><CompoundingSubrule><HeadMorphologicalInput>{_part(name + 'h', 1, -1)}</HeadMorphologicalInput>"
                 f"<NonHeadMorphologicalInput>{_part(name + 'n', 1, -1)}</NonHeadMorphologicalInput>"
-                f"<MorphologicalOutput>{''.join(order)}</MorphologicalOutput></CompoundingSubrule></CompoundingSubrules></CompoundingRule>")
+                f"<MorphologicalOutput{out_mpr}>{''.join(order)}</MorphologicalOutput></CompoundingSubrule></CompoundingSubrules></CompoundingRule>")
     hint = ""
     p, q = name + "p", name + "q"
     if what == "suf":
@@ -123,37 +143,68 @@ def morph_xml(name, shape):
         parts, out, hint = _part(p, 1, 1) + _part(q, 0, -1), _copy(p) + _ins("+") + _copy(p) + _copy(q), "prefix"
     else:
         parts, out, hint = _part(q, 0, -1) + _part(p, 1, 1), _copy(q) + _copy(p) + _ins("+") + _copy(p), "suffix"
-    attr = f' redupMorphType="{hint}"' if hint else ""
-    return (f'<MorphologicalRule id="{name}" requiredPartsOfSpeech="v" outputPartOfSpeech="v"><Name>{name}</Name>'
-            f'<MorphologicalSubrules><MorphologicalSubrule id="{name}s"><MorphologicalInput>{parts}</MorphologicalInput>'
+    in_req = f' requiredMPRFeatures="{" ".join(mpr["req"])}"' if (not bare and mpr.get("req")) else ""
+    attr = out_mpr + (f' redupMorphType="{hint}"' if hint else "")
+    out_pos = "" if slot_rule else ' outputPartOfSpeech="v"'
+    return (f'<MorphologicalRule id="{name}" requiredPartsOfSpeech="v"{out_pos}><Name>{name}</Name>'
+            f'<MorphologicalSubrules><MorphologicalSubrule id="{name}s"><MorphologicalInput{in_req}>{parts}</MorphologicalInput>'
             f"<MorphologicalOutput{attr}>{out}</MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules>"
             f"<MorphemeId>{name}</MorphemeId></MorphologicalRule>")
 
 
 def grammar_xml(config):
     """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
-    the root + c], cooccur?: [{level, primary, others, adj}], bare?: remove the stem names or co-occurrence rules, to
-    spell every word the forms could make}"""
+    the root + c], cooccur?: [{level, primary, others, adj}], template?: {final, optional, slot_rules, follow_pos?},
+    feature?: {features, match_type, group_name, root_features?, morph_out?, morph_req?, comp_head_prod?, comp_nonhead_prod?},
+    bare?: remove stem names, co-occurrence rules, affix template, or MPR feature gates to spell every word the forms could make}"""
+    bare = bool(config.get("bare"))
     feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
     segs = "".join(
         f'<SegmentDefinition id="c_{c}"><Representations><Representation>{c}</Representation></Representations>'
         f'<FeatureValue feature="f" symbolValues="f{v[0]}"/><FeatureValue feature="g" symbolValues="g{v[1]}"/></SegmentDefinition>'
         for c, v in feats.items())
-    morph = [morph_xml(n, s) for n, s in config["morph"]]
-    mrules = " ".join(n for n, _ in config["morph"])
+    feat_cfg = config.get("feature") or {}
+    planned_slots = set((config.get("template") or {}).get("slot_rules", ()))
+    morph = []
+    for n, s in config["morph"]:
+        mpr = dict(
+            out=feat_cfg.get("morph_out", {}).get(n),
+            req=feat_cfg.get("morph_req", {}).get(n),
+            head_prod=feat_cfg.get("comp_head_prod") if s.startswith("cmp") else None,
+            nonhead_prod=feat_cfg.get("comp_nonhead_prod") if s.startswith("cmp") else None,
+        )
+        morph.append(morph_xml(n, s, mpr=mpr if any(mpr.values()) else None, bare=bare, slot_rule=n in planned_slots))
+    tpl_cfg = None if bare else config.get("template")
+    follow_pos = (config.get("template") or {}).get("follow_pos")
+    extra_pos = f'<PartOfSpeech id="{follow_pos}"><Name>{follow_pos}</Name></PartOfSpeech>' if follow_pos else ""
+    if follow_pos:
+        morph = [m.replace('id="M2" requiredPartsOfSpeech="v" outputPartOfSpeech="v"',
+                           f'id="M2" requiredPartsOfSpeech="v" outputPartOfSpeech="{follow_pos}"') for m in morph]
+    slot_set = set(tpl_cfg["slot_rules"]) if tpl_cfg else set()
+    mrules = " ".join(n for n, _ in config["morph"] if n not in slot_set)
     phon = config["phon"]
     prules = " ".join(r["name"] for r in phon)
     stem = config.get("stem", [])
-    name = "" if config.get("bare") else ' stemName="sn"'
+    name = "" if bare else ' stemName="sn"'
 
     def forms(r):
         extra = f'<Allomorph id="s_{r}"{name}><PhoneticShape>{r}c</PhoneticShape></Allomorph>' if r in stem else ""
         return f'<Allomorph id="a_{r}"><PhoneticShape>{r}</PhoneticShape></Allomorph>{extra}'
 
+    root_feats = feat_cfg.get("root_features", {})
     entries = "".join(
-        f'<LexicalEntry id="e_{r}" partOfSpeech="v"><Allomorphs>{forms(r)}</Allomorphs>'
+        f'<LexicalEntry id="e_{r}" partOfSpeech="v"'
+        + (f' ruleFeatures="{" ".join(root_feats[r])}"' if root_feats.get(r) else "")
+        + f"><Allomorphs>{forms(r)}</Allomorphs>"
         f"<MorphemeId>r.{r}</MorphemeId></LexicalEntry>" for r in config["roots"])
-    head_features = stem_names = ""
+    head_features = mpr_features = stem_names = ""
+    if feat_cfg.get("features"):
+        fdefs = "".join(f'<MorphologicalPhonologicalRuleFeature id="{fid}">{fid}</MorphologicalPhonologicalRuleFeature>'
+                        for fid in feat_cfg["features"])
+        fgrp = (f'<MorphologicalPhonologicalRuleFeatureGroup matchType="{feat_cfg["match_type"]}" outputType="overwrite" '
+                f'features="{" ".join(feat_cfg["features"])}"><Name>{feat_cfg["group_name"]}</Name>'
+                f"</MorphologicalPhonologicalRuleFeatureGroup>")
+        mpr_features = f"<MorphologicalPhonologicalRuleFeatures>{fdefs}{fgrp}</MorphologicalPhonologicalRuleFeatures>"
     if stem:
         head_features = ('<HeadFeatures><SymbolicFeature id="case"><Name>case</Name><Symbols><Symbol id="ill">ill</Symbol>'
                          "</Symbols></SymbolicFeature></HeadFeatures>")
@@ -161,8 +212,15 @@ def grammar_xml(config):
                       '<FeatureValue feature="case" symbolValues="ill"/></AssignedHeadFeatures></Region></Regions></StemName></StemNames>')
         morph = [m.replace("<MorphemeId>M0</MorphemeId>", '<OutputHeadFeatures><FeatureValue feature="case" symbolValues="ill"/>'
                            "</OutputHeadFeatures><MorphemeId>M0</MorphemeId>") for m in morph]
+    affix_templates = ""
+    if tpl_cfg:
+        final = "true" if tpl_cfg["final"] else "false"
+        opt = "true" if tpl_cfg["optional"] else "false"
+        affix_templates = (f'<AffixTemplates><AffixTemplate final="{final}" requiredPartsOfSpeech="v"><Name>tpl</Name>'
+                           f'<Slot optional="{opt}" morphologicalRules="{" ".join(tpl_cfg["slot_rules"])}">'
+                           f"<Name>s0</Name></Slot></AffixTemplate></AffixTemplates>")
 
-    def stratum(name, mr, pr, ent, body):
+    def stratum(name, mr, pr, ent, body, tpls=""):
         attrs = 'characterDefinitionTable="t" morphologicalRuleOrder="unordered" phonologicalRuleOrder="linear"'
         if mr:
             attrs += f' morphologicalRules="{mr}"'
@@ -170,15 +228,15 @@ def grammar_xml(config):
             attrs += f' phonologicalRules="{pr}"'
         defs = f"<MorphologicalRuleDefinitions>{body}</MorphologicalRuleDefinitions>" if body else ""
         lex = f"<LexicalEntries>{ent}</LexicalEntries>" if ent else ""
-        return f"<Stratum {attrs}><Name>{name}</Name>{defs}{lex}</Stratum>"
+        return f"<Stratum {attrs}><Name>{name}</Name>{defs}{tpls}{lex}</Stratum>"
 
     if config.get("rule_first"):
-        strata = stratum("S1", "", prules, entries, "") + stratum("S2", mrules, "", "", "".join(morph))
+        strata = stratum("S1", "", prules, entries, "") + stratum("S2", mrules, "", "", "".join(morph), affix_templates)
     else:
-        strata = stratum("S1", mrules, prules, entries, "".join(morph))
-    pdefs = "".join(rule_xml(r) for r in phon)
+        strata = stratum("S1", mrules, prules, entries, "".join(morph), affix_templates)
+    pdefs = "".join(rule_xml(r, bare=bare) for r in phon)
     pdefs = f"<PhonologicalRuleDefinitions>{pdefs}</PhonologicalRuleDefinitions>" if pdefs else ""
-    cooccur = [] if config.get("bare") else config.get("cooccur", [])
+    cooccur = [] if bare else config.get("cooccur", [])
     m_co, a_co = [], []
     for rule in cooccur:
         others = " ".join(rule["others"])
@@ -193,10 +251,10 @@ def grammar_xml(config):
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">\n'
         "<HermitCrabInput><Language><Name>Pair</Name>"
-        '<PartsOfSpeech><PartOfSpeech id="v"><Name>v</Name></PartOfSpeech></PartsOfSpeech>'
+        f'<PartsOfSpeech><PartOfSpeech id="v"><Name>v</Name></PartOfSpeech>{extra_pos}</PartsOfSpeech>'
         '<PhonologicalFeatureSystem><SymbolicFeature id="f"><Name>f</Name><Symbols><Symbol id="fP">+</Symbol><Symbol id="fM">-</Symbol></Symbols></SymbolicFeature>'
         '<SymbolicFeature id="g"><Name>g</Name><Symbols><Symbol id="gP">+</Symbol><Symbol id="gM">-</Symbol></Symbols></SymbolicFeature></PhonologicalFeatureSystem>'
-        f"{head_features}{stem_names}"
+        f"{head_features}{mpr_features}{stem_names}"
         f'<CharacterDefinitionTable id="t"><Name>t</Name><SegmentDefinitions>{segs}</SegmentDefinitions>'
         '<BoundaryDefinitions><BoundaryDefinition id="bdry"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>'
         '<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>'
