@@ -224,6 +224,12 @@ def main():
             elif unit[4] == "cooccur":
                 import cooccur  # it imports this module
                 cooccur.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            elif unit[4] == "template":
+                import template  # it imports this module
+                template.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            elif unit[4] == "feature":
+                import feature  # it imports this module
+                feature.run_unit(unit, w, args.out, args.pangloss, args.replay)
             else:
                 run_unit(unit, w, args.out, args.replay)
         finally:

@@ -118,7 +118,7 @@ def main():
             out = [r for r in json.load(f) if not re.search(args.unit, r["unit"])]
     cases, todo = [], {}
     for name, u in sorted(load(args.out).items()):
-        if args.unit and not re.search(args.unit, name) or name.endswith(("_stem", "_cooccur")):  # handled outside diagnose.py
+        if args.unit and not re.search(args.unit, name) or name.endswith(("_stem", "_cooccur", "_template", "_feature")):  # handled outside diagnose.py
             continue
         for key, items in u["examples"].items():
             if not key.endswith(" !"):

@@ -18,8 +18,10 @@ import raw  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
 import cooccur  # noqa: E402
+import feature  # noqa: E402
 import stem  # noqa: E402
 import steps  # noqa: E402
+import template  # noqa: E402
 
 
 def step(rule, before, after):
@@ -746,6 +748,211 @@ class Stage5(unittest.TestCase):
             self.assertEqual(len(header), len(set(header)), header)
             self.assertIn("words (without J)", header)
             self.assertIn("words (one-sound only)", header)
+
+
+class TemplateCells(unittest.TestCase):
+    rule_unit = ("T", "-", "D", "L", "template")
+    ruled = {"surface": "b", "sig": "r.b+M0", "steps": [{"rule": "P1", "in": ["a", "+", "b"], "out": ["~a", "+", "b"], "sub": 0}]}
+
+    def run_template(self, readings, machine, pangloss, errors=(), bare_readings=None):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    is_bare = os.path.basename(path) == "bare.xml"
+                    return {"gen": bare_readings if (is_bare and bare_readings is not None) else readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, template.pangloss_parse = template.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                template.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["T-_DL_template"]
+                pg_unit = report.load(out, "pg")["T-_DL_template"]
+                os.remove(os.path.join(out, "units", "T-_DL_template.json"))
+                os.remove(os.path.join(out, "pg", "T-_DL_template.json"))
+                template.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["T-_DL_template"], m_unit)
+                self.assertEqual(report.load(out, "pg")["T-_DL_template"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            template.pangloss_parse = real
+
+    def test_counts_keep_stage1_stem_and_cooccur_intact(self):
+        self.assertNotIn("T", [l for l, _ in formulas.states()])
+        all_f = formulas.formulas()
+        all_u = formulas.units()
+        t_units = [u for u in all_u if u[4] == "template"]
+        t_formulas = [f for f in all_f if f["group"] == "template"]
+        self.assertEqual(len(t_units), 21)
+        self.assertNotIn("J", {u[2] for u in t_units})
+        self.assertEqual(len(t_formulas), 21 * 4)
+        self.assertEqual(len([f for f in all_f if f["group"] == "stem"]), 25)
+        self.assertEqual(len([f for f in all_f if f["group"] == "cooccur"]), 210)
+        self.assertEqual(len([u for u in all_u if u[4] == "cooccur"]), 21)
+        stage1_n_o = [f for f in all_f if f["group"] not in ("template", "feature")]
+        self.assertEqual(len(stage1_n_o), 2790)
+        stage1_n_o_units = [u for u in all_u if u[4] not in ("template", "feature")]
+        self.assertEqual(len(stage1_n_o_units), 677)
+
+    def test_all_template_xml_validates_against_dtd_and_bare_removes_template(self):
+        from lxml import etree
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for u in formulas.units():
+            if u[4] != "template":
+                continue
+            cfgs = formulas.configs(u)
+            self.assertTrue(cfgs, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                doc = etree.fromstring(xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
+                stratum = doc.find("Language/Strata/Stratum")
+                tpl = stratum.find("AffixTemplates/AffixTemplate")
+                self.assertIsNotNone(tpl, u)
+                slot = tpl.find("Slot")
+                self.assertEqual(slot.attrib["morphologicalRules"], "M0")
+                mrules = stratum.attrib.get("morphologicalRules", "").split()
+                self.assertNotIn("M0", mrules)
+                if not cfg["template"]["final"]:
+                    self.assertEqual(tpl.attrib["final"], "false")
+                else:
+                    self.assertEqual(tpl.attrib["final"], "true")
+                self.assertEqual(slot.attrib["optional"], "true" if cfg["template"]["optional"] else "false")
+
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
+                bare_stratum = bare_doc.find("Language/Strata/Stratum")
+                self.assertIsNone(bare_stratum.find("AffixTemplates"))
+                self.assertIn("M0", bare_stratum.attrib.get("morphologicalRules", "").split())
+
+    def test_places_and_run_unit_divergences(self):
+        cfg = dict(morph=[("M0", "suf:b"), ("M1", "suf:a")], template=dict(final=True, optional=False, slot_rules=["M0"]))
+        self.assertEqual(template.places("r.a+M0+M1", cfg, ("T", "-", "A", "-", "template"), False), ["final:required"])
+        self.assertEqual(template.places("r.a+M0", cfg, ("T", "-", "A", "-", "template"), False), [])
+        cfg_d = dict(morph=[("M0", "suf:b")], template=dict(final=False, optional=True, slot_rules=["M0"]))
+        self.assertEqual(template.places("r.a+M0", cfg_d, ("T", "-", "D", "L", "template"), True), ["nonfinal:optional"])
+        self.assertEqual(template.places("r.a+M0", cfg_d, ("T", "-", "D", "L", "template"), False), [])
+
+        # Machine misses PanGloss reading
+        m, pg = self.run_template([], {"b": []}, {"b": {"r.b+M0"}}, bare_readings=[self.ruled])
+        self.assertGreater(sum(m["failed"].values()), 0)
+        self.assertEqual(pg["failed"], {})
+        # PanGloss misses Machine reading
+        m, pg = self.run_template([], {"b": ["r.b+M0"]}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(sum(pg["failed"].values()), 0)
+        # Mutual block of bare-only reading passes
+        m, pg = self.run_template([], {"b": []}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        formula = next(f for f in formulas.formulas() if f["id"] == "T- DL @final:required")
+        self.assertEqual(report.cell(formula, {"T-_DL_template": m}, {})["status"], "passed")
+        # Unfinished PanGloss word blocks pass
+        m, _ = self.run_template([self.ruled], {"b": ["r.b+M0"]}, {"b": None})
+        self.assertEqual(report.cell(formula, {"T-_DL_template": m}, {})["status"], "crashed or not run")
+
+
+class FeatureCells(unittest.TestCase):
+    rule_unit = ("F", "-", "D", "L", "feature")
+    ruled = {"surface": "b", "sig": "r.a+M0", "steps": [{"rule": "P1", "in": ["a", "+", "b"], "out": ["~a", "+", "b"], "sub": 0}]}
+
+    def run_feature(self, readings, machine, pangloss, errors=(), bare_readings=None):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    is_bare = os.path.basename(path) == "bare.xml"
+                    return {"gen": bare_readings if (is_bare and bare_readings is not None) else readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, feature.pangloss_parse = feature.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                feature.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["F-_DL_feature"]
+                pg_unit = report.load(out, "pg")["F-_DL_feature"]
+                os.remove(os.path.join(out, "units", "F-_DL_feature.json"))
+                os.remove(os.path.join(out, "pg", "F-_DL_feature.json"))
+                feature.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["F-_DL_feature"], m_unit)
+                self.assertEqual(report.load(out, "pg")["F-_DL_feature"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            feature.pangloss_parse = real
+
+    def test_feature_counts_and_exclusions(self):
+        self.assertNotIn("F", [l for l, _ in formulas.states()])
+        f_units = [u for u in formulas.units() if u[4] == "feature"]
+        f_formulas = [f for f in formulas.formulas() if f["group"] == "feature"]
+        self.assertEqual(len(f_units), 21)
+        self.assertNotIn("J", {u[2] for u in f_units})
+        self.assertEqual(len(f_formulas), 15 * 6 + 6 * 2)  # 102
+
+    def test_all_feature_xml_validates_dtd_and_adr0004(self):
+        from lxml import etree
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for u in formulas.units():
+            if u[4] != "feature":
+                continue
+            cfgs = formulas.configs(u)
+            self.assertTrue(cfgs, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                doc = etree.fromstring(xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
+                # ADR 0004: FieldWorks cannot write excludedMPRFeatures on MorphologicalRule / CompoundingRule inputs
+                for tag in ("MorphologicalInput", "HeadMorphologicalInput", "NonHeadMorphologicalInput"):
+                    for el in doc.iter(tag):
+                        self.assertNotIn("excludedMPRFeatures", el.attrib, (u, tag))
+                # Ensure the real grammar actually carries at least one MPR gate
+                has_gate = any(
+                    "requiredMPRFeatures" in el.attrib or "excludedMPRFeatures" in el.attrib
+                    for el in doc.iter()
+                )
+                self.assertTrue(has_gate, (u, cfg))
+                # Bare grammar removes all gating attributes while validating DTD
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
+                for el in bare_doc.iter():
+                    self.assertNotIn("requiredMPRFeatures", el.attrib, (u, el.tag))
+                    self.assertNotIn("excludedMPRFeatures", el.attrib, (u, el.tag))
+
+    def test_places_and_run_unit_divergences(self):
+        cfg_k = dict(morph=[("M1", "cmp:head")], feature=dict(match_type="any"), gate="morph_req")
+        self.assertEqual(feature.places("r.a+r.b", cfg_k, ("F", "-", "K", "-", "feature"), False), ["any:morph_req"])
+        self.assertEqual(feature.places("r.a", cfg_k, ("F", "-", "K", "-", "feature"), False), [])
+        cfg_d = dict(morph=[("M0", "suf:b")], feature=dict(match_type="all"), gate="phon_excl")
+        self.assertEqual(feature.places("r.a+M0", cfg_d, ("F", "-", "D", "L", "feature"), True), ["all:phon_excl"])
+        self.assertEqual(feature.places("r.a+M0", cfg_d, ("F", "-", "D", "L", "feature"), False), [])
+
+        m, pg = self.run_feature([], {"b": []}, {"b": {"r.a+M0"}}, bare_readings=[self.ruled])
+        self.assertGreater(sum(m["failed"].values()), 0)
+        self.assertEqual(pg["failed"], {})
+        m, pg = self.run_feature([], {"b": ["r.a+M0"]}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(sum(pg["failed"].values()), 0)
+        m, pg = self.run_feature([], {"b": []}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        formula = next(f for f in formulas.formulas() if f["id"] == "F- DL @all:phon_req")
+        self.assertEqual(report.cell(formula, {"F-_DL_feature": m}, {})["status"], "passed")
+        m, _ = self.run_feature([self.ruled], {"b": ["r.a+M0"]}, {"b": None})
+        self.assertEqual(report.cell(formula, {"F-_DL_feature": m}, {})["status"], "crashed or not run")
 
 
 if __name__ == "__main__":
