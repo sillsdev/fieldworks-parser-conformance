@@ -123,8 +123,9 @@ def main():
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
     os.makedirs(os.path.join(args.out, "pg"), exist_ok=True)
-    # stem-name, co-occurrence, template, and feature units need both engines at once, through run.py
-    todo = [u for u in units() if u[4] not in ("stem", "cooccur", "template", "feature") and re.search(args.unit, unit_name(u))]
+    # stem-name, co-occurrence, template, feature, truncate, and stratum units need both engines at once, through run.py
+    todo = [u for u in units() if u[4] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum")
+            and re.search(args.unit, unit_name(u))]
     workers = queue.Queue()
     for _ in range(args.jobs):
         workers.put(Worker(args.worker))
