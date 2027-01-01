@@ -3,7 +3,7 @@ small grammars (configs) that try to make the two steps meet. `python3 formulas.
 import collections
 import itertools
 
-from steps import STEPS
+from steps import COOCCUR_ADJS, STEPS
 
 PLACES = ["same", "inside", "beside", "overlap"]
 # one rule, two subrules (LoadRewriteRule: one StrucDesc shared by every RightHandSide)
@@ -20,7 +20,7 @@ def inserts(letter):
 
 
 def states():
-    return [(letter, d) for letter, s in STEPS.items() if s["kind"] != "stem" for d in s["dirs"]]
+    return [(letter, d) for letter, s in STEPS.items() if s["kind"] not in ("stem", "cooccur") for d in s["dirs"]]
 
 
 def is_morph(letter):
@@ -158,6 +158,16 @@ def formulas():
         for place in ("head", "nonhead") if letter == "K" else ("on",):
             out.append(dict(id=f"N- {letter}{d} @{place}", first="N", first_dir="-", second=letter, second_dir=d,
                             group="stem", place=place, unit=("N", "-", letter, d, "stem"), not_writable=None, verdict=None))
+    # an ad hoc co-occurrence prohibition meets each step (skip J, won't fix) by rule level and adjacency
+    for letter, d in states():
+        if letter == "J":
+            continue
+        for level in ("morpheme", "allomorph"):
+            for adj in COOCCUR_ADJS:
+                place = f"{level}:{adj}"
+                out.append(dict(id=f"O- {letter}{d} @{place}", first="O", first_dir="-", second=letter, second_dir=d,
+                                group="cooccur", place=place, unit=("O", "-", letter, d, "cooccur"),
+                                not_writable=None, verdict=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
         ("S", "*", "*", "not writable: a metathesis rule has no simultaneous direction (LoadMetathesisRule maps it to left to right)"),
@@ -333,8 +343,98 @@ def rule_vs_morph(letter, shape_count):
     return [(t, o, l, r) for t in "ab" for o in (["d"] if letter != "C" else ["d", "b" if t == "a" else "a"]) for l, r in envs]
 
 
+def co_id(level, spec):
+    """Map ("root", r) or ("affix", name) to the MorphemeCoOccurrenceRule or AllomorphCoOccurrenceRule XML id."""
+    kind, name = spec
+    if kind == "root":
+        return ("e_" if level == "morpheme" else "a_") + name
+    return name if level == "morpheme" else name + "s"
+
+
+def cooccur_configs(unit):
+    """Build configs for one (O, -, second, dir, cooccur) unit across both levels and all five adjacencies."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add_all(phon, morph, roots, targets, steps=()):
+        for primary, other in targets:
+            for level in ("morpheme", "allomorph"):
+                for adj in COOCCUR_ADJS:
+                    rule = dict(level=level, primary=co_id(level, primary), others=[co_id(level, other)], adj=adj)
+                    cfg = dict(roots=roots, phon=list(phon), morph=list(morph), rule_first=False,
+                               steps=list(steps), cooccur=[rule])
+                    key = repr(cfg)
+                    if key not in seen:
+                        seen.add(key)
+                        out.append(cfg)
+
+    r4 = ["a", "b", "ab", "ba"]
+    if b == "D":
+        # deletes entire suffix M0, deletes entire root a, deletes prefix M0, deletes intervening affix M1, boundary del
+        add_all([rewrite("P1", db, "D", "a", None)], [("M0", "suf:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "D", "a", None)], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "D", "a", None)], [("M0", "pre:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "D", "a", None)], [("M0", "suf:b"), ("M1", "suf:a")], ["b", "ab"],
+                [(("root", "b"), ("affix", "M0"))], ["M0", "M1", "P1"])
+        add_all([rewrite("P1", db, "D", "a", None, None, "b")], [("M0", "suf:b")], r4,
+                [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "I":
+        add_all([rewrite("P1", db, "I", "c", None, "a", "b")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "I", "c", None, "a", "b")], [("M0", "pre:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "I", "a", None, "b", "b")], [("M0", "suf:b")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "C":
+        add_all([rewrite("P1", db, "C", "a", "d")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "C", "b", "d")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "C", "a", "b")], [("M0", "pre:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "C", "a", "c", None, "b")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "E":
+        add_all([rewrite("P1", db, "E", "a", "dd")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "E", "b", "dd")], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "E", "a", "db")], [("M0", "pre:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "M":
+        rm = ["a", "b", "aa", "ab", "ba"]
+        add_all([rewrite("P1", db, "M", "aa", "d")], [("M0", "suf:b")], rm, [(("root", "aa"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "M", "ab", "d")], [("M0", "suf:b")], rm, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([rewrite("P1", db, "M", "ab", "d")], [("M0", "pre:a")], rm, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "S":
+        add_all([swap("P1", db, ("a", "b"))], [("M0", "suf:b")], r4, [(("root", "a"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([swap("P1", db, ("a", "b"))], [("M0", "pre:a")], r4, [(("root", "b"), ("affix", "M0"))], ["M0", "P1"])
+        add_all([swap("P1", db, ("b", "c"))], [("M0", "suf:c")], ["b", "ab", "bc"], [(("root", "ab"), ("affix", "M0"))], ["M0", "P1"])
+    elif b == "A":
+        ra = ["a", "b"]
+        add_all([], [("M0", "suf:b"), ("M1", "suf:a")], ra,
+                [(("root", "a"), ("affix", "M0")), (("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+        add_all([], [("M0", "pre:a"), ("M1", "pre:b")], ra,
+                [(("root", "b"), ("affix", "M0")), (("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+        add_all([], [("M0", "suf:b"), ("M1", "pre:b")], ra, [(("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+    elif b == "X":
+        rx = ["ab", "ba"]
+        add_all([], [("M0", "suf:b"), ("M1", "inf:c")], rx,
+                [(("affix", "M1"), ("root", "ab")), (("root", "ab"), ("affix", "M1")),
+                 (("root", "ab"), ("affix", "M0")), (("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+        add_all([], [("M0", "pre:a"), ("M1", "inf:c")], rx,
+                [(("root", "ab"), ("affix", "M0")), (("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+    elif b == "R":
+        rr = ["a", "ab"]
+        for shape in STEPS["R"]["shapes"]:
+            add_all([], [("M0", "suf:b"), ("M1", shape)], rr, [(("root", "ab"), ("affix", "M1"))], ["M0", "M1"])
+        add_all([], [("M0", "suf:b"), ("M1", "red:full")], rr,
+                [(("root", "ab"), ("affix", "M0")), (("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+        add_all([], [("M0", "pre:a"), ("M1", "red:full")], rr, [(("root", "ab"), ("affix", "M0"))], ["M0", "M1"])
+        add_all([], [("M0", "pre:a"), ("M1", "red:first")], rr, [(("affix", "M0"), ("affix", "M1"))], ["M0", "M1"])
+    elif b == "K":
+        rk = ["a", "b"]
+        for shape in STEPS["K"]["shapes"]:
+            add_all([], [("M1", shape)], rk, [(("root", "a"), ("root", "b"))], ["M1"])
+            for m0 in ("suf:c", "pre:c"):
+                add_all([], [("M0", m0), ("M1", shape)], rk, [(("root", "a"), ("affix", "M0"))], ["M0", "M1"])
+    return out
+
+
 def configs(unit):
     a, da, b, db, group = unit
+    if group == "cooccur":
+        return cooccur_configs(unit)
     sa, sb = STEPS[a], STEPS[b]
     out, seen = [], set()
 

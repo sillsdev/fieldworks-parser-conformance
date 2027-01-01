@@ -40,7 +40,12 @@ STEPS = {
     # not applied to a word: some roots get a second form under a stem name, and an affix M0 assigns its region
     "N": dict(name="stem name", kind="stem", dirs="-", gap=False, parts=False,
               loader="HCLoader.LoadRootAllomorph (StemNameRA) and the stem name loop (m_stemNames)"),
+    # not applied to a word: a morpheme or allomorph co-occurrence prohibition restricts co-occurring forms
+    "O": dict(name="co-occurrence", kind="cooccur", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadMorphemeCoOccurrenceRules / LoadAllomorphCoOccurrenceRules"),
 }
+
+COOCCUR_ADJS = ("adjacentToLeft", "adjacentToRight", "somewhereToLeft", "somewhereToRight", "anywhere")
 
 DIR_XML = {"L": "leftToRightIterative", "R": "rightToLeftIterative", "M": "simultaneous"}
 
@@ -127,7 +132,8 @@ def morph_xml(name, shape):
 
 def grammar_xml(config):
     """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
-    the root + c], bare?: the same forms without their stem name, to spell every word the forms could make}"""
+    the root + c], cooccur?: [{level, primary, others, adj}], bare?: remove the stem names or co-occurrence rules, to
+    spell every word the forms could make}"""
     feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
     segs = "".join(
         f'<SegmentDefinition id="c_{c}"><Representations><Representation>{c}</Representation></Representations>'
@@ -172,6 +178,18 @@ def grammar_xml(config):
         strata = stratum("S1", mrules, prules, entries, "".join(morph))
     pdefs = "".join(rule_xml(r) for r in phon)
     pdefs = f"<PhonologicalRuleDefinitions>{pdefs}</PhonologicalRuleDefinitions>" if pdefs else ""
+    cooccur = [] if config.get("bare") else config.get("cooccur", [])
+    m_co, a_co = [], []
+    for rule in cooccur:
+        others = " ".join(rule["others"])
+        if rule["level"] == "morpheme":
+            m_co.append(f'<MorphemeCoOccurrenceRule isActive="yes" type="exclude" primaryMorpheme="{rule["primary"]}" '
+                        f'otherMorphemes="{others}" adjacency="{rule["adj"]}"/>')
+        else:
+            a_co.append(f'<AllomorphCoOccurrenceRule isActive="yes" type="exclude" primaryAllomorph="{rule["primary"]}" '
+                        f'otherAllomorphs="{others}" adjacency="{rule["adj"]}"/>')
+    co_xml = ((f"<MorphemeCoOccurrenceRules>{''.join(m_co)}</MorphemeCoOccurrenceRules>" if m_co else "")
+              + (f"<AllomorphCoOccurrenceRules>{''.join(a_co)}</AllomorphCoOccurrenceRules>" if a_co else ""))
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE HermitCrabInput SYSTEM "HermitCrabInput.dtd">\n'
         "<HermitCrabInput><Language><Name>Pair</Name>"
@@ -182,4 +200,4 @@ def grammar_xml(config):
         f'<CharacterDefinitionTable id="t"><Name>t</Name><SegmentDefinitions>{segs}</SegmentDefinitions>'
         '<BoundaryDefinitions><BoundaryDefinition id="bdry"><Representations><Representation>+</Representation></Representations></BoundaryDefinition></BoundaryDefinitions></CharacterDefinitionTable>'
         '<NaturalClasses><FeatureNaturalClass id="ncAny"><Name>Any</Name></FeatureNaturalClass></NaturalClasses>'
-        f"{pdefs}<Strata>{strata}</Strata></Language></HermitCrabInput>\n")
+        f"{pdefs}<Strata>{strata}</Strata>{co_xml}</Language></HermitCrabInput>\n")

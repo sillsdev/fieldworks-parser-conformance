@@ -204,7 +204,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--pangloss", help="needed for the stem-name units (stem.py)")
+    p.add_argument("--pangloss", help="needed for the stem-name and co-occurrence units (stem.py, cooccur.py)")
     p.add_argument("--unit", default="")
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
@@ -218,11 +218,14 @@ def main():
     def one(unit):
         w = workers.get()
         try:
-            if unit[4] != "stem":
-                run_unit(unit, w, args.out, args.replay)
-            else:
+            if unit[4] == "stem":
                 import stem  # it imports this module
                 stem.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            elif unit[4] == "cooccur":
+                import cooccur  # it imports this module
+                cooccur.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            else:
+                run_unit(unit, w, args.out, args.replay)
         finally:
             workers.put(w)
         print(unit_name(unit), flush=True)
