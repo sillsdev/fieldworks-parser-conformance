@@ -28,7 +28,7 @@ Each behaviour label tested in the conformance suite has an example word, known 
 | Boundary markers (CharacterDefinitionTable) | [`nmo`](features.md#can-a-sound-change-only-where-two-parts-join) |  |
 | MorphemeCoOccurrenceRule / AllomorphCoOccurrenceRule | [`kantay`](features.md#can-one-form-of-a-stem-refuse-a-certain-suffix) | [#752](https://github.com/sillsdev/machine/issues/752) |
 | MPR features / groups | [`patoluka`](features.md#can-an-affix-vary-with-inflection-class) |  |
-| Guesser / LexicalGuess | [`takuvuq`](features.md#can-it-guess-a-root-not-in-the-dictionary) |  |
+| Guesser / LexicalGuess | [`takuvuq`](features.md#can-it-guess-a-root-not-in-the-dictionary) | [#754](https://github.com/sillsdev/machine/issues/754) |
 | Disjunctive allomorphs / free-fluctuation | [`walaknkisi`](features.md#can-two-forms-be-used-interchangeably) | [#630](https://github.com/sillsdev/machine/issues/630) · [#748](https://github.com/sillsdev/machine/issues/748) |
 | Stem names | [`hilaku`](features.md#can-a-root-change-its-stem-for-some-forms) | [#663](https://github.com/sillsdev/machine/issues/663) |
 | Syntactic feature agreement (RequiredHeadFeatures / OutputHeadFeatures / RequiredFootFeatures / OutputFootFeatures) | [`wamwa`](features.md#can-an-affix-vary-with-a-grammatical-feature) |  |

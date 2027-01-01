@@ -3660,3 +3660,39 @@ exceptions:
     affects: engine
     reason: "Decided in fpc#363: every occurrence of the key morpheme or allomorph is checked, matching XAmple; HermitCrab breaks at the first occurrence and deduplicates repeated allomorphs."
     actual: "B+SR+B|pa+?za+?ba"
+  - case: edge-cases/guesser-harmony-rendering
+    word: bene'ye
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#754
+    ref_type: issue
+    affects: engine
+    reason: "prAHarmony un-applies to the second e of bene' (widening it to {a, e}); Morpher.LexicalGuess renders FirstOrDefault() (a before e in table order) as bena', and forward synthesis yields bena'ya != bene'ye, dropping the parse (sillsdev/machine#754, sillsdev/PanGloss#2171). Observed on pangloss v0.67.0 (--guess): no parse; contract answer derived by forward synthesis and confirmed by swapping cA/cE in SegmentDefinitions."
+    actual: no parse
+  - case: edge-cases/guesser-harmony-rendering
+    word: abene'ye
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#754
+    ref_type: issue
+    affects: engine
+    reason: "prAHarmony un-applies to the second e of abene' (widening it to {a, e}); Morpher.LexicalGuess renders FirstOrDefault() (a before e in table order) as abena', and forward synthesis yields abena'ya != abene'ye, dropping the parse (sillsdev/machine#754, sillsdev/PanGloss#2171). Observed on pangloss v0.67.0 (--guess): no parse; contract answer derived by forward synthesis and confirmed by swapping cA/cE in SegmentDefinitions."
+    actual: no parse
+  - case: edge-cases/guesser-harmony-rendering
+    word: ebene'ye
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#754
+    ref_type: issue
+    affects: engine
+    reason: "prAHarmony un-applies to the non-initial e vowels of ebene'/bene' (widening them to {a, e}); Morpher.LexicalGuess renders FirstOrDefault() (a before e in table order), and forward synthesis yields ...a'ya != ebene'ye, dropping both analyses (sillsdev/machine#754, sillsdev/PanGloss#2171). Observed on pangloss v0.67.0 (--guess): no parse; contract answer derived by forward synthesis and confirmed by swapping cA/cE in SegmentDefinitions."
+    actual: no parse
+  - case: edge-cases/guesser-harmony-rendering
+    word: eabene'ye
+    kind: engine-deviation
+    engine: hermitcrab
+    ref: sillsdev/machine#754
+    ref_type: issue
+    affects: engine
+    reason: "prAHarmony un-applies to the second e of abene'/eabene' (widening it to {a, e}); Morpher.LexicalGuess renders FirstOrDefault() (a before e in table order), and forward synthesis yields ...a'ya != eabene'ye, dropping both analyses including prefix-stripped PREF+abene'+DAT (sillsdev/machine#754, sillsdev/PanGloss#2171). Observed on pangloss v0.67.0 (--guess): no parse; contract answer derived by forward synthesis and confirmed by swapping cA/cE in SegmentDefinitions."
+    actual: no parse
