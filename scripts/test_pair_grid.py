@@ -17,7 +17,9 @@ import meet  # noqa: E402
 import raw  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
+import cooccur  # noqa: E402
 import stem  # noqa: E402
+import steps  # noqa: E402
 
 
 def step(rule, before, after):
@@ -292,6 +294,143 @@ class StemCells(unittest.TestCase):
             self.assertEqual(stem.places(sig("a", "b"), cfg, unit, False), ["head"], shape)
             self.assertEqual(stem.places(sig("b", "a"), cfg, unit, False), ["nonhead"], shape)
             self.assertEqual(stem.places(sig("a", "a"), cfg, unit, False), ["nonhead"], shape)
+
+
+class CooccurCells(unittest.TestCase):
+    rule_unit = ("O", "-", "D", "L", "cooccur")
+    unruled = {"surface": "b", "sig": "r.b", "steps": []}
+    ruled = {"surface": "b", "sig": "r.b+M0", "steps": [{"rule": "P1", "in": ["b", "+", "a"], "out": ["b", "+", "~a"], "sub": 0}]}
+
+    def run_cooccur(self, readings, machine, pangloss, errors=(), bare_readings=None):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    is_bare = os.path.basename(path) == "bare.xml"
+                    return {"gen": bare_readings if (is_bare and bare_readings is not None) else readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, cooccur.pangloss_parse = cooccur.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                cooccur.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["O-_DL_cooccur"]
+                pg_unit = report.load(out, "pg")["O-_DL_cooccur"]
+                # Verify replay produces identical counts without calling any engine
+                os.remove(os.path.join(out, "units", "O-_DL_cooccur.json"))
+                os.remove(os.path.join(out, "pg", "O-_DL_cooccur.json"))
+                cooccur.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["O-_DL_cooccur"], m_unit)
+                self.assertEqual(report.load(out, "pg")["O-_DL_cooccur"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            cooccur.pangloss_parse = real
+
+    def test_formulas_and_states_keep_stage1_and_stem_intact(self):
+        self.assertNotIn("O", [l for l, _ in formulas.states()])
+        o_units = [u for u in formulas.units() if u[4] == "cooccur"]
+        self.assertEqual(len(o_units), 21)
+        self.assertNotIn("J", {u[2] for u in o_units})
+        o_formulas = [f for f in formulas.formulas() if f["group"] == "cooccur"]
+        self.assertEqual(len(o_formulas), 21 * 2 * 5)
+        n_formulas = [f for f in formulas.formulas() if f["group"] == "stem"]
+        self.assertEqual(len(n_formulas), 25)  # unchanged from Stage 1 + N
+
+    def test_all_cooccur_xml_validates_dtd_order_and_idrefs(self):
+        import xml.etree.ElementTree as ET
+
+        o_units = [u for u in formulas.units() if u[4] == "cooccur"]
+        for u in o_units:
+            cfgs = formulas.configs(u)
+            self.assertTrue(cfgs, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                root = ET.fromstring(xml)
+                lang = root.find("Language")
+                tags = [el.tag for el in lang]
+                strata_idx = tags.index("Strata")
+                self.assertIn(tags[strata_idx + 1], ("MorphemeCoOccurrenceRules", "AllomorphCoOccurrenceRules"))
+                if "MorphemeCoOccurrenceRules" in tags and "AllomorphCoOccurrenceRules" in tags:
+                    self.assertLess(tags.index("MorphemeCoOccurrenceRules"), tags.index("AllomorphCoOccurrenceRules"))
+
+                morph_ids = {el.attrib["id"] for el in lang.iter() if el.tag in ("LexicalEntry", "MorphologicalRule")}
+                allo_ids = {el.attrib["id"] for el in lang.iter() if el.tag in ("Allomorph", "MorphologicalSubrule")}
+                for mc in lang.findall("MorphemeCoOccurrenceRules/MorphemeCoOccurrenceRule"):
+                    self.assertEqual(mc.attrib["isActive"], "yes")
+                    self.assertEqual(mc.attrib["type"], "exclude")
+                    self.assertIn(mc.attrib["adjacency"], steps.COOCCUR_ADJS)
+                    self.assertIn(mc.attrib["primaryMorpheme"], morph_ids)
+                    for other in mc.attrib["otherMorphemes"].split():
+                        self.assertIn(other, morph_ids)
+                for ac in lang.findall("AllomorphCoOccurrenceRules/AllomorphCoOccurrenceRule"):
+                    self.assertEqual(ac.attrib["isActive"], "yes")
+                    self.assertEqual(ac.attrib["type"], "exclude")
+                    self.assertIn(ac.attrib["adjacency"], steps.COOCCUR_ADJS)
+                    self.assertIn(ac.attrib["primaryAllomorph"], allo_ids)
+                    for other in ac.attrib["otherAllomorphs"].split():
+                        self.assertIn(other, allo_ids)
+
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_lang = ET.fromstring(bare_xml).find("Language")
+                self.assertIsNone(bare_lang.find("MorphemeCoOccurrenceRules"))
+                self.assertIsNone(bare_lang.find("AllomorphCoOccurrenceRules"))
+
+    def test_cooccur_key_edge_cases_present(self):
+        d_cfgs = formulas.configs(("O", "-", "D", "L", "cooccur"))
+        self.assertTrue(any(("M0", "suf:a") in c["morph"] and c["phon"][0]["lhs"] == ["a"] and c["phon"][0]["subs"][0][0] == [] for c in d_cfgs))
+        self.assertTrue(any(("M1", "suf:a") in c["morph"] and ("M0", "suf:b") in c["morph"] for c in d_cfgs))
+        x_cfgs = formulas.configs(("O", "-", "X", "-", "cooccur"))
+        self.assertTrue(any(c["cooccur"][0]["primary"] == "M1" and c["cooccur"][0]["others"] == ["e_ab"] for c in x_cfgs))
+        self.assertTrue(any(c["cooccur"][0]["primary"] == "e_ab" and c["cooccur"][0]["others"] == ["M1"] for c in x_cfgs))
+        k_cfgs = formulas.configs(("O", "-", "K", "-", "cooccur"))
+        self.assertTrue(any(c["cooccur"][0]["primary"] == "e_a" and c["cooccur"][0]["others"] == ["e_b"] for c in k_cfgs))
+        self.assertTrue(any(c["cooccur"][0]["primary"] == "e_a" and c["cooccur"][0]["others"] == ["M0"] for c in k_cfgs))
+        self.assertFalse(any("M1" in (c["cooccur"][0]["primary"], *c["cooccur"][0]["others"]) for c in k_cfgs))
+
+    def test_places_requires_both_morphemes_and_second_step(self):
+        cfg_d = dict(roots=["a", "b"], morph=[("M0", "suf:a")],
+                     cooccur=[dict(level="morpheme", primary="e_b", others=["M0"], adj="adjacentToRight")])
+        self.assertEqual(cooccur.places("r.b+M0", cfg_d, ("O", "-", "D", "L", "cooccur"), True), ["morpheme:adjacentToRight"])
+        self.assertEqual(cooccur.places("r.b+M0", cfg_d, ("O", "-", "D", "L", "cooccur"), False), [])
+        self.assertEqual(cooccur.places("r.b", cfg_d, ("O", "-", "D", "L", "cooccur"), True), [])
+
+        cfg_k = dict(roots=["a", "b"], morph=[("M1", "cmp:head")],
+                     cooccur=[dict(level="allomorph", primary="a_a", others=["a_b"], adj="anywhere")])
+        self.assertEqual(cooccur.places("r.a+r.b", cfg_k, ("O", "-", "K", "-", "cooccur"), False), ["allomorph:anywhere"])
+        self.assertEqual(cooccur.places("r.a", cfg_k, ("O", "-", "K", "-", "cooccur"), False), [])
+
+        cfg_x = dict(roots=["ab"], morph=[("M0", "suf:b"), ("M1", "inf:c")],
+                     cooccur=[dict(level="morpheme", primary="M1", others=["e_ab"], adj="adjacentToRight")])
+        self.assertEqual(cooccur.places("r.ab+M1", cfg_x, ("O", "-", "X", "-", "cooccur"), False), ["morpheme:adjacentToRight"])
+        self.assertEqual(cooccur.places("r.ab+M0", cfg_x, ("O", "-", "X", "-", "cooccur"), False), [])
+
+    def test_run_unit_detects_both_divergence_directions_and_unfinished(self):
+        # Machine misses a reading PanGloss accepts -> Machine failed
+        m, pg = self.run_cooccur([], {"b": []}, {"b": {"r.b+M0"}}, bare_readings=[self.ruled])
+        self.assertGreater(sum(m["failed"].values()), 0)
+        self.assertEqual(pg["failed"], {})
+        # PanGloss misses a reading Machine accepts -> PanGloss failed
+        m, pg = self.run_cooccur([], {"b": ["r.b+M0"]}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(sum(pg["failed"].values()), 0)
+        # Unfinished PanGloss word keeps cell from passing
+        m, _ = self.run_cooccur([self.ruled], {"b": ["r.b+M0"]}, {"b": None})
+        formula = next(f for f in formulas.formulas() if f["id"] == "O- DL @morpheme:adjacentToRight")
+        self.assertEqual(report.cell(formula, {"O-_DL_cooccur": m}, {})["status"], "crashed or not run")
+        # Parse error is an error, not a miss
+        m, _ = self.run_cooccur([self.ruled], {}, {"b": {"r.b+M0"}}, ["parse b at 1: Exception"])
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(report.cell(formula, {"O-_DL_cooccur": m}, {})["status"], "crashed or not run")
+        # Both engines blocking a bare-only prohibited reading counts as exercised and passed
+        m, pg = self.run_cooccur([], {"b": []}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        self.assertGreater(m["realised"].get("O D morpheme:adjacentToRight", 0), 0)
+        self.assertEqual(report.cell(formula, {"O-_DL_cooccur": m}, {})["status"], "passed")
 
 
 class Shapes(unittest.TestCase):
