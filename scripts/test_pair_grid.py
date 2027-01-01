@@ -18,12 +18,14 @@ import raw  # noqa: E402
 import report  # noqa: E402
 import run  # noqa: E402
 import cooccur  # noqa: E402
+import crosscheck  # noqa: E402
 import feature  # noqa: E402
 import spelling  # noqa: E402
 import stem  # noqa: E402
 import steps  # noqa: E402
 import stratum  # noqa: E402
 import template  # noqa: E402
+import triples  # noqa: E402
 import truncate  # noqa: E402
 
 
@@ -1368,6 +1370,244 @@ class SpellingCells(unittest.TestCase):
         m, pg = self.run_spelling([self.ruled], {"ná": [], nfd: []}, {"ná": {"r.ná"}, nfd: set()})
         self.assertGreater(m["failed"].get("W D accent", 0), 0)
         self.assertEqual(pg["failed"], {})
+
+
+class Stage4P2FollowUps(unittest.TestCase):
+    def test_featureless_change_rule_applied_homographic_segments(self):
+        unit = ("W", "-", "C", "L", "spelling")
+        cfgs = formulas.configs(unit)
+        # Find the featureless a > q config where Tracer.Tokens renders both a and q as "a"
+        a_to_q = next(
+            c for c in cfgs
+            if c["spelling"]["mode"] == "featureless"
+            and c["phon"][0]["lhs"] == ["a"] and c["phon"][0]["subs"][0][0] == ["q"]
+        )
+        self.assertTrue(spelling.is_homographic_rule(a_to_q))
+        reading = {"surface": "qb", "sig": "r.ab", "steps": [{"rule": "P1", "in": ["a", "b"], "out": ["a", "b"], "sub": 0}]}
+        self.assertFalse(spelling.rule_applied(reading, is_meta=False))
+        self.assertTrue(spelling.rule_applied(reading, is_meta=False, allow_same=True))
+
+        # Non-homographic featureless rule (q > d) does not need allow_same
+        q_to_d = next(
+            c for c in cfgs
+            if c["spelling"]["mode"] == "featureless"
+            and c["phon"][0]["lhs"] == ["q"] and c["phon"][0]["subs"][0][0] == ["d"]
+        )
+        self.assertFalse(spelling.is_homographic_rule(q_to_d))
+
+        # End-to-end spelling.run_unit credits the featureless a > q reading
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    return {"gen": [reading], "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": {"qb": ["r.ab"]}}, "errors": []}
+
+        real_pg, real_cfgs = spelling.pangloss_parse, spelling.configs
+        spelling.pangloss_parse = lambda *a: {"qb": {"r.ab"}}
+        spelling.configs = lambda u: [a_to_q]
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                spelling.run_unit(unit, Fake(), out, __file__)
+                m_unit = report.load(out)["W-_CL_spelling"]
+                self.assertEqual(m_unit["realised"].get("W C featureless"), 1)
+                self.assertFalse(any(n.endswith(".tmp") for n in os.listdir(os.path.join(out, "units"))))
+                self.assertFalse(any(n.endswith(".tmp") for n in os.listdir(os.path.join(out, "pg"))))
+        finally:
+            spelling.pangloss_parse = real_pg
+            spelling.configs = real_cfgs
+
+    def test_spelling_error_configs_deduplicated_and_pg_errors_visible(self):
+        unit = ("W", "-", "D", "L", "spelling")
+        cfgs = formulas.configs(unit)[:6]
+        reading = {"surface": "b", "sig": "r.ab", "steps": [{"rule": "P1", "in": ["a", "b"], "out": ["~a", "b"], "sub": 0}]}
+        # Every config has a Machine error; config 0 ALSO has a PanGloss error (deduped, not hidden by [:5])
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    return {"gen": [reading], "parse": {}, "errors": ["gen boom"]}
+                return {"gen": [], "parse": {"1": {}}, "errors": []}
+
+        real_pg, real_cfgs = spelling.pangloss_parse, spelling.configs
+        calls = {"n": 0}
+
+        def fake_pg(*a):
+            calls["n"] += 1
+            return "pg boom" if calls["n"] == 1 else {"b": {"r.ab"}}
+
+        spelling.pangloss_parse = fake_pg
+        spelling.configs = lambda u: cfgs
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                spelling.run_unit(unit, Fake(), out, __file__)
+                m_unit = report.load(out)["W-_DL_spelling"]
+                pg_unit = report.load(out, "pg")["W-_DL_spelling"]
+                self.assertEqual(m_unit["error_configs"], 6)
+                self.assertEqual(pg_unit["error_configs"], 6)
+                self.assertTrue(any(e[1] == ["pg boom"] for e in m_unit["errors"]))
+                self.assertTrue(any(e[1] == ["pg boom"] for e in pg_unit["errors"]))
+        finally:
+            spelling.pangloss_parse = real_pg
+            spelling.configs = real_cfgs
+
+    def test_report_fails_closed_on_empty_gen(self):
+        formula = dict(id="W- DL @accent", first="W", second="D", place="accent",
+                       unit=("W", "-", "D", "L", "spelling"), not_writable=None, verdict=None)
+        base = dict(configs=1, done=1, timeouts=0, crashed=0, never_run=0, error_configs=0,
+                    unanswered=0, unfinished=0, failed={}, realised={"W D accent": 1}, empty_gen=1)
+        c = report.cell(formula, {"W-_DL_spelling": base}, {})
+        self.assertEqual(c["status"], "crashed or not run")
+        self.assertIn("generated no words", c["group"])
+        # Also never "not exercised" when empty_gen > 0
+        no_words = dict(base, realised={})
+        self.assertEqual(report.cell(formula, {"W-_DL_spelling": no_words}, {})["status"], "crashed or not run")
+        # PanGloss side also refuses to claim "reads" when empty_gen > 0
+        self.assertEqual(report.pangloss(formula, {"W-_DL_spelling": base}, dict(status="passed", words=1)), "unfinished")
+
+    def test_crosscheck_clears_stage2_wrapper_fields(self):
+        import xml.etree.ElementTree as ET
+
+        rule = dict(kind="rewrite", name="P1", dir="L", lhs=["a"], subs=[(["d"], None, None)], req_mpr=["f1"])
+        cfg = dict(
+            roots=["ab"],
+            phon=[rule],
+            morph=[("M0", "suf:b")],
+            rule_first=True,
+            stratum=dict(mode="clitic:enclitic", clitic_rule="M0"),
+            slot_rules=["M0"],
+            template=dict(final=True, optional=False, slot_rules=["M0"]),
+            cooccur=[dict(level="morpheme", primary="e_ab", others=["M0"], adj="anywhere")],
+            feature=dict(features=["f1"], match_type="all", group_name="exceptionFeatures", root_features={"ab": ["f1"]}),
+            truncate=dict(mode="trunc:first"),
+            stem=["ab"],
+            bare=False,
+        )
+        alone = crosscheck.single_rule_cfg(cfg, [rule], "ab")
+        self.assertEqual(set(alone.keys()), {"phon", "morph", "roots", "rule_first"})
+        self.assertEqual(alone["morph"], [])
+        self.assertFalse(alone["rule_first"])
+        self.assertNotIn("req_mpr", alone["phon"][0])
+        xml = steps.grammar_xml(alone)
+        doc = ET.fromstring(xml)
+        self.assertEqual(len(doc.findall("Language/Strata/Stratum")), 1)
+        self.assertIsNone(doc.find(".//AffixTemplates"))
+        self.assertIsNone(doc.find(".//MorphemeCoOccurrenceRules"))
+        self.assertIsNone(doc.find(".//MorphologicalPhonologicalRuleFeatures"))
+        self.assertIsNone(doc.find(".//StemNames"))
+
+        # Preserves spelling segment table when present
+        sp = formulas.SPELLING_DEFS["digraph"]
+        sp_cfg = dict(cfg, spelling=sp)
+        self.assertEqual(crosscheck.single_rule_cfg(sp_cfg, [rule], "nau")["spelling"], sp)
+
+
+class Stage3Triples(unittest.TestCase):
+    def test_existing_grid_byte_identical_to_stage4(self):
+        import hashlib
+
+        fs = formulas.formulas()
+        us = list(formulas.units())
+        self.assertEqual(len(us), 782)
+        self.assertEqual(len(fs), 3123)
+        self.assertEqual(
+            hashlib.sha256(json.dumps(fs, sort_keys=True).encode()).hexdigest(),
+            "951945a651d0ad954a4d4f6ad8b4773551452ec33809cc7f564d8d953e864f83",
+        )
+        h = hashlib.sha256()
+        n_g = 0
+        for u in us:
+            cfgs = formulas.configs(u)
+            n_g += len(cfgs)
+            h.update(json.dumps([u, cfgs], sort_keys=True).encode())
+        self.assertEqual(n_g, 27127)
+        self.assertEqual(
+            h.hexdigest(),
+            "30067bf0615e71d93a136dfbddbdc6874c0ca6b0924785d9dde82c45a452364e",
+        )
+
+    def test_all_builtin_triples_cover_mechanisms_and_validate_dtd_and_adr0004(self):
+        import xml.etree.ElementTree as ET
+        from lxml import etree
+
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import check_editor_shapes
+
+        expected_mechs = {
+            "B691", "B742", "STRATUM", "INSERT2", "N663", "META-DEL", "META-CHG",
+            "META", "SUBRULES", "WINDOW-SIM", "WINDOW-IT", "B650", "K679",
+        }
+        self.assertEqual({s["mechanism"] for s in triples.FAILING_SEEDS}, expected_mechs)
+        all_triples = triples.build_triples()
+        self.assertGreaterEqual(len(all_triples), 100)
+        self.assertLessEqual(len(all_triples), 250)
+        self.assertEqual({t["third_letter"] for t in all_triples}, {"D", "I", "C", "S", "A", "K", "X", "R"})
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for t in all_triples:
+            xml = steps.grammar_xml(t["cfg"])
+            doc = etree.fromstring(xml.encode("utf-8"))
+            self.assertTrue(dtd.validate(doc), f"{t['id']}: {dtd.error_log}")
+            self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(xml), t["id"]), [])
+
+    def test_stage3_fail_closed_accounting_and_3step_exercised_check(self):
+        t = dict(
+            id="B691+D_before", mechanism="B691", seed_id="B691", third="D_before", third_letter="D",
+            cfg={}, step_checks=[
+                dict(kind="rule", name="P0"),
+                dict(kind="rule", name="P1"),
+                dict(kind="rule", name="P2"),
+            ],
+        )
+        only_two = {"surface": "db", "sig": "r.bab", "steps": [step("P1", "bab", ["b", "~a", "b"]), step("P2", ["b", "~a", "b"], ["d", "~d", "b"])]}
+        all_three = {"surface": "db", "sig": "r.cbab", "steps": [step("P0", "cbab", ["~c", "bab"]), step("P1", "bab", ["b", "~a", "b"]), step("P2", ["b", "~a", "b"], ["d", "~d", "b"])]}
+
+        # Only 2 steps fired -> not_exercised even if both engines parse it
+        rec = triples.score_triple(t, {"gen": [only_two], "parse": {"1": {"db": ["r.bab"]}}, "errors": []}, {"db": {"r.bab"}})
+        self.assertEqual(rec["status"], "not_exercised")
+        self.assertEqual(rec["exercised_readings"], 0)
+
+        # All 3 steps fired, both pass
+        rec = triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": ["r.cbab"]}}, "errors": []}, {"db": {"r.cbab"}})
+        self.assertEqual(rec["status"], "both_pass")
+        self.assertEqual(rec["exercised_readings"], 1)
+
+        # Divergence statuses
+        self.assertEqual(
+            triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": []}}, "errors": []}, {"db": {"r.cbab"}})["status"],
+            "hc_only_fail",
+        )
+        self.assertEqual(
+            triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": ["r.cbab"]}}, "errors": []}, {"db": set()})["status"],
+            "pg_only_fail",
+        )
+        self.assertEqual(
+            triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": []}}, "errors": []}, {"db": set()})["status"],
+            "both_fail",
+        )
+
+        # Fail-closed conditions: timeout, crash, engine error, empty_gen, pg_error, unfinished
+        self.assertEqual(triples.score_triple(t, None, None)["status"], "error")
+        self.assertEqual(triples.score_triple(t, {"gen": [], "parse": {}, "errors": ["worker died"]}, None)["status"], "error")
+        self.assertTrue(triples.score_triple(t, {"gen": [], "parse": {}, "errors": ["worker died"]}, None)["crashed"])
+        self.assertEqual(triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": ["r.cbab"]}}, "errors": ["parse boom"]}, {"db": {"r.cbab"}})["status"], "error")
+        self.assertEqual(triples.score_triple(t, {"gen": [], "parse": {"1": {}}, "errors": []}, {})["status"], "error")
+        self.assertTrue(triples.score_triple(t, {"gen": [], "parse": {"1": {}}, "errors": []}, {})["empty_gen"])
+        self.assertEqual(triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": ["r.cbab"]}}, "errors": []}, "timeout")["status"], "error")
+        self.assertEqual(triples.score_triple(t, {"gen": [all_three], "parse": {"1": {"db": ["r.cbab"]}}, "errors": []}, {"db": None})["status"], "error")
+
+        # Atomic write leaves no .tmp files
+        with tempfile.TemporaryDirectory() as out:
+            triples.write_results(out, "both", 1, [rec])
+            names = sorted(os.listdir(out))
+            self.assertEqual(names, ["triples-summary.txt", "triples.json"])
 
 
 if __name__ == "__main__":

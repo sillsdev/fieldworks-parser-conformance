@@ -20,6 +20,15 @@ def sounds(tokens):
     return "".join(t for t in tokens if t != "+" and not t.startswith("~"))
 
 
+def single_rule_cfg(cfg, rules, shape):
+    """Minimal single-rule config for crosscheck, stripping Stage 2 morphological wrapper fields."""
+    clean_rules = [{k: v for k, v in p.items() if k not in ("req_mpr", "excl_mpr")} for p in rules]
+    out = dict(phon=clean_rules, morph=[], roots=[shape], rule_first=False)
+    if cfg.get("spelling"):
+        out["spelling"] = cfg["spelling"]
+    return out
+
+
 def check(worker, cfg, word, sig, tmp):
     """(intermediate, recorded output, surfaces of the last rule alone), or None when the last step is not a
     phonological rule."""
@@ -32,7 +41,7 @@ def check(worker, cfg, word, sig, tmp):
         if not rules:
             return None
         shape, recorded = sounds(last["in"]), sounds(last["out"])
-        alone = run_config(worker, dict(cfg, phon=rules, morph=[], roots=[shape], rule_first=False), tmp, 60)
+        alone = run_config(worker, single_rule_cfg(cfg, rules, shape), tmp, 60)
         return shape, recorded, sorted({g["surface"] for g in alone["gen"]}) if alone and not alone["errors"] else []
     return None
 

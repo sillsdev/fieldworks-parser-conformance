@@ -98,12 +98,12 @@ def cell(formula, units, known, everything=None):
             status = "failed like a known issue (by shape)"
         else:
             status = "failed known"
-    elif u["timeouts"] or u["error_configs"] or u.get("unanswered") or u["done"] < u["configs"]:
-        # a grammar that crashed, timed out or never ran may hold the failing word, so this is never a pass
+    elif u["timeouts"] or u["error_configs"] or u.get("unanswered") or u.get("empty_gen") or u["done"] < u["configs"]:
+        # a grammar that crashed, timed out, generated nothing, or never ran may hold the failing word, so this is never a pass
         status = "crashed or not run"
         group = (f"{u['done']}/{u['configs']} grammars ran; {u['timeouts']} timed out, {u['crashed']} killed the worker, "
                  f"{u['never_run']} never run; {u['error_configs']} with engine errors, {u.get('unanswered', 0)} with a word "
-                 "PanGloss did not finish")
+                 f"PanGloss did not finish, {u.get('empty_gen', 0)} generated no words")
     elif words:
         status, group = "passed", ""
     elif everything and everything.get(unit_name(tuple(formula["unit"])), {}).get("realised", {}).get(key):
@@ -138,7 +138,7 @@ def pangloss(formula, pg, c):
     n = u["failed"].get(f"{formula['first']} {formula['second']} {formula['place']}", 0)
     if n:
         return f"misses {n}"
-    if u["error_configs"] or u["unfinished"] or u["done"] < u["configs"]:
+    if u["error_configs"] or u["unfinished"] or u.get("empty_gen") or u["done"] < u["configs"]:
         return "unfinished"
     return "reads" if c["words"] else "-"
 

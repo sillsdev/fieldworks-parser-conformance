@@ -20,8 +20,26 @@ from run import GRAMMAR_SECONDS, UNIT_SECONDS, unit_name
 from steps import STEPS, grammar_xml
 
 
-def rule_applied(reading, is_meta=False):
-    return any(s["rule"] == "P1" and (is_meta or s["in"] != s["out"]) for s in reading["steps"])
+def is_homographic_rule(cfg):
+    """True when P1 can rewrite between segments that Machine's Tracer.Tokens renders identically
+    (featureless segments match the first SegmentDefinition in GetMatchingStrReps)."""
+    sp = cfg.get("spelling") or {}
+    if sp.get("mode") != "featureless":
+        return False
+    segs = sp.get("segments") or ()
+    if not segs:
+        return False
+    homographic = {rep for _, rep, fv in segs if not fv} | {segs[0][1]}
+    return any(
+        r["name"] == "P1" and r["kind"] == "rewrite" and r["lhs"]
+        and any(len(rhs) == len(r["lhs"]) and all(a == b or {a, b} <= homographic for a, b in zip(r["lhs"], rhs))
+                for rhs, _, _ in r["subs"])
+        for r in cfg.get("phon", ())
+    )
+
+
+def rule_applied(reading, is_meta=False, allow_same=False):
+    return any(s["rule"] == "P1" and (is_meta or allow_same or s["in"] != s["out"]) for s in reading["steps"])
 
 
 def places(sig, cfg, unit, applied):
@@ -119,7 +137,9 @@ def run_unit(unit, worker, out, binary, replay=False):
                 continue
             own = {(g["surface"], g["sig"]) for g in made["gen"]}
             is_meta = STEPS[unit[2]]["kind"] == "metathesis"
-            ruled = {(g["surface"], g["sig"]) for g in made["gen"] if rule_applied(g, is_meta=is_meta)}
+            allow_same = is_homographic_rule(cfg)
+            ruled = {(g["surface"], g["sig"]) for g in made["gen"]
+                     if rule_applied(g, is_meta=is_meta, allow_same=allow_same)}
             parsed, open_words = machine["parse"].get("1", {}), 0
             for word in value["words"]:
                 if word not in parsed:  # the parse threw or the grammar did not load: an error above, not a miss
@@ -167,14 +187,19 @@ def run_unit(unit, worker, out, binary, replay=False):
             b["unanswered"] += bool(open_words)
     machine_side, pg_side = {}, {}
     for name, b in kinds.items():
-        totals, found = b["totals"], b["errors"] + b["pg_errors"]
-        common = dict(configs=b["configs"], done=b["done"], error_configs=len(found), errors=found[:5],
+        totals = b["totals"]
+        err_indices = {e[0] for e in b["errors"]} | {e[0] for e in b["pg_errors"]}
+        common = dict(configs=b["configs"], done=b["done"], error_configs=len(err_indices),
                       empty_gen=b["empty_gen"], nfd=b["nfd"])
-        pg_side[name] = dict(common, unfinished=b["unfinished"], failed=totals["pg_failed"], examples=totals["pg_examples"])
-        machine_side[name] = dict(common, timeouts=b["timeouts"], crashed=b["crashed"], unanswered=b["unanswered"],
+        pg_side[name] = dict(common, errors=b["pg_errors"][:5] + b["errors"][:5],
+                             unfinished=b["unfinished"], failed=totals["pg_failed"], examples=totals["pg_examples"])
+        machine_side[name] = dict(common, errors=b["errors"][:5] + b["pg_errors"][:5],
+                                  timeouts=b["timeouts"], crashed=b["crashed"], unanswered=b["unanswered"],
                                   never_run=b["configs"] - b["done"] - b["timeouts"] - b["crashed"],
                                   realised=totals["realised"], failed=totals["failed"], hard=totals["failed"], extras={},
                                   examples=totals["examples"])
     for file, side in ((os.path.join(out, "pg", unit_name(unit) + ".json"), pg_side), (path, machine_side)):
-        with open(file, "w", encoding="utf-8") as f:
+        tmp = file + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(dict(side, unit=unit, seconds=round(spent, 1)), f)
+        os.replace(tmp, file)
