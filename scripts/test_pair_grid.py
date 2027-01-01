@@ -21,7 +21,9 @@ import cooccur  # noqa: E402
 import feature  # noqa: E402
 import stem  # noqa: E402
 import steps  # noqa: E402
+import stratum  # noqa: E402
 import template  # noqa: E402
+import truncate  # noqa: E402
 
 
 def step(rule, before, after):
@@ -793,10 +795,14 @@ class TemplateCells(unittest.TestCase):
         self.assertEqual(len([f for f in all_f if f["group"] == "stem"]), 25)
         self.assertEqual(len([f for f in all_f if f["group"] == "cooccur"]), 210)
         self.assertEqual(len([u for u in all_u if u[4] == "cooccur"]), 21)
-        stage1_n_o = [f for f in all_f if f["group"] not in ("template", "feature")]
+        stage1_n_o = [f for f in all_f if f["group"] not in ("template", "feature", "truncate", "stratum")]
         self.assertEqual(len(stage1_n_o), 2790)
-        stage1_n_o_units = [u for u in all_u if u[4] not in ("template", "feature")]
+        stage1_n_o_units = [u for u in all_u if u[4] not in ("template", "feature", "truncate", "stratum")]
         self.assertEqual(len(stage1_n_o_units), 677)
+        prior_all = [f for f in all_f if f["group"] not in ("truncate", "stratum")]
+        self.assertEqual(len(prior_all), 2976)
+        prior_units = [u for u in all_u if u[4] not in ("truncate", "stratum")]
+        self.assertEqual(len(prior_units), 719)
 
     def test_all_template_xml_validates_against_dtd_and_bare_removes_template(self):
         from lxml import etree
@@ -968,6 +974,237 @@ class FeatureCells(unittest.TestCase):
         self.assertEqual(report.cell(formula, {"F-_DL_feature": m}, {})["status"], "passed")
         m, _ = self.run_feature([self.ruled], {"b": ["r.a+M0"]}, {"b": None})
         self.assertEqual(report.cell(formula, {"F-_DL_feature": m}, {})["status"], "crashed or not run")
+
+
+class TruncateCells(unittest.TestCase):
+    rule_unit = ("U", "-", "D", "L", "truncate")
+    ruled = {"surface": "b", "sig": "r.aab+M0", "steps": [{"rule": "P1", "in": ["a", "b"], "out": ["~a", "b"], "sub": 0}]}
+
+    def run_truncate(self, readings, machine, pangloss, errors=(), bare_readings=None):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    is_bare = os.path.basename(path) == "bare.xml"
+                    return {"gen": bare_readings if (is_bare and bare_readings is not None) else readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, truncate.pangloss_parse = truncate.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                truncate.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["U-_DL_truncate"]
+                pg_unit = report.load(out, "pg")["U-_DL_truncate"]
+                os.remove(os.path.join(out, "units", "U-_DL_truncate.json"))
+                os.remove(os.path.join(out, "pg", "U-_DL_truncate.json"))
+                truncate.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["U-_DL_truncate"], m_unit)
+                self.assertEqual(report.load(out, "pg")["U-_DL_truncate"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            truncate.pangloss_parse = real
+
+    def test_truncate_counts_and_exclusions(self):
+        self.assertNotIn("U", [l for l, _ in formulas.states()])
+        u_units = [u for u in formulas.units() if u[4] == "truncate"]
+        u_formulas = [f for f in formulas.formulas() if f["group"] == "truncate"]
+        self.assertEqual(len(u_units), 21)
+        self.assertNotIn("J", {u[2] for u in u_units})
+        self.assertEqual(len(u_formulas), 21 * 2)  # 42
+
+    def test_all_truncate_xml_validates_dtd_and_adr0004(self):
+        import xml.etree.ElementTree as ET
+        from lxml import etree
+
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import check_editor_shapes
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for u in formulas.units():
+            if u[4] != "truncate":
+                continue
+            cfgs = formulas.configs(u)
+            self.assertTrue(cfgs, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                doc = etree.fromstring(xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(xml), str(u)), [])
+
+                m0 = doc.find('.//MorphologicalRule[@id="M0"]')
+                self.assertIsNotNone(m0, u)
+                seqs = m0.findall("MorphologicalSubrules/MorphologicalSubrule/MorphologicalInput/PhoneticSequence")
+                self.assertEqual(len(seqs), 2, u)
+                out_children = list(m0.find("MorphologicalSubrules/MorphologicalSubrule/MorphologicalOutput"))
+                self.assertEqual([c.tag for c in out_children], ["CopyFromInput"], u)
+                self.assertEqual(out_children[0].attrib["index"], "M0k", u)
+                if cfg["truncate"]["mode"] == "trunc:first":
+                    self.assertEqual([s.attrib["id"] for s in seqs], ["M0d", "M0k"], u)
+                else:
+                    self.assertEqual([s.attrib["id"] for s in seqs], ["M0k", "M0d"], u)
+                keep_seq = next(s for s in seqs if s.attrib["id"] == "M0k")
+                opt = keep_seq.find("OptionalSegmentSequence")
+                self.assertEqual((opt.attrib["min"], opt.attrib["max"]), ("0", "-1"), u)
+                self.assertEqual(opt.find("SimpleContext").attrib["naturalClass"], "ncAny", u)
+
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(bare_xml), str(u) + ":bare"), [])
+                self.assertIsNone(bare_doc.find('.//MorphologicalRule[@id="M0"]'), u)
+                bare_stratum = bare_doc.find("Language/Strata/Stratum")
+                self.assertNotIn("M0", bare_stratum.attrib.get("morphologicalRules", "").split(), u)
+
+    def test_places_and_run_unit_divergences(self):
+        cfg_k = dict(morph=[("M0", "trunc:first"), ("M1", "cmp:head")], truncate=dict(mode="trunc:first"))
+        self.assertEqual(truncate.places("r.ab+r.ba+M0", cfg_k, ("U", "-", "K", "-", "truncate"), False), ["trunc:first"])
+        self.assertEqual(truncate.places("r.ab+M0", cfg_k, ("U", "-", "K", "-", "truncate"), False), [])
+        self.assertEqual(truncate.places("r.ab+r.ba", cfg_k, ("U", "-", "K", "-", "truncate"), False), [])
+        cfg_d = dict(morph=[("M0", "trunc:last")], truncate=dict(mode="trunc:last"))
+        self.assertEqual(truncate.places("r.aab+M0", cfg_d, ("U", "-", "D", "L", "truncate"), True), ["trunc:last"])
+        self.assertEqual(truncate.places("r.aab+M0", cfg_d, ("U", "-", "D", "L", "truncate"), False), [])
+        self.assertEqual(truncate.places("r.aab", cfg_d, ("U", "-", "D", "L", "truncate"), True), [])
+
+        # Machine misses parse-back / PanGloss reading
+        m, pg = self.run_truncate([self.ruled], {"b": []}, {"b": {"r.aab+M0"}})
+        self.assertGreater(sum(m["failed"].values()), 0)
+        self.assertEqual(pg["failed"], {})
+        # PanGloss misses Machine reading
+        m, pg = self.run_truncate([self.ruled], {"b": ["r.aab+M0"]}, {"b": set()})
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(sum(pg["failed"].values()), 0)
+        # Clean pass
+        m, pg = self.run_truncate([self.ruled], {"b": ["r.aab+M0"]}, {"b": {"r.aab+M0"}})
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        formula = next(f for f in formulas.formulas() if f["id"] == "U- DL @trunc:first")
+        self.assertEqual(report.cell(formula, {"U-_DL_truncate": m}, {})["status"], "passed")
+        # Unfinished PanGloss word blocks pass
+        m, _ = self.run_truncate([self.ruled], {"b": ["r.aab+M0"]}, {"b": None})
+        self.assertEqual(report.cell(formula, {"U-_DL_truncate": m}, {})["status"], "crashed or not run")
+
+
+class StratumCells(unittest.TestCase):
+    rule_unit = ("L", "-", "D", "L", "stratum")
+    ruled = {"surface": "b", "sig": "r.ab+M0", "steps": [{"rule": "P1", "in": ["a", "b"], "out": ["~a", "b"], "sub": 0}]}
+
+    def run_stratum(self, readings, machine, pangloss, errors=(), bare_readings=None):
+        class Fake:
+            dll = __file__
+
+            def ask(self, path, seconds, generate_only=False):
+                if generate_only:
+                    is_bare = os.path.basename(path) == "bare.xml"
+                    return {"gen": bare_readings if (is_bare and bare_readings is not None) else readings, "parse": {}, "errors": []}
+                return {"gen": [], "parse": {"1": machine}, "errors": list(errors)}
+
+        real, stratum.pangloss_parse = stratum.pangloss_parse, lambda *a: pangloss
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                os.makedirs(os.path.join(out, "units"))
+                os.makedirs(os.path.join(out, "pg"))
+                stratum.run_unit(self.rule_unit, Fake(), out, __file__)
+                m_unit = report.load(out)["L-_DL_stratum"]
+                pg_unit = report.load(out, "pg")["L-_DL_stratum"]
+                os.remove(os.path.join(out, "units", "L-_DL_stratum.json"))
+                os.remove(os.path.join(out, "pg", "L-_DL_stratum.json"))
+                stratum.run_unit(self.rule_unit, None, out, None, replay=True)
+                self.assertEqual(report.load(out)["L-_DL_stratum"], m_unit)
+                self.assertEqual(report.load(out, "pg")["L-_DL_stratum"], pg_unit)
+                return m_unit, pg_unit
+        finally:
+            stratum.pangloss_parse = real
+
+    def test_stratum_counts_and_exclusions(self):
+        self.assertNotIn("L", [l for l, _ in formulas.states()])
+        l_units = [u for u in formulas.units() if u[4] == "stratum"]
+        l_formulas = [f for f in formulas.formulas() if f["group"] == "stratum"]
+        self.assertEqual(len(l_units), 21)
+        self.assertNotIn("J", {u[2] for u in l_units})
+        self.assertEqual(len(l_formulas), 21 * 2)  # 42
+
+    def test_all_stratum_xml_validates_dtd_and_adr0004(self):
+        import xml.etree.ElementTree as ET
+        from lxml import etree
+
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import check_editor_shapes
+
+        dtd_path = str(Path(__file__).resolve().parents[1] / "HermitCrabInput.dtd")
+        dtd = etree.DTD(dtd_path)
+        for u in formulas.units():
+            if u[4] != "stratum":
+                continue
+            cfgs = formulas.configs(u)
+            self.assertTrue(cfgs, u)
+            for cfg in cfgs:
+                self.assertEqual(formulas.grammar_kind(cfg), "one", (u, cfg))
+                xml = steps.grammar_xml(cfg)
+                doc = etree.fromstring(xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(xml), str(u)), [])
+
+                strata = doc.findall("Language/Strata/Stratum")
+                names = [s.find("Name").text for s in strata]
+                self.assertEqual(names, ["Morphology", "Clitics", "Surface"], u)
+                morph_s, clitic_s, surface_s = strata
+                for s in strata:
+                    self.assertEqual(s.attrib["cyclicity"], "noncyclic", u)
+                self.assertEqual(clitic_s.attrib["morphologicalRuleOrder"], "unordered", u)
+                self.assertEqual(clitic_s.attrib.get("morphologicalRules"), "M0", u)
+                self.assertNotIn("phonologicalRules", clitic_s.attrib, u)
+                self.assertIsNone(clitic_s.find("AffixTemplates"), u)
+                self.assertEqual(surface_s.attrib["morphologicalRuleOrder"], "linear", u)
+                self.assertNotIn("morphologicalRules", surface_s.attrib, u)
+                self.assertNotIn("phonologicalRules", surface_s.attrib, u)
+                self.assertIsNone(surface_s.find("AffixTemplates"), u)
+
+                m0 = clitic_s.find('.//MorphologicalRule[@id="M0"]')
+                self.assertIsNotNone(m0, u)
+                for forbidden in ("requiredPartsOfSpeech", "outputPartOfSpeech", "isCliticRule"):
+                    self.assertNotIn(forbidden, m0.attrib, u)
+                for el in m0.iter():
+                    for forbidden in ("requiredMPRFeatures", "excludedMPRFeatures", "MPRFeatures"):
+                        self.assertNotIn(forbidden, el.attrib, u)
+
+                bare_xml = steps.grammar_xml(dict(cfg, bare=True))
+                bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
+                self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
+                self.assertEqual(check_editor_shapes.grammar_problems(ET.fromstring(bare_xml), str(u) + ":bare"), [])
+                bare_strata = bare_doc.findall("Language/Strata/Stratum")
+                self.assertEqual([s.find("Name").text for s in bare_strata], ["Morphology"], u)
+                self.assertIn("M0", bare_strata[0].attrib.get("morphologicalRules", "").split(), u)
+
+    def test_places_and_run_unit_divergences(self):
+        cfg_k = dict(morph=[("M0", "suf:b"), ("M1", "cmp:head")], stratum=dict(mode="clitic:enclitic", clitic_rule="M0"))
+        self.assertEqual(stratum.places("r.a+r.b+M0", cfg_k, ("L", "-", "K", "-", "stratum"), False), ["clitic:enclitic"])
+        self.assertEqual(stratum.places("r.a+M0", cfg_k, ("L", "-", "K", "-", "stratum"), False), [])
+        cfg_d = dict(morph=[("M0", "pre:a")], stratum=dict(mode="clitic:proclitic", clitic_rule="M0"))
+        self.assertEqual(stratum.places("r.ab+M0", cfg_d, ("L", "-", "D", "L", "stratum"), True), ["clitic:proclitic"])
+        self.assertEqual(stratum.places("r.ab+M0", cfg_d, ("L", "-", "D", "L", "stratum"), False), [])
+
+        # Machine misses PanGloss reading
+        m, pg = self.run_stratum([], {"b": []}, {"b": {"r.ab+M0"}}, bare_readings=[self.ruled])
+        self.assertGreater(sum(m["failed"].values()), 0)
+        self.assertEqual(pg["failed"], {})
+        # PanGloss misses Machine reading
+        m, pg = self.run_stratum([], {"b": ["r.ab+M0"]}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertGreater(sum(pg["failed"].values()), 0)
+        # Mutual block of bare-only reading passes
+        m, pg = self.run_stratum([], {"b": []}, {"b": set()}, bare_readings=[self.ruled])
+        self.assertEqual(m["failed"], {})
+        self.assertEqual(pg["failed"], {})
+        formula = next(f for f in formulas.formulas() if f["id"] == "L- DL @clitic:enclitic")
+        self.assertEqual(report.cell(formula, {"L-_DL_stratum": m}, {})["status"], "passed")
+        # Unfinished PanGloss word blocks pass
+        m, _ = self.run_stratum([self.ruled], {"b": ["r.ab+M0"]}, {"b": None})
+        self.assertEqual(report.cell(formula, {"L-_DL_stratum": m}, {})["status"], "crashed or not run")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,12 @@ STEPS = {
     # not applied to a word: an MPR/exception feature gates a phonological or morphological rule
     "F": dict(name="exception feature", kind="feature", dirs="-", gap=False, parts=False,
               loader="HCLoader.LoadMprFeature (requiredMPRFeatures / excludedMPRFeatures)"),
+    # truncation affix process rule (M0) dropping the first or last stem segment
+    "U": dict(name="truncate", kind="truncate", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadAffixProcessAllomorph (truncation: CopyFromInput dropping edge segment)"),
+    # clitic rule (M0) placed on the Clitics stratum before an empty Surface stratum
+    "L": dict(name="stratum", kind="stratum", dirs="-", gap=False, parts=False,
+              loader="HCLoader.LoadLanguage (Morphology, Clitics, Surface strata)"),
 }
 
 COOCCUR_ADJS = ("adjacentToLeft", "adjacentToRight", "somewhereToLeft", "somewhereToRight", "anywhere")
@@ -56,6 +62,8 @@ TEMPLATE_MODES = ("final:required", "final:optional", "nonfinal:required", "nonf
 FEATURE_MATCH_TYPES = ("all", "any")
 FEATURE_PHON_GATES = ("phon_req", "phon_excl", "morph_req")
 FEATURE_MORPH_GATES = ("morph_req",)
+TRUNCATE_MODES = ("trunc:first", "trunc:last")
+STRATUM_MODES = ("clitic:enclitic", "clitic:proclitic")
 
 DIR_XML = {"L": "leftToRightIterative", "R": "rightToLeftIterative", "M": "simultaneous"}
 
@@ -114,7 +122,7 @@ def _ins(s):
     return f"<InsertSegments><PhoneticShape>{s}</PhoneticShape></InsertSegments>"
 
 
-def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False):
+def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False, clitic=False):
     """The XML of a morphological step, in the output order HCLoader writes."""
     what, arg = shape.split(":")
     mpr = mpr or {}
@@ -137,6 +145,12 @@ def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False):
         parts, out = _part(p, 1, -1), _ins(arg + "+") + _copy(p)
     elif what == "inf":
         parts, out = _part(p, 1, 1) + _part(q, 1, -1), _copy(p) + _ins("+" + arg + "+") + _copy(q)
+    elif what == "trunc":
+        drop, keep = name + "d", name + "k"
+        if arg == "first":
+            parts, out = _part(drop, 1, 1) + _part(keep, 0, -1), _copy(keep)
+        else:
+            parts, out = _part(keep, 0, -1) + _part(drop, 1, 1), _copy(keep)
     elif arg == "full":
         parts, out, hint = _part(p, 1, -1), _copy(p) + _ins("+") + _copy(p), "suffix"
     elif arg == "first":
@@ -145,8 +159,12 @@ def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False):
         parts, out, hint = _part(q, 0, -1) + _part(p, 1, 1), _copy(q) + _copy(p) + _ins("+") + _copy(p), "suffix"
     in_req = f' requiredMPRFeatures="{" ".join(mpr["req"])}"' if (not bare and mpr.get("req")) else ""
     attr = out_mpr + (f' redupMorphType="{hint}"' if hint else "")
-    out_pos = "" if slot_rule else ' outputPartOfSpeech="v"'
-    return (f'<MorphologicalRule id="{name}" requiredPartsOfSpeech="v"{out_pos}><Name>{name}</Name>'
+    if clitic:
+        pos_attrs = ""
+    else:
+        out_pos = "" if slot_rule else ' outputPartOfSpeech="v"'
+        pos_attrs = f' requiredPartsOfSpeech="v"{out_pos}'
+    return (f'<MorphologicalRule id="{name}"{pos_attrs}><Name>{name}</Name>'
             f'<MorphologicalSubrules><MorphologicalSubrule id="{name}s"><MorphologicalInput{in_req}>{parts}</MorphologicalInput>'
             f"<MorphologicalOutput{attr}>{out}</MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules>"
             f"<MorphemeId>{name}</MorphemeId></MorphologicalRule>")
@@ -156,7 +174,9 @@ def grammar_xml(config):
     """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
     the root + c], cooccur?: [{level, primary, others, adj}], template?: {final, optional, slot_rules, follow_pos?},
     feature?: {features, match_type, group_name, root_features?, morph_out?, morph_req?, comp_head_prod?, comp_nonhead_prod?},
-    bare?: remove stem names, co-occurrence rules, affix template, or MPR feature gates to spell every word the forms could make}"""
+    truncate?: {mode}, stratum?: {mode, clitic_rule},
+    bare?: remove stem names, co-occurrence rules, affix template, MPR feature gates, truncation rule, or move clitic rule
+    onto Morphology to spell every word the forms could make}"""
     bare = bool(config.get("bare"))
     feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
     segs = "".join(
@@ -165,15 +185,26 @@ def grammar_xml(config):
         for c, v in feats.items())
     feat_cfg = config.get("feature") or {}
     planned_slots = set((config.get("template") or {}).get("slot_rules", ()))
+    trunc_cfg = config.get("truncate")
+    strat_cfg = config.get("stratum")
+    clitic_rule = strat_cfg["clitic_rule"] if (strat_cfg and not bare) else None
+    active_morph = [item for item in config["morph"] if not (bare and trunc_cfg and item[0] == "M0")]
     morph = []
-    for n, s in config["morph"]:
+    clitic_morph = []
+    for n, s in active_morph:
         mpr = dict(
             out=feat_cfg.get("morph_out", {}).get(n),
             req=feat_cfg.get("morph_req", {}).get(n),
             head_prod=feat_cfg.get("comp_head_prod") if s.startswith("cmp") else None,
             nonhead_prod=feat_cfg.get("comp_nonhead_prod") if s.startswith("cmp") else None,
         )
-        morph.append(morph_xml(n, s, mpr=mpr if any(mpr.values()) else None, bare=bare, slot_rule=n in planned_slots))
+        is_clitic = n == clitic_rule
+        rendered = morph_xml(n, s, mpr=mpr if any(mpr.values()) else None, bare=bare,
+                             slot_rule=n in planned_slots, clitic=is_clitic)
+        if is_clitic:
+            clitic_morph.append(rendered)
+        else:
+            morph.append(rendered)
     tpl_cfg = None if bare else config.get("template")
     follow_pos = (config.get("template") or {}).get("follow_pos")
     extra_pos = f'<PartOfSpeech id="{follow_pos}"><Name>{follow_pos}</Name></PartOfSpeech>' if follow_pos else ""
@@ -181,7 +212,7 @@ def grammar_xml(config):
         morph = [m.replace('id="M2" requiredPartsOfSpeech="v" outputPartOfSpeech="v"',
                            f'id="M2" requiredPartsOfSpeech="v" outputPartOfSpeech="{follow_pos}"') for m in morph]
     slot_set = set(tpl_cfg["slot_rules"]) if tpl_cfg else set()
-    mrules = " ".join(n for n, _ in config["morph"] if n not in slot_set)
+    mrules = " ".join(n for n, _ in active_morph if n not in slot_set and n != clitic_rule)
     phon = config["phon"]
     prules = " ".join(r["name"] for r in phon)
     stem = config.get("stem", [])
@@ -220,8 +251,9 @@ def grammar_xml(config):
                            f'<Slot optional="{opt}" morphologicalRules="{" ".join(tpl_cfg["slot_rules"])}">'
                            f"<Name>s0</Name></Slot></AffixTemplate></AffixTemplates>")
 
-    def stratum(name, mr, pr, ent, body, tpls=""):
-        attrs = 'characterDefinitionTable="t" morphologicalRuleOrder="unordered" phonologicalRuleOrder="linear"'
+    def stratum(name, mr, pr, ent, body, tpls="", morder="unordered", cyclicity=None):
+        cyc = f' cyclicity="{cyclicity}"' if cyclicity else ""
+        attrs = f'characterDefinitionTable="t"{cyc} morphologicalRuleOrder="{morder}" phonologicalRuleOrder="linear"'
         if mr:
             attrs += f' morphologicalRules="{mr}"'
         if pr:
@@ -230,7 +262,14 @@ def grammar_xml(config):
         lex = f"<LexicalEntries>{ent}</LexicalEntries>" if ent else ""
         return f"<Stratum {attrs}><Name>{name}</Name>{defs}{tpls}{lex}</Stratum>"
 
-    if config.get("rule_first"):
+    if strat_cfg:
+        if bare:
+            strata = stratum("Morphology", mrules, prules, entries, "".join(morph), affix_templates, cyclicity="noncyclic")
+        else:
+            strata = (stratum("Morphology", mrules, prules, entries, "".join(morph), affix_templates, cyclicity="noncyclic")
+                      + stratum("Clitics", clitic_rule, "", "", "".join(clitic_morph), cyclicity="noncyclic")
+                      + stratum("Surface", "", "", "", "", morder="linear", cyclicity="noncyclic"))
+    elif config.get("rule_first"):
         strata = stratum("S1", "", prules, entries, "") + stratum("S2", mrules, "", "", "".join(morph), affix_templates)
     else:
         strata = stratum("S1", mrules, prules, entries, "".join(morph), affix_templates)

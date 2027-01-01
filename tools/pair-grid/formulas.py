@@ -9,7 +9,9 @@ from steps import (
     FEATURE_MORPH_GATES,
     FEATURE_PHON_GATES,
     STEPS,
+    STRATUM_MODES,
     TEMPLATE_MODES,
+    TRUNCATE_MODES,
 )
 
 PLACES = ["same", "inside", "beside", "overlap"]
@@ -28,7 +30,7 @@ def inserts(letter):
 
 def states():
     return [(letter, d) for letter, s in STEPS.items()
-            if s["kind"] not in ("stem", "cooccur", "template", "feature") for d in s["dirs"]]
+            if s["kind"] not in ("stem", "cooccur", "template", "feature", "truncate", "stratum") for d in s["dirs"]]
 
 
 def is_morph(letter):
@@ -195,6 +197,22 @@ def formulas():
                 out.append(dict(id=f"F- {letter}{d} @{place}", first="F", first_dir="-", second=letter, second_dir=d,
                                 group="feature", place=place, unit=("F", "-", letter, d, "feature"),
                                 not_writable=None, verdict=None))
+    # a truncation rule (M0) meets each step (skip J, won't fix) by edge deleted (first/last)
+    for letter, d in states():
+        if letter == "J":
+            continue
+        for mode in TRUNCATE_MODES:
+            out.append(dict(id=f"U- {letter}{d} @{mode}", first="U", first_dir="-", second=letter, second_dir=d,
+                            group="truncate", place=mode, unit=("U", "-", letter, d, "truncate"),
+                            not_writable=None, verdict=None))
+    # a clitic rule (M0) on the Clitics stratum meets each step (skip J, won't fix) by enclitic/proclitic
+    for letter, d in states():
+        if letter == "J":
+            continue
+        for mode in STRATUM_MODES:
+            out.append(dict(id=f"L- {letter}{d} @{mode}", first="L", first_dir="-", second=letter, second_dir=d,
+                            group="stratum", place=mode, unit=("L", "-", letter, d, "stratum"),
+                            not_writable=None, verdict=None))
     # what the grammar formats cannot say at all
     for a, b, place, reason in [
         ("S", "*", "*", "not writable: a metathesis rule has no simultaneous direction (LoadMetathesisRule maps it to left to right)"),
@@ -651,6 +669,114 @@ def feature_configs(unit):
     return out
 
 
+def truncate_configs(unit):
+    """Build FieldWorks-writable truncation configs for one (U, -, second, dir, truncate) unit across both modes."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add_modes(phon, morph_rest, roots, steps_rest):
+        for mode in TRUNCATE_MODES:
+            cfg = dict(roots=roots, phon=list(phon), morph=[("M0", mode)] + list(morph_rest), rule_first=False,
+                       steps=["M0"] + list(steps_rest), truncate=dict(mode=mode))
+            key = repr(cfg)
+            if key not in seen:
+                seen.add(key)
+                out.append(cfg)
+
+    r_base = ["ab", "ba", "aba", "aab", "abb"]
+    if b == "D":
+        add_modes([rewrite("P1", db, "D", "a", None)], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "D", "a", None, None, "b")], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "D", "a", None, "#", None)], [], ["ab", "ba", "aab", "aba"], ["P1"])
+        add_modes([rewrite("P1", db, "D", "a", None, None, "#")], [], ["ab", "ba", "abb", "aba"], ["P1"])
+    elif b == "I":
+        add_modes([rewrite("P1", db, "I", "c", None, "a", "b")], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "I", "c", None, "b", "a")], [], ["ab", "ba", "aba", "bab"], ["P1"])
+    elif b == "C":
+        add_modes([rewrite("P1", db, "C", "a", "d")], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "C", "a", "c", None, "b")], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "C", "a", "c", "#", None)], [], ["ab", "ba", "aab", "aba"], ["P1"])
+        add_modes([rewrite("P1", db, "C", "b", "d", None, "#")], [], ["ab", "ba", "bab", "aba"], ["P1"])
+    elif b == "E":
+        add_modes([rewrite("P1", db, "E", "a", "dd")], [], r_base, ["P1"])
+        add_modes([rewrite("P1", db, "E", "b", "db")], [], r_base, ["P1"])
+    elif b == "M":
+        rm = ["ab", "ba", "aa", "aab", "aba", "abb", "aaa"]
+        add_modes([rewrite("P1", db, "M", "aa", "d")], [], rm, ["P1"])
+        add_modes([rewrite("P1", db, "M", "ab", "d")], [], rm, ["P1"])
+    elif b == "S":
+        add_modes([swap("P1", db, ("a", "b"))], [], ["ab", "ba", "aba", "aab", "abb"], ["P1"])
+        add_modes([swap("P1", db, ("b", "c"))], [], ["bc", "abc", "bca", "bbc"], ["P1"])
+    elif b == "A":
+        for m1 in ("suf:b", "pre:a", "suf:ab", "pre:ba"):
+            add_modes([], [("M1", m1)], ["ab", "ba", "aba"], ["M1"])
+    elif b == "X":
+        for m1 in ("inf:c", "inf:ab"):
+            add_modes([], [("M1", m1)], ["ab", "ba", "aba", "abc"], ["M1"])
+    elif b == "R":
+        for m1 in STEPS["R"]["shapes"]:
+            add_modes([], [("M1", m1)], ["ab", "ba", "abc"], ["M1"])
+    elif b == "K":
+        for m1 in STEPS["K"]["shapes"]:
+            add_modes([], [("M1", m1)], ["ab", "ba"], ["M1"])
+    return out
+
+
+def stratum_configs(unit):
+    """Build FieldWorks-writable Morphology/Clitics/Surface configs for one (L, -, second, dir, stratum) unit."""
+    b, db = unit[2], unit[3]
+    out, seen = [], set()
+
+    def add_modes(phon, morph_rest, roots, steps_rest):
+        for mode in STRATUM_MODES:
+            m0_shape = "suf:b" if mode == "clitic:enclitic" else "pre:a"
+            cfg = dict(roots=roots, phon=list(phon), morph=[("M0", m0_shape)] + list(morph_rest), rule_first=False,
+                       steps=["M0"] + list(steps_rest), stratum=dict(mode=mode, clitic_rule="M0"))
+            key = repr(cfg)
+            if key not in seen:
+                seen.add(key)
+                out.append(cfg)
+
+    r4 = ["a", "b", "ab", "ba", "aba"]
+    if b == "D":
+        # rule fires on root AND would interact with clitic segment if clitic were on Morphology
+        add_modes([rewrite("P1", db, "D", "a", None)], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "D", "b", None)], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "D", "a", None, None, "b")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "D", "b", None, "a", None)], [], r4, ["P1"])
+    elif b == "I":
+        add_modes([rewrite("P1", db, "I", "c", None, "a", "b")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "I", "c", None, "b", "a")], [], ["ab", "ba", "aba", "bab"], ["P1"])
+    elif b == "C":
+        add_modes([rewrite("P1", db, "C", "a", "d")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "C", "b", "d")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "C", "a", "c", None, "b")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "C", "b", "c", "a", None)], [], r4, ["P1"])
+    elif b == "E":
+        add_modes([rewrite("P1", db, "E", "a", "dd")], [], r4, ["P1"])
+        add_modes([rewrite("P1", db, "E", "b", "dd")], [], r4, ["P1"])
+    elif b == "M":
+        rm = ["a", "b", "aa", "ab", "ba", "aba"]
+        add_modes([rewrite("P1", db, "M", "aa", "d")], [], rm, ["P1"])
+        add_modes([rewrite("P1", db, "M", "ab", "d")], [], rm, ["P1"])
+    elif b == "S":
+        add_modes([swap("P1", db, ("a", "b"))], [], r4, ["P1"])
+        add_modes([swap("P1", db, ("b", "c"))], [], ["b", "bc", "abc", "ab"], ["P1"])
+    elif b == "A":
+        for m1 in ("suf:a", "pre:b", "suf:ab", "pre:ba"):
+            add_modes([], [("M1", m1)], ["a", "b", "ab"], ["M1"])
+    elif b == "X":
+        for m1 in ("inf:c", "inf:ab"):
+            add_modes([], [("M1", m1)], ["ab", "ba", "abc"], ["M1"])
+    elif b == "R":
+        for m1 in STEPS["R"]["shapes"]:
+            add_modes([], [("M1", m1)], ["a", "ab"], ["M1"])
+    elif b == "K":
+        for m1 in STEPS["K"]["shapes"]:
+            add_modes([], [("M1", m1)], ["a", "b"], ["M1"])
+    return out
+
+
 def configs(unit):
     a, da, b, db, group = unit
     if group == "cooccur":
@@ -659,6 +785,10 @@ def configs(unit):
         return template_configs(unit)
     if group == "feature":
         return feature_configs(unit)
+    if group == "truncate":
+        return truncate_configs(unit)
+    if group == "stratum":
+        return stratum_configs(unit)
     sa, sb = STEPS[a], STEPS[b]
     out, seen = [], set()
 

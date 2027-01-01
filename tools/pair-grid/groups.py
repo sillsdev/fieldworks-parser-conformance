@@ -212,7 +212,7 @@ def view_groups(out, name, kinds, diagnosed):
         if f["group"] == "stem":
             # only a compound puts a stem-named root beside another root; anything else is not explained
             group, record = ("N663" if f["second"] == "K" else "UNEXPLAINED"), None
-        elif f["group"] in ("cooccur", "template", "feature"):
+        elif f["group"] in ("cooccur", "template", "feature", "truncate", "stratum"):
             group, record = "UNEXPLAINED", None
         elif not u["hard"].get(key):
             group, record = "K679", None

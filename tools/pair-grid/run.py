@@ -204,7 +204,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--pangloss", help="needed for stem.py, cooccur.py, template.py, and feature.py")
+    p.add_argument("--pangloss", help="needed for stem.py, cooccur.py, template.py, feature.py, truncate.py, and stratum.py")
     p.add_argument("--unit", default="")
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()
@@ -230,6 +230,12 @@ def main():
             elif unit[4] == "feature":
                 import feature  # it imports this module
                 feature.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            elif unit[4] == "truncate":
+                import truncate  # it imports this module
+                truncate.run_unit(unit, w, args.out, args.pangloss, args.replay)
+            elif unit[4] == "stratum":
+                import stratum  # it imports this module
+                stratum.run_unit(unit, w, args.out, args.pangloss, args.replay)
             else:
                 run_unit(unit, w, args.out, args.replay)
         finally:
