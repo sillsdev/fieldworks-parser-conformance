@@ -7,13 +7,13 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 
 | Metric | Value |
 | --- | --- |
-| Conformance cases | 145 (6 languages, 139 edge cases) |
-| Expanded words | 21,328 (6,665 listed `- word:` lines) |
-| Tiers | 117 core, 13 regression, 15 extended |
+| Conformance cases | 146 (6 languages, 140 edge cases) |
+| Expanded words | 21,340 (6,677 listed `- word:` lines) |
+| Tiers | 117 core, 14 regression, 15 extended |
 | XAmple subset | 59 conformance (10 need `morpher-settings`), 6 stress (0 need `morpher-settings`) |
 | Stress grammars | 18 (12 with FieldWorks witness) |
-| FieldWorks producibility | 52 witnesses, 111 refusals |
-| `status.yaml` exceptions | 403 rows across 41 cases |
+| FieldWorks producibility | 52 witnesses, 112 refusals |
+| `status.yaml` exceptions | 407 rows across 42 cases |
 
 ## Languages
 
@@ -109,6 +109,7 @@ Run `python3 scripts/tiers.py` for per-case tier reasons.
 | [edge-cases/fw-metathesis-switch-indices](../edge-cases/fw-metathesis-switch-indices) | 11 | core | witness |
 | [edge-cases/geminate-under-merge](../edge-cases/geminate-under-merge) | 2 | core | witness |
 | [edge-cases/guess-roots-settings](../edge-cases/guess-roots-settings) | 3 | core | `morpher-settings` |
+| [edge-cases/guesser-harmony-rendering](../edge-cases/guesser-harmony-rendering) | 12 | regression | `morpher-settings` |
 | [edge-cases/guesser-pattern-root-fallback](../edge-cases/guesser-pattern-root-fallback) | 3 | core | `[XAmple]` |
 | [edge-cases/head-ambiguous-compounding](../edge-cases/head-ambiguous-compounding) | 4 | core | `[XAmple]` |
 | [edge-cases/infix-interdigitation](../edge-cases/infix-interdigitation) | 11 | regression | `[XAmple]` |
