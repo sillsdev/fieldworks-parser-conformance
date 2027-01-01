@@ -541,7 +541,7 @@ def feature_configs(unit):
             out.append(cfg)
 
     def make_feat(match_type, features=("f1", "f2"), root_features=None, morph_out=None,
-                  morph_req=None, comp_head_req=None):
+                  morph_req=None, comp_head_prod=None, comp_nonhead_prod=None):
         return dict(
             features=list(features),
             match_type=match_type,
@@ -549,7 +549,8 @@ def feature_configs(unit):
             root_features=dict(root_features or {}),
             morph_out=dict(morph_out or {}),
             morph_req=dict(morph_req or {}),
-            comp_head_req=list(comp_head_req) if comp_head_req else None,
+            comp_head_prod=list(comp_head_prod) if comp_head_prod else None,
+            comp_nonhead_prod=list(comp_nonhead_prod) if comp_nonhead_prod else None,
         )
 
     def phon_rule(t, o=None, l=None, r=None, req_mpr=None, excl_mpr=None):
@@ -560,8 +561,13 @@ def feature_configs(unit):
             pr["excl_mpr"] = list(excl_mpr)
         return pr
 
-    r4 = ["a", "b", "ab", "ba"]
-    rf_pair = {"a": ["f1"], "b": ["f1", "f2"], "ab": ["f2"]}
+    r4 = ["a", "b", "ab", "ba", "aba"]
+    # For matchType="all" (exceptionFeatures), root "ab" carries both f1 and f2 so a-targeted and ab-targeted rules fire.
+    # For matchType="any" (inflClasses), ADR 0004 allows at most one inflection class feature per LexicalEntry.
+    rf_by_mt = {
+        "all": {"a": ["f1"], "ab": ["f1", "f2"], "ba": ["f2"], "b": [], "aba": []},
+        "any": {"a": ["f1"], "ab": ["f2"], "ba": [], "b": [], "aba": []},
+    }
     if STEPS[b]["kind"] == "rewrite":
         specs = {
             "D": ("a", None, None, None),
@@ -571,66 +577,77 @@ def feature_configs(unit):
             "M": ("ab", "d", None, None),
         }
         t, o, l, r = specs[b]
-        roots = ["a", "b", "aa", "ab", "ba"] if b == "M" else r4
-        rf_m = dict(rf_pair, aa=["f1", "f2"]) if b == "M" else rf_pair
+        roots = ["a", "b", "aa", "ab", "ba", "aba"] if b == "M" else r4
         for mt in FEATURE_MATCH_TYPES:
+            rf = dict(rf_by_mt[mt])
+            if b == "M":
+                rf["aa"] = ["f1", "f2"] if mt == "all" else ["f1"]
             # phon_req: root-borne features AND affix-borne MorphologicalOutput MPRFeatures
             add([phon_rule(t, o, l, r, req_mpr=["f1", "f2"])], [("M0", "suf:b")], roots, ["M0", "P1"],
-                "phon_req", make_feat(mt, root_features=rf_m))
+                "phon_req", make_feat(mt, root_features=rf))
             add([phon_rule(t, o, l, r, req_mpr=["f1"])], [("M0", "suf:b")], roots, ["M0", "P1"],
                 "phon_req", make_feat(mt, features=("f1",), morph_out={"M0": ["f1"]}))
             # phon_excl: root-borne features AND affix-borne MorphologicalOutput MPRFeatures
             add([phon_rule(t, o, l, r, excl_mpr=["f1", "f2"])], [("M0", "suf:b")], roots, ["M0", "P1"],
-                "phon_excl", make_feat(mt, root_features=rf_m))
+                "phon_excl", make_feat(mt, root_features=rf))
             add([phon_rule(t, o, l, r, excl_mpr=["f1"])], [("M0", "suf:b")], roots, ["M0", "P1"],
                 "phon_excl", make_feat(mt, features=("f1",), morph_out={"M0": ["f1"]}))
             # morph_req: root-borne features gating M0 requiredMPRFeatures
             add([phon_rule(t, o, l, r)], [("M0", "suf:b")], roots, ["M0", "P1"],
-                "morph_req", make_feat(mt, root_features=rf_m, morph_req={"M0": ["f1", "f2"]}))
+                "morph_req", make_feat(mt, root_features=rf, morph_req={"M0": ["f1", "f2"]}))
             add([phon_rule(t, o, l, r)], [("M0", "pre:a")], roots, ["M0", "P1"],
                 "morph_req", make_feat(mt, features=("f1",), root_features={"a": ["f1"], "ab": ["f1"]}, morph_req={"M0": ["f1"]}))
     elif b == "S":
         for mt in FEATURE_MATCH_TYPES:
             add([swap("P1", db, ("a", "b"))], [("M0", "suf:b")], r4, ["M0", "P1"],
-                "morph_req", make_feat(mt, root_features=rf_pair, morph_req={"M0": ["f1", "f2"]}))
+                "morph_req", make_feat(mt, root_features=rf_by_mt[mt], morph_req={"M0": ["f1", "f2"]}))
             add([swap("P1", db, ("a", "b"))], [("M0", "pre:a")], r4, ["M0", "P1"],
                 "morph_req", make_feat(mt, features=("f1",), root_features={"a": ["f1"], "ab": ["f1"]}, morph_req={"M0": ["f1"]}))
     elif b == "A":
         ra = ["a", "b", "c"]
-        rf_a = {"a": ["f1"], "b": ["f1", "f2"], "c": ["f2"]}
+        rf_a = {"all": {"a": ["f1", "f2"], "b": ["f1"], "c": ["f2"]},
+                "any": {"a": ["f1"], "b": ["f2"], "c": []}}
         for mt in FEATURE_MATCH_TYPES:
             add([], [("M0", "suf:b"), ("M1", "suf:a")], ra, ["M0", "M1"],
-                "morph_req", make_feat(mt, root_features=rf_a, morph_req={"M1": ["f1", "f2"]}))
+                "morph_req", make_feat(mt, root_features=rf_a[mt], morph_req={"M1": ["f1", "f2"]}))
             add([], [("M0", "pre:a"), ("M1", "suf:b")], ra, ["M0", "M1"],
                 "morph_req", make_feat(mt, root_features={"a": ["f2"], "c": []}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
     elif b == "X":
         rx = ["ab", "ba", "bc"]
-        rf_x = {"ab": ["f1"], "ba": ["f1", "f2"], "bc": ["f2"]}
+        rf_x = {"all": {"ab": ["f1", "f2"], "ba": ["f1"], "bc": ["f2"]},
+                "any": {"ab": ["f1"], "ba": ["f2"], "bc": []}}
         for mt in FEATURE_MATCH_TYPES:
             add([], [("M0", "suf:b"), ("M1", "inf:c")], rx, ["M0", "M1"],
-                "morph_req", make_feat(mt, root_features=rf_x, morph_req={"M1": ["f1", "f2"]}))
+                "morph_req", make_feat(mt, root_features=rf_x[mt], morph_req={"M1": ["f1", "f2"]}))
             add([], [("M0", "pre:a"), ("M1", "inf:c")], rx, ["M0", "M1"],
                 "morph_req", make_feat(mt, root_features={"ab": ["f2"]}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
     elif b == "R":
         rr = ["a", "ab", "ba"]
-        rf_r = {"a": ["f1"], "ab": ["f1", "f2"], "ba": ["f2"]}
+        rf_r = {"all": {"a": ["f1"], "ab": ["f1", "f2"], "ba": ["f2"]},
+                "any": {"a": ["f1"], "ab": ["f2"], "ba": []}}
         for mt in FEATURE_MATCH_TYPES:
             for shape in STEPS["R"]["shapes"]:
                 add([], [("M0", "suf:b"), ("M1", shape)], rr, ["M0", "M1"],
-                    "morph_req", make_feat(mt, root_features=rf_r, morph_req={"M1": ["f1", "f2"]}))
+                    "morph_req", make_feat(mt, root_features=rf_r[mt], morph_req={"M1": ["f1", "f2"]}))
             add([], [("M0", "pre:a"), ("M1", "red:full")], rr, ["M0", "M1"],
                 "morph_req", make_feat(mt, root_features={"a": ["f2"]}, morph_out={"M0": ["f1"]}, morph_req={"M1": ["f1", "f2"]}))
     elif b == "K":
         rk = ["a", "b", "c"]
-        rf_k = {"a": ["f1"], "b": ["f1", "f2"], "c": ["f2"]}
-        for mt in FEATURE_MATCH_TYPES:
-            for shape in STEPS["K"]["shapes"]:
-                add([], [("M1", shape)], rk, ["M1"],
-                    "morph_req", make_feat(mt, root_features=rf_k, comp_head_req=["f1", "f2"]))
-                add([], [("M0", "suf:b"), ("M1", shape)], rk, ["M0", "M1"],
-                    "morph_req", make_feat(mt, root_features=rf_k, morph_req={"M0": ["f1", "f2"]}))
-                add([], [("M0", "suf:b"), ("M1", shape)], ["a", "b"], ["M0", "M1"],
-                    "morph_req", make_feat(mt, features=("f1",), root_features={"a": []}, morph_out={"M0": ["f1"]}, comp_head_req=["f1"]))
+        rf_k = {"all": {"a": ["f1"], "b": ["f1", "f2"], "c": ["f2"]},
+                "any": {"a": ["f1"], "b": ["f2"], "c": []}}
+        for shape in STEPS["K"]["shapes"]:
+            # FieldWorks writes headProdRestrictionsMprFeatures / nonHeadProdRestrictionsMprFeatures for production restrictions (matchType="all").
+            add([], [("M1", shape)], rk, ["M1"],
+                "morph_req", make_feat("all", root_features=rf_k["all"], comp_head_prod=["f1", "f2"]))
+            add([], [("M1", shape)], rk, ["M1"],
+                "morph_req", make_feat("all", root_features=rf_k["all"], comp_nonhead_prod=["f1", "f2"]))
+            add([], [("M0", "suf:b"), ("M1", shape)], ["a", "b"], ["M0", "M1"],
+                "morph_req", make_feat("all", features=("f1",), root_features={"a": []}, morph_out={"M0": ["f1"]}, comp_head_prod=["f1"]))
+            # For inflClasses (matchType="any"), gate derivational M0 feeding compound M1 (at most one class per entry).
+            add([], [("M0", "suf:b"), ("M1", shape)], rk, ["M0", "M1"],
+                "morph_req", make_feat("any", root_features=rf_k["any"], morph_req={"M0": ["f1", "f2"]}))
+            add([], [("M0", "pre:a"), ("M1", shape)], rk, ["M0", "M1"],
+                "morph_req", make_feat("any", features=("f1",), root_features={"a": ["f1"], "b": []}, morph_req={"M0": ["f1"]}))
     return out
 
 

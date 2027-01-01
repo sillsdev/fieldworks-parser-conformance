@@ -204,7 +204,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--worker", required=True)
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--pangloss", help="needed for the stem-name and co-occurrence units (stem.py, cooccur.py)")
+    p.add_argument("--pangloss", help="needed for stem.py, cooccur.py, template.py, and feature.py")
     p.add_argument("--unit", default="")
     p.add_argument("--replay", action="store_true")
     args = p.parse_args()

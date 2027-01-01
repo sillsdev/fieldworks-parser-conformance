@@ -114,7 +114,7 @@ def _ins(s):
     return f"<InsertSegments><PhoneticShape>{s}</PhoneticShape></InsertSegments>"
 
 
-def morph_xml(name, shape, mpr=None, bare=False):
+def morph_xml(name, shape, mpr=None, bare=False, slot_rule=False):
     """The XML of a morphological step, in the output order HCLoader writes."""
     what, arg = shape.split(":")
     mpr = mpr or {}
@@ -123,9 +123,10 @@ def morph_xml(name, shape, mpr=None, bare=False):
         order = [_copy(name + "n"), _ins("+"), _copy(name + "h")]
         if arg == "head":
             order.reverse()
-        h_req = f' requiredMPRFeatures="{" ".join(mpr["head_req"])}"' if (not bare and mpr.get("head_req")) else ""
-        return (f'<CompoundingRule id="{name}" headPartsOfSpeech="v" nonHeadPartsOfSpeech="v" outputPartOfSpeech="v"><Name>{name}</Name>'
-                f"<CompoundingSubrules><CompoundingSubrule><HeadMorphologicalInput{h_req}>{_part(name + 'h', 1, -1)}</HeadMorphologicalInput>"
+        h_prod = f' headProdRestrictionsMprFeatures="{" ".join(mpr["head_prod"])}"' if (not bare and mpr.get("head_prod")) else ""
+        n_prod = f' nonHeadProdRestrictionsMprFeatures="{" ".join(mpr["nonhead_prod"])}"' if (not bare and mpr.get("nonhead_prod")) else ""
+        return (f'<CompoundingRule id="{name}" headPartsOfSpeech="v" nonHeadPartsOfSpeech="v" outputPartOfSpeech="v"{h_prod}{n_prod}><Name>{name}</Name>'
+                f"<CompoundingSubrules><CompoundingSubrule><HeadMorphologicalInput>{_part(name + 'h', 1, -1)}</HeadMorphologicalInput>"
                 f"<NonHeadMorphologicalInput>{_part(name + 'n', 1, -1)}</NonHeadMorphologicalInput>"
                 f"<MorphologicalOutput{out_mpr}>{''.join(order)}</MorphologicalOutput></CompoundingSubrule></CompoundingSubrules></CompoundingRule>")
     hint = ""
@@ -144,7 +145,8 @@ def morph_xml(name, shape, mpr=None, bare=False):
         parts, out, hint = _part(q, 0, -1) + _part(p, 1, 1), _copy(q) + _copy(p) + _ins("+") + _copy(p), "suffix"
     in_req = f' requiredMPRFeatures="{" ".join(mpr["req"])}"' if (not bare and mpr.get("req")) else ""
     attr = out_mpr + (f' redupMorphType="{hint}"' if hint else "")
-    return (f'<MorphologicalRule id="{name}" requiredPartsOfSpeech="v" outputPartOfSpeech="v"><Name>{name}</Name>'
+    out_pos = "" if slot_rule else ' outputPartOfSpeech="v"'
+    return (f'<MorphologicalRule id="{name}" requiredPartsOfSpeech="v"{out_pos}><Name>{name}</Name>'
             f'<MorphologicalSubrules><MorphologicalSubrule id="{name}s"><MorphologicalInput{in_req}>{parts}</MorphologicalInput>'
             f"<MorphologicalOutput{attr}>{out}</MorphologicalOutput></MorphologicalSubrule></MorphologicalSubrules>"
             f"<MorphemeId>{name}</MorphemeId></MorphologicalRule>")
@@ -152,8 +154,8 @@ def morph_xml(name, shape, mpr=None, bare=False):
 
 def grammar_xml(config):
     """config: {roots:[str], phon:[rule], morph:[(name, shape)], rule_first: bool, stem?: [roots with a stem-named form,
-    the root + c], cooccur?: [{level, primary, others, adj}], template?: {final, optional, slot_rules},
-    feature?: {features, match_type, group_name, root_features?, morph_out?, morph_req?, comp_head_req?},
+    the root + c], cooccur?: [{level, primary, others, adj}], template?: {final, optional, slot_rules, follow_pos?},
+    feature?: {features, match_type, group_name, root_features?, morph_out?, morph_req?, comp_head_prod?, comp_nonhead_prod?},
     bare?: remove stem names, co-occurrence rules, affix template, or MPR feature gates to spell every word the forms could make}"""
     bare = bool(config.get("bare"))
     feats = {"a": ("P", "P"), "b": ("P", "M"), "c": ("M", "P"), "d": ("M", "M")}
@@ -162,14 +164,16 @@ def grammar_xml(config):
         f'<FeatureValue feature="f" symbolValues="f{v[0]}"/><FeatureValue feature="g" symbolValues="g{v[1]}"/></SegmentDefinition>'
         for c, v in feats.items())
     feat_cfg = config.get("feature") or {}
+    planned_slots = set((config.get("template") or {}).get("slot_rules", ()))
     morph = []
     for n, s in config["morph"]:
         mpr = dict(
             out=feat_cfg.get("morph_out", {}).get(n),
             req=feat_cfg.get("morph_req", {}).get(n),
-            head_req=feat_cfg.get("comp_head_req") if s.startswith("cmp") else None,
+            head_prod=feat_cfg.get("comp_head_prod") if s.startswith("cmp") else None,
+            nonhead_prod=feat_cfg.get("comp_nonhead_prod") if s.startswith("cmp") else None,
         )
-        morph.append(morph_xml(n, s, mpr=mpr if any(mpr.values()) else None, bare=bare))
+        morph.append(morph_xml(n, s, mpr=mpr if any(mpr.values()) else None, bare=bare, slot_rule=n in planned_slots))
     tpl_cfg = None if bare else config.get("template")
     follow_pos = (config.get("template") or {}).get("follow_pos")
     extra_pos = f'<PartOfSpeech id="{follow_pos}"><Name>{follow_pos}</Name></PartOfSpeech>' if follow_pos else ""

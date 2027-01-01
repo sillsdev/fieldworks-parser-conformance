@@ -820,6 +820,10 @@ class TemplateCells(unittest.TestCase):
                 self.assertEqual(slot.attrib["morphologicalRules"], "M0")
                 mrules = stratum.attrib.get("morphologicalRules", "").split()
                 self.assertNotIn("M0", mrules)
+                # ADR 0004 (fieldworks-writable-shapes.tsv:259): slot rules never carry outputPartOfSpeech
+                for mr in stratum.findall("MorphologicalRuleDefinitions/MorphologicalRule"):
+                    if mr.attrib["id"] == "M0":
+                        self.assertNotIn("outputPartOfSpeech", mr.attrib, u)
                 if not cfg["template"]["final"]:
                     self.assertEqual(tpl.attrib["final"], "false")
                 else:
@@ -914,23 +918,34 @@ class FeatureCells(unittest.TestCase):
                 xml = steps.grammar_xml(cfg)
                 doc = etree.fromstring(xml.encode("utf-8"))
                 self.assertTrue(dtd.validate(doc), f"{u}: {dtd.error_log}")
-                # ADR 0004: FieldWorks cannot write excludedMPRFeatures on MorphologicalRule / CompoundingRule inputs
+                # ADR 0004: FieldWorks cannot write excludedMPRFeatures on MorphologicalRule / CompoundingRule inputs,
+                # nor requiredMPRFeatures on CompoundingRule HeadMorphologicalInput / NonHeadMorphologicalInput.
                 for tag in ("MorphologicalInput", "HeadMorphologicalInput", "NonHeadMorphologicalInput"):
                     for el in doc.iter(tag):
                         self.assertNotIn("excludedMPRFeatures", el.attrib, (u, tag))
+                for tag in ("HeadMorphologicalInput", "NonHeadMorphologicalInput"):
+                    for el in doc.iter(tag):
+                        self.assertNotIn("requiredMPRFeatures", el.attrib, (u, tag))
+                # ADR 0004 (fieldworks-writable-shapes.tsv:189): at most one inflClasses feature per LexicalEntry
+                if cfg["feature"]["match_type"] == "any":
+                    for entry in doc.iter("LexicalEntry"):
+                        rf = entry.attrib.get("ruleFeatures", "").split()
+                        self.assertLessEqual(len(rf), 1, (u, entry.attrib["id"], rf))
+                    for cr in doc.iter("CompoundingRule"):
+                        self.assertNotIn("headProdRestrictionsMprFeatures", cr.attrib, u)
+                        self.assertNotIn("nonHeadProdRestrictionsMprFeatures", cr.attrib, u)
                 # Ensure the real grammar actually carries at least one MPR gate
-                has_gate = any(
-                    "requiredMPRFeatures" in el.attrib or "excludedMPRFeatures" in el.attrib
-                    for el in doc.iter()
-                )
+                gate_attrs = ("requiredMPRFeatures", "excludedMPRFeatures",
+                              "headProdRestrictionsMprFeatures", "nonHeadProdRestrictionsMprFeatures")
+                has_gate = any(attr in el.attrib for el in doc.iter() for attr in gate_attrs)
                 self.assertTrue(has_gate, (u, cfg))
                 # Bare grammar removes all gating attributes while validating DTD
                 bare_xml = steps.grammar_xml(dict(cfg, bare=True))
                 bare_doc = etree.fromstring(bare_xml.encode("utf-8"))
                 self.assertTrue(dtd.validate(bare_doc), f"{u} bare: {dtd.error_log}")
                 for el in bare_doc.iter():
-                    self.assertNotIn("requiredMPRFeatures", el.attrib, (u, el.tag))
-                    self.assertNotIn("excludedMPRFeatures", el.attrib, (u, el.tag))
+                    for attr in gate_attrs:
+                        self.assertNotIn(attr, el.attrib, (u, el.tag, attr))
 
     def test_places_and_run_unit_divergences(self):
         cfg_k = dict(morph=[("M1", "cmp:head")], feature=dict(match_type="any"), gate="morph_req")
